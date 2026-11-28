@@ -40,7 +40,7 @@ Les **statistiques** sont des calculs a posteriori qui analysent les issues d’
 <span class="math-illus" aria-hidden="true"><img src="/illus/pressimpson.svg" alt=""></span>
 <h3><a href="./simpson/">Paradoxe de Simpson</a></h3>
 </div>
-<div class="carte-texte">Quand une tendance s'inverse en regroupant les données&nbsp;: l'exemple de la vaccination contre le Covid.</div>
+<div class="carte-texte">Quand une tendance s'inverse en regroupant les données&nbsp;: vaccination contre le Covid, calculs rénaux, admissions à Berkeley, manchots de l'Antarctique.</div>
 </div>
 
 <div class="math-card c-canard">
