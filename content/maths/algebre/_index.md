@@ -55,12 +55,18 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 <span class="math-illus" aria-hidden="true"><img src="/illus/presgraphes.svg" alt=""></span>
 <h3><a href="./graphes/">Graphes</a></h3>
 </div>
-<div class="carte-texte">Jeux, dénombrements et chemins sur les graphes.</div>
+<div class="carte-texte">Des ponts de Königsberg aux matrices et aux chaînes de Markov, puis jeux, arbres, coloriage et théorème de Ramsey.</div>
 <div class="theme-subgroup">
 <div class="link-list">
+  <a href="./graphes/#un-graphe-cest-une-matrice" class="math-btn">Matrice d'adjacence</a>
+  <a href="./graphes/#graphes-matrices-et-chaînes-de-markov" class="math-btn">Graphes, matrices et Markov</a>
+  <a href="./graphes/#pagerank--un-graphe-orienté" class="math-btn">PageRank</a>
   <a href="./graphes/#jeu-de-nim" class="math-btn">Jeu de Nim</a>
-  <a href="./graphes/#combinatoire" class="math-btn">Formule de Cayley et codage de Prüfer</a>
   <a href="./graphes/#chemin-hamiltonien" class="math-btn">Chemin hamiltonien</a>
+  <a href="./graphes/#les-arbres" class="math-btn">Formule de Cayley et codage de Prüfer</a>
+  <a href="./graphes/#dessiner-sans-croisement--les-graphes-planaires" class="math-btn">Graphes planaires</a>
+  <a href="./graphes/#colorier-un-graphe" class="math-btn">Coloriage</a>
+  <a href="./graphes/#ramsey--lordre-inévitable" class="math-btn">Ramsey</a>
 </div>
 </div>
 </div>
