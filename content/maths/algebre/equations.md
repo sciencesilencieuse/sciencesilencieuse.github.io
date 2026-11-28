@@ -809,6 +809,8 @@ Jusque-là, rien de bien folichon... Mais si l'on libère la variable de nos pol
 
 {{% notice type="note" round="true" %}}
 [Jolie série de vidéos](https://www.youtube.com/playlist?list=PLiaHhY2iBX9g6KIvZ_703G3KJXapKkNaF) sur les complexes.
+
+Le plan complexe, le module et l'argument sont présentés dans la page [Nombres complexes](../../arithmetique/complexes/#plan).
 {{% /notice %}}
 
 <div class="bloc bloc-theo">
@@ -929,6 +931,8 @@ Dans la scène suivante, le plan horizontal est le plan complexe (l'axe réel en
 {{< script "js/racines3d.js" "module" >}}
 
 On peut y suivre le sort de la parabole quand on soulève son sommet en augmentant $c$ (avec $a > 0$). La parabole réelle s'éloigne de l'axe, mais la parabole cachée, qui s'ouvre vers le bas, le traverse en deux points de plus en plus écartés&nbsp;: les racines s'éloignent de l'axe réel, de $\sqrt{k/a}$ de part et d'autre. Quand le sommet touche l'axe ($k = 0$), les deux paraboles se touchent en la racine double. Quand le sommet passe sous l'axe ($k < 0$), c'est la parabole réelle qui traverse l'axe, et la parabole cachée plonge sous lui&nbsp;: il n'y a plus de racine complexe à chercher.
+
+La page [Nombres complexes](../../arithmetique/complexes/#entiers-algébriques) dessine les racines de tous les trinômes à coefficients entiers&nbsp;: les droites verticales que l'on y voit sont les droites $\operatorname{Re}(z) = x_0$ au-dessus desquelles vit la parabole cachée.
 
 ## Le troisième et le quatrième degré : Cardan et Ferrari
 
@@ -1088,14 +1092,7 @@ Si les coefficients de $P$ sont réels et si $z$ est une racine, alors son conju
 
 La raison est que $P(\overline{z}) = \overline{P(z)}$ quand les coefficients sont réels. Il en résulte que tout polynôme réel se factorise en polynômes réels de degré $1$ et $2$ (un facteur du second degré $(z - w)(z - \overline{w})$ pour chaque paire de racines conjuguées).
 
-<div class="bloc bloc-def">
-<div class="bloc-titre">Racines de l'unité</div>
-
-Les solutions de $z^n = 1$ sont les $n$ nombres $\mathrm{e}^{2\mathrm{i}k\pi/n}$ pour $k = 0, 1, \dots, n - 1$, les **racines $n$-ièmes de l'unité**. Ce sont les sommets d'un polygone régulier à $n$ côtés inscrit dans le cercle unité, et leur somme est nulle pour $n \ge 2$.
-
-</div>
-
-On le voit avec les relations de Viète&nbsp;: dans $z^n - 1$, le coefficient de $z^{n-1}$ est nul, donc la somme des racines l'est aussi. Les racines de l'unité sont aussi à la base de la transformée de Fourier rapide (voir <a href="../fft/">FFT et polynômes</a>) et des entiers algébriques (voir <a href="../../arithmetique/complexes/">les complexes</a>).
+Les racines de $z^n - 1$, les **racines $n$-ièmes de l'unité**, sont les sommets d'un polygone régulier inscrit dans le cercle unité, et leur somme est nulle (c'est une relation de Viète, puisque $z^n - 1$ n'a pas de terme en $z^{n-1}$). La page [Nombres complexes](../../arithmetique/complexes/#racines-de-lunité) les étudie, avec leurs puissances, leurs racines primitives, la constructibilité des polygones et le lien avec la transformée de Fourier rapide.
 
 ### Explorateur de racines
 

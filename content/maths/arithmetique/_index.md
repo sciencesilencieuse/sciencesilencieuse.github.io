@@ -47,9 +47,11 @@ L'arithmétique est la plus ancienne branche des mathématiques avec la géomét
 <span class="math-illus" aria-hidden="true"><img src="/illus/prescompl.svg" alt=""></span>
 <h3><a href="./complexes/">Complexes</a></h3>
 </div>
-<div class="carte-texte">Les nombres complexes et quelques-unes de leurs surprises.</div>
+<div class="carte-texte">Le plan complexe, les racines de l'unité, et quelques-unes des surprises des nombres complexes&nbsp;: fractales, entiers algébriques, triplets pythagoriciens.</div>
 <div class="theme-subgroup">
 <div class="link-list">
+  <a href="./complexes/#plan" class="math-btn">Plan complexe</a>
+  <a href="./complexes/#racines-de-lunité" class="math-btn">Racines de l'unité</a>
   <a href="./complexes/#entiers-algébriques" class="math-btn">Entiers algébriques</a>
   <a href="./complexes/#ensemble-de-mandelbrot" class="math-btn">Ensemble de Mandelbrot</a>
   <a href="./complexes/#triplets-pythagoriciens" class="math-btn">Triplets pythagoriciens</a>
