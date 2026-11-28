@@ -131,6 +131,20 @@ details.solution > summary
     height: auto;
     border-radius: 8px;
 }
+.fig .scene3d canvas
+{
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0.4em auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #fff;
+}
+.scene3d-erreur
+{
+    color: #970E53;
+}
 .fig-ctl
 {
     margin: 0.4em 0 0.2em;
@@ -874,6 +888,47 @@ Plus généralement, pour un polynôme $P(x) = a_n (x - x_1)(x - x_2)\cdots(x - 
 </div>
 
 En effet, $a(x - x_1)(x - x_2) = a x^2 - a(x_1 + x_2)x + a x_1 x_2$, et l'on identifie les coefficients. Ces relations permettent de trouver deux nombres à partir de leur somme $s$ et de leur produit $p$&nbsp;: ce sont les racines de $x^2 - s x + p = 0$.
+
+### Où se cachent les racines complexes d'une parabole ? {#racines-cachees}
+
+Quand la parabole $y = a x^2 + b x + c$ ne touche pas l'axe des abscisses, l'équation n'a pas de racine réelle, et pourtant elle en a deux dans $\mathbb{C}$. Où se cachent-elles&nbsp;? Un dessin plat ne peut pas le dire&nbsp;: placer un nombre complexe $x = u + \mathrm{i}v$ demande déjà deux dimensions. En ajoutant la valeur du polynôme comme troisième, on obtient une scène en 3D où l'on voit ce que la parabole réelle laisse de côté.
+
+Le point de départ est la forme canonique $P(x) = a(x - x_0)^2 + k$, où $x_0 = -\frac{b}{2a}$ est l'abscisse du sommet et $k = P(x_0) = -\frac{\Delta}{4a}$ son ordonnée.
+
+<div class="bloc bloc-prop">
+<div class="bloc-titre">La parabole cachée</div>
+
+Pour tout réel $v$, $P(x_0 + \mathrm{i}v) = k - a v^2$.
+
+Sur la droite verticale $\mathrm{Re}(z) = x_0$ du plan complexe, le polynôme ne prend donc que des valeurs réelles, et elles dessinent une parabole d'équation $y = k - a v^2$&nbsp;: la **parabole cachée**. Elle a le même sommet que la parabole réelle, mais vit dans le plan perpendiculaire et s'ouvre dans l'autre sens. Elle coupe l'axe quand $k$ et $a$ ont le même signe, c'est-à-dire quand $\Delta < 0$, en $v = \pm\sqrt{k/a} = \pm\frac{\sqrt{-\Delta}}{2|a|}$&nbsp;: ce sont exactement les parties imaginaires des racines complexes $x_0 \pm \mathrm{i}\frac{\sqrt{-\Delta}}{2|a|}$.
+
+</div>
+
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Démonstration</div>
+
+D'après la forme canonique, $P(x_0 + \mathrm{i}v) = a(\mathrm{i}v)^2 + k = k - a v^2$, puisque $\mathrm{i}^2 = -1$. Cette valeur est nulle si et seulement si $v^2 = k/a$, ce qui n'a de solution réelle que si $k/a > 0$, soit $-\Delta / (4a^2) > 0$. $\square$
+
+</div>
+
+Dans la scène suivante, le plan horizontal est le plan complexe (l'axe réel en bleu, la droite $\mathrm{Re}(z) = x_0$ en rose) et la hauteur est la valeur du polynôme. La parabole réelle (bleue) s'élève au-dessus de l'axe réel, la parabole cachée (rose) au-dessus de la droite rose. Les boutons donnent trois points de vue&nbsp;: de face, on voit la parabole habituelle&nbsp;; de côté, la parabole cachée&nbsp;; de dessus, le plan complexe et ses racines. La surface facultative est celle de la partie réelle $\mathrm{Re}\,P(u + \mathrm{i}v) = a(u^2 - v^2) + b u + c$, une selle dont les deux paraboles sont les coupes principales.
+
+<div class="fig" style="max-width:46rem">
+<div class="fig-titre">Les racines cachées d'une parabole</div>
+<div id="r3-ctl">
+<p class="fig-ctl"><label for="r3-a">$a$ = <span id="r3-av" class="badge"></span></label><input type="range" id="r3-a" min="-2" max="2" step="0.25" value="1"></p>
+<p class="fig-ctl"><label for="r3-b">$b$ = <span id="r3-bv" class="badge"></span></label><input type="range" id="r3-b" min="-5" max="5" step="0.5" value="-2"></p>
+<p class="fig-ctl"><label for="r3-c">$c$ = <span id="r3-cv" class="badge"></span></label><input type="range" id="r3-c" min="-6" max="6" step="0.5" value="3"></p>
+</div>
+<div class="scene3d" id="r3-scene"></div>
+<p class="fig-ctl"><button type="button" data-r3-vue="face">Vue de face</button><button type="button" data-r3-vue="cote">Vue de côté</button><button type="button" data-r3-vue="dessus">Vue de dessus</button><button type="button" data-r3-vue="depart">Vue de départ</button></p>
+<p class="fig-ctl"><label><input type="checkbox" id="r3-surf"> afficher la selle $y = \mathrm{Re}\,P(u + \mathrm{i}v)$</label></p>
+<p class="fig-val" id="r3-val"></p>
+<p class="fig-val note"><span style="color:#004D80">●</span> parabole réelle $y = P(x)$ &nbsp; <span style="color:#970E53">●</span> parabole cachée $y = P(x_0 + \mathrm{i}v)$ &nbsp; <span style="color:#C2770B">●</span> racines réelles &nbsp; <span style="color:#970E53">●</span> racines complexes. <span id="r3-note"></span></p>
+</div>
+{{< script "js/racines3d.js" "module" >}}
+
+On peut y suivre le sort de la parabole quand on soulève son sommet en augmentant $c$ (avec $a > 0$). La parabole réelle s'éloigne de l'axe, mais la parabole cachée, qui s'ouvre vers le bas, le traverse en deux points de plus en plus écartés&nbsp;: les racines s'éloignent de l'axe réel, de $\sqrt{k/a}$ de part et d'autre. Quand le sommet touche l'axe ($k = 0$), les deux paraboles se touchent en la racine double. Quand le sommet passe sous l'axe ($k < 0$), c'est la parabole réelle qui traverse l'axe, et la parabole cachée plonge sous lui&nbsp;: il n'y a plus de racine complexe à chercher.
 
 ## Le troisième et le quatrième degré : Cardan et Ferrari
 

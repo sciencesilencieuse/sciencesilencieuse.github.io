@@ -21,6 +21,7 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./equations/#le-second-degré" class="math-btn">Second degré</a>
+  <a href="./equations/#racines-cachees" class="math-btn">Racines cachées (3D)</a>
   <a href="./equations/#le-troisième-et-le-quatrième-degré--cardan-et-ferrari" class="math-btn">Cardan et Ferrari</a>
   <a href="./equations/#le-cinquième-degré--abel-ruffini-et-galois" class="math-btn">Abel et Galois</a>
   <a href="./equations/#le-théorème-fondamental-de-lalgèbre" class="math-btn">Théorème fondamental</a>
