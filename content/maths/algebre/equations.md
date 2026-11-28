@@ -442,6 +442,8 @@ $$x = -\frac{b}{a}.$$
 
 Pour résoudre, on «&nbsp;isole l'inconnue&nbsp;»&nbsp;: on fait la même opération des deux côtés de l'égalité (retrancher $b$, puis diviser par $a$), comme on garde une balance en équilibre en ajoutant ou en retirant la même masse des deux plateaux. Par exemple, $3x + 6 = 0$ donne $3x = -6$, soit $x = -2$.
 
+{{< youtube-plus id="WPc-Hj2O_Os" ratio="16x9" width="800px" rounded=true shadow=true >}}
+
 ### Inéquations du premier degré
 
 Une inéquation remplace l'égalité par un ordre ($<$, $\le$, $>$, $\ge$). On ne cherche plus un nombre, mais un ensemble de nombres, le plus souvent un intervalle. On procède comme pour l'équation, avec une précaution&nbsp;: **multiplier ou diviser par un nombre négatif renverse le sens de l'inégalité**.
@@ -508,8 +510,6 @@ Dans la figure suivante, on règle $a$ et $b$ et l'on choisit l'inégalité. La 
   dessiner();
 })();
 </script>
-
-{{< youtube-plus id="WPc-Hj2O_Os" ratio="16x9" width="800px" rounded=true shadow=true >}}
 
 ### Systèmes de deux équations ou inéquations linéaires
 
