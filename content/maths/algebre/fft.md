@@ -1058,7 +1058,7 @@ En répétant, $F\_N$ se factorise en $\log\_2 N$ matrices creuses (deux coeffic
 
 L'algorithme tient en quelques lignes. Le code ci-dessous multiplie deux polynômes comme décrit plus haut (il retrouve $(1 + 2x)(3 + x + x^2) = 3 + 7x + 3x^2 + 2x^3$).
 
-{{< runpython lang="python" mode="toggle" default="code" height="460" width="800" >}}
+{{< runpython lang="pyodide" mode="toggle" default="code" height="460" width="800" >}}
 from cmath import exp, pi
 
 def fft(a, inverse=False):
