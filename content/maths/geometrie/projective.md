@@ -756,7 +756,7 @@ Un œil, ou un appareil photo, est un point d'où partent des rayons vers les ob
 
 <div class="fig" style="max-width:44rem">
 <div class="fig-titre">Un sol carrelé en perspective</div>
-<canvas id="p1-cv" width="720" height="500" role="img" aria-label="Un sol carrelé vu en perspective : les parallèles de chaque direction convergent vers un point de fuite de l'horizon" style="width:min(100%,560px);max-width:none;"></canvas>
+<canvas id="p1-cv" width="720" height="500" role="img" aria-label="Un sol carrelé vu en perspective : les parallèles de chaque direction convergent vers un point de fuite de l'horizon" style="width:100%;max-width:none;"></canvas>
 <p class="fig-ctl"><label for="p1-t">Orientation du carrelage&nbsp;: <span id="p1-tv" class="badge"></span></label><input type="range" id="p1-t" min="-70" max="70" step="1" value="25"></p>
 <p class="fig-ctl"><label for="p1-i">Inclinaison de l'appareil&nbsp;: <span id="p1-iv" class="badge"></span></label><input type="range" id="p1-i" min="-20" max="20" step="1" value="0"></p>
 <p class="fig-ctl"><button type="button" id="p1-go">Faire tourner ▶</button></p>
@@ -797,8 +797,9 @@ Un œil, ou un appareil photo, est un point d'où partent des rayons vers les ob
   }
   function dessiner() {
     var th = parseFloat(st.value) * Math.PI / 180, ph = parseFloat(si.value) * Math.PI / 180, C = cam(th, ph), dpr = Math.min(2, window.devicePixelRatio || 1);
-    var Wc = cv.clientWidth || W0, sc = Wc / W0;
-    cv.width = Math.round(Wc * dpr); cv.height = Math.round(Wc * H0 / W0 * dpr);
+    var Wc = cv.clientWidth || 360, Hc = Math.round(Math.min(0.65 * Wc, 520)), sc = Hc / H0;
+    W0 = Wc / sc; CX = W0 / 2;
+    cv.width = Math.round(Wc * dpr); cv.height = Math.round(Hc * dpr); cv.style.height = Hc + 'px';
     ctx.setTransform(dpr * sc, 0, 0, dpr * sc, 0, 0);
     tv.textContent = Math.round(th * 180 / Math.PI) + '°'; iv.textContent = Math.round(ph * 180 / Math.PI) + '°';
     var hy = C.infini(C.d1[0], C.d1[1]); var hor = hy ? hy[1] : CY - F * Math.tan(-ph) * 0;
