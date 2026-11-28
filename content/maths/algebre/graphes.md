@@ -456,6 +456,7 @@ window.GR = (function () {
 
 
 # Graphes
+<p style="font-size:1.15em;color:#475569;margin-top:-0.6em;margin-bottom:1.2em;"><i>Un dessin, une matrice, une marche au hasard&nbsp;: trois façons de voir la même structure.</i></p>
 
 Un **graphe**, c'est la structure la plus simple qu'on puisse imaginer&nbsp;: des points, et des traits qui en relient certains. On n'en retient que *qui est relié à qui*. La forme des traits, les distances et la position des points sur la page n'ont aucune importance. Cette pauvreté est une force&nbsp;: le même objet décrit un réseau de métro, les amitiés d'un réseau social, les atomes d'une molécule, les pages du web et leurs liens, les positions d'un jeu et les coups qui les relient, ou les tâches d'un chantier et leurs dépendances.
 
@@ -667,46 +668,30 @@ Pour un graphe simple non orienté à $n$ sommets et $|A|$ arêtes&nbsp;:
 
 Un graphe est un dessin, une matrice est un tableau de nombres, une chaîne de Markov est un jeton qui saute au hasard de case en case. Ce sont trois façons de regarder le même objet, et chacune rend facile ce que les autres cachent. Le dessin donne l'intuition, la matrice donne le calcul, le jeton donne le sens probabiliste. Le passage de l'un à l'autre tient en une phrase&nbsp;: **suivre un marcheur au hasard sur un graphe, c'est multiplier par une matrice** (la matrice d'adjacence, divisée par les degrés).
 
+La théorie générale des chaînes de Markov (loi stationnaire, théorème de convergence, temps de retour) est développée dans la page [Chaînes de Markov](/maths/proba/markov/). Cette section ne la reprend pas&nbsp;: elle montre ce que ces résultats deviennent lorsque les états sont les sommets d'un graphe, et ce que le graphe permet de lire sans calcul.
+
 ### Marcher au hasard sur un graphe
 
-Posons un marcheur sur un sommet d'un graphe connexe. À chaque pas, il choisit au hasard l'une des arêtes qui en partent, toutes avec la même probabilité, et la traverse. Depuis un sommet de degré $d(s)$, il va donc vers chacun de ses voisins avec la probabilité $1 / d(s)$. Le marcheur n'a pas de mémoire&nbsp;: sa position à l'instant suivant ne dépend que de sa position actuelle. C'est la définition d'une chaîne de Markov (voir la page [Chaînes de Markov](/maths/proba/markov/)), dont les états sont les sommets du graphe.
+Posons un marcheur sur un sommet d'un graphe connexe. À chaque pas, il choisit au hasard l'une des arêtes qui en partent, toutes avec la même probabilité, et la traverse. Depuis un sommet de degré $d(s)$, il va donc vers chacun de ses voisins avec la probabilité $1 / d(s)$. Sa position à l'instant suivant ne dépend que de sa position actuelle&nbsp;: c'est une chaîne de Markov dont les états sont les sommets.
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">Matrice de transition d'un graphe</div>
 
-Soit $G$ un graphe sans sommet isolé, de matrice d'adjacence $M$, et $D$ la matrice diagonale des degrés, $D = \operatorname{diag}\big(d(1), \dots, d(n)\big)$. La **matrice de transition** de la marche aléatoire sur $G$ est
+Soit $G$ un graphe sans sommet isolé, de matrice d'adjacence $M$, et $D$ la matrice diagonale des degrés, $D = \operatorname{diag}\big(d(1), \dots, d(n)\big)$. La matrice de transition de la marche aléatoire sur $G$ est
 
 <p style="text-align:center">$\displaystyle P = D^{-1} M, \qquad p_{st} = \frac{m_{st}}{d(s)}.$</p>
 
-C'est une matrice **stochastique**&nbsp;: ses coefficients sont positifs et la somme de chaque ligne vaut $1$.
-
 </div>
 
-Diviser la ligne $s$ de $M$ par $d(s)$ transforme une ligne de $0$ et de $1$ en une loi de probabilité&nbsp;: c'est exactement la normalisation qui rend la somme égale à $1$. Voici l'exemple du chemin à trois sommets, $1 - 2 - 3$&nbsp;:
+Diviser la ligne $s$ de $M$ par $d(s)$ transforme une ligne de $0$ et de $1$ en une loi de probabilité&nbsp;: la matrice $P$ est stochastique, comme toute matrice de transition. Voici l'exemple du chemin à trois sommets, $1 - 2 - 3$&nbsp;:
 
 <p style="text-align:center">$\displaystyle M = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \quad D = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \quad P = D^{-1} M = \begin{pmatrix} 0 & 1 & 0 \\ \tfrac{1}{2} & 0 & \tfrac{1}{2} \\ 0 & 1 & 0 \end{pmatrix}.$</p>
 
 Depuis les extrémités, le marcheur n'a qu'un choix&nbsp;; depuis le sommet central, il tire à pile ou face.
 
-<div class="bloc bloc-theo">
-<div class="bloc-titre">Probabilités d'une marche</div>
+Comme pour toute chaîne de Markov, la loi de la position après $k$ pas est $\mu\_k = \mu\_0 P^k$ (la loi est écrite en vecteur ligne), et le coefficient $(s, t)$ de $P^k$ est la probabilité d'aller de $s$ à $t$ en $k$ pas. La comparaison avec le théorème sur $M^k$ est instructive&nbsp;: dans les deux cas, on décompose une marche de longueur $k + 1$ en une marche de longueur $k$ suivie d'un pas, mais ce que l'on additionne diffère. Le coefficient de $M^k$ **compte** les marches. Celui de $P^k$ les **pèse**&nbsp;: chaque marche $s\_0 \to s\_1 \to \dots \to s\_k$ vaut $\dfrac{1}{d(s\_0)\\,d(s\_1) \cdots d(s\_{k-1})}$, la probabilité de faire exactement ces choix, et le coefficient est la somme de ces poids.
 
-Pour tout $k \geq 0$, le coefficient $(s, t)$ de $P^k$ est la probabilité que le marcheur parti de $s$ soit en $t$ après $k$ pas. Si $\mu\_0$ est la loi de la position initiale, écrite en vecteur ligne, la loi après $k$ pas est
-
-<p style="text-align:center">$\displaystyle \mu_k = \mu_0\, P^k, \qquad \text{soit} \qquad \mu_{k+1} = \mu_k\, P.$</p>
-
-</div>
-
-<div class="bloc bloc-preuve">
-<div class="bloc-titre">Démonstration</div>
-
-Si $\mu\_k(s)$ désigne la probabilité d'être en $s$ à l'instant $k$, la formule des probabilités totales donne $\mu\_{k+1}(t) = \sum\_s \mu\_k(s)\\,p\_{st}$, c'est-à-dire $\mu\_{k+1} = \mu\_k P$. Une récurrence immédiate conduit à $\mu\_k = \mu\_0 P^k$. En prenant pour $\mu\_0$ la loi qui vaut $1$ en $s$ et $0$ ailleurs, on obtient que la ligne $s$ de $P^k$ est la loi de la position après $k$ pas. $\square$
-
-</div>
-
-La démonstration est la même que pour $M^k$&nbsp;: dans les deux cas, on décompose une marche de longueur $k + 1$ en une marche de longueur $k$ suivie d'un pas. La différence est dans ce que l'on additionne. Le coefficient de $M^k$ **compte** les marches. Celui de $P^k$ les **pèse**&nbsp;: chaque marche $s\_0 \to s\_1 \to \dots \to s\_k$ vaut $\dfrac{1}{d(s\_0)\\,d(s\_1) \cdots d(s\_{k-1})}$, la probabilité de faire exactement ces choix, et le coefficient est la somme de ces poids.
-
-Voici le dictionnaire qui relie les trois langages.
+Le dictionnaire suivant relie les trois langages. Les notions de la colonne de droite sont celles de la page [Chaînes de Markov](/maths/proba/markov/).
 
 <table class="dico">
 <thead><tr><th>Graphe</th><th>Algèbre linéaire</th><th>Chaîne de Markov</th></tr></thead>
@@ -723,11 +708,9 @@ Voici le dictionnaire qui relie les trois langages.
 </tbody>
 </table>
 
-Dans les ouvrages de probabilités, la loi est écrite en vecteur ligne et la matrice agit à droite, comme ici. En algèbre linéaire, on écrit plutôt les vecteurs en colonne et la matrice agit à gauche&nbsp;; il suffit alors de transposer, et $P^{\top}$ remplace $P$.
+### Ce que le graphe impose à la loi stationnaire
 
-### Où la marche se stabilise
-
-Laissons le marcheur errer longtemps. Sa position devient de moins en moins prévisible, mais pas uniforme&nbsp;: un sommet d'où partent beaucoup d'arêtes est aussi un sommet où l'on arrive par beaucoup d'arêtes, et le marcheur y passe plus de temps. Le calcul est étonnamment simple.
+Laissons le marcheur errer longtemps. Sa position devient de moins en moins prévisible, mais pas uniforme&nbsp;: un sommet d'où partent beaucoup d'arêtes est aussi un sommet où l'on arrive par beaucoup d'arêtes, et le marcheur y passe plus de temps. Pour une chaîne de Markov quelconque, trouver la loi stationnaire demande de résoudre un système linéaire (c'est ce que fait la page Markov pour la météo). Ici, le graphe donne la réponse tout de suite.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Loi stationnaire d'une marche sur un graphe</div>
@@ -736,32 +719,47 @@ Sur un graphe connexe, la loi de probabilité $\pi$ définie par
 
 <p style="text-align:center">$\displaystyle \pi(s) = \frac{d(s)}{2\,|A|}$</p>
 
-est **stationnaire**&nbsp;: $\pi P = \pi$. Si le marcheur est réparti selon $\pi$ à un instant, il l'est encore à tous les instants suivants.
+est stationnaire&nbsp;: $\pi P = \pi$. La loi stationnaire est proportionnelle aux degrés.
 
 </div>
 
 <div class="bloc bloc-preuve">
 <div class="bloc-titre">Démonstration</div>
 
-Le nombre $\pi(s)$ est positif et $\sum\_s \pi(s) = 1$ d'après le lemme des poignées de main. Pour un sommet $t$,
+Le nombre $\pi(s)$ est positif et $\sum\_s \pi(s) = 1$ d'après le lemme des poignées de main. Pour deux sommets $s$ et $t$,
 
-<p style="text-align:center">$\displaystyle (\pi P)(t) = \sum_{s} \frac{d(s)}{2\,|A|}\cdot\frac{m_{st}}{d(s)} = \frac{1}{2\,|A|} \sum_{s} m_{st} = \frac{d(t)}{2\,|A|} = \pi(t).$</p>
+<p style="text-align:center">$\displaystyle \pi(s)\,p_{st} = \frac{d(s)}{2\,|A|}\cdot\frac{m_{st}}{d(s)} = \frac{m_{st}}{2\,|A|} = \frac{m_{ts}}{2\,|A|} = \pi(t)\,p_{ts}.$</p>
 
-La troisième égalité utilise la symétrie de $M$&nbsp;: la somme de la colonne $t$ est le degré de $t$. $\square$
+La troisième égalité utilise la symétrie de $M$. C'est l'**équilibre détaillé**, déjà rencontré dans la [règle de Metropolis](/maths/proba/markov/#la-règle-de-metropolis)&nbsp;: à l'équilibre, chaque arête est empruntée aussi souvent dans un sens que dans l'autre. En sommant sur $s$, on obtient $(\pi P)(t) = \sum\_s \pi(s)\\,p\_{st} = \pi(t) \sum\_s p\_{ts} = \pi(t)$. $\square$
 
 </div>
 
-Le calcul montre aussi que $\pi(s)\\,p\_{st} = \dfrac{m\_{st}}{2\\,|A|} = \pi(t)\\,p\_{ts}$&nbsp;: à l'équilibre, chaque arête est empruntée aussi souvent dans un sens que dans l'autre. Cette propriété, appelée **réversibilité**, tient à ce que le graphe n'est pas orienté. Elle entraîne que le temps moyen mis par un marcheur pour revenir à son point de départ $s$ vaut $1 / \pi(s) = 2\\,|A| / d(s)$&nbsp;: plus un sommet est isolé, plus ses visites sont rares et espacées (voir la section [Revenir chez soi](/maths/proba/markov/#revenir-chez-soi) de la page sur les chaînes de Markov).
+La formule de Kac, vue dans la section [Revenir chez soi](/maths/proba/markov/#revenir-chez-soi), en tire une conséquence immédiate&nbsp;: le temps moyen que met le marcheur pour revenir à son point de départ $s$ vaut $1 / \pi(s) = 2\\,|A| / d(s)$. Plus un sommet est isolé, plus ses visites sont rares et espacées.
 
-Reste à savoir si la loi du marcheur *converge* vers $\pi$, et à quelle vitesse. Pour cela, il faut regarder le spectre de $P$.
+### Lire la convergence sur le graphe
+
+Le [théorème de convergence](/maths/proba/markov/#le-point-fixe-de-la-danse-des-probabilités) de la page Markov demande une chaîne irréductible et apériodique. Pour une marche sur un graphe, ces deux hypothèses se lisent sur le dessin.
+
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Hypothèses de convergence sur un graphe</div>
+
+La marche aléatoire sur un graphe est irréductible si et seulement si le graphe est **connexe**. Pour un graphe connexe, elle est apériodique si et seulement si le graphe n'est **pas biparti**.
+
+</div>
+
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Démonstration</div>
+
+Aller d'un sommet à un autre avec une probabilité non nulle revient à l'existence d'un chemin, d'où la première équivalence. Pour la seconde&nbsp;: dans un graphe biparti, toute marche fermée alterne entre les deux groupes et a donc une longueur paire, si bien que la chaîne est de période $2$. Dans un graphe connexe qui n'est pas biparti, il existe un cycle de longueur impaire (c'est la caractérisation des graphes bipartis). Depuis un sommet $s$ de ce cycle, on dispose donc de marches fermées de longueur impaire, et aussi de longueur paire (un aller-retour sur une arête), dont le plus grand diviseur commun est $1$&nbsp;: la période vaut $1$. $\square$
+
+</div>
+
+La vitesse de convergence se lit, elle, dans le spectre. La page Markov la calcule à la main pour deux et trois états&nbsp;; pour un graphe quelconque, la symétrie de $M$ donne un cadre général.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">Convergence vers la loi stationnaire</div>
+<div class="bloc-titre">Vitesse de convergence</div>
 
-Les valeurs propres de $P$ sont réelles, comprises entre $-1$ et $1$&nbsp;: $1 = \lambda\_1 \geq \lambda\_2 \geq \dots \geq \lambda\_n \geq -1$. Pour un graphe connexe, $\lambda\_2 < 1$, et
-
-- si le graphe n'est **pas biparti**, alors $\lambda\_n > -1$, et pour toute loi initiale $\mu\_0$, $\mu\_k$ tend vers $\pi$ à vitesse géométrique&nbsp;: la distance entre $\mu\_k$ et $\pi$ est majorée par $C\\,\lambda\_\*^{\\,k}$, où $\lambda\_\* = \max(|\lambda\_2|, |\lambda\_n|) < 1$ et $C$ est une constante qui dépend du graphe&nbsp;;
-- si le graphe est **biparti**, alors $\lambda\_n = -1$&nbsp;: le marcheur alterne entre les deux groupes de sommets, et $\mu\_k$ n'a pas de limite (sauf si $\mu\_0$ place exactement la moitié de la masse dans chacun des deux groupes).
+Les valeurs propres de $P$ sont réelles, et $1 = \lambda\_1 \geq \lambda\_2 \geq \dots \geq \lambda\_n \geq -1$. Le graphe est connexe si et seulement si $\lambda\_2 < 1$, et un graphe connexe est biparti si et seulement si $\lambda\_n = -1$. Pour un graphe connexe non biparti, la distance entre $\mu\_k$ et $\pi$ est majorée par $C\\,\lambda\_\*^{\\,k}$, où $\lambda\_\* = \max(|\lambda\_2|, |\lambda\_n|) < 1$ et $C$ est une constante qui dépend du graphe.
 
 </div>
 
@@ -772,7 +770,7 @@ La matrice $S = D^{-1/2} M D^{-1/2}$ est symétrique réelle, donc diagonalisabl
 
 <p style="text-align:center">$\displaystyle P^k = \sum_{i=1}^{n} \lambda_i^{\,k}\; D^{-1/2} v_i v_i^{\top} D^{1/2}.$</p>
 
-Pour $\lambda\_1 = 1$, on vérifie que $v\_1 = D^{1/2}\mathbf{1} / \sqrt{2|A|}$ convient, et le terme correspondant est la matrice dont toutes les lignes valent $\pi$. Les autres termes sont multipliés par $\lambda\_i^k$&nbsp;: ils s'éteignent comme $\lambda\_\*^k$ si $|\lambda\_i| < 1$ pour tout $i \ge 2$. La connexité équivaut à $\lambda\_2 < 1$, et pour un graphe connexe on a $\lambda\_n = -1$ si et seulement si le graphe est biparti&nbsp;: un vecteur propre pour $-1$ vaut $+1$ sur un groupe de sommets et $-1$ sur l'autre. $\square$
+Pour $\lambda\_1 = 1$, on vérifie que $v\_1 = D^{1/2}\mathbf{1} / \sqrt{2|A|}$ convient, et le terme correspondant est la matrice dont toutes les lignes valent $\pi$. Les autres termes sont multipliés par $\lambda\_i^k$&nbsp;: ils s'éteignent comme $\lambda\_\*^k$ si $|\lambda\_i| < 1$ pour tout $i \ge 2$. Un vecteur propre pour $\lambda\_n = -1$ vaut $+1$ sur un groupe de sommets et $-1$ sur l'autre, d'où le lien avec les graphes bipartis. $\square$
 
 </div>
 
@@ -849,80 +847,16 @@ Trois observations à faire avec l'animation. Sur le **cycle à six sommets** (b
 <summary class="encadre-titre">Le laplacien&nbsp;: la chaleur sur un graphe</summary>
 <p>À la matrice d'adjacence s'ajoute une autre matrice naturelle, le <b>laplacien</b> $L = D - M$. Pour un vecteur $x$ (une valeur $x_s$ attachée à chaque sommet, par exemple une température), $x^{\top} L\, x = \sum_{\{s,t\} \in A} (x_s - x_t)^2$&nbsp;: c'est la somme des carrés des écarts le long des arêtes. Elle ne s'annule que si $x$ est constant sur chaque composante connexe, de sorte que la multiplicité de la valeur propre $0$ de $L$ est le <b>nombre de composantes connexes</b> du graphe.</p>
 <p>L'équation $\dot{x} = -L x$ est l'équation de la chaleur sur le graphe&nbsp;: chaque sommet se réchauffe ou se refroidit selon l'écart avec ses voisins, et les températures s'égalisent. C'est la version discrète de $\partial_t u = \Delta u$, d'où le nom de laplacien. La marche aléatoire en est l'incarnation probabiliste&nbsp;: $I - P = D^{-1} L$.</p>
-<p>Enfin, le théorème de Kirchhoff (ou «&nbsp;théorème de l'arbre couvrant matriciel&nbsp;») affirme que le nombre d'arbres couvrants d'un graphe est le déterminant de $L$ privée d'une ligne et de la colonne de même indice. Pour $K_4$, ce déterminant vaut $16$, ce que l'on retrouve ci-dessous avec la formule de Cayley.</p>
+<p>Enfin, le théorème de Kirchhoff (ou «&nbsp;théorème de l'arbre couvrant matriciel&nbsp;») affirme que le nombre d'arbres couvrants d'un graphe est le déterminant de $L$ privée d'une ligne et de la colonne de même indice. Pour $K_4$, ce déterminant vaut $16$, ce que l'on retrouve plus bas avec la formule de Cayley.</p>
 </details>
 
 ### PageRank : un graphe orienté
 
-Le web est un graphe orienté gigantesque&nbsp;: les pages en sont les sommets, et un lien de la page $i$ vers la page $j$ est un arc. Comment classer les pages par importance&nbsp;? Sergey Brin et Larry Page proposent en 1998 une idée de marche aléatoire&nbsp;: un internaute suit au hasard les liens d'une page à l'autre, et l'importance d'une page est la proportion du temps qu'il y passe, c'est-à-dire sa probabilité stationnaire.
-
-Il y a deux obstacles. Une page sans lien sortant bloque l'internaute, et un groupe de pages qui ne se renvoient qu'entre elles le piège. Brin et Page les contournent ainsi&nbsp;: avec probabilité $d$ (en pratique $0{,}85$), l'internaute suit un lien au hasard&nbsp;; avec probabilité $1 - d$, il s'ennuie et saute vers une page quelconque, tirée uniformément parmi les $n$ pages. Si $P$ est la matrice de transition du web (une page sans lien sortant est reliée à toutes les pages), la **matrice de Google** est
+Le web est un graphe orienté gigantesque, dont les pages sont les sommets et les liens les arcs. Le classement des pages par PageRank est la loi stationnaire d'une marche aléatoire sur ce graphe, décrite dans l'encadré [PageRank](/maths/proba/markov/#pagerank) de la page Markov, avec une animation. Le seul ingrédient qui manque à ce que l'on vient de voir est la matrice. Si $P$ est la matrice de transition du web (une page sans lien sortant est reliée à toutes les pages), avec probabilité $d$ l'internaute suit un lien au hasard, avec probabilité $1 - d$ il saute vers une page tirée uniformément parmi les $n$ pages, et la **matrice de Google** est
 
 <p style="text-align:center">$\displaystyle G = d\,P + \frac{1 - d}{n}\,\mathbf{1}\mathbf{1}^{\top}.$</p>
 
-Tous ses coefficients sont strictement positifs&nbsp;: d'après le théorème de Perron-Frobenius, $G$ admet une unique loi stationnaire $\pi$, vers laquelle la loi de l'internaute converge à vitesse au moins $d^k$, quelle que soit sa page de départ. Ce vecteur $\pi$ est le **PageRank**. Il se calcule en itérant la multiplication par $G$, une cinquantaine de fois suffisent&nbsp;: $0{,}85^{50} \approx 3 \times 10^{-4}$.
-
-Dans l'animation suivante, cliquer sur deux pages permet d'ajouter ou de supprimer un lien. Les pages D et E se renvoient l'une à l'autre sans jamais ressortir&nbsp;: sans téléportation ($d = 1$), elles absorbent tout le PageRank.
-
-<div class="fig">
-<div class="fig-titre">PageRank sur un petit web</div>
-<svg id="pr-svg" viewBox="0 0 320 250" role="img" aria-label="Un petit web de six pages reliées par des liens orientés ; la taille de chaque page est proportionnelle à son PageRank" style="max-width:380px;touch-action:manipulation;"></svg>
-<p class="fig-ctl"><label for="pr-d">Probabilité de suivre un lien $d$ = <span id="pr-dv" class="badge"></span></label><input type="range" id="pr-d" min="0" max="1" step="0.05" value="0.85"></p>
-<p class="fig-ctl"><button type="button" id="pr-r">Remettre le web initial</button></p>
-<p class="fig-val" id="pr-val"></p>
-<p class="fig-val note">Cliquer sur une page puis sur une autre pour ajouter ou supprimer un lien de la première vers la seconde.</p>
-</div>
-<script>
-(function () {
-  var svg = document.getElementById('pr-svg'), val = document.getElementById('pr-val'), sd = document.getElementById('pr-d'), dv = document.getElementById('pr-dv');
-  var n = 6, W = 320, H = 250, xy = GR.cercle(n, 0.36, 0.5, 0.5), NOM = 'ABCDEF', L, sel = null, BLEU = '#004D80', MAG = '#970E53', rang = [];
-  var INIT = [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 3], [5, 0], [5, 2]];
-  function init() { var i, j; L = []; for (i = 0; i < n; i++) { L.push([]); for (j = 0; j < n; j++) { L[i].push(0); } } INIT.forEach(function (e) { L[e[0]][e[1]] = 1; }); sel = null; calculer(); }
-  function calculer() {
-    var d = parseFloat(sd.value), p = [], i, j, it, nv, sortie = L.map(function (r) { return r.reduce(function (a, b) { return a + b; }, 0); }), prec;
-    for (i = 0; i < n; i++) { p.push(1 / n); }
-    for (it = 0; it < 300; it++) {
-      prec = p; nv = []; var vide = 0;
-      for (i = 0; i < n; i++) { if (sortie[i] === 0) { vide += prec[i]; } }
-      for (j = 0; j < n; j++) { var s = vide / n; for (i = 0; i < n; i++) { if (L[i][j]) { s += prec[i] / sortie[i]; } } nv.push(d * s + (1 - d) / n); }
-      p = nv;
-    }
-    var q = []; for (i = 0; i < n; i++) { q.push((p[i] + prec[i]) / 2); }
-    rang = q; dessiner(); legende();
-  }
-  function legende() {
-    var ordre = rang.map(function (v, i) { return i; }).sort(function (a, b) { return rang[b] - rang[a]; });
-    dv.textContent = GR.fr(parseFloat(sd.value), 2);
-    val.innerHTML = 'Classement&nbsp;: ' + ordre.map(function (i) { return '<b>' + NOM[i] + '</b> ' + GR.fr(100 * rang[i], 1) + '&nbsp;%'; }).join(' &nbsp;>&nbsp; ');
-  }
-  function rayon(p) { return 9 + 30 * Math.sqrt(p); }
-  function dessiner() {
-    var h = '<defs><marker id="pr-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#64748B"/></marker></defs>', i, j;
-    for (i = 0; i < n; i++) {
-      for (j = 0; j < n; j++) {
-        if (!L[i][j]) { continue; }
-        var x1 = xy[i][0] * W, y1 = xy[i][1] * H, x2 = xy[j][0] * W, y2 = xy[j][1] * H, dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux, b = 14;
-        var r1 = rayon(rang[i]) + 2, r2 = rayon(rang[j]) + 5;
-        var ax = x1 + ux * r1 + nx * 4, ay = y1 + uy * r1 + ny * 4, bx = x2 - ux * r2 + nx * 4, by = y2 - uy * r2 + ny * 4, cx = (x1 + x2) / 2 + nx * b, cy = (y1 + y2) / 2 + ny * b;
-        h += '<path d="M' + ax.toFixed(1) + ',' + ay.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + bx.toFixed(1) + ',' + by.toFixed(1) + '" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#pr-fl)"/>';
-      }
-    }
-    for (i = 0; i < n; i++) {
-      var x = xy[i][0] * W, y = xy[i][1] * H, on = sel === i;
-      h += '<g data-v="' + i + '" style="cursor:pointer"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rayon(rang[i]).toFixed(1) + '" fill="' + (on ? MAG : BLEU) + '" fill-opacity="' + (on ? 1 : 0.82) + '" stroke="' + (on ? MAG : BLEU) + '" stroke-width="2"/><text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="bold" font-family="Georgia,serif" fill="#fff" pointer-events="none">' + NOM[i] + '</text></g>';
-    }
-    svg.innerHTML = h;
-  }
-  svg.addEventListener('click', function (e) {
-    var g = e.target.closest ? e.target.closest('g[data-v]') : null; if (!g) { sel = null; dessiner(); return; }
-    var v = parseInt(g.getAttribute('data-v'), 10);
-    if (sel === null) { sel = v; dessiner(); } else if (sel === v) { sel = null; dessiner(); } else { L[sel][v] = 1 - L[sel][v]; sel = null; calculer(); }
-  });
-  sd.addEventListener('input', calculer);
-  document.getElementById('pr-r').addEventListener('click', init);
-  init();
-})();
-</script>
+Tous ses coefficients sont strictement positifs&nbsp;: la chaîne est irréductible et apériodique, et le théorème de Perron-Frobenius assure une unique loi stationnaire $\pi$, le PageRank. La loi de l'internaute converge vers $\pi$ à vitesse au moins $d^k$, quelle que soit sa page de départ&nbsp;: avec $d = 0{,}85$, une cinquantaine de multiplications par $G$ suffisent ($0{,}85^{50} \approx 3 \times 10^{-4}$).
 
 ## Jeu de Nim
 

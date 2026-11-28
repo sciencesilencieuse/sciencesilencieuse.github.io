@@ -575,7 +575,7 @@ Pour la météo, c'est pareil avec trois états&nbsp;: les valeurs propres de $P
 </details>
 </div>
 
-<div class="encadre">
+<div class="encadre" id="pagerank">
 <div class="encadre-titre">PageRank&nbsp;: la loi stationnaire qui a fait la fortune de Google</div>
 <p>En 1998, Sergey Brin et Larry Page cherchent à classer les pages du web. Leur idée&nbsp;: imaginer un internaute qui clique au hasard sur l'un des liens de la page où il se trouve, et qui, de temps en temps (15&nbsp;% du temps), saute sur une page quelconque. C'est une chaîne de Markov dont les états sont les pages. Le score d'une page, son <b>PageRank</b>, est la proportion du temps que l'internaute y passe à long terme&nbsp;: sa loi stationnaire.</p>
 <div class="svg-container">
@@ -606,6 +606,7 @@ Pour la météo, c'est pareil avec trois états&nbsp;: les valeurs propres de $P
 </div>
 <p class="legende">Six pages et leurs liens&nbsp;; la taille de chaque disque est proportionnelle à son PageRank. Une page est importante si des pages importantes pointent vers elle&nbsp;: la définition est circulaire, et c'est précisément l'équation $\pi=\pi P$ qui la rend cohérente.</p>
 <p>Le saut aléatoire n'est pas qu'un détail&nbsp;: il rend la chaîne irréductible et apériodique, ce qui garantit l'existence, l'unicité et la convergence du classement, et il évite que l'internaute reste piégé dans un recoin du web sans liens sortants.</p>
+<p>Quand le graphe n'est pas orienté et que le marcheur choisit chacun de ses voisins avec la même probabilité, la loi stationnaire se lit sans calcul&nbsp;: elle est proportionnelle au nombre de voisins de chaque sommet. La page <a href="/maths/algebre/graphes/#graphes-matrices-et-chaînes-de-markov">Graphes</a> développe ce lien entre graphes, matrices et chaînes de Markov.</p>
 </div>
 
 <div class="encadre">
