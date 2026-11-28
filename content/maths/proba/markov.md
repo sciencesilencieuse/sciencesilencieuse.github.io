@@ -579,34 +579,83 @@ Pour la météo, c'est pareil avec trois états&nbsp;: les valeurs propres de $P
 <div class="encadre-titre">PageRank&nbsp;: la loi stationnaire qui a fait la fortune de Google</div>
 <p>En 1998, Sergey Brin et Larry Page cherchent à classer les pages du web. Leur idée&nbsp;: imaginer un internaute qui clique au hasard sur l'un des liens de la page où il se trouve, et qui, de temps en temps (15&nbsp;% du temps), saute sur une page quelconque. C'est une chaîne de Markov dont les états sont les pages. Le score d'une page, son <b>PageRank</b>, est la proportion du temps que l'internaute y passe à long terme&nbsp;: sa loi stationnaire.</p>
 <div class="svg-container">
-<svg viewBox="0 0 600 300" role="img" aria-label="Un petit web de six pages. Les flèches sont les liens. Le surfeur aléatoire suit un lien au hasard, et de temps en temps saute sur une page quelconque. La taille de chaque page est proportionnelle au temps qu'il y passe : c'est son PageRank." style="width:100%;max-width:600px;height:auto;">
-<defs><marker id="pra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#94a3b8"/></marker></defs>
-<path d="M102.3,120.1 Q96.0,152.5 102.3,185.1" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#pra)"/>
-<path d="M144.3,102.1 Q184.4,127.8 216.7,136.2" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#pra)"/>
-<path d="M144.2,215.1 Q195.9,200.2 224.4,180.9" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#pra)"/>
-<path d="M227.9,122.9 Q195.6,102.2 154.4,91.5" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#pra)"/>
-<path d="M317.4,133.9 Q351.6,122.4 376.9,103.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#pra)"/>
-<path d="M443.0,113.5 Q458.9,143.5 480.7,163.6" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#pra)"/>
-<path d="M471.8,205.6 Q441.0,209.1 410.1,224.7" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#pra)"/>
-<path d="M473.7,185.3 Q397.7,161.3 324.9,154.8" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#pra)"/>
-<path d="M386.7,208.7 Q408.5,161.3 413.2,123.8" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#pra)"/>
-<circle cx="110" cy="80" r="38.8" fill="#88acc4" stroke="#004D80" stroke-width="1.6"/>
-<text x="110.0" y="85.0" text-anchor="middle" font-size="13" fill="#334155" font-family="Georgia,'Times New Roman',serif" >13 %</text>
-<circle cx="110" cy="225" r="33.6" fill="#a6c1d3" stroke="#004D80" stroke-width="1.6"/>
-<text x="110.0" y="230.0" text-anchor="middle" font-size="13" fill="#334155" font-family="Georgia,'Times New Roman',serif" >8 %</text>
-<circle cx="270" cy="150" r="48.1" fill="#407aa0" stroke="#004D80" stroke-width="1.6"/>
-<text x="270.0" y="155.0" text-anchor="middle" font-size="13" fill="#fff" font-family="Georgia,'Times New Roman',serif" >24 %</text>
-<circle cx="420" cy="70" r="47.2" fill="#477fa4" stroke="#004D80" stroke-width="1.6"/>
-<text x="420.0" y="75.0" text-anchor="middle" font-size="13" fill="#fff" font-family="Georgia,'Times New Roman',serif" >23 %</text>
-<circle cx="520" cy="200" r="46.6" fill="#4d83a6" stroke="#004D80" stroke-width="1.6"/>
-<text x="520.0" y="205.0" text-anchor="middle" font-size="13" fill="#fff" font-family="Georgia,'Times New Roman',serif" >22 %</text>
-<circle cx="370" cy="245" r="37.9" fill="#8db0c6" stroke="#004D80" stroke-width="1.6"/>
-<text x="370.0" y="250.0" text-anchor="middle" font-size="13" fill="#334155" font-family="Georgia,'Times New Roman',serif" >12 %</text>
-</svg>
+<svg id="pr-svg" viewBox="0 0 600 300" role="img" aria-label="Un petit web de six pages reliées par des liens orientés. Chaque disque est proportionnel au PageRank de la page ; un internaute aléatoire parcourt le web et le cercle en pointillés de chaque page indique la proportion du temps qu'il y a passé. On peut ajouter ou supprimer des liens en cliquant sur deux pages." style="width:100%;max-width:600px;height:auto;touch-action:manipulation;"></svg>
 </div>
-<p class="legende">Six pages et leurs liens&nbsp;; la taille de chaque disque est proportionnelle à son PageRank. Une page est importante si des pages importantes pointent vers elle&nbsp;: la définition est circulaire, et c'est précisément l'équation $\pi=\pi P$ qui la rend cohérente.</p>
+<div class="fig-commandes"><label for="pr-q">Probabilité de saut aléatoire&nbsp;: <b id="pr-qv"></b></label> <input type="range" id="pr-q" min="0" max="100" step="5" value="15"></div>
+<div class="fig-commandes"><button type="button" id="pr-go">▶ Lancer un internaute</button> <button type="button" id="pr-fast">Accélérer ×50</button> <button type="button" id="pr-reset">Remettre à zéro</button> <button type="button" id="pr-web">Web initial</button></div>
+<p class="legende" id="pr-leg"></p>
+<p class="legende" style="margin-top:0.2em">Disques&nbsp;: PageRank, c'est-à-dire la loi stationnaire (calculée en itérant $\mu\mapsto\mu G$). Cercles en pointillés&nbsp;: proportion du temps passé par l'internaute, qui se cale sur les disques. Cliquer sur une page puis sur une autre ajoute ou supprime le lien de la première vers la seconde&nbsp;&nbsp;; à $q=0$, si l'on supprime le lien de E vers C, les pages D, E et F se renvoient les unes aux autres sans issue et absorbent tout le PageRank.</p>
+<script>
+(function () {
+  var svg = document.getElementById('pr-svg'), leg = document.getElementById('pr-leg'), sq = document.getElementById('pr-q'), qv = document.getElementById('pr-qv'), bGo = document.getElementById('pr-go'), bFast = document.getElementById('pr-fast');
+  var n = 6, NOM = 'ABCDEF', XY = [[110, 80], [110, 225], [270, 150], [420, 70], [520, 200], [370, 245]], BLEU = '#004D80', MAG = '#970E53';
+  var INIT = [[0, 1], [0, 2], [1, 2], [2, 0], [2, 3], [3, 4], [4, 5], [4, 2], [5, 3]];
+  var L, sel = null, pr = [], cnt = [], tot = 0, cur = 0, timer = null, fast = false;
+  function initWeb() { var i, j; L = []; for (i = 0; i < n; i++) { L.push([]); for (j = 0; j < n; j++) { L[i].push(0); } } INIT.forEach(function (e) { L[e[0]][e[1]] = 1; }); sel = null; zero(); }
+  function zero() { cnt = []; for (var i = 0; i < n; i++) { cnt.push(0); } tot = 0; cur = 0; calcul(); }
+  function sortants(i) { var s = 0, j; for (j = 0; j < n; j++) { s += L[i][j]; } return s; }
+  function calcul() {
+    var q = parseFloat(sq.value) / 100, p = [], i, j, it, nv, vide, s;
+    for (i = 0; i < n; i++) { p.push(1 / n); }
+    for (it = 0; it < 300; it++) {
+      vide = 0; for (i = 0; i < n; i++) { if (sortants(i) === 0) { vide += p[i]; } }
+      nv = []; for (j = 0; j < n; j++) { s = vide / n; for (i = 0; i < n; i++) { if (L[i][j]) { s += p[i] / sortants(i); } } nv.push((1 - q) * s + q / n); }
+      p = nv;
+    }
+    pr = p; qv.textContent = Math.round(100 * q) + ' %'; dessiner();
+  }
+  function rayon(p) { return 18 + 60 * Math.sqrt(p); }
+  function dessiner() {
+    var h = '<defs><marker id="prf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#94a3b8"/></marker></defs>', i, j;
+    for (i = 0; i < n; i++) { for (j = 0; j < n; j++) {
+      if (!L[i][j]) { continue; }
+      var x1 = XY[i][0], y1 = XY[i][1], x2 = XY[j][0], y2 = XY[j][1], dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+      var r1 = rayon(pr[i]) + 2, r2 = rayon(pr[j]) + 6, off = 7;
+      var ax = x1 + ux * r1 + nx * off, ay = y1 + uy * r1 + ny * off, bx = x2 - ux * r2 + nx * off, by = y2 - uy * r2 + ny * off, cx = (x1 + x2) / 2 + nx * 22, cy = (y1 + y2) / 2 + ny * 22;
+      h += '<path d="M' + ax.toFixed(1) + ',' + ay.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + bx.toFixed(1) + ',' + by.toFixed(1) + '" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#prf)"/>';
+    } }
+    for (i = 0; i < n; i++) {
+      var x = XY[i][0], y = XY[i][1], on = sel === i, r = rayon(pr[i]), op = 0.35 + 2 * pr[i];
+      h += '<g data-v="' + i + '" style="cursor:pointer"><circle cx="' + x + '" cy="' + y + '" r="' + r.toFixed(1) + '" fill="' + BLEU + '" fill-opacity="' + Math.min(0.95, op).toFixed(2) + '" stroke="' + (on ? MAG : BLEU) + '" stroke-width="' + (on ? 3.5 : 1.6) + '"/>';
+      if (tot > 0) { h += '<circle cx="' + x + '" cy="' + y + '" r="' + rayon(cnt[i] / tot).toFixed(1) + '" fill="none" stroke="' + MAG + '" stroke-width="2" stroke-dasharray="5 4"/>'; }
+      h += '<text x="' + x + '" y="' + (y - 2) + '" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="Georgia,\'Times New Roman\',serif" pointer-events="none">' + NOM[i] + '</text><text x="' + x + '" y="' + (y + 15) + '" text-anchor="middle" font-size="12.5" fill="#fff" font-family="Georgia,\'Times New Roman\',serif" pointer-events="none">' + Math.round(100 * pr[i]) + ' %</text></g>';
+    }
+    if (tot > 0 || timer) { h += '<circle cx="' + XY[cur][0] + '" cy="' + (XY[cur][1] - rayon(pr[cur]) - 6) + '" r="8" fill="' + MAG + '" stroke="#fff" stroke-width="2"/>'; }
+    svg.innerHTML = h;
+    var ordre = pr.map(function (v, i) { return i; }).sort(function (a, b) { return pr[b] - pr[a]; });
+    leg.innerHTML = 'Classement : ' + ordre.map(function (i) { return '<b>' + NOM[i] + '</b> ' + Math.round(100 * pr[i]) + ' %'; }).join(' > ') + (tot > 0 ? ' · internaute : ' + tot + ' pas' : '');
+  }
+  function pas() {
+    var q = parseFloat(sq.value) / 100, o = sortants(cur), c = [], j;
+    if (o === 0 || Math.random() < q) { cur = Math.floor(Math.random() * n); }
+    else { for (j = 0; j < n; j++) { if (L[cur][j]) { c.push(j); } } cur = c[Math.floor(Math.random() * c.length)]; }
+    cnt[cur]++; tot++;
+  }
+  function tic() { var k = fast ? 50 : 1, i; for (i = 0; i < k; i++) { pas(); } dessiner(); }
+  function marche() { if (timer) { clearInterval(timer); timer = null; bGo.textContent = '▶ Lancer un internaute'; dessiner(); return; } timer = setInterval(tic, fast ? 60 : 260); bGo.textContent = '❚❚ Pause'; tic(); }
+  function relancer() { if (timer) { clearInterval(timer); timer = setInterval(tic, fast ? 60 : 260); } }
+  svg.addEventListener('click', function (e) {
+    var g = e.target.closest ? e.target.closest('g[data-v]') : null; if (!g) { sel = null; dessiner(); return; }
+    var v = parseInt(g.getAttribute('data-v'), 10);
+    if (sel === null) { sel = v; dessiner(); } else if (sel === v) { sel = null; dessiner(); } else { L[sel][v] = 1 - L[sel][v]; sel = null; zero(); }
+  });
+  sq.addEventListener('input', zero);
+  bGo.addEventListener('click', marche);
+  bFast.addEventListener('click', function () { fast = !fast; bFast.textContent = fast ? 'Vitesse normale' : 'Accélérer ×50'; relancer(); });
+  document.getElementById('pr-reset').addEventListener('click', zero);
+  document.getElementById('pr-web').addEventListener('click', initWeb);
+  initWeb();
+})();
+</script>
 <p>Le saut aléatoire n'est pas qu'un détail&nbsp;: il rend la chaîne irréductible et apériodique, ce qui garantit l'existence, l'unicité et la convergence du classement, et il évite que l'internaute reste piégé dans un recoin du web sans liens sortants.</p>
-<p>Quand le graphe n'est pas orienté et que le marcheur choisit chacun de ses voisins avec la même probabilité, la loi stationnaire se lit sans calcul&nbsp;: elle est proportionnelle au nombre de voisins de chaque sommet. La page <a href="/maths/algebre/graphes/#graphes-matrices-et-chaînes-de-markov">Graphes</a> développe ce lien entre graphes, matrices et chaînes de Markov.</p>
+<p>Pour écrire la chaîne, notons $P$ la matrice qui suit un lien au hasard (une page sans lien sortant renvoie vers toutes les pages) et $q$ la probabilité de saut aléatoire ($0{,}15$ ici). L'internaute obéit à la <b>matrice de Google</b> $G=(1-q)\,P+\dfrac{q}{n}\,\mathbf 1\mathbf 1^{\mathsf T}$, où $\mathbf 1\mathbf 1^{\mathsf T}$ est la matrice dont tous les coefficients valent $1$. Tous les coefficients de $G$ sont strictement positifs, ce qui assure l'irréductibilité et l'apériodicité dont on vient de parler, donc la convergence. L'écart à la loi stationnaire est divisé par $1-q$ au moins à chaque pas&nbsp;: avec $q=0{,}15$, une cinquantaine de multiplications par $G$ suffisent, puisque $0{,}85^{50}\approx3\times10^{-4}$.</p>
+</div>
+
+<div class="encadre">
+<div class="encadre-titre">Marcher sur un graphe non orienté&nbsp;: la loi stationnaire se lit sur le dessin</div>
+<p>Quand les liens sont réciproques (un graphe non orienté, comme un réseau routier ou une molécule) et que le marcheur choisit chacun de ses $d(s)$ voisins avec la même probabilité $1/d(s)$, la matrice de transition est $P=D^{-1}M$, où $M$ est la matrice d'adjacence (des $0$ et des $1$) et $D$ la matrice diagonale des degrés. Il n'y a plus de système à résoudre&nbsp;: la loi stationnaire est proportionnelle au nombre de voisins,</p>
+<p style="text-align:center;">$\pi(s)=\dfrac{d(s)}{2\,|A|},$</p>
+<p>où $|A|$ est le nombre d'arêtes. Pour s'en assurer, il suffit de vérifier l'équilibre détaillé&nbsp;: $\pi(s)\,P(s,t)=\dfrac{m_{st}}{2|A|}=\pi(t)\,P(t,s)$, puisque $M$ est symétrique. Un marcheur sur une étoile à cinq branches passe donc la moitié de son temps au centre, qui porte à lui seul la moitié des arêtes. Les valeurs propres de $P$, et donc la vitesse de convergence, se lisent elles aussi sur le graphe&nbsp;: la page <a href="/maths/algebre/graphes/#graphes-matrices-et-chaînes-de-markov">Graphes</a> explique comment, avec une animation qui fait marcher une foule de marcheurs sur plusieurs graphes (un graphe biparti y donne une chaîne périodique, un goulot d'étranglement une convergence lente).</p>
 </div>
 
 <div class="encadre">
