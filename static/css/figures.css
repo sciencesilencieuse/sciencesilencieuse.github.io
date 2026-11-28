@@ -62,3 +62,13 @@
 {
     width: 100%;
 }
+
+/* Tous les cadres (définitions, théorèmes, encadrés, exercices, animations) occupent la largeur de la page */
+.bloc, .encadre, .exercice, .fig
+{
+    max-width: none !important;
+}
+.fig .rel
+{
+    max-width: none;
+}

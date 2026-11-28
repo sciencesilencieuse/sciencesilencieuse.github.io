@@ -580,6 +580,10 @@ table.dico
         color: #004D80;
     }
 }
+.anim
+{
+    max-width: none;
+}
 </style>
 
 <script>

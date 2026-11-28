@@ -228,6 +228,10 @@ details.encadre[open] > summary.encadre-titre::before
 {
     content: "\25BE\00A0" !important;
 }
+.anim
+{
+    max-width: none;
+}
 </style>
 
 # Un peu de théorie des jeux

@@ -912,7 +912,7 @@ window.FFTJS = (function () {
     if (zr) { return (im < 0 ? '−' : '') + i + 'i'; }
     return r.replace('-', '−') + (im < 0 ? ' − ' : ' + ') + i + 'i';
   }
-  function largeur(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 700))); }
+  function largeur(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
   return { larg: largeur, fft: fft, naif: naif, rapide: rapide, rev: inverseBits, nb: nb, cx: cx };
 })();
 (function () {
