@@ -894,7 +894,7 @@ est une fonction **affine** de $(x, y)$&nbsp;: les compositions pour lesquelles 
       o += '<text x="' + (X0 - 5) + '" y="' + (py(v) + 3.5) + '" text-anchor="end" font-size="10" fill="#64748B">' + Math.round(v * 100) + ' %</text>';
     });
     o += '<text x="' + (X0 + S / 2) + '" y="' + (Y0 + S + 30) + '" text-anchor="middle" font-size="10.5" fill="#334155">part de « ' + cur.s[1] + ' » parmi ' + cur.gp[0] + '</text>';
-    o += '<text transform="translate(10 ' + (Y0 + S / 2) + ') rotate(-90)" text-anchor="middle" font-size="10.5" fill="#334155">part de « ' + cur.s[1] + ' » parmi ' + cur.gp[1] + '</text>';
+    o += '<text transform="translate(10 ' + (Y0 + S / 2) + ') rotate(-90)" text-anchor="middle" font-size="' + (S < 230 ? 9.5 : 10.5) + '" fill="#334155">« ' + cur.s[1] + ' » parmi ' + cur.gp[1] + '</text>';
     o += '<line x1="' + px(x) + '" y1="' + py(y) + '" x2="' + px(x) + '" y2="' + (Y0 + S) + '" stroke="' + ROSE + '" stroke-dasharray="2 3" opacity="0.6"/><line x1="' + px(x) + '" y1="' + py(y) + '" x2="' + X0 + '" y2="' + py(y) + '" stroke="' + ROSE + '" stroke-dasharray="2 3" opacity="0.6"/>';
     o += '<circle cx="' + px(x) + '" cy="' + py(y) + '" r="7.5" fill="' + ROSE + '" stroke="#fff" stroke-width="2"/>';
     map.innerHTML = o;

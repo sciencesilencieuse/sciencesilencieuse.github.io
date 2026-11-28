@@ -45,3 +45,25 @@
 })();
 </script>
 {{ end }}
+<script>
+/* Curseurs consécutifs d'une figure : regroupés dans une grille à plusieurs colonnes */
+(function () {
+  function curseur(e) { return e.tagName === 'P' && e.classList.contains('fig-ctl') && e.querySelector('input[type="range"]'); }
+  document.querySelectorAll('.fig').forEach(function (f) {
+    var fils = Array.prototype.slice.call(f.children), i = 0, j, k;
+    while (i < fils.length) {
+      if (curseur(fils[i])) {
+        j = i;
+        while (j < fils.length && curseur(fils[j])) { j++; }
+        if (j - i >= 2) {
+          var g = document.createElement('div');
+          g.className = 'ctl-grid';
+          f.insertBefore(g, fils[i]);
+          for (k = i; k < j; k++) { g.appendChild(fils[k]); }
+        }
+        i = j;
+      } else { i++; }
+    }
+  });
+})();
+</script>

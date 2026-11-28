@@ -27,3 +27,38 @@
     flex: 1 1 19rem;
     min-width: 0;
 }
+/* Curseurs : largeur adaptée, et répartition en colonnes quand il y en a plusieurs */
+.fig .fig-ctl input[type="range"]
+{
+    width: min(100%, 30em);
+}
+.fig .ctl-grid
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.2em 1.4em;
+    margin: 0.4em 0;
+}
+.fig .ctl-grid > .fig-ctl
+{
+    margin: 0.2em 0;
+    min-width: 0;
+}
+.fig .ctl-grid .fig-ctl input[type="range"]
+{
+    width: 100%;
+}
+.fig .ctl-grid > .fig-ctl:last-child:nth-child(odd)
+{
+    grid-column: 1 / -1;
+}
+/* Cadres de texte sous les graphes : toute la largeur du cadre */
+.fig .fig-val
+{
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.fig .s1-tbl
+{
+    width: 100%;
+}
