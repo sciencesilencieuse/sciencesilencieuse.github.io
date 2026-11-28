@@ -38,6 +38,7 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 <div class="carte-texte">Des systèmes d'équations aux matrices de rotation, l'outil de base de la physique quantique&nbsp;; rang, noyau et syndrome illustrés par les codes correcteurs.</div>
 <div class="theme-subgroup">
 <div class="link-list">
+  <a href="./lineaire/#moindres-carrés" class="math-btn">Moindres carrés</a>
   <a href="./lineaire/#codes-correcteurs" class="math-btn">Codes correcteurs</a>
   <a href="./lineaire/#un-code-est-un-sous-espace-la-matrice-génératrice" class="math-btn">Matrice génératrice</a>
   <a href="./lineaire/#les-équations-de-contrôle-matrice-de-parité-et-noyau" class="math-btn">Noyau et pivot de Gauss</a>

@@ -522,6 +522,14 @@ details.solution > summary
 .c.dim { opacity: 0.28; }
 .c.mini { width: 13px; height: 13px; border-radius: 4px; vertical-align: middle; }
 .c.mini2 { width: 20px; height: 20px; border-radius: 5px; }
+.la-sw
+{
+    display: inline-block;
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+    vertical-align: middle;
+}
 .la-lg
 {
     display: flex;
@@ -733,12 +741,6 @@ table.dico
 
 L'algèbre linéaire est un outil fondamental pour la physique et en particulier pour la **physique quantique** dont c'est la base même.
 
-<details class="encadre">
-<summary class="encadre-titre">Gauss et la planète perdue</summary>
-<p>Dans la nuit du 1<sup>er</sup> janvier 1801, l'astronome Giuseppe Piazzi découvre un astre qu'il observe pendant six semaines avant que le Soleil ne l'éblouisse&nbsp;: Cérès, le premier astéroïde connu. On ne sait plus où regarder quand il réapparaîtra. À partir des positions relevées par Piazzi, peu nombreuses et imprécises, Carl Friedrich Gauss, 23 ans, calcule l'orbite&nbsp;; Franz von Zach retrouve Cérès en décembre 1801, à l'endroit annoncé.</p>
-<p>La méthode, les <b>moindres carrés</b>, que Gauss publiera en 1809, traite un système qui a plus d'équations que d'inconnues et n'a donc en général pas de solution exacte&nbsp;: on cherche l'$x$ qui rend l'erreur $\|Ax - b\|$ la plus petite possible, c'est-à-dire la solution du système $A^{\top}A\,x = A^{\top}b$. C'est aujourd'hui la méthode de base de tout ajustement de données.</p>
-</details>
-
 {{< youtube-plus id="zvwruVJF2qo" ratio="16x9" width="800px" rounded=true shadow=true >}}
 
 {{< youtube-plus id="7INXFkU3dWE" ratio="16x9" width="800px" rounded=true shadow=true >}}
@@ -754,6 +756,216 @@ L'algèbre linéaire est un outil fondamental pour la physique et en particulier
 {{< youtube-plus id="xuXbbEMke1M" ratio="16x9" width="800px" rounded=true shadow=true >}}
 
 {{< youtube-plus id="7NPVmh4ukNk" ratio="16x9" width="800px" rounded=true shadow=true >}}
+
+## Moindres carrés
+
+Un système de $m$ équations à $n$ inconnues avec $m > n$ n'a, en général, aucune solution. C'est pourtant la situation la plus courante en sciences&nbsp;: pour déterminer les deux paramètres d'une droite, on ne se contente pas de deux mesures, on en fait vingt, et elles ne sont jamais exactement alignées. Il faut alors renoncer à résoudre exactement le système, et chercher la «&nbsp;meilleure&nbsp;» solution approchée.
+
+### Un système sans solution
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">Système surdéterminé et résidu</div>
+
+Soit $A \in \mathcal{M}\_{m,n}(\mathbb{R})$ et $b \in \mathbb{R}^m$, avec $m > n$. Le système $Ax = b$ a une solution si et seulement si $b$ est combinaison linéaire des colonnes de $A$, c'est-à-dire si $b \in \operatorname{Im}(A)$. Sinon, on appelle **résidu** du vecteur $x$ le vecteur $r(x) = b - Ax$, et l'on cherche l'$x$ qui rend sa longueur la plus petite possible, c'est-à-dire qui minimise la somme des carrés $\\|b - Ax\\|^2 = \sum\_{i=1}^m (b\_i - (Ax)\_i)^2$.
+
+</div>
+
+Par exemple, pour ajuster une droite $y = x\_1 + x\_2 t$ à $m$ points $(t\_i, y\_i)$, on écrit une équation par point&nbsp;: $x\_1 + x\_2 t\_i = y\_i$. La matrice $A$ a deux colonnes, le vecteur $(1, \dots, 1)^{\top}$ et le vecteur des $t\_i$&nbsp;; le vecteur $b$ est celui des $y\_i$. Le système a une solution seulement si les points sont alignés. Ici, $\operatorname{Im}(A)$ est un plan de $\mathbb{R}^m$ (de dimension $2$) et $b$ est un vecteur de $\mathbb{R}^m$ qui n'y est pas.
+
+### La solution est une projection orthogonale
+
+L'image $\operatorname{Im}(A)$ est un sous-espace, formé de tous les vecteurs que le modèle sait produire. Le vecteur de ce sous-espace le plus proche de $b$ est **la projection orthogonale** de $b$ sur $\operatorname{Im}(A)$&nbsp;: le résidu qui en résulte est perpendiculaire à tout le sous-espace.
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Équations normales</div>
+
+Un vecteur $x$ minimise $\\|b - Ax\\|$ si et seulement si le résidu $b - Ax$ est orthogonal à toutes les colonnes de $A$, c'est-à-dire si
+
+<p style="text-align:center">$A^{\top}A\,x = A^{\top}b.$</p>
+
+Si les colonnes de $A$ sont indépendantes (si $A$ est de rang $n$), la matrice $A^{\top}A$ est inversible, la solution est unique, $x = (A^{\top}A)^{-1}A^{\top}b$, et $Ax$ est la projection orthogonale de $b$ sur $\operatorname{Im}(A)$.
+
+</div>
+
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Démonstration</div>
+
+Soit $p$ le point de $\operatorname{Im}(A)$ tel que $b - p$ soit orthogonal à $\operatorname{Im}(A)$ (il existe, car $\mathbb{R}^m$ est somme directe de $\operatorname{Im}(A)$ et de son orthogonal). Pour tout $y \in \operatorname{Im}(A)$, le théorème de Pythagore donne $\\|b - y\\|^2 = \\|b - p\\|^2 + \\|p - y\\|^2 \geq \\|b - p\\|^2$, avec égalité si et seulement si $y = p$&nbsp;: $p$ est l'unique point de $\operatorname{Im}(A)$ le plus proche de $b$. Écrire $p = Ax$ et dire que $b - Ax$ est orthogonal aux colonnes de $A$, c'est écrire $A^{\top}(b - Ax) = 0$, soit $A^{\top}Ax = A^{\top}b$.
+
+Il reste à voir que $A^{\top}A$ est inversible quand $A$ est de rang $n$. Si $A^{\top}Ax = 0$, alors $x^{\top}A^{\top}Ax = \\|Ax\\|^2 = 0$, donc $Ax = 0$, et $x = 0$ puisque les colonnes de $A$ sont indépendantes. Le noyau de $A^{\top}A$ est réduit à $0$&nbsp;: la matrice carrée $A^{\top}A$ est inversible. $\square$
+
+</div>
+
+On retrouve plusieurs notions de l'algèbre linéaire. Le résidu appartient à $\ker(A^{\top}) = \operatorname{Im}(A)^{\perp}$, l'orthogonal de l'image. L'hypothèse de rang est ce qui garantit l'unicité&nbsp;: si les colonnes de $A$ sont dépendantes, plusieurs $x$ donnent la même projection. Dans la figure suivante, la colonne $a$ engendre une droite (le «&nbsp;modèle&nbsp;»), le vecteur $b$ n'y appartient pas, et sa projection sur la droite est la meilleure approximation possible&nbsp;; les deux points sont déplaçables.
+
+<div class="fig la">
+<div class="fig-titre">La meilleure approximation est une projection orthogonale</div>
+<svg id="pj-svg" viewBox="0 0 360 250" role="img" aria-label="Un vecteur b, la droite engendrée par un vecteur a, et la projection orthogonale de b sur cette droite" style="max-width:420px;touch-action:none;"></svg>
+<p class="fig-val" id="pj-val"></p>
+<p class="fig-val note">Déplacer les extrémités de <i>a</i> (bleu) et de <i>b</i> (orange).</p>
+</div>
+<script>
+(function () {
+  var svg = document.getElementById('pj-svg'), val = document.getElementById('pj-val'), OX = 70, OY = 205, S = 45, BLEU = '#004D80', OR = '#C2770B', MAG = '#970E53';
+  var a = [4.3, 1.5], b = [2.2, 3.3], drag = null;
+  function fr(x, d) { if (Math.abs(x) < 0.5 * Math.pow(10, -d)) { x = 0; } return x.toFixed(d).replace('.', ',').replace('-', '−'); }
+  function q(p) { return [OX + p[0] * S, OY - p[1] * S]; }
+  function fleche(p, col) { var e = q(p), dx = e[0] - OX, dy = e[1] - OY, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, tx = e[0] - ux * 9, ty = e[1] - uy * 9; return '<line x1="' + OX + '" y1="' + OY + '" x2="' + tx.toFixed(1) + '" y2="' + ty.toFixed(1) + '" stroke="' + col + '" stroke-width="2.4"/><polygon points="' + e[0].toFixed(1) + ',' + e[1].toFixed(1) + ' ' + (tx - uy * 4.5).toFixed(1) + ',' + (ty + ux * 4.5).toFixed(1) + ' ' + (tx + uy * 4.5).toFixed(1) + ',' + (ty - ux * 4.5).toFixed(1) + '" fill="' + col + '"/>'; }
+  function dessiner() {
+    var aa = a[0] * a[0] + a[1] * a[1], x = (a[0] * b[0] + a[1] * b[1]) / aa, p = [x * a[0], x * a[1]], r = [b[0] - p[0], b[1] - p[1]], h = '', i;
+    for (i = -1; i <= 6; i++) { h += '<line x1="' + (OX + i * S) + '" y1="10" x2="' + (OX + i * S) + '" y2="240" stroke="' + (i === 0 ? '#94A3B8' : '#EEF2F7') + '"/>'; }
+    for (i = -1; i <= 4; i++) { h += '<line x1="10" y1="' + (OY - i * S) + '" x2="350" y2="' + (OY - i * S) + '" stroke="' + (i === 0 ? '#94A3B8' : '#EEF2F7') + '"/>'; }
+    var L = Math.hypot(a[0], a[1]), ux = a[0] / L, uy = a[1] / L, e1 = q([-8 * ux, -8 * uy]), e2 = q([8 * ux, 8 * uy]);
+    h += '<line x1="' + e1[0].toFixed(1) + '" y1="' + e1[1].toFixed(1) + '" x2="' + e2[0].toFixed(1) + '" y2="' + e2[1].toFixed(1) + '" stroke="' + BLEU + '" stroke-opacity="0.35" stroke-dasharray="6 4" stroke-width="2"/>';
+    var qb = q(b), qp = q(p);
+    h += '<line x1="' + qb[0].toFixed(1) + '" y1="' + qb[1].toFixed(1) + '" x2="' + qp[0].toFixed(1) + '" y2="' + qp[1].toFixed(1) + '" stroke="' + MAG + '" stroke-width="2" stroke-dasharray="4 3"/>';
+    var rl = Math.hypot(r[0], r[1]);
+    if (rl > 0.15) { var k = 9, vx = ux * k, vy = -uy * k, wx = (r[0] / rl) * k, wy = -(r[1] / rl) * k; h += '<polyline points="' + (qp[0] + vx) + ',' + (qp[1] + vy) + ' ' + (qp[0] + vx + wx) + ',' + (qp[1] + vy + wy) + ' ' + (qp[0] + wx) + ',' + (qp[1] + wy) + '" fill="none" stroke="' + MAG + '"/>'; }
+    h += fleche(p, MAG) + fleche(a, BLEU) + fleche(b, OR);
+    h += '<circle cx="' + qp[0].toFixed(1) + '" cy="' + qp[1].toFixed(1) + '" r="4.5" fill="' + MAG + '"/>';
+    h += '<g data-p="a" style="cursor:grab"><circle cx="' + q(a)[0].toFixed(1) + '" cy="' + q(a)[1].toFixed(1) + '" r="15" fill="#fff" fill-opacity="0.01"/><circle cx="' + q(a)[0].toFixed(1) + '" cy="' + q(a)[1].toFixed(1) + '" r="7" fill="' + BLEU + '" stroke="#fff" stroke-width="2"/></g>';
+    h += '<g data-p="b" style="cursor:grab"><circle cx="' + qb[0].toFixed(1) + '" cy="' + qb[1].toFixed(1) + '" r="15" fill="#fff" fill-opacity="0.01"/><circle cx="' + qb[0].toFixed(1) + '" cy="' + qb[1].toFixed(1) + '" r="7" fill="' + OR + '" stroke="#fff" stroke-width="2"/></g>';
+    function t(pt, s, col, dx, dy) { var z = q(pt); return '<text x="' + (z[0] + dx) + '" y="' + (z[1] + dy) + '" font-size="14" font-style="italic" font-family="Georgia,serif" fill="' + col + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + s + '</text>'; }
+    h += t(a, 'a', BLEU, 10, 18) + t(b, 'b', OR, 10, -10) + t(p, 'Ax', MAG, 8, 20) + t([(b[0] + p[0]) / 2, (b[1] + p[1]) / 2], 'résidu', '#64748B', 6, 4);
+    svg.innerHTML = h;
+    val.innerHTML = 'La droite est l\'image de <i>A</i> = (<i>a</i>) (une seule colonne). Équation normale&nbsp;: <i>a</i>ᵀ<i>a</i> <i>x</i> = <i>a</i>ᵀ<i>b</i>, donc <i>x</i> = ' + fr(x, 2) + '.<br>Longueur du résidu ‖<i>b</i> − <i>Ax</i>‖ = ' + fr(rl, 2) + ' &nbsp;·&nbsp; produit scalaire (<i>b</i> − <i>Ax</i>)·<i>a</i> = ' + fr(r[0] * a[0] + r[1] * a[1], 2);
+  }
+  function vers(e) { var m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var z = pt.matrixTransform(m), p = [(z.x - OX) / S, (OY - z.y) / S]; p[0] = Math.max(-1, Math.min(6, p[0])); p[1] = Math.max(-1, Math.min(4, p[1])); return p; }
+  svg.addEventListener('pointerdown', function (e) { var g = e.target.closest ? e.target.closest('g[data-p]') : null; if (!g) { return; } drag = g.getAttribute('data-p'); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  svg.addEventListener('pointermove', function (e) { if (!drag) { return; } var p = vers(e); if (drag === 'a') { if (Math.hypot(p[0], p[1]) > 0.4) { a = p; } } else { b = p; } dessiner(); });
+  function fin() { drag = null; } svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  dessiner();
+})();
+</script>
+
+### Ajuster une droite
+
+Pour la droite $y = x\_1 + x\_2 t$, les équations normales sont un système de deux équations à deux inconnues&nbsp;:
+
+<p style="text-align:center">$\begin{pmatrix} m & \sum t_i \\ \sum t_i & \sum t_i^2 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} \sum y_i \\ \sum t_i y_i \end{pmatrix},$</p>
+
+dont la solution s'écrit avec les moyennes $\bar{t}$ et $\bar{y}$&nbsp;:
+
+<p style="text-align:center">$x_2 = \dfrac{\sum (t_i - \bar{t})(y_i - \bar{y})}{\sum (t_i - \bar{t})^2}, \qquad x_1 = \bar{y} - x_2\,\bar{t}.$</p>
+
+La droite passe donc par le point moyen $(\bar{t}, \bar{y})$, et sa pente est le rapport de la covariance de $t$ et de $y$ à la variance de $t$. Dans le cas particulier le plus simple, où le modèle est une constante ($A$ est la colonne de $1$), les équations normales se réduisent à $m\\,x = \sum y\_i$&nbsp;: la valeur qui minimise la somme des carrés des écarts est la **moyenne arithmétique** (voir la page sur les [moyennes](../../stat/moyennes/)).
+
+Dans la figure suivante, on voit les carrés dont la somme des aires est minimisée. On peut déplacer les points, en ajouter, et chercher à la main une droite dont la somme soit plus petite que celle des moindres carrés&nbsp;: c'est impossible. On peut aussi essayer des courbes plus souples (une parabole, une cubique), qui s'obtiennent avec les mêmes équations normales en ajoutant des colonnes $t^2$, $t^3$ à la matrice $A$.
+
+<div class="fig la">
+<div class="fig-titre">Les moindres carrés</div>
+<svg id="ls-svg" viewBox="0 0 360 262" role="img" aria-label="Un nuage de points, la droite des moindres carrés, une droite réglable, et les carrés des écarts verticaux" style="max-width:420px;touch-action:none;"></svg>
+<p class="fig-ctl"><label for="ls-a">Votre droite&nbsp;: pente <span id="ls-av" class="badge"></span></label><input type="range" id="ls-a" min="-0.5" max="1.5" step="0.05" value="0.3"></p>
+<p class="fig-ctl"><label for="ls-b">ordonnée à l'origine <span id="ls-bv" class="badge"></span></label><input type="range" id="ls-b" min="-2" max="10" step="0.1" value="4"></p>
+<p class="fig-ctl"><label for="ls-d">Courbe des moindres carrés&nbsp;:</label><select id="ls-d" class="sel-seul"><option value="1">droite (degré 1)</option><option value="2">parabole (degré 2)</option><option value="3">cubique (degré 3)</option></select></p>
+<p class="fig-ctl"><label for="ls-m">Carrés affichés&nbsp;:</label><select id="ls-m" class="sel-seul"><option value="u">ceux de votre droite</option><option value="l">ceux des moindres carrés</option><option value="n">aucun</option></select></p>
+<p class="fig-ctl"><button type="button" data-ls="nuage">Nuage</button><button type="button" data-ls="aberrant">Point aberrant</button><button type="button" data-ls="a1">Anscombe I</button><button type="button" data-ls="a2">II</button><button type="button" data-ls="a3">III</button><button type="button" data-ls="a4">IV</button><button type="button" id="ls-moins">Retirer un point</button></p>
+<p class="fig-val" id="ls-val"></p>
+<p class="fig-val note">Déplacer les points, ou cliquer dans le graphique pour en ajouter. <span class="la-sw" style="background:#004D80"></span> moindres carrés &nbsp; <span class="la-sw" style="background:#C2770B"></span> votre droite.</p>
+</div>
+<script>
+(function () {
+  var svg = document.getElementById('ls-svg'), val = document.getElementById('ls-val');
+  var X0 = 34, Y0 = 8, S = 15.8, XM = 20, YM = 14, BLEU = '#004D80', OR = '#C2770B';
+  var P = [[2, 3.1], [4, 4.2], [6, 5.3], [8, 7.4], [10, 7.7], [12, 9.6], [14, 10.1], [16, 11.9]], drag = -1;
+  var AX = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5];
+  var PRE = {
+    nuage: [[2, 3.1], [4, 4.2], [6, 5.3], [8, 7.4], [10, 7.7], [12, 9.6], [14, 10.1], [16, 11.9]],
+    aberrant: [[2, 3.1], [4, 4.2], [6, 5.3], [8, 7.4], [10, 7.7], [12, 9.6], [14, 10.1], [16, 2.5]],
+    a1: AX.map(function (x, i) { return [x, [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68][i]]; }),
+    a2: AX.map(function (x, i) { return [x, [9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74][i]]; }),
+    a3: AX.map(function (x, i) { return [x, [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73][i]]; }),
+    a4: [8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8].map(function (x, i) { return [x, [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89][i]]; })
+  };
+  function fr(x, d) { if (Math.abs(x) < 0.5 * Math.pow(10, -d)) { x = 0; } return x.toFixed(d).replace('.', ',').replace('-', '−'); }
+  function px(x) { return X0 + x * S; }
+  function py(y) { return Y0 + (YM - y) * S; }
+  /* équations normales de degré d, résolues par élimination de Gauss */
+  function ajuster(d) {
+    var n = P.length, k = Math.min(d, n - 1) + 1, i, j, l, A = [], bb = [];
+    for (i = 0; i < k; i++) { A.push([]); for (j = 0; j < k; j++) { var s = 0; for (l = 0; l < n; l++) { s += Math.pow(P[l][0], i + j); } A[i].push(s); } var t = 0; for (l = 0; l < n; l++) { t += Math.pow(P[l][0], i) * P[l][1]; } bb.push(t); }
+    for (i = 0; i < k; i++) {
+      var p = i; for (j = i + 1; j < k; j++) { if (Math.abs(A[j][i]) > Math.abs(A[p][i])) { p = j; } }
+      var tmp = A[i]; A[i] = A[p]; A[p] = tmp; var tb = bb[i]; bb[i] = bb[p]; bb[p] = tb;
+      if (Math.abs(A[i][i]) < 1e-12) { continue; }
+      for (j = i + 1; j < k; j++) { var f = A[j][i] / A[i][i]; for (l = i; l < k; l++) { A[j][l] -= f * A[i][l]; } bb[j] -= f * bb[i]; }
+    }
+    var c = []; for (i = k - 1; i >= 0; i--) { var s2 = bb[i]; for (j = i + 1; j < k; j++) { s2 -= A[i][j] * c[j]; } c[i] = Math.abs(A[i][i]) < 1e-12 ? 0 : s2 / A[i][i]; }
+    return c;
+  }
+  function ev(c, x) { var s = 0, i; for (i = c.length - 1; i >= 0; i--) { s = s * x + c[i]; } return s; }
+  function somme(f) { return P.reduce(function (s, p) { var r = p[1] - f(p[0]); return s + r * r; }, 0); }
+  function dessiner() {
+    var a = parseFloat(document.getElementById('ls-a').value), b = parseFloat(document.getElementById('ls-b').value), d = parseInt(document.getElementById('ls-d').value, 10), mode = document.getElementById('ls-m').value;
+    document.getElementById('ls-av').textContent = fr(a, 2); document.getElementById('ls-bv').textContent = fr(b, 1);
+    var c = ajuster(d), fu = function (x) { return a * x + b; }, fl = function (x) { return ev(c, x); }, h = '', i, x;
+    h += '<defs><clipPath id="ls-cl"><rect x="' + X0 + '" y="' + Y0 + '" width="' + (XM * S) + '" height="' + (YM * S) + '"/></clipPath></defs>';
+    h += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (XM * S) + '" height="' + (YM * S) + '" fill="#fff" stroke="#CBD5E1"/>';
+    for (i = 2; i < XM; i += 2) { h += '<line x1="' + px(i) + '" y1="' + Y0 + '" x2="' + px(i) + '" y2="' + py(0) + '" stroke="#EEF2F7"/><text x="' + px(i) + '" y="' + (py(0) + 12) + '" font-size="10" text-anchor="middle" fill="#64748B" font-family="Georgia,serif">' + i + '</text>'; }
+    for (i = 2; i < YM; i += 2) { h += '<line x1="' + X0 + '" y1="' + py(i) + '" x2="' + px(XM) + '" y2="' + py(i) + '" stroke="#EEF2F7"/><text x="' + (X0 - 5) + '" y="' + (py(i) + 3.5) + '" font-size="10" text-anchor="end" fill="#64748B" font-family="Georgia,serif">' + i + '</text>'; }
+    if (mode !== 'n') {
+      var f = mode === 'u' ? fu : fl, col = mode === 'u' ? OR : BLEU;
+      P.forEach(function (p) { var m = f(p[0]), r = p[1] - m, side = Math.abs(r) * S, ya = Math.min(py(m), py(p[1])); h += '<rect x="' + px(p[0]).toFixed(1) + '" y="' + ya.toFixed(1) + '" width="' + side.toFixed(1) + '" height="' + side.toFixed(1) + '" fill="' + col + '" fill-opacity="0.18" stroke="' + col + '" stroke-opacity="0.6" clip-path="url(#ls-cl)"/>'; });
+    }
+    var dd = ''; for (x = 0; x <= XM; x += 0.25) { dd += (x ? 'L' : 'M') + px(x).toFixed(1) + ',' + py(fl(x)).toFixed(1); }
+    h += '<path d="' + dd + '" fill="none" stroke="' + BLEU + '" stroke-width="2.6" clip-path="url(#ls-cl)"/>';
+    h += '<line x1="' + px(0) + '" y1="' + py(fu(0)).toFixed(1) + '" x2="' + px(XM) + '" y2="' + py(fu(XM)).toFixed(1) + '" stroke="' + OR + '" stroke-width="2.2" stroke-dasharray="6 4" clip-path="url(#ls-cl)"/>';
+    P.forEach(function (p, k) { var m = fl(p[0]); h += '<line x1="' + px(p[0]).toFixed(1) + '" y1="' + py(p[1]).toFixed(1) + '" x2="' + px(p[0]).toFixed(1) + '" y2="' + py(m).toFixed(1) + '" stroke="#64748B" stroke-width="1" opacity="0.7" clip-path="url(#ls-cl)"/>'; });
+    P.forEach(function (p, k) { h += '<g data-p="' + k + '" style="cursor:grab"><circle cx="' + px(p[0]).toFixed(1) + '" cy="' + py(p[1]).toFixed(1) + '" r="13" fill="#fff" fill-opacity="0.01"/><circle cx="' + px(p[0]).toFixed(1) + '" cy="' + py(p[1]).toFixed(1) + '" r="5" fill="#0F172A" stroke="#fff" stroke-width="1.5"/></g>'; });
+    svg.innerHTML = h;
+    var su = somme(fu), sl = somme(fl), ym = P.reduce(function (s, p) { return s + p[1]; }, 0) / P.length, st = P.reduce(function (s, p) { return s + (p[1] - ym) * (p[1] - ym); }, 0), r2 = st > 0 ? 1 - sl / st : 1;
+    var eq = d === 1 ? 'y = ' + fr(c[1] || 0, 3) + ' x ' + ((c[0] || 0) < 0 ? '− ' : '+ ') + fr(Math.abs(c[0] || 0), 3) : d === 2 ? 'y = ' + fr(c[2] || 0, 3) + ' x² ' + ((c[1] || 0) < 0 ? '− ' : '+ ') + fr(Math.abs(c[1] || 0), 3) + ' x ' + ((c[0] || 0) < 0 ? '− ' : '+ ') + fr(Math.abs(c[0] || 0), 3) : 'polynôme de degré 3';
+    val.innerHTML = '<span style="color:' + OR + '">Votre droite&nbsp;: somme des aires des carrés = <b>' + fr(su, 2) + '</b></span><br><span style="color:' + BLEU + '">Moindres carrés&nbsp;: <b>' + fr(sl, 2) + '</b> &nbsp;·&nbsp; ' + eq + ' &nbsp;·&nbsp; R² = ' + fr(r2, 2) + '</span>';
+  }
+  function vers(e) { var m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var q = pt.matrixTransform(m); return [Math.max(0, Math.min(XM, (q.x - X0) / S)), Math.max(0, Math.min(YM, YM - (q.y - Y0) / S))]; }
+  svg.addEventListener('pointerdown', function (e) {
+    var g = e.target.closest ? e.target.closest('g[data-p]') : null;
+    if (g) { drag = parseInt(g.getAttribute('data-p'), 10); svg.setPointerCapture(e.pointerId); e.preventDefault(); return; }
+    var p = vers(e), r = svg.getBoundingClientRect(); if (P.length < 14) { P.push(p); dessiner(); }
+  });
+  svg.addEventListener('pointermove', function (e) { if (drag < 0) { return; } P[drag] = vers(e); dessiner(); });
+  function fin() { drag = -1; } svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  ['ls-a', 'ls-b'].forEach(function (id) { document.getElementById(id).addEventListener('input', dessiner); });
+  ['ls-d', 'ls-m'].forEach(function (id) { document.getElementById(id).addEventListener('change', dessiner); });
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-ls]'), function (b) { b.addEventListener('click', function () { P = PRE[b.getAttribute('data-ls')].map(function (p) { return p.slice(); }); dessiner(); }); });
+  document.getElementById('ls-moins').addEventListener('click', function () { if (P.length > 2) { P.pop(); dessiner(); } });
+  dessiner();
+})();
+</script>
+
+<details class="encadre">
+<summary class="encadre-titre">Les quatre jeux de données d'Anscombe</summary>
+<p>En 1973, le statisticien Francis Anscombe construit quatre jeux de onze points qui ont la même moyenne, la même variance et la même droite de régression, $y = 3 + 0{,}5\,x$, avec le même coefficient de détermination $R^2 \approx 0{,}67$. Pourtant, le premier est un nuage ordinaire, le deuxième suit une parabole, le troisième est une droite parfaite gâchée par un seul point aberrant, et dans le quatrième tous les points ont la même abscisse sauf un, qui fixe à lui seul la pente. Les boutons de la figure affichent les quatre. Les nombres résumés ne remplacent pas un dessin&nbsp;; et, comme les écarts sont élevés au carré, un point aberrant pèse bien plus que les autres sur la droite.</p>
+</details>
+
+<details class="encadre">
+<summary class="encadre-titre">Gauss et la planète perdue</summary>
+<p>Dans la nuit du 1<sup>er</sup> janvier 1801, l'astronome Giuseppe Piazzi découvre un astre qu'il observe pendant six semaines avant que le Soleil ne l'éblouisse&nbsp;: Cérès, le premier astéroïde connu. On ne sait plus où regarder quand il réapparaîtra. À partir des positions relevées par Piazzi, peu nombreuses et imprécises, Carl Friedrich Gauss, 23 ans, calcule l'orbite&nbsp;; Franz von Zach retrouve Cérès en décembre 1801, à l'endroit annoncé.</p>
+<p>La méthode, les <b>moindres carrés</b>, que Gauss publiera en 1809, est celle de cette section.</p>
+</details>
+
+<details class="encadre">
+<summary class="encadre-titre">Pourquoi des carrés&nbsp;? Legendre, Gauss et la loi normale</summary>
+<p>Adrien-Marie Legendre publie la méthode en 1805, en annexe d'un ouvrage sur les orbites des comètes. Gauss, qui la publie en 1809, affirme l'avoir utilisée dès 1795, d'où une dispute de priorité. Mais Gauss va plus loin que Legendre&nbsp;: il cherche pourquoi on doit minimiser des carrés plutôt que des valeurs absolues ou toute autre puissance. Il se demande quelle loi d'erreur rend la moyenne arithmétique des mesures la valeur la plus probable, et trouve une loi en cloche, la loi normale (dite aussi «&nbsp;de Gauss&nbsp;»).</p>
+<p>La réponse reste valable à l'envers&nbsp;: si les erreurs de mesure sont indépendantes et suivent une loi normale, la solution des moindres carrés est exactement l'estimation la plus vraisemblable des paramètres. Elle n'a rien d'arbitraire dans ce cadre. La valeur absolue conduirait à d'autres résultats (la médiane plutôt que la moyenne, pour une constante), plus robustes face aux points aberrants mais sans formule aussi simple&nbsp;: le choix des carrés est aussi celui du calcul algébrique, puisqu'il ramène le problème à un système linéaire.</p>
+</details>
+
+### Dictionnaire
+
+<table class="dico">
+<thead><tr><th>Moindres carrés</th><th>Algèbre linéaire</th></tr></thead>
+<tbody>
+<tr><td data-l="Moindres carrés">les $m$ mesures</td><td data-l="Algèbre linéaire">un vecteur $b$ de $\mathbb{R}^m$</td></tr>
+<tr><td data-l="Moindres carrés">le modèle, à $n$ paramètres</td><td data-l="Algèbre linéaire">une matrice $A$&nbsp;; les prédictions possibles forment le sous-espace $\operatorname{Im}(A)$</td></tr>
+<tr><td data-l="Moindres carrés">l'ajustement $Ax$</td><td data-l="Algèbre linéaire">la projection orthogonale de $b$ sur $\operatorname{Im}(A)$</td></tr>
+<tr><td data-l="Moindres carrés">le résidu $b - Ax$</td><td data-l="Algèbre linéaire">un vecteur de $\ker(A^{\top}) = \operatorname{Im}(A)^{\perp}$</td></tr>
+<tr><td data-l="Moindres carrés">les équations normales</td><td data-l="Algèbre linéaire">$A^{\top}(b - Ax) = 0$ (résidu orthogonal aux colonnes)</td></tr>
+<tr><td data-l="Moindres carrés">l'unicité de la solution</td><td data-l="Algèbre linéaire">$A$ de rang $n$, c'est-à-dire $A^{\top}A$ inversible</td></tr>
+<tr><td data-l="Moindres carrés">la moyenne arithmétique</td><td data-l="Algèbre linéaire">le cas d'un modèle constant ($A$ est la colonne de $1$)</td></tr>
+<tr><td data-l="Moindres carrés">la somme minimale des carrés</td><td data-l="Algèbre linéaire">le carré de la distance de $b$ au sous-espace $\operatorname{Im}(A)$</td></tr>
+</tbody>
+</table>
+
 
 ## Codes correcteurs
 
@@ -1208,7 +1420,26 @@ Chaque notion des codes correcteurs est une notion d'algèbre linéaire.
 ## Exercices
 
 <details class="exercice">
-<summary class="exercice-titre">Cinq exercices</summary>
+<summary class="exercice-titre">Moindres carrés&nbsp;: trois exercices</summary>
+<p><b>1.</b> Déterminer la droite des moindres carrés passant au plus près des points $(1, 1)$, $(2, 2)$ et $(3, 2)$, et vérifier que le résidu est orthogonal aux colonnes de $A$.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>On a $\bar{t} = 2$ et $\bar{y} = \frac{5}{3}$. Alors $\sum (t_i - \bar{t})(y_i - \bar{y}) = (-1)\left(-\frac{2}{3}\right) + 0 + 1 \times \frac{1}{3} = 1$ et $\sum (t_i - \bar{t})^2 = 2$, donc la pente vaut $\frac{1}{2}$ et l'ordonnée à l'origine $\frac{5}{3} - \frac{1}{2} \times 2 = \frac{2}{3}$&nbsp;: $y = \frac{x}{2} + \frac{2}{3}$. Les résidus sont $1 - \frac{7}{6} = -\frac{1}{6}$, $2 - \frac{5}{3} = \frac{1}{3}$ et $2 - \frac{13}{6} = -\frac{1}{6}$. Leur somme est nulle (orthogonalité à la colonne $(1, 1, 1)^{\top}$) et $-\frac{1}{6} \times 1 + \frac{1}{3} \times 2 - \frac{1}{6} \times 3 = 0$ (orthogonalité à la colonne $(1, 2, 3)^{\top}$). La somme des carrés vaut $\frac{1}{36} + \frac{4}{36} + \frac{1}{36} = \frac{1}{6}$.</p>
+</details>
+<p><b>2.</b> Retrouver, avec les équations normales, que la moyenne $\bar{x}$ de $m$ nombres $x_1, \dots, x_m$ minimise $\sum (x_i - c)^2$.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>Le modèle est une constante $c$&nbsp;: $A$ est la colonne $(1, \dots, 1)^{\top}$ et $b = (x_1, \dots, x_m)^{\top}$. Alors $A^{\top}A = m$ et $A^{\top}b = \sum x_i$, donc l'équation normale $m\,c = \sum x_i$ donne $c = \bar{x}$.</p>
+</details>
+<p><b>3.</b> Si $A$ est de rang $n$, montrer que $P = A(A^{\top}A)^{-1}A^{\top}$ vérifie $P^2 = P$, $P^{\top} = P$ et $PA = A$. Que représente $P$&nbsp;?</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>$PA = A(A^{\top}A)^{-1}A^{\top}A = A$, donc $P^2 = PA(A^{\top}A)^{-1}A^{\top} = A(A^{\top}A)^{-1}A^{\top} = P$, et $P^{\top} = P$ car $(A^{\top}A)^{-1}$ est symétrique. $P$ est la matrice de la projection orthogonale sur $\operatorname{Im}(A)$&nbsp;: $Pb = Ax$, où $x$ est la solution des moindres carrés.</p>
+</details>
+</details>
+
+<details class="exercice">
+<summary class="exercice-titre">Codes correcteurs&nbsp;: cinq exercices</summary>
 <p><b>1.</b> Pour le code de répétition de longueur $3$, donner une matrice génératrice, une matrice de contrôle, la distance minimale et les syndromes des trois erreurs simples.</p>
 <details class="solution">
 <summary>Solution</summary>
