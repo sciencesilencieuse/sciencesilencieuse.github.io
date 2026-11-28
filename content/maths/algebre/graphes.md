@@ -572,7 +572,6 @@ window.GR = (function () {
 
 
 # Graphes
-<p style="font-size:1.15em;color:#475569;margin-top:-0.6em;margin-bottom:1.2em;"><i>Un dessin, une matrice, une marche au hasard&nbsp;: trois façons de voir la même structure.</i></p>
 
 Un **graphe**, c'est la structure la plus simple qu'on puisse imaginer&nbsp;: des points, et des traits qui en relient certains. On n'en retient que *qui est relié à qui*. La forme des traits, les distances et la position des points sur la page n'ont aucune importance. Cette pauvreté est une force&nbsp;: le même objet décrit un réseau de métro, les amitiés d'un réseau social, les atomes d'une molécule, les pages du web et leurs liens, les positions d'un jeu et les coups qui les relient, ou les tâches d'un chantier et leurs dépendances.
 
