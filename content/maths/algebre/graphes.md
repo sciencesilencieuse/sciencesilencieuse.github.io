@@ -824,7 +824,9 @@ Pour un graphe simple non orienté à $n$ sommets et $|A|$ arêtes&nbsp;:
 <div class="bloc bloc-preuve">
 <div class="bloc-titre">Démonstration</div>
 
-(1) $\operatorname{tr}(M^2)$ compte les marches fermées de longueur $2$, c'est-à-dire les allers-retours $s \to t \to s$&nbsp;: il y en a $d(s)$ à partir de $s$. (2) $\operatorname{tr}(M^3)$ compte les marches fermées de longueur $3$. Sans boucle, elles sont forcément de la forme $s \to t \to u \to s$ avec trois sommets distincts, donc ce sont les triangles, chacun étant compté $3 \times 2 = 6$ fois (trois points de départ, deux sens de parcours). (3) Par la formule du binôme, $(I + M)^{n-1} = \sum\_{k=0}^{n-1} \binom{n-1}{k} M^k$, dont les termes sont positifs&nbsp;: le coefficient $(i, j)$ est strictement positif si et seulement s'il existe une marche de longueur au plus $n - 1$ de $i$ vers $j$. Or une marche la plus courte entre deux sommets est un chemin, qui compte au plus $n$ sommets, donc au plus $n - 1$ arêtes. Il y a donc un chemin entre $i$ et $j$ si et seulement si ce coefficient est positif. $\square$
+(1) $\operatorname{tr}(M^2)$ compte les marches fermées de longueur $2$, c'est-à-dire les allers-retours $s \to t \to s$&nbsp;: il y en a $d(s)$ à partir de $s$.<br>
+(2) $\operatorname{tr}(M^3)$ compte les marches fermées de longueur $3$. Sans boucle, elles sont forcément de la forme $s \to t \to u \to s$ avec trois sommets distincts, donc ce sont les triangles, chacun étant compté $3 \times 2 = 6$ fois (trois points de départ, deux sens de parcours).<br>
+(3) Par la formule du binôme, $(I + M)^{n-1} = \sum\_{k=0}^{n-1} \binom{n-1}{k} M^k$, dont les termes sont positifs&nbsp;: le coefficient $(i, j)$ est strictement positif si et seulement s'il existe une marche de longueur au plus $n - 1$ de $i$ vers $j$. Or une marche la plus courte entre deux sommets est un chemin, qui compte au plus $n$ sommets, donc au plus $n - 1$ arêtes. Il y a donc un chemin entre $i$ et $j$ si et seulement si ce coefficient est positif. $\square$
 
 </div>
 
