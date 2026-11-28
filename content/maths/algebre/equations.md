@@ -210,6 +210,74 @@ details.solution > summary
 {
     background: #EEF4FA;
 }
+.bloc-prop .tbl
+{
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0.7em auto 0.9em;
+    background: #fff;
+    border: 1px solid #E3C48F;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.bloc-prop .tbl th, .bloc-prop .tbl td
+{
+    border: none;
+    border-bottom: 1px solid #F0DDBE;
+    padding: 0.4em 0.9em;
+    background: #fff;
+}
+.bloc-prop .tbl tr:last-child th, .bloc-prop .tbl tr:last-child td
+{
+    border-bottom: none;
+}
+.bloc-prop .tbl th
+{
+    background: #F8E8CE;
+    color: #8A5208;
+    text-align: left;
+    white-space: nowrap;
+    border-right: 2px solid #E3C48F;
+}
+.bloc-prop .tbl tr:first-child td
+{
+    background: #FDF3E1;
+    color: #8A5208;
+}
+.bloc-prop .tbl td
+{
+    min-width: 3.2em;
+}
+@media (max-width: 480px)
+{
+    .bloc-prop .tbl th, .bloc-prop .tbl td
+    {
+        padding: 0.35em 0.45em;
+        font-size: 0.92em;
+    }
+    .bloc-prop .tbl td
+    {
+        min-width: 0;
+    }
+    .bloc-prop .tbl mjx-container, .bloc-prop .tbl mjx-math
+    {
+        white-space: nowrap !important;
+    }
+}
+.bloc-prop .tbl caption
+{
+    caption-side: top;
+    color: #8A5208;
+    font-size: 0.9em;
+    font-style: italic;
+    padding-bottom: 0.3em;
+}
+.bloc-prop .tbl td:nth-child(3)
+{
+    font-weight: bold;
+    border-left: 1px dashed #E3C48F;
+    border-right: 1px dashed #E3C48F;
+}
 .fig
 {
     background: #FAFCFE;
@@ -454,9 +522,10 @@ Une inéquation remplace l'égalité par un ordre ($<$, $\le$, $>$, $\ge$). On n
 Pour $a \neq 0$, le nombre $a x + b$ s'annule en $x = -\frac{b}{a}$, il a le signe de $a$ à droite de cette valeur, et le signe opposé à gauche.
 
 <table class="tbl">
+<caption>signe de $a x + b$</caption>
 <tr><th>$x$</th><td>$-\infty$</td><td>$-\frac{b}{a}$</td><td>$+\infty$</td></tr>
-<tr><th>$a x + b$ si $a > 0$</th><td>$-$</td><td>$0$</td><td>$+$</td></tr>
-<tr><th>$a x + b$ si $a < 0$</th><td>$+$</td><td>$0$</td><td>$-$</td></tr>
+<tr><th>si $a > 0$</th><td>$-$</td><td>$0$</td><td>$+$</td></tr>
+<tr><th>si $a < 0$</th><td>$+$</td><td>$0$</td><td>$-$</td></tr>
 </table>
 
 </div>
