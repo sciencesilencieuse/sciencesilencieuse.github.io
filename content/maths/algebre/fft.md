@@ -794,7 +794,7 @@ table.dico
 
 # Multiplication de polynômes et FFT
 
-Comment multiplier efficacement deux polynômes&nbsp;? Les maths cachées derrière l'un des algorithmes les plus importants.
+Comment multiplier efficacement deux polynômes&nbsp;? La question paraît élémentaire, et sa réponse a transformé le calcul numérique&nbsp;: elle est à l'origine de la transformée de Fourier rapide (FFT), l'un des algorithmes les plus utilisés au monde, présente dans les téléphones, l'imagerie médicale, la compression des sons et des images ou le calcul des décimales de $\pi$.
 
 {{< youtube-plus id="wAfE1aXbq1I" ratio="16x9" width="800px" rounded=true shadow=true >}}
 
@@ -1110,7 +1110,7 @@ Dans la figure suivante, le navigateur chronomètre en direct les deux méthodes
   var F = window.FFTJS, bt = document.getElementById('fc-go'), sm = document.getElementById('fc-max'), svg = document.getElementById('fc-svg'), val = document.getElementById('fc-val'), pts = { n: [], t: [], f: [] }, enCours = false, jeton = 0;
   var L = 54, R = 386, T = 14, B = 232;
   function unite(ms) { if (ms >= 1000) { return F.nb(ms / 1000, 0) + ' s'; } if (ms >= 1) { return F.nb(ms, 0) + ' ms'; } if (ms >= 0.001) { return F.nb(ms * 1000, 0) + ' µs'; } return F.nb(ms * 1e6, 0) + ' ns'; }
-  function duree(f, mini) { var t0 = performance.now(), reps = 0, t1; do { f(); reps++; t1 = performance.now(); } while (t1 - t0 < mini); return (t1 - t0) / reps; }
+  function duree(f, mini, chaud) { if (chaud) { f(); } var t0 = performance.now(), reps = 0, t1; do { f(); reps++; t1 = performance.now(); } while (t1 - t0 < mini || t1 <= t0); return (t1 - t0) / reps; }
   function pente(xs, ys) {
     var n = xs.length, i, sx = 0, sy = 0, sxx = 0, sxy = 0; if (n < 3) { return NaN; }
     for (i = 0; i < n; i++) { var x = Math.log(xs[i]), y = Math.log(ys[i]); sx += x; sy += y; sxx += x * x; sxy += x * y; }
@@ -1157,8 +1157,7 @@ Dans la figure suivante, le navigateur chronomètre en direct les deux méthodes
       var c1 = F.naif(a, b), c2 = F.rapide(a, b), mxe = 0;
       for (i = 0; i < c1.length; i++) { mxe = Math.max(mxe, Math.abs(c1[i] - c2[i])); }
       if (mxe > 0.01) { ok = false; }
-      var mini = n >= 8192 ? 0 : (n >= 2048 ? 20 : 40);
-      var tn = duree(function () { F.naif(a, b); }, mini), tf = duree(function () { F.rapide(a, b); }, mini);
+      var tn = duree(function () { F.naif(a, b); }, 30, n <= 2048), tf = duree(function () { F.rapide(a, b); }, 30, true);
       pts.n.push(n); pts.t.push(Math.max(tn, 1e-5)); pts.f.push(Math.max(tf, 1e-5));
       dessiner(); resume(false, ok); e++; setTimeout(pas, 20);
     }
