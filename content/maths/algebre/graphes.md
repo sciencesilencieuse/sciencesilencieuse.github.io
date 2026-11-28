@@ -463,6 +463,64 @@ label.case
     display: inline-block;
     max-width: 100%;
     cursor: pointer;
+    padding: 0.15em 0.9em;
+    border: 1px solid #B6C4D4;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.92em;
+    font-weight: normal;
+}
+.chips
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em;
+    justify-content: center;
+    margin: 0.5em 0 0.3em;
+}
+.chip
+{
+    background: #fff;
+    border: 1px solid #D5DFEA;
+    border-radius: 999px;
+    padding: 0.05em 0.75em;
+    font-size: 0.85em;
+    color: #334155;
+    font-variant-numeric: tabular-nums;
+}
+.chip b
+{
+    color: #004D80;
+}
+#body-inner h2[data-teinte]
+{
+    color: #970E53 !important;
+    background: none;
+    padding-bottom: 0;
+    margin-top: 1em !important;
+}
+#body-inner h3[data-teinte]
+{
+    color: #004D80 !important;
+    padding-left: 0;
+    border-left: none;
+    line-height: 1.1;
+}
+.encadre
+{
+    box-shadow: none;
+}
+.encadre .encadre-titre::before
+{
+    content: none !important;
+}
+details.encadre > summary.encadre-titre::before
+{
+    content: "\25B8\00A0" !important;
+}
+details.encadre[open] > summary.encadre-titre::before
+{
+    content: "\25BE\00A0" !important;
 }
 table.dico
 {
@@ -893,17 +951,19 @@ L'animation suivante fait marcher au hasard un grand nombre de marcheurs sur un 
 <div class="fig">
 <div class="fig-titre">Une marche aléatoire sur un graphe</div>
 <p class="fig-ctl"><label for="mk-g">Graphe&nbsp;:</label><select id="mk-g" class="sel-seul"><option value="halteres">haltère (deux triangles)</option><option value="chemin6">chemin à six sommets</option><option value="cycle6">cycle à six sommets</option><option value="cycle5">cycle à cinq sommets</option><option value="etoile">étoile</option><option value="petersen">graphe de Petersen</option></select></p>
-<p class="fig-ctl"><label class="case"><input type="checkbox" id="mk-lazy"> marche paresseuse (on reste sur place une fois sur deux)</label></p>
-<svg id="mk-svg" viewBox="0 0 320 230" role="img" aria-label="Un graphe sur lequel une population de marcheurs se répartit : chaque disque est proportionnel à la proportion de marcheurs présents, le cercle en pointillés indique la loi stationnaire" style="max-width:380px;touch-action:manipulation;"></svg>
-<svg id="mk-plot" viewBox="0 0 320 162" role="img" aria-label="Distance à la loi stationnaire en fonction du nombre de pas, en échelle logarithmique" style="max-width:380px;"></svg>
+<p class="fig-ctl"><label class="case" for="mk-lazy"><input type="checkbox" id="mk-lazy"> marche paresseuse (on reste sur place une fois sur deux)</label></p>
+<svg id="mk-svg" viewBox="0 0 360 250" role="img" aria-label="Un graphe sur lequel une population de marcheurs se répartit : dans chaque sommet, le disque bleu est proportionnel à la proportion de marcheurs présents et le cercle en pointillés indique la loi stationnaire" style="max-width:440px;touch-action:manipulation;"></svg>
+<p class="chips" id="mk-chips"></p>
+<svg id="mk-plot" viewBox="0 0 360 170" role="img" aria-label="Distance à la loi stationnaire en fonction du nombre de pas, en échelle logarithmique" style="max-width:440px;"></svg>
 <p class="fig-ctl"><button type="button" id="mk-1">+ 1 pas</button><button type="button" id="mk-go">▶ Lancer</button><button type="button" id="mk-r">Recommencer</button></p>
 <p class="fig-val" id="mk-val"></p>
-<p class="fig-val note">Cliquer sur un sommet pour y placer tous les marcheurs au départ.</p>
+<p class="fig-val note">Cliquer sur un sommet pour y placer tous les marcheurs au départ. Dans chaque sommet, le disque bleu est la proportion de marcheurs présents et le cercle en pointillés la valeur de <i>π</i>.</p>
 </div>
 <script>
 (function () {
-  var sel = document.getElementById('mk-g'), lazy = document.getElementById('mk-lazy'), svg = document.getElementById('mk-svg'), plot = document.getElementById('mk-plot'), val = document.getElementById('mk-val'), bGo = document.getElementById('mk-go');
-  var W = 320, H = 230, BLEU = '#004D80', MAG = '#970E53', g, n, deg, M, P, pi, mu, hist, start = 0, lam = [], minuteur = null, NMAX = 40;
+  var sel = document.getElementById('mk-g'), lazy = document.getElementById('mk-lazy'), svg = document.getElementById('mk-svg'), plot = document.getElementById('mk-plot'), val = document.getElementById('mk-val'), chips = document.getElementById('mk-chips'), bGo = document.getElementById('mk-go'), b1 = document.getElementById('mk-1');
+  var W = 360, H = 250, RN = 22, BLEU = '#004D80', MAG = '#970E53', NMAX = 40, DUREE = 420;
+  var g, n, deg, M, P, pi, mu, muAv, hist, start = 0, lam = [], pos = [], auto = false, anim = null, raf = 0;
   function construire() {
     g = GR.graphes[sel.value]; n = g.n; M = GR.matriceAdj(g); deg = M.map(function (r) { return r.reduce(function (a, b) { return a + b; }, 0); });
     var tot = deg.reduce(function (a, b) { return a + b; }, 0), i, j, z = lazy.checked;
@@ -911,43 +971,90 @@ L'animation suivante fait marcher au hasard un grand nombre de marcheurs sur un 
     for (i = 0; i < n; i++) { pi.push(deg[i] / tot); P.push([]); for (j = 0; j < n; j++) { P[i].push((z ? 0.5 : 1) * M[i][j] / deg[i] + (z && i === j ? 0.5 : 0)); } }
     var S = [], x; for (i = 0; i < n; i++) { S.push([]); for (j = 0; j < n; j++) { S[i].push(M[i][j] / Math.sqrt(deg[i] * deg[j])); } }
     lam = GR.valeursPropres(S).map(function (v) { return z ? (1 + v) / 2 : v; });
+    pos = g.xy.map(function (p) { return [34 + p[0] * (W - 68), 30 + p[1] * (H - 82)]; });
     start = Math.min(start, n - 1); remise();
   }
-  function remise() { arreter(); mu = []; for (var i = 0; i < n; i++) { mu.push(i === start ? 1 : 0); } hist = [tv()]; dessiner(); }
-  function tv() { var s = 0, i; for (i = 0; i < n; i++) { s += Math.abs(mu[i] - pi[i]); } return s / 2; }
-  function pas() { var m = [], i, j, s; for (j = 0; j < n; j++) { s = 0; for (i = 0; i < n; i++) { s += mu[i] * P[i][j]; } m.push(s); } mu = m; hist.push(tv()); dessiner(); }
-  function arreter() { if (minuteur) { clearInterval(minuteur); minuteur = null; } bGo.textContent = '▶ Lancer'; }
-  function rayon(p) { return 3 + 22 * Math.sqrt(p); }
-  function dessiner() {
-    var h = '', i, j, k = hist.length - 1;
-    for (i = 0; i < n; i++) { for (j = i + 1; j < n; j++) { if (M[i][j]) { h += '<line x1="' + (g.xy[i][0] * W).toFixed(1) + '" y1="' + (g.xy[i][1] * H).toFixed(1) + '" x2="' + (g.xy[j][0] * W).toFixed(1) + '" y2="' + (g.xy[j][1] * H).toFixed(1) + '" stroke="#94A3B8" stroke-width="2"/>'; } } }
+  function remise() { arreter(); anim = null; mu = []; for (var i = 0; i < n; i++) { mu.push(i === start ? 1 : 0); } muAv = mu.slice(); hist = [tv(mu)]; dessiner(1); }
+  function tv(m) { var s = 0, i; for (i = 0; i < n; i++) { s += Math.abs(m[i] - pi[i]); } return s / 2; }
+  function arreter() { auto = false; bGo.textContent = '▶ Lancer'; }
+  function lancerPas(fin) {
+    if (anim || hist.length > NMAX) { return; }
+    var m = [], i, j, s; for (j = 0; j < n; j++) { s = 0; for (i = 0; i < n; i++) { s += mu[i] * P[i][j]; } m.push(s); }
+    muAv = mu.slice(); mu = m; hist.push(tv(mu));
+    anim = { t0: null, fin: fin };
+    raf = requestAnimationFrame(image);
+  }
+  function image(t) {
+    if (!anim) { return; }
+    if (anim.t0 === null) { anim.t0 = t; }
+    var u = Math.min(1, (t - anim.t0) / DUREE), e = u * u * (3 - 2 * u);
+    dessiner(e);
+    if (u < 1) { raf = requestAnimationFrame(image); return; }
+    anim = null; dessiner(1);
+    if (auto && hist.length <= NMAX) { raf = requestAnimationFrame(function () { lancerPas(); }); } else { arreter(); }
+  }
+  function ray(p) { return RN * Math.sqrt(Math.max(0, p)); }
+  function dessiner(e) {
+    var h = '<defs><radialGradient id="mk-gr" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#3B82B8"/><stop offset="1" stop-color="' + BLEU + '"/></radialGradient></defs>', i, j, cur = [], k = hist.length - 1;
+    for (i = 0; i < n; i++) { cur.push(muAv[i] + (mu[i] - muAv[i]) * e); }
+    /* arêtes : l'épaisseur du trait colore le trafic */
+    var flux = anim ? 1 : 0;
+    for (i = 0; i < n; i++) { for (j = i + 1; j < n; j++) { if (M[i][j]) {
+      var f = Math.max(muAv[i] * P[i][j], muAv[j] * P[j][i]), x1 = pos[i][0].toFixed(1), y1 = pos[i][1].toFixed(1), x2 = pos[j][0].toFixed(1), y2 = pos[j][1].toFixed(1);
+      h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#D5DFEA" stroke-width="4" stroke-linecap="round"/>';
+      if (flux && f > 0.003) { h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + BLEU + '" stroke-opacity="' + Math.min(0.75, 0.18 + 1.6 * f).toFixed(2) + '" stroke-width="4" stroke-linecap="round"/>'; }
+    } } }
+    /* marcheurs en transit */
+    if (anim) {
+      for (i = 0; i < n; i++) { for (j = 0; j < n; j++) { if (i !== j && M[i][j]) {
+        var q = muAv[i] * P[i][j]; if (q < 0.004) { continue; }
+        var dx = pos[j][0] - pos[i][0], dy = pos[j][1] - pos[i][1], L = Math.hypot(dx, dy), a = RN * 0.4, bb = L - RN * 0.4, d = a + (bb - a) * e;
+        var nx = -dy / L * 3.5, ny = dx / L * 3.5;
+        h += '<circle cx="' + (pos[i][0] + dx / L * d + nx).toFixed(1) + '" cy="' + (pos[i][1] + dy / L * d + ny).toFixed(1) + '" r="' + (2 + 7 * Math.sqrt(q)).toFixed(1) + '" fill="' + BLEU + '" fill-opacity="0.9" stroke="#fff" stroke-width="1.2"/>';
+      } } }
+    }
     for (i = 0; i < n; i++) {
-      var x = g.xy[i][0] * W, y = g.xy[i][1] * H;
-      h += '<g data-v="' + i + '" style="cursor:pointer"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="24" fill="#fff" fill-opacity="0.01"/>';
-      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rayon(pi[i]).toFixed(1) + '" fill="none" stroke="' + MAG + '" stroke-width="1.6" stroke-dasharray="3 3"/>';
-      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rayon(mu[i]).toFixed(1) + '" fill="' + BLEU + '" fill-opacity="0.8"/>';
-      h += '<text x="' + x.toFixed(1) + '" y="' + (y + Math.max(rayon(pi[i]), rayon(mu[i])) + 11).toFixed(1) + '" text-anchor="middle" font-size="10" font-family="Georgia,serif" fill="#334155" paint-order="stroke" stroke="#fff" stroke-width="3">' + Math.round(100 * mu[i]) + ' %</text></g>';
+      var x = pos[i][0], y = pos[i][1], dep = i === start;
+      h += '<g data-v="' + i + '" style="cursor:pointer"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (RN + 4) + '" fill="#fff" fill-opacity="0.01"/>';
+      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + RN + '" fill="#fff" stroke="' + (dep ? BLEU : '#94A3B8') + '" stroke-width="' + (dep ? 2.8 : 1.8) + '"/>';
+      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + ray(cur[i]).toFixed(1) + '" fill="url(#mk-gr)" fill-opacity="0.92"/>';
+      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + ray(pi[i]).toFixed(1) + '" fill="none" stroke="' + MAG + '" stroke-width="2" stroke-dasharray="4 3"/>';
+      h += '<text x="' + x.toFixed(1) + '" y="' + (y + RN + 14).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-family="Georgia,serif" fill="#334155" paint-order="stroke" stroke="#fff" stroke-width="3.5">' + Math.round(100 * cur[i]) + ' %</text>';
+      if (dep) { h += '<text x="' + x.toFixed(1) + '" y="' + (y - RN - 5).toFixed(1) + '" text-anchor="middle" font-size="10" font-family="Georgia,serif" font-style="italic" fill="' + BLEU + '" paint-order="stroke" stroke="#fff" stroke-width="3">départ</text>'; }
+      h += '</g>';
     }
     svg.innerHTML = h;
-    /* graphique : distance à pi, échelle logarithmique */
-    var X0 = 38, X1 = 310, Y0 = 12, Y1 = 125, d = '', ref = '', ls = Math.max(Math.abs(lam[1]), Math.abs(lam[n - 1])), t = '', e;
+    if (e === 1) { graphique(); legende(); }
+  }
+  function graphique() {
+    var X0 = 42, X1 = 346, Y0 = 26, Y1 = 128, k = hist.length - 1, ls = Math.max(Math.abs(lam[1]), Math.abs(lam[n - 1])), t = '', e, d = '', ref = '';
     function px(s) { return X0 + (X1 - X0) * s / NMAX; }
     function py(v) { return Y1 - (Y1 - Y0) * Math.max(0, Math.min(1, (Math.log10(Math.max(v, 1e-6)) + 6) / 6)); }
-    t += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" fill="#F8FAFC" stroke="#CBD5E1"/>';
-    for (e = 0; e <= 6; e += 2) { t += '<line x1="' + X0 + '" y1="' + py(Math.pow(10, -e)) + '" x2="' + X1 + '" y2="' + py(Math.pow(10, -e)) + '" stroke="#E6ECF3"/><text x="' + (X0 - 4) + '" y="' + (py(Math.pow(10, -e)) + 3.5) + '" text-anchor="end" font-size="10" font-family="Georgia,serif" fill="#64748B">' + (e === 0 ? '1' : '10<tspan baseline-shift="super" font-size="7">−' + e + '</tspan>') + '</text>'; }
-    for (e = 0; e <= NMAX; e += 10) { t += '<text x="' + px(e) + '" y="' + (Y1 + 13) + '" text-anchor="middle" font-size="10" font-family="Georgia,serif" fill="#64748B">' + e + '</text>'; }
-    t += '<text x="' + X1 + '" y="' + (Y1 + 26) + '" text-anchor="end" font-size="10" font-family="Georgia,serif" fill="#64748B" font-style="italic">nombre de pas</text><text x="' + (X1 - 4) + '" y="' + (Y0 + 12) + '" text-anchor="end" font-size="10" font-family="Georgia,serif" fill="#64748B" font-style="italic">distance à π</text>';
+    t += '<defs><linearGradient id="mk-aire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + BLEU + '" stop-opacity="0.22"/><stop offset="1" stop-color="' + BLEU + '" stop-opacity="0.02"/></linearGradient></defs>';
+    t += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" rx="4" fill="#F8FAFC" stroke="#D5DFEA"/>';
+    for (e = 0; e <= 6; e += 2) { var yy = py(Math.pow(10, -e)); t += '<line x1="' + X0 + '" y1="' + yy + '" x2="' + X1 + '" y2="' + yy + '" stroke="#E6ECF3"/><text x="' + (X0 - 5) + '" y="' + (yy + 3.5) + '" text-anchor="end" font-size="10" font-family="Georgia,serif" fill="#64748B">' + (e === 0 ? '1' : '10<tspan baseline-shift="super" font-size="7">−' + e + '</tspan>') + '</text>'; }
+    for (e = 0; e <= NMAX; e += 10) { t += '<line x1="' + px(e) + '" y1="' + Y0 + '" x2="' + px(e) + '" y2="' + Y1 + '" stroke="#EEF2F7"/><text x="' + px(e) + '" y="' + (Y1 + 13) + '" text-anchor="middle" font-size="10" font-family="Georgia,serif" fill="#64748B">' + e + '</text>'; }
+    t += '<text x="' + X1 + '" y="' + (Y1 + 27) + '" text-anchor="end" font-size="10" font-family="Georgia,serif" font-style="italic" fill="#64748B">nombre de pas</text>';
     for (e = 0; e <= NMAX; e++) { ref += (e ? 'L' : 'M') + px(e).toFixed(1) + ',' + py(hist[0] * Math.pow(ls, e)).toFixed(1); }
-    t += '<path d="' + ref + '" fill="none" stroke="' + MAG + '" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    t += '<path d="' + ref + '" fill="none" stroke="' + MAG + '" stroke-width="1.8" stroke-dasharray="5 4"/>';
     for (e = 0; e < hist.length && e <= NMAX; e++) { d += (e ? 'L' : 'M') + px(e).toFixed(1) + ',' + py(hist[e]).toFixed(1); }
-    t += '<path d="' + d + '" fill="none" stroke="' + BLEU + '" stroke-width="2.4"/><circle cx="' + px(Math.min(k, NMAX)).toFixed(1) + '" cy="' + py(hist[Math.min(k, NMAX)]).toFixed(1) + '" r="3.5" fill="' + BLEU + '"/>';
+    var kk = Math.min(k, NMAX);
+    t += '<path d="' + d + 'L' + px(kk).toFixed(1) + ',' + Y1 + 'L' + px(0).toFixed(1) + ',' + Y1 + 'Z" fill="url(#mk-aire)"/>';
+    t += '<path d="' + d + '" fill="none" stroke="' + BLEU + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    t += '<circle cx="' + px(kk).toFixed(1) + '" cy="' + py(hist[kk]).toFixed(1) + '" r="6" fill="' + BLEU + '" fill-opacity="0.2"/><circle cx="' + px(kk).toFixed(1) + '" cy="' + py(hist[kk]).toFixed(1) + '" r="3.5" fill="' + BLEU + '" stroke="#fff" stroke-width="1.2"/>';
+    /* légende */
+    t += '<line x1="' + X0 + '" y1="11" x2="' + (X0 + 20) + '" y2="11" stroke="' + BLEU + '" stroke-width="2.6" stroke-linecap="round"/><text x="' + (X0 + 25) + '" y="14.5" font-size="10.5" font-family="Georgia,serif" fill="#334155">distance à π</text>';
+    t += '<line x1="' + (X0 + 100) + '" y1="11" x2="' + (X0 + 120) + '" y2="11" stroke="' + MAG + '" stroke-width="1.8" stroke-dasharray="5 4"/><text x="' + (X0 + 125) + '" y="14.5" font-size="10.5" font-family="Georgia,serif" fill="#334155">distance initiale × λ*<tspan baseline-shift="super" font-size="7">k</tspan></text>';
     plot.innerHTML = t;
-    var fr = GR.fr;
-    val.innerHTML = 'Pas ' + k + ' &nbsp;·&nbsp; distance à π : ' + (hist[k] < 1e-6 ? '< 10<sup>−6</sup>' : fr(hist[k], 4)) + '<br>λ₂ = ' + fr(lam[1], 3) + ', λ<sub>n</sub> = ' + fr(lam[n - 1], 3) + ' &nbsp;·&nbsp; λ* = ' + fr(ls, 3) + (ls > 0.9999 ? ' : pas de convergence' : ' (tirets : distance initiale × λ*<sup>k</sup>)');
   }
-  svg.addEventListener('click', function (e) { var gg = e.target.closest ? e.target.closest('g[data-v]') : null; if (!gg) { return; } start = parseInt(gg.getAttribute('data-v'), 10); remise(); });
-  document.getElementById('mk-1').addEventListener('click', function () { arreter(); if (hist.length <= NMAX) { pas(); } });
-  bGo.addEventListener('click', function () { if (minuteur) { arreter(); return; } if (hist.length > NMAX) { remise(); } bGo.textContent = '❚❚ Pause'; minuteur = setInterval(function () { if (hist.length > NMAX) { arreter(); return; } pas(); }, 300); });
+  function legende() {
+    var fr = GR.fr, k = hist.length - 1, ls = Math.max(Math.abs(lam[1]), Math.abs(lam[n - 1]));
+    chips.innerHTML = '<span class="chip">pas <b>' + k + '</b></span><span class="chip">distance à π <b>' + (hist[k] < 1e-6 ? '&lt; 10<sup>−6</sup>' : fr(hist[k], 4)) + '</b></span><span class="chip">λ<sub>2</sub> = <b>' + fr(lam[1], 3) + '</b></span><span class="chip">λ<sub>n</sub> = <b>' + fr(lam[n - 1], 3) + '</b></span><span class="chip">λ* = <b>' + fr(ls, 3) + '</b></span>';
+    val.innerHTML = ls > 0.9999 ? 'λ* = 1&nbsp;: la loi ne converge pas (le graphe est biparti, la marche alterne entre les deux groupes de sommets).' : 'La distance décroît comme λ*<sup>k</sup>&nbsp;: à chaque pas, elle est multipliée par environ ' + fr(ls, 2) + '.';
+  }
+  svg.addEventListener('click', function (ev) { var gg = ev.target.closest ? ev.target.closest('g[data-v]') : null; if (!gg || anim) { return; } start = parseInt(gg.getAttribute('data-v'), 10); remise(); });
+  b1.addEventListener('click', function () { arreter(); lancerPas(); });
+  bGo.addEventListener('click', function () { if (auto) { arreter(); return; } if (hist.length > NMAX) { remise(); } auto = true; bGo.textContent = '❚❚ Pause'; lancerPas(); });
   document.getElementById('mk-r').addEventListener('click', remise);
   sel.addEventListener('change', function () { start = 0; construire(); });
   lazy.addEventListener('change', construire);
@@ -966,11 +1073,7 @@ Trois observations à faire avec l'animation. Sur le **cycle à six sommets** (b
 
 ### PageRank : un graphe orienté
 
-Le web est un graphe orienté gigantesque, dont les pages sont les sommets et les liens les arcs. Le classement des pages par PageRank est la loi stationnaire d'une marche aléatoire sur ce graphe, décrite dans l'encadré [PageRank](/maths/proba/markov/#pagerank) de la page Markov, avec une animation. Le seul ingrédient qui manque à ce que l'on vient de voir est la matrice. Si $P$ est la matrice de transition du web (une page sans lien sortant est reliée à toutes les pages), avec probabilité $d$ l'internaute suit un lien au hasard, avec probabilité $1 - d$ il saute vers une page tirée uniformément parmi les $n$ pages, et la **matrice de Google** est
-
-<p style="text-align:center">$\displaystyle G = d\,P + \frac{1 - d}{n}\,\mathbf{1}\mathbf{1}^{\top}.$</p>
-
-Tous ses coefficients sont strictement positifs&nbsp;: la chaîne est irréductible et apériodique, et le théorème de Perron-Frobenius assure une unique loi stationnaire $\pi$, le PageRank. La loi de l'internaute converge vers $\pi$ à vitesse au moins $d^k$, quelle que soit sa page de départ&nbsp;: avec $d = 0{,}85$, une cinquantaine de multiplications par $G$ suffisent ($0{,}85^{50} \approx 3 \times 10^{-4}$).
+Dans un graphe orienté, tel que le web (les pages sont les sommets, les liens sont les arcs), la matrice $M$ n'est plus symétrique. La matrice $P = D\_{\text{sortie}}^{-1} M$, où $D\_{\text{sortie}}$ compte les liens sortants de chaque page, reste stochastique, mais la loi stationnaire ne se lit plus sur les degrés&nbsp;: l'importance d'une page dépend de celle des pages qui pointent vers elle, et il faut résoudre $\pi P = \pi$. C'est le **PageRank**, présenté dans l'encadré [PageRank](/maths/proba/markov/#pagerank) de la page Markov, avec la matrice de Google et une animation où l'on ajoute et supprime des liens. Là où une marche sur un graphe non orienté se contente de compter les voisins, le PageRank fait circuler l'importance de page en page.
 
 ## Jeu de Nim
 
