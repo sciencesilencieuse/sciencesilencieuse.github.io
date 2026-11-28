@@ -406,6 +406,122 @@ details.solution > summary
 {
     padding: 0 0.3em;
 }
+.mat-wrap
+{
+    overflow-x: auto;
+    margin: 0.4em auto;
+    text-align: center;
+}
+.mat-titre
+{
+    margin: 0.2em 0;
+    color: #334155;
+}
+.fig table.mat
+{
+    border-collapse: separate;
+    border-spacing: 2px;
+    border: none;
+    margin: 0 auto;
+    width: auto;
+    font-variant-numeric: tabular-nums;
+}
+.fig table.mat td, .fig table.mat th
+{
+    min-width: 2.2em;
+    height: 1.9em;
+    padding: 0;
+    text-align: center;
+    vertical-align: middle;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+.fig table.mat th
+{
+    background: transparent;
+    color: #64748B;
+    font-weight: normal;
+}
+.fig table.mat td
+{
+    cursor: pointer;
+    color: #0F172A;
+}
+.fig table.mat td.nul
+{
+    color: #94A3B8;
+}
+.fig table.mat td.sel
+{
+    background: #970E53;
+    color: #fff;
+    font-weight: bold;
+}
+label.case
+{
+    display: inline-block;
+    max-width: 100%;
+    cursor: pointer;
+}
+table.dico
+{
+    border-collapse: collapse;
+    border: none;
+    margin: 1em auto;
+    font-size: 0.92em;
+    width: 100%;
+    max-width: 44rem;
+}
+.dico th
+{
+    background: #EEF4FA;
+    color: #004D80;
+    border: none;
+    border-bottom: 2px solid #004D80;
+    padding: 0.35em 0.6em;
+    text-align: left;
+}
+.dico td
+{
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0.4em 0.6em;
+    vertical-align: top;
+    text-align: left;
+}
+@media (max-width: 640px)
+{
+    .dico thead
+    {
+        display: none;
+    }
+    table.dico, .dico tbody, .dico tr, .dico td
+    {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .dico tr
+    {
+        border: 1px solid #D5DFEA;
+        border-radius: 10px;
+        margin: 0.6em 0;
+        padding: 0.3em 0.7em;
+        background: #FAFCFE;
+    }
+    .dico td
+    {
+        border: none;
+        padding: 0.15em 0;
+    }
+    .dico td::before
+    {
+        content: attr(data-l) " : ";
+        font-weight: bold;
+        color: #004D80;
+    }
+}
 </style>
 
 <script>
@@ -461,7 +577,6 @@ window.GR = (function () {
 Un **graphe**, c'est la structure la plus simple qu'on puisse imaginer&nbsp;: des points, et des traits qui en relient certains. On n'en retient que *qui est relié à qui*. La forme des traits, les distances et la position des points sur la page n'ont aucune importance. Cette pauvreté est une force&nbsp;: le même objet décrit un réseau de métro, les amitiés d'un réseau social, les atomes d'une molécule, les pages du web et leurs liens, les positions d'un jeu et les coups qui les relient, ou les tâches d'un chantier et leurs dépendances.
 
 La théorie naît en 1736 avec le problème des ponts de Königsberg, qu'Euler résout en le ramenant à un graphe.
-
 
 ## Le vocabulaire
 
