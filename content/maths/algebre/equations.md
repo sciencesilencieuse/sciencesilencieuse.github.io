@@ -418,7 +418,7 @@ window.grilleSvg = function (x0, y0, w, h, cx, cy, dx, dy) {
 
 # Équations
 
-Résoudre une équation polynomiale, c'est trouver les nombres qui annulent un polynôme. On a su le faire pour le premier et le second degré dès l'Antiquité, pour les degrés trois et quatre à la Renaissance, avant de se heurter au cinquième degré, puis de passer au calcul approché. Cette page suit cette histoire. Elle commence par le premier degré (équations, inéquations, systèmes), poursuit avec le second degré, d'abord dans les nombres réels, puis dans les nombres complexes, et monte ensuite vers les degrés supérieurs, avec des figures pour manipuler les racines.
+Résoudre une équation polynomiale, c'est trouver les nombres qui annulent un polynôme. On a su le faire pour le premier et le second degré dès l'Antiquité, pour les degrés trois et quatre à la Renaissance, avant de se heurter au cinquième degré, puis de passer au calcul approché. 
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">Équation polynomiale et racine</div>
