@@ -725,9 +725,119 @@ Un polynôme de degré 20 a 20 racines complexes. On se retrouve donc avec 40 mi
 
 ![](/racine0.png)
 
-Sont tracées ci-dessous les racines pour des degrés croissants de ces polynômes à coefficients unitaires.
+Dans la figure suivante, on choisit le degré $n$&nbsp;: sont tracées les racines des $2^n$ polynômes de degré $n$ dont les coefficients valent $1$ ou $-1$ (le coefficient dominant est pris égal à $1$, puisque $P$ et $-P$ ont les mêmes racines).
 
-![](/racdegres.png)
+<div class="fig" style="max-width:46rem">
+<div class="fig-titre">Les racines des polynômes à coefficients 1 ou −1</div>
+<p class="fig-ctl"><label for="rp-n">Degré $n$ = <span id="rp-nv" class="badge"></span></label><input type="range" id="rp-n" min="1" max="16" step="1" value="10"></p>
+<canvas id="rp-cv" width="600" height="600" role="img" aria-label="Les racines de tous les polynômes de degré n dont les coefficients valent 1 ou −1, dans le plan complexe, que l'on peut déplacer et agrandir" style="touch-action:none;cursor:grab;width:min(100%,560px);max-width:none;"></canvas>
+<p class="fig-ctl"><button type="button" id="rp-go">Animer ▶</button><button type="button" id="rp-zp">Zoom +</button><button type="button" id="rp-zm">Zoom −</button><button type="button" id="rp-r">Vue initiale</button><button type="button" id="rp-z1">Près de 1</button><button type="button" id="rp-zi">Près de i</button></p>
+<p class="fig-val" id="rp-val"></p>
+<p class="fig-val note">Le calcul se fait dans la page, en arrière-plan. Glisser pour déplacer, molette ou boutons pour zoomer. Cercle en pointillés&nbsp;: le cercle unité.</p>
+</div>
+<script>
+(function () {
+  var cv = document.getElementById('rp-cv'), ctx = cv.getContext('2d'), sn = document.getElementById('rp-n'), nv = document.getElementById('rp-nv'), val = document.getElementById('rp-val'), bGo = document.getElementById('rp-go');
+  var W = 600, H = 600, R0 = 1.8, cx = 0, cy = 0, R = R0, n = 10, morceaux = [], total = 0, avance = 0, travail = null, worker = null, cache = {}, auto = null, sale = false, ptr = null;
+  /* calcul : pour chaque polynôme x^n + x^(n-1) + a_(n-2) x^(n-2) + ... + a_0 (a_k = ±1), racines par la méthode de Durand-Kerner ;
+     les polynômes dont le coefficient de x^(n-1) vaut −1 ont les racines opposées, d'où les 2n points par polynôme */
+  var SRC = 'function calc(n,m0,m1){var c=new Float64Array(n+1),zr=new Float64Array(n),zi=new Float64Array(n),out=new Float32Array((m1-m0)*2*n*2),o=0,m,k,i,j,it;' +
+    'for(m=m0;m<m1;m++){c[n]=1;c[n-1]=1;for(k=0;k<n-1;k++){c[k]=((m>>k)&1)?1:-1;}' +
+    'for(k=0;k<n;k++){var a=6.283185307179586*k/n+0.35;zr[k]=Math.cos(a);zi[k]=Math.sin(a);}' +
+    'for(it=0;it<120;it++){var dm=0;for(i=0;i<n;i++){var pr=1,pi=0,t;for(j=n-1;j>=0;j--){t=pr*zr[i]-pi*zi[i]+c[j];pi=pr*zi[i]+pi*zr[i];pr=t;}' +
+    'var qr=1,qi=0;for(j=0;j<n;j++){if(j!==i){var xr=zr[i]-zr[j],xi=zi[i]-zi[j];t=qr*xr-qi*xi;qi=qr*xi+qi*xr;qr=t;}}' +
+    'var d=qr*qr+qi*qi;if(d<1e-300){continue;}var sr=(pr*qr+pi*qi)/d,si=(pi*qr-pr*qi)/d;zr[i]-=sr;zi[i]-=si;var e=Math.abs(sr)+Math.abs(si);if(e>dm){dm=e;}}if(dm<1e-11){break;}}' +
+    'for(k=0;k<n;k++){out[o++]=zr[k];out[o++]=zi[k];out[o++]=-zr[k];out[o++]=-zi[k];}}return out;}';
+  var calc = new Function(SRC + ';return calc;')();
+  try {
+    var url = URL.createObjectURL(new Blob([SRC + ';onmessage=function(e){var d=e.data;postMessage({id:d.id,pts:calc(d.n,d.a,d.b),a:d.a,b:d.b},[]);};'], { type: 'text/javascript' }));
+    worker = new Worker(url);
+    worker.onmessage = recu;
+    worker.onerror = function () { worker = null; };
+  } catch (err) { worker = null; }
+  var idCalc = 0, TAILLE = 1500;
+  function demarrer() {
+    idCalc++; morceaux = []; avance = 0; total = Math.pow(2, n - 1); travail = { n: n, id: idCalc };
+    suite();
+  }
+  function suite() {
+    if (!travail || travail.n !== n) { return; }
+    if (avance >= total) { travail = null; cache[n] = morceaux; legende(); return; }
+    var b = Math.min(total, avance + Math.max(1, Math.round(TAILLE * 12 / n)));
+    if (worker) { worker.postMessage({ id: idCalc, n: n, a: avance, b: b }); }
+    else { var id = idCalc, a = avance; setTimeout(function () { if (id === idCalc) { recu({ data: { id: id, pts: calc(n, a, b), a: a, b: b } }); } }, 0); }
+  }
+  function recu(e) {
+    var d = e.data; if (d.id !== idCalc || !travail) { return; }
+    morceaux.push(d.pts); avance = d.b; sale = true; planifier(); legende(); suite();
+  }
+  function legende() {
+    var pts = 0, i; for (i = 0; i < morceaux.length; i++) { pts += morceaux[i].length / 2; }
+    nv.textContent = n;
+    val.innerHTML = 'Degré <b>' + n + '</b>&nbsp;: ' + Math.pow(2, n).toLocaleString('fr-FR') + ' polynômes, ' + (n * Math.pow(2, n)).toLocaleString('fr-FR') + ' racines' + (travail ? ' &nbsp;·&nbsp; calcul en cours (' + Math.round(100 * avance / total) + '&nbsp;%)' : '');
+  }
+  var grille = new Float32Array(W * H), img = ctx.createImageData(W, H);
+  var STOPS = [[0, [255, 255, 255]], [0.3, [172, 202, 228]], [0.62, [0, 77, 128]], [1, [151, 14, 83]]];
+  function couleur(t) { var i; for (i = 1; i < STOPS.length; i++) { if (t <= STOPS[i][0]) { var a = STOPS[i - 1], b = STOPS[i], u = (t - a[0]) / (b[0] - a[0]); return [a[1][0] + (b[1][0] - a[1][0]) * u, a[1][1] + (b[1][1] - a[1][1]) * u, a[1][2] + (b[1][2] - a[1][2]) * u]; } } return STOPS[STOPS.length - 1][1]; }
+  function dessiner() {
+    var r = n <= 8 ? 3 : (R < 0.5 ? 3 : R < 1.2 ? 2 : 1), k, i, x, y, dx, dy, p, w, s = W / (2 * R), mx = 0, c, v, o;
+    grille.fill(0);
+    for (k = 0; k < morceaux.length; k++) {
+      var a = morceaux[k];
+      for (i = 0; i < a.length; i += 2) {
+        x = Math.round((a[i] - cx) * s + W / 2); y = Math.round(H / 2 - (a[i + 1] - cy) * s);
+        if (x < r || y < r || x >= W - r || y >= H - r) { continue; }
+        for (dy = -r; dy <= r; dy++) { for (dx = -r; dx <= r; dx++) { w = r === 1 ? (dx === 0 && dy === 0 ? 1 : 0.35) : Math.exp(-(dx * dx + dy * dy) / (0.55 * r * r)); grille[(y + dy) * W + x + dx] += w; } }
+      }
+    }
+    for (p = 0; p < grille.length; p++) { if (grille[p] > mx) { mx = grille[p]; } }
+    var ech = [], q99; for (p = 0; p < grille.length; p += 5) { if (grille[p] > 0) { ech.push(grille[p]); } }
+    ech.sort(function (u, v) { return u - v; }); q99 = ech.length ? ech[Math.floor(0.985 * (ech.length - 1))] : 1;
+    var ref = Math.log(1 + Math.max(n <= 8 ? mx * 0.9 : q99 * 1.4, 1));
+    for (p = 0; p < grille.length; p++) {
+      v = grille[p]; o = 4 * p;
+      if (v <= 0) { img.data[o] = 255; img.data[o + 1] = 255; img.data[o + 2] = 255; img.data[o + 3] = 255; continue; }
+      c = couleur(Math.min(1, Math.pow(Math.log(1 + v) / ref, 0.85)));
+      img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    ctx.strokeStyle = 'rgba(100,116,139,0.4)'; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.arc(W / 2 - cx * s, H / 2 + cy * s, s, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(0, H / 2 + cy * s); ctx.lineTo(W, H / 2 + cy * s); ctx.moveTo(W / 2 - cx * s, 0); ctx.lineTo(W / 2 - cx * s, H); ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.font = '13px Georgia, serif'; ctx.textAlign = 'left';
+    ctx.fillText('1', W / 2 - cx * s + s + 4, H / 2 + cy * s - 5); ctx.fillText('i', W / 2 - cx * s + 5, H / 2 + cy * s - s - 4);
+  }
+  var dtmp = 0;
+  function planifier() { if (!dtmp) { dtmp = requestAnimationFrame(function () { dtmp = 0; dessiner(); }); } }
+  function zoomer(f, ux, uy) { var nR = Math.max(0.01, Math.min(R0, R * f)), zr = cx + R * ux, zi = cy - R * uy; R = nR; cx = zr - R * ux; cy = zi + R * uy; borner(); planifier(); }
+  function borner() { cx = Math.max(-2.5, Math.min(2.5, cx)); cy = Math.max(-2.5, Math.min(2.5, cy)); }
+  function rel(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1]; }
+  cv.addEventListener('wheel', function (e) { e.preventDefault(); var u = rel(e); zoomer(e.deltaY < 0 ? 0.8 : 1.25, u[0], u[1]); }, { passive: false });
+  cv.addEventListener('pointerdown', function (e) { cv.setPointerCapture(e.pointerId); ptr = [e.clientX, e.clientY]; cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointermove', function (e) { if (!ptr) { return; } var r = cv.getBoundingClientRect(); cx -= (e.clientX - ptr[0]) / r.width * 2 * R; cy += (e.clientY - ptr[1]) / r.height * 2 * R; ptr = [e.clientX, e.clientY]; borner(); planifier(); });
+  function lache() { ptr = null; cv.style.cursor = 'grab'; }
+  cv.addEventListener('pointerup', lache); cv.addEventListener('pointercancel', lache);
+  cv.addEventListener('dblclick', function (e) { var u = rel(e); zoomer(0.5, u[0], u[1]); });
+  document.getElementById('rp-zp').addEventListener('click', function () { zoomer(0.5, 0, 0); });
+  document.getElementById('rp-zm').addEventListener('click', function () { zoomer(2, 0, 0); });
+  document.getElementById('rp-r').addEventListener('click', function () { cx = 0; cy = 0; R = R0; planifier(); });
+  document.getElementById('rp-z1').addEventListener('click', function () { cx = 1; cy = 0; R = 0.4; planifier(); });
+  document.getElementById('rp-zi').addEventListener('click', function () { cx = 0; cy = 1; R = 0.4; planifier(); });
+  function choisir(m) {
+    n = m; sn.value = m; nv.textContent = m;
+    if (cache[m]) { morceaux = cache[m]; travail = null; idCalc++; avance = total = 1; sale = true; legende(); planifier(); }
+    else { demarrer(); legende(); }
+  }
+  sn.addEventListener('input', function () { arreter(); choisir(parseInt(sn.value, 10)); });
+  function arreter() { if (auto) { clearInterval(auto); auto = null; bGo.textContent = 'Animer ▶'; } }
+  bGo.addEventListener('click', function () {
+    if (auto) { arreter(); return; }
+    bGo.textContent = 'Pause ❚❚'; var m = 1; choisir(m);
+    auto = setInterval(function () { if (travail) { return; } m++; if (m > 16) { arreter(); return; } choisir(m); }, 1100);
+  });
+  choisir(10);
+})();
+</script>
 
 {{% notice type="note" round="true" %}}
 [Cette page](https://math.ucr.edu/home/baez/roots/) pour en savoir plus. Ça parle même de dragons&nbsp;!
