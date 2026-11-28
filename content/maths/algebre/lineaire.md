@@ -739,7 +739,11 @@ table.dico
 
 # Algèbre linéaire
 
-L'algèbre linéaire est un outil fondamental pour la physique et en particulier pour la **physique quantique** dont c'est la base même.
+Le mot «&nbsp;linéaire&nbsp;» résume une idée très simple&nbsp;: **les effets s'additionnent**. Si une cause double, son effet double&nbsp;; si deux causes agissent ensemble, l'effet total est la somme des effets de chacune. Une application $f$ est linéaire quand $f(x + y) = f(x) + f(y)$ et $f(\lambda x) = \lambda f(x)$. Un ressort peu tendu, un circuit électrique, une corde qui vibre faiblement, deux ondes qui se croisent sans se gêner obéissent, au moins en première approximation, à cette règle.
+
+L'algèbre linéaire est la théorie complète de ce cas favorable. Elle décrit les objets que l'on peut additionner et dilater (les **espaces vectoriels**&nbsp;: flèches, listes de nombres, fonctions, signaux), les applications qui respectent ces opérations (les **applications linéaires**) et l'outil qui permet de les calculer, la **matrice**, un tableau de nombres qui contient tout le comportement d'une application dès qu'on a choisi un repère. Changer de repère transforme souvent un problème enchevêtré en problèmes indépendants, que l'on résout un à un.
+
+Sa force tient à deux faits. D'une part, les problèmes linéaires se résolvent par des algorithmes systématiques, ce qui est loin d'être le cas des problèmes non linéaires. D'autre part, on peut souvent ramener un problème non linéaire à un problème linéaire&nbsp;: la dérivée d'une fonction n'est rien d'autre que sa meilleure approximation linéaire autour d'un point. On retrouve donc l'algèbre linéaire dans toutes les sciences. En physique quantique, l'état d'un système est un vecteur, la superposition de deux états possibles est encore un état possible, et les grandeurs mesurables sont des matrices dont les valeurs propres sont les résultats possibles des mesures. Les rotations d'un objet en 3D à l'écran sont des produits de matrices, le classement des pages du web est un vecteur propre, et les réseaux de neurones multiplient des matrices des milliards de fois.
 
 {{< youtube-plus id="zvwruVJF2qo" ratio="16x9" width="800px" rounded=true shadow=true >}}
 
