@@ -1111,7 +1111,7 @@ Chaque ligne de $H$ est une équation que doivent vérifier les mots de code. On
 </div>
 
 Pour le code de Hamming, les trois lignes de $H$ sont les équations
-$x\_1 + x\_3 + x\_5 + x\_7 = 0$, $x\_2 + x\_3 + x\_6 + x\_7 = 0$ et $x\_4 + x\_5 + x\_6 + x\_7 = 0$. Les sept colonnes de $H$, lues de haut en bas, sont les écritures binaires des nombres de $1$ à $7$&nbsp;: la première colonne est $(1, 0, 0)$, soit $1$, la troisième $(1, 1, 0)$, soit $3$, la septième $(1, 1, 1)$, soit $7$. Cet arrangement paraît anecdotique&nbsp;; il rend le décodage presque immédiat, comme on le verra.
+$x\_1 + x\_3 + x\_5 + x\_7 = 0$, $x\_2 + x\_3 + x\_6 + x\_7 = 0$ et $x\_4 + x\_5 + x\_6 + x\_7 = 0$. Les sept colonnes de $H$, lues de haut en bas, sont les écritures binaires des nombres de $1$ à $7$&nbsp;: la première colonne est $(1, 0, 0)$, soit $1$, la troisième $(1, 1, 0)$, soit $3$, la septième $(1, 1, 1)$, soit $7$. Cet arrangement paraît anecdotique&nbsp;; il rend le décodage presque immédiat, comme on le verra. Ces sept colonnes sont aussi les sept points du plan de Fano, étudié dans la page [Géométrie projective](../../geometrie/projective/#un-plan-à-sept-points-le-plan-de-fano).
 
 C'est ici que le théorème du rang entre en jeu.
 

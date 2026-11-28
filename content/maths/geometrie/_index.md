@@ -108,6 +108,22 @@ Géométrie et physique sont intimement liées. Le développement de la géomét
 </div>
 </div>
 
+<div class="math-card c-vert">
+<div class="math-card-head">
+<span class="math-illus" aria-hidden="true"><img src="/illus/presprojective.svg" alt=""></span>
+<h3><a href="./projective/">Géométrie projective</a></h3>
+</div>
+<div class="carte-texte">Des parallèles qui se rejoignent à l'horizon au plan de Fano, ses sept points et son lien avec le code de Hamming.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./projective/#parallèles-qui-se-rejoignent-la-perspective" class="math-btn">Perspective</a>
+  <a href="./projective/#le-plan-projectif" class="math-btn">Plan projectif</a>
+  <a href="./projective/#un-plan-à-sept-points-le-plan-de-fano" class="math-btn">Plan de Fano</a>
+  <a href="./projective/#du-plan-de-fano-au-code-de-hamming" class="math-btn">Code de Hamming</a>
+</div>
+</div>
+</div>
+
 <div class="math-card c-magenta">
 <div class="math-card-head">
 <span class="math-illus" aria-hidden="true"><img src="/formes.svg" alt=""></span>
