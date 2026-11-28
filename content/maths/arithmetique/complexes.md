@@ -631,6 +631,11 @@ Dans la figure suivante, on déplace les points $z$ et $w$ (à la souris ou au d
 })();
 </script>
 
+<details class="encadre">
+<summary class="encadre-titre">Des nombres «&nbsp;imaginaires&nbsp;»</summary>
+<p>C'est Descartes qui, en 1637, baptise «&nbsp;imaginaires&nbsp;» les racines carrées de nombres négatifs&nbsp;; le mot est une moquerie, et il est resté. Longtemps, on a utilisé ces nombres comme un échafaudage dont on espérait ne rien retrouver dans le résultat. Leur représentation par des points du plan est proposée en 1797 par un arpenteur danois, Caspar Wessel, dans une revue de l'Académie de Copenhague que personne ne lit, puis redécouverte en 1806 par Jean-Robert Argand, un employé de bureau parisien, et popularisée par Gauss à partir de 1831.</p>
+</details>
+
 <div class="bloc bloc-def">
 <div class="bloc-titre">Forme exponentielle</div>
 
@@ -643,6 +648,12 @@ Avec cette écriture, le théorème précédent n'est plus qu'une règle sur les
 <details class="encadre">
 <summary class="encadre-titre">Pourquoi $\mathrm{e}^{\mathrm{i}\theta} = \cos\theta + \mathrm{i}\sin\theta$&nbsp;?</summary>
 <p>La fonction exponentielle réelle est la somme de la série $\mathrm{e}^x = \sum_{k \ge 0} \frac{x^k}{k!}$, et c'est cette série qui sert de définition pour un exposant complexe. En remplaçant $x$ par $\mathrm{i}\theta$ et en séparant les termes pairs et les termes impairs (les puissances de $\mathrm{i}$ valent successivement $1$, $\mathrm{i}$, $-1$, $-\mathrm{i}$), on obtient $\mathrm{e}^{\mathrm{i}\theta} = \Big(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \dots\Big) + \mathrm{i}\Big(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \dots\Big)$, c'est-à-dire les séries de $\cos\theta$ et de $\sin\theta$. Voir aussi la page sur le <a href="../exponentielle/">nombre e</a>.</p>
+</details>
+
+<details class="encadre">
+<summary class="encadre-titre">Le plus beau théorème</summary>
+<p>Dans son cours de physique, Richard Feynman présente la formule d'Euler, dont $\mathrm{e}^{\mathrm{i}\pi} + 1 = 0$ est un cas particulier, comme «&nbsp;la formule la plus remarquable des mathématiques&nbsp;». On raconte que le mathématicien Benjamin Peirce, la démontrant au tableau devant ses étudiants de Harvard, aurait conclu&nbsp;: «&nbsp;Messieurs, cela est absolument paradoxal, nous ne pouvons le comprendre, et nous ne savons pas ce que cela signifie, mais nous l'avons démontré, et donc nous savons que cela doit être la vérité.&nbsp;»</p>
+<p>Une façon de se représenter la formule&nbsp;: multiplier par $\mathrm{e}^{\mathrm{i}\theta}$ fait tourner d'un angle $\theta$ dans le plan, et un demi-tour, d'angle $\pi$, change tout nombre en son opposé.</p>
 </details>
 
 ## Racines de l'unité {#racines-de-lunité}

@@ -45,6 +45,39 @@ weight = 1
     border-radius:10px;
     padding:5px 20px 5px 20px;
 }
+.encadre
+{
+    max-width: 40rem;
+    margin: 1.4em auto;
+    border: 2px solid #006C65;
+    border-radius: 12px;
+    background: #F3F8F7;
+    padding: 0.6em 1.3em 0.4em 1.3em;
+}
+.encadre-titre
+{
+    font-weight: bold;
+    color: #006C65;
+    margin-bottom: 0.3em;
+}
+details.encadre > summary
+{
+    display: block;
+    cursor: pointer;
+    list-style: none;
+}
+details.encadre > summary::-webkit-details-marker
+{
+    display: none;
+}
+details.encadre > summary::before
+{
+    content: "\25B8\00A0";
+}
+details.encadre[open] > summary::before
+{
+    content: "\25BE\00A0";
+}
 </style>
 
 
@@ -54,6 +87,12 @@ weight = 1
 
 
 {{< youtube-plus id="v5NTpB6DGbQ" ratio="16x9" width="800px" rounded=true shadow=true >}}
+
+<details class="encadre">
+<summary class="encadre-titre">Un bœuf à Plymouth, ou la sagesse des foules</summary>
+<p>En 1906, à la foire aux bestiaux de Plymouth, 787 visiteurs payent six pence pour estimer le poids d'un bœuf une fois dépecé. Francis Galton récupère les tickets. La médiane des estimations est de $1\,207$ livres, pour un poids réel de $1\,198$ livres, soit moins de $1$&nbsp;% d'écart&nbsp;; la moyenne, $1\,197$ livres, est à une livre près. Galton, qui n'avait guère confiance dans le jugement du peuple, rapporte dans <i>Nature</i> (1907) que le verdict collectif est plus fiable qu'il ne s'y attendait.</p>
+<p>Moyenne et médiane ne disent pas la même chose quand les valeurs sont très inégales. Quand Bill Gates entre dans un bar, le revenu moyen des clients devient celui d'un milliardaire, alors que le revenu médian n'a pas bougé.</p>
+</details>
 
 <br>
 

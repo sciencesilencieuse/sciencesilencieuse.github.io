@@ -25,6 +25,39 @@ hidden = false
   {
     color: #006C65;
   }
+.encadre
+{
+    max-width: 40rem;
+    margin: 1.4em auto;
+    border: 2px solid #006C65;
+    border-radius: 12px;
+    background: #F3F8F7;
+    padding: 0.6em 1.3em 0.4em 1.3em;
+}
+.encadre-titre
+{
+    font-weight: bold;
+    color: #006C65;
+    margin-bottom: 0.3em;
+}
+details.encadre > summary
+{
+    display: block;
+    cursor: pointer;
+    list-style: none;
+}
+details.encadre > summary::-webkit-details-marker
+{
+    display: none;
+}
+details.encadre > summary::before
+{
+    content: "\25B8\00A0";
+}
+details.encadre[open] > summary::before
+{
+    content: "\25BE\00A0";
+}
 </style>
 
 
@@ -67,6 +100,12 @@ Ok, on peut rattraper la tortue, mais comment faire en pratique si on devait pro
 - Le plus simple&nbsp;: toujours orienter son vecteur vitesse (la direction de son mouvement) vers la cible.
 
 Dans le deuxième cas, on obtient une famille de courbes particulières appelées **courbes de poursuite**.
+
+<details class="encadre">
+<summary class="encadre-titre">Bouguer, les pirates et les faucons</summary>
+<p>Les courbes de poursuite sont étudiées pour la première fois par Pierre Bouguer, en 1732, à propos d'un navire qui en chasse un autre. L'hydrographe cherche la route que doit suivre le poursuivant s'il pointe à chaque instant son étrave vers sa proie.</p>
+<p>La nature n'est pas toujours aussi directe. Des mesures de Vance Tucker (2000) sur des faucons pèlerins montrent qu'ils fondent sur leur proie selon une spirale plutôt qu'en ligne droite. L'explication proposée est que l'œil du faucon voit le plus nettement sur le côté de la tête (à environ $40°$ de l'axe du bec)&nbsp;: pour garder la proie dans cette direction sans tourner la tête, qui freinerait la chute, le faucon suit une spirale.</p>
+</details>
 
 Extrait d'un manuel de l'US Air Force distribué aux mitrailleurs&nbsp;: 
 

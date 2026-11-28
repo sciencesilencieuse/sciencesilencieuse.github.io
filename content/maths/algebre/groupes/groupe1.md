@@ -59,6 +59,39 @@ ul
 {
 margin-top:-0.5em;
 }
+.encadre
+{
+    max-width: 40rem;
+    margin: 1.4em auto;
+    border: 2px solid #006C65;
+    border-radius: 12px;
+    background: #F3F8F7;
+    padding: 0.6em 1.3em 0.4em 1.3em;
+}
+.encadre-titre
+{
+    font-weight: bold;
+    color: #006C65;
+    margin-bottom: 0.3em;
+}
+details.encadre > summary
+{
+    display: block;
+    cursor: pointer;
+    list-style: none;
+}
+details.encadre > summary::-webkit-details-marker
+{
+    display: none;
+}
+details.encadre > summary::before
+{
+    content: "\25B8\00A0";
+}
+details.encadre[open] > summary::before
+{
+    content: "\25BE\00A0";
+}
 </style>
 
 
@@ -169,6 +202,12 @@ Deux grandes dynasties de groupe se partagent le royaume&nbsp;:
 - les groupes cycliques qui peuvent décomposer tous les groupes abéliens.
 - les groupes symétriques auxquels peuvent se rapporter tout groupe d’ordre fini. 
 
+
+<details class="encadre">
+<summary class="encadre-titre">Galois, la nuit d'avant</summary>
+<p>Évariste Galois est celui qui, vers 1830, utilise le mot «&nbsp;groupe&nbsp;» au sens moderne pour comprendre quand une équation est résoluble par radicaux. Ses mémoires ont pourtant eu de la malchance&nbsp;: celui de 1829 est confié à Cauchy, celui de 1830 est perdu à la mort de Fourier, celui de 1831 est jugé incompréhensible par Poisson.</p>
+<p>Dans la nuit du 29 au 30 mai 1832, Galois écrit à son ami Auguste Chevalier une lettre où il résume ses idées, avant un duel dont les circonstances restent mal connues. Blessé à l'abdomen le 30 mai, il meurt le lendemain, à 20 ans. Ses travaux ne seront publiés qu'en 1846 par Liouville.</p>
+</details>
 
 ## Groupes cycliques et groupes symétriques
 
@@ -317,6 +356,12 @@ On obtient bien la permutation cyclique $(123)$ dans laquelle $1\rightarrow 2\ri
 Autre exemple : $(321)\cdot (12) = (1)(23)(2) = (23)$
 
 </div>
+
+<details class="encadre">
+<summary class="encadre-titre">Le Rubik's Cube et ses 43 trillions de positions</summary>
+<p>Ernő Rubik, professeur d'architecture à Budapest, construit son cube en 1974 pour faire sentir les rotations dans l'espace à ses étudiants. Il lui faut un mois pour remettre en ordre son propre cube. Les six rotations de face engendrent un groupe fini, dont l'ordre est $43\,252\,003\,274\,489\,856\,000$, soit environ $4{,}3 \times 10^{19}$ positions. À une position par seconde, il faudrait plus de mille milliards d'années pour toutes les visiter, soit une centaine de fois l'âge de l'Univers.</p>
+<p>Malgré ce nombre, toute position se résout en $20$ quarts ou demi-tours de face au plus&nbsp;: ce «&nbsp;nombre de Dieu&nbsp;» a été établi en 2010 par Tomas Rokicki, Herbert Kociemba, Morley Davidson et John Dethridge, grâce à environ $35$ années de calcul offertes par Google.</p>
+</details>
 
 ## Sous-groupes, morphismes, classes et groupes quotients
 

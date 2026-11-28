@@ -50,6 +50,39 @@ details > summary:first-of-type {
 details[open] > summary:first-of-type {
   list-style-type: disclosure-open;
 }
+.encadre
+{
+    max-width: 40rem;
+    margin: 1.4em auto;
+    border: 2px solid #006C65;
+    border-radius: 12px;
+    background: #F3F8F7;
+    padding: 0.6em 1.3em 0.4em 1.3em;
+}
+.encadre-titre
+{
+    font-weight: bold;
+    color: #006C65;
+    margin-bottom: 0.3em;
+}
+details.encadre > summary
+{
+    display: block;
+    cursor: pointer;
+    list-style: none;
+}
+details.encadre > summary::-webkit-details-marker
+{
+    display: none;
+}
+details.encadre > summary::before
+{
+    content: "\25B8\00A0";
+}
+details.encadre[open] > summary::before
+{
+    content: "\25BE\00A0";
+}
 </style>
 
 
@@ -283,7 +316,8 @@ Or ici, le nombre d'échantillons correspond à la dimension. Par conséquent l'
 
 On comprend mieux pourquoi un algorithme comme KNN qui vise à prédire une valeur ou catégorie en regardant celle des plus proches voisins galère en grande dimension&nbsp;; tous les voisins sont à peu près à la même distance...
 
-
-
-
-
+<details class="encadre">
+<summary class="encadre-titre">Empiler des boulets de canon</summary>
+<p>Vers 1590, Walter Raleigh demande à son assistant Thomas Harriot comment empiler au mieux des boulets de canon sur le pont de ses navires. En 1611, Kepler affirme que l'empilement des marchands de fruits, en pyramide, est le plus dense possible&nbsp;: il occupe $\frac{\pi}{\sqrt{18}} \approx 74$&nbsp;% de l'espace. Tout le monde en est convaincu, personne ne le démontre. Thomas Hales annonce une preuve en 1998, par un calcul informatique de grande taille, et il faudra attendre 2014 pour une vérification entièrement formelle, par ordinateur.</p>
+<p>En dimension supérieure, on ne sait presque rien&nbsp;: les dimensions $8$ et $24$ font exception. Maryna Viazovska a démontré en 2016 que l'empilement optimal en dimension $8$ est celui du réseau $E_8$, où chaque boule en touche $240$ autres, puis, avec Henry Cohn, Abhinav Kumar, Stephen Miller et Danylo Radchenko, que c'est le réseau de Leech en dimension $24$ (chaque boule en touche $196\,560$). Elle a reçu la médaille Fields en 2022. En dimension $3$, chaque boule en touche $12$ autres.</p>
+</details>

@@ -27,6 +27,39 @@ weight = 3
 {
     overflow-x: auto; 
 }
+.encadre
+{
+    max-width: 40rem;
+    margin: 1.4em auto;
+    border: 2px solid #006C65;
+    border-radius: 12px;
+    background: #F3F8F7;
+    padding: 0.6em 1.3em 0.4em 1.3em;
+}
+.encadre-titre
+{
+    font-weight: bold;
+    color: #006C65;
+    margin-bottom: 0.3em;
+}
+details.encadre > summary
+{
+    display: block;
+    cursor: pointer;
+    list-style: none;
+}
+details.encadre > summary::-webkit-details-marker
+{
+    display: none;
+}
+details.encadre > summary::before
+{
+    content: "\25B8\00A0";
+}
+details.encadre[open] > summary::before
+{
+    content: "\25BE\00A0";
+}
 </style>
 
 
@@ -42,6 +75,12 @@ C'est d'ailleurs assez fréquent que notre intuition soit aux fraises lorsqu'il 
 
 {{< youtube-plus id="1Wpajb8Dk04" ratio="16x9" width="800px" rounded=true shadow=true >}}
 
+<details class="encadre">
+<summary class="encadre-titre">Les présidents américains</summary>
+<p>Dans un groupe de $23$ personnes, la probabilité que deux aient le même anniversaire dépasse $50$&nbsp;% ($50{,}7$&nbsp;%). Ce n'est pas si surprenant si l'on compte les paires plutôt que les personnes&nbsp;: $23$ personnes forment $\frac{23 \times 22}{2} = 253$ paires, et chacune a une chance sur $365$ de coïncider. À $30$ personnes, la probabilité monte à $70$&nbsp;%&nbsp;; à $50$, à $97$&nbsp;%&nbsp;; à $57$, à $99$&nbsp;%.</p>
+<p>Les présidents des États-Unis en offrent un exemple concret. Sur les $44$ premiers, la probabilité d'une coïncidence est de $93$&nbsp;% environ, et elle s'est produite&nbsp;: James Polk (11<sup>e</sup>) et Warren Harding (29<sup>e</sup>) sont nés tous deux un 2 novembre.</p>
+</details>
+
 
 ## Spaghetti et inégalité triangulaire
 
@@ -56,6 +95,12 @@ Quelle est la probabilité de pouvoir faire un triangle avec les 3 bouts obtenus
 ## Paradoxe des deux enfants
 
 Le paradoxe des deux enfants repose grandement sur la formulation et provoque encore parfois des débats passionnés.
+
+<details class="encadre">
+<summary class="encadre-titre">Martin Gardner s'est trompé (ou presque)</summary>
+<p>La question vient d'un article de Martin Gardner dans <i>Scientific American</i>, en 1959. M. Jones a deux enfants, dont l'aîné est une fille&nbsp;: quelle est la probabilité que les deux soient des filles&nbsp;? Réponse&nbsp;: $\frac{1}{2}$. M. Smith a deux enfants, dont au moins un garçon&nbsp;: quelle est la probabilité que les deux soient des garçons&nbsp;? Réponse de Gardner&nbsp;: $\frac{1}{3}$.</p>
+<p>Des lecteurs ont protesté, et Gardner a fini par reconnaître que le second énoncé était ambigu. Tout dépend de la façon dont on a appris qu'il y avait un garçon&nbsp;: si M. Smith a été choisi parce qu'il a au moins un garçon, c'est $\frac{1}{3}$&nbsp;; si l'on a rencontré au hasard l'un de ses deux enfants et que c'était un garçon, c'est $\frac{1}{2}$.</p>
+</details>
 
 
 {{< youtube-plus id="MeoIzbjC_HM" ratio="16x9" width="800px" rounded=true shadow=true >}}
@@ -207,6 +252,12 @@ Certes, le hasard permet d'augmenter ses chances, mais tant que la distribution 
 ## Problème du secrétaire
 
 Dans ce problème aux nombreux noms, il s'agit d'imaginer une stratégie optimale pour choisir avec la plus grande probabilité le meilleur candidat. Les candidats défilent un à un sans retour possible et on doit décider pour chacun si on le rejette ou si c'est celui qu'on embauche.
+
+<details class="encadre">
+<summary class="encadre-titre">Kepler et ses onze prétendantes</summary>
+<p>Veuf en 1611, Johannes Kepler cherche une seconde épouse. D'après ses lettres, il passe en revue onze candidates avant de se décider pour la cinquième (Susanna Reuttinger, qu'il épouse en 1613). L'anecdote est souvent citée à propos du problème du secrétaire&nbsp;: avec onze candidates, la stratégie optimale consiste à en laisser passer quatre (environ $11/\mathrm{e}$), puis à choisir la première qui dépasse toutes celles déjà vues.</p>
+<p>Le problème, sous la forme du «&nbsp;jeu de Googol&nbsp;», est popularisé par Martin Gardner en 1960. Il tire son nom du secrétaire à engager, mais s'applique à tout choix irréversible&nbsp;: trouver un appartement, un associé, un parking.</p>
+</details>
 
 {{< runpython lang="python" mode="toggle" default="code" height="400" width="800" >}}
 from random import random,shuffle

@@ -813,6 +813,12 @@ Jusque-là, rien de bien folichon... Mais si l'on libère la variable de nos pol
 Le plan complexe, le module et l'argument sont présentés dans la page [Nombres complexes](../../arithmetique/complexes/#plan).
 {{% /notice %}}
 
+<details class="encadre">
+<summary class="encadre-titre">Diviser dix en deux parties dont le produit vaut quarante</summary>
+<p>Dans l'<i>Ars Magna</i> (1545), Cardan pose le problème suivant&nbsp;: partager $10$ en deux parties dont le produit vaut $40$. Si les parties sont $x$ et $10 - x$, il faut $x(10 - x) = 40$, soit $x^2 - 10x + 40 = 0$, de discriminant $100 - 160 = -60 < 0$&nbsp;: aucune solution réelle, puisque le produit de deux parties de $10$ ne dépasse jamais $25$.</p>
+<p>Cardan donne pourtant la réponse $5 + \sqrt{-15}$ et $5 - \sqrt{-15}$, dont la somme vaut bien $10$ et le produit $25 - (-15) = 40$. Il vérifie le calcul en laissant de côté, dit-il, les tortures de l'esprit qu'il impose, et conclut que la subtilité de l'arithmétique va ainsi jusqu'à un point aussi raffiné qu'inutile. Quelques décennies plus tard, Bombelli montre que ces nombres, qu'on prenait pour un artifice, sont indispensables dès le troisième degré (voir plus bas).</p>
+</details>
+
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Équation du second degré dans les complexes</div>
 

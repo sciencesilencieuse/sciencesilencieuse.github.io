@@ -58,6 +58,39 @@ ul
 margin-top:-0.5em;
 margin-bottom:0em;
 }
+.encadre
+{
+    max-width: 40rem;
+    margin: 1.4em auto;
+    border: 2px solid #006C65;
+    border-radius: 12px;
+    background: #F3F8F7;
+    padding: 0.6em 1.3em 0.4em 1.3em;
+}
+.encadre-titre
+{
+    font-weight: bold;
+    color: #006C65;
+    margin-bottom: 0.3em;
+}
+details.encadre > summary
+{
+    display: block;
+    cursor: pointer;
+    list-style: none;
+}
+details.encadre > summary::-webkit-details-marker
+{
+    display: none;
+}
+details.encadre > summary::before
+{
+    content: "\25B8\00A0";
+}
+details.encadre[open] > summary::before
+{
+    content: "\25BE\00A0";
+}
 </style>
 
 
@@ -609,6 +642,12 @@ Le nombre $r = \frac{m}{n}$ est un rationnel, et il est strictement compris entr
 Jusque-là, on s'est contenté de définir l'ensemble des réels en ajoutant aux rationnels la propriété de la borne supérieure, mais sans jamais s'assurer qu'une telle extension était réellement organique. 
 
 Le mathématicien allemand Dedekind a donné une recette de construction explicite des réels à partir des rationnels comme seul ingrédient. Et on verra que la propriété cruciale de la borne supérieure découle naturellement de cette construction.
+
+<details class="encadre">
+<summary class="encadre-titre">Le 24 novembre 1858</summary>
+<p>Dedekind a 27 ans. Il vient d'être nommé professeur à l'École polytechnique de Zurich, où il enseigne pour la première fois le calcul différentiel. Il est gêné de devoir justifier qu'une suite croissante et majorée converge en s'appuyant sur des évidences géométriques, sans démonstration arithmétique. Il décide de chercher la vraie raison de la continuité de la droite.</p>
+<p>Dans la préface de son livre, il donne la date à laquelle l'idée des coupures lui vient&nbsp;: le 24 novembre 1858. Il ne publie pourtant sa théorie qu'en 1872, dans <i>Continuité et nombres irrationnels</i>, la même année où Cantor présente sa construction des réels par les suites de Cauchy.</p>
+</details>
 
 La recette repose sur un coup de ciseaux de la droite des rationnels, la coupure de Dedekind.  
 

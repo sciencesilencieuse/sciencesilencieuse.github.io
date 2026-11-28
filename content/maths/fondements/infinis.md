@@ -23,6 +23,39 @@ weight = 1
   {
     color: #006C65;
   }
+.encadre
+{
+    max-width: 40rem;
+    margin: 1.4em auto;
+    border: 2px solid #006C65;
+    border-radius: 12px;
+    background: #F3F8F7;
+    padding: 0.6em 1.3em 0.4em 1.3em;
+}
+.encadre-titre
+{
+    font-weight: bold;
+    color: #006C65;
+    margin-bottom: 0.3em;
+}
+details.encadre > summary
+{
+    display: block;
+    cursor: pointer;
+    list-style: none;
+}
+details.encadre > summary::-webkit-details-marker
+{
+    display: none;
+}
+details.encadre > summary::before
+{
+    content: "\25B8\00A0";
+}
+details.encadre[open] > summary::before
+{
+    content: "\25BE\00A0";
+}
 </style>
 
 
@@ -30,10 +63,22 @@ weight = 1
 
 À la fin du 19<sup>e</sup> siècle, le mathématicien allemand **Georg Cantor** démontre qu'il y a autant d'entiers que d'entiers relatifs, et même autant que de nombres rationnels ou que de nombres algébriques (racines de polynômes à coefficients rationnels). Tous ces ensembles contiennent $\aleph _0$ éléments.
 
+<details class="encadre">
+<summary class="encadre-titre">Galilée et les carrés (1638)</summary>
+<p>Cantor n'est pas le premier à se heurter à cette étrangeté. Dans les <i>Discours concernant deux sciences nouvelles</i> (1638), Galilée la met dans la bouche de ses personnages. Les carrés $1, 4, 9, 16, \dots$ semblent bien moins nombreux que les entiers, puisque la plupart des entiers ne sont pas des carrés. Et pourtant, à chaque entier $n$ on peut associer son carré $n^2$, de sorte qu'aucun entier ne reste sans carré ni aucun carré sans entier.</p>
+<p>Galilée en conclut que les mots «&nbsp;plus petit&nbsp;», «&nbsp;égal&nbsp;» et «&nbsp;plus grand&nbsp;» ne s'appliquent pas aux quantités infinies. Il faudra attendre Cantor, deux siècles et demi plus tard, pour garder le critère de la mise en correspondance et abandonner l'intuition qu'un tout est plus grand que sa partie.</p>
+</details>
+
 Par contre, il y a infiniment plus de nombres transcendants, à tel point que tout segment continu est constitué quasi exclusivement de ces nombres dont les représentants connus sont si rares ($\pi$ et $\mathrm{e}$ sont les transcendants stars).
 
 
 {{< youtube-plus id="0hB95JwlzBY" ratio="16x9" width="800px" rounded=true shadow=true >}}
+
+<details class="encadre">
+<summary class="encadre-titre">L'hôtel de Hilbert</summary>
+<p>Un hôtel compte une infinité de chambres, numérotées $1, 2, 3, \dots$, et toutes sont occupées. Un client arrive. Pas de problème&nbsp;: le réceptionniste demande à chaque occupant de passer de la chambre $n$ à la chambre $n + 1$, et la chambre $1$ se libère. Si un autocar d'une infinité de clients arrive, il envoie chacun de la chambre $n$ à la chambre $2n$, ce qui libère toutes les chambres impaires.</p>
+<p>Même une infinité d'autocars, de numéros $k = 1, 2, 3, \dots$, chacun portant une infinité de passagers $m = 1, 2, 3, \dots$, trouve à se loger&nbsp;: les anciens clients vont de la chambre $n$ à la chambre $2^n$, et le passager $m$ de l'autocar $k$ prend la chambre $3^k 5^m$. L'unicité de la décomposition en facteurs premiers garantit qu'aucune chambre n'est attribuée deux fois. L'histoire est attribuée à Hilbert (vers 1924) et a été popularisée par George Gamow dans <i>One, Two, Three… Infinity</i> (1947). Un hôtel dont les clients seraient tous les nombres réels, en revanche, ne pourrait jamais être rempli&nbsp;: c'est l'argument de la diagonale.</p>
+</details>
 
 
 Cette démonstration de Cantor de l'indénombrabilité des réels révolutionna les mathématiques en ensemençant certains des plus importants résultats du 20<sup>e</sup> siècle&nbsp;: on retrouve, par exemple, un "argument diagonal" du même type chez **Gödel** dans son premier **théorème d'incomplétude** ou dans le **théorème de l'arrêt** de **Turing**.

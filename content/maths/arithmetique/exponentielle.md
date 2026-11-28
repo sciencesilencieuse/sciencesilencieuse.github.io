@@ -97,6 +97,39 @@ details[open] > summary:first-of-type {
     width: auto;
     margin: 0 auto;
 }
+.encadre
+{
+    max-width: 40rem;
+    margin: 1.4em auto;
+    border: 2px solid #006C65;
+    border-radius: 12px;
+    background: #F3F8F7;
+    padding: 0.6em 1.3em 0.4em 1.3em;
+}
+.encadre-titre
+{
+    font-weight: bold;
+    color: #006C65;
+    margin-bottom: 0.3em;
+}
+details.encadre > summary
+{
+    display: block;
+    cursor: pointer;
+    list-style: none;
+}
+details.encadre > summary::-webkit-details-marker
+{
+    display: none;
+}
+details.encadre > summary::before
+{
+    content: "\25B8\00A0";
+}
+details.encadre[open] > summary::before
+{
+    content: "\25BE\00A0";
+}
 </style>
 
 
@@ -178,6 +211,12 @@ Et ainsi de suite&nbsp;: en découpant l'année en $n$ périodes, chacune rappor
 </div>
 <p class="legende">Le capital au fil de l'année. Plus on capitalise souvent, plus les marches sont nombreuses et petites&nbsp;: l'escalier se rapproche d'une courbe lisse (l'exponentielle $t \mapsto \mathrm{e}^t$) et le capital final plafonne vers $\mathrm{e}$.</p>
 
+<details class="encadre">
+<summary class="encadre-titre">La règle des 72</summary>
+<p>Combien d'années faut-il pour doubler un capital placé à $r$&nbsp;% par an&nbsp;? Les marchands de la Renaissance répondaient «&nbsp;environ $72 / r$&nbsp;»&nbsp;: à $6$&nbsp;%, douze ans&nbsp;; à $8$&nbsp;%, neuf ans&nbsp;; à $12$&nbsp;%, six ans. Une règle de ce genre figure dans la <i>Summa de arithmetica</i> de Luca Pacioli (1494).</p>
+<p>Elle se justifie en deux lignes. Il faut $(1 + r/100)^t = 2$, soit $t = \ln 2 / \ln(1 + r/100)$, et pour un taux petit $\ln(1 + r/100) \approx r/100$, d'où $t \approx 69{,}3 / r$. On retient $72$ plutôt que $69{,}3$ parce que $72$ a beaucoup de diviseurs ($2$, $3$, $4$, $6$, $8$, $9$, $12$) et parce que le calcul exact donne un peu plus que $69{,}3 / r$ aux taux usuels&nbsp;: à $8$&nbsp;%, le doublement prend très exactement $9{,}006$ ans. La même règle vaut pour la croissance d'une économie&nbsp;: à $3$&nbsp;% par an, le PIB double en une vingtaine d'années.</p>
+</details>
+
 ### Pourquoi ça plafonne&nbsp;?
 
 On pourrait croire qu'en capitalisant un million de fois par seconde, on finirait par devenir infiniment riche. Bernoulli découvre qu'il n'en est rien&nbsp;: le capital final plafonne sous un mur situé entre $2,5$ et $3$ écus, qu'Euler notera $\mathrm{e}$ quelques décennies plus tard.
@@ -256,6 +295,12 @@ Chaque génération étant plafonnée, le capital ne peut pas dépasser $1 + 1 +
 
 <br>
 
+
+<details class="encadre">
+<summary class="encadre-titre">Pourquoi la lettre e&nbsp;?</summary>
+<p>Le nombre apparaît dans le problème d'intérêts composés de Jacques Bernoulli (1683), sans nom. Dans des lettres à Huygens de 1690 et 1691, Leibniz le note $b$. C'est Euler qui l'appelle $e$, dans une lettre à Goldbach du 25 novembre 1731, puis dans ses ouvrages (la notation se diffuse avec l'<i>Introductio in analysin infinitorum</i>, en 1748).</p>
+<p>Euler n'a jamais expliqué son choix, et l'on a parfois prétendu que $e$ était l'initiale de son nom. L'histoire ne tranche pas entre l'initiale d'«&nbsp;exponentielle&nbsp;» et la simple lettre disponible après $a$, $b$, $c$ et $d$, déjà occupées par d'autres quantités.</p>
+</details>
 
 ## Convergence des deux suites
 
@@ -341,6 +386,12 @@ Croissante et majorée par $3$, la suite $(S\_n)$ converge vers une limite finie
 </div>
 
 <br>
+
+<details class="encadre">
+<summary class="encadre-titre">Le vestiaire de Montmort</summary>
+<p>Dans un restaurant, $n$ clients déposent leur chapeau au vestiaire, qui les rend au hasard. Quelle est la probabilité que personne ne reparte avec le sien&nbsp;? Pour $n = 4$, sur les $24$ façons de rendre les chapeaux, $9$ ne contentent personne&nbsp;: $37{,}5$&nbsp;%. Pour $n = 5$, $44$ sur $120$ ($36{,}7$&nbsp;%)&nbsp;; pour $n = 6$, $265$ sur $720$ ($36{,}8$&nbsp;%). Ensuite, le résultat ne bouge presque plus&nbsp;: avec dix clients comme avec dix mille, la probabilité vaut $1/\mathrm{e} \approx 36{,}79$&nbsp;%.</p>
+<p>Les permutations sans point fixe (les «&nbsp;dérangements&nbsp;») sont au nombre de $n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}$, c'est-à-dire $n!$ fois une somme partielle de la série de $\mathrm{e}^{-1}$. Le problème, dit «&nbsp;des rencontres&nbsp;», a été posé par Pierre Rémond de Montmort en 1708 à propos d'un jeu de cartes, puis résolu par Nicolas Bernoulli et Euler.</p>
+</details>
 
 ### La suite de Bernoulli $u\_n = \left(1 + \frac{1}{n}\right)^n$
 

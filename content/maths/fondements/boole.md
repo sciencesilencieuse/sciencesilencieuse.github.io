@@ -23,6 +23,39 @@ weight = 1
   {
     color: #006C65;
   }
+.encadre
+{
+    max-width: 40rem;
+    margin: 1.4em auto;
+    border: 2px solid #006C65;
+    border-radius: 12px;
+    background: #F3F8F7;
+    padding: 0.6em 1.3em 0.4em 1.3em;
+}
+.encadre-titre
+{
+    font-weight: bold;
+    color: #006C65;
+    margin-bottom: 0.3em;
+}
+details.encadre > summary
+{
+    display: block;
+    cursor: pointer;
+    list-style: none;
+}
+details.encadre > summary::-webkit-details-marker
+{
+    display: none;
+}
+details.encadre > summary::before
+{
+    content: "\25B8\00A0";
+}
+details.encadre[open] > summary::before
+{
+    content: "\25BE\00A0";
+}
 </style>
 
 
@@ -39,6 +72,12 @@ L'algèbre de Boole est à la base de la théorie des ensembles (le ET logique $
 Le calcul booléen permet d'algébriser la logique et est devenu le langage naturel des circuits électroniques à la base de l'informatique.
 
 L'algèbre de Boole est donc solidement installée à l'intersection des mathématiques, de la logique et de l'informatique. Belle consécration pour les travaux de ce savant britannique qui dut abandonner ses études à 16 ans pour aider financièrement sa famille.
+
+<details class="encadre">
+<summary class="encadre-titre">Un mémoire de master et des interrupteurs</summary>
+<p>Publiée en 1854 dans <i>Les lois de la pensée</i>, l'algèbre de Boole est longtemps restée une affaire de philosophes. En 1937, Claude Shannon, 21 ans, la fait entrer dans l'ingénierie avec son mémoire de master au MIT, <i>A Symbolic Analysis of Relay and Switching Circuits</i>. Il avait rencontré Boole dans un cours de philosophie à l'université du Michigan, puis travaillé au MIT sur l'analyseur différentiel de Vannevar Bush, une machine bourrée de relais électromécaniques.</p>
+<p>Il remarque qu'un relais est ouvert ou fermé, comme une proposition est vraie ou fausse. Deux interrupteurs en série réalisent un ET (le courant passe si les deux sont fermés), deux interrupteurs en parallèle un OU. Les ingénieurs bricolaient jusque-là leurs circuits à tâtons&nbsp;; il suffit désormais de simplifier une expression booléenne pour économiser des relais. Le principe est celui des processeurs d'aujourd'hui, avec des transistors à la place des relais.</p>
+</details>
 
 <br>
 
