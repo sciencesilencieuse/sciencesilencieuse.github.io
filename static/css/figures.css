@@ -1,0 +1,29 @@
+/* Les graphes des animations occupent toute la largeur disponible du cadre */
+.fig svg[id]
+{
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto;
+}
+/* Deux graphes côte à côte quand la place le permet, empilés sinon */
+.fig .duo
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 0.4em 0;
+}
+.fig .duo > svg[id]
+{
+    flex: 1 1 15rem;
+    width: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+}
+.fig .duo > div
+{
+    flex: 1 1 19rem;
+    min-width: 0;
+}

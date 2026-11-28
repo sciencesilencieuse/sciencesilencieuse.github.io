@@ -873,8 +873,8 @@ Interpoler (étape 3) est donc aussi simple qu'évaluer&nbsp;: on applique la m�
 <div class="fig-titre">Multiplier par évaluation aux racines huitièmes de l'unité</div>
 <p class="fig-ctl">Coefficients de $A$ ($a_0$, $a_1$, $a_2$, $a_3$)&nbsp;:<br><span class="coef"><input type="number" id="fa-a0" value="3" step="1" aria-label="a0"></span><span class="coef"><input type="number" id="fa-a1" value="2" step="1" aria-label="a1"></span><span class="coef"><input type="number" id="fa-a2" value="1" step="1" aria-label="a2"></span><span class="coef"><input type="number" id="fa-a3" value="0" step="1" aria-label="a3"></span></p>
 <p class="fig-ctl">Coefficients de $B$ ($b_0$, $b_1$, $b_2$, $b_3$)&nbsp;:<br><span class="coef"><input type="number" id="fa-b0" value="6" step="1" aria-label="b0"></span><span class="coef"><input type="number" id="fa-b1" value="5" step="1" aria-label="b1"></span><span class="coef"><input type="number" id="fa-b2" value="4" step="1" aria-label="b2"></span><span class="coef"><input type="number" id="fa-b3" value="0" step="1" aria-label="b3"></span></p>
-<svg id="fa-svg" viewBox="0 0 240 200" role="img" aria-label="Les huit racines huitièmes de l'unité sur le cercle unité" style="max-width:240px"></svg>
-<div style="overflow-x:auto"><table class="tbl fa-tbl" id="fa-tbl"></table></div>
+<div class="duo"><svg id="fa-svg" viewBox="0 0 240 200" role="img" aria-label="Les huit racines huitièmes de l'unité sur le cercle unité"></svg>
+<div style="overflow-x:auto"><table class="tbl fa-tbl" id="fa-tbl"></table></div></div>
 <p class="fig-val" id="fa-val"></p>
 <p class="fig-val note">Cliquer sur une ligne du tableau pour repérer le point correspondant sur le cercle.</p>
 </div>
@@ -912,7 +912,8 @@ window.FFTJS = (function () {
     if (zr) { return (im < 0 ? '−' : '') + i + 'i'; }
     return r.replace('-', '−') + (im < 0 ? ' − ' : ' + ') + i + 'i';
   }
-  return { fft: fft, naif: naif, rapide: rapide, rev: inverseBits, nb: nb, cx: cx };
+  function largeur(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 700))); }
+  return { larg: largeur, fft: fft, naif: naif, rapide: rapide, rev: inverseBits, nb: nb, cx: cx };
 })();
 (function () {
   var F = window.FFTJS, N = 8, svg = document.getElementById('fa-svg'), tbl = document.getElementById('fa-tbl'), val = document.getElementById('fa-val'), sel = 1, ids = ['a0', 'a1', 'a2', 'a3', 'b0', 'b1', 'b2', 'b3'], el = {}, NS = 'http://www.w3.org/2000/svg';
@@ -991,7 +992,7 @@ En répétant, $F\_N$ se factorise en $\log\_2 N$ matrices creuses (deux coeffic
 <p class="fig-ctl"><label for="fb-n">Nombre de points $N$&nbsp;: </label><select id="fb-n" class="sel-seul"><option value="4">4</option><option value="8" selected>8</option><option value="16">16</option></select></p>
 <p class="fig-ctl"><label for="fb-l">Niveau de découpage $\ell$&nbsp;: <span id="fb-lv" class="badge"></span></label><input type="range" id="fb-l" min="0" max="3" step="1" value="1"></p>
 <div id="fb-row" class="fb-row" aria-label="Indices regroupés par parité à chaque niveau"></div>
-<svg id="fb-svg" viewBox="0 0 400 200" role="img" aria-label="Schéma en papillons de la FFT" style="max-width:420px"></svg>
+<svg id="fb-svg" viewBox="0 0 400 200" role="img" aria-label="Schéma en papillons de la FFT"></svg>
 <p class="fig-val" id="fb-val"></p>
 </div>
 <script>
@@ -1023,7 +1024,7 @@ En répétant, $F\_N$ se factorise en $\log\_2 N$ matrices creuses (deux coeffic
     });
     row.innerHTML = h;
     /* papillons : on range les entrées dans l'ordre obtenu au dernier niveau (inversion des bits) */
-    var stage = niveau === 0 ? 0 : m - niveau + 1, W = 400, X0 = 56, X1 = 344, step = Math.min(24, 190 / N), H = 14 + step * N + 8, s, b, k, o = '';
+    var stage = niveau === 0 ? 0 : m - niveau + 1, W = F.larg(svg), X0 = 56, X1 = W - 56, step = Math.min(24, 190 / N), H = 14 + step * N + 8, s, b, k, o = '';
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     function xs(c) { return X0 + (X1 - X0) * c / m; }
     function ys(r) { return 14 + step * (r + 0.5); }
@@ -1052,6 +1053,7 @@ En répétant, $F\_N$ se factorise en $\log\_2 N$ matrices creuses (deux coeffic
   }
   sn.addEventListener('change', function () { sl.value = Math.min(+sl.value, Math.round(Math.log(+sn.value) / Math.LN2)); maj(); });
   sl.addEventListener('input', maj);
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; maj(); } }); })(window.innerWidth);
   maj();
 })();
 </script>
@@ -1101,14 +1103,14 @@ Dans la figure suivante, le navigateur chronomètre en direct les deux méthodes
 <div class="fig-titre">Produit direct contre FFT, chronométrés dans votre navigateur</div>
 <p class="fig-ctl"><label for="fc-max">Taille maximale $n$ (nombre de coefficients de chaque polynôme)&nbsp;:</label><select id="fc-max" class="sel-seul"><option value="10">1 024</option><option value="12">4 096</option><option value="13" selected>8 192</option><option value="14">16 384</option></select></p>
 <p class="fig-ctl"><button type="button" id="fc-go">Lancer le chronométrage ▶</button></p>
-<svg id="fc-svg" viewBox="0 0 400 270" role="img" aria-label="Temps de calcul du produit direct et par FFT selon la taille, en échelles logarithmiques" style="max-width:440px"></svg>
+<svg id="fc-svg" viewBox="0 0 400 270" role="img" aria-label="Temps de calcul du produit direct et par FFT selon la taille, en échelles logarithmiques"></svg>
 <p class="fig-val" id="fc-val"></p>
 <p class="fig-val note"><span class="la-sw" style="background:#004D80"></span> produit direct &nbsp; <span class="la-sw" style="background:#C2770B"></span> produit par FFT &nbsp; Échelles logarithmiques sur les deux axes&nbsp;: une droite de pente $p$ correspond à un temps proportionnel à $n^p$.</p>
 </div>
 <script>
 (function () {
   var F = window.FFTJS, bt = document.getElementById('fc-go'), sm = document.getElementById('fc-max'), svg = document.getElementById('fc-svg'), val = document.getElementById('fc-val'), pts = { n: [], t: [], f: [] }, enCours = false, jeton = 0;
-  var L = 54, R = 386, T = 14, B = 232;
+  var L = 54, R = 386, T = 14, B = 232, Wv = 400, Hv = 270;
   function unite(ms) { if (ms >= 1000) { return F.nb(ms / 1000, 0) + ' s'; } if (ms >= 1) { return F.nb(ms, 0) + ' ms'; } if (ms >= 0.001) { return F.nb(ms * 1000, 0) + ' µs'; } return F.nb(ms * 1e6, 0) + ' ns'; }
   function duree(f, mini, chaud) { if (chaud) { f(); } var t0 = performance.now(), reps = 0, t1; do { f(); reps++; t1 = performance.now(); } while (t1 - t0 < mini || t1 <= t0); return (t1 - t0) / reps; }
   function pente(xs, ys) {
@@ -1117,6 +1119,7 @@ Dans la figure suivante, le navigateur chronomètre en direct les deux méthodes
     return (n * sxy - sx * sy) / (n * sxx - sx * sx);
   }
   function dessiner() {
+    Wv = F.larg(svg); Hv = Math.round(Math.max(230, Math.min(320, Wv * 0.58))); R = Wv - 14; B = Hv - 38; svg.setAttribute('viewBox', '0 0 ' + Wv + ' ' + Hv);
     var o = '', i, mx = +sm.value, ymin = Infinity, ymax = -Infinity;
     pts.t.concat(pts.f).forEach(function (v) { ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); });
     if (!isFinite(ymin)) { ymin = 1e-4; ymax = 1e3; }
@@ -1165,6 +1168,7 @@ Dans la figure suivante, le navigateur chronomètre en direct les deux méthodes
   }
   bt.addEventListener('click', function () { if (enCours) { jeton++; enCours = false; bt.textContent = 'Relancer le chronométrage ▶'; resume(false, true); } else { lancer(); } });
   sm.addEventListener('change', function () { jeton++; enCours = false; bt.textContent = 'Lancer le chronométrage ▶'; pts = { n: [], t: [], f: [] }; dessiner(); val.innerHTML = ''; });
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; dessiner(); } }); })(window.innerWidth);
   dessiner();
 })();
 </script>
@@ -1203,8 +1207,8 @@ C'est exactement ce que fait la multiplication de polynômes par FFT. Elle a un 
 <p class="fig-ctl"><label for="fd-b">Bruit&nbsp;: <span id="fd-bv" class="badge"></span></label><input type="range" id="fd-b" min="0" max="1.5" step="0.05" value="0.6"></p>
 <p class="fig-ctl"><button type="button" id="fd-nb">Nouveau bruit</button></p>
 <p class="fig-ctl"><label for="fd-c">Fréquence de coupure&nbsp;: <span id="fd-cv" class="badge"></span></label><input type="range" id="fd-c" min="1" max="64" step="1" value="24"></p>
-<svg id="fd-sig" viewBox="0 0 400 150" role="img" aria-label="Le signal bruité et le signal filtré" style="max-width:440px"></svg>
-<svg id="fd-spec" viewBox="0 0 400 140" role="img" aria-label="Le spectre du signal" style="max-width:440px;margin-top:0.5em"></svg>
+<svg id="fd-sig" viewBox="0 0 400 150" role="img" aria-label="Le signal bruité et le signal filtré"></svg>
+<svg id="fd-spec" viewBox="0 0 400 140" role="img" aria-label="Le spectre du signal" style="margin-top:0.5em"></svg>
 <p class="fig-val" id="fd-val"></p>
 <p class="fig-val note"><span class="la-sw" style="background:#CBD5E1"></span> signal bruité &nbsp; <span class="la-sw" style="background:#004D80"></span> signal filtré &nbsp; <span class="la-sw" style="background:#C2770B"></span> fréquences conservées du spectre. Le signal est échantillonné en $128$ points&nbsp;; le spectre s'arrête à la fréquence $64$.</p>
 </div>
@@ -1231,7 +1235,8 @@ C'est exactement ce que fait la multiplication de polynômes par FFT. Elle a un 
     for (t = 0; t < N; t++) { e0 += Math.pow(bru[t] - pur[t], 2); e1 += Math.pow(y[t] - pur[t], 2); }
     e0 = Math.sqrt(e0 / N); e1 = Math.sqrt(e1 / N);
     /* signal */
-    var o = '', W = 400, H = 150, YM = 3.2;
+    var W = F.larg(sig), H = Math.round(Math.max(120, Math.min(210, W * 0.34))), o = '', YM = 3.2;
+    sig.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     function X(t2) { return 8 + (W - 16) * t2 / (N - 1); }
     function Y(v) { return H / 2 - (H / 2 - 8) * Math.max(-YM, Math.min(YM, v)) / YM; }
     o += '<line x1="8" y1="' + H / 2 + '" x2="' + (W - 8) + '" y2="' + H / 2 + '" stroke="#E2E8F0"/>';
@@ -1240,7 +1245,7 @@ C'est exactement ce que fait la multiplication de polynômes par FFT. Elle a un 
     o += '<path d="' + d1 + '" fill="none" stroke="#CBD5E1" stroke-width="1.4"/><path d="' + d2 + '" fill="none" stroke="#004D80" stroke-width="2.2"/>';
     sig.innerHTML = o;
     /* spectre */
-    var HS = 140, B2 = 104, o2 = '', M = 1.2, bw = (W - 16) / (N / 2 + 1);
+    var HS = Math.round(Math.max(120, Math.min(190, W * 0.3))), B2 = HS - 36, o2 = '', M = 1.2, bw = (W - 16) / (N / 2 + 1);
     function YS(v) { return B2 - (B2 - 8) * Math.min(v, M) / M; }
     for (k = 0; k <= N / 2; k++) {
       var on = k <= cp, xb = 8 + k * bw;
@@ -1253,13 +1258,14 @@ C'est exactement ce que fait la multiplication de polynômes par FFT. Elle a un 
     var xc = 8 + (cp + 1) * bw;
     o2 += '<line x1="' + xc.toFixed(1) + '" y1="6" x2="' + xc.toFixed(1) + '" y2="' + B2 + '" stroke="#970E53" stroke-dasharray="4 3"/>';
     o2 += '<text x="10" y="14" font-size="9.5" fill="#64748B">amplitude</text><text x="' + (W - 8) + '" y="14" text-anchor="end" font-size="9.5" fill="#64748B">fréquence</text>';
-    spec.setAttribute('viewBox', '0 0 400 ' + HS); spec.innerHTML = o2;
+    spec.setAttribute('viewBox', '0 0 ' + W + ' ' + HS); spec.innerHTML = o2;
     val.innerHTML = 'Écart quadratique moyen au signal pur&nbsp;: <b>' + F.nb(e0, 2) + '</b> avant filtrage, <b>' + F.nb(e1, 2) + '</b> après.' + (cp < 19 && amp[3] > 0 ? ' Une coupure sous $19$ supprime aussi la quatrième note&nbsp;: l\'écart remonte.' : '');
     if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([val]).catch(function () {}); }
   }
   nouveau();
   A.concat([sb, sc]).forEach(function (e) { e.addEventListener('input', maj); });
   document.getElementById('fd-nb').addEventListener('click', function () { nouveau(); maj(); });
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; maj(); } }); })(window.innerWidth);
   maj();
 })();
 </script>

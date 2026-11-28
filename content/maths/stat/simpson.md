@@ -833,8 +833,8 @@ est une fonction **affine** de $(x, y)$&nbsp;: les compositions pour lesquelles 
 <p class="fig-ctl"><label for="s1-p">Exemple&nbsp;:</label><select id="s1-p" class="sel-seul"><option value="0">Calculs rénaux (Charig, 1986)</option><option value="1">Berkeley 1973 (départements A et F)</option><option value="2">Vaccination (chiffres fictifs)</option></select></p>
 <p class="fig-ctl"><label for="s1-x"><span id="s1-xl"></span>&nbsp;: <span id="s1-xv" class="badge"></span></label><input type="range" id="s1-x" min="0" max="100" step="1" value="75"></p>
 <p class="fig-ctl"><label for="s1-y"><span id="s1-yl"></span>&nbsp;: <span id="s1-yv" class="badge"></span></label><input type="range" id="s1-y" min="0" max="100" step="1" value="23"></p>
-<svg id="s1-map" viewBox="0 0 300 290" role="img" aria-label="Carte des compositions pour lesquelles le taux global du premier groupe est supérieur ou inférieur à celui du second" style="max-width:360px;cursor:crosshair"></svg>
-<svg id="s1-path" viewBox="0 0 300 245" role="img" aria-label="Effectifs et succès cumulés des deux groupes, strate par strate" style="max-width:360px;margin-top:0.5em"></svg>
+<div class="duo"><svg id="s1-map" viewBox="0 0 300 290" role="img" aria-label="Carte des compositions pour lesquelles le taux global du premier groupe est supérieur ou inférieur à celui du second" style="cursor:crosshair"></svg>
+<svg id="s1-path" viewBox="0 0 300 245" role="img" aria-label="Effectifs et succès cumulés des deux groupes, strate par strate"></svg></div>
 <div style="overflow-x:auto"><table class="tbl s1-tbl" id="s1-tbl"></table></div>
 <p class="fig-val" id="s1-val"></p>
 <p class="fig-val note">Dans la carte, on clique ou l'on fait glisser le point (ou l'on utilise les curseurs). Les deux groupes comptent le même nombre d'individus dans le schéma du bas.</p>
@@ -848,7 +848,8 @@ est une fonction **affine** de $(x, y)$&nbsp;: les compositions pour lesquelles 
   ];
   var BLEU = '#004D80', OR = '#C2770B', ROSE = '#970E53', NS = 'http://www.w3.org/2000/svg';
   var sp = document.getElementById('s1-p'), sx = document.getElementById('s1-x'), sy = document.getElementById('s1-y'), map = document.getElementById('s1-map'), pth = document.getElementById('s1-path'), tbl = document.getElementById('s1-tbl'), val = document.getElementById('s1-val');
-  var cur = P[0];
+  var cur = P[0], gm = { W: 300, S: 232, X0: 44 };
+  function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 700))); }
   function pc(v) { var p = v * 100, d = p >= 10 ? 0 : (p >= 1 ? 1 : 2); return p.toFixed(d).replace('.', ',') + ' %'; }
   function T(g, w) { return cur.t[g][0] + w * (cur.t[g][1] - cur.t[g][0]); }
   function dif(x, y) { return (cur.bas ? -1 : 1) * (T(0, x) - T(1, y)); }
@@ -875,7 +876,8 @@ est une fonction **affine** de $(x, y)$&nbsp;: les compositions pour lesquelles 
   }
   function nbs(v) { return String(+v.toFixed(6)).replace('.', ','); }
   function carte(x, y) {
-    var X0 = 44, Y0 = 12, S = 232, o = '';
+    var Wm = larg(map), Y0 = 12, S = Math.max(180, Math.min(Wm - 68, 360)), X0 = 44 + Math.round((Wm - 68 - S) / 2), o = '';
+    gm.W = Wm; gm.S = S; gm.X0 = X0; map.setAttribute('viewBox', '0 0 ' + Wm + ' ' + (Y0 + S + 46));
     function px(u) { return X0 + S * u; }
     function py(v) { return Y0 + S * (1 - v); }
     o += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + S + '" height="' + S + '" fill="#E3F0FB"/>';
@@ -898,7 +900,7 @@ est une fonction **affine** de $(x, y)$&nbsp;: les compositions pour lesquelles 
     map.innerHTML = o;
   }
   function chemins(x, y) {
-    var X0 = 52, Y0 = 12, W = 206, H = 150, N = 1000, o = '', paths = [], e = [], g;
+    var Wp = larg(pth), X0 = 52, Y0 = 12, W = Math.max(150, Wp - 94), H = Math.round(Math.max(130, Math.min(220, Wp * 0.5))), N = 1000, o = '', paths = [], e = [], g;
     for (g = 0; g < 2; g++) {
       var w = g === 0 ? x : y, n1 = (1 - w) * N, k1 = n1 * cur.t[g][0], k2 = k1 + w * N * cur.t[g][1];
       paths.push([[0, 0], [n1, k1], [N, k2]]); e.push(k2);
@@ -909,6 +911,7 @@ est une fonction **affine** de $(x, y)$&nbsp;: les compositions pour lesquelles 
     ticks(0, ymax, 4).forEach(function (t) { o += '<line x1="' + X0 + '" y1="' + py(t).toFixed(1) + '" x2="' + (X0 + W) + '" y2="' + py(t).toFixed(1) + '" stroke="#E2E8F0"/><text x="' + (X0 - 5) + '" y="' + (py(t) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748B">' + nbs(t) + '</text>'; });
     [0, 500, 1000].forEach(function (t) { o += '<text x="' + px(t) + '" y="' + (Y0 + H + 13) + '" text-anchor="middle" font-size="10" fill="#64748B">' + (t === 1000 ? '1 000' : t) + '</text>'; });
     o += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + W + '" height="' + H + '" fill="none" stroke="#94A3B8"/>';
+    pth.setAttribute('viewBox', '0 0 ' + Wp + ' ' + (Y0 + H + 76));
     var cols = [BLEU, OR];
     for (g = 0; g < 2; g++) {
       var p = paths[g];
@@ -948,13 +951,14 @@ est une fonction **affine** de $(x, y)$&nbsp;: les compositions pour lesquelles 
     val.innerHTML = v + cur.note;
   }
   function depuis(e) {
-    var r = map.getBoundingClientRect(), k = 300 / r.width, vx = (e.clientX - r.left) * k, vy = (e.clientY - r.top) * k, X0 = 44, Y0 = 12, S = 232;
+    var r = map.getBoundingClientRect(), k = gm.W / r.width, vx = (e.clientX - r.left) * k, vy = (e.clientY - r.top) * k, X0 = gm.X0, Y0 = 12, S = gm.S;
     sx.value = Math.round(Math.max(0, Math.min(1, (vx - X0) / S)) * 100); sy.value = Math.round(Math.max(0, Math.min(1, 1 - (vy - Y0) / S)) * 100); maj();
   }
   map.addEventListener('pointerdown', function (e) { depuis(e); });
   map.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && e.buttons === 1) { depuis(e); } });
   sx.addEventListener('input', maj); sy.addEventListener('input', maj);
   sp.addEventListener('change', function () { charger(+sp.value); });
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; maj(); } }); })(window.innerWidth);
   charger(0);
 })();
 </script>
@@ -1016,13 +1020,14 @@ Dans la figure suivante, on peut décocher la couleur des espèces pour voir le 
 <p class="fig-ctl"><label for="s2-bi">Pente à l'intérieur de chaque groupe&nbsp;: <span id="s2-biv" class="badge"></span></label><input type="range" id="s2-bi" min="-1" max="1" step="0.05" value="0.8"></p>
 <p class="fig-ctl"><label for="s2-bg">Pente entre les groupes&nbsp;: <span id="s2-bgv" class="badge"></span></label><input type="range" id="s2-bg" min="-1.5" max="1.5" step="0.05" value="-1"></p>
 </div>
-<svg id="s2-svg" viewBox="0 0 300 250" role="img" aria-label="Nuage de points, droites de régression globale et par groupe" style="max-width:440px"></svg>
+<svg id="s2-svg" viewBox="0 0 300 250" role="img" aria-label="Nuage de points, droites de régression globale et par groupe"></svg>
 <p class="fig-val" id="s2-val"></p>
 <p class="fig-val note" id="s2-note"></p>
 </div>
 <script>
 (function () {
   var PENG = {"Adelie":[[39.1,18.7],[39.5,17.4],[40.3,18.0],[36.7,19.3],[39.3,20.6],[38.9,17.8],[39.2,19.6],[34.1,18.1],[42.0,20.2],[37.8,17.1],[37.8,17.3],[41.1,17.6],[38.6,21.2],[34.6,21.1],[36.6,17.8],[38.7,19.0],[42.5,20.7],[34.4,18.4],[46.0,21.5],[37.8,18.3],[37.7,18.7],[35.9,19.2],[38.2,18.1],[38.8,17.2],[35.3,18.9],[40.6,18.6],[40.5,17.9],[37.9,18.6],[40.5,18.9],[39.5,16.7],[37.2,18.1],[39.5,17.8],[40.9,18.9],[36.4,17.0],[39.2,21.1],[38.8,20.0],[42.2,18.5],[37.6,19.3],[39.8,19.1],[36.5,18.0],[40.8,18.4],[36.0,18.5],[44.1,19.7],[37.0,16.9],[39.6,18.8],[41.1,19.0],[37.5,18.9],[36.0,17.9],[42.3,21.2],[39.6,17.7],[40.1,18.9],[35.0,17.9],[42.0,19.5],[34.5,18.1],[41.4,18.6],[39.0,17.5],[40.6,18.8],[36.5,16.6],[37.6,19.1],[35.7,16.9],[41.3,21.1],[37.6,17.0],[41.1,18.2],[36.4,17.1],[41.6,18.0],[35.5,16.2],[41.1,19.1],[35.9,16.6],[41.8,19.4],[33.5,19.0],[39.7,18.4],[39.6,17.2],[45.8,18.9],[35.5,17.5],[42.8,18.5],[40.9,16.8],[37.2,19.4],[36.2,16.1],[42.1,19.1],[34.6,17.2],[42.9,17.6],[36.7,18.8],[35.1,19.4],[37.3,17.8],[41.3,20.3],[36.3,19.5],[36.9,18.6],[38.3,19.2],[38.9,18.8],[35.7,18.0],[41.1,18.1],[34.0,17.1],[39.6,18.1],[36.2,17.3],[40.8,18.9],[38.1,18.6],[40.3,18.5],[33.1,16.1],[43.2,18.5],[35.0,17.9],[41.0,20.0],[37.7,16.0],[37.8,20.0],[37.9,18.6],[39.7,18.9],[38.6,17.2],[38.2,20.0],[38.1,17.0],[43.2,19.0],[38.1,16.5],[45.6,20.3],[39.7,17.7],[42.2,19.5],[39.6,20.7],[42.7,18.3],[38.6,17.0],[37.3,20.5],[35.7,17.0],[41.1,18.6],[36.2,17.2],[37.7,19.8],[40.2,17.0],[41.4,18.5],[35.2,15.9],[40.6,19.0],[38.8,17.6],[41.5,18.3],[39.0,17.1],[44.1,18.0],[38.5,17.9],[43.1,19.2],[36.8,18.5],[37.5,18.5],[38.1,17.6],[41.1,17.5],[35.6,17.5],[40.2,20.1],[37.0,16.5],[39.7,17.9],[40.2,17.1],[40.6,17.2],[32.1,15.5],[40.7,17.0],[37.3,16.8],[39.0,18.7],[39.2,18.6],[36.6,18.4],[36.0,17.8],[37.8,18.1],[36.0,17.1],[41.5,18.5]],"Chinstrap":[[46.5,17.9],[50.0,19.5],[51.3,19.2],[45.4,18.7],[52.7,19.8],[45.2,17.8],[46.1,18.2],[51.3,18.2],[46.0,18.9],[51.3,19.9],[46.6,17.8],[51.7,20.3],[47.0,17.3],[52.0,18.1],[45.9,17.1],[50.5,19.6],[50.3,20.0],[58.0,17.8],[46.4,18.6],[49.2,18.2],[42.4,17.3],[48.5,17.5],[43.2,16.6],[50.6,19.4],[46.7,17.9],[52.0,19.0],[50.5,18.4],[49.5,19.0],[46.4,17.8],[52.8,20.0],[40.9,16.6],[54.2,20.8],[42.5,16.7],[51.0,18.8],[49.7,18.6],[47.5,16.8],[47.6,18.3],[52.0,20.7],[46.9,16.6],[53.5,19.9],[49.0,19.5],[46.2,17.5],[50.9,19.1],[45.5,17.0],[50.9,17.9],[50.8,18.5],[50.1,17.9],[49.0,19.6],[51.5,18.7],[49.8,17.3],[48.1,16.4],[51.4,19.0],[45.7,17.3],[50.7,19.7],[42.5,17.3],[52.2,18.8],[45.2,16.6],[49.3,19.9],[50.2,18.8],[45.6,19.4],[51.9,19.5],[46.8,16.5],[45.7,17.0],[55.8,19.8],[43.5,18.1],[49.6,18.2],[50.8,19.0],[50.2,18.7]],"Gentoo":[[46.1,13.2],[50.0,16.3],[48.7,14.1],[50.0,15.2],[47.6,14.5],[46.5,13.5],[45.4,14.6],[46.7,15.3],[43.3,13.4],[46.8,15.4],[40.9,13.7],[49.0,16.1],[45.5,13.7],[48.4,14.6],[45.8,14.6],[49.3,15.7],[42.0,13.5],[49.2,15.2],[46.2,14.5],[48.7,15.1],[50.2,14.3],[45.1,14.5],[46.5,14.5],[46.3,15.8],[42.9,13.1],[46.1,15.1],[44.5,14.3],[47.8,15.0],[48.2,14.3],[50.0,15.3],[47.3,15.3],[42.8,14.2],[45.1,14.5],[59.6,17.0],[49.1,14.8],[48.4,16.3],[42.6,13.7],[44.4,17.3],[44.0,13.6],[48.7,15.7],[42.7,13.7],[49.6,16.0],[45.3,13.7],[49.6,15.0],[50.5,15.9],[43.6,13.9],[45.5,13.9],[50.5,15.9],[44.9,13.3],[45.2,15.8],[46.6,14.2],[48.5,14.1],[45.1,14.4],[50.1,15.0],[46.5,14.4],[45.0,15.4],[43.8,13.9],[45.5,15.0],[43.2,14.5],[50.4,15.3],[45.3,13.8],[46.2,14.9],[45.7,13.9],[54.3,15.7],[45.8,14.2],[49.8,16.8],[46.2,14.4],[49.5,16.2],[43.5,14.2],[50.7,15.0],[47.7,15.0],[46.4,15.6],[48.2,15.6],[46.5,14.8],[46.4,15.0],[48.6,16.0],[47.5,14.2],[51.1,16.3],[45.2,13.8],[45.2,16.4],[49.1,14.5],[52.5,15.6],[47.4,14.6],[50.0,15.9],[44.9,13.8],[50.8,17.3],[43.4,14.4],[51.3,14.2],[47.5,14.0],[52.1,17.0],[47.5,15.0],[52.2,17.1],[45.5,14.5],[49.5,16.1],[44.5,14.7],[50.8,15.7],[49.4,15.8],[46.9,14.6],[48.4,14.4],[51.1,16.5],[48.5,15.0],[55.9,17.0],[47.2,15.5],[49.1,15.0],[47.3,13.8],[46.8,16.1],[41.7,14.7],[53.4,15.8],[43.3,14.0],[48.1,15.1],[50.5,15.2],[49.8,15.9],[43.5,15.2],[51.5,16.3],[46.2,14.1],[55.1,16.0],[44.5,15.7],[48.8,16.2],[47.2,13.7],[46.8,14.3],[50.4,15.7],[45.2,14.8],[49.9,16.1]]};
+  function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 700))); }
   var COL = ['#C2770B', '#970E53', '#004D80'], NOMS = { p: ['Adélie', 'Chinstrap', 'Gentoo'], s: ['Groupe 1', 'Groupe 2', 'Groupe 3'] };
   var svg = document.getElementById('s2-svg'), val = document.getElementById('s2-val'), note = document.getElementById('s2-note'), sj = document.getElementById('s2-j'), sc = document.getElementById('s2-c'), bi = document.getElementById('s2-bi'), bg = document.getElementById('s2-bg'), sim = document.getElementById('s2-sim');
   var graine = 11, U = [], E = [], g, i;
@@ -1056,7 +1061,8 @@ Dans la figure suivante, on peut décocher la couleur des espèces pour voir le 
     document.getElementById('s2-biv').textContent = nbs(parseFloat(bi.value), 2); document.getElementById('s2-bgv').textContent = nbs(parseFloat(bg.value), 2);
     var xs = tout.map(function (p) { return p[0]; }), ys = tout.map(function (p) { return p[1]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), px_ = (x1 - x0) * 0.05, py_ = (y1 - y0) * 0.07;
     x0 -= px_; x1 += px_; y0 -= py_; y1 += py_;
-    var X0 = 44, Y0 = 10, W = 246, H = 190;
+    var Wv = larg(svg), X0 = 44, Y0 = 10, W = Wv - 54, H = Math.round(Math.max(170, Math.min(300, Wv * 0.5)));
+    svg.setAttribute('viewBox', '0 0 ' + Wv + ' ' + (Y0 + H + 52));
     function X(v) { return X0 + W * (v - x0) / (x1 - x0); }
     function Y(v) { return Y0 + H * (1 - (v - y0) / (y1 - y0)); }
     ticks(x0, x1, 5).forEach(function (t) { o += '<line x1="' + X(t).toFixed(1) + '" y1="' + Y0 + '" x2="' + X(t).toFixed(1) + '" y2="' + (Y0 + H) + '" stroke="#F1F5F9"/><text x="' + X(t).toFixed(1) + '" y="' + (Y0 + H + 13) + '" text-anchor="middle" font-size="10" fill="#64748B">' + String(+t.toFixed(6)).replace('.', ',').replace('-', '−') + '</text>'; });
@@ -1078,6 +1084,7 @@ Dans la figure suivante, on peut décocher la couleur des espèces pour voir le 
     if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([val, note]).catch(function () {}); }
   }
   [sj, sc, bi, bg].forEach(function (e) { e.addEventListener('input', maj); e.addEventListener('change', maj); });
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; maj(); } }); })(window.innerWidth);
   maj();
 })();
 </script>
