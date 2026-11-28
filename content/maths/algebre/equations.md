@@ -791,7 +791,7 @@ On le voit sur la parabole $y = T(x)$, tournée vers le haut si $a > 0$ et vers 
 
 ### Dans les complexes : quand le discriminant est négatif
 
-Jusque-là, rien de bien folichon... Mais si on libère la variable de nos polynômes en lui permettant de se balader dans l'espace des complexes, tout devient plus sympa. Déjà, plus d'histoires de 0, 1 ou 2 solutions pour un polynôme de degré 2... En complexe, un polynôme de degré 2 a toujours 2 solutions. C'est quand même plus propre comme ça. Et d'ailleurs, un polynôme de degré n a toujours n racines et peut donc se factoriser en n polynômes de degré 1. C'est le **théorème fondamental de l'algèbre**.
+Jusque-là, rien de bien folichon... Mais si l'on libère la variable de nos polynômes en lui permettant de se balader dans l'espace des complexes, tout devient plus sympa. Déjà, plus d'histoires de $0$, $1$ ou $2$ solutions pour un polynôme de degré $2$&nbsp;: dans $\mathbb{C}$, il en a toujours deux, comptées avec leur multiplicité. C'est quand même plus propre comme ça. Et ce n'est pas propre au degré $2$&nbsp;: un polynôme de degré $n$ a toujours $n$ racines, et se factorise donc en $n$ polynômes de degré $1$. C'est le [théorème fondamental de l'algèbre](#le-théorème-fondamental-de-lalgèbre), qui a sa section plus bas.
 
 {{% notice type="note" round="true" %}}
 [Jolie série de vidéos](https://www.youtube.com/playlist?list=PLiaHhY2iBX9g6KIvZ_703G3KJXapKkNaF) sur les complexes.
