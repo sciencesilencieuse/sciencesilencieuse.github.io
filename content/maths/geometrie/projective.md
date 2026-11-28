@@ -754,45 +754,110 @@ Un œil, ou un appareil photo, est un point d'où partent des rayons vers les ob
 
 (la seconde coordonnée mesure la hauteur sous l'horizon). Quand $Z$ grandit, ce point se rapproche de l'horizon. Plus précisément, les points d'une droite du sol de direction $(\sin\theta, \cos\theta)$ s'écrivent $(X\_0 + t\sin\theta,\ Z\_0 + t\cos\theta)$, et leur image tend, quand $t \to +\infty$, vers le point $(f\tan\theta,\ 0)$ de l'horizon, **quelle que soit** la droite choisie dans cette direction. Toutes les parallèles d'une même direction se rejoignent donc au même point de fuite. Dans la figure suivante, on fait tourner un sol carrelé&nbsp;: chaque direction a son point de fuite sur l'horizon.
 
-<div class="fig">
+<div class="fig" style="max-width:44rem">
 <div class="fig-titre">Un sol carrelé en perspective</div>
-<p class="fig-ctl"><label for="p1-t">Orientation du carrelage&nbsp;: <span id="p1-tv" class="badge"></span></label><input type="range" id="p1-t" min="-60" max="60" step="1" value="25"></p>
-<svg id="p1-svg" viewBox="0 0 360 250" role="img" aria-label="Un sol carrelé vu en perspective : les parallèles de chaque direction convergent vers un point de fuite de l'horizon" style="max-width:440px;"></svg>
+<canvas id="p1-cv" width="720" height="500" role="img" aria-label="Un sol carrelé vu en perspective : les parallèles de chaque direction convergent vers un point de fuite de l'horizon" style="width:min(100%,560px);max-width:none;"></canvas>
+<p class="fig-ctl"><label for="p1-t">Orientation du carrelage&nbsp;: <span id="p1-tv" class="badge"></span></label><input type="range" id="p1-t" min="-70" max="70" step="1" value="25"></p>
+<p class="fig-ctl"><label for="p1-i">Inclinaison de l'appareil&nbsp;: <span id="p1-iv" class="badge"></span></label><input type="range" id="p1-i" min="-20" max="20" step="1" value="0"></p>
+<p class="fig-ctl"><button type="button" id="p1-go">Faire tourner ▶</button></p>
 <p class="fig-val" id="p1-val"></p>
-<p class="fig-val note"><span class="la-sw" style="background:#004D80"></span> première direction &nbsp; <span class="la-sw" style="background:#C2770B"></span> seconde direction &nbsp; ligne pointillée&nbsp;: l'horizon.</p>
+<p class="fig-val note"><span class="la-sw" style="background:#004D80"></span> première direction &nbsp; <span class="la-sw" style="background:#C2770B"></span> seconde direction &nbsp; pointillés fins&nbsp;: les parallèles prolongées jusqu'à leur point de fuite.</p>
 </div>
 <script>
 (function () {
-  var svg = document.getElementById('p1-svg'), val = document.getElementById('p1-val'), st = document.getElementById('p1-t'), tv = document.getElementById('p1-tv');
-  var W = 360, H = 250, CX = 180, HOR = 62, F = 150, HAUT = 1, BLEU = '#004D80', OR = '#C2770B', ZMIN = 0.35;
-  function proj(X, Z) { return [CX + F * X / Z, HOR + F * HAUT / Z]; }
-  function segment(P0, d, col) {
-    var tmin = -80, tmax = 80;
-    if (d[1] > 1e-9) { tmin = Math.max(tmin, (ZMIN - P0[1]) / d[1]); } else if (d[1] < -1e-9) { tmax = Math.min(tmax, (ZMIN - P0[1]) / d[1]); } else if (P0[1] < ZMIN) { return ''; }
-    if (tmin >= tmax) { return ''; }
-    var a = proj(P0[0] + tmin * d[0], P0[1] + tmin * d[1]), b = proj(P0[0] + tmax * d[0], P0[1] + tmax * d[1]);
-    return '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + col + '" stroke-width="1.8" stroke-opacity="0.8"/>';
+  var cv = document.getElementById('p1-cv'), ctx = cv.getContext('2d'), st = document.getElementById('p1-t'), si = document.getElementById('p1-i'), tv = document.getElementById('p1-tv'), iv = document.getElementById('p1-iv'), val = document.getElementById('p1-val'), bGo = document.getElementById('p1-go');
+  var W0 = 360, H0 = 250, CX = 180, CY = 100, F = 165, HAUT = 1.1, ZN = 0.3, BLEU = '#004D80', OR = '#C2770B', auto = null, sens = 1, dtmp = 0;
+  function melange(c, h, k) { return [c[0] + (h[0] - c[0]) * k, c[1] + (h[1] - c[1]) * k, c[2] + (h[2] - c[2]) * k]; }
+  function rgb(c) { return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; }
+  var CLAIR = [250, 252, 254], FONCE = [206, 222, 238], BRUME = [226, 238, 248];
+  function cam(th, ph) {
+    var s = Math.sin(th), c = Math.cos(th), sp = Math.sin(ph), cp = Math.cos(ph);
+    return {
+      d1: [s, c], d2: [c, -s],
+      sol: function (u, v) { var X = u * c + v * s, Z = -u * s + v * c; return [X, -HAUT * cp - Z * sp, -HAUT * sp + Z * cp]; },
+      proj: function (p) { return [CX + F * p[0] / p[2], CY - F * p[1] / p[2]]; },
+      infini: function (dx, dz) { /* point de fuite de la direction (dx, dz) sur le sol */ var zc = dz * cp; if (Math.abs(zc) < 1e-9) { return null; } return [CX + F * dx / zc, CY - F * (-dz * sp) / zc]; }
+    };
+  }
+  function coupe(pts) {
+    var res = [], i, a, b, n = pts.length;
+    for (i = 0; i < n; i++) {
+      a = pts[i]; b = pts[(i + 1) % n];
+      if (a[2] >= ZN) { res.push(a); }
+      if ((a[2] >= ZN) !== (b[2] >= ZN)) { var t = (ZN - a[2]) / (b[2] - a[2]); res.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), ZN]); }
+    }
+    return res;
+  }
+  function trait(C, p, q, col, fond) {
+    var seg = coupe([p, q]); if (seg.length < 2) { return; }
+    var a = C.proj(seg[0]), b = C.proj(seg[1]), zc = (seg[0][2] + seg[1][2]) / 2;
+    var al = 0.92 * Math.exp(-zc / 13) + 0.03, lw = Math.max(0.55, Math.min(2.8, 3.6 / zc));
+    ctx.strokeStyle = col; ctx.globalAlpha = al; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.globalAlpha = 1;
   }
   function dessiner() {
-    var deg = parseFloat(st.value), th = deg * Math.PI / 180, s = Math.sin(th), c = Math.cos(th), h = '', k, d1 = [s, c], d2 = [c, -s];
-    tv.textContent = Math.round(deg) + '°';
-    h += '<defs><clipPath id="p1-cl"><rect x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath></defs>';
-    h += '<rect x="0" y="' + HOR + '" width="' + W + '" height="' + (H - HOR) + '" fill="#EEF4FA"/>';
-    h += '<g clip-path="url(#p1-cl)">';
-    for (k = -14; k <= 14; k++) { h += segment([k * 0.7 * d2[0] + 0, k * 0.7 * d2[1]], d1, BLEU); h += segment([k * 0.7 * d1[0] + 0, k * 0.7 * d1[1]], d2, OR); }
-    h += '</g><line x1="0" y1="' + HOR + '" x2="' + W + '" y2="' + HOR + '" stroke="#64748B" stroke-dasharray="5 4" stroke-width="1.5"/>';
-    var v1 = CX + F * Math.tan(th), v2 = Math.abs(s) < 1e-3 ? null : CX + F * c / (-s);
-    function pt(x, col, nom) {
-      if (x === null) { return ''; }
-      if (x >= 8 && x <= W - 8) { return '<circle cx="' + x.toFixed(1) + '" cy="' + HOR + '" r="6" fill="' + col + '" stroke="#fff" stroke-width="2"/>'; }
-      var gauche = x < 8; return '<text x="' + (gauche ? 6 : W - 6) + '" y="' + (HOR - 8) + '" text-anchor="' + (gauche ? 'start' : 'end') + '" font-size="12" fill="' + col + '" font-family="Georgia,serif">' + (gauche ? '◄ ' : '') + 'point de fuite' + (gauche ? '' : ' ►') + '</text>';
+    var th = parseFloat(st.value) * Math.PI / 180, ph = parseFloat(si.value) * Math.PI / 180, C = cam(th, ph), dpr = Math.min(2, window.devicePixelRatio || 1);
+    var Wc = cv.clientWidth || W0, sc = Wc / W0;
+    cv.width = Math.round(Wc * dpr); cv.height = Math.round(Wc * H0 / W0 * dpr);
+    ctx.setTransform(dpr * sc, 0, 0, dpr * sc, 0, 0);
+    tv.textContent = Math.round(th * 180 / Math.PI) + '°'; iv.textContent = Math.round(ph * 180 / Math.PI) + '°';
+    var hy = C.infini(C.d1[0], C.d1[1]); var hor = hy ? hy[1] : CY - F * Math.tan(-ph) * 0;
+    hor = CY + F * Math.tan(ph);
+    /* ciel */
+    var g = ctx.createLinearGradient(0, 0, 0, Math.max(10, hor)); g.addColorStop(0, '#BCD5EA'); g.addColorStop(1, '#EAF3FB');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+    ctx.fillStyle = rgb(BRUME); ctx.fillRect(0, Math.max(0, hor), W0, H0);
+    /* carreaux */
+    var NU = 26, V0 = -4, V1 = 44, i, j;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, Math.max(0, hor - 0.5), W0, H0); ctx.clip();
+    for (i = -NU; i < NU; i++) {
+      for (j = V0; j < V1; j++) {
+        var q = [C.sol(i, j), C.sol(i + 1, j), C.sol(i + 1, j + 1), C.sol(i, j + 1)];
+        if (q.every(function (p) { return p[2] < ZN; })) { continue; }
+        var pc = coupe(q); if (pc.length < 3) { continue; }
+        var zm = pc.reduce(function (s, p) { return s + p[2]; }, 0) / pc.length, k = 1 - Math.exp(-zm / 18);
+        ctx.fillStyle = rgb(melange(((i + j) & 1) ? CLAIR : FONCE, BRUME, Math.min(0.97, k)));
+        ctx.beginPath(); pc.forEach(function (p, n) { var a = C.proj(p); if (n) { ctx.lineTo(a[0], a[1]); } else { ctx.moveTo(a[0], a[1]); } }); ctx.closePath(); ctx.fill();
+      }
     }
-    h += pt(v1, BLEU) + pt(v2, OR);
-    h += '<text x="' + (W - 6) + '" y="' + (HOR + 15) + '" text-anchor="end" font-size="11" fill="#475569" font-family="Georgia,serif" font-style="italic" paint-order="stroke" stroke="#EEF4FA" stroke-width="3">horizon</text>';
-    svg.innerHTML = h;
-    val.innerHTML = Math.abs(deg) < 0.5 ? 'Les lignes bleues, qui partent droit devant, convergent au centre de l\'horizon. Les lignes orange sont parallèles à l\'horizon&nbsp;: elles restent parallèles (leur point de fuite est à l\'infini).' : 'Chaque famille de parallèles converge vers un point de l\'horizon, d\'autant plus loin du centre que la direction est tournée vers le côté.';
+    /* lignes des deux familles, par tronçons pour que l'estompage suive la distance */
+    var cuts = [V0, -2, -1, 0, 0.75, 1.5, 2.5, 4, 6, 8, 11, 15, 20, 28, 36, V1], m;
+    for (i = -NU; i <= NU; i++) { for (m = 0; m < cuts.length - 1; m++) { trait(C, C.sol(i, cuts[m]), C.sol(i, cuts[m + 1]), BLEU); } }
+    for (j = V0; j <= V1; j++) { var cu = [-NU, -18, -12, -8, -5, -3, -1.5, 0, 1.5, 3, 5, 8, 12, 18, NU]; for (m = 0; m < cu.length - 1; m++) { trait(C, C.sol(cu[m], j), C.sol(cu[m + 1], j), OR); } }
+    ctx.restore();
+    /* horizon */
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(0, hor); ctx.lineTo(W0, hor); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = 'italic 11px Georgia, serif'; ctx.fillStyle = '#475569'; ctx.textAlign = 'right'; ctx.fillText('horizon', W0 - 6, hor - 5);
+    /* points de fuite et prolongements */
+    function pf(dx, dz, col, nom) {
+      var p = C.infini(dx, dz); if (!p) { return; }
+      var x = p[0], y = p[1];
+      [-3, 3].forEach(function (k) {
+        var cands = (nom === '1') ? [C.sol(k, V1)] : [C.sol(NU, k + 2), C.sol(-NU, k + 2)]; cands.sort(function (p, q) { return q[2] - p[2]; }); var a = coupe([cands[0], cands[0], cands[0]]); if (!a.length) { return; }
+        var s = C.proj(a[0]); ctx.strokeStyle = col; ctx.globalAlpha = 0.55; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(x, y); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      });
+      if (x >= 10 && x <= W0 - 10) {
+        var gr = ctx.createRadialGradient(x, y, 0, x, y, 16); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(255,255,255,0)'); ctx.globalAlpha = 0.35; ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, 16, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1;
+        ctx.fillStyle = col; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, 6.5, 0, 6.2832); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.font = 'bold 13px Georgia, serif'; ctx.textAlign = 'center'; ctx.fillText('F' + (nom === '1' ? '₁' : '₂'), x, y - 12);
+      } else {
+        var g2 = x < 10; ctx.fillStyle = col; ctx.font = 'bold 12px Georgia, serif'; ctx.textAlign = g2 ? 'left' : 'right';
+        ctx.fillText((g2 ? '◄ ' : '') + 'F' + (nom === '1' ? '₁' : '₂') + (g2 ? '' : ' ►'), g2 ? 6 : W0 - 6, y + (nom === '1' ? -9 : 17));
+      }
+    }
+    pf(C.d1[0], C.d1[1], BLEU, '1'); pf(C.d2[0], C.d2[1], OR, '2');
+    var deg = Math.abs(Math.round(th * 180 / Math.PI));
+    val.innerHTML = deg === 0 ? 'Les lignes bleues, qui partent droit devant, convergent au centre de l\'horizon (F₁). Les lignes orange, parallèles à l\'horizon, restent parallèles&nbsp;: leur point de fuite F₂ est à l\'infini sur l\'horizon.' : 'Chaque famille de parallèles converge vers un point de l\'horizon (F₁ et F₂), d\'autant plus éloigné du centre que la direction est tournée vers le côté. Quand on incline l\'appareil, l\'horizon monte ou descend, mais reste une droite&nbsp;: c\'est l\'image de la droite de l\'infini.';
   }
-  st.addEventListener('input', dessiner);
+  function planifier() { if (!dtmp) { dtmp = requestAnimationFrame(function () { dtmp = 0; dessiner(); }); } }
+  st.addEventListener('input', function () { arreter(); planifier(); }); si.addEventListener('input', planifier);
+  function arreter() { if (auto) { clearInterval(auto); auto = null; bGo.textContent = 'Faire tourner \u25b6'; } }
+  bGo.addEventListener('click', function () {
+    if (auto) { arreter(); return; }
+    bGo.textContent = 'Pause \u275a\u275a';
+    auto = setInterval(function () { var v = parseFloat(st.value) + sens * 0.7; if (v > 68) { sens = -1; } if (v < -68) { sens = 1; } st.value = v; planifier(); }, 30);
+  });
+  if (window.ResizeObserver) { new ResizeObserver(planifier).observe(cv); }
   dessiner();
 })();
 </script>
