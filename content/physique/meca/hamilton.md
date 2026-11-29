@@ -3007,3 +3007,17 @@ Une fois les équations de Hamilton établies, plusieurs routes s'ouvrent.
   });
 })();
 </script>
+
+<script src="/js/figtexte.js"></script>
+<script>
+(function () {
+  [].forEach.call(document.querySelectorAll('.svg-container svg'), function (svg) {
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || vb.width < 300) { return; }
+    var txt = svg.textContent, x = null;
+    if (svg.id === 'bp-svg') { x = 405; } else if (svg.id === 'cv-svg') { x = 396; }
+    else if (txt.indexOf('Aire du parallélogramme') >= 0) { x = 345; } else if (txt.indexOf('Projections de') >= 0) { x = 395; }
+    if (x !== null) { FigTexte.panel(svg, x, 11); } else { FigTexte.floor(svg, svg.id === 'lp-svg' ? 8.5 : 11); }
+  });
+})();
+</script>
