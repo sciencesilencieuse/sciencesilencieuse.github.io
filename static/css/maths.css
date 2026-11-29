@@ -30,6 +30,8 @@ color:#004D80 !important;
 .bloc-prop > .bloc-titre { color: #C2770B; }
 .bloc-theo > .bloc-titre { color: #970E53; }
 .bloc-preuve > .bloc-titre { color: #475569; }
+.bloc-ex { border-color: #006C65; background: #F3F8F7; }
+.bloc-ex > .bloc-titre { color: #006C65; }
 .encadre
 {
     max-width: 40rem;

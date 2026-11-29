@@ -248,3 +248,93 @@ table.dico
         color: #004D80;
     }
 }
+.la-eqs
+{
+    text-align: left;
+    display: inline-block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05em;
+    line-height: 1.7;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.3em 0.9em;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.la-ill
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em 1.2em;
+    margin: 0.8em 0 0.3em;
+}
+.la-fl
+{
+    font-size: 1.6em;
+    color: #64748B;
+}
+.mtx
+{
+    width: auto;
+    flex: none;
+    border-collapse: separate;
+    border-spacing: 3px;
+    margin: 0 auto;
+    border: none;
+}
+.mtx td, .mtx th
+{
+    border: none;
+    padding: 0;
+}
+.mtx td
+{
+    width: 2em;
+    height: 1.9em;
+    text-align: center;
+    border-radius: 7px;
+    background: #E3EEF8;
+    color: #004D80;
+    font-weight: bold;
+}
+.mtx td.z
+{
+    background: #F1F5F9;
+    color: #94A3B8;
+    font-weight: normal;
+}
+.mtx td.pv
+{
+    background: #970E53;
+    color: #fff;
+}
+.mtx td.lb
+{
+    background: #004D80;
+    color: #fff;
+}
+.mtx th
+{
+    height: 6px;
+    border-radius: 3px;
+    background: transparent;
+}
+.mtx th.pv
+{
+    background: #970E53;
+}
+.mtx th.lb
+{
+    background: #004D80;
+}
+.la .mtx.col td
+{
+    width: 2em;
+}
+.c.pv
+{
+    box-shadow: 0 0 0 3px #970E53;
+}
