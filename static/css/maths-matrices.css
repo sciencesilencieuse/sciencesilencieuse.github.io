@@ -338,3 +338,94 @@ table.dico
 {
     box-shadow: 0 0 0 3px #970E53;
 }
+.schema
+{
+    max-width: 44rem;
+    margin: 1.1em auto;
+    text-align: center;
+}
+.schema > svg
+{
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+.schema-cap
+{
+    font-size: 0.88em;
+    color: #64748B;
+    margin: 0.3em auto 0;
+    max-width: 38rem;
+    text-align: center;
+}
+.la-fl2
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #64748B;
+    line-height: 1.1;
+}
+.la-fl2 span
+{
+    font-size: 1.6em;
+}
+.la-fl2 small
+{
+    font-size: 0.78em;
+}
+.la-nums
+{
+    margin-bottom: 4px;
+}
+.la-nums span
+{
+    text-align: center;
+    font-size: 0.8em;
+    color: #64748B;
+}
+.ws-wrap
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4em 1.6em;
+}
+.ws-strip
+{
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+}
+.ws-c
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: var(--s);
+}
+.ws-c small
+{
+    font-size: 0.72em;
+    color: #64748B;
+    min-height: 1.2em;
+    white-space: nowrap;
+}
+.c.q
+{
+    background: #fff;
+    border: 2px dashed #94A3B8;
+    box-sizing: border-box;
+}
+.fig-ctl button.on
+{
+    background: #004D80;
+    border-color: #004D80;
+    color: #fff;
+}
+.fig-ctl button:disabled
+{
+    opacity: 0.45;
+    cursor: default;
+}

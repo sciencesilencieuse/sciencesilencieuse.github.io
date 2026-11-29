@@ -281,9 +281,11 @@ Dans la figure suivante, on voit les carrés dont la somme des aires est minimis
 
 ## Codes correcteurs
 
-Un message traverse un canal imparfait&nbsp;: un disque rayé, un signal radio brouillé, une mémoire frappée par un rayon cosmique. De temps en temps, un bit est inversé. Comment détecter et corriger ces erreurs sans redemander le message&nbsp;? En ajoutant de la **redondance**, mais de façon structurée. Cette structure est celle de l'algèbre linéaire&nbsp;: les mots valides forment un sous-espace vectoriel, la correction d'erreurs revient à résoudre des systèmes d'équations linéaires, et les notions de base (combinaison linéaire, rang, noyau, dimension) y prennent un sens très concret.
+<p>Un message traverse un canal imparfait&nbsp;: un disque rayé, un signal radio brouillé, une mémoire frappée par un rayon cosmique. De temps en temps, un bit est inversé. Comment détecter et corriger ces erreurs sans redemander le message&nbsp;? En ajoutant de la <b>redondance</b>, mais de façon structurée. Cette structure est celle de l'algèbre linéaire&nbsp;: les mots valides forment un sous-espace vectoriel, la correction d'erreurs revient à résoudre des systèmes d'équations linéaires, et les notions de base (combinaison linéaire, rang, noyau, dimension) y prennent un sens très concret.</p>
 
-Dans toute cette section, les nombres sont des bits. Dans les figures, une case **foncée** vaut $1$ et une case **claire** vaut $0$&nbsp;; il n'y aura pas un seul chiffre à lire.
+<div class="schema"><div class="la-ill la" style="--s:17px"><div class="la-bloc"><div class="la-titre">message</div><div class="la-lg"><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span></div></div><div class="la-fl2"><span>→</span><small>codage</small></div><div class="la-bloc"><div class="la-titre">mot envoyé</div><div class="la-lg"><span class="c c-p"></span><span class="c c-p u"></span><span class="c c-d u"></span><span class="c c-p"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span></div></div><div class="la-fl2"><span>→</span><small>canal bruité</small></div><div class="la-bloc"><div class="la-titre">mot reçu</div><div class="la-lg"><span class="c c-p"></span><span class="c c-p u"></span><span class="c c-d u"></span><span class="c c-p"></span><span class="c c-d"></span><span class="c c-d err"></span><span class="c c-d u"></span></div></div><div class="la-fl2"><span>→</span><small>décodage</small></div><div class="la-bloc"><div class="la-titre">message retrouvé</div><div class="la-lg"><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span></div></div></div><p class="schema-cap">Le trajet d'un message. Le codage ajoute des cases de redondance (orange) aux données (bleu). Le canal en inverse une (cadre rouge). Le décodage s'appuie sur la redondance pour retrouver ce qui a été envoyé.</p></div>
+
+<p>Dans cette section, les nombres sont des bits. Dans les figures, une case <b>foncée</b> vaut $1$ et une case <b>claire</b> vaut $0$&nbsp;; les chiffres ne servent qu'à numéroter les positions.</p>
 
 <details class="encadre">
 <summary class="encadre-titre">Hamming et les week-ends</summary>
@@ -339,9 +341,65 @@ Le **poids** $w(x)$ d'un mot $x$ est son nombre de cases foncées. La **distance
 
 Une erreur de transmission est elle-même un mot&nbsp;: si le mot envoyé est $x$ et le mot reçu $y$, le **vecteur d'erreur** est $e = y - x = y + x$, dont les cases foncées marquent les bits inversés. Le nombre d'erreurs est le poids de $e$.
 
+### Répéter pour se protéger
+
+<p>La façon la plus simple de se protéger du bruit est de répéter. Pour envoyer un bit, on en envoie trois&nbsp;: $0$ devient $000$ et $1$ devient $111$. Si l'on envoie $1$ (donc $111$) et que le bruit inverse le deuxième bit, on reçoit $101$. Les seuls mots valides sont $000$ et $111$&nbsp;; le mot reçu diffère de $111$ en une position et de $000$ en deux. Il est «&nbsp;plus près&nbsp;» de $111$, et le receveur conclut que le bit envoyé était $1$&nbsp;: c'est le vote à la majorité.</p>
+
+<p>Cette règle de décision a une forme géométrique. Les huit mots de trois bits sont les huit sommets d'un cube, deux mots voisins ne différant que d'un bit&nbsp;; la distance de Hamming est le nombre d'arêtes à parcourir pour aller de l'un à l'autre. Les deux mots valides sont deux sommets opposés, et chaque mot reçu est décodé en le mot valide le plus proche.</p>
+
+<div class="fig la">
+<div class="fig-titre">Le cube des mots de trois bits</div>
+<svg id="cb-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="Le cube dont les sommets sont les huit mots de trois bits, avec les deux mots du code de répétition et leurs voisins"></svg>
+<p class="fig-val" id="cb-val"></p>
+<p class="fig-val note">Cliquer sur un sommet pour choisir le mot reçu. Gros disques&nbsp;: les deux mots valides. Bleu&nbsp;: la boule du mot 000 (lui et ses trois voisins)&nbsp;; orange&nbsp;: celle du mot 111. Le trait épais montre le chemin le plus court vers le mot valide le plus proche.</p>
+</div>
+<script>
+(function () {
+  var svg = document.getElementById('cb-svg'), val = document.getElementById('cb-val'), V = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]], sel = 5, G = { s: 90 };
+  function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
+  function f1(x) { return x.toFixed(1); }
+  function dist(a, b) { return (a[0] ^ b[0]) + (a[1] ^ b[1]) + (a[2] ^ b[2]); }
+  function mini(v) { return '<span class="la" style="--s:13px;display:inline-flex;gap:2px;vertical-align:middle">' + v.map(function (b) { return '<span class="c c-d' + (b ? ' u' : '') + '" style="width:13px;height:13px;border-radius:4px"></span>'; }).join('') + '</span>'; }
+  function dessiner() {
+    var W = larg(svg), H = Math.round(Math.max(240, Math.min(340, W * 0.52))), s = Math.min(W * 0.26, H * 0.5), i, j, h = '';
+    var ox = W / 2 - 0.75 * s, oy = H / 2 + 0.72 * s;
+    function P(v) { return [ox + v[0] * s + v[1] * 0.5 * s, oy - v[2] * s - v[1] * 0.42 * s]; }
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var d0 = dist(V[sel], V[0]), d1 = dist(V[sel], V[7]), cible = d0 <= d1 ? 0 : 7, col = cible === 0 ? '#004D80' : '#C2770B';
+    h += '<defs><filter id="cb-om" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.4" flood-color="#0F172A" flood-opacity="0.25"/></filter></defs>';
+    /* arêtes */
+    for (i = 0; i < 8; i++) { for (j = i + 1; j < 8; j++) { if (dist(V[i], V[j]) === 1) { var a = P(V[i]), b = P(V[j]), cache = (i === 2 || j === 2); h += '<line x1="' + f1(a[0]) + '" y1="' + f1(a[1]) + '" x2="' + f1(b[0]) + '" y2="' + f1(b[1]) + '" stroke="#94A3B8" stroke-width="1.5"' + (cache ? ' stroke-dasharray="4 4" opacity="0.6"' : '') + '/>'; } } }
+    /* chemin vers le mot valide le plus proche */
+    var cur = V[sel].slice(), t;
+    for (t = 0; t < 3; t++) { if (cur[t] !== V[cible][t]) { var nx = cur.slice(); nx[t] = V[cible][t]; var p1 = P(cur), p2 = P(nx); h += '<line x1="' + f1(p1[0]) + '" y1="' + f1(p1[1]) + '" x2="' + f1(p2[0]) + '" y2="' + f1(p2[1]) + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round" opacity="0.85"/>'; cur = nx; } }
+    /* sommets */
+    V.forEach(function (v, k) {
+      var p = P(v), boule0 = dist(v, V[0]) <= 1, code = (k === 0 || k === 7), r = code ? 15 : 12, c = boule0 ? '#004D80' : '#C2770B';
+      h += '<g data-v="' + k + '" style="cursor:pointer"><circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="22" fill="#fff" fill-opacity="0.01"/>';
+      h += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="' + r + '" fill="' + (code ? c : (boule0 ? '#DCEAF7' : '#FBE9CB')) + '" stroke="' + c + '" stroke-width="2"' + (code ? ' filter="url(#cb-om)"' : '') + '/>';
+      if (k === sel) { h += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="' + (r + 6) + '" fill="none" stroke="#970E53" stroke-width="2.4"/>'; }
+      /* étiquette : trois petites cases */
+      var side = (k === 2) ? 'g' : (k === 3 || k === 7) ? 'd' : (k === 6) ? 'h' : (k === 4) ? 'g' : (k === 5) ? 'd' : 'b', lx = p[0] - 20, ly = p[1] + r + 6;
+      if (side === 'g') { lx = p[0] - r - 50; ly = p[1] - 6; } else if (side === 'd') { lx = p[0] + r + 8; ly = p[1] - 6; } else if (side === 'h') { ly = p[1] - r - 20; }
+      v.forEach(function (b, q) { h += '<rect x="' + f1(lx + q * 14) + '" y="' + f1(ly) + '" width="12" height="12" rx="3.5" fill="' + (b ? '#0F2A44' : '#E3EAF2') + '"/>'; });
+      h += '</g>';
+    });
+    svg.innerHTML = h;
+    val.innerHTML = 'Mot reçu&nbsp;: ' + mini(V[sel]) + ' &nbsp;·&nbsp; distance à ' + mini(V[0]) + ' = <b>' + d0 + '</b>, distance à ' + mini(V[7]) + ' = <b>' + d1 + '</b> &nbsp;⇒&nbsp; décodé en ' + mini(V[cible]) + ', soit le bit <b>' + (cible ? 1 : 0) + '</b>' + (Math.min(d0, d1) === 0 ? ' (aucune erreur)' : ' (' + Math.min(d0, d1) + ' bit' + (Math.min(d0, d1) > 1 ? 's' : '') + ' corrigé' + (Math.min(d0, d1) > 1 ? 's' : '') + ')') + '.' + (d0 === 2 || d1 === 2 ? '<br>Ce mot est à distance 2 du mot valide le plus proche&nbsp;: si le mot envoyé était l\'autre, le décodage est faux (deux erreurs ne sont pas corrigées).' : '');
+  }
+  svg.addEventListener('click', function (e) { var t = e.target; while (t && t !== svg && !(t.getAttribute && t.getAttribute('data-v') !== null)) { t = t.parentNode; } if (t && t !== svg) { sel = +t.getAttribute('data-v'); dessiner(); } });
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; dessiner(); } }); })(window.innerWidth);
+  dessiner();
+})();
+</script>
+
+<p>Le cube est partagé en deux «&nbsp;boules&nbsp;» de quatre sommets, chacune formée d'un mot valide et de ses trois voisins&nbsp;: un mot reçu avec au plus une erreur est dans la boule de son mot d'origine, et ne peut pas être confondu avec l'autre. C'est pourquoi une erreur est corrigée, mais pas deux&nbsp;: deux erreurs font passer dans l'autre boule, et le vote livre un mot faux.</p>
+
+<p>Le prix est lourd&nbsp;: pour un bit utile, on en envoie trois, un <b>rendement</b> de $\frac{1}{3}$. Peut-on protéger autant en répétant moins&nbsp;? Pour le savoir, il faut comprendre ce que fait vraiment la répétition en termes d'algèbre linéaire.</p>
+
 ### Un code est un sous-espace&nbsp;: la matrice génératrice
 
-Le plus simple des codes répète chaque bit trois fois&nbsp;: $0$ devient $000$ et $1$ devient $111$. Les deux mots valides, $000$ et $111$, forment une droite de $\mathbb{F}\_2^3$. Si un seul bit est inversé, on retrouve le message par un vote à la majorité. Le prix&nbsp;: pour un bit utile, on en envoie trois.
+<p>Les deux mots $000$ et $111$ forment une <b>droite</b> de $\mathbb{F}_2^3$&nbsp;: le mot nul est l'origine, $111$ est la direction, et la somme de deux mots du code est encore un mot du code ($111 + 111 = 000$). Cette droite est engendrée par une seule colonne, $G = (1, 1, 1)^{\top}$&nbsp;: le message $m$ (un bit) devient le mot $x = Gm$.</p>
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">Code linéaire et matrice génératrice</div>
@@ -354,9 +412,144 @@ où $g\_1, \dots, g\_k$ sont les colonnes de $G$.
 
 </div>
 
-Le produit d'une matrice par un vecteur est une **combinaison linéaire de ses colonnes**&nbsp;: les cases foncées du message désignent les colonnes de $G$ que l'on additionne. Ici, la matrice génératrice du code de répétition est une unique colonne foncée, $G = (1, 1, 1)^{\top}$.
+<p>Le produit d'une matrice par un vecteur est une <b>combinaison linéaire de ses colonnes</b>&nbsp;: les cases foncées du message désignent les colonnes de $G$ que l'on additionne. Les mots du code sont donc exactement les sommes de colonnes de $G$.</p>
 
-Le code de Hamming, que l'on rencontre dans l'encadré ci-dessus, protège $4$ bits de données par $3$ bits de redondance, soit $7$ bits en tout. Sa matrice génératrice a $7$ lignes et $4$ colonnes. Les lignes des cases bleues sont les bits de données, que l'on retrouve tels quels dans le mot de code&nbsp;; les lignes des cases orange sont les bits de redondance, des sommes de bits de données.
+<div class="schema"><div class="la" style="--s:24px"><div class="la-eq"><div class="la-col"><span class="c c-d u"></span><span class="c c-p u"></span><span class="c c-p u"></span></div><span class="la-op">×</span><div class="la-col"><span class="c c-d"></span></div><span class="la-op">=</span><div class="la-col"><span class="c c-d"></span><span class="c c-p"></span><span class="c c-p"></span></div></div></div><div class="la" style="--s:24px"><div class="la-eq"><div class="la-col"><span class="c c-d u"></span><span class="c c-p u"></span><span class="c c-p u"></span></div><span class="la-op">×</span><div class="la-col"><span class="c c-d u"></span></div><span class="la-op">=</span><div class="la-col"><span class="c c-d u"></span><span class="c c-p u"></span><span class="c c-p u"></span></div></div></div><p class="schema-cap">Le code de répétition vu par sa matrice génératrice $G$ (à gauche). La colonne de $G$ est un mot du code&nbsp;; le message $m$ choisit combien de fois on l'ajoute (zéro fois ou une fois). Première case (bleu)&nbsp;: la donnée, recopiée&nbsp;; cases orange&nbsp;: la redondance, ici deux copies.</p></div>
+
+<p>Tous les codes ont cette structure&nbsp;: une partie du mot est le message lui-même, recopié, et le reste est calculé à partir de lui par des sommes. Le premier bloc de $G$ est une matrice identité (les données sont conservées), le second, que l'on notera $P$, produit la redondance. Pour le code de répétition, $P$ est une colonne de deux $1$&nbsp;: chaque bit de redondance est une copie de la donnée.</p>
+
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Un message ne se perd pas</div>
+
+Le codage $m \mapsto Gm$ est une application linéaire **injective** si et seulement si $G$ est de rang $k$ (ses colonnes sont indépendantes). Dans ce cas, $C = \operatorname{Im}(G)$ compte $2^k$ mots, et la **redondance** du code est $n - k$. Son **rendement** est $k/n$.
+
+</div>
+
+Si deux messages différents donnaient le même mot de code, on ne pourrait pas les distinguer à l'arrivée&nbsp;: l'injectivité est la condition minimale. Le code de répétition a un rendement de $\frac{1}{3}$.
+
+### Les équations de contrôle&nbsp;: matrice de parité et noyau
+
+<p>Il y a une seconde façon de décrire un sous-espace&nbsp;: non plus par des vecteurs qui l'engendrent, mais par des <b>équations</b> qu'il vérifie. La droite $\{000, 111\}$ est définie par deux équations, $x_1 + x_2 = 0$ et $x_1 + x_3 = 0$&nbsp;: un mot est valide si ses trois bits sont égaux. C'est comme une droite de l'espace usuel, qui est l'intersection de deux plans, donc définie par deux équations. Une équation $x_1 + x_2 + \dots + x_n = 0$ seule définit le code «&nbsp;de parité&nbsp;» (le nombre de cases foncées est pair)&nbsp;: si un seul bit est inversé, l'équation n'est plus vérifiée, et l'erreur est détectée, sans être localisée.</p>
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">Matrice de contrôle</div>
+<p>Une <b>matrice de contrôle</b> (ou de parité) du code $C$ est une matrice $H$ à $n - k$ lignes et $n$ colonnes telle que</p>
+<p style="text-align:center">$C = \ker H = \{x \in \mathbb{F}_2^n \;:\; Hx = 0\}.$</p>
+<p>Chaque ligne de $H$ est une équation que doivent vérifier les mots de code. On a $HG = 0$&nbsp;: les colonnes de $G$ sont des solutions du système.</p>
+</div>
+
+<div class="schema"><div class="la" style="--s:24px"><div class="la-eq"><div class="la-gk" style="grid-template-columns:repeat(3,var(--s))"><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span></div><span class="la-op">×</span><div class="la-col"><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span></div><span class="la-op">=</span><div class="la-col"><span class="c c-s"></span><span class="c c-s"></span></div></div></div><div class="la" style="--s:24px"><div class="la-eq"><div class="la-gk" style="grid-template-columns:repeat(3,var(--s))"><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span></div><span class="la-op">×</span><div class="la-col"><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span></div><span class="la-op">=</span><div class="la-col"><span class="c c-s u"></span><span class="c c-s"></span></div></div></div><p class="schema-cap">Chaque ligne de $H$ est un test de parité sur certaines cases. Le mot 111 les passe tous (syndrome nul, cases claires). Le mot 101 échoue au premier test seulement&nbsp;: son syndrome est la deuxième colonne de $H$, qui désigne la deuxième case.</p></div>
+
+<p>Les matrices $G$ et $H$ ont des structures complémentaires. Si l'on écrit $G = \begin{pmatrix} I \\ P \end{pmatrix}$ (données puis redondance), les équations «&nbsp;chaque bit de redondance est la somme des données qui le déterminent&nbsp;» s'écrivent $H = \begin{pmatrix} P & I \end{pmatrix}$, et l'on vérifie que $HG = P + P = 0$, car $1 + 1 = 0$.</p>
+
+<div class="schema"><svg id="blk-svg" viewBox="-72 0 712 230" role="img" aria-label="Structure des matrices G et H : un bloc identité et un bloc de redondance P" style="max-width:100%"><rect x="44" y="40" width="78" height="62" rx="6" fill="#DCE8F4" stroke="#004D80" stroke-width="1.6"/><rect x="44" y="102" width="78" height="108" rx="6" fill="#FBE9CB" stroke="#C2770B" stroke-width="1.6"/><text x="83" y="78" text-anchor="middle" font-size="22" fill="#004D80" font-style="italic" font-family="Georgia,serif">I</text><text x="83" y="163" text-anchor="middle" font-size="22" fill="#8A5208" font-style="italic" font-family="Georgia,serif">P</text><text x="83" y="18" text-anchor="middle" font-size="16" fill="#334155" font-style="italic" font-family="Georgia,serif">G</text><text x="83" y="34" text-anchor="middle" font-size="11.5" fill="#64748B">k colonnes</text><text x="38" y="75" text-anchor="end" font-size="11.5" fill="#004D80">données recopiées</text><text x="38" y="160" text-anchor="end" font-size="11.5" fill="#8A5208">redondance calculée</text><rect x="300" y="70" width="100" height="70" rx="6" fill="#FBE9CB" stroke="#C2770B" stroke-width="1.6"/><rect x="400" y="70" width="200" height="70" rx="6" fill="#F6DCE8" stroke="#970E53" stroke-width="1.6"/><text x="350" y="112" text-anchor="middle" font-size="22" fill="#8A5208" font-style="italic" font-family="Georgia,serif">P</text><text x="500" y="112" text-anchor="middle" font-size="22" fill="#970E53" font-style="italic" font-family="Georgia,serif">I</text><text x="278" y="110" text-anchor="middle" font-size="16" fill="#334155" font-style="italic" font-family="Georgia,serif">H</text><text x="450" y="62" text-anchor="middle" font-size="11.5" fill="#64748B">n colonnes</text><text x="350" y="156" text-anchor="middle" font-size="11.5" fill="#8A5208">sur les données</text><text x="500" y="156" text-anchor="middle" font-size="11.5" fill="#970E53">un bit de redondance par ligne</text><text x="450" y="192" text-anchor="middle" font-size="13" fill="#334155" font-style="italic" font-family="Georgia,serif">H G = P + P = 0</text></svg><p class="schema-cap">Plan des deux matrices. $G$ envoie un message de $k$ bits sur un mot de $n$ bits&nbsp;; $H$ prend un mot de $n$ bits et fabrique $n - k$ tests. Le même bloc $P$ apparaît dans les deux, ce qui garantit que les mots fabriqués par $G$ passent les tests de $H$.</p></div>
+
+<p>Trois espaces interviennent donc, et la matrice $H$ envoie tous les mots sur leurs <b>syndromes</b>. Les mots de syndrome nul sont les mots du code. Deux mots ont le même syndrome lorsqu'ils diffèrent par un mot du code.</p>
+
+<div class="schema"><svg id="esp-svg" viewBox="0 0 700 330" role="img" aria-label="Schéma des trois espaces : messages, mots et syndromes, pour le code de répétition de longueur 3" style="max-width:100%"><defs><marker id="esp-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#475569"/></marker></defs><rect x="8" y="30" width="118" height="298" rx="12" fill="#FAFCFE" stroke="#D5DFEA"/><rect x="228" y="30" width="250" height="298" rx="12" fill="#FAFCFE" stroke="#D5DFEA"/><rect x="580" y="30" width="112" height="298" rx="12" fill="#FAFCFE" stroke="#D5DFEA"/><text x="67" y="20" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">messages</text><text x="353" y="20" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">tous les mots de 3 bits</text><text x="636" y="20" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">syndromes</text><rect x="236" y="32" width="234" height="66" rx="9" fill="#DCEAF7"/><rect x="236" y="104" width="234" height="66" rx="9" fill="#FBE9CB"/><rect x="236" y="176" width="234" height="66" rx="9" fill="#F6DCE8"/><rect x="236" y="248" width="234" height="66" rx="9" fill="#DDEFE5"/><rect x="262.0" y="37.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><rect x="280.0" y="37.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><rect x="298.0" y="37.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><text x="330" y="48" font-size="11" fill="#004D80"></text><rect x="262.0" y="73.0" width="15" height="15" rx="3.5" fill="#004D80"/><rect x="280.0" y="73.0" width="15" height="15" rx="3.5" fill="#004D80"/><rect x="298.0" y="73.0" width="15" height="15" rx="3.5" fill="#004D80"/><text x="330" y="84" font-size="11" fill="#004D80"></text><rect x="262.0" y="109.0" width="15" height="15" rx="3.5" fill="#C2770B"/><rect x="280.0" y="109.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><rect x="298.0" y="109.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><text x="330" y="120" font-size="11" fill="#C2770B"></text><rect x="262.0" y="145.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><rect x="280.0" y="145.0" width="15" height="15" rx="3.5" fill="#C2770B"/><rect x="298.0" y="145.0" width="15" height="15" rx="3.5" fill="#C2770B"/><text x="330" y="156" font-size="11" fill="#C2770B"></text><rect x="262.0" y="181.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><rect x="280.0" y="181.0" width="15" height="15" rx="3.5" fill="#970E53"/><rect x="298.0" y="181.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><text x="330" y="192" font-size="11" fill="#970E53"></text><rect x="262.0" y="217.0" width="15" height="15" rx="3.5" fill="#970E53"/><rect x="280.0" y="217.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><rect x="298.0" y="217.0" width="15" height="15" rx="3.5" fill="#970E53"/><text x="330" y="228" font-size="11" fill="#970E53"></text><rect x="262.0" y="253.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><rect x="280.0" y="253.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><rect x="298.0" y="253.0" width="15" height="15" rx="3.5" fill="#006C65"/><text x="330" y="264" font-size="11" fill="#006C65"></text><rect x="262.0" y="289.0" width="15" height="15" rx="3.5" fill="#006C65"/><rect x="280.0" y="289.0" width="15" height="15" rx="3.5" fill="#006C65"/><rect x="298.0" y="289.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><text x="330" y="300" font-size="11" fill="#006C65"></text><rect x="50.0" y="37.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><line x1="76" y1="44" x2="256" y2="44" stroke="#475569" stroke-width="1.6" marker-end="url(#esp-a)"/><rect x="50.0" y="73.0" width="15" height="15" rx="3.5" fill="#004D80"/><line x1="76" y1="80" x2="256" y2="80" stroke="#475569" stroke-width="1.6" marker-end="url(#esp-a)"/><text x="166" y="36" text-anchor="middle" font-size="14" fill="#334155" font-style="italic">G</text><rect x="612.0" y="55.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><rect x="630.0" y="55.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><line x1="326" y1="44" x2="603" y2="62.0" stroke="#004D80" stroke-width="1.4" marker-end="url(#esp-a)" opacity="0.8"/><line x1="326" y1="80" x2="603" y2="62.0" stroke="#004D80" stroke-width="1.4" marker-end="url(#esp-a)" opacity="0.8"/><rect x="612.0" y="127.0" width="15" height="15" rx="3.5" fill="#C2770B"/><rect x="630.0" y="127.0" width="15" height="15" rx="3.5" fill="#C2770B"/><line x1="326" y1="116" x2="603" y2="134.0" stroke="#C2770B" stroke-width="1.4" marker-end="url(#esp-a)" opacity="0.8"/><line x1="326" y1="152" x2="603" y2="134.0" stroke="#C2770B" stroke-width="1.4" marker-end="url(#esp-a)" opacity="0.8"/><rect x="612.0" y="199.0" width="15" height="15" rx="3.5" fill="#970E53"/><rect x="630.0" y="199.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><line x1="326" y1="188" x2="603" y2="206.0" stroke="#970E53" stroke-width="1.4" marker-end="url(#esp-a)" opacity="0.8"/><line x1="326" y1="224" x2="603" y2="206.0" stroke="#970E53" stroke-width="1.4" marker-end="url(#esp-a)" opacity="0.8"/><rect x="612.0" y="271.0" width="15" height="15" rx="3.5" fill="#FFFFFF" stroke="#B7C4D3"/><rect x="630.0" y="271.0" width="15" height="15" rx="3.5" fill="#006C65"/><line x1="326" y1="260" x2="603" y2="278.0" stroke="#006C65" stroke-width="1.4" marker-end="url(#esp-a)" opacity="0.8"/><line x1="326" y1="296" x2="603" y2="278.0" stroke="#006C65" stroke-width="1.4" marker-end="url(#esp-a)" opacity="0.8"/><text x="520" y="36" font-size="14" fill="#334155" font-style="italic">H</text><text x="353" y="338" text-anchor="middle" font-size="11.5" fill="#004D80">le code = les deux mots de syndrome nul</text><text x="353" y="356" text-anchor="middle" font-size="11.5" fill="#64748B">deux mots ont le même syndrome s’ils diffèrent par un mot du code</text></svg><p class="schema-cap">Le code de répétition. $G$ envoie les deux messages sur les deux mots du code (bande bleue). $H$ envoie chacun des huit mots sur son syndrome&nbsp;: les huit mots se rangent en quatre paires (une par syndrome), et chaque paire est une «&nbsp;translatée&nbsp;» du code.</p></div>
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">Syndrome</div>
+<p>Le <b>syndrome</b> d'un mot reçu $y$ est $s = Hy \in \mathbb{F}_2^{\,n-k}$.</p>
+</div>
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Le syndrome ne voit que l'erreur</div>
+<p>Si $y = x + e$ avec $x \in C$, alors $s = Hy = He$. Le syndrome ne dépend que de l'erreur, pas du mot envoyé. En particulier, $s = 0$ si et seulement si $y \in C$.</p>
+</div>
+
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Démonstration</div>
+<p>Par linéarité, $Hy = Hx + He$, et $Hx = 0$ puisque $x$ est dans le noyau de $H$. $\square$</p>
+</div>
+
+<p>Si une seule case a été inversée, en position $j$, le vecteur d'erreur $e$ n'a qu'une case foncée, et $He$ est la <b>$j$-ième colonne de $H$</b>. Pour le code de répétition, les trois erreurs possibles ont trois syndromes distincts&nbsp;:</p>
+
+<div class="schema"><div class="la-ill la" style="--s:22px"><div class="la-bloc"><div class="la-titre">erreur en case 1</div><div class="la-lg"><span class="c c-d u err"></span><span class="c c-d"></span><span class="c c-d"></span></div><div class="la-lg" style="margin-top:4px"><span class="c c-s u"></span><span class="c c-s u"></span></div></div><div class="la-bloc"><div class="la-titre">erreur en case 2</div><div class="la-lg"><span class="c c-d"></span><span class="c c-d u err"></span><span class="c c-d"></span></div><div class="la-lg" style="margin-top:4px"><span class="c c-s u"></span><span class="c c-s"></span></div></div><div class="la-bloc"><div class="la-titre">erreur en case 3</div><div class="la-lg"><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u err"></span></div><div class="la-lg" style="margin-top:4px"><span class="c c-s"></span><span class="c c-s u"></span></div></div></div><p class="fig-val note">Les trois erreurs possibles d'un seul bit (en haut) et leurs syndromes (en bas, cases roses) : ce sont les trois colonnes de $H$. Les trois syndromes sont différents et non nuls, donc le receveur sait laquelle a eu lieu.</p></div>
+
+<p>Le receveur calcule $Hy$ et lit dans cette table la case fautive. C'est exactement le vote à la majorité, mais exprimé par un calcul linéaire qui se généralise&nbsp;:</p>
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Correction d'une erreur</div>
+<p>Si les colonnes de $H$ sont toutes non nulles et deux à deux distinctes, le code corrige toute erreur d'un seul bit.</p>
+</div>
+
+<p>En effet, les syndromes des $n$ erreurs simples sont alors les $n$ colonnes de $H$, tous différents, et le syndrome désigne sans ambiguïté la position fautive. Construire un bon code revient donc à <b>choisir de bonnes colonnes</b>.</p>
+
+### Faire mieux que répéter&nbsp;: le code de Hamming
+
+<p>Le code de répétition dépense deux bits de redondance pour un bit de donnée. Que faut-il, au minimum, pour corriger une erreur&nbsp;? Le receveur doit pouvoir distinguer $n + 1$ situations&nbsp;: aucune erreur, ou une erreur dans l'une des $n$ cases. Chacune doit produire son propre syndrome, et un syndrome de $r$ bits ne peut prendre que $2^r$ valeurs. Il faut donc $2^r \geq n + 1$, soit $n \leq 2^r - 1$.</p>
+
+<table class="tbl">
+<tr><th>équations $r$</th><td>$2$</td><td>$3$</td><td>$4$</td><td>$5$</td></tr>
+<tr><th>longueur maximale $n = 2^r - 1$</th><td>$3$</td><td>$7$</td><td>$15$</td><td>$31$</td></tr>
+<tr><th>données $k = n - r$</th><td>$1$</td><td>$4$</td><td>$11$</td><td>$26$</td></tr>
+<tr><th>rendement $k / n$</th><td>$0{,}33$</td><td>$0{,}57$</td><td>$0{,}73$</td><td>$0{,}84$</td></tr>
+</table>
+
+<p>Pour $r = 2$, la limite est $n = 3$&nbsp;: le code de répétition l'atteint, aucun syndrome n'est gaspillé, et l'on ne peut rien faire de mieux avec deux équations. Avec trois équations, en revanche, on peut protéger <b>sept</b> bits, dont quatre de données, au lieu de trois bits pour une donnée.</p>
+
+<p>Comment atteindre la limite&nbsp;? Il faut que les $n$ colonnes de $H$ soient exactement les $2^r - 1$ syndromes non nuls possibles, chacun une fois. Pour $r = 3$, ce sont les sept colonnes non nulles de trois bits. Une idée simplifie tout le décodage&nbsp;: les ranger dans l'ordre où l'on compte en binaire, de $1$ à $7$. Alors le syndrome d'une erreur en position $j$ est <b>l'écriture binaire de $j$</b>&nbsp;: le receveur n'a rien à chercher, il lit le numéro de la case fautive.</p>
+
+<div class="schema"><div class="la" style="--s:26px"><div class="la-bloc"><div class="la-titre">numéro de la colonne</div><div class="la-gk la-nums" style="grid-template-columns:repeat(7,var(--s))"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><div class="la-gk" style="grid-template-columns:repeat(7,var(--s))"><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span></div></div></div><p class="schema-cap">Les sept colonnes de $H$, de gauche à droite, sont les nombres de 1 à 7 écrits en binaire (de haut en bas&nbsp;: le bit des unités, celui des deux, celui des quatre). Sur la colonne numéro 6, on lit «&nbsp;case claire, foncée, foncée&nbsp;», soit $0 + 2 + 4 = 6$.</p></div>
+
+<p>Chaque ligne de $H$ est une règle de parité sur certaines cases. La première porte sur les positions dont l'écriture binaire contient le chiffre des unités (1, 3, 5, 7), la deuxième sur celles qui contiennent le chiffre des deux (2, 3, 6, 7), la troisième sur celles qui contiennent le chiffre des quatre (4, 5, 6, 7). On peut les dessiner comme trois cercles&nbsp;: chaque case du mot est dans les cercles dont elle dépend, et son numéro est la somme des poids $1$, $2$, $4$ de ses cercles. Une règle est vraie quand son cercle contient un nombre pair de cases foncées.</p>
+
+<div class="fig la">
+<div class="fig-titre">Trois règles de parité, trois cercles</div>
+<p class="fig-ctl"><button type="button" id="vn-c" class="on">Coder (changer les données)</button><button type="button" id="vn-p">Perturber (inverser un bit)</button><button type="button" id="vn-k">Corriger</button><button type="button" id="vn-e">Effacer les erreurs</button></p>
+<svg id="vn-svg" data-adapt="1" viewBox="0 0 400 340" role="img" aria-label="Trois cercles qui se recoupent en sept régions, une par bit du mot de Hamming" style="max-width:440px"></svg>
+<p class="fig-val" id="vn-val"></p>
+<p class="fig-val note">Chaque région est une position du mot (son numéro est écrit dessous). Bordure bleue&nbsp;: bit de donnée&nbsp;; bordure orange&nbsp;: bit de redondance&nbsp;; case foncée&nbsp;: 1. Un cercle est <b style="color:#006C65">vert</b> si le nombre de cases foncées qu'il contient est pair, <b style="color:#DC2626">rouge</b> sinon.</p>
+</div>
+<script>
+(function () {
+  var svg = document.getElementById('vn-svg'), val = document.getElementById('vn-val'), m = [1, 0, 1, 1], e = [0, 0, 0, 0, 0, 0, 0], mode = 'c';
+  var REG = { 1: [105, 103], 2: [295, 103], 4: [200, 270], 3: [200, 97], 5: [140, 187], 6: [260, 187], 7: [200, 158] }, CEN = [[150, 135], [250, 135], [200, 207]], R = 100, NOM = ['A', 'B', 'C'], COL = ['#004D80', '#C2770B', '#970E53'];
+  function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
+  function mot() { var x = [0, 0, 0, 0, 0, 0, 0]; x[2] = m[0]; x[4] = m[1]; x[5] = m[2]; x[6] = m[3]; x[0] = x[2] ^ x[4] ^ x[6]; x[1] = x[2] ^ x[5] ^ x[6]; x[3] = x[4] ^ x[5] ^ x[6]; return x; }
+  function dessiner() {
+    var x = mot(), y = x.map(function (v, i) { return v ^ e[i]; }), p = [0, 0, 0], j, pos, h = '', faux = [];
+    for (pos = 1; pos <= 7; pos++) { for (j = 0; j < 3; j++) { if (pos & (1 << j)) { p[j] ^= y[pos - 1]; } } }
+    var syn = p[0] + 2 * p[1] + 4 * p[2];
+    var W = larg(svg); svg.setAttribute('viewBox', '0 0 400 340');
+    CEN.forEach(function (c, k) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + R + '" fill="' + COL[k] + '" fill-opacity="0.07" stroke="' + (p[k] ? '#DC2626' : '#006C65') + '" stroke-width="' + (p[k] ? 4 : 3) + '"/>'; });
+    h += '<text x="62" y="40" font-size="15" fill="' + COL[0] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 1</text><text x="338" y="40" text-anchor="end" font-size="15" fill="' + COL[1] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 2</text><text x="200" y="334" text-anchor="middle" font-size="15" fill="' + COL[2] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 3</text>';
+    for (pos = 1; pos <= 7; pos++) {
+      var c = REG[pos], donnee = [3, 5, 6, 7].indexOf(pos) >= 0, v = y[pos - 1];
+      h += '<g data-p="' + pos + '" style="cursor:pointer"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="22" fill="#fff" fill-opacity="0.01"/>';
+      h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="15" fill="' + (v ? '#0F2A44' : '#F1F5F9') + '" stroke="' + (donnee ? '#004D80' : '#C2770B') + '" stroke-width="3"/>';
+      if (e[pos - 1]) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="21" fill="none" stroke="#DC2626" stroke-width="2.6"/>'; }
+      if (syn === pos) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="27" fill="none" stroke="#970E53" stroke-width="2" stroke-dasharray="4 3"/>'; }
+      h += '<text x="' + c[0] + '" y="' + (c[1] + 33) + '" text-anchor="middle" font-size="11.5" fill="#64748B">' + pos + '</text></g>';
+    }
+    svg.innerHTML = h;
+    var nb = e.reduce(function (a, b) { return a + b; }, 0), msg;
+    for (j = 0; j < 3; j++) { if (p[j]) { faux.push(NOM[j]); } }
+    if (!faux.length) { msg = nb ? '<b style="color:#DC2626">Les trois cercles sont justes malgré ' + nb + ' erreurs</b>&nbsp;: le mot reçu est un autre mot valide, l\'erreur est invisible.' : 'Les trois règles sont vraies&nbsp;: ce mot est un mot du code. Changer une donnée recalcule les trois bits de redondance, pour que chaque cercle contienne un nombre pair de cases foncées.'; }
+    else { msg = 'Cercle' + (faux.length > 1 ? 's' : '') + ' faux&nbsp;: <b style="color:#DC2626">' + faux.join(' et ') + '</b>. ' + (faux.length === 1 ? 'La seule case située dans ce cercle et dans aucun autre est la position ' + syn + '' : (faux.length === 2 ? 'La seule case située dans ces deux cercles et dans aucun autre est la position ' + syn : 'La case commune aux trois cercles est la position 7')) + ' (cercle en pointillés)&nbsp;: c\'est là que le bit a été inversé' + (nb > 1 ? ' — mais il y a ' + nb + ' erreurs, et cette case n\'est pas la bonne.' : '.'); }
+    val.innerHTML = msg;
+    document.getElementById('vn-c').className = mode === 'c' ? 'on' : ''; document.getElementById('vn-p').className = mode === 'p' ? 'on' : '';
+  }
+  svg.addEventListener('click', function (ev) {
+    var t = ev.target; while (t && t !== svg && !(t.getAttribute && t.getAttribute('data-p'))) { t = t.parentNode; }
+    if (!t || t === svg) { return; }
+    var pos = +t.getAttribute('data-p'), di = [3, 5, 6, 7].indexOf(pos);
+    if (mode === 'c' && di >= 0) { m[di] ^= 1; } else if (mode === 'p') { e[pos - 1] ^= 1; } else if (mode === 'c') { return; }
+    dessiner();
+  });
+  function syndrome() { var x = mot(), y = x.map(function (v, i) { return v ^ e[i]; }), p = [0, 0, 0], pos, j; for (pos = 1; pos <= 7; pos++) { for (j = 0; j < 3; j++) { if (pos & (1 << j)) { p[j] ^= y[pos - 1]; } } } return p[0] + 2 * p[1] + 4 * p[2]; }
+  document.getElementById('vn-c').addEventListener('click', function () { mode = 'c'; dessiner(); });
+  document.getElementById('vn-p').addEventListener('click', function () { mode = 'p'; if (!e.some(function (v) { return v; })) { e[5] = 1; } dessiner(); });
+  document.getElementById('vn-k').addEventListener('click', function () { var s = syndrome(); if (s) { e[s - 1] ^= 1; } dessiner(); });
+  document.getElementById('vn-e').addEventListener('click', function () { e = [0, 0, 0, 0, 0, 0, 0]; dessiner(); });
+  dessiner();
+})();
+</script>
+
+<p>Où mettre les bits de redondance&nbsp;? Une case qui n'appartient qu'à un seul cercle permet de régler la parité de ce cercle sans toucher aux deux autres. Il y en a exactement trois&nbsp;: les positions $1$, $2$ et $4$, c'est-à-dire les puissances de $2$. Ce sont les bits de redondance&nbsp;; les quatre autres positions, $3$, $5$, $6$ et $7$, portent les données. Pour coder, on place les données, puis on règle chaque cercle&nbsp;: $x_1 = x_3 + x_5 + x_7$, $x_2 = x_3 + x_6 + x_7$ et $x_4 = x_5 + x_6 + x_7$.</p>
+
+<p>Ces formules sont linéaires&nbsp;: le mot de code est une combinaison de quatre mots, ceux que l'on obtient en mettant à $1$ une seule des données. Ces quatre mots sont les colonnes de la matrice génératrice $G$&nbsp;; la colonne de la position $3$, par exemple, est le mot $(1,1,1,0,0,0,0)$&nbsp;: la donnée seule, et les trois cases de redondance qu'elle déclenche.</p>
 
 <div class="fig la">
 <div class="fig-titre">Coder avec la matrice génératrice de Hamming</div>
@@ -394,34 +587,107 @@ Le code de Hamming, que l'on rencontre dans l'encadré ci-dessus, protège $4$ b
 
 Comme $G$ envoie $2^4 = 16$ messages sur $16$ mots de code distincts parmi les $2^7 = 128$ mots de longueur $7$, le code n'occupe qu'une petite partie de l'espace&nbsp;: c'est ce vide entre les mots valides qui permet de détecter qu'un mot reçu n'en est pas un. Les trois bits de redondance sont le prix de cette protection.
 
-<div class="bloc bloc-prop">
-<div class="bloc-titre">Un message ne se perd pas</div>
+<p>Les sept colonnes de $H$ sont aussi les sept points du plan de Fano, étudié dans la page <a href="../../geometrie/projective/#un-plan-à-sept-points-le-plan-de-fano">Géométrie projective</a>.</p>
 
-Le codage $m \mapsto Gm$ est une application linéaire **injective** si et seulement si $G$ est de rang $k$ (ses colonnes sont indépendantes). Dans ce cas, $C = \operatorname{Im}(G)$ compte $2^k$ mots, et la **redondance** du code est $n - k$. Son **rendement** est $k/n$.
+### Décoder pas à pas
 
+<p>Voici le trajet complet d'un message, comme dans le schéma d'ouverture de la section&nbsp;: le codage place les données et règle les trois cercles, le canal inverse un bit, et le receveur teste les trois règles sur le mot reçu. Les résultats des tests, lus comme un nombre binaire, donnent la position à corriger.</p>
+
+<div class="fig la">
+<div class="fig-titre">Coder, perturber, décoder : un message pas à pas</div>
+<div id="ds-zone"></div>
+<p class="fig-ctl"><button type="button" id="ds-pr">Étape précédente</button><button type="button" id="ds-su">Étape suivante</button><button type="button" id="ds-z">Recommencer</button><button type="button" id="ds-m">Autre message</button></p>
+<p class="fig-ctl gj-row"><span class="gj-lab">Erreurs du canal</span><span id="ds-err" class="gj-pills"></span></p>
+<p class="fig-val" id="ds-val"></p>
+<p class="fig-val note">À l'étape 0, cliquer sur les données pour changer le message. Cases bleues&nbsp;: données&nbsp;; cases orange&nbsp;: redondance&nbsp;; case foncée&nbsp;: 1&nbsp;; cadre rouge&nbsp;: bit inversé par le canal. Les boutons du bas choisissent les positions inversées (aucune, une, deux…).</p>
 </div>
+<script>
+(function () {
+  var zone = document.getElementById('ds-zone'), val = document.getElementById('ds-val'), pills = document.getElementById('ds-err');
+  var m = [1, 0, 1, 1], e = [0, 0, 0, 0, 0, 1, 0], st = 0, LAST = 12;
+  var COV = [[0, 2, 4, 6], [1, 2, 5, 6], [3, 4, 5, 6]], POS = ['1', '2', '3', '4', '5', '6', '7'], T = ['p', 'p', 'd', 'p', 'd', 'd', 'd'];
+  function mot(mm) { var x = [0, 0, 0, 0, 0, 0, 0]; x[2] = mm[0]; x[4] = mm[1]; x[5] = mm[2]; x[6] = mm[3]; x[0] = x[2] ^ x[4] ^ x[6]; x[1] = x[2] ^ x[5] ^ x[6]; x[3] = x[4] ^ x[5] ^ x[6]; return x; }
+  function nums(arr) { return arr.map(function (i) { return i + 1; }).join(', '); }
+  function cel(v, t, x, k, i, lab) { return '<div class="ws-c"><span class="c c-' + t + (v ? ' u' : '') + (x ? ' ' + x : '') + (k ? ' clic' : '') + '"' + (k ? ' data-k="' + k + '" data-i="' + i + '"' : '') + '></span><small>' + (lab === undefined ? '' : lab) + '</small></div>'; }
+  function bandeau(titre, cells) { return '<div class="la-bloc"><div class="la-titre">' + titre + '</div><div class="ws-strip">' + cells + '</div></div>'; }
+  function dessiner() {
+    var x = mot(m), y = x.map(function (v, i) { return v ^ e[i]; }), s = COV.map(function (c) { return c.reduce(function (a, i) { return a ^ y[i]; }, 0); }), pos = s[0] + 2 * s[1] + 4 * s[2];
+    var z = y.slice(); if (pos > 0) { z[pos - 1] ^= 1; }
+    var md = [z[2], z[4], z[5], z[6]], ok = md.join('') === m.join(''), nb = e.reduce(function (a, b) { return a + b; }, 0), h = '', txt = '', i, j;
+    function msg() { return bandeau('Message à envoyer', m.map(function (v, k) { return cel(v, 'd', '', st === 0 ? 'm' : '', k, ''); }).join('')); }
+    function cnt(c, arr) { return c.filter(function (i) { return arr[i]; }).length; }
+    if (st === 0) { h += msg(); txt = 'On veut envoyer ces quatre bits. Le canal peut en inverser, et le receveur ne connaît pas le message&nbsp;: il faut ajouter de la redondance.'; }
+    if (st >= 1 && st <= 5) {
+      var cells = '', k, calc = st === 1 ? [] : (st === 2 ? [0] : (st === 3 ? [0, 1] : [0, 1, 2]));
+      for (k = 0; k < 7; k++) {
+        var estChk = T[k] === 'p', chkIdx = [0, 1, 3].indexOf(k), fait = estChk && calc.indexOf(chkIdx) >= 0, cur = (st >= 2 && st <= 4 && COV[st - 2].indexOf(k) >= 0);
+        if (estChk && !fait) { cells += cel(0, 'p', 'q' + (cur ? ' pv' : ''), '', 0, POS[k]); } else { cells += cel(x[k], T[k], cur ? 'pv' : (st >= 2 && st <= 4 ? 'dim' : ''), '', 0, POS[k]); }
+      }
+      h += bandeau(st === 5 ? 'Mot envoyé' : 'Mot à envoyer (positions 1 à 7)', cells);
+      if (st === 1) { txt = 'On range les quatre bits aux positions <b>3, 5, 6, 7</b>. Les positions <b>1, 2, 4</b> (les puissances de 2) sont réservées à la redondance, pour l\'instant vides (cases pointillées).'; }
+      if (st >= 2 && st <= 4) {
+        var q = st - 2, cov = COV[q], chk = [0, 1, 3][q], rest = cov.filter(function (i) { return i !== chk; }), c = cnt(rest, x);
+        txt = '<b>Règle ' + (q + 1) + '</b>&nbsp;: le nombre de cases foncées aux positions ' + nums(cov) + ' doit être <b>pair</b>. Parmi les positions ' + nums(rest) + ', il y en a ' + c + '&nbsp;; la position ' + (chk + 1) + ' reçoit donc ' + (x[chk] ? 'une case <b>foncée</b>' : 'une case <b>claire</b>') + ' pour que le total soit pair.';
+      }
+      if (st === 5) { txt = 'Les trois règles sont vraies. Les 16 mots qui vérifient ces trois règles forment le <b>code de Hamming</b>&nbsp;; on vient de fabriquer celui qui porte le message.'; }
+    }
+    if (st >= 6) {
+      var cy = '', cur2 = (st >= 7 && st <= 9) ? COV[st - 7] : null;
+      for (i = 0; i < 7; i++) {
+        var xtra = (e[i] ? 'err ' : '') + (cur2 ? (cur2.indexOf(i) >= 0 ? 'pv' : 'dim') : '') + ((st === 10 && pos === i + 1) ? 'pv' : '') + ((st === 11 && pos === i + 1) ? 'corr' : '');
+        var v = st >= 11 ? z[i] : y[i];
+        cy += cel(v, T[i], xtra, '', 0, POS[i]);
+      }
+      h += bandeau(st === 6 ? 'Mot reçu (le canal a inversé les bits cerclés de rouge)' : (st >= 11 ? 'Mot corrigé' : 'Mot reçu'), cy);
+      if (st >= 7 && st <= 10) {
+        var sc = '';
+        for (j = 0; j < 3; j++) { sc += cel(st >= 7 + j + 0 && j <= st - 7 ? s[j] : 0, 's', j <= st - 7 ? '' : 'q', '', 0, String(j + 1)); }
+        h += bandeau('Résultat des règles 1, 2, 3 (case foncée&nbsp;: la règle est <b>fausse</b>)', sc);
+      }
+    }
+    if (st === 6) { txt = nb ? 'Le canal inverse ' + (nb > 1 ? 'les bits ' : 'le bit ') + nums(e.map(function (v, k) { return v ? k : -1; }).filter(function (k) { return k >= 0; })) + '. Le receveur ne le sait pas&nbsp;: il voit seulement un mot de sept bits.' : 'Cette fois, le canal ne se trompe pas.'; }
+    if (st >= 7 && st <= 9) {
+      var q2 = st - 7, c2 = cnt(COV[q2], y);
+      txt = '<b>Le receveur teste la règle ' + (q2 + 1) + '</b> sur le mot reçu&nbsp;: positions ' + nums(COV[q2]) + ', ' + c2 + ' case' + (c2 > 1 ? 's' : '') + ' foncée' + (c2 > 1 ? 's' : '') + '. Ce nombre est ' + (c2 % 2 ? '<b style="color:#DC2626">impair</b>&nbsp;: la règle est fausse.' : '<b style="color:#006C65">pair</b>&nbsp;: la règle est vraie.');
+    }
+    if (st === 10) {
+      txt = 'Les trois résultats (règle 3, règle 2, règle 1, cases foncées = 1) forment un nombre en binaire&nbsp;: <b>' + s[2] + s[1] + s[0] + '</b>, soit <b>' + pos + '</b>. ' + (pos ? 'Le syndrome est le numéro de la position où se trouve l\'erreur&nbsp;: le bit cerclé en rose est celui à corriger.' : 'Il est nul&nbsp;: toutes les règles sont vraies, le receveur ne corrige rien.');
+    }
+    if (st === 11) { txt = pos ? 'On inverse le bit ' + pos + '.' + (nb === 1 ? ' Le mot corrigé est exactement le mot envoyé.' : ' Le mot corrigé n\'est pas le mot envoyé&nbsp;: avec ' + nb + ' erreurs, le syndrome désigne une position où il n\'y avait pas d\'erreur.') : 'Rien à corriger.' + (nb ? ' Le canal a pourtant inversé ' + nb + ' bits&nbsp;: le mot reçu est un autre mot valide, et l\'erreur reste invisible.' : ''); }
+    if (st === 12) {
+      var cz = '';
+      for (i = 0; i < 7; i++) { cz += cel(z[i], T[i], T[i] === 'd' ? 'pv' : 'dim', '', 0, POS[i]); }
+      h += bandeau('Mot corrigé&nbsp;: on lit les données aux positions 3, 5, 6, 7', cz);
+      h += bandeau('Message retrouvé', md.map(function (v) { return cel(v, 'd'); }).join('')) + bandeau('Message envoyé', m.map(function (v) { return cel(v, 'd'); }).join(''));
+      txt = ok ? '<b style="color:#006C65">Le message est retrouvé.</b>' : '<b style="color:#DC2626">Le message décodé est faux.</b> Avec deux erreurs ou plus, le code ne peut plus tout corriger&nbsp;: il livre un autre mot valide.';
+    }
+    zone.innerHTML = '<div class="ws-wrap">' + h + '</div>';
+    val.innerHTML = '<b>Étape ' + st + ' / ' + LAST + '</b><br>' + txt;
+    document.getElementById('ds-pr').disabled = st === 0; document.getElementById('ds-su').disabled = st === LAST;
+    var p = '', k2;
+    for (k2 = 0; k2 < 7; k2++) { p += '<button type="button" class="gj-pill" data-k="' + k2 + '" style="' + (e[k2] ? 'background:#DC2626;border-color:#DC2626;color:#fff' : 'color:#B91C1C;border-color:#F1B7B7') + '">' + (k2 + 1) + '</button>'; }
+    pills.innerHTML = p;
+  }
+  zone.addEventListener('click', function (ev) { var t = ev.target; if (!t.getAttribute || t.getAttribute('data-k') !== 'm') { return; } m[+t.getAttribute('data-i')] ^= 1; dessiner(); });
+  pills.addEventListener('click', function (ev) { var t = ev.target; if (!t.getAttribute || t.getAttribute('data-k') === null) { return; } e[+t.getAttribute('data-k')] ^= 1; dessiner(); });
+  document.getElementById('ds-su').addEventListener('click', function () { if (st < LAST) { st++; dessiner(); } });
+  document.getElementById('ds-pr').addEventListener('click', function () { if (st > 0) { st--; dessiner(); } });
+  document.getElementById('ds-z').addEventListener('click', function () { st = 0; dessiner(); });
+  document.getElementById('ds-m').addEventListener('click', function () { m = m.map(function () { return Math.random() < 0.5 ? 1 : 0; }); st = 0; dessiner(); });
+  dessiner();
+})();
+</script>
 
-Si deux messages différents donnaient le même mot de code, on ne pourrait pas les distinguer à l'arrivée&nbsp;: l'injectivité est la condition minimale. Le code de répétition a un rendement de $\frac{1}{3}$, celui de Hamming de $\frac{4}{7} \approx 0{,}57$.
+<p>La figure montre aussi la limite du procédé. Avec une erreur, la correction réussit toujours. Avec deux erreurs, le syndrome désigne une troisième position, que le décodeur inverse à tort&nbsp;: il livre un autre mot de code, et le message décodé est faux. Avec trois erreurs ou plus, tout est possible. Savoir jusqu'où le code protège est l'objet de la section sur la distance minimale.</p>
 
-### Les équations de contrôle&nbsp;: matrice de parité et noyau
+<details class="encadre">
+<summary class="encadre-titre">Le syndrome, un élément du quotient</summary>
+<p>L'application $H : \mathbb{F}_2^n \to \mathbb{F}_2^{\,n-k}$ est linéaire, surjective, et de noyau $C$. Elle induit un isomorphisme entre l'espace quotient $\mathbb{F}_2^n / C$ et $\mathbb{F}_2^{\,n-k}$&nbsp;: deux mots ont le même syndrome si et seulement s'ils diffèrent par un mot de code, c'est-à-dire s'ils sont dans la même classe $y + C$. Pour Hamming, l'espace des $128$ mots se partage en $2^3 = 8$ classes de $2^4 = 16$ mots&nbsp;: la classe du syndrome $0$ est le code, et chacune des sept autres contient un unique mot de poids $1$, son «&nbsp;représentant&nbsp;». Décoder, c'est retrouver ce représentant, l'erreur la plus plausible dans la classe, et le retrancher.</p>
+</details>
 
-Il y a une seconde façon de décrire un sous-espace&nbsp;: non plus par des vecteurs qui l'engendrent, mais par des **équations** qu'il vérifie. Le code «&nbsp;de parité&nbsp;» ajoute à un mot de $n - 1$ bits un bit qui rend le nombre de cases foncées pair, c'est-à-dire l'équation $x\_1 + x\_2 + \dots + x\_n = 0$. Un mot valide est un mot qui vérifie cette équation&nbsp;; si un seul bit est inversé, l'équation n'est plus vérifiée, et l'erreur est détectée (sans être localisée).
+### Retrouver les mots d'un code à partir de ses équations&nbsp;: le pivot de Gauss
 
-<div class="bloc bloc-def">
-<div class="bloc-titre">Matrice de contrôle</div>
-
-Une **matrice de contrôle** (ou de parité) du code $C$ est une matrice $H$ à $n - k$ lignes et $n$ colonnes telle que
-
-<p style="text-align:center">$C = \ker H = \{x \in \mathbb{F}_2^n \;:\; Hx = 0\}.$</p>
-
-Chaque ligne de $H$ est une équation que doivent vérifier les mots de code. On a $HG = 0$&nbsp;: les colonnes de $G$ sont des solutions du système.
-
-</div>
-
-Pour le code de Hamming, les trois lignes de $H$ sont les équations
-$x\_1 + x\_3 + x\_5 + x\_7 = 0$, $x\_2 + x\_3 + x\_6 + x\_7 = 0$ et $x\_4 + x\_5 + x\_6 + x\_7 = 0$. Les sept colonnes de $H$, lues de haut en bas, sont les écritures binaires des nombres de $1$ à $7$&nbsp;: la première colonne est $(1, 0, 0)$, soit $1$, la troisième $(1, 1, 0)$, soit $3$, la septième $(1, 1, 1)$, soit $7$. Cet arrangement paraît anecdotique&nbsp;; il rend le décodage presque immédiat, comme on le verra. Ces sept colonnes sont aussi les sept points du plan de Fano, étudié dans la page [Géométrie projective](../../geometrie/projective/#un-plan-à-sept-points-le-plan-de-fano).
-
-C'est ici que le théorème du rang entre en jeu.
+<p>Pour le code de Hamming, nous avons résolu les équations en réglant les cercles un à un. Pour un code défini par des équations quelconques, il faut une méthode systématique, et c'est le pivot de Gauss. Elle repose sur le théorème du rang.</p>
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Théorème du rang</div>
@@ -553,53 +819,6 @@ Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifi
 })();
 </script>
 
-### Trois exemples pour fixer les idées
-
-Le pivot de Gauss est une procédure mécanique&nbsp;; trois exemples, d'abord sur les réels, puis sur $\mathbb{F}_2$, enfin pour le code de Hamming, montrent ce qu'elle fabrique.
-
-<div class="bloc bloc-ex">
-<div class="bloc-titre">Exemple 1&nbsp;: un noyau réel, pas à pas</div>
-<p>On cherche les solutions de $Ax = 0$ pour</p>
-<p style="text-align:center">$A = \begin{pmatrix} 1 & 2 & 0 & -1 \\ 2 & 4 & 1 & 1 \\ 1 & 2 & 1 & 2 \end{pmatrix}.$</p>
-<p><b>Réduction.</b> On retranche deux fois la ligne $1$ à la ligne $2$ ($L_2 \leftarrow L_2 - 2L_1$) et une fois à la ligne $3$ ($L_3 \leftarrow L_3 - L_1$)&nbsp;; puis $L_3 \leftarrow L_3 - L_2$&nbsp;:</p>
-<p style="text-align:center">$\begin{pmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 3 \\ 1 & 2 & 1 & 2 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 1 & 3 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 0 \end{pmatrix}.$</p>
-<p>Les pivots sont dans les colonnes $1$ et $3$, donc <b>rang&nbsp;$A = 2$</b>. La ligne nulle dit que la troisième équation était la deuxième moins la première, donc redondante. Les inconnues libres sont $x_2$ et $x_4$.</p>
-<p><b>Équations.</b> Les deux lignes restantes donnent $x_1 + 2x_2 - x_4 = 0$ et $x_3 + 3x_4 = 0$, soit $x_1 = -2x_2 + x_4$ et $x_3 = -3x_4$. Toute solution s'écrit</p>
-<p style="text-align:center">$x = x_2 \begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix} + x_4 \begin{pmatrix} 1 \\ 0 \\ -3 \\ 1 \end{pmatrix}.$</p>
-<p>Ces deux vecteurs forment une base du noyau, qui est un <b>plan</b> de $\mathbb{R}^4$&nbsp;: $\dim\ker A = 4 - 2 = 2$ (théorème du rang). Vérification pour le premier&nbsp;: $-2 + 2 + 0 + 0 = 0$, $-4 + 4 + 0 + 0 = 0$ et $-2 + 2 + 0 + 0 = 0$.</p>
-<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">matrice de départ</div><table class="mtx"><tr><th class=""></th><th class=""></th><th class=""></th><th class=""></th></tr><tr><td class="">1</td><td class="">2</td><td class="z">0</td><td class="">−1</td></tr><tr><td class="">2</td><td class="">4</td><td class="">1</td><td class="">1</td></tr><tr><td class="">1</td><td class="">2</td><td class="">1</td><td class="">2</td></tr></table></div><div class="la-fl">→</div><div class="la-bloc"><div class="la-titre">matrice réduite</div><table class="mtx"><tr><th class="pv"></th><th class="lb"></th><th class="pv"></th><th class="lb"></th></tr><tr><td class="pv">1</td><td class="">2</td><td class="z">0</td><td class="">−1</td></tr><tr><td class="z">0</td><td class="z">0</td><td class="pv">1</td><td class="">3</td></tr><tr><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td></tr></table></div><div class="la-fl">⇒</div><div class="la-bloc"><div class="la-titre">base du noyau (2 vecteurs de ℝ⁴)</div><div class="la-ill" style="margin:0;gap:0.5em"><table class="mtx col"><tr><td class="lb">−2</td></tr><tr><td class="lb">1</td></tr><tr><td class="z">0</td></tr><tr><td class="z">0</td></tr></table><table class="mtx col"><tr><td class="lb">1</td></tr><tr><td class="z">0</td></tr><tr><td class="lb">−3</td></tr><tr><td class="lb">1</td></tr></table></div></div></div><p class="fig-val note">Cases roses&nbsp;: pivots (colonnes $1$ et $3$). Barre rose&nbsp;: inconnue à pivot&nbsp;; barre bleue&nbsp;: inconnue libre ($x_2$ et $x_4$). Chaque vecteur de la base est un $1$ sur une inconnue libre, complété par les valeurs que les équations imposent aux inconnues à pivot.</p>
-</div>
-
-<div class="bloc bloc-ex">
-<div class="bloc-titre">Exemple 2&nbsp;: sur $\mathbb{F}_2$, avec une équation redondante</div>
-<p>Soit le système $Hx = 0$ de trois équations à cinq inconnues, où $+$ désigne l'addition modulo $2$&nbsp;:</p>
-<p style="text-align:center">$H = \begin{pmatrix} 1 & 1 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 & 1 \end{pmatrix}.$</p>
-<p><b>Réduction.</b> La ligne $3$ est la somme des lignes $1$ et $2$ (case par case modulo $2$)&nbsp;: elle ne contient aucune information nouvelle, et $L_3 \leftarrow L_3 + L_1 + L_2$ la remplace par des zéros. Il reste à éliminer le $1$ de la ligne $1$ sous le pivot de la colonne $2$, avec $L_1 \leftarrow L_1 + L_2$&nbsp;:</p>
-<p style="text-align:center">$\begin{pmatrix} 1 & 1 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix} \to \begin{pmatrix} 1 & 0 & 1 & 1 & 1 \\ 0 & 1 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$</p>
-<p>Rang&nbsp;$2$, pivots en colonnes $1$ et $2$, inconnues libres $x_3$, $x_4$, $x_5$. Les équations sont $x_1 = x_3 + x_4 + x_5$ et $x_2 = x_3 + x_5$ (sur $\mathbb{F}_2$, $-$ et $+$ coïncident).</p>
-<p><b>Une solution par inconnue libre.</b></p>
-<table class="tbl">
-<tr><th>on prend</th><th>$x_1 = x_3 + x_4 + x_5$</th><th>$x_2 = x_3 + x_5$</th><th>solution</th></tr>
-<tr><td>$x_3 = 1$, $x_4 = x_5 = 0$</td><td>$1$</td><td>$1$</td><td>$(1, 1, 1, 0, 0)$</td></tr>
-<tr><td>$x_4 = 1$, $x_3 = x_5 = 0$</td><td>$1$</td><td>$0$</td><td>$(1, 0, 0, 1, 0)$</td></tr>
-<tr><td>$x_5 = 1$, $x_3 = x_4 = 0$</td><td>$1$</td><td>$1$</td><td>$(1, 1, 0, 0, 1)$</td></tr>
-</table>
-<p>Le noyau est de dimension $5 - 2 = 3$ et compte $2^3 = 8$ vecteurs, les sommes de ces trois colonnes (le mot nul pour la somme vide). Par exemple, $(1,1,1,0,0) + (1,0,0,1,0) = (0,1,1,1,0)$, et $H$ appliquée à ce vecteur donne bien $0$&nbsp;: les trois équations s'écrivent $0 + 1 + 0 + 1 + 0 = 0$, $1 + 1 + 0 = 0$ et $0 + 1 + 1 + 0 = 0$.</p>
-<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">H</div><div class="la-gk la-barres" style="grid-template-columns:repeat(5,var(--s))"><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span></div><div class="la-gk" style="grid-template-columns:repeat(5,var(--s))"><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span></div></div><div class="la-fl">→</div><div class="la-bloc"><div class="la-titre">H réduite</div><div class="la-gk la-barres" style="grid-template-columns:repeat(5,var(--s))"><span class="la-barre pv"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre lb"></span><span class="la-barre lb"></span></div><div class="la-gk" style="grid-template-columns:repeat(5,var(--s))"><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span></div></div><div class="la-fl">⇒</div><div class="la-bloc"><div class="la-titre">noyau&nbsp;: 3 colonnes</div><div class="la-gk la-barres" style="grid-template-columns:repeat(3,var(--s))"><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span></div><div class="la-gk" style="grid-template-columns:repeat(3,var(--s))"><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span></div></div></div><p class="fig-val note">La ligne du bas de $H$ est la somme des deux autres&nbsp;: elle devient une ligne de zéros. Le noyau (à droite, les trois solutions en colonnes) est de dimension $5 - 2 = 3$.</p>
-</div>
-
-<div class="bloc bloc-ex">
-<div class="bloc-titre">Exemple 3&nbsp;: la matrice de contrôle du code de Hamming</div>
-<p>C'est la situation de la figure ci-dessus. Après réduction, la matrice de départ devient celle dont les colonnes sont les écritures binaires de $1$ à $7$&nbsp;:</p>
-<p style="text-align:center">$\begin{pmatrix} 1 & 0 & 1 & 0 & 1 & 0 & 1 \\ 0 & 1 & 1 & 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 & 1 & 1 & 1 \end{pmatrix}.$</p>
-<p>Rang $3$, pivots en colonnes $1$, $2$ et $4$. Les inconnues libres $x_3$, $x_5$, $x_6$, $x_7$ sont les <b>bits de données</b>, et les équations calculent les <b>bits de redondance</b>&nbsp;:</p>
-<p style="text-align:center">$x_1 = x_3 + x_5 + x_7, \qquad x_2 = x_3 + x_6 + x_7, \qquad x_4 = x_5 + x_6 + x_7.$</p>
-<p>Les quatre solutions obtenues en mettant tour à tour un seul bit de données à $1$ sont $(1,1,1,0,0,0,0)$, $(1,0,0,1,1,0,0)$, $(0,1,0,1,0,1,0)$ et $(1,1,0,1,0,0,1)$&nbsp;: <b>ce sont les colonnes d'une matrice génératrice</b>. Pour envoyer les quatre bits $x_3 x_5 x_6 x_7 = 1\,0\,1\,1$, les équations donnent $x_1 = 1 + 0 + 1 = 0$, $x_2 = 1 + 1 + 1 = 1$ et $x_4 = 0 + 1 + 1 = 0$, soit le mot $(0, 1, 1, 0, 0, 1, 1)$. On le retrouve en ajoutant les colonnes de $x_3$, $x_6$ et $x_7$&nbsp;: $(1,1,1,0,0,0,0) + (0,1,0,1,0,1,0) + (1,1,0,1,0,0,1) = (0,1,1,0,0,1,1)$.</p>
-<p>Passer des équations aux solutions (le noyau) et des solutions aux équations sont deux lectures du même objet, le code&nbsp;: la première est un pivot de Gauss, la seconde une résolution du système orthogonal.</p>
-<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">matrice de contrôle réduite</div><div class="la-gk la-barres" style="grid-template-columns:repeat(7,var(--s))"><span class="la-barre pv"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre lb"></span><span class="la-barre lb"></span></div><div class="la-gk" style="grid-template-columns:repeat(7,var(--s))"><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span></div></div><div class="la-fl">⇒</div><div class="la-bloc"><div class="la-titre">noyau&nbsp;: 4 colonnes</div><div class="la-gk la-barres" style="grid-template-columns:repeat(4,var(--s))"><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span></div><div class="la-gk" style="grid-template-columns:repeat(4,var(--s))"><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span></div></div></div><p class="fig-val note">Le noyau de la matrice réduite est le code de Hamming&nbsp;: quatre colonnes indépendantes, une par bit de donnée.</p>
-<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">bits de donnée 1 0 1 1 → mot du code</div><div class="la-gk la-barres" style="grid-template-columns:repeat(7,var(--s))"><span class="la-barre pv"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre lb"></span><span class="la-barre lb"></span></div><div class="la-gk" style="grid-template-columns:repeat(7,var(--s))"><span class="c c-d pv"></span><span class="c c-d u pv"></span><span class="c c-d u"></span><span class="c c-d pv"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span></div></div></div><p class="fig-val note">Message $x_3 x_5 x_6 x_7 = 1\,0\,1\,1$&nbsp;: les inconnues libres (barres bleues) reçoivent les bits du message, les équations calculent les trois bits de redondance (barres roses, bordure rose).</p>
-</div>
-
 ### Dualité&nbsp;: engendrer ou contraindre
 
 <p>Un sous-espace se décrit toujours de deux façons. On peut donner des vecteurs qui l'<b>engendrent</b> (description paramétrique), ou des équations qu'il <b>vérifie</b> (description implicite). Un plan de l'espace en est l'image la plus nette&nbsp;: «&nbsp;l'ensemble des $s\vec{u} + t\vec{v}$&nbsp;» d'un côté, «&nbsp;l'ensemble des points $x$ tels que $\vec{n}\cdot x = 0$&nbsp;» de l'autre, où $\vec{n}$ est un vecteur perpendiculaire au plan. La première description est une matrice $G$ dont les <b>colonnes</b> sont $\vec{u}$ et $\vec{v}$, la seconde une matrice $H$ dont la <b>ligne</b> est $\vec{n}$.</p>
@@ -687,112 +906,16 @@ Le pivot de Gauss est une procédure mécanique&nbsp;; trois exemples, d'abord s
 <p>Géométriquement, <b>décrire par des vecteurs, c'est dire où le sous-espace va</b>, et <b>décrire par des équations, c'est dire d'où il est interdit de s'écarter</b>. Pour un code, la première description sert à <b>coder</b> (fabriquer des mots valides), la seconde à <b>vérifier</b> (détecter qu'un mot reçu ne l'est pas), et c'est pourquoi le décodage s'écrit avec $H$.</p>
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">Exemple 4&nbsp;: l'aller-retour entre $G$ et $H$</div>
-<p>Reprenons les trois solutions de l'exemple 2, que l'on met en <b>lignes</b> d'une matrice $G^{\top}$ de $\mathbb{F}_2^{3 \times 5}$&nbsp;; ses lignes sont $(1,1,1,0,0)$, $(1,0,0,1,0)$, $(1,1,0,0,1)$. Pour retrouver les équations, on calcule le noyau de $G^{\top}$. Le pivot de Gauss ($L_2 \leftarrow L_2 + L_1$, $L_3 \leftarrow L_3 + L_1$, puis $L_1 \leftarrow L_1 + L_2$ et $L_2 \leftarrow L_2 + L_3$) donne</p>
-<p style="text-align:center">$\begin{pmatrix} 1 & 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 & 1 \\ 0 & 0 & 1 & 0 & 1 \end{pmatrix}, \qquad y_1 = y_4, \quad y_2 = y_4 + y_5, \quad y_3 = y_5.$</p>
-<p>Les inconnues libres sont $y_4$ et $y_5$, et l'on obtient comme base du noyau $(1, 1, 0, 1, 0)$ (pour $y_4 = 1$) et $(0, 1, 1, 0, 1)$ (pour $y_5 = 1$). Ce sont <b>exactement les deux premières lignes de la matrice $H$ de l'exemple 2</b>&nbsp;: on retrouve les équations de départ (la troisième n'était que leur somme). Les deux calculs, de $H$ vers $G$ et de $G$ vers $H$, se font par le même pivot de Gauss.</p>
-<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">$G^{\top}$ (solutions en lignes)</div><div class="la-gk" style="grid-template-columns:repeat(5,var(--s))"><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span></div></div><div class="la-fl">→</div><div class="la-bloc"><div class="la-titre">réduite</div><div class="la-gk la-barres" style="grid-template-columns:repeat(5,var(--s))"><span class="la-barre pv"></span><span class="la-barre pv"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre lb"></span></div><div class="la-gk" style="grid-template-columns:repeat(5,var(--s))"><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span></div></div><div class="la-fl">⇒</div><div class="la-bloc"><div class="la-titre">noyau&nbsp;: lignes de $H$</div><div class="la-gk" style="grid-template-columns:repeat(5,var(--s))"><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span></div></div></div><p class="fig-val note">Les lignes (bleues) $(1,1,1,0,0)$, $(1,0,0,1,0)$, $(1,1,0,0,1)$ engendrent le code&nbsp;; le noyau de leur matrice redonne deux équations (roses), celles de l'exemple 2.</p>
+<div class="bloc-titre">Le code de répétition vu des deux côtés</div>
+<p>Le code de répétition est engendré par $G = (1, 1, 1)^{\top}$ et défini par les deux équations $x_1 + x_2 = 0$ et $x_1 + x_3 = 0$, soit $H = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}$. Les lignes de $H$ engendrent un autre code, son <b>dual</b>, formé des mots orthogonaux à $(1,1,1)$&nbsp;: ce sont les mots de <b>poids pair</b>, soit $000$, $110$, $101$ et $011$, le «&nbsp;code de parité&nbsp;». Inversement, la colonne de $G$ couchée en ligne, $G^{\top} = (1, 1, 1)$, est l'unique équation qui définit ce code de parité&nbsp;: les deux codes sont duaux l'un de l'autre.</p>
+<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">$G^{\top}$&nbsp;: un test</div><div class="la-gk" style="grid-template-columns:repeat(3,var(--s))"><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span></div></div><div class="la-fl2"><span>→</span><small>définit</small></div><div class="la-bloc"><div class="la-titre">le code de parité (4 mots)</div><div class="la-gk" style="grid-template-columns:repeat(4,var(--s))"><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span></div></div><div class="la-fl2"><span>→</span><small>= lignes de $H$ et leurs sommes</small></div><div class="la-bloc"><div class="la-titre">$H$</div><div class="la-gk" style="grid-template-columns:repeat(3,var(--s))"><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span></div></div></div><p class="fig-val note">À gauche, un seul test de parité&nbsp;; au milieu, les quatre mots qui le passent&nbsp;; à droite, $H$ dont les deux lignes engendrent ces quatre mots.</p>
 </div>
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">Exemple 5&nbsp;: sur $\mathbb{F}_2$, un sous-espace peut contenir son orthogonal</div>
+<div class="bloc-titre">Sur $\mathbb{F}_2$, un sous-espace peut contenir son orthogonal</div>
 <p>Sur les réels, un sous-espace $C$ et son orthogonal $C^{\perp}$ sont en somme directe, parce que $x \cdot x = 0$ force $x = 0$. Sur $\mathbb{F}_2$, ce n'est plus vrai&nbsp;: $x \cdot x$ est la parité du poids de $x$, donc <b>tout mot de poids pair est orthogonal à lui-même</b>. Pour le code de Hamming, les trois lignes de $H$, comme $(1,0,1,0,1,0,1)$, ont pour poids $4$, et leurs sommes aussi. Le dual $C^{\perp}$ est formé du mot nul et de <b>sept mots de poids $4$</b> (les compléments des sept droites du plan de Fano), et ces mots sont eux-mêmes des mots du code de Hamming&nbsp;: $C^{\perp} \subset C$, de dimensions $3$ et $4$. On le vérifie en calculant $H$ appliquée à $(1,0,1,0,1,0,1)$&nbsp;: $4$, $2$ et $2$ sont pairs. Ce phénomène n'a aucun analogue géométrique dans $\mathbb{R}^3$, où un plan ne contient jamais sa normale.</p>
 <div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">les 8 mots de $C^{\perp}$</div><div class="la-gk" style="grid-template-columns:repeat(8,var(--s))"><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span></div></div><div class="la-fl">⊂</div><div class="la-bloc"><div class="la-titre">code de Hamming $C$ (16 mots, dont ces 8)</div><div class="la-info" style="min-height:0;margin:0;max-width:16em">$H$ appliquée à chacun de ces mots donne $(0,0,0)$&nbsp;: ils sont dans le noyau de $H$, donc dans $C$.</div></div></div><p class="fig-val note">À gauche, les colonnes sont le mot nul et les sept mots de poids $4$ (compléments des droites du plan de Fano).</p>
 </div>
-
-### Le syndrome&nbsp;: détecter, localiser, corriger
-
-Le mot reçu $y$ est le mot envoyé $x$ auquel s'ajoute une erreur&nbsp;: $y = x + e$. Pour savoir si $y$ est un mot de code, on teste les équations de contrôle.
-
-<div class="bloc bloc-def">
-<div class="bloc-titre">Syndrome</div>
-
-Le **syndrome** d'un mot reçu $y$ est $s = Hy \in \mathbb{F}\_2^{\\,n-k}$.
-
-</div>
-
-<div class="bloc bloc-theo">
-<div class="bloc-titre">Le syndrome ne voit que l'erreur</div>
-
-Si $y = x + e$ avec $x \in C$, alors $s = Hy = He$. Le syndrome ne dépend que de l'erreur, pas du mot envoyé. En particulier, $s = 0$ si et seulement si $y \in C$.
-
-</div>
-
-<div class="bloc bloc-preuve">
-<div class="bloc-titre">Démonstration</div>
-
-Par linéarité, $Hy = Hx + He$, et $Hx = 0$ puisque $x$ est dans le noyau de $H$. $\square$
-
-</div>
-
-Si une seule case a été inversée, en position $j$, le vecteur d'erreur $e$ n'a qu'une case foncée, et $He$ est la **$j$-ième colonne de $H$**. Pour le code de Hamming, cette colonne est l'écriture binaire de $j$&nbsp;: le syndrome **donne le numéro du bit fautif**, il suffit de l'inverser. Dans la figure, on choisit un message, on provoque des erreurs en cliquant sur les cases du mot reçu, et l'on suit le calcul du syndrome et la correction.
-
-<div class="fig la">
-<div class="fig-titre">Du bruit, un syndrome, une correction</div>
-<div id="w2-zone"></div>
-<p class="fig-ctl"><button type="button" id="w2-m">Autre message</button><button type="button" id="w2-1">Une erreur</button><button type="button" id="w2-2">Deux erreurs</button><button type="button" id="w2-0">Effacer les erreurs</button></p>
-<p class="fig-val" id="w2-val"></p>
-<p class="fig-val note">Cliquer sur les cases du message pour le changer, et sur celles du mot reçu pour y inverser un bit (cadre rouge&nbsp;: bit inversé). <span class="c c-d u mini"></span> données &nbsp; <span class="c c-p u mini"></span> redondance &nbsp; <span class="c c-s u mini"></span> contrôle et syndrome.</p>
-</div>
-<script>
-(function () {
-  var zone = document.getElementById('w2-zone'), val = document.getElementById('w2-val');
-  var G = [[1, 1, 0, 1], [1, 0, 1, 1], [1, 0, 0, 0], [0, 1, 1, 1], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], H = [[1, 0, 1, 0, 1, 0, 1], [0, 1, 1, 0, 0, 1, 1], [0, 0, 0, 1, 1, 1, 1]], T = ['p', 'p', 'd', 'p', 'd', 'd', 'd'];
-  var m = [1, 0, 1, 1], e = [0, 0, 0, 0, 0, 0, 0];
-  function c(v, t, k, d, x) { return '<span class="c c-' + t + (v ? ' u' : '') + (k ? ' clic' : '') + (x ? ' ' + x : '') + '"' + (k ? ' data-k="' + k + '" data-i="' + d + '"' : '') + '></span>'; }
-  function coder(m) { var x = [], i, j, s; for (i = 0; i < 7; i++) { s = 0; for (j = 0; j < 4; j++) { s ^= G[i][j] & m[j]; } x.push(s); } return x; }
-  function dessiner() {
-    var x = coder(m), y = x.map(function (v, i) { return v ^ e[i]; }), s = [0, 0, 0], i, j, h = '';
-    for (i = 0; i < 3; i++) { for (j = 0; j < 7; j++) { s[i] ^= H[i][j] & y[j]; } }
-    var pos = s[0] + 2 * s[1] + 4 * s[2], z = y.slice(); if (pos > 0) { z[pos - 1] ^= 1; }
-    var md = [z[2], z[4], z[5], z[6]], ok = md.join('') === m.join(''), egal = z.join('') === x.join('');
-    function ligne(titre, cells) { return '<div class="la-bloc"><div class="la-titre">' + titre + '</div><div class="la-g7">' + cells + '</div></div>'; }
-    h += '<div class="la-bloc"><div class="la-titre">Message</div><div class="la-lg">' + m.map(function (v, k) { return c(v, 'd', 'm', k); }).join('') + '</div></div>';
-    h += ligne('Mot envoyé <i>x</i> = <i>Gm</i>', x.map(function (v, k) { return c(v, T[k]); }).join(''));
-    h += ligne('Mot reçu <i>y</i> = <i>x</i> + <i>e</i>', y.map(function (v, k) { return c(v, T[k], 'y', k, e[k] ? 'err' : ''); }).join(''));
-    var Hh = ''; for (i = 0; i < 3; i++) { for (j = 0; j < 7; j++) { Hh += c(H[i][j], 's', 0, 0, pos === j + 1 ? 'pv' : (pos ? 'dim' : '')); } }
-    h += ligne('Matrice de contrôle <i>H</i>', Hh);
-    h += '<div class="la-bloc"><div class="la-titre">Syndrome <i>s</i> = <i>Hy</i></div><div class="la-lg">' + s.map(function (v) { return c(v, 's'); }).join('') + '</div></div>';
-    h += ligne('Mot corrigé', z.map(function (v, k) { return c(v, T[k], 0, 0, pos === k + 1 ? 'corr' : ''); }).join(''));
-    h += '<div class="la-bloc"><div class="la-titre">Message décodé</div><div class="la-lg">' + md.map(function (v) { return c(v, 'd'); }).join('') + '</div></div>';
-    zone.innerHTML = h;
-    var nb = e.reduce(function (a, v) { return a + v; }, 0), msg;
-    if (nb === 0) { msg = 'Aucune erreur&nbsp;: le syndrome est nul, le mot reçu est un mot de code.'; }
-    else if (pos === 0) { msg = '<span style="color:#DC2626"><b>Erreur non détectée.</b></span> Le syndrome est nul&nbsp;: le mot reçu est un autre mot de code, que le décodeur croit juste.'; }
-    else if (ok && egal) { msg = '<span style="color:#006C65"><b>Correction réussie.</b></span> Le syndrome est la colonne ' + pos + ' de <i>H</i> (' + pos + ' en binaire)&nbsp;: le décodeur inverse le bit ' + pos + '.'; }
-    else { msg = '<span style="color:#DC2626"><b>Erreur de décodage.</b></span> Avec ' + nb + ' erreurs, le syndrome désigne la position ' + pos + ', que le décodeur inverse à tort&nbsp;: le message décodé est faux.'; }
-    val.innerHTML = msg;
-  }
-  zone.addEventListener('click', function (ev) {
-    var t = ev.target; if (!t.getAttribute || !t.getAttribute('data-k')) { return; }
-    var i = parseInt(t.getAttribute('data-i'), 10);
-    if (t.getAttribute('data-k') === 'm') { m[i] ^= 1; } else { e[i] ^= 1; }
-    dessiner();
-  });
-  function alea(n) { var k = 0; e = [0, 0, 0, 0, 0, 0, 0]; while (k < n) { var p = Math.floor(Math.random() * 7); if (!e[p]) { e[p] = 1; k++; } } dessiner(); }
-  document.getElementById('w2-1').addEventListener('click', function () { alea(1); });
-  document.getElementById('w2-2').addEventListener('click', function () { alea(2); });
-  document.getElementById('w2-0').addEventListener('click', function () { e = [0, 0, 0, 0, 0, 0, 0]; dessiner(); });
-  document.getElementById('w2-m').addEventListener('click', function () { m = m.map(function () { return Math.random() < 0.5 ? 1 : 0; }); dessiner(); });
-  e[4] = 1; dessiner();
-})();
-</script>
-
-La figure montre aussi la limite du procédé. Avec une erreur, la correction réussit toujours. Avec deux erreurs, le syndrome désigne une troisième position, que le décodeur inverse à tort&nbsp;: il livre un autre mot de code, et le message décodé est faux. Avec trois erreurs ou plus, tout est possible. Savoir jusqu'où le code protège est l'objet de la section suivante.
-
-<div class="bloc bloc-theo">
-<div class="bloc-titre">Correction d'une erreur</div>
-
-Si les colonnes de $H$ sont toutes non nulles et deux à deux distinctes, le code corrige toute erreur d'un seul bit.
-
-</div>
-
-En effet, les syndromes des $n$ erreurs simples sont alors les $n$ colonnes de $H$, tous différents, et le syndrome désigne sans ambiguïté la position fautive. Avec $r = n - k$ équations, il y a $2^r - 1$ colonnes non nulles possibles&nbsp;: la longueur maximale d'un tel code est donc $2^r - 1$, et c'est le code de Hamming qui l'atteint.
-
-<details class="encadre">
-<summary class="encadre-titre">Le syndrome, un élément du quotient</summary>
-<p>L'application $H : \mathbb{F}_2^n \to \mathbb{F}_2^{\,n-k}$ est linéaire, surjective, et de noyau $C$. Elle induit un isomorphisme entre l'espace quotient $\mathbb{F}_2^n / C$ et $\mathbb{F}_2^{\,n-k}$&nbsp;: deux mots ont le même syndrome si et seulement s'ils diffèrent par un mot de code, c'est-à-dire s'ils sont dans la même classe $y + C$. Pour Hamming, l'espace des $128$ mots se partage en $2^3 = 8$ classes de $2^4 = 16$ mots&nbsp;: la classe du syndrome $0$ est le code, et chacune des sept autres contient un unique mot de poids $1$, son «&nbsp;représentant&nbsp;». Décoder, c'est retrouver ce représentant, l'erreur la plus plausible dans la classe, et le retrancher.</p>
-</details>
 
 ### Distance minimale&nbsp;: combien d'erreurs peut-on corriger&nbsp;?
 
