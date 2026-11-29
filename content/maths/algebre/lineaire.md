@@ -498,7 +498,7 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
 <div class="fig la">
 <div class="fig-titre">Trois règles de parité, trois cercles</div>
 <p class="fig-ctl"><button type="button" id="vn-c" class="on">Coder (changer les données)</button><button type="button" id="vn-p">Perturber (inverser un bit)</button><button type="button" id="vn-k">Corriger</button><button type="button" id="vn-e">Effacer les erreurs</button></p>
-<svg id="vn-svg" data-adapt="1" viewBox="0 0 400 340" role="img" aria-label="Trois cercles qui se recoupent en sept régions, une par bit du mot de Hamming" style="max-width:440px"></svg>
+<svg id="vn-svg" data-adapt="1" viewBox="0 0 400 340" role="img" aria-label="Trois cercles qui se recoupent en sept régions, une par bit du mot de Hamming"></svg>
 <p class="fig-val" id="vn-val"></p>
 <p class="fig-val note">Chaque région est une position du mot (son numéro est écrit dessous). Bordure bleue&nbsp;: bit de donnée&nbsp;; bordure orange&nbsp;: bit de redondance&nbsp;; case foncée&nbsp;: 1. Un cercle est <b style="color:#006C65">vert</b> si le nombre de cases foncées qu'il contient est pair, <b style="color:#DC2626">rouge</b> sinon.</p>
 </div>
@@ -512,7 +512,9 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
     var x = mot(), y = x.map(function (v, i) { return v ^ e[i]; }), p = [0, 0, 0], j, pos, h = '', faux = [];
     for (pos = 1; pos <= 7; pos++) { for (j = 0; j < 3; j++) { if (pos & (1 << j)) { p[j] ^= y[pos - 1]; } } }
     var syn = p[0] + 2 * p[1] + 4 * p[2];
-    var W = larg(svg); svg.setAttribute('viewBox', '0 0 400 340');
+    var W = larg(svg), k0 = Math.min(1.05, W / 400), large = W >= 600, H = Math.round(340 * k0), tx = large ? W * 0.44 + (W * 0.56 - 400 * k0) / 2 : (W - 400 * k0) / 2;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    h += '<g transform="translate(' + tx.toFixed(1) + ' 0) scale(' + k0.toFixed(3) + ')">';
     CEN.forEach(function (c, k) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + R + '" fill="' + COL[k] + '" fill-opacity="0.07" stroke="' + (p[k] ? '#DC2626' : '#006C65') + '" stroke-width="' + (p[k] ? 4 : 3) + '"/>'; });
     h += '<text x="62" y="40" font-size="15" fill="' + COL[0] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 1</text><text x="338" y="40" text-anchor="end" font-size="15" fill="' + COL[1] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 2</text><text x="200" y="334" text-anchor="middle" font-size="15" fill="' + COL[2] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 3</text>';
     for (pos = 1; pos <= 7; pos++) {
@@ -521,7 +523,21 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
       h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="15" fill="' + (v ? '#0F2A44' : '#F1F5F9') + '" stroke="' + (donnee ? '#004D80' : '#C2770B') + '" stroke-width="3"/>';
       if (e[pos - 1]) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="21" fill="none" stroke="#DC2626" stroke-width="2.6"/>'; }
       if (syn === pos) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="27" fill="none" stroke="#970E53" stroke-width="2" stroke-dasharray="4 3"/>'; }
-      h += '<text x="' + c[0] + '" y="' + (c[1] + 33) + '" text-anchor="middle" font-size="11.5" fill="#64748B">' + pos + '</text></g>';
+      h += '<text x="' + c[0] + '" y="' + (c[1] + 33) + '" text-anchor="middle" font-size="13.5" fill="#64748B">' + pos + '</text></g>';
+    }
+    h += '</g>';
+    if (large) {
+      var lx = 18, yy = 52;
+      for (j = 0; j < 3; j++) {
+        var cov = [], nb2 = 0;
+        for (pos = 1; pos <= 7; pos++) { if (pos & (1 << j)) { cov.push(pos); nb2 += y[pos - 1]; } }
+        h += '<circle cx="' + (lx + 8) + '" cy="' + (yy - 5) + '" r="8" fill="' + COL[j] + '" fill-opacity="0.25" stroke="' + (p[j] ? '#DC2626' : '#006C65') + '" stroke-width="2.4"/>';
+        h += '<text x="' + (lx + 24) + '" y="' + yy + '" font-size="14" font-weight="bold" fill="' + COL[j] + '" font-family="Georgia,serif" font-style="italic">règle ' + (j + 1) + '</text>';
+        h += '<text x="' + (lx + 24) + '" y="' + (yy + 19) + '" font-size="12.5" fill="#475569">positions ' + cov.join(', ') + '</text>';
+        h += '<text x="' + (lx + 24) + '" y="' + (yy + 37) + '" font-size="12.5" fill="' + (p[j] ? '#DC2626' : '#006C65') + '" font-weight="bold">' + nb2 + ' case' + (nb2 > 1 ? 's' : '') + ' foncée' + (nb2 > 1 ? 's' : '') + ' : ' + (p[j] ? 'impair, règle fausse' : 'pair, règle vraie') + '</text>';
+        yy += 78;
+      }
+      h += '<text x="' + (lx) + '" y="' + (yy + 4) + '" font-size="12.5" fill="#334155">syndrome (règle 3, 2, 1 en binaire) : <tspan font-weight="bold">' + p[2] + p[1] + p[0] + '</tspan> = ' + syn + '</text>';
     }
     svg.innerHTML = h;
     var nb = e.reduce(function (a, b) { return a + b; }, 0), msg;
