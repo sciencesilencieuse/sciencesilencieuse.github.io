@@ -52,7 +52,7 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 <span class="math-illus" aria-hidden="true"><img src="/illus/presgroupes.svg" alt=""></span>
 <h3><a href="./groupes/">Théorie des groupes</a></h3>
 </div>
-<div class="carte-texte">Miettes de théorie des groupes pour physicien&nbsp;: symétries, rotations et représentations.</div>
+<div class="carte-texte">Miettes de théorie des groupes pour physicien&nbsp;: symétries, représentations, groupes de Lie, spin et moment cinétique.</div>
 </div>
 
 <div class="math-card c-magenta">
