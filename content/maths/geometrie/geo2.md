@@ -202,18 +202,19 @@ La **tangente** est $\tan\theta = \frac{\sin\theta}{\cos\theta}$ (pour $\cos\the
 
 </div>
 
-Dans la figure suivante, on fait tourner le point $M$.
+Dans la figure suivante, on fait tourner le point $M$ (avec le curseur ou en glissant le point). Les courbes du cosinus, du sinus et de la tangente se construisent en même temps, à la même échelle verticale que le cercle.
 
 <div class="fig">
 <p class="fig-ctl"><label for="tr-a">Angle&nbsp;: <span id="tr-ang"></span></label><input type="range" id="tr-a" min="0" max="360" step="1" value="30"></p>
 <p class="fig-ctl"><button type="button" data-d="0">0</button><button type="button" data-d="30">π/6</button><button type="button" data-d="45">π/4</button><button type="button" data-d="60">π/3</button><button type="button" data-d="90">π/2</button><button type="button" data-d="135">3π/4</button><button type="button" data-d="180">π</button><button type="button" data-d="270">3π/2</button></p>
-<svg id="tr-svg" viewBox="0 0 420 300" role="img" aria-label="Le cercle trigonométrique, un point M, son cosinus, son sinus et sa tangente"></svg>
+<svg id="tr-svg" data-adapt="1" style="cursor:crosshair" viewBox="0 0 420 300" role="img" aria-label="Le cercle trigonométrique, un point M, son cosinus, son sinus et sa tangente"></svg>
 <p class="fig-val" id="tr-val"></p>
 </div>
 <script>
 (function () {
   var sl = document.getElementById('tr-a'), svg = document.getElementById('tr-svg'), val = document.getElementById('tr-val'), ang = document.getElementById('tr-ang');
-  var cx = 160, cy = 150, R = 110, TX = cx + R;
+  var FH = 1.75, BLEU = '#004D80', ROSE = '#970E53', VERT = '#006C65', OR = '#C2770B', ENC = '#334155', NS = 'http://www.w3.org/2000/svg', gm = { cx: 130, cy: 150, R: 84, PW: 0 };
+  function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
   function gcd(a, b) { return b ? gcd(b, a % b) : a; }
   function fr(x) { return x.toFixed(3).replace('.', ',').replace('-', '−'); }
   function rad(d) {
@@ -222,31 +223,97 @@ Dans la figure suivante, on fait tourner le point $M$.
     if (q > 12) { return fr(d * Math.PI / 180); }
     return (p === 1 ? '' : p) + 'π' + (q === 1 ? '' : '/' + q);
   }
-  function L(x1, y1, x2, y2, col, w, dash) { return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>'; }
+  function f1(x) { return x.toFixed(1); }
+  function L(x1, y1, x2, y2, col, w, dash, extra) { return '<line x1="' + f1(x1) + '" y1="' + f1(y1) + '" x2="' + f1(x2) + '" y2="' + f1(y2) + '" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"' + (extra || '') + '/>'; }
+  function T(x, y, txt, col, anc, size, extra) { return '<text x="' + f1(x) + '" y="' + f1(y) + '" font-size="' + (size || 12.5) + '" fill="' + col + '" text-anchor="' + (anc || 'middle') + '" font-family="Georgia,serif"' + (extra || '') + '>' + txt + '</text>'; }
   function dessiner() {
     var d = parseInt(sl.value, 10), t = d * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+    var Wv = larg(svg), large = Wv >= 600, R = large ? 96 : Math.max(52, Math.min(84, (Wv - 110) / 2)), yr = FH * R, top = 12, cy = top + yr, cx = large ? R + 34 : (Wv - (2 * R + 96)) / 2 + R + 24, TX = cx + R, PW = TX + 78;
     var px = cx + R * c, py = cy - R * s, h = '';
-    h += L(cx - R - 20, cy, cx + R + 20, cy, '#94A3B8', 1.2) + L(cx, cy - R - 20, cx, cy + R + 20, '#94A3B8', 1.2);
-    h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>';
-    h += L(TX, cy - R - 25, TX, cy + R + 25, '#B7D6D3', 1.2, '4 3');
-    if (d > 0 && d < 360) { h += '<path d="M ' + (cx + 26) + ' ' + cy + ' A 26 26 0 ' + (d > 180 ? 1 : 0) + ' 0 ' + (cx + 26 * c).toFixed(1) + ' ' + (cy - 26 * s).toFixed(1) + '" fill="none" stroke="#C2770B" stroke-width="2.2"/>'; }
-    if (Math.abs(c) > 0.02) {
-      var ty = -R * s / c;
-      if (Math.abs(ty) <= 135) {
-        h += L(cx, cy, TX, cy + ty, '#B7D6D3', 1.2, '4 3') + L(TX, cy, TX, cy + ty, '#006C65', 3.2);
-      }
+    /* tracé des courbes : repère propre (large : à droite du cercle, mêmes ordonnées ; étroit : sous le cercle) */
+    var px0, px1, pcy, pr, Hv;
+    if (large) { px0 = PW + 20; px1 = Wv - 20; pcy = cy; pr = R; Hv = Math.round(cy + yr + 34); }
+    else { pr = 34; pcy = cy + yr + 40 + FH * pr; px0 = 30; px1 = Wv - 18; Hv = Math.round(pcy + FH * pr + 34); }
+    gm.cx = cx; gm.cy = cy; gm.R = R; gm.PW = PW;
+    svg.setAttribute('viewBox', '0 0 ' + Wv + ' ' + Hv);
+    var ex = '<defs><clipPath id="tr-clip"><rect x="' + f1(TX - 40) + '" y="' + f1(cy - yr) + '" width="80" height="' + f1(2 * yr) + '"/></clipPath><clipPath id="tr-clip2"><rect x="' + f1(px0) + '" y="' + f1(pcy - FH * pr) + '" width="' + f1(px1 - px0) + '" height="' + f1(2 * FH * pr) + '"/></clipPath><radialGradient id="tr-g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF1F8"/></radialGradient></defs>';
+    h += ex;
+    /* axes et graduations du cercle */
+    h += '<rect x="' + f1(cx - R - 24) + '" y="' + f1(cy - yr) + '" width="' + f1(PW - cx + R + 24 - 6) + '" height="' + f1(2 * yr) + '" rx="10" fill="#FAFCFE" stroke="#E2E8F0"/>';
+    h += L(cx - R - 18, cy, TX + 30, cy, '#94A3B8', 1.2) + L(cx, cy - R - 18, cx, cy + R + 18, '#94A3B8', 1.2);
+    h += '<circle cx="' + f1(cx) + '" cy="' + f1(cy) + '" r="' + R + '" fill="url(#tr-g)" stroke="' + ENC + '" stroke-width="1.8"/>';
+    [[R, 0, '1', 0, 15], [-R, 0, '−1', 0, 15], [0, R, '1', -9, 4], [0, -R, '−1', -11, 4]].forEach(function (q) { h += L(cx + q[0] - (q[1] === 0 ? 0 : 3), cy - q[1] - (q[1] === 0 ? 3 : 0), cx + q[0] + (q[1] === 0 ? 0 : 3), cy - q[1] + (q[1] === 0 ? 3 : 0), '#64748B', 1.2) + T(cx + q[0] + q[3] + (q[1] === 0 ? 0 : 0), cy - q[1] + q[4], q[2], '#64748B', q[1] === 0 ? 'middle' : 'end', 11.5); });
+    h += T(cx - 8, cy + 14, 'O', '#64748B', 'end', 12);
+    /* axe de la tangente, gradué */
+    h += L(TX, cy - yr + 4, TX, cy + yr - 4, '#9CC9C5', 1.4, '5 3');
+    for (var k = -1; k <= 1; k++) { if (k !== 0) { h += L(TX - 3, cy - k * R, TX + 3, cy - k * R, '#6FB0AA', 1.2) + T(TX + 8, cy - k * R + 4, String(k).replace('-', '−'), '#6FB0AA', 'start', 10.5); } }
+    h += '<circle cx="' + f1(TX) + '" cy="' + f1(cy) + '" r="3.4" fill="#fff" stroke="' + ENC + '" stroke-width="1.5"/>' + T(TX + 8, cy + 15, 'A', ENC, 'start', 12.5, ' font-style="italic"');
+    /* angle */
+    if (d > 0 && d < 360) {
+      h += '<path d="M ' + (cx + 24) + ' ' + cy + ' A 24 24 0 ' + (d > 180 ? 1 : 0) + ' 0 ' + f1(cx + 24 * c) + ' ' + f1(cy - 24 * s) + '" fill="none" stroke="' + OR + '" stroke-width="2.4" stroke-linecap="round"/>';
+      var tm = t / 2; h += T(cx + 38 * Math.cos(tm), cy - 38 * Math.sin(tm) + 4, 'θ', OR, 'middle', 13, ' font-style="italic"');
     }
-    h += L(cx, cy, px, cy, '#004D80', 3.2) + L(px, cy, px, py, '#970E53', 3.2) + L(cx, cy, px, py, '#334155', 1.8);
-    h += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5" fill="#334155"/>';
-    h += '<text x="' + (cx + R + 6) + '" y="' + (cy + 15) + '" font-size="13" fill="#334155" font-family="Georgia,serif">1</text>';
+    /* tangente : toujours tracée, rognée au cadre */
+    var defT = Math.abs(c) > 0.02, ty = defT ? -R * s / c : 0, hors = defT && Math.abs(ty) > yr;
+    if (defT) {
+      h += '<g clip-path="url(#tr-clip)">' + L(TX, cy, TX, cy + ty, VERT, 4.2) + '</g>';
+      h += hors ? L(cx, cy, cx + R * yr / Math.abs(ty), cy + (ty < 0 ? -yr : yr), '#8FC1BD', 1.3, '4 3') : L(cx, cy, TX, cy + ty, '#8FC1BD', 1.3, '4 3');
+      if (hors) {
+        var sg = ty < 0 ? -1 : 1, ey = cy + sg * yr;
+        h += '<path d="M ' + f1(TX - 7) + ' ' + f1(ey - sg * 8) + ' L ' + f1(TX) + ' ' + f1(ey - sg * 1) + ' L ' + f1(TX + 7) + ' ' + f1(ey - sg * 8) + '" fill="none" stroke="' + VERT + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+        h += T(TX - 12, ey - sg * 9 + (sg < 0 ? 12 : -4), 'tan θ = ' + fr(s / c), VERT, 'end', 11.5, ' font-style="italic"');
+      } else {
+        h += '<circle cx="' + f1(TX) + '" cy="' + f1(cy + ty) + '" r="4.6" fill="' + VERT + '" stroke="#fff" stroke-width="1.5"/>';
+        h += T(TX + 10, cy + ty + (ty < 0 ? -4 : 14), 'T', VERT, 'start', 12.5, ' font-style="italic"');
+        if (Math.abs(ty) > 26) { h += T(TX + 10, cy + ty / 2 + 4, 'tan θ', VERT, 'start', 12, ' font-style="italic"'); }
+      }
+    } else {
+      h += T(TX - 8, cy - 2 * R * (s > 0 ? 1 : -1) + (s > 0 ? 6 : -2), 'tan θ non définie', VERT, 'end', 11.5, ' font-style="italic"');
+    }
+    /* cosinus, sinus, rayon */
+    h += L(cx, cy, px, cy, BLEU, 4.2) + L(px, cy, px, py, ROSE, 4.2) + L(cx, cy, px, py, ENC, 2);
+    h += '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="5.6" fill="' + ENC + '" stroke="#fff" stroke-width="1.6"/>';
+    h += c > 0.55 ? T(px - 9, py - 8, 'M', ENC, 'end', 13.5, ' font-style="italic" font-weight="bold"') : T(cx + (R + 17) * c, cy - (R + 17) * s + 4, 'M', ENC, 'middle', 13.5, ' font-style="italic" font-weight="bold"');
+    if (Math.abs(c) * R > 30) { h += T((cx + px) / 2, cy + (s >= 0 ? 16 : -8), 'cos θ', BLEU, 'middle', 12, ' font-style="italic"'); }
+    if (Math.abs(s) * R > 24) { h += T(px + (c >= 0 ? -8 : 8), (cy + py) / 2 + 4, 'sin θ', ROSE, c >= 0 ? 'end' : 'start', 12, ' font-style="italic"'); }
+    /* courbes */
+    var X = function (a) { return px0 + (px1 - px0) * a / 360; }, Y = function (v) { return pcy - pr * v; };
+    h += '<rect x="' + f1(px0 - 10) + '" y="' + f1(pcy - FH * pr) + '" width="' + f1(px1 - px0 + 20) + '" height="' + f1(2 * FH * pr) + '" rx="10" fill="#FAFCFE" stroke="#E2E8F0"/>';
+    [-1, -0.5, 0.5, 1].filter(function (v) { return Math.abs(v) === 1; }).forEach(function (v) { h += L(px0 - 6, Y(v), px1, Y(v), '#E2E8F0', 1, '3 3') + T(px0 - 10, Y(v) + 3.5, String(v).replace('-', '−'), '#94A3B8', 'end', 10); });
+    h += L(px0 - 6, pcy, px1, pcy, '#94A3B8', 1.2);
+    [0, 90, 180, 270, 360].forEach(function (a) { h += L(X(a), pcy - FH * pr + 6, X(a), pcy + FH * pr - 6, '#EEF2F6', 1) + T(X(a), pcy + FH * pr + 15, a === 0 ? '0' : rad(a), '#64748B', 'middle', 11); });
+    [90, 270].forEach(function (a) { h += L(X(a), pcy - FH * pr + 6, X(a), pcy + FH * pr - 6, '#B7D6D3', 1, '4 3'); });
+    var a, dc = '', ds = '', tb = [[], [], []];
+    for (a = 0; a <= 360; a += 2) { var r = a * Math.PI / 180; dc += (a ? 'L' : 'M') + f1(X(a)) + ' ' + f1(Y(Math.cos(r))); ds += (a ? 'L' : 'M') + f1(X(a)) + ' ' + f1(Y(Math.sin(r))); }
+    h += '<path d="' + dc + '" fill="none" stroke="' + BLEU + '" stroke-width="1.4" opacity="0.28"/><path d="' + ds + '" fill="none" stroke="' + ROSE + '" stroke-width="1.4" opacity="0.28"/>';
+    var dcp = '', dsp = '';
+    for (a = 0; a <= d; a += 1) { var r2 = a * Math.PI / 180; dcp += (a ? 'L' : 'M') + f1(X(a)) + ' ' + f1(Y(Math.cos(r2))); dsp += (a ? 'L' : 'M') + f1(X(a)) + ' ' + f1(Y(Math.sin(r2))); }
+    var br = function (lo, hi) { var o = '', first = true, q; for (q = lo; q <= hi; q += 1) { if (q > d) { break; } var v = Math.tan(q * Math.PI / 180); o += (first ? 'M' : 'L') + f1(X(q)) + ' ' + f1(Y(Math.max(-60, Math.min(60, v)))); first = false; } return o; };
+    h += '<g clip-path="url(#tr-clip2)"><path d="' + br(1, 89) + '" fill="none" stroke="' + VERT + '" stroke-width="2.6"/><path d="' + br(91, 269) + '" fill="none" stroke="' + VERT + '" stroke-width="2.6"/><path d="' + br(271, 359) + '" fill="none" stroke="' + VERT + '" stroke-width="2.6"/></g>';
+    h += '<path d="' + dcp + '" fill="none" stroke="' + BLEU + '" stroke-width="2.8" stroke-linecap="round"/><path d="' + dsp + '" fill="none" stroke="' + ROSE + '" stroke-width="2.8" stroke-linecap="round"/>';
+    if (large) { h += L(px, py, X(d), py, '#D9A6BE', 1.2, '3 3'); }
+    h += L(X(d), pcy - FH * pr + 6, X(d), pcy + FH * pr - 6, '#94A3B8', 1.2, '4 3');
+    h += '<circle cx="' + f1(X(d)) + '" cy="' + f1(Y(c)) + '" r="4.4" fill="' + BLEU + '" stroke="#fff" stroke-width="1.5"/><circle cx="' + f1(X(d)) + '" cy="' + f1(Y(s)) + '" r="4.4" fill="' + ROSE + '" stroke="#fff" stroke-width="1.5"/>';
+    if (defT && Math.abs(s / c) <= FH) { h += '<circle cx="' + f1(X(d)) + '" cy="' + f1(Y(s / c)) + '" r="4.4" fill="' + VERT + '" stroke="#fff" stroke-width="1.5"/>'; }
+    h += T(px1 - 2, pcy - FH * pr - 4, '', ENC, 'end', 11);
+    h += '<g font-size="11.5" font-family="Georgia,serif" font-style="italic"><text x="' + f1(px1 - 84) + '" y="' + f1(pcy - FH * pr + 17) + '" fill="' + BLEU + '">cos</text><text x="' + f1(px1 - 50) + '" y="' + f1(pcy - FH * pr + 17) + '" fill="' + ROSE + '">sin</text><text x="' + f1(px1 - 20) + '" y="' + f1(pcy - FH * pr + 17) + '" fill="' + VERT + '">tan</text></g>';
     svg.innerHTML = h;
     ang.textContent = d + '° = ' + rad(d) + ' rad';
     val.innerHTML = '<span style="color:#004D80">cos θ = ' + fr(c) + '</span> &nbsp; <span style="color:#970E53">sin θ = ' + fr(s) + '</span> &nbsp; <span style="color:#006C65">tan θ = ' + (Math.abs(c) < 0.02 ? 'non définie' : fr(s / c)) + '</span>';
   }
+  function depuis(e) {
+    var r = svg.getBoundingClientRect(), k = (svg.viewBox.baseVal.width || r.width) / r.width, x = (e.clientX - r.left) * k - gm.cx, y = gm.cy - (e.clientY - r.top) * k;
+    if (x > gm.PW - gm.cx) { return; }
+    var a = Math.round(Math.atan2(y, x) * 180 / Math.PI); if (a < 0) { a += 360; }
+    sl.value = a; dessiner();
+  }
+  svg.addEventListener('pointerdown', depuis);
+  svg.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && e.buttons === 1) { depuis(e); } });
   sl.addEventListener('input', dessiner);
   Array.prototype.forEach.call(document.querySelectorAll('button[data-d]'), function (b) {
     b.addEventListener('click', function () { sl.value = b.getAttribute('data-d'); dessiner(); });
   });
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; dessiner(); } }); })(window.innerWidth);
   dessiner();
 })();
 </script>
