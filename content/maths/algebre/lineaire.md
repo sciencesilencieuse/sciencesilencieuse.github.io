@@ -325,7 +325,7 @@ Le code de Hamming, que l'on rencontre dans l'encadré ci-dessus, protège $4$ b
 <div id="w1-zone"></div>
 <p class="fig-ctl"><button type="button" id="w1-h">Message au hasard</button><button type="button" id="w1-z">Message nul</button></p>
 <p class="fig-val" id="w1-val"></p>
-<p class="fig-val note">Cliquer sur les cases du message. <span class="c c-d u mini"></span> données &nbsp; <span class="c c-p u mini"></span> redondance. Les colonnes de <i>G</i> choisies par le message s'additionnent&nbsp;: une case foncée qui se superpose à une autre case foncée s'éteint (1 + 1 = 0).</p>
+<p class="fig-val note">Cliquer sur les cases du message.<br><span class="c c-d u mini"></span> données &nbsp; <span class="c c-p u mini"></span> redondance.<br>Les colonnes de <i>G</i> choisies par le message s'additionnent&nbsp;: une case foncée qui se superpose à une autre case foncée s'éteint (1 + 1 = 0).</p>
 </div>
 <script>
 (function () {
