@@ -546,6 +546,7 @@ details.solution > summary
     position: absolute;
     transform: translate(-50%, -50%);
     white-space: nowrap;
+    width: max-content;
     line-height: 1;
     pointer-events: none;
 }
