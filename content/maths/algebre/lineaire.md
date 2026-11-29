@@ -74,43 +74,76 @@ On retrouve plusieurs notions de l'algèbre linéaire. Le résidu appartient à 
 
 <div class="fig la">
 <div class="fig-titre">La meilleure approximation est une projection orthogonale</div>
-<svg id="pj-svg" viewBox="0 0 360 250" role="img" aria-label="Un vecteur b, la droite engendrée par un vecteur a, et la projection orthogonale de b sur cette droite" style="max-width:420px;touch-action:none;"></svg>
+<svg id="pj-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="Un vecteur b, la droite engendrée par un vecteur a, et la projection orthogonale de b sur cette droite" style="touch-action:none;"></svg>
 <p class="fig-val" id="pj-val"></p>
-<p class="fig-val note">Déplacer les extrémités de <i>a</i> (bleu) et de <i>b</i> (orange).</p>
+<p class="fig-val note">Déplacer les extrémités de <i>a</i> (bleu) et de <i>b</i> (orange). Les points gris sur la droite sont les multiples entiers de <i>a</i>&nbsp;: la position de <i>Ax</i> se lit en nombre de «&nbsp;pas&nbsp;» <i>a</i>.</p>
 </div>
 <script>
 (function () {
-  var svg = document.getElementById('pj-svg'), val = document.getElementById('pj-val'), OX = 70, OY = 205, S = 45, BLEU = '#004D80', OR = '#C2770B', MAG = '#970E53';
-  var a = [4.3, 1.5], b = [2.2, 3.3], drag = null;
+  var svg = document.getElementById('pj-svg'), val = document.getElementById('pj-val'), BLEU = '#004D80', OR = '#C2770B', MAG = '#970E53', NS = 'http://www.w3.org/2000/svg';
+  var a = [4.3, 1.5], b = [2.2, 3.3], drag = null, G = { OX: 70, OY: 205, S: 45 };
+  function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
   function fr(x, d) { if (Math.abs(x) < 0.5 * Math.pow(10, -d)) { x = 0; } return x.toFixed(d).replace('.', ',').replace('-', '−'); }
-  function q(p) { return [OX + p[0] * S, OY - p[1] * S]; }
-  function fleche(p, col) { var e = q(p), dx = e[0] - OX, dy = e[1] - OY, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, tx = e[0] - ux * 9, ty = e[1] - uy * 9; return '<line x1="' + OX + '" y1="' + OY + '" x2="' + tx.toFixed(1) + '" y2="' + ty.toFixed(1) + '" stroke="' + col + '" stroke-width="2.4"/><polygon points="' + e[0].toFixed(1) + ',' + e[1].toFixed(1) + ' ' + (tx - uy * 4.5).toFixed(1) + ',' + (ty + ux * 4.5).toFixed(1) + ' ' + (tx + uy * 4.5).toFixed(1) + ',' + (ty - ux * 4.5).toFixed(1) + '" fill="' + col + '"/>'; }
+  function f1(x) { return x.toFixed(1); }
   function dessiner() {
-    var aa = a[0] * a[0] + a[1] * a[1], x = (a[0] * b[0] + a[1] * b[1]) / aa, p = [x * a[0], x * a[1]], r = [b[0] - p[0], b[1] - p[1]], h = '', i;
-    for (i = -1; i <= 6; i++) { h += '<line x1="' + (OX + i * S) + '" y1="10" x2="' + (OX + i * S) + '" y2="240" stroke="' + (i === 0 ? '#94A3B8' : '#EEF2F7') + '"/>'; }
-    for (i = -1; i <= 4; i++) { h += '<line x1="10" y1="' + (OY - i * S) + '" x2="350" y2="' + (OY - i * S) + '" stroke="' + (i === 0 ? '#94A3B8' : '#EEF2F7') + '"/>'; }
-    var L = Math.hypot(a[0], a[1]), ux = a[0] / L, uy = a[1] / L, e1 = q([-8 * ux, -8 * uy]), e2 = q([8 * ux, 8 * uy]);
-    h += '<line x1="' + e1[0].toFixed(1) + '" y1="' + e1[1].toFixed(1) + '" x2="' + e2[0].toFixed(1) + '" y2="' + e2[1].toFixed(1) + '" stroke="' + BLEU + '" stroke-opacity="0.35" stroke-dasharray="6 4" stroke-width="2"/>';
+    var W = larg(svg), H = Math.round(Math.max(250, Math.min(440, W * 0.6))), m = 30, XMIN = -1, XMAX = 7.2, YMIN = -1, YMAX = 4.8;
+    var S = Math.min((W - 2 * m) / (XMAX - XMIN), (H - 2 * m) / (YMAX - YMIN)), OX = (W - S * (XMAX - XMIN)) / 2 - XMIN * S, OY = H - (H - S * (YMAX - YMIN)) / 2 + YMIN * S;
+    G.OX = OX; G.OY = OY; G.S = S;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    function q(p) { return [OX + p[0] * S, OY - p[1] * S]; }
+    var aa = a[0] * a[0] + a[1] * a[1], x = (a[0] * b[0] + a[1] * b[1]) / aa, p = [x * a[0], x * a[1]], r = [b[0] - p[0], b[1] - p[1]], rl = Math.hypot(r[0], r[1]), L = Math.sqrt(aa), ux = a[0] / L, uy = a[1] / L, h = '', i;
+    h += '<defs><clipPath id="pj-cl"><rect x="' + f1(OX + XMIN * S) + '" y="' + f1(OY - YMAX * S) + '" width="' + f1((XMAX - XMIN) * S) + '" height="' + f1((YMAX - YMIN) * S) + '"/></clipPath><filter id="pj-om" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.4" flood-color="#0F172A" flood-opacity="0.25"/></filter></defs>';
+    h += '<rect x="' + f1(OX + XMIN * S) + '" y="' + f1(OY - YMAX * S) + '" width="' + f1((XMAX - XMIN) * S) + '" height="' + f1((YMAX - YMIN) * S) + '" rx="10" fill="#FCFDFF" stroke="#E2E8F0"/>';
+    for (i = Math.ceil(XMIN); i <= XMAX; i++) { h += '<line x1="' + f1(OX + i * S) + '" y1="' + f1(OY - YMAX * S) + '" x2="' + f1(OX + i * S) + '" y2="' + f1(OY - YMIN * S) + '" stroke="' + (i === 0 ? '#94A3B8' : '#EEF2F7') + '"/>'; if (i !== 0 && i % 2 === 0) { h += '<text x="' + f1(OX + i * S) + '" y="' + f1(OY + 14) + '" text-anchor="middle" font-size="11" fill="#94A3B8">' + i + '</text>'; } }
+    for (i = Math.ceil(YMIN); i <= YMAX; i++) { h += '<line x1="' + f1(OX + XMIN * S) + '" y1="' + f1(OY - i * S) + '" x2="' + f1(OX + XMAX * S) + '" y2="' + f1(OY - i * S) + '" stroke="' + (i === 0 ? '#94A3B8' : '#EEF2F7') + '"/>'; if (i !== 0 && i % 2 === 0) { h += '<text x="' + f1(OX - 6) + '" y="' + f1(OY - i * S + 4) + '" text-anchor="end" font-size="11" fill="#94A3B8">' + i + '</text>'; } }
+    /* la droite Im(A) et les multiples de a */
+    var e1 = q([-12 * ux, -12 * uy]), e2 = q([12 * ux, 12 * uy]);
+    h += '<g clip-path="url(#pj-cl)"><line x1="' + f1(e1[0]) + '" y1="' + f1(e1[1]) + '" x2="' + f1(e2[0]) + '" y2="' + f1(e2[1]) + '" stroke="' + BLEU + '" stroke-opacity="0.3" stroke-width="7" stroke-linecap="round"/><line x1="' + f1(e1[0]) + '" y1="' + f1(e1[1]) + '" x2="' + f1(e2[0]) + '" y2="' + f1(e2[1]) + '" stroke="' + BLEU + '" stroke-opacity="0.55" stroke-dasharray="7 5" stroke-width="1.6"/></g>';
+    for (i = -1; i <= 6; i++) { if (i === 0 || i === 1) { continue; } var z = q([i * a[0], i * a[1]]); if (z[0] > OX + XMIN * S && z[0] < OX + XMAX * S && z[1] > OY - YMAX * S && z[1] < OY - YMIN * S) { h += '<circle cx="' + f1(z[0]) + '" cy="' + f1(z[1]) + '" r="3.2" fill="#94A3B8"/><text x="' + f1(z[0] + 6) + '" y="' + f1(z[1] + 15) + '" font-size="10.5" fill="#94A3B8">' + i + '<tspan font-style="italic">a</tspan></text>'; } }
+    /* résidu et angle droit */
     var qb = q(b), qp = q(p);
-    h += '<line x1="' + qb[0].toFixed(1) + '" y1="' + qb[1].toFixed(1) + '" x2="' + qp[0].toFixed(1) + '" y2="' + qp[1].toFixed(1) + '" stroke="' + MAG + '" stroke-width="2" stroke-dasharray="4 3"/>';
-    var rl = Math.hypot(r[0], r[1]);
-    if (rl > 0.15) { var k = 9, vx = ux * k, vy = -uy * k, wx = (r[0] / rl) * k, wy = -(r[1] / rl) * k; h += '<polyline points="' + (qp[0] + vx) + ',' + (qp[1] + vy) + ' ' + (qp[0] + vx + wx) + ',' + (qp[1] + vy + wy) + ' ' + (qp[0] + wx) + ',' + (qp[1] + wy) + '" fill="none" stroke="' + MAG + '"/>'; }
-    h += fleche(p, MAG) + fleche(a, BLEU) + fleche(b, OR);
-    h += '<circle cx="' + qp[0].toFixed(1) + '" cy="' + qp[1].toFixed(1) + '" r="4.5" fill="' + MAG + '"/>';
-    h += '<g data-p="a" style="cursor:grab"><circle cx="' + q(a)[0].toFixed(1) + '" cy="' + q(a)[1].toFixed(1) + '" r="15" fill="#fff" fill-opacity="0.01"/><circle cx="' + q(a)[0].toFixed(1) + '" cy="' + q(a)[1].toFixed(1) + '" r="7" fill="' + BLEU + '" stroke="#fff" stroke-width="2"/></g>';
-    h += '<g data-p="b" style="cursor:grab"><circle cx="' + qb[0].toFixed(1) + '" cy="' + qb[1].toFixed(1) + '" r="15" fill="#fff" fill-opacity="0.01"/><circle cx="' + qb[0].toFixed(1) + '" cy="' + qb[1].toFixed(1) + '" r="7" fill="' + OR + '" stroke="#fff" stroke-width="2"/></g>';
-    function t(pt, s, col, dx, dy) { var z = q(pt); return '<text x="' + (z[0] + dx) + '" y="' + (z[1] + dy) + '" font-size="14" font-style="italic" font-family="Georgia,serif" fill="' + col + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + s + '</text>'; }
-    h += t(a, 'a', BLEU, 10, 18) + t(b, 'b', OR, 10, -10) + t(p, 'Ax', MAG, 8, 20) + t([(b[0] + p[0]) / 2, (b[1] + p[1]) / 2], 'résidu', '#64748B', 6, 4);
+    h += '<line x1="' + f1(qb[0]) + '" y1="' + f1(qb[1]) + '" x2="' + f1(qp[0]) + '" y2="' + f1(qp[1]) + '" stroke="' + MAG + '" stroke-width="2.4" stroke-dasharray="5 4"/>';
+    if (rl > 0.15) { var k = Math.min(12, S * 0.3), vx = ux * k, vy = -uy * k, wx = (r[0] / rl) * k, wy = -(r[1] / rl) * k; h += '<polyline points="' + f1(qp[0] + vx) + ',' + f1(qp[1] + vy) + ' ' + f1(qp[0] + vx + wx) + ',' + f1(qp[1] + vy + wy) + ' ' + f1(qp[0] + wx) + ',' + f1(qp[1] + wy) + '" fill="none" stroke="' + MAG + '" stroke-width="1.6"/>'; }
+    /* flèches */
+    function fleche(pt, col, w) { var e = q(pt), dx = e[0] - OX, dy = e[1] - OY, Ln = Math.hypot(dx, dy) || 1, uxx = dx / Ln, uyy = dy / Ln, hd = Math.min(12, Ln * 0.5), tx = e[0] - uxx * hd, ty = e[1] - uyy * hd, hw = hd * 0.42; return '<line x1="' + f1(OX) + '" y1="' + f1(OY) + '" x2="' + f1(tx) + '" y2="' + f1(ty) + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"/><polygon points="' + f1(e[0]) + ',' + f1(e[1]) + ' ' + f1(tx - uyy * hw) + ',' + f1(ty + uxx * hw) + ' ' + f1(tx + uyy * hw) + ',' + f1(ty - uxx * hw) + '" fill="' + col + '"/>'; }
+    h += fleche(p, MAG, 3.4) + fleche(a, BLEU, 2.6) + fleche(b, OR, 2.6);
+    h += '<circle cx="' + f1(qp[0]) + '" cy="' + f1(qp[1]) + '" r="4.8" fill="' + MAG + '" stroke="#fff" stroke-width="1.5"/>';
+    h += '<circle cx="' + f1(OX) + '" cy="' + f1(OY) + '" r="3.4" fill="#334155"/>';
+    h += '<g data-p="a" style="cursor:grab"><circle cx="' + f1(q(a)[0]) + '" cy="' + f1(q(a)[1]) + '" r="17" fill="#fff" fill-opacity="0.01"/><circle cx="' + f1(q(a)[0]) + '" cy="' + f1(q(a)[1]) + '" r="7.5" fill="' + BLEU + '" stroke="#fff" stroke-width="2" filter="url(#pj-om)"/></g>';
+    h += '<g data-p="b" style="cursor:grab"><circle cx="' + f1(qb[0]) + '" cy="' + f1(qb[1]) + '" r="17" fill="#fff" fill-opacity="0.01"/><circle cx="' + f1(qb[0]) + '" cy="' + f1(qb[1]) + '" r="7.5" fill="' + OR + '" stroke="#fff" stroke-width="2" filter="url(#pj-om)"/></g>';
+    function t(pt, s, col, dx, dy, sz) { var z = q(pt); return '<text x="' + f1(z[0] + dx) + '" y="' + f1(z[1] + dy) + '" font-size="' + (sz || 15) + '" font-style="italic" font-family="Georgia,serif" fill="' + col + '" paint-order="stroke" stroke="#fff" stroke-width="3.5" stroke-linejoin="round">' + s + '</text>'; }
+    h += t(a, 'a', BLEU, 12, 18) + t(b, 'b', OR, 12, -10) + t(p, 'Ax', MAG, 10, 22) + t([(b[0] + p[0]) / 2, (b[1] + p[1]) / 2], 'résidu', '#64748B', 9, 4, 12.5);
+    h += '<text x="' + f1(OX + XMAX * S - 8) + '" y="' + f1(OY - YMAX * S + 20) + '" text-anchor="end" font-size="12.5" font-style="italic" fill="' + BLEU + '" font-family="Georgia,serif">droite Im(A) = Vect(a)</text>';
     svg.innerHTML = h;
     val.innerHTML = 'La droite est l\'image de <i>A</i> = (<i>a</i>) (une seule colonne).<br>Équation normale&nbsp;: <i>a</i>ᵀ<i>a</i> <i>x</i> = <i>a</i>ᵀ<i>b</i>, donc <i>x</i> = ' + fr(x, 2) + '.<br>Longueur du résidu ‖<i>b</i> − <i>Ax</i>‖ = ' + fr(rl, 2) + ' &nbsp;·&nbsp; produit scalaire (<i>b</i> − <i>Ax</i>)·<i>a</i> = ' + fr(r[0] * a[0] + r[1] * a[1], 2);
   }
-  function vers(e) { var m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var z = pt.matrixTransform(m), p = [(z.x - OX) / S, (OY - z.y) / S]; p[0] = Math.max(-1, Math.min(6, p[0])); p[1] = Math.max(-1, Math.min(4, p[1])); return p; }
+  function vers(e) { var m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var z = pt.matrixTransform(m), p = [(z.x - G.OX) / G.S, (G.OY - z.y) / G.S]; p[0] = Math.max(-0.8, Math.min(7, p[0])); p[1] = Math.max(-0.8, Math.min(4.5, p[1])); return p; }
   svg.addEventListener('pointerdown', function (e) { var g = e.target.closest ? e.target.closest('g[data-p]') : null; if (!g) { return; } drag = g.getAttribute('data-p'); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
   svg.addEventListener('pointermove', function (e) { if (!drag) { return; } var p = vers(e); if (drag === 'a') { if (Math.hypot(p[0], p[1]) > 0.4) { a = p; } } else { b = p; } dessiner(); });
   function fin() { drag = null; } svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; dessiner(); } }); })(window.innerWidth);
   dessiner();
 })();
 </script>
+
+<p>La même figure en dimension trois montre mieux ce que veut dire «&nbsp;projeter sur $\operatorname{Im}(A)$&nbsp;». Avec deux colonnes $a_1$ et $a_2$, $\operatorname{Im}(A)$ est un <b>plan</b> de $\mathbb{R}^3$&nbsp;; le résidu est perpendiculaire à tout le plan, donc à $a_1$ et à $a_2$ (c'est le contenu des deux équations normales). Pour les colonnes $(1,1,1)$ et $(1,2,3)$, le vecteur $b = (y_1, y_2, y_3)$ est formé de trois mesures aux instants $t = 1, 2, 3$, et le plan est l'ensemble des trois valeurs que peut prendre une droite $y = x_1 + x_2 t$&nbsp;: la meilleure droite est le point du plan le plus proche des mesures.</p>
+
+<div class="fig la">
+<div class="fig-titre">La projection dans l'espace&nbsp;: trois mesures, deux paramètres</div>
+<div id="p3-ctl">
+<p class="fig-ctl"><label>Plan&nbsp;: <select id="p3-p"><option value="0">colonnes (1, 1, 1) et (1, 2, 3) : droite à trois points</option><option value="1">colonnes (1, 0, 0) et (0, 1, 0) : plan horizontal</option><option value="2">colonnes (1, 0, 1) et (0, 1, 2) : plan incliné</option></select></label></p>
+<div class="ctl-grid2">
+<p class="fig-ctl"><label for="p3-b1">$b_1 = y_1$&nbsp;: <span id="p3-b1v" class="badge"></span></label><input type="range" id="p3-b1" min="-3.5" max="3.5" step="0.1" value="0.5"></p>
+<p class="fig-ctl"><label for="p3-b2">$b_2 = y_2$&nbsp;: <span id="p3-b2v" class="badge"></span></label><input type="range" id="p3-b2" min="-3.5" max="3.5" step="0.1" value="3.2"></p>
+<p class="fig-ctl"><label for="p3-b3">$b_3 = y_3$&nbsp;: <span id="p3-b3v" class="badge"></span></label><input type="range" id="p3-b3" min="-3.5" max="3.5" step="0.1" value="1.2"></p>
+</div>
+</div>
+<div class="scene3d" id="p3-scene"></div>
+<p class="fig-ctl"><button type="button" data-p3-vue="depart">Vue de départ</button><button type="button" data-p3-vue="profil">Plan de profil</button><button type="button" data-p3-vue="face">Plan de face</button></p>
+<p class="fig-val" id="p3-val"></p>
+<p class="fig-val note"><span style="color:#004D80">●</span> <i>a</i><sub>1</sub> &nbsp; <span style="color:#006C65">●</span> <i>a</i><sub>2</sub> &nbsp; <span style="color:#C2770B">●</span> <i>b</i> &nbsp; <span style="color:#970E53">●</span> <i>Ax</i> et résidu. <span id="p3-note"></span> Vu de profil, le plan devient une droite et l'on voit le résidu perpendiculaire&nbsp;; vu de face, on voit le plan en vraie grandeur.</p>
+</div>
+{{< script "js/projection3d.js" "module" >}}
 
 ### Ajuster une droite
 
@@ -128,7 +161,7 @@ Dans la figure suivante, on voit les carrés dont la somme des aires est minimis
 
 <div class="fig la">
 <div class="fig-titre">Les moindres carrés</div>
-<svg id="ls-svg" viewBox="0 0 360 262" role="img" aria-label="Un nuage de points, la droite des moindres carrés, une droite réglable, et les carrés des écarts verticaux" style="max-width:420px;touch-action:none;"></svg>
+<svg id="ls-svg" data-adapt="1" viewBox="0 0 480 330" role="img" aria-label="Un nuage de points, la droite des moindres carrés, une droite réglable, et les carrés des écarts verticaux" style="touch-action:none;"></svg>
 <p class="fig-ctl"><label for="ls-a">Votre droite&nbsp;: pente <span id="ls-av" class="badge"></span></label><input type="range" id="ls-a" min="-0.5" max="1.5" step="0.05" value="0.3"></p>
 <p class="fig-ctl"><label for="ls-b">ordonnée à l'origine <span id="ls-bv" class="badge"></span></label><input type="range" id="ls-b" min="-2" max="10" step="0.1" value="4"></p>
 <p class="fig-ctl"><label for="ls-d">Courbe des moindres carrés&nbsp;:</label><select id="ls-d" class="sel-seul"><option value="1">droite (degré 1)</option><option value="2">parabole (degré 2)</option><option value="3">cubique (degré 3)</option></select></p>
@@ -140,7 +173,7 @@ Dans la figure suivante, on voit les carrés dont la somme des aires est minimis
 <script>
 (function () {
   var svg = document.getElementById('ls-svg'), val = document.getElementById('ls-val');
-  var X0 = 34, Y0 = 8, S = 15.8, XM = 20, YM = 14, BLEU = '#004D80', OR = '#C2770B';
+  var X0 = 44, Y0 = 12, Sx = 15.8, Sy = 15.8, XM = 20, YM = 14, BLEU = '#004D80', OR = '#C2770B';
   var P = [[2, 3.1], [4, 4.2], [6, 5.3], [8, 7.4], [10, 7.7], [12, 9.6], [14, 10.1], [16, 11.9]], drag = -1;
   var AX = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5];
   var PRE = {
@@ -152,8 +185,9 @@ Dans la figure suivante, on voit les carrés dont la somme des aires est minimis
     a4: [8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8].map(function (x, i) { return [x, [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89][i]]; })
   };
   function fr(x, d) { if (Math.abs(x) < 0.5 * Math.pow(10, -d)) { x = 0; } return x.toFixed(d).replace('.', ',').replace('-', '−'); }
-  function px(x) { return X0 + x * S; }
-  function py(y) { return Y0 + (YM - y) * S; }
+  function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
+  function px(x) { return X0 + x * Sx; }
+  function py(y) { return Y0 + (YM - y) * Sy; }
   /* équations normales de degré d, résolues par élimination de Gauss */
   function ajuster(d) {
     var n = P.length, k = Math.min(d, n - 1) + 1, i, j, l, A = [], bb = [];
@@ -172,26 +206,29 @@ Dans la figure suivante, on voit les carrés dont la somme des aires est minimis
   function dessiner() {
     var a = parseFloat(document.getElementById('ls-a').value), b = parseFloat(document.getElementById('ls-b').value), d = parseInt(document.getElementById('ls-d').value, 10), mode = document.getElementById('ls-m').value;
     document.getElementById('ls-av').textContent = fr(a, 2); document.getElementById('ls-bv').textContent = fr(b, 1);
+    var W = larg(svg), Wp = W - X0 - 16, Hp = Math.round(Math.max(190, Math.min(380, Wp * 0.6)));
+    Sx = Wp / XM; Sy = Hp / YM; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (Y0 + Hp + 36));
     var c = ajuster(d), fu = function (x) { return a * x + b; }, fl = function (x) { return ev(c, x); }, h = '', i, x;
-    h += '<defs><clipPath id="ls-cl"><rect x="' + X0 + '" y="' + Y0 + '" width="' + (XM * S) + '" height="' + (YM * S) + '"/></clipPath></defs>';
-    h += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (XM * S) + '" height="' + (YM * S) + '" fill="#fff" stroke="#CBD5E1"/>';
+    h += '<defs><clipPath id="ls-cl"><rect x="' + X0 + '" y="' + Y0 + '" width="' + (XM * Sx) + '" height="' + (YM * Sy) + '"/></clipPath></defs>';
+    h += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (XM * Sx) + '" height="' + (YM * Sy) + '" rx="8" fill="#FCFDFF" stroke="#D5DFEA"/>';
     for (i = 2; i < XM; i += 2) { h += '<line x1="' + px(i) + '" y1="' + Y0 + '" x2="' + px(i) + '" y2="' + py(0) + '" stroke="#EEF2F7"/><text x="' + px(i) + '" y="' + (py(0) + 12) + '" font-size="10" text-anchor="middle" fill="#64748B" font-family="Georgia,serif">' + i + '</text>'; }
     for (i = 2; i < YM; i += 2) { h += '<line x1="' + X0 + '" y1="' + py(i) + '" x2="' + px(XM) + '" y2="' + py(i) + '" stroke="#EEF2F7"/><text x="' + (X0 - 5) + '" y="' + (py(i) + 3.5) + '" font-size="10" text-anchor="end" fill="#64748B" font-family="Georgia,serif">' + i + '</text>'; }
     if (mode !== 'n') {
       var f = mode === 'u' ? fu : fl, col = mode === 'u' ? OR : BLEU;
-      P.forEach(function (p) { var m = f(p[0]), r = p[1] - m, side = Math.abs(r) * S, ya = Math.min(py(m), py(p[1])); h += '<rect x="' + px(p[0]).toFixed(1) + '" y="' + ya.toFixed(1) + '" width="' + side.toFixed(1) + '" height="' + side.toFixed(1) + '" fill="' + col + '" fill-opacity="0.18" stroke="' + col + '" stroke-opacity="0.6" clip-path="url(#ls-cl)"/>'; });
+      P.forEach(function (p) { var m = f(p[0]), r = p[1] - m, side = Math.abs(r) * Sy, ya = Math.min(py(m), py(p[1])); h += '<rect x="' + px(p[0]).toFixed(1) + '" y="' + ya.toFixed(1) + '" width="' + side.toFixed(1) + '" height="' + side.toFixed(1) + '" fill="' + col + '" fill-opacity="0.18" stroke="' + col + '" stroke-opacity="0.6" clip-path="url(#ls-cl)"/>'; });
     }
     var dd = ''; for (x = 0; x <= XM; x += 0.25) { dd += (x ? 'L' : 'M') + px(x).toFixed(1) + ',' + py(fl(x)).toFixed(1); }
     h += '<path d="' + dd + '" fill="none" stroke="' + BLEU + '" stroke-width="2.6" clip-path="url(#ls-cl)"/>';
     h += '<line x1="' + px(0) + '" y1="' + py(fu(0)).toFixed(1) + '" x2="' + px(XM) + '" y2="' + py(fu(XM)).toFixed(1) + '" stroke="' + OR + '" stroke-width="2.2" stroke-dasharray="6 4" clip-path="url(#ls-cl)"/>';
     P.forEach(function (p, k) { var m = fl(p[0]); h += '<line x1="' + px(p[0]).toFixed(1) + '" y1="' + py(p[1]).toFixed(1) + '" x2="' + px(p[0]).toFixed(1) + '" y2="' + py(m).toFixed(1) + '" stroke="#64748B" stroke-width="1" opacity="0.7" clip-path="url(#ls-cl)"/>'; });
-    P.forEach(function (p, k) { h += '<g data-p="' + k + '" style="cursor:grab"><circle cx="' + px(p[0]).toFixed(1) + '" cy="' + py(p[1]).toFixed(1) + '" r="13" fill="#fff" fill-opacity="0.01"/><circle cx="' + px(p[0]).toFixed(1) + '" cy="' + py(p[1]).toFixed(1) + '" r="5" fill="#0F172A" stroke="#fff" stroke-width="1.5"/></g>'; });
+    P.forEach(function (p, k) { h += '<g data-p="' + k + '" style="cursor:grab"><circle cx="' + px(p[0]).toFixed(1) + '" cy="' + py(p[1]).toFixed(1) + '" r="16" fill="#fff" fill-opacity="0.01"/><circle cx="' + px(p[0]).toFixed(1) + '" cy="' + py(p[1]).toFixed(1) + '" r="6" fill="#1E293B" stroke="#fff" stroke-width="2"/></g>'; });
+    h += '<text x="' + (X0 + XM * Sx / 2) + '" y="' + (py(0) + 30) + '" text-anchor="middle" font-size="12.5" font-style="italic" fill="#334155" font-family="Georgia,serif">t</text><text transform="translate(13 ' + (Y0 + YM * Sy / 2) + ') rotate(-90)" text-anchor="middle" font-size="12.5" font-style="italic" fill="#334155" font-family="Georgia,serif">y</text>';
     svg.innerHTML = h;
     var su = somme(fu), sl = somme(fl), ym = P.reduce(function (s, p) { return s + p[1]; }, 0) / P.length, st = P.reduce(function (s, p) { return s + (p[1] - ym) * (p[1] - ym); }, 0), r2 = st > 0 ? 1 - sl / st : 1;
     var eq = d === 1 ? 'y = ' + fr(c[1] || 0, 3) + ' x ' + ((c[0] || 0) < 0 ? '− ' : '+ ') + fr(Math.abs(c[0] || 0), 3) : d === 2 ? 'y = ' + fr(c[2] || 0, 3) + ' x² ' + ((c[1] || 0) < 0 ? '− ' : '+ ') + fr(Math.abs(c[1] || 0), 3) + ' x ' + ((c[0] || 0) < 0 ? '− ' : '+ ') + fr(Math.abs(c[0] || 0), 3) : 'polynôme de degré 3';
     val.innerHTML = '<span style="color:' + OR + '">Votre droite&nbsp;: somme des aires des carrés = <b>' + fr(su, 2) + '</b></span><br><span style="color:' + BLEU + '">Moindres carrés&nbsp;: <b>' + fr(sl, 2) + '</b> &nbsp;·&nbsp; ' + eq + ' &nbsp;·&nbsp; R² = ' + fr(r2, 2) + '</span>';
   }
-  function vers(e) { var m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var q = pt.matrixTransform(m); return [Math.max(0, Math.min(XM, (q.x - X0) / S)), Math.max(0, Math.min(YM, YM - (q.y - Y0) / S))]; }
+  function vers(e) { var m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var q = pt.matrixTransform(m); return [Math.max(0, Math.min(XM, (q.x - X0) / Sx)), Math.max(0, Math.min(YM, YM - (q.y - Y0) / Sy))]; }
   svg.addEventListener('pointerdown', function (e) {
     var g = e.target.closest ? e.target.closest('g[data-p]') : null;
     if (g) { drag = parseInt(g.getAttribute('data-p'), 10); svg.setPointerCapture(e.pointerId); e.preventDefault(); return; }
@@ -203,6 +240,7 @@ Dans la figure suivante, on voit les carrés dont la somme des aires est minimis
   ['ls-d', 'ls-m'].forEach(function (id) { document.getElementById(id).addEventListener('change', dessiner); });
   Array.prototype.forEach.call(document.querySelectorAll('button[data-ls]'), function (b) { b.addEventListener('click', function () { P = PRE[b.getAttribute('data-ls')].map(function (p) { return p.slice(); }); dessiner(); }); });
   document.getElementById('ls-moins').addEventListener('click', function () { if (P.length > 2) { P.pop(); dessiner(); } });
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; dessiner(); } }); })(window.innerWidth);
   dessiner();
 })();
 </script>
