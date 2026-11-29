@@ -501,7 +501,7 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
 <div id="vn-mots" aria-live="polite"></div>
 <svg id="vn-svg" data-adapt="1" viewBox="0 0 400 340" role="img" aria-label="Trois cercles qui se recoupent en sept régions, une par bit du mot de Hamming"></svg>
 <p class="fig-val" id="vn-val"></p>
-<p class="fig-val note">Chaque région est une position du mot (son numéro est écrit dedans). Bordure bleue&nbsp;: bit de donnée&nbsp;; bordure orange&nbsp;: bit de redondance&nbsp;; disque foncé&nbsp;: 1. Un cercle est <b style="color:#006C65">vert</b> si le nombre de cases foncées qu'il contient est pair, <b style="color:#DC2626">rouge</b> sinon.</p>
+<p class="fig-val note">Chaque région est une position du mot (son numéro est écrit dedans). Pour placer une erreur où l'on veut, on clique sur un bit du mot reçu, ou sur une région de la figure en mode «&nbsp;Perturber&nbsp;». Bordure bleue&nbsp;: bit de donnée&nbsp;; bordure orange&nbsp;: bit de redondance&nbsp;; disque foncé&nbsp;: 1. Un cercle est <b style="color:#006C65">vert</b> si le nombre de cases foncées qu'il contient est pair, <b style="color:#DC2626">rouge</b> sinon.</p>
 </div>
 <script>
 (function () {
@@ -542,16 +542,16 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
       h += '<text x="' + (lx) + '" y="' + (yy + 4) + '" font-size="12.5" fill="#334155">syndrome (règle 3, 2, 1 en binaire) : <tspan font-weight="bold">' + p[2] + p[1] + p[0] + '</tspan> = ' + syn + '</text>';
     }
     svg.innerHTML = h;
-    function rangee(titre, w, err) {
+    function rangee(titre, w, err, clic) {
       var r = '<div style="font-size:0.9em;color:#334155;margin:0.5em 0 0.2em"><b>' + titre + '</b></div><div style="display:flex;justify-content:center;gap:4px">';
       w.forEach(function (b, i) {
         var don = [2, 4, 5, 6].indexOf(i) >= 0;
-        r += '<div style="text-align:center"><div style="font-size:0.7em;color:#64748B;line-height:1.3">' + (i + 1) + '</div><div style="width:2em;height:2em;line-height:calc(2em - 4px);box-sizing:border-box;border-radius:6px;border:2px solid ' + (don ? '#2F6DB5' : '#D98E1F') + ';font-weight:bold;font-family:system-ui,Arial,sans-serif;background:' + (b ? '#0F2A44' : '#fff') + ';color:' + (b ? '#fff' : '#475569') + (err && err[i] ? ';box-shadow:0 0 0 2px #fff,0 0 0 4px #DC2626' : '') + '">' + b + '</div></div>';
+        r += '<div style="text-align:center"' + (clic ? ' data-q="' + (i + 1) + '"' : '') + '><div style="font-size:0.7em;color:#64748B;line-height:1.3">' + (i + 1) + '</div><div style="width:2em;height:2em;line-height:calc(2em - 4px);box-sizing:border-box;border-radius:6px;border:2px solid ' + (don ? '#2F6DB5' : '#D98E1F') + ';font-weight:bold;font-family:system-ui,Arial,sans-serif' + (clic ? ';cursor:pointer' : '') + ';background:' + (b ? '#0F2A44' : '#fff') + ';color:' + (b ? '#fff' : '#475569') + (err && err[i] ? ';box-shadow:0 0 0 2px #fff,0 0 0 4px #DC2626' : '') + '">' + b + '</div></div>';
       });
       return r + '</div>';
     }
     var recu = e.some(function (v) { return v; });
-    document.getElementById('vn-mots').innerHTML = '<div style="text-align:center;padding:2px 0 10px">' + rangee('Mot envoyé', x, null) + (recu ? rangee('Mot reçu (bits inversés cerclés en rouge)', y, e) : '') + '</div>';
+    document.getElementById('vn-mots').innerHTML = '<div style="text-align:center;padding:2px 0 10px">' + rangee('Mot envoyé', x, null, false) + rangee('Mot reçu (cliquer sur un bit pour le changer' + (recu ? ' ; bits inversés cerclés en rouge' : '') + ')', y, e, true) + '</div>';
     var nb = e.reduce(function (a, b) { return a + b; }, 0), msg;
     for (j = 0; j < 3; j++) { if (p[j]) { faux.push(NOM[j]); } }
     if (!faux.length) { msg = nb ? '<b style="color:#DC2626">Les trois cercles sont justes malgré ' + nb + ' erreurs</b>&nbsp;: le mot reçu est un autre mot valide, l\'erreur est invisible.' : 'Les trois règles sont vraies&nbsp;: ce mot est un mot du code. Changer une donnée recalcule les trois bits de redondance, pour que chaque cercle contienne un nombre pair de cases foncées.'; }
@@ -559,6 +559,11 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
     val.innerHTML = msg;
     document.getElementById('vn-c').className = mode === 'c' ? 'on' : ''; document.getElementById('vn-p').className = mode === 'p' ? 'on' : '';
   }
+  document.getElementById('vn-mots').addEventListener('click', function (ev) {
+    var t = ev.target; while (t && t !== this && !(t.getAttribute && t.getAttribute('data-q'))) { t = t.parentNode; }
+    if (!t || t === this) { return; }
+    e[+t.getAttribute('data-q') - 1] ^= 1; mode = 'p'; dessiner();
+  });
   svg.addEventListener('click', function (ev) {
     var t = ev.target; while (t && t !== svg && !(t.getAttribute && t.getAttribute('data-p'))) { t = t.parentNode; }
     if (!t || t === svg) { return; }
