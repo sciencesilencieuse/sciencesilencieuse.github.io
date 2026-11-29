@@ -279,6 +279,7 @@ Un sous-groupe $H$ est **distingué** (ou invariant) si $pHp^{-1} = H$ pour tout
 <details class="encadre">
 <summary class="encadre-titre">Les quasi-cristaux</summary>
 <p>En 1982, Dan Shechtman observe dans un alliage d'aluminium et de manganèse une figure de diffraction à symétrie d'ordre $10$. Sa découverte est accueillie avec scepticisme (Linus Pauling la rejette longtemps), puis reconnue&nbsp;: ces <b>quasi-cristaux</b> sont ordonnés mais non périodiques, comme les pavages de Penrose, et ne possèdent donc pas de réseau de translations auquel le théorème s'applique. Shechtman reçoit le prix Nobel de chimie en 2011.</p>
+<div class="schema"><div style="max-width:380px;margin:0.6em auto"><img src="/penrose.svg" alt="Pavage de Penrose par deux sortes de losanges" style="box-shadow:none;background:none;border-radius:0"></div><p class="schema-cap">Un pavage de Penrose&nbsp;: deux losanges, l'un large (orange) et l'autre étroit (bleu), recouvrent le plan sans trou et ne se répètent jamais par translation. Dans un pavage infini, les losanges larges sont $\varphi \approx 1{,}618$ fois plus nombreux que les étroits. Cette portion est invariante par une rotation de $72^\circ$ autour du centre.</p></div>
 </details>
 
 ## Représentations&nbsp;: les symétries agissent sur des états
