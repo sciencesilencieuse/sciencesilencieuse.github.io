@@ -516,15 +516,15 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
     var W = larg(svg), k0 = Math.min(1.05, W / 400), large = W >= 600, H = Math.round(340 * k0), tx = large ? W * 0.44 + (W * 0.56 - 400 * k0) / 2 : (W - 400 * k0) / 2;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     h += '<g transform="translate(' + tx.toFixed(1) + ' 0) scale(' + k0.toFixed(3) + ')">';
-    CEN.forEach(function (c, k) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + R + '" fill="' + COL[k] + '" fill-opacity="0.1" stroke="' + (p[k] ? '#DC2626' : '#2E8B80') + '" stroke-width="' + (p[k] ? 3.2 : 2.4) + '"/>'; });
-    h += '<text x="62" y="40" font-size="15" fill="' + COL[0] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 1</text><text x="338" y="40" text-anchor="end" font-size="15" fill="' + COL[1] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 2</text><text x="200" y="334" text-anchor="middle" font-size="15" fill="' + COL[2] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 3</text>';
+    CEN.forEach(function (c, k) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + R + '" fill="' + COL[k] + '" fill-opacity="0.1" stroke="' + (p[k] ? '#DC2626' : '#2E8B80') + '" stroke-width="' + (p[k] ? 2 : 1.5) + '"/>'; });
+    h += '<text x="74" y="58" text-anchor="end" font-size="13" fill="' + COL[0] + '" font-family="Georgia,serif" font-style="italic">règle 1</text><text x="326" y="58" font-size="13" fill="' + COL[1] + '" font-family="Georgia,serif" font-style="italic">règle 2</text><text x="200" y="324" text-anchor="middle" font-size="13" fill="' + COL[2] + '" font-family="Georgia,serif" font-style="italic">règle 3</text>';
     h += '<defs><filter id="vn-om" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0F172A" flood-opacity="0.28"/></filter></defs>';
     for (pos = 1; pos <= 7; pos++) {
       var c = REG[pos], donnee = [3, 5, 6, 7].indexOf(pos) >= 0, v = y[pos - 1];
       h += '<g data-p="' + pos + '" style="cursor:pointer"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="24" fill="#fff" fill-opacity="0.01"/>';
-      if (syn === pos) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="27" fill="none" stroke="#970E53" stroke-width="2.2" stroke-dasharray="5 3.5"/>'; }
-      h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="17" fill="' + (v ? '#0F2A44' : '#FFFFFF') + '" stroke="' + (donnee ? '#2F6DB5' : '#D98E1F') + '" stroke-width="3" filter="url(#vn-om)"/>';
-      if (e[pos - 1]) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="22.5" fill="none" stroke="#DC2626" stroke-width="2.6"/>'; }
+      if (syn === pos) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="27" fill="none" stroke="#970E53" stroke-width="1.6" stroke-dasharray="5 3.5"/>'; }
+      h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="17" fill="' + (v ? '#0F2A44' : '#FFFFFF') + '" stroke="' + (donnee ? '#2F6DB5' : '#D98E1F') + '" stroke-width="2" filter="url(#vn-om)"/>';
+      if (e[pos - 1]) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="22.5" fill="none" stroke="#DC2626" stroke-width="1.8"/>'; }
       h += '<text x="' + c[0] + '" y="' + (c[1] + 5.4) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="' + (v ? '#FFFFFF' : '#475569') + '" font-family="system-ui,Arial,Helvetica,sans-serif" pointer-events="none">' + pos + '</text></g>';
     }
     h += '</g>';
@@ -533,8 +533,8 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
       for (j = 0; j < 3; j++) {
         var cov = [], nb2 = 0;
         for (pos = 1; pos <= 7; pos++) { if (pos & (1 << j)) { cov.push(pos); nb2 += y[pos - 1]; } }
-        h += '<circle cx="' + (lx + 8) + '" cy="' + (yy - 5) + '" r="8" fill="' + COL[j] + '" fill-opacity="0.25" stroke="' + (p[j] ? '#DC2626' : '#006C65') + '" stroke-width="2.4"/>';
-        h += '<text x="' + (lx + 24) + '" y="' + yy + '" font-size="14" font-weight="bold" fill="' + COL[j] + '" font-family="Georgia,serif" font-style="italic">règle ' + (j + 1) + '</text>';
+        h += '<circle cx="' + (lx + 8) + '" cy="' + (yy - 5) + '" r="8" fill="' + COL[j] + '" fill-opacity="0.25" stroke="' + (p[j] ? '#DC2626' : '#006C65') + '" stroke-width="1.6"/>';
+        h += '<text x="' + (lx + 24) + '" y="' + yy + '" font-size="14" fill="' + COL[j] + '" font-family="Georgia,serif" font-style="italic">règle ' + (j + 1) + '</text>';
         h += '<text x="' + (lx + 24) + '" y="' + (yy + 19) + '" font-size="12.5" fill="#475569">positions ' + cov.join(', ') + '</text>';
         h += '<text x="' + (lx + 24) + '" y="' + (yy + 37) + '" font-size="12.5" fill="' + (p[j] ? '#DC2626' : '#006C65') + '" font-weight="bold">' + nb2 + ' case' + (nb2 > 1 ? 's' : '') + ' foncée' + (nb2 > 1 ? 's' : '') + ' : ' + (p[j] ? 'impair, règle fausse' : 'pair, règle vraie') + '</text>';
         yy += 78;
