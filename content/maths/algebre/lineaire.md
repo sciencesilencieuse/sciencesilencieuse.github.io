@@ -862,16 +862,15 @@ Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifi
 <div class="ctl-grid2">
 <p class="fig-ctl"><label for="pd-s">Coefficient $s$ de $\vec{u}$&nbsp;: <span id="pd-sv" class="badge"></span></label><input type="range" id="pd-s" min="-1" max="1" step="0.1" value="0.6"></p>
 <p class="fig-ctl"><label for="pd-t">Coefficient $t$ de $\vec{v}$&nbsp;: <span id="pd-tv" class="badge"></span></label><input type="range" id="pd-t" min="-1" max="1" step="0.1" value="0.5"></p>
-<p class="fig-ctl"><label for="pd-a">Point de vue&nbsp;: <span id="pd-av" class="badge"></span></label><input type="range" id="pd-a" min="-180" max="180" step="5" value="-35"></p>
 </div>
-<svg id="pd-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="Un plan de l'espace engendré par deux vecteurs, et le vecteur normal qui lui est orthogonal"></svg>
+<svg id="pd-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="Un plan de l'espace engendré par deux vecteurs, et le vecteur normal qui lui est orthogonal ; on le fait tourner à la souris ou au doigt" style="touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none"></svg>
 <p class="fig-val" id="pd-val"></p>
-<p class="fig-val note">Les colonnes de $G$ ($\vec{u}$ en bleu, $\vec{v}$ en orange) <b>engendrent</b> le plan&nbsp;: tout point est $s\vec{u} + t\vec{v}$. La ligne de $H$ ($\vec{n}$ en vert) <b>définit</b> le plan par l'équation $\vec{n}\cdot x = 0$&nbsp;: c'est le vecteur orthogonal au plan. Ici $\vec{n} = \vec{u} \times \vec{v}$.</p>
+<p class="fig-val note">On fait tourner la figure en la faisant glisser à la souris ou au doigt (un double clic rétablit la vue de départ). Les colonnes de $G$ ($\vec{u}$ en bleu, $\vec{v}$ en orange) <b>engendrent</b> le plan&nbsp;: tout point est $s\vec{u} + t\vec{v}$. La ligne de $H$ ($\vec{n}$ en vert) <b>définit</b> le plan par l'équation $\vec{n}\cdot x = 0$&nbsp;: c'est le vecteur orthogonal au plan. Ici $\vec{n} = \vec{u} \times \vec{v}$.</p>
 </div>
 <script>
 (function () {
   var PL = [[[1, 0, 1], [0, 1, 2]], [[1, 1, 0], [0, 0, 1]], [[1, 0, 0], [0, 1, 0]]];
-  var sp = document.getElementById('pd-p'), ss = document.getElementById('pd-s'), st = document.getElementById('pd-t'), sa = document.getElementById('pd-a'), svg = document.getElementById('pd-svg'), val = document.getElementById('pd-val');
+  var sp = document.getElementById('pd-p'), ss = document.getElementById('pd-s'), st = document.getElementById('pd-t'), az = -35, tilt = -62, svg = document.getElementById('pd-svg'), val = document.getElementById('pd-val');
   function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
   function mul(A, B) { var C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i, j, k; for (i = 0; i < 3; i++) { for (j = 0; j < 3; j++) { for (k = 0; k < 3; k++) { C[i][j] += A[i][k] * B[k][j]; } } } return C; }
   function rx(d) { var t = d * Math.PI / 180, c = Math.cos(t), s_ = Math.sin(t); return [[1, 0, 0], [0, c, -s_], [0, s_, c]]; }
@@ -879,9 +878,9 @@ Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifi
   function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
   function nb(x) { return String(Math.round(x * 100) / 100).replace('.', ',').replace('-', '−'); }
   function maj() {
-    var u = PL[+sp.value][0], v = PL[+sp.value][1], n = cross(u, v), s = +ss.value, t = +st.value, W = larg(svg), H = Math.round(Math.max(280, Math.min(420, W * 0.62))), k = H * 0.15, cx = W / 2, cy = H * 0.52, V = mul(rx(-62), rz(+sa.value));
+    var u = PL[+sp.value][0], v = PL[+sp.value][1], n = cross(u, v), s = +ss.value, t = +st.value, W = larg(svg), H = Math.round(Math.max(280, Math.min(420, W * 0.62))), k = H * 0.15, cx = W / 2, cy = H * 0.52, V = mul(rx(tilt), rz(az));
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    document.getElementById('pd-sv').textContent = nb(s); document.getElementById('pd-tv').textContent = nb(t); document.getElementById('pd-av').textContent = sa.value + '°';
+    document.getElementById('pd-sv').textContent = nb(s); document.getElementById('pd-tv').textContent = nb(t);
     function P(p) { var r = [0, 1, 2].map(function (i) { return V[i][0] * p[0] + V[i][1] * p[1] + V[i][2] * p[2]; }); return [cx + k * r[0], cy - k * r[1]]; }
     function f(a) { return a[0].toFixed(1) + ',' + a[1].toFixed(1); }
     function comb(a, x, b, y) { return [a[0] * x + b[0] * y, a[1] * x + b[1] * y, a[2] * x + b[2] * y]; }
@@ -907,8 +906,17 @@ Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifi
     val.innerHTML = '$G = \\begin{pmatrix} ' + [0, 1, 2].map(function (i) { return u[i] + ' & ' + v[i]; }).join(' \\\\ ') + ' \\end{pmatrix}, \\qquad H = \\begin{pmatrix} ' + n.join(' & ') + ' \\end{pmatrix}, \\qquad HG = 0.$<br>Le point $x = s\\vec{u} + t\\vec{v} = (' + x.map(nb).join(' ; ') + ')$ vérifie $\\vec{n} \\cdot x = ' + nb(dot) + '$ (équation du plan&nbsp;: $' + n.map(function (c, i) { return c ? (c < 0 ? '-' : '+') + (Math.abs(c) === 1 ? '' : Math.abs(c)) + ['x', 'y', 'z'][i] : ''; }).join('').replace(/^\+/, '') + ' = 0$).';
     if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([val]).catch(function () {}); }
   }
-  [sp, ss, st, sa].forEach(function (e) { e.addEventListener('input', maj); e.addEventListener('change', maj); });
+  [sp, ss, st].forEach(function (e) { e.addEventListener('input', maj); e.addEventListener('change', maj); });
   (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; maj(); } }); })(window.innerWidth);
+  var drag = null;
+  svg.addEventListener('pointerdown', function (ev) { drag = { x: ev.clientX, y: ev.clientY, az: az, tilt: tilt }; svg.style.cursor = 'grabbing'; try { svg.setPointerCapture(ev.pointerId); } catch (err) {} });
+  svg.addEventListener('pointermove', function (ev) {
+    if (!drag) { return; }
+    az = drag.az + (ev.clientX - drag.x) * 0.5; tilt = Math.max(-90, Math.min(-5, drag.tilt + (ev.clientY - drag.y) * 0.4)); maj();
+  });
+  function fin() { drag = null; svg.style.cursor = 'grab'; }
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  svg.addEventListener('dblclick', function () { az = -35; tilt = -62; maj(); });
   maj();
 })();
 </script>
