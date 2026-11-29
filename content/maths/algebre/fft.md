@@ -62,6 +62,180 @@ csscommun = ["maths.css", "maths-matrices.css"]
     opacity: 0.9;
     letter-spacing: 0.04em;
 }
+.cc-row
+{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    justify-content: center;
+    margin: 0.2em 0 0.5em;
+}
+.cc
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.2em;
+    height: 2.2em;
+    border-radius: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+}
+@media (max-width: 520px)
+{
+    .cc
+    {
+        min-width: 0;
+        width: 1.9em;
+        height: 1.9em;
+        font-size: 0.85em;
+    }
+    .cc-row
+    {
+        gap: 0.25em;
+    }
+}
+.cc.p
+{
+    background: #DCE8F4;
+    color: #004D80;
+    border: 1px solid #9DB8D3;
+}
+.cc.i
+{
+    background: #FBE9CB;
+    color: #8A5208;
+    border: 1px solid #E3C48F;
+}
+.pi-wrap
+{
+    max-width: 40rem;
+    margin: 0 auto;
+}
+.pi-deux
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6em 2.2em;
+}
+.pi-fl
+{
+    color: #64748B;
+    margin: 0.3em 0;
+}
+.pi-res
+{
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.3em 0.8em;
+}
+.arbre
+{
+    display: grid;
+    gap: 6px;
+    max-width: 40rem;
+    margin: 0 auto;
+}
+.arbre-niv
+{
+    display: grid;
+    grid-template-columns: 4.2em 1fr 8.5em;
+    gap: 8px;
+    align-items: center;
+}
+.arbre-l, .arbre-r
+{
+    font-size: 0.82em;
+    color: #64748B;
+    text-align: left;
+}
+.arbre-b
+{
+    display: flex;
+    gap: 4px;
+}
+.arbre-c
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.2em;
+    border-radius: 7px;
+    border: 1px solid #9DB8D3;
+    color: #004D80;
+    font-weight: bold;
+}
+@media (max-width: 480px)
+{
+    .arbre-niv
+    {
+        grid-template-columns: 1fr;
+    }
+    .arbre-l, .arbre-r
+    {
+        text-align: center;
+    }
+}
+.circuit
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em 0.5em;
+}
+.ci-b
+{
+    background: #EEF4FA;
+    border: 2px solid #004D80;
+    border-radius: 10px;
+    padding: 0.4em 0.7em;
+    max-width: 9em;
+    color: #004D80;
+    font-weight: bold;
+    font-size: 0.92em;
+}
+.ci-f
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #64748B;
+    line-height: 1.15;
+}
+.ci-f span
+{
+    font-size: 1.6em;
+}
+.ci-f small
+{
+    font-size: 0.78em;
+    text-align: center;
+}
+.n4
+{
+    margin: 0.5em auto;
+}
+.gr-tbl td, .gr-tbl th, .ht-tbl td, .ht-tbl th
+{
+    padding: 0.3em 0.8em;
+}
+.gr-chips
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    justify-content: center;
+}
+.gr-chip
+{
+    border: 1.5px solid;
+    border-radius: 999px;
+    padding: 0.1em 0.7em;
+    cursor: pointer;
+}
 </style>
 
 # Multiplication de polynômes et FFT
@@ -70,86 +244,6 @@ Comment multiplier efficacement deux polynômes&nbsp;? La question paraît élé
 
 {{< youtube-plus id="wAfE1aXbq1I" ratio="16x9" width="800px" rounded=true shadow=true >}}
 
-## Multiplier comme à l'école
-
-Pour multiplier $123$ par $456$, chaque chiffre du premier multiplie chaque chiffre du second&nbsp;: $3 \times 3 = 9$ produits. L'algorithme appris à l'école est, sans le dire, une multiplication de polynômes. Écrivons $123 = 3 + 2 \times 10 + 1 \times 10^2$ et $456 = 6 + 5 \times 10 + 4 \times 10^2$, c'est-à-dire $A(10)$ et $B(10)$ avec $A(x) = 3 + 2x + x^2$ et $B(x) = 6 + 5x + 4x^2$. Le produit des polynômes est
-
-<p style="text-align:center">$A(x)B(x) = 18 + 27x + 28x^2 + 13x^3 + 4x^4,$</p>
-
-et sa valeur en $10$ est $18 + 270 + 2800 + 13\\,000 + 40\\,000 = 56\\,088$, le produit cherché. Les retenues de l'école ne sont que la façon d'évaluer le polynôme en $10$.
-
-<div class="bloc bloc-def">
-<div class="bloc-titre">Produit de polynômes et convolution</div>
-
-Soit $A(x) = \sum\_{j=0}^{n-1} a\_j x^j$ et $B(x) = \sum\_{k=0}^{n-1} b\_k x^k$. Le produit $A(x)B(x) = \sum\_{m=0}^{2n-2} c\_m x^m$ a pour coefficients
-
-<p style="text-align:center">$c_m = \sum_{j + k = m} a_j b_k.$</p>
-
-La suite $(c\_m)$ est la **convolution** des suites $(a\_j)$ et $(b\_k)$, notée $a \* b$.
-
-</div>
-
-Chaque coefficient de $A$ rencontre chaque coefficient de $B$ une fois&nbsp;: il faut $n^2$ multiplications. Pour deux polynômes de $1\\,000$ coefficients, un million&nbsp;; pour deux nombres de un million de chiffres, mille milliards. La méthode des polynômes va permettre de descendre à environ $n \log n$.
-
-## Deux façons de décrire un polynôme
-
-Un polynôme de degré inférieur à $N$ est donné par ses $N$ coefficients. Il l'est aussi par ses **valeurs** en $N$ points distincts $x\_0, \dots, x\_{N-1}$.
-
-<div class="bloc bloc-theo">
-<div class="bloc-titre">Un polynôme est déterminé par ses valeurs</div>
-
-Soit $x\_0, \dots, x\_{N-1}$ des nombres complexes distincts. L'application qui à $(a\_0, \dots, a\_{N-1})$ associe les valeurs $\big(A(x\_0), \dots, A(x\_{N-1})\big)$ est bijective, de matrice la matrice de Vandermonde $V = (x\_j^{\\,k})\_{j,k}$, de déterminant $\prod\_{j < k}(x\_k - x\_j) \neq 0$.
-
-</div>
-
-C'est un résultat d'algèbre linéaire&nbsp;: une matrice carrée inversible envoie une base sur une base, et on peut passer d'une description à l'autre. Dans la représentation par valeurs, le produit devient trivial&nbsp;: $(AB)(x\_j) = A(x\_j)\\,B(x\_j)$, soit **une seule multiplication par point**. Pour représenter $AB$, de degré au plus $2n - 2$, il faut $N \geq 2n - 1$ points. D'où l'idée&nbsp;:
-
-1. **évaluer** $A$ et $B$ en $N$ points&nbsp;;
-2. **multiplier** les valeurs deux à deux ($N$ produits)&nbsp;;
-3. **interpoler** pour retrouver les coefficients de $AB$.
-
-Le piège est le coût des étapes 1 et 3. Évaluer un polynôme en un point coûte $N$ opérations (méthode de Horner), donc en $N$ points $N^2$, ce qui ne gagne rien. L'astuce consiste à choisir des points très particuliers.
-
-## Les racines de l'unité
-
-Prenons pour points les $N$ racines $N$-ièmes de l'unité $1, \omega, \omega^2, \dots, \omega^{N-1}$, avec $\omega = \mathrm{e}^{2\mathrm{i}\pi/N}$ (voir la page [Nombres complexes](../../arithmetique/complexes/#racines-de-lunité)).
-
-<div class="bloc bloc-def">
-<div class="bloc-titre">Transformée de Fourier discrète</div>
-
-La **transformée de Fourier discrète** (TFD) du vecteur $a = (a\_0, \dots, a\_{N-1})$ est le vecteur $\hat{a}$ de coordonnées
-
-<p style="text-align:center">$\hat{a}_k = A(\omega^k) = \sum_{j=0}^{N-1} a_j\,\omega^{jk}, \qquad \hat{a} = F_N\,a, \quad F_N = (\omega^{jk})_{0 \leq j, k \leq N-1}.$</p>
-
-</div>
-
-La matrice $F\_N$ est une matrice de Vandermonde dont les points sont les racines de l'unité. Elle a une propriété remarquable&nbsp;: son inverse s'écrit presque comme elle-même.
-
-<div class="bloc bloc-theo">
-<div class="bloc-titre">Inversion de la TFD</div>
-
-$F\_N^{-1} = \dfrac{1}{N}\\,\overline{F\_N}$, c'est-à-dire $a\_j = \dfrac{1}{N} \sum\_{k=0}^{N-1} \hat{a}\_k\\,\omega^{-jk}$. La matrice $F\_N / \sqrt{N}$ est **unitaire**.
-
-</div>
-
-<div class="bloc bloc-preuve">
-<div class="bloc-titre">Démonstration</div>
-
-Le coefficient $(j, l)$ du produit $\overline{F\_N} F\_N$ est $\sum\_{k} \omega^{-jk}\omega^{kl} = \sum\_{k=0}^{N-1} \left(\omega^{l - j}\right)^k$. Si $l = j$, c'est $N$. Sinon, $q = \omega^{l-j} \neq 1$ vérifie $q^N = 1$, et la somme géométrique vaut $\frac{q^N - 1}{q - 1} = 0$. Donc $\overline{F\_N} F\_N = N\\,I$. $\square$
-
-</div>
-
-Interpoler (étape 3) est donc aussi simple qu'évaluer&nbsp;: on applique la même transformation, avec $\overline{\omega}$ à la place de $\omega$, puis on divise par $N$. Dans la figure suivante, on multiplie deux polynômes de degré au plus $3$ en passant par les $8$ racines huitièmes de l'unité, et l'on compare avec le produit direct.
-
-<div class="fig" style="max-width:42rem">
-<div class="fig-titre">Multiplier par évaluation aux racines huitièmes de l'unité</div>
-<p class="fig-ctl">Coefficients de $A$ ($a_0$, $a_1$, $a_2$, $a_3$)&nbsp;:<br><span class="coef"><input type="number" id="fa-a0" value="3" step="1" aria-label="a0"></span><span class="coef"><input type="number" id="fa-a1" value="2" step="1" aria-label="a1"></span><span class="coef"><input type="number" id="fa-a2" value="1" step="1" aria-label="a2"></span><span class="coef"><input type="number" id="fa-a3" value="0" step="1" aria-label="a3"></span></p>
-<p class="fig-ctl">Coefficients de $B$ ($b_0$, $b_1$, $b_2$, $b_3$)&nbsp;:<br><span class="coef"><input type="number" id="fa-b0" value="6" step="1" aria-label="b0"></span><span class="coef"><input type="number" id="fa-b1" value="5" step="1" aria-label="b1"></span><span class="coef"><input type="number" id="fa-b2" value="4" step="1" aria-label="b2"></span><span class="coef"><input type="number" id="fa-b3" value="0" step="1" aria-label="b3"></span></p>
-<div class="duo"><svg id="fa-svg" viewBox="0 0 240 200" role="img" aria-label="Les huit racines huitièmes de l'unité sur le cercle unité"></svg>
-<div style="overflow-x:auto"><table class="tbl fa-tbl" id="fa-tbl"></table></div></div>
-<p class="fig-val" id="fa-val"></p>
-<p class="fig-val note">Cliquer sur une ligne du tableau pour repérer le point correspondant sur le cercle.</p>
-</div>
 <script>
 window.FFTJS = (function () {
   var plans = {};
@@ -187,77 +281,256 @@ window.FFTJS = (function () {
   function largeur(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
   return { larg: largeur, fft: fft, naif: naif, rapide: rapide, rev: inverseBits, nb: nb, cx: cx };
 })();
+</script>
+
+<details class="encadre">
+<summary class="encadre-titre">Une découverte faite deux fois (et oubliée une fois)</summary>
+<p>La transformée de Fourier rapide est publiée en 1965 par James Cooley (IBM) et John Tukey (Princeton). Elle fait passer le calcul d'une transformée sur $N$ points de $N^2$ opérations à environ $N\log_2 N$&nbsp;: pour un million de points, $10^{12}$ opérations deviennent $2 \times 10^7$, soit $50\,000$ fois moins. Richard Garwin, conseiller scientifique du président Kennedy, y voit un moyen de traiter plus vite des signaux sismiques pour détecter des essais nucléaires, et presse Cooley de la programmer.</p>
+<p>Le principe est pourtant plus ancien. Gauss l'avait trouvé vers 1805 pour calculer l'orbite d'astéroïdes à partir d'observations (c'est le même Gauss que celui de Cérès), mais son calcul est resté dans ses papiers, en latin, et n'a été publié qu'après sa mort.</p>
+</details>
+
+## Multiplier, c'est additionner des diagonales
+
+<p>Pour multiplier $123$ par $456$, on écrit tous les produits d'un chiffre du premier par un chiffre du second, puis on additionne le long des diagonales. Les chiffres de $123$ et de $456$, lus de droite à gauche, sont les coefficients des polynômes $A(x) = 3 + 2x + x^2$ et $B(x) = 6 + 5x + 4x^2$&nbsp;: un nombre écrit en base $10$ est un polynôme évalué en $x = 10$. Dans la figure, les cases d'une même diagonale ont la même couleur.</p>
+
+<div class="fig">
+<div class="fig-titre">Multiplier, c'est additionner des diagonales</div>
+<p class="fig-ctl">Coefficients de $A$ ($a_0$, $a_1$, $a_2$, $a_3$)&nbsp;:<br><span class="coef"><input type="number" id="gr-a0" value="3" step="1" aria-label="a0"></span><span class="coef"><input type="number" id="gr-a1" value="2" step="1" aria-label="a1"></span><span class="coef"><input type="number" id="gr-a2" value="1" step="1" aria-label="a2"></span><span class="coef"><input type="number" id="gr-a3" value="0" step="1" aria-label="a3"></span></p>
+<p class="fig-ctl">Coefficients de $B$ ($b_0$, $b_1$, $b_2$, $b_3$)&nbsp;:<br><span class="coef"><input type="number" id="gr-b0" value="6" step="1" aria-label="b0"></span><span class="coef"><input type="number" id="gr-b1" value="5" step="1" aria-label="b1"></span><span class="coef"><input type="number" id="gr-b2" value="4" step="1" aria-label="b2"></span><span class="coef"><input type="number" id="gr-b3" value="0" step="1" aria-label="b3"></span></p>
+<div style="overflow-x:auto"><table class="tbl gr-tbl" id="gr-tbl"></table></div>
+<p class="fig-val" id="gr-val"></p>
+<p class="fig-val note">Chaque case contient le produit $a_j b_k$. Les cases d'une même couleur sont sur une même diagonale ($j + k$ constant)&nbsp;: leur somme est le coefficient $c_m$ du produit. Cliquer sur une diagonale pour la mettre en évidence.</p>
+</div>
+<script>
 (function () {
-  var F = window.FFTJS, N = 8, svg = document.getElementById('fa-svg'), tbl = document.getElementById('fa-tbl'), val = document.getElementById('fa-val'), sel = 1, ids = ['a0', 'a1', 'a2', 'a3', 'b0', 'b1', 'b2', 'b3'], el = {}, NS = 'http://www.w3.org/2000/svg';
-  ids.forEach(function (k) { el[k] = document.getElementById('fa-' + k); });
+  var ids = ['a0', 'a1', 'a2', 'a3', 'b0', 'b1', 'b2', 'b3'], el = {}, tbl = document.getElementById('gr-tbl'), val = document.getElementById('gr-val'), sel = -1;
+  var COL = ['#DCE8F4', '#FBE9CB', '#F6DCE8', '#DDEFE5', '#E7E0F4', '#F3E6D0', '#E2E8F0'], FORT = ['#004D80', '#C2770B', '#970E53', '#006C65', '#6B4FA0', '#8A5208', '#475569'];
+  ids.forEach(function (k) { el[k] = document.getElementById('gr-' + k); });
   function lire(p) { var r = [], i, v; for (i = 0; i < 4; i++) { v = parseFloat(el[p + i].value); r.push(isFinite(v) ? v : 0); } return r; }
-  function poly(c) { var s = '', i, ent = c.every(function (x) { return Math.abs(x - Math.round(x)) < 1e-9; }); for (i = 0; i < c.length; i++) { s += (i ? (ent ? ', ' : ' ; ') : '') + F.nb(c[i], 2).replace(/,00$/, '').replace(/(,\d)0$/, '$1').replace('-', '−'); } return '(' + s + ')'; }
-  function horner(c, x) { var r = 0, i; for (i = c.length - 1; i >= 0; i--) { r = r * x + c[i]; } return r; }
-  function cercle() {
-    var h = '<circle cx="120" cy="100" r="72" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/><line x1="30" y1="100" x2="210" y2="100" stroke="#E2E8F0"/><line x1="120" y1="18" x2="120" y2="182" stroke="#E2E8F0"/>', k;
-    for (k = 0; k < N; k++) {
-      var t = 2 * Math.PI * k / N, x = 120 + 72 * Math.cos(t), y = 100 - 72 * Math.sin(t), on = k === sel;
-      if (on) { h += '<line x1="120" y1="100" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#C2770B" stroke-width="1.6"/>'; }
-      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (on ? 7 : 5) + '" fill="' + (on ? '#C2770B' : '#004D80') + '"/>';
-      h += '<text x="' + (120 + 90 * Math.cos(t)).toFixed(1) + '" y="' + (100 - 90 * Math.sin(t) + 4).toFixed(1) + '" text-anchor="middle" font-size="12" fill="' + (on ? '#C2770B' : '#334155') + '" font-weight="' + (on ? 'bold' : 'normal') + '">' + k + '</text>';
-    }
-    svg.innerHTML = h;
-  }
+  function nb(x) { return String(Math.round(x * 100) / 100).replace('.', ',').replace('-', '−'); }
   function maj() {
-    var a = lire('a'), b = lire('b'), ar = new Float64Array(N), ai = new Float64Array(N), br = new Float64Array(N), bi = new Float64Array(N), i, k;
-    ar.set(a); br.set(b); F.fft(ar, ai, false); F.fft(br, bi, false);
-    var pr = new Float64Array(N), pi = new Float64Array(N);
-    for (k = 0; k < N; k++) { pr[k] = ar[k] * br[k] - ai[k] * bi[k]; pi[k] = ar[k] * bi[k] + ai[k] * br[k]; }
-    var cr = Float64Array.from(pr), ci = Float64Array.from(pi); F.fft(cr, ci, true);
-    var d = F.naif(a, b), ecart = 0;
-    for (k = 0; k < N; k++) { ecart = Math.max(ecart, Math.abs(cr[k] - (k < d.length ? d[k] : 0)), Math.abs(ci[k])); }
-    var h = '<tr><th><i>k</i></th><th><i>A</i>(ω<sup><i>k</i></sup>)</th><th><i>B</i>(ω<sup><i>k</i></sup>)</th><th><i>A</i>(ω<sup><i>k</i></sup>)·<i>B</i>(ω<sup><i>k</i></sup>)</th></tr>';
-    for (k = 0; k < N; k++) { h += '<tr data-k="' + k + '"' + (k === sel ? ' class="sel"' : '') + '><td>' + k + '</td><td>' + F.cx(ar[k], ai[k]) + '</td><td>' + F.cx(br[k], bi[k]) + '</td><td>' + F.cx(pr[k], pi[k]) + '</td></tr>'; }
+    var a = lire('a'), b = lire('b'), c = [0, 0, 0, 0, 0, 0, 0], j, k, h = '<tr><th><i>a</i><sub>j</sub> \\ <i>b</i><sub>k</sub></th>';
+    for (k = 0; k < 4; k++) { h += '<th>' + nb(b[k]) + '</th>'; }
+    h += '</tr>';
+    for (j = 0; j < 4; j++) {
+      h += '<tr><th>' + nb(a[j]) + '</th>';
+      for (k = 0; k < 4; k++) { var m = j + k, p = a[j] * b[k]; c[m] += p; h += '<td style="background:' + (sel < 0 || sel === m ? COL[m] : '#F8FAFC') + ';color:' + (sel < 0 || sel === m ? FORT[m] : '#94A3B8') + ';cursor:pointer" data-m="' + m + '">' + nb(p) + '</td>'; }
+      h += '</tr>';
+    }
     tbl.innerHTML = h;
-    var res = Array.prototype.slice.call(cr, 0, d.length).map(function (x) { return Math.abs(x) < 5e-10 ? 0 : x; });
-    var ex = '<b>Transformée inverse</b> (divisée par $8$)&nbsp;: $C = ' + poly(res) + '$ sur la base $1, x, x^2, \\dots$<br><b>Produit direct</b> (convolution)&nbsp;: $' + poly(Array.prototype.slice.call(d)) + '$<br>Écart maximal&nbsp;: ' + (ecart < 1e-9 ? 'inférieur à $10^{-9}$' : ecart.toExponential(1).replace('.', ',')) + '. ';
-    var A10 = horner(a, 10), B10 = horner(b, 10), C10 = horner(Array.prototype.slice.call(d), 10);
-    ex += '<br>En $x = 10$&nbsp;: $A(10) \\times B(10) = ' + F.nb(A10, 0) + ' \\times ' + F.nb(B10, 0) + ' = ' + F.nb(A10 * B10, 0) + '$, et $C(10) = ' + F.nb(C10, 0) + '$ (valable pour des coefficients entiers).';
-    val.innerHTML = ex;
+    var s = '<div class="gr-chips">';
+    for (k = 0; k < 7; k++) { s += '<span class="gr-chip" data-m="' + k + '" style="background:' + COL[k] + ';color:' + FORT[k] + ';border-color:' + FORT[k] + (sel === k ? ';box-shadow:0 0 0 3px ' + FORT[k] : '') + '"><i>c</i><sub>' + k + '</sub> = ' + nb(c[k]) + '</span>'; }
+    s += '</div>';
+    var A10 = a[0] + 10 * a[1] + 100 * a[2] + 1000 * a[3], B10 = b[0] + 10 * b[1] + 100 * b[2] + 1000 * b[3], C10 = c.reduce(function (t, v, i) { return t + v * Math.pow(10, i); }, 0);
+    s += '<div style="margin-top:0.5em">Le produit est $A(x)B(x) = ' + c.map(function (v, i) { return v ? nb(v) + (i ? 'x' + (i > 1 ? '^' + i : '') : '') : null; }).filter(function (t) { return t; }).join(' + ').replace(/\+ −/g, '- ') + '$. En $x = 10$&nbsp;: $A(10) \\times B(10) = ' + nb(A10) + ' \\times ' + nb(B10) + ' = ' + nb(C10) + '$ (les retenues de l\'école servent à écrire $C(10)$ en chiffres).</div>';
+    val.innerHTML = s;
     if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([val]).catch(function () {}); }
-    cercle();
   }
-  function choisir(k) { sel = k; var rows = tbl.querySelectorAll('tr[data-k]'), i; for (i = 0; i < rows.length; i++) { rows[i].className = (+rows[i].getAttribute('data-k') === sel) ? 'sel' : ''; } cercle(); }
-  tbl.addEventListener('click', function (e) { var t = e.target; while (t && t !== tbl && !(t.getAttribute && t.getAttribute('data-k') !== null)) { t = t.parentNode; } if (t && t !== tbl) { choisir(+t.getAttribute('data-k')); } });
+  function choisir(e) { var t = e.target; while (t && t !== document && !(t.getAttribute && t.getAttribute('data-m') !== null)) { t = t.parentNode; } if (t && t.getAttribute) { var m = +t.getAttribute('data-m'); sel = sel === m ? -1 : m; maj(); } }
+  tbl.addEventListener('click', choisir); val.addEventListener('click', choisir);
   ids.forEach(function (k) { el[k].addEventListener('input', maj); });
   maj();
 })();
 </script>
 
-Reste à rendre l'évaluation rapide. Les racines de l'unité ont des symétries très fortes que la FFT exploite.
+<p>La diagonale numéro $m$ rassemble les produits $a_j b_k$ avec $j + k = m$&nbsp;; sa somme est le coefficient de $x^m$ dans le produit. L'algorithme de l'école ajoute ensuite les retenues, c'est-à-dire qu'il écrit en chiffres le nombre $C(10) = 18 + 270 + 2800 + 13\,000 + 40\,000 = 56\,088$.</p>
 
-## Le découpage pair-impair
+<div class="bloc bloc-def">
+<div class="bloc-titre">Produit de polynômes et convolution</div>
+<p>Soit $A(x) = \sum_{j=0}^{n-1} a_j x^j$ et $B(x) = \sum_{k=0}^{n-1} b_k x^k$. Le produit $A(x)B(x) = \sum_{m=0}^{2n-2} c_m x^m$ a pour coefficients</p>
+<p style="text-align:center">$c_m = \sum_{j + k = m} a_j b_k.$</p>
+<p>La suite $(c_m)$ est la <b>convolution</b> des suites $(a_j)$ et $(b_k)$, notée $a * b$.</p>
+</div>
 
-Séparons les coefficients d'indice pair et impair&nbsp;: $A(x) = A\_p(x^2) + x\\,A\_i(x^2)$, où $A\_p(y) = a\_0 + a\_2 y + a\_4 y^2 + \dots$ et $A\_i(y) = a\_1 + a\_3 y + a\_5 y^2 + \dots$ sont de degré moitié moindre. Prenons $N$ pair et évaluons en $x = \omega^k$. Alors $x^2 = \omega^{2k}$ est une racine $N/2$-ième de l'unité, et les points $\omega^k$ et $\omega^{k + N/2} = -\omega^k$ ont le **même carré**. Pour $k < N/2$,
+<p>Le tableau compte $n \times n$ cases, donc $n^2$ multiplications&nbsp;: un million pour deux polynômes de $1\,000$ coefficients, mille milliards pour deux nombres de un million de chiffres. Peut-on faire beaucoup mieux&nbsp;?</p>
 
-<p style="text-align:center">$A(\omega^k) = A_p(\omega^{2k}) + \omega^k A_i(\omega^{2k}), \qquad A(\omega^{k + N/2}) = A_p(\omega^{2k}) - \omega^k A_i(\omega^{2k}).$</p>
+## Deux manières de décrire un polynôme
 
-Deux évaluations d'un polynôme de degré $N - 1$ se déduisent donc d'**une** évaluation de $A\_p$ et d'**une** de $A\_i$ aux racines $N/2$-ièmes de l'unité, plus une multiplication et une addition (le «&nbsp;papillon&nbsp;»). Or $A\_p$ et $A\_i$ s'évaluent de la même façon, en coupant de nouveau en deux.
+<p>Un polynôme de degré $1$ est une droite, et deux points la déterminent. Un polynôme de degré $2$ est une parabole, et trois points la déterminent. En général, <b>un polynôme de degré inférieur à $N$ est déterminé par ses valeurs en $N$ points distincts</b>. En effet, si deux tels polynômes avaient les mêmes valeurs en ces $N$ points, leur différence, de degré inférieur à $N$, aurait $N$ racines, donc serait nulle. Un polynôme se décrit ainsi de deux façons&nbsp;: par ses $N$ coefficients, ou par ses valeurs en $N$ points, ses «&nbsp;échantillons&nbsp;».</p>
+
+<p>La seconde description rend le produit presque gratuit&nbsp;: <b>la hauteur de $AB$ en un point est le produit des hauteurs de $A$ et de $B$ en ce point</b>. Il suffit de multiplier les échantillons deux à deux, à condition d'en avoir assez pour déterminer le produit, qui a un degré plus grand.</p>
+
+<div class="fig">
+<div class="fig-titre">Multiplier les hauteurs</div>
+<div class="ctl-grid2">
+<p class="fig-ctl"><label for="ht-a0">$a_0$&nbsp;: <span id="ht-a0v" class="badge"></span></label><input type="range" id="ht-a0" min="-2" max="2" step="0.25" value="1"></p>
+<p class="fig-ctl"><label for="ht-a1">$a_1$&nbsp;: <span id="ht-a1v" class="badge"></span></label><input type="range" id="ht-a1" min="-2" max="2" step="0.25" value="1"></p>
+<p class="fig-ctl"><label for="ht-a2">$a_2$&nbsp;: <span id="ht-a2v" class="badge"></span></label><input type="range" id="ht-a2" min="-2" max="2" step="0.25" value="0.5"></p>
+<p class="fig-ctl"><label for="ht-b0">$b_0$&nbsp;: <span id="ht-b0v" class="badge"></span></label><input type="range" id="ht-b0" min="-2" max="2" step="0.25" value="-1"></p>
+<p class="fig-ctl"><label for="ht-b1">$b_1$&nbsp;: <span id="ht-b1v" class="badge"></span></label><input type="range" id="ht-b1" min="-2" max="2" step="0.25" value="0.5"></p>
+<p class="fig-ctl"><label for="ht-b2">$b_2$&nbsp;: <span id="ht-b2v" class="badge"></span></label><input type="range" id="ht-b2" min="-2" max="2" step="0.25" value="1"></p>
+</div>
+<svg id="ht-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="Les courbes de deux polynômes de degré 2 et de leur produit, avec cinq points d'échantillonnage"></svg>
+<div style="overflow-x:auto"><table class="tbl ht-tbl" id="ht-tbl"></table></div>
+<p class="fig-val" id="ht-val"></p>
+<p class="fig-val note"><span style="color:#004D80">●</span> $A$ &nbsp; <span style="color:#C2770B">●</span> $B$ &nbsp; <span style="color:#970E53">●</span> $AB$. En chaque abscisse, la hauteur de $AB$ est le produit des hauteurs de $A$ et de $B$. Le produit est de degré $4$&nbsp;: cinq points suffisent à le déterminer.</p>
+</div>
+<script>
+(function () {
+  var ids = ['a0', 'a1', 'a2', 'b0', 'b1', 'b2'], el = {}, svg = document.getElementById('ht-svg'), tbl = document.getElementById('ht-tbl'), val = document.getElementById('ht-val'), PTS = [-2, -1, 0, 1, 2];
+  ids.forEach(function (k) { el[k] = document.getElementById('ht-' + k); });
+  function larg(e) { var w = e.getBoundingClientRect().width || (e.parentNode && e.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
+  function nb(x, d) { return (Math.round(x * 100) / 100).toFixed(d === undefined ? 2 : d).replace('.', ',').replace('-', '−').replace(/,00$/, '').replace(/(,\d)0$/, '$1'); }
+  function ev(c, x) { return c[0] + c[1] * x + c[2] * x * x; }
+  function maj() {
+    var a = ['a0', 'a1', 'a2'].map(function (k) { return +el[k].value; }), b = ['b0', 'b1', 'b2'].map(function (k) { return +el[k].value; }), W = larg(svg), H = Math.round(Math.max(220, Math.min(340, W * 0.52))), i, j;
+    ids.forEach(function (k) { document.getElementById('ht-' + k + 'v').textContent = nb(+el[k].value); });
+    var c = [0, 0, 0, 0, 0]; for (i = 0; i < 3; i++) { for (j = 0; j < 3; j++) { c[i + j] += a[i] * b[j]; } }
+    var X0 = 36, Y0 = 10, Wp = W - X0 - 14, Hp = H - Y0 - 26, XM = 2.4, YM = 8;
+    function X(x) { return X0 + Wp * (x + XM) / (2 * XM); }
+    function Y(y) { return Y0 + Hp * (1 - (y + YM) / (2 * YM)); }
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var o = '<defs><clipPath id="ht-cl"><rect x="' + X0 + '" y="' + Y0 + '" width="' + Wp + '" height="' + Hp + '"/></clipPath></defs><rect x="' + X0 + '" y="' + Y0 + '" width="' + Wp + '" height="' + Hp + '" rx="8" fill="#FCFDFF" stroke="#D5DFEA"/>';
+    for (i = -2; i <= 2; i++) { o += '<line x1="' + X(i).toFixed(1) + '" y1="' + Y0 + '" x2="' + X(i).toFixed(1) + '" y2="' + (Y0 + Hp) + '" stroke="' + (i === 0 ? '#94A3B8' : '#EEF2F7') + '"/><text x="' + X(i).toFixed(1) + '" y="' + (Y0 + Hp + 15) + '" text-anchor="middle" font-size="11.5" fill="#64748B">' + String(i).replace('-', '−') + '</text>'; }
+    for (i = -8; i <= 8; i += 4) { o += '<line x1="' + X0 + '" y1="' + Y(i).toFixed(1) + '" x2="' + (X0 + Wp) + '" y2="' + Y(i).toFixed(1) + '" stroke="' + (i === 0 ? '#94A3B8' : '#EEF2F7') + '"/><text x="' + (X0 - 5) + '" y="' + (Y(i) + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" fill="#64748B">' + String(i).replace('-', '−') + '</text>'; }
+    function courbe(f, col, w) { var d = '', x; for (x = -XM; x <= XM + 1e-9; x += 0.05) { d += (d ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(f(x)).toFixed(1); } return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" clip-path="url(#ht-cl)" stroke-linejoin="round"/>'; }
+    o += courbe(function (x) { return ev(a, x); }, '#004D80', 2) + courbe(function (x) { return ev(b, x); }, '#C2770B', 2) + courbe(function (x) { return c[0] + c[1] * x + c[2] * x * x + c[3] * x * x * x + c[4] * x * x * x * x; }, '#970E53', 3.2);
+    PTS.forEach(function (x) {
+      o += '<line x1="' + X(x).toFixed(1) + '" y1="' + Y0 + '" x2="' + X(x).toFixed(1) + '" y2="' + (Y0 + Hp) + '" stroke="#64748B" stroke-dasharray="3 4" opacity="0.55"/>';
+      [[ev(a, x), '#004D80', 4], [ev(b, x), '#C2770B', 4], [ev(a, x) * ev(b, x), '#970E53', 5.5]].forEach(function (q) { if (Math.abs(q[0]) <= YM) { o += '<circle cx="' + X(x).toFixed(1) + '" cy="' + Y(q[0]).toFixed(1) + '" r="' + q[2] + '" fill="' + q[1] + '" stroke="#fff" stroke-width="1.6"/>'; } });
+    });
+    svg.innerHTML = o;
+    var t = '<tr><th>$x$</th>' + PTS.map(function (x) { return '<td>' + String(x).replace('-', '−') + '</td>'; }).join('') + '</tr><tr><th style="color:#004D80">$A(x)$</th>' + PTS.map(function (x) { return '<td>' + nb(ev(a, x)) + '</td>'; }).join('') + '</tr><tr><th style="color:#C2770B">$B(x)$</th>' + PTS.map(function (x) { return '<td>' + nb(ev(b, x)) + '</td>'; }).join('') + '</tr><tr><th style="color:#970E53">$A(x) \\times B(x)$</th>' + PTS.map(function (x) { return '<td style="font-weight:bold;color:#970E53">' + nb(ev(a, x) * ev(b, x)) + '</td>'; }).join('') + '</tr>';
+    tbl.innerHTML = t;
+    val.innerHTML = 'Coefficients du produit (par la règle des diagonales)&nbsp;: $AB = ' + c.map(function (v, i) { return nb(v) + (i ? 'x' + (i > 1 ? '^' + i : '') : ''); }).join(' + ').replace(/\+ −/g, '- ') + '$.';
+    if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([tbl, val]).catch(function () {}); }
+  }
+  ids.forEach(function (k) { el[k].addEventListener('input', maj); });
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; maj(); } }); })(window.innerWidth);
+  maj();
+})();
+</script>
+
+<p>D'où un trajet en trois étapes&nbsp;:</p>
+
+<ol>
+<li><b>évaluer</b> $A$ et $B$ en $N$ points, avec $N$ supérieur au degré du produit&nbsp;;</li>
+<li><b>multiplier</b> les valeurs deux à deux ($N$ multiplications)&nbsp;;</li>
+<li><b>interpoler</b>&nbsp;: retrouver les coefficients du produit à partir de ses valeurs.</li>
+</ol>
+
+<p>Le piège est le coût des étapes 1 et 3. Évaluer un polynôme de $N$ coefficients en un point coûte $N$ opérations (c'est la méthode de Horner), donc $N^2$ pour $N$ points&nbsp;: rien n'est gagné. Tout dépend du choix des points.</p>
+
+## Évaluer par paires&nbsp;: $x$ et $-x$
+
+<p>Pour obtenir deux valeurs à la fois, séparons les puissances paires et impaires de $x$. Par exemple, $1 + 2x + 3x^2 + 4x^3 = (1 + 3x^2) + x\,(2 + 4x^2)$. En général,</p>
+
+<p style="text-align:center">$A(x) = A_p(x^2) + x\,A_i(x^2),$</p>
+
+<p>où $A_p(y) = a_0 + a_2 y + a_4 y^2 + \dots$ et $A_i(y) = a_1 + a_3 y + a_5 y^2 + \dots$ sont deux polynômes deux fois plus courts. Remplacer $x$ par $-x$ ne change pas $x^2$ et change le signe du second terme&nbsp;:</p>
+
+<p style="text-align:center">$A(x) = A_p(x^2) + x\,A_i(x^2), \qquad A(-x) = A_p(x^2) - x\,A_i(x^2).$</p>
+
+<p>Les deux valeurs $A(x)$ et $A(-x)$ coûtent donc une évaluation de $A_p$ et une de $A_i$ en un même point $y = x^2$, plus une multiplication et deux additions.</p>
+
+<div class="schema"><div class="pi-wrap"><div class="la-titre">les 8 coefficients de $A$</div><div class="cc-row"><span class="cc p">a₀</span><span class="cc i">a₁</span><span class="cc p">a₂</span><span class="cc i">a₃</span><span class="cc p">a₄</span><span class="cc i">a₅</span><span class="cc p">a₆</span><span class="cc i">a₇</span></div><div class="pi-fl">↙ indices pairs &nbsp;&nbsp;&nbsp;&nbsp; indices impairs ↘</div><div class="pi-deux"><div><div class="la-titre">$A_p$ : 4 coefficients</div><div class="cc-row"><span class="cc p">a₀</span><span class="cc p">a₂</span><span class="cc p">a₄</span><span class="cc p">a₆</span></div></div><div><div class="la-titre">$A_i$ : 4 coefficients</div><div class="cc-row"><span class="cc i">a₁</span><span class="cc i">a₃</span><span class="cc i">a₅</span><span class="cc i">a₇</span></div></div></div><div class="pi-fl">↓ on évalue chacun en $y = x^2$</div><div class="pi-deux"><div class="pi-res">$A(x) = A_p(x^2) + x\,A_i(x^2)$</div><div class="pi-res">$A(-x) = A_p(x^2) - x\,A_i(x^2)$</div></div></div><p class="schema-cap">Un polynôme de 8 coefficients se coupe en deux polynômes de 4 coefficients. Les mêmes deux évaluations $A_p(x^2)$ et $A_i(x^2)$ servent à calculer la valeur de $A$ en $x$ <i>et</i> en $-x$.</p></div>
+
+<p>Si les $N$ points sont choisis par paires $\pm x$, évaluer $A$ en $N$ points revient à évaluer deux polynômes moitié moins longs en $N/2$ points seulement&nbsp;: deux problèmes de taille $N/2$ au lieu d'un de taille $N$. On peut recommencer, à condition que les $N/2$ points $x^2$ forment eux aussi des paires $\pm y$.</p>
+
+<p>Quels ensembles de points ont cette propriété jusqu'au bout&nbsp;? Cherchons-les à rebours. Deux points $\{1, -1\}$&nbsp;: leurs carrés se réduisent à $\{1\}$, on s'arrête. Quatre points $\{\pm a, \pm b\}$&nbsp;: leurs carrés $a^2$ et $b^2$ doivent former une paire, donc $b^2 = -a^2$, soit $b = \mathrm{i}a$&nbsp;; avec $a = 1$, c'est $\{1, \mathrm{i}, -1, -\mathrm{i}\}$. Huit points&nbsp;: leurs carrés doivent être ces quatre-là, donc les huit points sont les racines carrées de $1, \mathrm{i}, -1, -\mathrm{i}$. À chaque étape, on retrouve les <b>racines $N$-ièmes de l'unité</b> $\omega^k$, avec $\omega = \mathrm{e}^{2\mathrm{i}\pi/N}$&nbsp;: élever au carré double l'angle, $\omega^k \mapsto \omega^{2k}$, et les $N$ points se replient en $N/2$ points, chacun atteint par deux points opposés.</p>
+
+<div class="fig">
+<div class="fig-titre">Élever au carré les racines de l'unité</div>
+<p class="fig-ctl"><button type="button" id="cr-s">Élever au carré</button><button type="button" id="cr-r">Revenir au début</button></p>
+<svg id="cr-svg" data-adapt="1" viewBox="0 0 400 300" role="img" aria-label="Les huit racines huitièmes de l'unité sur le cercle unité, et ce qu'elles deviennent quand on les élève au carré"></svg>
+<p class="fig-val" id="cr-val"></p>
+<p class="fig-val note">Élever un nombre complexe de module $1$ au carré <b>double son angle</b>. Les points se replient donc sur le cercle&nbsp;: deux points opposés ($z$ et $-z$) ont le même carré. Un nombre sur un point indique combien des huit points de départ s'y trouvent.</p>
+</div>
+<script>
+(function () {
+  var svg = document.getElementById('cr-svg'), val = document.getElementById('cr-val'), N = 8, n = 0, u = 0, anim = false;
+  function larg(e) { var w = e.getBoundingClientRect().width || (e.parentNode && e.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
+  var CH = ['#004D80', '#C2770B', '#970E53', '#006C65', '#6B4FA0', '#8A5208', '#B4234B', '#475569'];
+  function dessiner() {
+    var W = larg(svg), H = Math.round(Math.max(240, Math.min(380, W * 0.6))), R = Math.min(W * 0.32, H * 0.4), cx = W / 2, cy = H / 2, h = '', k, groupes = {}, fac = Math.pow(2, n) * (1 + u);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#FCFDFF" stroke="#94A3B8" stroke-width="1.6"/><line x1="' + (cx - R - 14) + '" y1="' + cy + '" x2="' + (cx + R + 14) + '" y2="' + cy + '" stroke="#E2E8F0"/><line x1="' + cx + '" y1="' + (cy - R - 14) + '" x2="' + cx + '" y2="' + (cy + R + 14) + '" stroke="#E2E8F0"/>';
+    for (k = 0; k < N; k++) {
+      var th = 2 * Math.PI * k / N * fac, x = cx + R * Math.cos(th), y = cy - R * Math.sin(th), key = (((th / (2 * Math.PI)) % 1) + 1) % 1; key = Math.round(key * 1000) / 1000 % 1;
+      (groupes[key] = groupes[key] || []).push([k, x, y, th]);
+      if (u > 0 && u < 1) { var th0 = 2 * Math.PI * k / N * Math.pow(2, n); h += '<line x1="' + (cx + R * Math.cos(th0)).toFixed(1) + '" y1="' + (cy - R * Math.sin(th0)).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + CH[k] + '" stroke-opacity="0.25"/>'; }
+    }
+    Object.keys(groupes).forEach(function (g) {
+      var G = groupes[g], p = G[0], m = G.length;
+      if (m > 1 && !anim) { h += '<circle cx="' + p[1].toFixed(1) + '" cy="' + p[2].toFixed(1) + '" r="' + (13 + 2 * m) + '" fill="#fff" stroke="#94A3B8" stroke-dasharray="3 3"/>'; }
+      G.forEach(function (q, i) { h += '<circle cx="' + q[1].toFixed(1) + '" cy="' + q[2].toFixed(1) + '" r="' + (9 - (anim ? 0 : i * 1.6)) + '" fill="' + CH[q[0]] + '" stroke="#fff" stroke-width="1.5"/>'; });
+      if (!anim) {
+        var lab = m > 1 ? '×' + m : '', lx = p[1] + (p[1] - cx) / R * 22, ly = p[2] + (p[2] - cy) / R * 22 + 4;
+        h += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">' + lab + '</text>';
+      }
+    });
+    if (n === 0 && !anim) { for (k = 0; k < N; k++) { var t0 = 2 * Math.PI * k / N, lx0 = cx + (R + 24) * Math.cos(t0), ly0 = cy - (R + 24) * Math.sin(t0); h += '<text x="' + lx0.toFixed(1) + '" y="' + (ly0 + 4).toFixed(1) + '" text-anchor="middle" font-size="12.5" fill="#475569" font-family="Georgia,serif" font-style="italic">ω<tspan font-size="9" dy="-5">' + k + '</tspan></text>'; } }
+    svg.innerHTML = h;
+    var mots = ['8 points distincts&nbsp;: les racines huitièmes de l\'unité. Un carré double chaque angle.', 'Après un carré&nbsp;: 4 points distincts (les racines quatrièmes), chacun atteint par 2 des 8 points de départ.', 'Après deux carrés&nbsp;: 2 points distincts, $1$ et $-1$, chacun atteint par 4 points.', 'Après trois carrés&nbsp;: un seul point, le nombre $1$, atteint par les 8 points.'];
+    val.innerHTML = anim ? 'Chaque angle double…' : mots[Math.min(n, 3)];
+    if (window.MathJax && MathJax.typesetPromise && !anim) { MathJax.typesetPromise([val]).catch(function () {}); }
+    document.getElementById('cr-s').disabled = anim || n >= 3;
+  }
+  document.getElementById('cr-s').addEventListener('click', function () { if (anim || n >= 3) { return; } anim = true; u = 0; var t0 = null; requestAnimationFrame(function f(t) { if (t0 === null) { t0 = t; } u = Math.min(1, (t - t0) / 900); u = u * u * (3 - 2 * u); if (u < 1) { dessiner(); requestAnimationFrame(f); } else { n++; u = 0; anim = false; dessiner(); } }); });
+  document.getElementById('cr-r').addEventListener('click', function () { if (!anim) { n = 0; u = 0; dessiner(); } });
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; dessiner(); } }); })(window.innerWidth);
+  dessiner();
+})();
+</script>
+
+<p>Évaluer un polynôme en les $N$ racines $N$-ièmes de l'unité est ce que l'on appelle la transformée de Fourier discrète (voir la page <a href="../../arithmetique/complexes/#racines-de-lunité">Nombres complexes</a> pour les racines de l'unité).</p>
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">Transformée de Fourier discrète</div>
+<p>La <b>transformée de Fourier discrète</b> (TFD) du vecteur $a = (a_0, \dots, a_{N-1})$ est le vecteur $\hat{a}$ de coordonnées</p>
+<p style="text-align:center">$\hat{a}_k = A(\omega^k) = \sum_{j=0}^{N-1} a_j\,\omega^{jk}, \qquad \hat{a} = F_N\,a, \quad F_N = (\omega^{jk})_{0 \leq j, k \leq N-1}.$</p>
+</div>
+
+<p>Reste à retrouver les coefficients à partir des valeurs (l'étape 3). La matrice $F_N$ a une propriété remarquable&nbsp;: son inverse s'écrit presque comme elle-même.</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">Coût de la FFT</div>
-
-La transformée de Fourier rapide calcule la TFD de $N = 2^m$ valeurs avec environ $\frac{N}{2}\log\_2 N$ multiplications et $N \log\_2 N$ additions, au lieu de $N^2$.
-
+<div class="bloc-titre">Inversion de la TFD</div>
+<p>$F_N^{-1} = \dfrac{1}{N}\,\overline{F_N}$, c'est-à-dire $a_j = \dfrac{1}{N} \sum_{k=0}^{N-1} \hat{a}_k\,\omega^{-jk}$. La matrice $F_N / \sqrt{N}$ est <b>unitaire</b>.</p>
 </div>
 
 <div class="bloc bloc-preuve">
 <div class="bloc-titre">Démonstration</div>
-
-Notons $T(N)$ le nombre d'opérations. Le découpage donne deux transformées de taille $N/2$, puis $N/2$ papillons, d'où $T(N) = 2\\,T(N/2) + cN$. En déroulant, $T(N) = 2^m T(1) + m\\,cN$, avec $m = \log\_2 N$ niveaux, chacun coûtant $cN$. Donc $T(N) = O(N \log N)$. $\square$
-
+<p>Le coefficient $(j, l)$ du produit $\overline{F_N} F_N$ est $\sum_{k} \omega^{-jk}\omega^{kl} = \sum_{k=0}^{N-1} \left(\omega^{l - j}\right)^k$. Si $l = j$, c'est $N$. Sinon, $q = \omega^{l-j} \neq 1$ vérifie $q^N = 1$, et la somme géométrique vaut $\frac{q^N - 1}{q - 1} = 0$. Donc $\overline{F_N} F_N = N\,I$. $\square$</p>
 </div>
 
-Le découpage tient aussi en une identité de matrices. Si $\Pi$ est la permutation qui range les indices pairs avant les impairs, et $D = \operatorname{diag}(1, \omega, \dots, \omega^{N/2 - 1})$,
+<p>Interpoler est donc aussi simple qu'évaluer&nbsp;: on applique la même transformation, avec $\overline{\omega}$ à la place de $\omega$, puis on divise par $N$.</p>
 
-<p style="text-align:center">$F_N\,\Pi^{\top} = \begin{pmatrix} I & D \\ I & -D \end{pmatrix}\begin{pmatrix} F_{N/2} & 0 \\ 0 & F_{N/2} \end{pmatrix}.$</p>
+## L'algorithme&nbsp;: couper en deux, encore et encore
 
-En répétant, $F\_N$ se factorise en $\log\_2 N$ matrices creuses (deux coefficients non nuls par ligne) et une permutation. Un produit de $\log\_2 N$ matrices creuses se calcule en $N \log N$ opérations, alors que le produit par une matrice pleine en demande $N^2$&nbsp;: le gain est celui d'une bonne factorisation. Dans la figure suivante, on voit comment les indices se répartissent à chaque niveau de découpage. À la fin, ils sont rangés dans l'ordre où l'on a «&nbsp;renversé&nbsp;» leur écriture en binaire (l'indice $1 = 001\_2$ passe en position $4 = 100\_2$), ce qui permet de faire le calcul sur place.
+<p>Évaluer en les $N$ racines de l'unité se fait donc récursivement&nbsp;: couper les coefficients en indices pairs et impairs, évaluer chaque moitié en les $N/2$ racines de l'unité (le même problème, deux fois plus petit), puis recombiner avec les formules en $\pm$, que l'on appelle des <b>papillons</b>. Quand il ne reste qu'un coefficient, il n'y a rien à faire&nbsp;: la valeur d'un polynôme constant est cette constante.</p>
+
+<p>Voici l'algorithme à la main pour $N = 4$ et $A(x) = 1 + 2x + 3x^2$, de coefficients $(1, 2, 3, 0)$.</p>
+
+<div class="schema">
+<table class="tbl n4">
+<tr><th></th><th style="color:#004D80">indices pairs&nbsp;: $A_p$</th><th style="color:#C2770B">indices impairs&nbsp;: $A_i$</th></tr>
+<tr><th>coefficients</th><td>$(1, 3)$</td><td>$(2, 0)$</td></tr>
+<tr><th>valeurs en $1$ et $-1$</th><td>$1 + 3 = 4$ et $1 - 3 = -2$</td><td>$2 + 0 = 2$ et $2 - 0 = 2$</td></tr>
+</table>
+<table class="tbl n4">
+<tr><th>point $\omega^k$</th><th>$A_p(\omega^{2k})$</th><th>poids $\omega^k$</th><th>$A_i(\omega^{2k})$</th><th>$A(\omega^k)$</th></tr>
+<tr><td>$1$</td><td>$4$</td><td>$1$</td><td>$2$</td><td>$4 + 1 \times 2 = 6$</td></tr>
+<tr><td>$\mathrm{i}$</td><td>$-2$</td><td>$\mathrm{i}$</td><td>$2$</td><td>$-2 + 2\mathrm{i}$</td></tr>
+<tr><td>$-1$</td><td>$4$</td><td>$1$</td><td>$2$</td><td>$4 - 1 \times 2 = 2$</td></tr>
+<tr><td>$-\mathrm{i}$</td><td>$-2$</td><td>$\mathrm{i}$</td><td>$2$</td><td>$-2 - 2\mathrm{i}$</td></tr>
+</table>
+<p class="schema-cap">Le polynôme $A(x) = 1 + 2x + 3x^2$ (coefficients $(1, 2, 3, 0)$) en les quatre racines quatrièmes de l'unité. Les lignes $1$ et $-1$ (et de même $\mathrm{i}$ et $-\mathrm{i}$) réutilisent les mêmes nombres $4$ et $2$ avec un signe opposé&nbsp;: c'est le papillon.</p></div>
+
+<p>Pour $N = 8$, le découpage se fait trois fois. Chaque niveau de l'arbre coûte de l'ordre de $N$ opérations (les recombinaisons), et il y a $\log_2 N$ niveaux.</p>
+
+<div class="schema"><div class="arbre"><div class="arbre-niv"><span class="arbre-l">niveau 0</span><div class="arbre-b"><span class="arbre-c" style="flex:1;background:#DCE8F4">8</span></div><span class="arbre-r">recombiner 8 valeurs</span></div><div class="arbre-niv"><span class="arbre-l">niveau 1</span><div class="arbre-b"><span class="arbre-c" style="flex:1;background:#C9DDF2">4</span><span class="arbre-c" style="flex:1;background:#C9DDF2">4</span></div><span class="arbre-r">2 × recombiner 4 valeurs</span></div><div class="arbre-niv"><span class="arbre-l">niveau 2</span><div class="arbre-b"><span class="arbre-c" style="flex:1;background:#FBE9CB">2</span><span class="arbre-c" style="flex:1;background:#FBE9CB">2</span><span class="arbre-c" style="flex:1;background:#FBE9CB">2</span><span class="arbre-c" style="flex:1;background:#FBE9CB">2</span></div><span class="arbre-r">4 × recombiner 2 valeurs</span></div><div class="arbre-niv"><span class="arbre-l">niveau 3</span><div class="arbre-b"><span class="arbre-c" style="flex:1;background:#F6DCE8">1</span><span class="arbre-c" style="flex:1;background:#F6DCE8">1</span><span class="arbre-c" style="flex:1;background:#F6DCE8">1</span><span class="arbre-c" style="flex:1;background:#F6DCE8">1</span><span class="arbre-c" style="flex:1;background:#F6DCE8">1</span><span class="arbre-c" style="flex:1;background:#F6DCE8">1</span><span class="arbre-c" style="flex:1;background:#F6DCE8">1</span><span class="arbre-c" style="flex:1;background:#F6DCE8">1</span></div><span class="arbre-r">rien à faire</span></div></div><p class="schema-cap">Arbre des appels pour $N = 8$ points. Chaque case est un polynôme dont on évalue les coefficients&nbsp;; sa taille est écrite dedans. À chaque niveau, il faut en tout environ $N$ opérations pour recombiner, et il y a $\log_2 N = 3$ niveaux&nbsp;: d'où un coût en $N \log_2 N$.</p></div>
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Coût de la FFT</div>
+<p>La transformée de Fourier rapide calcule la TFD de $N = 2^m$ valeurs avec environ $\frac{N}{2}\log_2 N$ multiplications et $N \log_2 N$ additions, au lieu de $N^2$.</p>
+</div>
+
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Démonstration</div>
+<p>Notons $T(N)$ le nombre d'opérations. Le découpage donne deux transformées de taille $N/2$, puis $N/2$ papillons, d'où $T(N) = 2\,T(N/2) + cN$. En déroulant, $T(N) = 2^m T(1) + m\,cN$, avec $m = \log_2 N$ niveaux, chacun coûtant $cN$. Donc $T(N) = O(N \log N)$. $\square$</p>
+</div>
+
+<p>La figure suivante montre comment les indices se répartissent à chaque niveau de découpage, et les papillons qui les recomposent. À la fin du découpage, les indices sont rangés dans l'ordre où l'on a «&nbsp;renversé&nbsp;» leur écriture en binaire (l'indice $1 = 001_2$ passe en position $4 = 100_2$), ce qui permet de faire le calcul sur place, sans mémoire supplémentaire.</p>
 
 <div class="fig" style="max-width:42rem">
 <div class="fig-titre">Couper en pairs et impairs, jusqu'aux papillons</div>
@@ -330,7 +603,13 @@ En répétant, $F\_N$ se factorise en $\log\_2 N$ matrices creuses (deux coeffic
 })();
 </script>
 
-L'algorithme tient en quelques lignes. Le code ci-dessous multiplie deux polynômes comme décrit plus haut (il retrouve $(1 + 2x)(3 + x + x^2) = 3 + 7x + 3x^2 + 2x^3$).
+<p>Le découpage tient aussi en une identité de matrices. Si $\Pi$ est la permutation qui range les indices pairs avant les impairs, et $D = \operatorname{diag}(1, \omega, \dots, \omega^{N/2 - 1})$,</p>
+
+<p style="text-align:center">$F_N\,\Pi^{\top} = \begin{pmatrix} I & D \\ I & -D \end{pmatrix}\begin{pmatrix} F_{N/2} & 0 \\ 0 & F_{N/2} \end{pmatrix}.$</p>
+
+<p>En répétant, $F_N$ se factorise en $\log_2 N$ matrices creuses (deux coefficients non nuls par ligne) et une permutation&nbsp;: le gain est celui d'une bonne factorisation.</p>
+
+<p>L'algorithme tient en quelques lignes. Le code ci-dessous multiplie deux polynômes comme décrit plus haut (il retrouve $(1 + 2x)(3 + x + x^2) = 3 + 7x + 3x^2 + 2x^3$).</p>
 
 {{< runpython lang="pyodide" mode="toggle" default="code" height="460" width="800" >}}
 from cmath import exp, pi
@@ -360,6 +639,66 @@ print(multiplier([1, 2], [3, 1, 1]))
 print(multiplier([3, 2, 1], [6, 5, 4]))   # 123 x 456, coefficients de 3 + 2x + x^2 et 6 + 5x + 4x^2
 {{< /runpython >}}
 
+## Le circuit complet
+
+<p>On assemble les trois étapes&nbsp;: une FFT sur chaque polynôme, un produit terme à terme, une FFT inverse.</p>
+
+<div class="schema"><svg viewBox="0 0 700 220" role="img" aria-label="Circuit de la multiplication par FFT : coefficients, valeurs, produit des valeurs, coefficients du produit"><defs><marker id="ci-pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><rect x="4" y="52" width="122" height="60" rx="9" fill="#EEF4FA" stroke="#0B4F7C" stroke-width="1.6"/><text x="65" y="79" text-anchor="middle" font-size="16" font-weight="bold" fill="#0B4F7C">coefficients</text><text x="65" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#0B4F7C">de A et de B</text><rect x="190" y="52" width="122" height="60" rx="9" fill="#EEF4FA" stroke="#0B4F7C" stroke-width="1.6"/><text x="251" y="79" text-anchor="middle" font-size="16" font-weight="bold" fill="#0B4F7C">valeurs aux N</text><text x="251" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#0B4F7C">racines de 1</text><rect x="376" y="52" width="122" height="60" rx="9" fill="#EEF4FA" stroke="#0B4F7C" stroke-width="1.6"/><text x="437" y="79" text-anchor="middle" font-size="16" font-weight="bold" fill="#0B4F7C">valeurs</text><text x="437" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#0B4F7C">de AB</text><rect x="562" y="52" width="122" height="60" rx="9" fill="#EEF4FA" stroke="#0B4F7C" stroke-width="1.6"/><text x="623" y="79" text-anchor="middle" font-size="16" font-weight="bold" fill="#0B4F7C">coefficients</text><text x="623" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#0B4F7C">de AB</text><line x1="130" y1="82" x2="196" y2="82" stroke="#64748B" stroke-width="1.8" marker-end="url(#ci-pt)"/><text x="163" y="40" text-anchor="middle" font-size="14" fill="#64748B">FFT</text><text x="163" y="54" text-anchor="middle" font-size="14" fill="#64748B" font-style="italic">N log N</text><line x1="316" y1="82" x2="382" y2="82" stroke="#64748B" stroke-width="1.8" marker-end="url(#ci-pt)"/><text x="349" y="40" text-anchor="middle" font-size="14" fill="#64748B">produit terme à terme</text><text x="349" y="54" text-anchor="middle" font-size="14" fill="#64748B" font-style="italic">N</text><line x1="502" y1="82" x2="568" y2="82" stroke="#64748B" stroke-width="1.8" marker-end="url(#ci-pt)"/><text x="535" y="40" text-anchor="middle" font-size="14" fill="#64748B">FFT inverse</text><text x="535" y="54" text-anchor="middle" font-size="14" fill="#64748B" font-style="italic">N log N</text><path d="M65 116 C65 205 625 205 625 116" fill="none" stroke="#970E53" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ci-pt)"/><text x="345" y="196" text-anchor="middle" font-size="15" fill="#970E53">chemin direct : tableau des diagonales, N² opérations</text></svg><p class="schema-cap">Le circuit complet de la multiplication par FFT : trois étapes de coût $N \log N$, $N$ et $N \log N$, contre $N^2$ pour le chemin direct.</p></div>
+
+<p>Dans la figure suivante, on multiplie deux polynômes de degré au plus $3$ en passant par les $8$ racines huitièmes de l'unité, et l'on compare avec le produit direct.</p>
+
+<div class="fig" style="max-width:42rem">
+<div class="fig-titre">Multiplier par évaluation aux racines huitièmes de l'unité</div>
+<p class="fig-ctl">Coefficients de $A$ ($a_0$, $a_1$, $a_2$, $a_3$)&nbsp;:<br><span class="coef"><input type="number" id="fa-a0" value="3" step="1" aria-label="a0"></span><span class="coef"><input type="number" id="fa-a1" value="2" step="1" aria-label="a1"></span><span class="coef"><input type="number" id="fa-a2" value="1" step="1" aria-label="a2"></span><span class="coef"><input type="number" id="fa-a3" value="0" step="1" aria-label="a3"></span></p>
+<p class="fig-ctl">Coefficients de $B$ ($b_0$, $b_1$, $b_2$, $b_3$)&nbsp;:<br><span class="coef"><input type="number" id="fa-b0" value="6" step="1" aria-label="b0"></span><span class="coef"><input type="number" id="fa-b1" value="5" step="1" aria-label="b1"></span><span class="coef"><input type="number" id="fa-b2" value="4" step="1" aria-label="b2"></span><span class="coef"><input type="number" id="fa-b3" value="0" step="1" aria-label="b3"></span></p>
+<div class="duo"><svg id="fa-svg" viewBox="0 0 240 200" role="img" aria-label="Les huit racines huitièmes de l'unité sur le cercle unité"></svg>
+<div style="overflow-x:auto"><table class="tbl fa-tbl" id="fa-tbl"></table></div></div>
+<p class="fig-val" id="fa-val"></p>
+<p class="fig-val note">Cliquer sur une ligne du tableau pour repérer le point correspondant sur le cercle.</p>
+</div>
+<script>
+(function () {
+  var F = window.FFTJS, N = 8, svg = document.getElementById('fa-svg'), tbl = document.getElementById('fa-tbl'), val = document.getElementById('fa-val'), sel = 1, ids = ['a0', 'a1', 'a2', 'a3', 'b0', 'b1', 'b2', 'b3'], el = {}, NS = 'http://www.w3.org/2000/svg';
+  ids.forEach(function (k) { el[k] = document.getElementById('fa-' + k); });
+  function lire(p) { var r = [], i, v; for (i = 0; i < 4; i++) { v = parseFloat(el[p + i].value); r.push(isFinite(v) ? v : 0); } return r; }
+  function poly(c) { var s = '', i, ent = c.every(function (x) { return Math.abs(x - Math.round(x)) < 1e-9; }); for (i = 0; i < c.length; i++) { s += (i ? (ent ? ', ' : ' ; ') : '') + F.nb(c[i], 2).replace(/,00$/, '').replace(/(,\d)0$/, '$1').replace('-', '−'); } return '(' + s + ')'; }
+  function horner(c, x) { var r = 0, i; for (i = c.length - 1; i >= 0; i--) { r = r * x + c[i]; } return r; }
+  function cercle() {
+    var h = '<circle cx="120" cy="100" r="72" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/><line x1="30" y1="100" x2="210" y2="100" stroke="#E2E8F0"/><line x1="120" y1="18" x2="120" y2="182" stroke="#E2E8F0"/>', k;
+    for (k = 0; k < N; k++) {
+      var t = 2 * Math.PI * k / N, x = 120 + 72 * Math.cos(t), y = 100 - 72 * Math.sin(t), on = k === sel;
+      if (on) { h += '<line x1="120" y1="100" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#C2770B" stroke-width="1.6"/>'; }
+      h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (on ? 7 : 5) + '" fill="' + (on ? '#C2770B' : '#004D80') + '"/>';
+      h += '<text x="' + (120 + 90 * Math.cos(t)).toFixed(1) + '" y="' + (100 - 90 * Math.sin(t) + 4).toFixed(1) + '" text-anchor="middle" font-size="12" fill="' + (on ? '#C2770B' : '#334155') + '" font-weight="' + (on ? 'bold' : 'normal') + '">' + k + '</text>';
+    }
+    svg.innerHTML = h;
+  }
+  function maj() {
+    var a = lire('a'), b = lire('b'), ar = new Float64Array(N), ai = new Float64Array(N), br = new Float64Array(N), bi = new Float64Array(N), i, k;
+    ar.set(a); br.set(b); F.fft(ar, ai, false); F.fft(br, bi, false);
+    var pr = new Float64Array(N), pi = new Float64Array(N);
+    for (k = 0; k < N; k++) { pr[k] = ar[k] * br[k] - ai[k] * bi[k]; pi[k] = ar[k] * bi[k] + ai[k] * br[k]; }
+    var cr = Float64Array.from(pr), ci = Float64Array.from(pi); F.fft(cr, ci, true);
+    var d = F.naif(a, b), ecart = 0;
+    for (k = 0; k < N; k++) { ecart = Math.max(ecart, Math.abs(cr[k] - (k < d.length ? d[k] : 0)), Math.abs(ci[k])); }
+    var h = '<tr><th><i>k</i></th><th><i>A</i>(ω<sup><i>k</i></sup>)</th><th><i>B</i>(ω<sup><i>k</i></sup>)</th><th><i>A</i>(ω<sup><i>k</i></sup>)·<i>B</i>(ω<sup><i>k</i></sup>)</th></tr>';
+    for (k = 0; k < N; k++) { h += '<tr data-k="' + k + '"' + (k === sel ? ' class="sel"' : '') + '><td>' + k + '</td><td>' + F.cx(ar[k], ai[k]) + '</td><td>' + F.cx(br[k], bi[k]) + '</td><td>' + F.cx(pr[k], pi[k]) + '</td></tr>'; }
+    tbl.innerHTML = h;
+    var res = Array.prototype.slice.call(cr, 0, d.length).map(function (x) { return Math.abs(x) < 5e-10 ? 0 : x; });
+    var ex = '<b>Transformée inverse</b> (divisée par $8$)&nbsp;: $C = ' + poly(res) + '$ sur la base $1, x, x^2, \\dots$<br><b>Produit direct</b> (convolution)&nbsp;: $' + poly(Array.prototype.slice.call(d)) + '$<br>Écart maximal&nbsp;: ' + (ecart < 1e-9 ? 'inférieur à $10^{-9}$' : ecart.toExponential(1).replace('.', ',')) + '. ';
+    var A10 = horner(a, 10), B10 = horner(b, 10), C10 = horner(Array.prototype.slice.call(d), 10);
+    ex += '<br>En $x = 10$&nbsp;: $A(10) \\times B(10) = ' + F.nb(A10, 0) + ' \\times ' + F.nb(B10, 0) + ' = ' + F.nb(A10 * B10, 0) + '$, et $C(10) = ' + F.nb(C10, 0) + '$ (valable pour des coefficients entiers).';
+    val.innerHTML = ex;
+    if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([val]).catch(function () {}); }
+    cercle();
+  }
+  function choisir(k) { sel = k; var rows = tbl.querySelectorAll('tr[data-k]'), i; for (i = 0; i < rows.length; i++) { rows[i].className = (+rows[i].getAttribute('data-k') === sel) ? 'sel' : ''; } cercle(); }
+  tbl.addEventListener('click', function (e) { var t = e.target; while (t && t !== tbl && !(t.getAttribute && t.getAttribute('data-k') !== null)) { t = t.parentNode; } if (t && t !== tbl) { choisir(+t.getAttribute('data-k')); } });
+  ids.forEach(function (k) { el[k].addEventListener('input', maj); });
+  maj();
+})();
+</script>
+
 ## Combien de temps gagne-t-on&nbsp;?
 
 <table class="tbl">
@@ -369,7 +708,7 @@ print(multiplier([3, 2, 1], [6, 5, 4]))   # 123 x 456, coefficients de 3 + 2x + 
 <tr><th>gain</th><td>$\times 100$</td><td>$\times 50\,000$</td><td>$\times 3 \times 10^7$</td></tr>
 </table>
 
-Dans la figure suivante, le navigateur chronomètre en direct les deux méthodes sur des polynômes aléatoires dont on double à chaque fois la taille. Les durées dépendent de l'ordinateur, mais la forme des courbes non&nbsp;: la méthode directe quadruple quand la taille double, la FFT fait un peu plus que doubler. (Pour les petites tailles, la méthode directe, plus simple, est la plus rapide.)
+<p>Dans la figure suivante, le navigateur chronomètre en direct les deux méthodes sur des polynômes aléatoires dont on double à chaque fois la taille. Les durées dépendent de l'ordinateur, mais la forme des courbes non&nbsp;: la méthode directe quadruple quand la taille double, la FFT fait un peu plus que doubler. (Pour les petites tailles, la méthode directe, plus simple, est la plus rapide.)</p>
 
 <div class="fig" style="max-width:42rem">
 <div class="fig-titre">Produit direct contre FFT, chronométrés dans votre navigateur</div>
@@ -446,12 +785,6 @@ Dans la figure suivante, le navigateur chronomètre en direct les deux méthodes
 </script>
 
 <details class="encadre">
-<summary class="encadre-titre">Une découverte faite deux fois (et oubliée une fois)</summary>
-<p>La transformée de Fourier rapide est publiée en 1965 par James Cooley (IBM) et John Tukey (Princeton). Elle fait passer le calcul d'une transformée sur $N$ points de $N^2$ opérations à environ $N\log_2 N$&nbsp;: pour un million de points, $10^{12}$ opérations deviennent $2 \times 10^7$, soit $50\,000$ fois moins. Richard Garwin, conseiller scientifique du président Kennedy, y voit un moyen de traiter plus vite des signaux sismiques pour détecter des essais nucléaires, et presse Cooley de la programmer.</p>
-<p>Le principe est pourtant plus ancien. Gauss l'avait trouvé vers 1805 pour calculer l'orbite d'astéroïdes à partir d'observations (c'est le même Gauss que celui de Cérès), mais son calcul est resté dans ses papiers, en latin, et n'a été publié qu'après sa mort.</p>
-</details>
-
-<details class="encadre">
 <summary class="encadre-titre">Kolmogorov, Karatsuba et la semaine qui a tout changé</summary>
 <p>En 1960, Andreï Kolmogorov, l'un des plus grands mathématiciens du XX<sup>e</sup> siècle, est persuadé qu'il faut de l'ordre de $n^2$ opérations pour multiplier deux nombres à $n$ chiffres. Il le dit dans un séminaire à l'université de Moscou. Dans la semaine, l'un de ses étudiants, Anatoli Karatsuba, 23 ans, trouve un algorithme plus rapide, en $n^{\log_2 3} \approx n^{1{,}585}$. Il consiste à calculer $(a + bx)(c + dx)$ avec trois multiplications au lieu de quatre, en remarquant que $ad + bc = (a + b)(c + d) - ac - bd$. Kolmogorov, fort impressionné, abandonne sa conjecture.</p>
 <p>La FFT va beaucoup plus loin. En 1971, Arnold Schönhage et Volker Strassen l'utilisent pour multiplier des entiers en $O(n \log n \log\log n)$, un algorithme que l'on retrouve dans la bibliothèque GMP. Il faudra attendre 2019 pour que David Harvey et Joris van der Hoeven établissent qu'on peut multiplier en $O(n \log n)$, et l'on conjecture que c'est optimal.</p>
@@ -459,16 +792,14 @@ Dans la figure suivante, le navigateur chronomètre en direct les deux méthodes
 
 ## Fourier&nbsp;: convolution et filtrage
 
-Les colonnes de $F\_N$ sont des suites de la forme $\left(\mathrm{e}^{2\mathrm{i}\pi jk/N}\right)\_j$, des **sinusoïdes** de fréquence $k$. Comme $F\_N/\sqrt{N}$ est unitaire, ces $N$ sinusoïdes forment une base orthonormée de $\mathbb{C}^N$, et la formule d'inversion dit que **tout signal est une somme de sinusoïdes pures**, dont $\hat{a}\_k$ donne l'amplitude et la phase. Calculer une TFD, c'est changer de base orthonormée.
+<p>Les colonnes de $F_N$ sont des suites de la forme $\left(\mathrm{e}^{2\mathrm{i}\pi jk/N}\right)_j$, des <b>sinusoïdes</b> de fréquence $k$. Comme $F_N/\sqrt{N}$ est unitaire, ces $N$ sinusoïdes forment une base orthonormée de $\mathbb{C}^N$, et la formule d'inversion dit que <b>tout signal est une somme de sinusoïdes pures</b>, dont $\hat{a}_k$ donne l'amplitude et la phase. Calculer une TFD, c'est changer de base orthonormée.</p>
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Théorème de convolution</div>
-
-La TFD transforme la convolution en produit terme à terme&nbsp;: $\widehat{a \* b} = \hat{a} \cdot \hat{b}$ (pour la convolution circulaire de $N$ points, ou la convolution ordinaire si l'on a complété les suites par des zéros).
-
+<p>La TFD transforme la convolution en produit terme à terme&nbsp;: $\widehat{a * b} = \hat{a} \cdot \hat{b}$ (pour la convolution circulaire de $N$ points, ou la convolution ordinaire si l'on a complété les suites par des zéros).</p>
 </div>
 
-C'est exactement ce que fait la multiplication de polynômes par FFT. Elle a un sens physique&nbsp;: **filtrer** un signal (lui appliquer un système linéaire, comme un amplificateur ou une cavité) revient à le convoluer avec la réponse du système, c'est-à-dire à multiplier chacune de ses fréquences par un facteur. Pour supprimer les hautes fréquences (le souffle d'un enregistrement), on met à zéro les coefficients de grande fréquence. Dans la figure suivante, un signal est la somme de quatre notes pures et d'un bruit. Le spectre montre ses fréquences&nbsp;; en coupant celles qui dépassent un seuil et en revenant au signal, on retire le bruit.
+<p>C'est exactement ce que fait la multiplication de polynômes par FFT. Elle a un sens physique&nbsp;: <b>filtrer</b> un signal (lui appliquer un système linéaire, comme un amplificateur ou une cavité) revient à le convoluer avec la réponse du système, c'est-à-dire à multiplier chacune de ses fréquences par un facteur. Pour supprimer les hautes fréquences (le souffle d'un enregistrement), on met à zéro les coefficients de grande fréquence. Dans la figure suivante, un signal est la somme de quatre notes pures et d'un bruit. Le spectre montre ses fréquences&nbsp;; en coupant celles qui dépassent un seuil et en revenant au signal, on retire le bruit.</p>
 
 <div class="fig" style="max-width:42rem">
 <div class="fig-titre">Spectre d'un signal et filtrage passe-bas</div>
