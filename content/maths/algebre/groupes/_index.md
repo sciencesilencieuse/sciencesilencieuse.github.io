@@ -771,17 +771,8 @@ table.dico
 
 # Miettes de théorie des groupes pour physicien
 
-Trois sources majoritairement plagiées pour les pages qui suivent&nbsp;: 
 
-- le précieux livre de Wu-Ki Tung «Group Theory in Physics»
-- [le fabuleux cours en ligne de Bertrand Delamotte :](https://cel.hal.science/cel-00092924v1/file/DEA-TH-GROUPES-2efinal.pdf)
-«Un soupçon de théorie des groupes: groupe des rotations et groupe de Poincaré»
-- [les très clairs et fournis cours en ligne de Jean-Bernard Zuber :](https://www.lpthe.jussieu.fr/~zuber/Cours/grL2023.pdf)
-«Invariances en physique et théorie des groupes» et «Introduction à la théorie des groupes et de leurs représentations» 
-
-<br>
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-4em;margin-top:-5em;">
+<div style="position:relative;margin-left:auto;margin-right:auto;width:600px;max-width:100%;margin-bottom:-3em;margin-top:-1em;">
 <img src="/couvgroupe.png" style="box-shadow:none;background:none;border-radius:10px;">
 </div>
 
@@ -789,7 +780,7 @@ Trois sources majoritairement plagiées pour les pages qui suivent&nbsp;:
 
 La théorie des groupes découpe et structure les représentations physiques que l’on se fait du monde. Elle prescrit le choix même des grandeurs physiques. Son importance est phénoménale.
 
-Mais il faut abandonner tout espoir de trouver ici rigueur mathématique ou exhaustivité. Vous serez en échange comblés de graves approximations, voire errances, émaillées d’«inclartés». Je tente seulement de faire apparaître, en paraphrasant souvent mal mes sources, les angles de ce qu’il a été pour moi important de comprendre. Les démonstrations détaillées des deux premières parties se trouvent dans deux chapitres annexes&nbsp;: [les groupes discrets](./groupe1/) et [leurs représentations](./groupe2/).
+Les démonstrations détaillées des deux premières parties se trouvent dans deux chapitres annexes&nbsp;: [les groupes discrets](./groupe1/) et [leurs représentations](./groupe2/).
 
 ## Symétries et groupes
 
@@ -1423,3 +1414,10 @@ Les démonstrations de la théorie des groupes finis et de leurs représentation
 </table>
 </div>
 
+## Sources
+
+ - le précieux livre de Wu-Ki Tung «Group Theory in Physics»
+- [le fabuleux cours en ligne de Bertrand Delamotte :](https://cel.hal.science/cel-00092924v1/file/DEA-TH-GROUPES-2efinal.pdf)
+«&nbsp;Un soupçon de théorie des groupes: groupe des rotations et groupe de Poincaré&nbsp;»
+- [les très clairs et fournis cours en ligne de Jean-Bernard Zuber :](https://www.lpthe.jussieu.fr/~zuber/Cours/grL2023.pdf)
+«&nbsp;Invariances en physique et théorie des groupes» et «Introduction à la théorie des groupes et de leurs représentations&nbsp;» 
