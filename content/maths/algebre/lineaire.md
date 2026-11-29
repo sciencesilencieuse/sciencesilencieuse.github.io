@@ -852,14 +852,14 @@ On résout $Hx = 0$ avec deux opérations sur les lignes, qui ne changent pas l'
 
 </div>
 
-Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifier en cliquant sur ses cases. Pour la matrice de départ (qui a les mêmes solutions que $H$, avec ses lignes mélangées), les trois colonnes à pivot sont les positions $1$, $2$ et $4$ (les bits de redondance), et les colonnes libres sont les positions $3$, $5$, $6$ et $7$ (les bits de données)&nbsp;: le noyau est exactement le code de Hamming. Une fois la réduction terminée, les étapes suivantes **lisent le noyau** dans la matrice réduite&nbsp;: les équations, les paramètres, une solution par inconnue libre, puis la vérification.
+Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifier en cliquant sur ses cases. Pour la matrice de départ (qui a les mêmes solutions que $H$, avec ses lignes mélangées), les trois colonnes à pivot sont les positions $1$, $2$ et $4$ (les bits de redondance), et les colonnes libres sont les positions $3$, $5$, $6$ et $7$ (les bits de données)&nbsp;: le noyau est exactement le code de Hamming. Une fois la réduction terminée, les étapes suivantes **lisent le noyau** dans la matrice réduite&nbsp;: les équations, les paramètres, une solution par inconnue libre, la vérification, puis le tableau de toutes les solutions et la preuve qu'il n'y en a pas d'autres.
 
 <div class="fig la">
 <div class="fig-titre">Pivot de Gauss sur 𝔽₂ : rang et noyau</div>
 <div id="w3-zone"></div>
-<p class="fig-ctl"><button type="button" id="w3-s">Étape suivante</button><button type="button" id="w3-t">Aller plus vite</button><button type="button" id="w3-r">Recommencer</button><button type="button" id="w3-a">Matrice au hasard</button></p>
+<p class="fig-ctl"><button type="button" id="w3-p">Étape précédente</button><button type="button" id="w3-s">Étape suivante</button><button type="button" id="w3-t">Aller plus vite</button><button type="button" id="w3-r">Recommencer</button><button type="button" id="w3-a">Matrice au hasard</button></p>
 <p class="fig-val" id="w3-val"></p>
-<p class="fig-val note">Cliquer sur les cases de la matrice de départ pour la modifier. Cadre rose&nbsp;: pivot. Barre rose sous une colonne&nbsp;: inconnue à pivot&nbsp;; barre bleue&nbsp;: inconnue libre. Après la réduction, les étapes suivantes lisent le noyau&nbsp;: équations, paramètres, une solution par inconnue libre, vérification.</p>
+<p class="fig-val note">Cliquer sur les cases de la matrice de départ pour la modifier. Cadre rose&nbsp;: pivot. Barre rose sous une colonne&nbsp;: inconnue à pivot&nbsp;; barre bleue&nbsp;: inconnue libre. Après la réduction, les étapes suivantes lisent le noyau&nbsp;: équations, paramètres, une solution par inconnue libre, vérification, tableau de toutes les solutions.</p>
 </div>
 <script>
 (function () {
@@ -900,7 +900,10 @@ Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifi
       lib.forEach(function (f, q) { pas('vec', '<b>Solution n°' + (q + 1) + '</b>&nbsp;: on prend ' + X(f) + ' = 1 et les autres inconnues libres égales à 0, puis on calcule les inconnues à pivot avec les équations.', { q: q, f: f }); });
       pas('base', 'Ces ' + kk + ' solutions sont <b>indépendantes</b> (chacune a un 1 sur sa propre inconnue libre, où les autres ont un 0) et toute solution est une somme d\'entre elles, avec pour coefficients les valeurs des paramètres. C\'est une <b>base du noyau</b>&nbsp;: dim ker = ' + N + ' − ' + rang + ' = ' + kk + ' (théorème du rang).');
       pas('verif', '<b>Vérification</b>&nbsp;: on multiplie la matrice de départ par chaque colonne de la base. Les équations de départ sont vérifiées, le résultat est le vecteur nul.');
-      if (kk <= 5) { pas('all', 'Les ' + Math.pow(2, kk) + ' solutions sont les sommes de colonnes de la base (de zéro colonne, qui donne le mot nul, jusqu\'aux ' + kk + ' colonnes). Pour une matrice de contrôle, ce sont les mots du code.'); }
+      if (kk <= 5) {
+        pas('all', 'Voici <b>d\'où sortent les ' + Math.pow(2, kk) + ' solutions</b>. Chaque ligne du tableau choisit une valeur, 0 ou 1, pour chacune des ' + kk + ' inconnues libres&nbsp;: ' + Array(kk + 1).join('2 × ').slice(0, -3) + ' = ' + Math.pow(2, kk) + ' choix, donc ' + Math.pow(2, kk) + ' solutions. La solution associée est la <b>somme des colonnes de la base</b> dont le paramètre vaut 1&nbsp;: si chaque colonne vérifie les équations, leur somme aussi (linéarité). On retrouve dans les inconnues libres (barres bleues) exactement les paramètres choisis&nbsp;; les inconnues à pivot (barres roses) sont calculées par les équations.');
+        pas('only', '<b>Il n\'y en a pas d\'autres.</b> Soit <i>x</i> une solution quelconque, et <i>d</i> ses valeurs sur les ' + kk + ' inconnues libres. Le mot <i>x</i> + (somme des colonnes de la base de paramètres <i>d</i>) est encore une solution (somme de deux solutions), et toutes ses inconnues libres valent 0. Mais avec des inconnues libres nulles, les équations donnent des inconnues à pivot nulles&nbsp;: c\'est le mot nul. Donc <i>x</i> est exactement cette somme de colonnes, et figure dans le tableau.');
+      }
     } else {
       pas('base', 'Il n\'y a aucune inconnue libre&nbsp;: la seule solution est le vecteur nul. Le noyau est réduit à {0} (dim ker = ' + N + ' − ' + rang + ' = 0).');
     }
@@ -947,17 +950,31 @@ Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifi
       });
       h += '</div></div>';
     }
-    if (kind === 'all') {
-      var kk = e.base.length, tous = [], m, q2;
-      for (m = 0; m < (1 << kk); m++) { var v = [0, 0, 0, 0, 0, 0, 0]; for (q2 = 0; q2 < kk; q2++) { if (m & (1 << q2)) { for (j = 0; j < N; j++) { v[j] ^= e.base[q2][j]; } } } tous.push(v); }
-      h += '<div class="la-bloc"><div class="la-titre">Les ' + tous.length + ' solutions</div>' + colonnes(tous) + '</div>';
+    if (kind === 'all' || kind === 'only') {
+      var kk = e.base.length, m, q2, bars = '', pcol = e.piv.map(function (p2) { return p2[1]; });
+      for (j = 0; j < N; j++) { bars += '<span class="la-barre' + (pcol.indexOf(j) >= 0 ? ' pv' : ' lb') + '"></span>'; }
+      h += '<div class="la-bloc" style="--s:clamp(11px,3.3vw,20px)"><div class="la-titre">Les ' + (1 << kk) + ' choix de paramètres et les solutions</div><table class="tbl" style="font-size:0.8em;max-width:100%"><tr><th style="padding:0.2em 0.3em">paramètres<br>' + e.lib.map(Xl).join(' ') + '</th><th style="padding:0.2em 0.3em">combinaison</th><th style="padding:0.2em 0.3em"><div style="margin-bottom:3px">solution</div><div class="la-g7 la-barres" style="justify-content:center">' + bars + '</div></th></tr>';
+      for (m = 0; m < (1 << kk); m++) {
+        var v = [0, 0, 0, 0, 0, 0, 0], pr = '', lab = [];
+        for (q2 = 0; q2 < kk; q2++) {
+          var d = (m >> (kk - 1 - q2)) & 1;
+          pr += '<span class="c c-d' + (d ? ' u' : '') + '"></span>';
+          if (d) { lab.push('b<sub>' + (q2 + 1) + '</sub>'); for (j = 0; j < N; j++) { v[j] ^= e.base[q2][j]; } }
+        }
+        var sol = '';
+        for (j = 0; j < N; j++) { sol += '<span class="c c-d' + (v[j] ? ' u' : '') + '"></span>'; }
+        h += '<tr><td style="padding:0.2em 0.3em"><div style="display:grid;grid-template-columns:repeat(' + kk + ',var(--s));gap:3px;justify-content:center">' + pr + '</div></td><td style="padding:0.2em 0.3em;white-space:nowrap">' + (lab.length ? lab.join('+') : '0') + '</td><td style="padding:0.2em 0.3em"><div class="la-g7" style="justify-content:center">' + sol + '</div></td></tr>';
+      }
+      h += '</table></div>';
     }
     zone.innerHTML = h;
     val.innerHTML = '<b>Étape ' + idx + ' / ' + (etapes.length - 1) + '</b><br>' + e.txt;
+    document.getElementById('w3-p').disabled = idx <= 0;
     document.getElementById('w3-s').disabled = idx >= etapes.length - 1;
     document.getElementById('w3-t').disabled = idx >= etapes.length - 1;
   }
   zone.addEventListener('click', function (ev) { var t = ev.target; if (idx !== 0 || !t.getAttribute || t.getAttribute('data-i') === null) { return; } M0[parseInt(t.getAttribute('data-i'), 10)][parseInt(t.getAttribute('data-j'), 10)] ^= 1; calculer(); dessiner(); });
+  document.getElementById('w3-p').addEventListener('click', function () { if (idx > 0) { idx--; dessiner(); } });
   document.getElementById('w3-s').addEventListener('click', function () { if (idx < etapes.length - 1) { idx++; dessiner(); } });
   document.getElementById('w3-t').addEventListener('click', function () { var f = -1, q; for (q = 0; q < etapes.length; q++) { if (etapes[q].kind === 'fin') { f = q; break; } } idx = (f > idx) ? f : etapes.length - 1; dessiner(); });
   document.getElementById('w3-r').addEventListener('click', function () { idx = 0; dessiner(); });
@@ -984,7 +1001,7 @@ Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifi
 <script>
 (function () {
   var PL = [[[1, 0, 1], [0, 1, 2]], [[1, 1, 0], [0, 0, 1]], [[1, 0, 0], [0, 1, 0]]];
-  var sp = document.getElementById('pd-p'), ss = document.getElementById('pd-s'), st = document.getElementById('pd-t'), az = -35, tilt = -62, svg = document.getElementById('pd-svg'), val = document.getElementById('pd-val');
+  var sp = document.getElementById('pd-p'), ss = document.getElementById('pd-s'), st = document.getElementById('pd-t'), az = -35, tilt = -62, cleVal = '', svg = document.getElementById('pd-svg'), val = document.getElementById('pd-val');
   function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
   function mul(A, B) { var C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i, j, k; for (i = 0; i < 3; i++) { for (j = 0; j < 3; j++) { for (k = 0; k < 3; k++) { C[i][j] += A[i][k] * B[k][j]; } } } return C; }
   function rx(d) { var t = d * Math.PI / 180, c = Math.cos(t), s_ = Math.sin(t); return [[1, 0, 0], [0, c, -s_], [0, s_, c]]; }
@@ -1017,6 +1034,9 @@ Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifi
     h += '<circle cx="' + pp[0].toFixed(1) + '" cy="' + pp[1].toFixed(1) + '" r="6" fill="#970E53" stroke="#fff" stroke-width="2"/><text x="' + (pp[0] + 9).toFixed(1) + '" y="' + (pp[1] - 8).toFixed(1) + '" font-size="13" fill="#970E53" font-weight="bold" font-style="italic" font-family="Georgia,serif">x</text>';
     svg.innerHTML = h;
     var x = comb(u, s, v, t), dot = n[0] * x[0] + n[1] * x[1] + n[2] * x[2];
+    var cle = sp.value + '|' + ss.value + '|' + st.value;
+    if (cle === cleVal) { return; }
+    cleVal = cle;
     val.innerHTML = '$G = \\begin{pmatrix} ' + [0, 1, 2].map(function (i) { return u[i] + ' & ' + v[i]; }).join(' \\\\ ') + ' \\end{pmatrix}, \\qquad H = \\begin{pmatrix} ' + n.join(' & ') + ' \\end{pmatrix}, \\qquad HG = 0.$<br>Le point $x = s\\vec{u} + t\\vec{v} = (' + x.map(nb).join(' ; ') + ')$ vérifie $\\vec{n} \\cdot x = ' + nb(dot) + '$ (équation du plan&nbsp;: $' + n.map(function (c, i) { return c ? (c < 0 ? '-' : '+') + (Math.abs(c) === 1 ? '' : Math.abs(c)) + ['x', 'y', 'z'][i] : ''; }).join('').replace(/^\+/, '') + ' = 0$).';
     if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([val]).catch(function () {}); }
   }
