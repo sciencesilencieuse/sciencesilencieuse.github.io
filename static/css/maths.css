@@ -735,3 +735,61 @@ details.solution > summary
         display: block;
     }
 }
+.sch-lrow
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em 0.5em;
+    margin: 0.3em 0;
+}
+.sch-lab
+{
+    flex: 0 0 100%;
+    text-align: center;
+    margin-top: 0.4em;
+}
+.sch-grp
+{
+    display: inline-flex;
+    gap: 0.5em;
+    padding: 0.25em 0.6em;
+    border: 1.6px solid;
+    border-radius: 10px;
+}
+.sch-chip
+{
+    min-width: 1.5em;
+    text-align: center;
+}
+.sch-hist
+{
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+}
+.sch-hist .col
+{
+    width: 3em;
+    text-align: center;
+}
+.sch-hist .stack
+{
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 3px;
+}
+.sch-hist .stack > span
+{
+    display: block;
+    height: 1.7em;
+    border: 1.6px solid;
+    border-radius: 5px;
+}
+.sch-hist .mm
+{
+    margin-top: 0.3em;
+    color: #64748B;
+}
