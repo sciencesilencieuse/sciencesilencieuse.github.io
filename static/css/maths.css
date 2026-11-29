@@ -520,17 +520,217 @@ details.solution > summary
     max-width: 38rem;
     text-align: center;
 }
-.schema > svg.sv-n
+.sch-wrap
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.8em 1.8em;
+}
+.sch-fig
+{
+    position: relative;
+    flex: 0 1 var(--w, 280px);
+    max-width: 100%;
+    margin: 0 auto;
+}
+.sch-fig > svg
+{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.sch-l
+{
+    position: absolute;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    line-height: 1;
+    pointer-events: none;
+}
+.sch-l.s
+{
+    transform: translate(0, -50%);
+}
+.sch-l.e
+{
+    transform: translate(-100%, -50%);
+}
+.sch-card
+{
+    flex: 0 1 var(--w, 200px);
+    max-width: 100%;
+    text-align: center;
+}
+.sch-card p, .sch-txt p
+{
+    margin: 0.3em 0;
+}
+.sch-h
+{
+    color: #334155;
+    margin: 0 0 0.3em;
+}
+.sch-n
+{
+    font-size: 0.9em;
+    color: #64748B;
+}
+.sch-rt
+{
+    font-size: 0.9em;
+    color: #64748B;
+    margin-top: 0.5em;
+}
+.sch-row
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    margin: 0.3em 0;
+}
+.sch-row.wrap
+{
+    flex-wrap: wrap;
+    row-gap: 0.8em;
+}
+.sch-box
+{
+    display: inline-block;
+    border: 1.6px solid #0B4F7C;
+    background: #DCE8F4;
+    border-radius: 8px;
+    padding: 0.3em 0.7em;
+    text-align: center;
+}
+.sch-box.g
+{
+    border-color: #006C65;
+    background: #DDF0EC;
+}
+.sch-box.p
+{
+    border-color: #970E53;
+    background: #F6DCE8;
+}
+.sch-box.wide
+{
+    display: block;
+    max-width: 100%;
+}
+.sch-arr, .sch-arr2
+{
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    color: #64748B;
+    line-height: 1.15;
+    font-size: 0.95em;
+}
+.sch-arr2 > .sch-n
+{
+    text-align: center;
+    font-size: 0.8em;
+}
+.sch-flow, .sch-col
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+}
+.sch-flow
+{
+    gap: 0;
+}
+.sch-flow .sch-box.wide
+{
+    width: 100%;
+    box-sizing: border-box;
+}
+.sch-down
+{
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    color: #64748B;
+    align-self: flex-start;
+    margin: 0.1em 0 0.1em 1.2em;
+    text-align: left;
+}
+.sch-col
+{
+    flex: 0 1 15em;
+}
+.sch-col .sch-down
+{
+    align-self: center;
+    margin: 0.1em 0;
+}
+.sch-txt
+{
+    flex: 0 1 var(--w, 15em);
+    max-width: 100%;
+    text-align: center;
+}
+.sch-sq
+{
+    display: grid;
+    grid-template-columns: 2em 5em 7.5em;
+    grid-template-rows: 1.6em 5em 7.5em;
+    gap: 3px;
+    text-align: center;
+}
+.sch-sq .t
+{
+    align-self: end;
+}
+.sch-sq > span:nth-child(3n+1):not(:first-child)
+{
+    align-self: center;
+}
+.sch-sq .cell
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1.6px solid;
+    border-radius: 5px;
+    line-height: 1.2;
+}
+.sch-sq .cell small
+{
+    font-size: 0.75em;
+}
+.sch-grid3
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8em 0.4em;
+    max-width: 30em;
+    margin: 0 auto;
+}
+@media (max-width: 520px)
+{
+    .sch-grid3
+    {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.sch-grid3 .sch-card
+{
+    flex: none;
+}
+.sch-br
 {
     display: none;
 }
-@media (max-width: 560px)
+@media (max-width: 520px)
 {
-    .schema > svg.sv-w
-    {
-        display: none;
-    }
-    .schema > svg.sv-n
+    .sch-br
     {
         display: block;
     }
