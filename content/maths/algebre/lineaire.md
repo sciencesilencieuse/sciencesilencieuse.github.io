@@ -401,20 +401,24 @@ On résout $Hx = 0$ avec deux opérations sur les lignes, qui ne changent pas l'
 
 </div>
 
-Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifier en cliquant sur ses cases. Pour la matrice de départ (qui a les mêmes solutions que $H$, avec ses lignes mélangées), les trois colonnes à pivot sont les positions $1$, $2$ et $4$ (les bits de redondance), et les colonnes libres sont les positions $3$, $5$, $6$ et $7$ (les bits de données)&nbsp;: le noyau est exactement le code de Hamming.
+Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifier en cliquant sur ses cases. Pour la matrice de départ (qui a les mêmes solutions que $H$, avec ses lignes mélangées), les trois colonnes à pivot sont les positions $1$, $2$ et $4$ (les bits de redondance), et les colonnes libres sont les positions $3$, $5$, $6$ et $7$ (les bits de données)&nbsp;: le noyau est exactement le code de Hamming. Une fois la réduction terminée, les étapes suivantes **lisent le noyau** dans la matrice réduite&nbsp;: les équations, les paramètres, une solution par inconnue libre, puis la vérification.
 
 <div class="fig la">
 <div class="fig-titre">Pivot de Gauss sur 𝔽₂ : rang et noyau</div>
 <div id="w3-zone"></div>
-<p class="fig-ctl"><button type="button" id="w3-s">Étape suivante</button><button type="button" id="w3-t">Tout réduire</button><button type="button" id="w3-r">Recommencer</button><button type="button" id="w3-a">Matrice au hasard</button></p>
+<p class="fig-ctl"><button type="button" id="w3-s">Étape suivante</button><button type="button" id="w3-t">Aller plus vite</button><button type="button" id="w3-r">Recommencer</button><button type="button" id="w3-a">Matrice au hasard</button></p>
 <p class="fig-val" id="w3-val"></p>
-<p class="fig-val note">Cliquer sur les cases de la matrice de départ pour la modifier. Cadre rose&nbsp;: pivot. Barre rose sous une colonne&nbsp;: inconnue à pivot&nbsp;; barre bleue&nbsp;: inconnue libre.</p>
+<p class="fig-val note">Cliquer sur les cases de la matrice de départ pour la modifier. Cadre rose&nbsp;: pivot. Barre rose sous une colonne&nbsp;: inconnue à pivot&nbsp;; barre bleue&nbsp;: inconnue libre. Après la réduction, les étapes suivantes lisent le noyau&nbsp;: équations, paramètres, une solution par inconnue libre, vérification.</p>
 </div>
 <script>
 (function () {
   var zone = document.getElementById('w3-zone'), val = document.getElementById('w3-val'), R = 3, N = 7;
   var M0 = [[1, 1, 0, 0, 1, 1, 0], [0, 1, 1, 0, 0, 1, 1], [1, 1, 0, 1, 0, 0, 1]], etapes = [], idx = 0;
   function copie(M) { return M.map(function (r) { return r.slice(); }); }
+  function X(j) { return 'x<sub>' + (j + 1) + '</sub>'; }
+  function Xp(j) { return '<b style="color:#970E53">' + X(j) + '</b>'; }
+  function Xl(j) { return '<span style="color:#004D80">' + X(j) + '</span>'; }
+  function vec(v) { return '(' + v.join(', ') + ')'; }
   function calculer() {
     var M = copie(M0), r = 0, c, i, k, piv = [], lib = [];
     etapes = [{ M: copie(M), txt: 'Matrice de départ. Chaque ligne est une équation, chaque colonne une inconnue.', cur: null, piv: [], lib: [] }];
@@ -431,40 +435,232 @@ Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifi
       if (!fait && p === r) { etapes.push({ M: copie(M), txt: 'Colonne ' + (c + 1) + ' : pivot en ligne ' + (r + 1) + ', rien à éliminer.', cur: [r, c], piv: piv.slice(), lib: lib.slice() }); }
       r++;
     }
-    etapes.push({ M: copie(M), txt: 'Fin de la réduction.', cur: null, piv: piv.slice(), lib: lib.slice(), fin: true });
+    /* colonnes libres situées après la dernière ligne pivot */
+    var libs = []; for (c = 0; c < N; c++) { if (!piv.some(function (q) { return q[1] === c; })) { libs.push(c); } }
+    lib = libs;
+    var rang = piv.length, kk = N - rang, base = [];
+    lib.forEach(function (f) { var v = []; for (var j = 0; j < N; j++) { v.push(0); } v[f] = 1; piv.forEach(function (q) { v[q[1]] = M[q[0]][f]; }); base.push(v); });
+    var fin = { M: copie(M), piv: piv.slice(), lib: lib.slice(), cur: null, base: base };
+    function pas(kind, txt, extra) { var o = { M: fin.M, piv: fin.piv, lib: fin.lib, cur: null, base: base, kind: kind, txt: txt }; for (var q in (extra || {})) { o[q] = extra[q]; } etapes.push(o); }
+    pas('fin', 'Fin de la réduction. La matrice est <b>échelonnée réduite</b>&nbsp;: chaque colonne à pivot ne contient qu\'une case foncée, celle du pivot. <b>Rang = nombre de pivots = ' + rang + '.</b>');
+    pas('eq', 'On lit les <b>équations</b> de la matrice réduite. Chaque ligne non nulle dit&nbsp;: «&nbsp;l\'inconnue à pivot est la somme des inconnues libres qui ont une case foncée dans cette ligne&nbsp;» (sur 𝔽₂, retrancher revient à ajouter). Les équations redondantes sont devenues des lignes nulles et ont disparu.');
+    if (kk > 0) {
+      pas('lib', 'Les inconnues libres (' + lib.map(function (j) { return X(j); }).join(', ') + ') sont des <b>paramètres</b>&nbsp;: on les choisit à volonté, et les inconnues à pivot s\'en déduisent. Chaque choix de valeurs donne une solution, donc il y en a 2<sup>' + kk + '</sup> = ' + Math.pow(2, kk) + '.');
+      lib.forEach(function (f, q) { pas('vec', '<b>Solution n°' + (q + 1) + '</b>&nbsp;: on prend ' + X(f) + ' = 1 et les autres inconnues libres égales à 0, puis on calcule les inconnues à pivot avec les équations.', { q: q, f: f }); });
+      pas('base', 'Ces ' + kk + ' solutions sont <b>indépendantes</b> (chacune a un 1 sur sa propre inconnue libre, où les autres ont un 0) et toute solution est une somme d\'entre elles, avec pour coefficients les valeurs des paramètres. C\'est une <b>base du noyau</b>&nbsp;: dim ker = ' + N + ' − ' + rang + ' = ' + kk + ' (théorème du rang).');
+      pas('verif', '<b>Vérification</b>&nbsp;: on multiplie la matrice de départ par chaque colonne de la base. Les équations de départ sont vérifiées, le résultat est le vecteur nul.');
+      if (kk <= 5) { pas('all', 'Les ' + Math.pow(2, kk) + ' solutions sont les sommes de colonnes de la base (de zéro colonne, qui donne le mot nul, jusqu\'aux ' + kk + ' colonnes). Pour une matrice de contrôle, ce sont les mots du code.'); }
+    } else {
+      pas('base', 'Il n\'y a aucune inconnue libre&nbsp;: la seule solution est le vecteur nul. Le noyau est réduit à {0} (dim ker = ' + N + ' − ' + rang + ' = 0).');
+    }
     idx = 0;
   }
   function c(v, k, i, j, x) { return '<span class="c c-s' + (v ? ' u' : '') + (k ? ' clic' : '') + (x ? ' ' + x : '') + '"' + (k ? ' data-i="' + i + '" data-j="' + j + '"' : '') + '></span>'; }
+  function colonnes(cols, hl) {
+    var k = cols.length, h = '<div class="la-gk" style="grid-template-columns:repeat(' + k + ',var(--s))">', i, b;
+    for (i = 0; i < N; i++) { for (b = 0; b < k; b++) { h += '<span class="c c-d' + (cols[b][i] ? ' u' : '') + (hl === b ? ' pv' : '') + '"></span>'; } }
+    return h + '</div>';
+  }
+  function equations(e, fv) {
+    var h = '<div class="la-eqs">';
+    e.piv.forEach(function (q) {
+      var r = q[0], fr = e.lib.filter(function (f) { return e.M[r][f]; }), s = Xp(q[1]) + ' = ' + (fr.length ? fr.map(Xl).join(' + ') : '0');
+      if (fv !== undefined) {
+        var vals = fr.map(function (f) { return f === fv ? 1 : 0; }), tot = 0; vals.forEach(function (x) { tot ^= x; });
+        s += (fr.length ? ' = ' + vals.join(' + ') : '') + ' = <b>' + tot + '</b>';
+      }
+      h += '<div>' + s + '</div>';
+    });
+    if (!e.piv.length) { h += '<div><i>aucune équation&nbsp;: toutes les inconnues sont libres</i></div>'; }
+    return h + '</div>';
+  }
   function dessiner() {
-    var e = etapes[idx], h = '', i, j, pivCols = e.piv.map(function (p) { return p[1]; });
+    var e = etapes[idx], h = '', i, j, pivCols = e.piv.map(function (p) { return p[1]; }), kind = e.kind || '';
     h += '<div class="la-bloc"><div class="la-g7 la-barres">';
     for (j = 0; j < N; j++) { h += '<span class="la-barre' + (pivCols.indexOf(j) >= 0 ? ' pv' : e.lib.indexOf(j) >= 0 ? ' lb' : '') + '"></span>'; }
     h += '</div><div class="la-g7">';
     for (i = 0; i < R; i++) { for (j = 0; j < N; j++) { h += c(e.M[i][j], idx === 0, i, j, e.cur && e.cur[0] === i && e.cur[1] === j ? 'pv' : ''); } }
     h += '</div></div>';
-    var txt = e.txt;
-    if (e.fin) {
-      var rang = e.piv.length, k = N - rang, base = [];
-      e.lib.forEach(function (f) { var v = []; for (j = 0; j < N; j++) { v.push(0); } v[f] = 1; e.piv.forEach(function (p) { v[p[1]] = e.M[p[0]][f]; }); base.push(v); });
-      h += '<div class="la-bloc"><div class="la-titre">Base du noyau (' + k + ' colonne' + (k > 1 ? 's' : '') + ')</div>' + (k ? '<div class="la-gk" style="grid-template-columns:repeat(' + k + ',var(--s))">' : '<div>');
-      if (k) { for (i = 0; i < N; i++) { for (var b = 0; b < k; b++) { h += '<span class="c c-d' + (base[b][i] ? ' u' : '') + '"></span>'; } } }
-      else { h += '<i>le noyau est réduit au mot nul</i>'; }
+    if (kind === 'eq' || kind === 'lib') { h += '<div class="la-bloc"><div class="la-titre">Équations lues dans la matrice réduite</div>' + equations(e) + '</div>'; }
+    if (kind === 'vec') {
+      var b = e.base[e.q];
+      h += '<div class="la-bloc"><div class="la-titre">Calcul des inconnues à pivot pour ' + X(e.f) + ' = 1</div>' + equations(e, e.f) + '<div class="la-eqs" style="margin-top:0.4em">Solution&nbsp;: ' + vec(b) + '</div></div>';
+      h += '<div class="la-bloc"><div class="la-titre">Colonnes obtenues (' + (e.q + 1) + ' sur ' + e.lib.length + ')</div>' + colonnes(e.base.slice(0, e.q + 1), e.q) + '</div>';
+    }
+    if (kind === 'base') { h += '<div class="la-bloc"><div class="la-titre">Base du noyau (' + e.base.length + ' colonne' + (e.base.length > 1 ? 's' : '') + ')</div>' + (e.base.length ? colonnes(e.base) : '<i>le noyau est réduit au mot nul</i>') + '</div>'; }
+    if (kind === 'verif') {
+      h += '<div class="la-bloc"><div class="la-titre">Matrice de départ × chaque colonne de la base</div><div class="la-eqs">';
+      e.base.forEach(function (v, q) {
+        var res = M0.map(function (row) { var s = 0; for (var jj = 0; jj < N; jj++) { s ^= row[jj] & v[jj]; } return s; });
+        h += '<div>H · ' + vec(v) + ' = ' + vec(res) + (res.every(function (x) { return !x; }) ? ' <b style="color:#006C65">✓</b>' : '') + '</div>';
+      });
       h += '</div></div>';
-      txt = 'Rang = nombre de pivots = ' + rang + '. Théorème du rang : dim ker = ' + N + ' − ' + rang + ' = ' + k + ', donc ' + Math.pow(2, k) + ' solutions (colonnes de la base et leurs sommes).';
+    }
+    if (kind === 'all') {
+      var kk = e.base.length, tous = [], m, q2;
+      for (m = 0; m < (1 << kk); m++) { var v = [0, 0, 0, 0, 0, 0, 0]; for (q2 = 0; q2 < kk; q2++) { if (m & (1 << q2)) { for (j = 0; j < N; j++) { v[j] ^= e.base[q2][j]; } } } tous.push(v); }
+      h += '<div class="la-bloc"><div class="la-titre">Les ' + tous.length + ' solutions</div>' + colonnes(tous) + '</div>';
     }
     zone.innerHTML = h;
-    val.innerHTML = '<b>Étape ' + idx + ' / ' + (etapes.length - 1) + '</b><br>' + txt;
+    val.innerHTML = '<b>Étape ' + idx + ' / ' + (etapes.length - 1) + '</b><br>' + e.txt;
     document.getElementById('w3-s').disabled = idx >= etapes.length - 1;
     document.getElementById('w3-t').disabled = idx >= etapes.length - 1;
   }
   zone.addEventListener('click', function (ev) { var t = ev.target; if (idx !== 0 || !t.getAttribute || t.getAttribute('data-i') === null) { return; } M0[parseInt(t.getAttribute('data-i'), 10)][parseInt(t.getAttribute('data-j'), 10)] ^= 1; calculer(); dessiner(); });
   document.getElementById('w3-s').addEventListener('click', function () { if (idx < etapes.length - 1) { idx++; dessiner(); } });
-  document.getElementById('w3-t').addEventListener('click', function () { idx = etapes.length - 1; dessiner(); });
+  document.getElementById('w3-t').addEventListener('click', function () { var f = -1, q; for (q = 0; q < etapes.length; q++) { if (etapes[q].kind === 'fin') { f = q; break; } } idx = (f > idx) ? f : etapes.length - 1; dessiner(); });
   document.getElementById('w3-r').addEventListener('click', function () { idx = 0; dessiner(); });
   document.getElementById('w3-a').addEventListener('click', function () { M0 = M0.map(function (r) { return r.map(function () { return Math.random() < 0.5 ? 1 : 0; }); }); calculer(); dessiner(); });
   calculer(); dessiner();
 })();
 </script>
+
+### Trois exemples pour fixer les idées
+
+Le pivot de Gauss est une procédure mécanique&nbsp;; trois exemples, d'abord sur les réels, puis sur $\mathbb{F}_2$, enfin pour le code de Hamming, montrent ce qu'elle fabrique.
+
+<div class="bloc bloc-ex">
+<div class="bloc-titre">Exemple 1&nbsp;: un noyau réel, pas à pas</div>
+<p>On cherche les solutions de $Ax = 0$ pour</p>
+<p style="text-align:center">$A = \begin{pmatrix} 1 & 2 & 0 & -1 \\ 2 & 4 & 1 & 1 \\ 1 & 2 & 1 & 2 \end{pmatrix}.$</p>
+<p><b>Réduction.</b> On retranche deux fois la ligne $1$ à la ligne $2$ ($L_2 \leftarrow L_2 - 2L_1$) et une fois à la ligne $3$ ($L_3 \leftarrow L_3 - L_1$)&nbsp;; puis $L_3 \leftarrow L_3 - L_2$&nbsp;:</p>
+<p style="text-align:center">$\begin{pmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 3 \\ 1 & 2 & 1 & 2 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 1 & 3 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 0 \end{pmatrix}.$</p>
+<p>Les pivots sont dans les colonnes $1$ et $3$, donc <b>rang&nbsp;$A = 2$</b>. La ligne nulle dit que la troisième équation était la deuxième moins la première, donc redondante. Les inconnues libres sont $x_2$ et $x_4$.</p>
+<p><b>Équations.</b> Les deux lignes restantes donnent $x_1 + 2x_2 - x_4 = 0$ et $x_3 + 3x_4 = 0$, soit $x_1 = -2x_2 + x_4$ et $x_3 = -3x_4$. Toute solution s'écrit</p>
+<p style="text-align:center">$x = x_2 \begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix} + x_4 \begin{pmatrix} 1 \\ 0 \\ -3 \\ 1 \end{pmatrix}.$</p>
+<p>Ces deux vecteurs forment une base du noyau, qui est un <b>plan</b> de $\mathbb{R}^4$&nbsp;: $\dim\ker A = 4 - 2 = 2$ (théorème du rang). Vérification pour le premier&nbsp;: $-2 + 2 + 0 + 0 = 0$, $-4 + 4 + 0 + 0 = 0$ et $-2 + 2 + 0 + 0 = 0$.</p>
+<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">matrice de départ</div><table class="mtx"><tr><th class=""></th><th class=""></th><th class=""></th><th class=""></th></tr><tr><td class="">1</td><td class="">2</td><td class="z">0</td><td class="">−1</td></tr><tr><td class="">2</td><td class="">4</td><td class="">1</td><td class="">1</td></tr><tr><td class="">1</td><td class="">2</td><td class="">1</td><td class="">2</td></tr></table></div><div class="la-fl">→</div><div class="la-bloc"><div class="la-titre">matrice réduite</div><table class="mtx"><tr><th class="pv"></th><th class="lb"></th><th class="pv"></th><th class="lb"></th></tr><tr><td class="pv">1</td><td class="">2</td><td class="z">0</td><td class="">−1</td></tr><tr><td class="z">0</td><td class="z">0</td><td class="pv">1</td><td class="">3</td></tr><tr><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td></tr></table></div><div class="la-fl">⇒</div><div class="la-bloc"><div class="la-titre">base du noyau (2 vecteurs de ℝ⁴)</div><div class="la-ill" style="margin:0;gap:0.5em"><table class="mtx col"><tr><td class="lb">−2</td></tr><tr><td class="lb">1</td></tr><tr><td class="z">0</td></tr><tr><td class="z">0</td></tr></table><table class="mtx col"><tr><td class="lb">1</td></tr><tr><td class="z">0</td></tr><tr><td class="lb">−3</td></tr><tr><td class="lb">1</td></tr></table></div></div></div><p class="fig-val note">Cases roses&nbsp;: pivots (colonnes $1$ et $3$). Barre rose&nbsp;: inconnue à pivot&nbsp;; barre bleue&nbsp;: inconnue libre ($x_2$ et $x_4$). Chaque vecteur de la base est un $1$ sur une inconnue libre, complété par les valeurs que les équations imposent aux inconnues à pivot.</p>
+</div>
+
+<div class="bloc bloc-ex">
+<div class="bloc-titre">Exemple 2&nbsp;: sur $\mathbb{F}_2$, avec une équation redondante</div>
+<p>Soit le système $Hx = 0$ de trois équations à cinq inconnues, où $+$ désigne l'addition modulo $2$&nbsp;:</p>
+<p style="text-align:center">$H = \begin{pmatrix} 1 & 1 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 & 1 \end{pmatrix}.$</p>
+<p><b>Réduction.</b> La ligne $3$ est la somme des lignes $1$ et $2$ (case par case modulo $2$)&nbsp;: elle ne contient aucune information nouvelle, et $L_3 \leftarrow L_3 + L_1 + L_2$ la remplace par des zéros. Il reste à éliminer le $1$ de la ligne $1$ sous le pivot de la colonne $2$, avec $L_1 \leftarrow L_1 + L_2$&nbsp;:</p>
+<p style="text-align:center">$\begin{pmatrix} 1 & 1 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix} \to \begin{pmatrix} 1 & 0 & 1 & 1 & 1 \\ 0 & 1 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$</p>
+<p>Rang&nbsp;$2$, pivots en colonnes $1$ et $2$, inconnues libres $x_3$, $x_4$, $x_5$. Les équations sont $x_1 = x_3 + x_4 + x_5$ et $x_2 = x_3 + x_5$ (sur $\mathbb{F}_2$, $-$ et $+$ coïncident).</p>
+<p><b>Une solution par inconnue libre.</b></p>
+<table class="tbl">
+<tr><th>on prend</th><th>$x_1 = x_3 + x_4 + x_5$</th><th>$x_2 = x_3 + x_5$</th><th>solution</th></tr>
+<tr><td>$x_3 = 1$, $x_4 = x_5 = 0$</td><td>$1$</td><td>$1$</td><td>$(1, 1, 1, 0, 0)$</td></tr>
+<tr><td>$x_4 = 1$, $x_3 = x_5 = 0$</td><td>$1$</td><td>$0$</td><td>$(1, 0, 0, 1, 0)$</td></tr>
+<tr><td>$x_5 = 1$, $x_3 = x_4 = 0$</td><td>$1$</td><td>$1$</td><td>$(1, 1, 0, 0, 1)$</td></tr>
+</table>
+<p>Le noyau est de dimension $5 - 2 = 3$ et compte $2^3 = 8$ vecteurs, les sommes de ces trois colonnes (le mot nul pour la somme vide). Par exemple, $(1,1,1,0,0) + (1,0,0,1,0) = (0,1,1,1,0)$, et $H$ appliquée à ce vecteur donne bien $0$&nbsp;: les trois équations s'écrivent $0 + 1 + 0 + 1 + 0 = 0$, $1 + 1 + 0 = 0$ et $0 + 1 + 1 + 0 = 0$.</p>
+<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">H</div><div class="la-gk la-barres" style="grid-template-columns:repeat(5,var(--s))"><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span></div><div class="la-gk" style="grid-template-columns:repeat(5,var(--s))"><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span></div></div><div class="la-fl">→</div><div class="la-bloc"><div class="la-titre">H réduite</div><div class="la-gk la-barres" style="grid-template-columns:repeat(5,var(--s))"><span class="la-barre pv"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre lb"></span><span class="la-barre lb"></span></div><div class="la-gk" style="grid-template-columns:repeat(5,var(--s))"><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span></div></div><div class="la-fl">⇒</div><div class="la-bloc"><div class="la-titre">noyau&nbsp;: 3 colonnes</div><div class="la-gk la-barres" style="grid-template-columns:repeat(3,var(--s))"><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span></div><div class="la-gk" style="grid-template-columns:repeat(3,var(--s))"><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span></div></div></div><p class="fig-val note">La ligne du bas de $H$ est la somme des deux autres&nbsp;: elle devient une ligne de zéros. Le noyau (à droite, les trois solutions en colonnes) est de dimension $5 - 2 = 3$.</p>
+</div>
+
+<div class="bloc bloc-ex">
+<div class="bloc-titre">Exemple 3&nbsp;: la matrice de contrôle du code de Hamming</div>
+<p>C'est la situation de la figure ci-dessus. Après réduction, la matrice de départ devient celle dont les colonnes sont les écritures binaires de $1$ à $7$&nbsp;:</p>
+<p style="text-align:center">$\begin{pmatrix} 1 & 0 & 1 & 0 & 1 & 0 & 1 \\ 0 & 1 & 1 & 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 & 1 & 1 & 1 \end{pmatrix}.$</p>
+<p>Rang $3$, pivots en colonnes $1$, $2$ et $4$. Les inconnues libres $x_3$, $x_5$, $x_6$, $x_7$ sont les <b>bits de données</b>, et les équations calculent les <b>bits de redondance</b>&nbsp;:</p>
+<p style="text-align:center">$x_1 = x_3 + x_5 + x_7, \qquad x_2 = x_3 + x_6 + x_7, \qquad x_4 = x_5 + x_6 + x_7.$</p>
+<p>Les quatre solutions obtenues en mettant tour à tour un seul bit de données à $1$ sont $(1,1,1,0,0,0,0)$, $(1,0,0,1,1,0,0)$, $(0,1,0,1,0,1,0)$ et $(1,1,0,1,0,0,1)$&nbsp;: <b>ce sont les colonnes d'une matrice génératrice</b>. Pour envoyer les quatre bits $x_3 x_5 x_6 x_7 = 1\,0\,1\,1$, les équations donnent $x_1 = 1 + 0 + 1 = 0$, $x_2 = 1 + 1 + 1 = 1$ et $x_4 = 0 + 1 + 1 = 0$, soit le mot $(0, 1, 1, 0, 0, 1, 1)$. On le retrouve en ajoutant les colonnes de $x_3$, $x_6$ et $x_7$&nbsp;: $(1,1,1,0,0,0,0) + (0,1,0,1,0,1,0) + (1,1,0,1,0,0,1) = (0,1,1,0,0,1,1)$.</p>
+<p>Passer des équations aux solutions (le noyau) et des solutions aux équations sont deux lectures du même objet, le code&nbsp;: la première est un pivot de Gauss, la seconde une résolution du système orthogonal.</p>
+<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">matrice de contrôle réduite</div><div class="la-gk la-barres" style="grid-template-columns:repeat(7,var(--s))"><span class="la-barre pv"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre lb"></span><span class="la-barre lb"></span></div><div class="la-gk" style="grid-template-columns:repeat(7,var(--s))"><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span></div></div><div class="la-fl">⇒</div><div class="la-bloc"><div class="la-titre">noyau&nbsp;: 4 colonnes</div><div class="la-gk la-barres" style="grid-template-columns:repeat(4,var(--s))"><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span><span class="la-barre "></span></div><div class="la-gk" style="grid-template-columns:repeat(4,var(--s))"><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span></div></div></div><p class="fig-val note">Le noyau de la matrice réduite est le code de Hamming&nbsp;: quatre colonnes indépendantes, une par bit de donnée.</p>
+<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">bits de donnée 1 0 1 1 → mot du code</div><div class="la-gk la-barres" style="grid-template-columns:repeat(7,var(--s))"><span class="la-barre pv"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre lb"></span><span class="la-barre lb"></span></div><div class="la-gk" style="grid-template-columns:repeat(7,var(--s))"><span class="c c-d pv"></span><span class="c c-d u pv"></span><span class="c c-d u"></span><span class="c c-d pv"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span></div></div></div><p class="fig-val note">Message $x_3 x_5 x_6 x_7 = 1\,0\,1\,1$&nbsp;: les inconnues libres (barres bleues) reçoivent les bits du message, les équations calculent les trois bits de redondance (barres roses, bordure rose).</p>
+</div>
+
+### Dualité&nbsp;: engendrer ou contraindre
+
+<p>Un sous-espace se décrit toujours de deux façons. On peut donner des vecteurs qui l'<b>engendrent</b> (description paramétrique), ou des équations qu'il <b>vérifie</b> (description implicite). Un plan de l'espace en est l'image la plus nette&nbsp;: «&nbsp;l'ensemble des $s\vec{u} + t\vec{v}$&nbsp;» d'un côté, «&nbsp;l'ensemble des points $x$ tels que $\vec{n}\cdot x = 0$&nbsp;» de l'autre, où $\vec{n}$ est un vecteur perpendiculaire au plan. La première description est une matrice $G$ dont les <b>colonnes</b> sont $\vec{u}$ et $\vec{v}$, la seconde une matrice $H$ dont la <b>ligne</b> est $\vec{n}$.</p>
+
+<div class="fig">
+<div class="fig-titre">Un plan, deux descriptions</div>
+<p class="fig-ctl"><label>Plan&nbsp;: <select id="pd-p"><option value="0">engendré par (1, 0, 1) et (0, 1, 2)</option><option value="1">engendré par (1, 1, 0) et (0, 0, 1)</option><option value="2">engendré par (1, 0, 0) et (0, 1, 0)</option></select></label></p>
+<div class="ctl-grid2">
+<p class="fig-ctl"><label for="pd-s">Coefficient $s$ de $\vec{u}$&nbsp;: <span id="pd-sv" class="badge"></span></label><input type="range" id="pd-s" min="-1" max="1" step="0.1" value="0.6"></p>
+<p class="fig-ctl"><label for="pd-t">Coefficient $t$ de $\vec{v}$&nbsp;: <span id="pd-tv" class="badge"></span></label><input type="range" id="pd-t" min="-1" max="1" step="0.1" value="0.5"></p>
+</div>
+<p class="fig-ctl"><label for="pd-a">Point de vue&nbsp;: <span id="pd-av" class="badge"></span></label><input type="range" id="pd-a" min="-180" max="180" step="5" value="-35"></p>
+<svg id="pd-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="Un plan de l'espace engendré par deux vecteurs, et le vecteur normal qui lui est orthogonal"></svg>
+<p class="fig-val" id="pd-val"></p>
+<p class="fig-val note">Les colonnes de $G$ ($\vec{u}$ en bleu, $\vec{v}$ en orange) <b>engendrent</b> le plan&nbsp;: tout point est $s\vec{u} + t\vec{v}$. La ligne de $H$ ($\vec{n}$ en vert) <b>définit</b> le plan par l'équation $\vec{n}\cdot x = 0$&nbsp;: c'est le vecteur orthogonal au plan. Ici $\vec{n} = \vec{u} \times \vec{v}$.</p>
+</div>
+<script>
+(function () {
+  var PL = [[[1, 0, 1], [0, 1, 2]], [[1, 1, 0], [0, 0, 1]], [[1, 0, 0], [0, 1, 0]]];
+  var sp = document.getElementById('pd-p'), ss = document.getElementById('pd-s'), st = document.getElementById('pd-t'), sa = document.getElementById('pd-a'), svg = document.getElementById('pd-svg'), val = document.getElementById('pd-val');
+  function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
+  function mul(A, B) { var C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i, j, k; for (i = 0; i < 3; i++) { for (j = 0; j < 3; j++) { for (k = 0; k < 3; k++) { C[i][j] += A[i][k] * B[k][j]; } } } return C; }
+  function rx(d) { var t = d * Math.PI / 180, c = Math.cos(t), s_ = Math.sin(t); return [[1, 0, 0], [0, c, -s_], [0, s_, c]]; }
+  function rz(d) { var t = d * Math.PI / 180, c = Math.cos(t), s_ = Math.sin(t); return [[c, -s_, 0], [s_, c, 0], [0, 0, 1]]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function nb(x) { return String(Math.round(x * 100) / 100).replace('.', ',').replace('-', '−'); }
+  function maj() {
+    var u = PL[+sp.value][0], v = PL[+sp.value][1], n = cross(u, v), s = +ss.value, t = +st.value, W = larg(svg), H = Math.round(Math.max(280, Math.min(420, W * 0.62))), k = H * 0.15, cx = W / 2, cy = H * 0.52, V = mul(rx(-62), rz(+sa.value));
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    document.getElementById('pd-sv').textContent = nb(s); document.getElementById('pd-tv').textContent = nb(t); document.getElementById('pd-av').textContent = sa.value + '°';
+    function P(p) { var r = [0, 1, 2].map(function (i) { return V[i][0] * p[0] + V[i][1] * p[1] + V[i][2] * p[2]; }); return [cx + k * r[0], cy - k * r[1]]; }
+    function f(a) { return a[0].toFixed(1) + ',' + a[1].toFixed(1); }
+    function comb(a, x, b, y) { return [a[0] * x + b[0] * y, a[1] * x + b[1] * y, a[2] * x + b[2] * y]; }
+    var h = '<defs>' + ['#004D80', '#C2770B', '#006C65', '#970E53'].map(function (c, i) { return '<marker id="pd-m' + i + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="' + c + '"/></marker>'; }).join('') + '</defs>';
+    ['x', 'y', 'z'].forEach(function (nm, i) { var e = [0, 0, 0], e2 = [0, 0, 0]; e[i] = -1.7; e2[i] = 1.7; var a = P(e), b = P(e2); h += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="#CBD5E1" stroke-width="1.2"/><text x="' + (b[0] + 6).toFixed(1) + '" y="' + (b[1] + 4).toFixed(1) + '" font-size="12" fill="#94A3B8" font-style="italic" font-family="Georgia,serif">' + nm + '</text>'; });
+    /* plan : quadrillage des combinaisons s u + t v */
+    var cor = [comb(u, -1, v, -1), comb(u, 1, v, -1), comb(u, 1, v, 1), comb(u, -1, v, 1)].map(P);
+    h += '<polygon points="' + cor.map(f).join(' ') + '" fill="#004D80" fill-opacity="0.14" stroke="#004D80" stroke-width="1.4" stroke-linejoin="round"/>';
+    [-0.5, 0, 0.5].forEach(function (q) { var a = P(comb(u, q, v, -1)), b = P(comb(u, q, v, 1)), c = P(comb(u, -1, v, q)), d = P(comb(u, 1, v, q)); h += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="#004D80" stroke-opacity="0.25"/><line x1="' + c[0].toFixed(1) + '" y1="' + c[1].toFixed(1) + '" x2="' + d[0].toFixed(1) + '" y2="' + d[1].toFixed(1) + '" stroke="#004D80" stroke-opacity="0.25"/>'; });
+    /* vecteur normal */
+    var ln = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) || 1, nn = n.map(function (x) { return 1.35 * x / ln; }), O = P([0, 0, 0]), pn = P(nn), pnb = P(nn.map(function (x) { return -x; }));
+    h += '<line x1="' + O[0].toFixed(1) + '" y1="' + O[1].toFixed(1) + '" x2="' + pnb[0].toFixed(1) + '" y2="' + pnb[1].toFixed(1) + '" stroke="#006C65" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.6"/>';
+    h += '<line x1="' + O[0].toFixed(1) + '" y1="' + O[1].toFixed(1) + '" x2="' + pn[0].toFixed(1) + '" y2="' + pn[1].toFixed(1) + '" stroke="#006C65" stroke-width="3" marker-end="url(#pd-m2)"/>';
+    h += '<text x="' + (pn[0] + 8).toFixed(1) + '" y="' + (pn[1] + 2).toFixed(1) + '" font-size="14" fill="#006C65" font-weight="bold" font-style="italic" font-family="Georgia,serif">n</text>';
+    /* u, v, point */
+    var pu = P(u), pv = P(v), pp = P(comb(u, s, v, t)), ps = P(comb(u, s, v, 0));
+    h += '<line x1="' + O[0].toFixed(1) + '" y1="' + O[1].toFixed(1) + '" x2="' + pu[0].toFixed(1) + '" y2="' + pu[1].toFixed(1) + '" stroke="#004D80" stroke-width="3" marker-end="url(#pd-m0)"/><line x1="' + O[0].toFixed(1) + '" y1="' + O[1].toFixed(1) + '" x2="' + pv[0].toFixed(1) + '" y2="' + pv[1].toFixed(1) + '" stroke="#C2770B" stroke-width="3" marker-end="url(#pd-m1)"/>';
+    h += '<text x="' + (pu[0] + 6).toFixed(1) + '" y="' + (pu[1] + 14).toFixed(1) + '" font-size="14" fill="#004D80" font-weight="bold" font-style="italic" font-family="Georgia,serif">u</text><text x="' + (pv[0] + 6).toFixed(1) + '" y="' + (pv[1] + 14).toFixed(1) + '" font-size="14" fill="#C2770B" font-weight="bold" font-style="italic" font-family="Georgia,serif">v</text>';
+    h += '<line x1="' + O[0].toFixed(1) + '" y1="' + O[1].toFixed(1) + '" x2="' + ps[0].toFixed(1) + '" y2="' + ps[1].toFixed(1) + '" stroke="#004D80" stroke-width="2" opacity="0.8"/><line x1="' + ps[0].toFixed(1) + '" y1="' + ps[1].toFixed(1) + '" x2="' + pp[0].toFixed(1) + '" y2="' + pp[1].toFixed(1) + '" stroke="#C2770B" stroke-width="2" opacity="0.8"/>';
+    h += '<circle cx="' + pp[0].toFixed(1) + '" cy="' + pp[1].toFixed(1) + '" r="6" fill="#970E53" stroke="#fff" stroke-width="2"/><text x="' + (pp[0] + 9).toFixed(1) + '" y="' + (pp[1] - 8).toFixed(1) + '" font-size="13" fill="#970E53" font-weight="bold" font-style="italic" font-family="Georgia,serif">x</text>';
+    svg.innerHTML = h;
+    var x = comb(u, s, v, t), dot = n[0] * x[0] + n[1] * x[1] + n[2] * x[2];
+    val.innerHTML = '$G = \\begin{pmatrix} ' + [0, 1, 2].map(function (i) { return u[i] + ' & ' + v[i]; }).join(' \\\\ ') + ' \\end{pmatrix}, \\qquad H = \\begin{pmatrix} ' + n.join(' & ') + ' \\end{pmatrix}, \\qquad HG = 0.$<br>Le point $x = s\\vec{u} + t\\vec{v} = (' + x.map(nb).join(' ; ') + ')$ vérifie $\\vec{n} \\cdot x = ' + nb(dot) + '$ (équation du plan&nbsp;: $' + n.map(function (c, i) { return c ? (c < 0 ? '-' : '+') + (Math.abs(c) === 1 ? '' : Math.abs(c)) + ['x', 'y', 'z'][i] : ''; }).join('').replace(/^\+/, '') + ' = 0$).';
+    if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([val]).catch(function () {}); }
+  }
+  [sp, ss, st, sa].forEach(function (e) { e.addEventListener('input', maj); e.addEventListener('change', maj); });
+  (function (iw) { window.addEventListener('resize', function () { if (window.innerWidth !== iw) { iw = window.innerWidth; maj(); } }); })(window.innerWidth);
+  maj();
+})();
+</script>
+
+<p>Le plan engendré par $\vec{u} = (1, 0, 1)$ et $\vec{v} = (0, 1, 2)$ en est un exemple. Le vecteur $\vec{n} = \vec{u} \times \vec{v} = (-1, -2, 1)$ est orthogonal à $\vec{u}$ ($-1 + 0 + 1 = 0$) et à $\vec{v}$ ($0 - 2 + 2 = 0$), et le plan est $-x - 2y + z = 0$, soit $z = x + 2y$. Une <b>droite</b> de l'espace se décrit de même, soit par un vecteur directeur (une colonne de $G$, trois lignes), soit par deux équations (deux lignes de $H$)&nbsp;: la droite engendrée par $(1, 2, 3)$ est aussi $\{2x - y = 0,\ 3x - z = 0\}$. Dans les deux cas, <b>les dimensions se complètent</b>&nbsp;: $\dim\operatorname{Im} G + \operatorname{rang} H = 2 + 1 = 3 = 1 + 2$, comme $k + (n - k) = n$.</p>
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Dualité entre matrice génératrice et matrice de contrôle</div>
+<p>Soit $C \subset \mathbb{F}^n$ un sous-espace de dimension $k$, $G$ ($n \times k$, de rang $k$) une matrice génératrice et $H$ ($(n-k) \times n$, de rang $n-k$) une matrice de contrôle de $C$. Alors</p>
+<p style="text-align:center">$C = \operatorname{Im} G = \ker H, \qquad HG = 0.$</p>
+<p>De plus, les <b>lignes de $H$</b> forment une base de l'orthogonal $C^{\perp} = \{y : y \cdot x = 0 \text{ pour tout } x \in C\}$ et les <b>colonnes de $G$</b> une base de $(C^{\perp})^{\perp} = C$&nbsp;: $H^{\top}$ est une matrice génératrice de $C^{\perp}$, et $G^{\top}$ en est une matrice de contrôle. Le dual d'un dual est le sous-espace de départ.</p>
+</div>
+
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Démonstration</div>
+<p>$HG = 0$ dit que chaque ligne de $H$ est orthogonale à chaque colonne de $G$, donc à $C = \operatorname{Im} G$&nbsp;: les lignes de $H$ sont dans $C^{\perp}$. Elles sont indépendantes (rang $n - k$) et $\dim C^{\perp} = n - k$ (c'est le théorème du rang appliqué à $x \mapsto G^{\top} x$, de noyau $C^{\perp}$). Elles forment donc une base de $C^{\perp}$. $\square$</p>
+</div>
+
+<p>Les deux conversions sont donc <b>la même opération</b>, le calcul d'un noyau&nbsp;:</p>
+<table class="tbl">
+<tr><th></th><th>description paramétrique</th><th>description implicite</th></tr>
+<tr><th>on donne</th><td>$k$ colonnes qui engendrent&nbsp;: $G$</td><td>$n - k$ équations indépendantes&nbsp;: $H$</td></tr>
+<tr><th>le sous-espace est</th><td>l'image $\{Gm\}$</td><td>le noyau $\{x : Hx = 0\}$</td></tr>
+<tr><th>pour tester un vecteur</th><td>résoudre $Gm = x$ (long)</td><td>calculer $Hx$ (immédiat)</td></tr>
+<tr><th>pour fabriquer un vecteur</th><td>calculer $Gm$ (immédiat)</td><td>résoudre $Hx = 0$ (long)</td></tr>
+<tr><th>passage à l'autre</th><td>$H$&nbsp;: les lignes sont une base du noyau de $G^{\top}$</td><td>$G$&nbsp;: les colonnes sont une base du noyau de $H$</td></tr>
+</table>
+<p>Géométriquement, <b>décrire par des vecteurs, c'est dire où le sous-espace va</b>, et <b>décrire par des équations, c'est dire d'où il est interdit de s'écarter</b>. Pour un code, la première description sert à <b>coder</b> (fabriquer des mots valides), la seconde à <b>vérifier</b> (détecter qu'un mot reçu ne l'est pas), et c'est pourquoi le décodage s'écrit avec $H$.</p>
+
+<div class="bloc bloc-ex">
+<div class="bloc-titre">Exemple 4&nbsp;: l'aller-retour entre $G$ et $H$</div>
+<p>Reprenons les trois solutions de l'exemple 2, que l'on met en <b>lignes</b> d'une matrice $G^{\top}$ de $\mathbb{F}_2^{3 \times 5}$&nbsp;; ses lignes sont $(1,1,1,0,0)$, $(1,0,0,1,0)$, $(1,1,0,0,1)$. Pour retrouver les équations, on calcule le noyau de $G^{\top}$. Le pivot de Gauss ($L_2 \leftarrow L_2 + L_1$, $L_3 \leftarrow L_3 + L_1$, puis $L_1 \leftarrow L_1 + L_2$ et $L_2 \leftarrow L_2 + L_3$) donne</p>
+<p style="text-align:center">$\begin{pmatrix} 1 & 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 & 1 \\ 0 & 0 & 1 & 0 & 1 \end{pmatrix}, \qquad y_1 = y_4, \quad y_2 = y_4 + y_5, \quad y_3 = y_5.$</p>
+<p>Les inconnues libres sont $y_4$ et $y_5$, et l'on obtient comme base du noyau $(1, 1, 0, 1, 0)$ (pour $y_4 = 1$) et $(0, 1, 1, 0, 1)$ (pour $y_5 = 1$). Ce sont <b>exactement les deux premières lignes de la matrice $H$ de l'exemple 2</b>&nbsp;: on retrouve les équations de départ (la troisième n'était que leur somme). Les deux calculs, de $H$ vers $G$ et de $G$ vers $H$, se font par le même pivot de Gauss.</p>
+<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">$G^{\top}$ (solutions en lignes)</div><div class="la-gk" style="grid-template-columns:repeat(5,var(--s))"><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span></div></div><div class="la-fl">→</div><div class="la-bloc"><div class="la-titre">réduite</div><div class="la-gk la-barres" style="grid-template-columns:repeat(5,var(--s))"><span class="la-barre pv"></span><span class="la-barre pv"></span><span class="la-barre pv"></span><span class="la-barre lb"></span><span class="la-barre lb"></span></div><div class="la-gk" style="grid-template-columns:repeat(5,var(--s))"><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d"></span><span class="c c-d u"></span><span class="c c-d"></span><span class="c c-d u"></span></div></div><div class="la-fl">⇒</div><div class="la-bloc"><div class="la-titre">noyau&nbsp;: lignes de $H$</div><div class="la-gk" style="grid-template-columns:repeat(5,var(--s))"><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span></div></div></div><p class="fig-val note">Les lignes (bleues) $(1,1,1,0,0)$, $(1,0,0,1,0)$, $(1,1,0,0,1)$ engendrent le code&nbsp;; le noyau de leur matrice redonne deux équations (roses), celles de l'exemple 2.</p>
+</div>
+
+<div class="bloc bloc-ex">
+<div class="bloc-titre">Exemple 5&nbsp;: sur $\mathbb{F}_2$, un sous-espace peut contenir son orthogonal</div>
+<p>Sur les réels, un sous-espace $C$ et son orthogonal $C^{\perp}$ sont en somme directe, parce que $x \cdot x = 0$ force $x = 0$. Sur $\mathbb{F}_2$, ce n'est plus vrai&nbsp;: $x \cdot x$ est la parité du poids de $x$, donc <b>tout mot de poids pair est orthogonal à lui-même</b>. Pour le code de Hamming, les trois lignes de $H$, comme $(1,0,1,0,1,0,1)$, ont pour poids $4$, et leurs sommes aussi. Le dual $C^{\perp}$ est formé du mot nul et de <b>sept mots de poids $4$</b> (les compléments des sept droites du plan de Fano), et ces mots sont eux-mêmes des mots du code de Hamming&nbsp;: $C^{\perp} \subset C$, de dimensions $3$ et $4$. On le vérifie en calculant $H$ appliquée à $(1,0,1,0,1,0,1)$&nbsp;: $4$, $2$ et $2$ sont pairs. Ce phénomène n'a aucun analogue géométrique dans $\mathbb{R}^3$, où un plan ne contient jamais sa normale.</p>
+<div class="la-ill la" style="--s:24px"><div class="la-bloc"><div class="la-titre">les 8 mots de $C^{\perp}$</div><div class="la-gk" style="grid-template-columns:repeat(8,var(--s))"><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s u"></span><span class="c c-s"></span><span class="c c-s"></span><span class="c c-s u"></span></div></div><div class="la-fl">⊂</div><div class="la-bloc"><div class="la-titre">code de Hamming $C$ (16 mots, dont ces 8)</div><div class="la-info" style="min-height:0;margin:0;max-width:16em">$H$ appliquée à chacun de ces mots donne $(0,0,0)$&nbsp;: ils sont dans le noyau de $H$, donc dans $C$.</div></div></div><p class="fig-val note">À gauche, les colonnes sont le mot nul et les sept mots de poids $4$ (compléments des droites du plan de Fano).</p>
+</div>
 
 ### Le syndrome&nbsp;: détecter, localiser, corriger
 
@@ -713,7 +909,7 @@ Chaque notion des codes correcteurs est une notion d'algèbre linéaire.
 </details>
 
 <details class="exercice">
-<summary class="exercice-titre">Codes correcteurs&nbsp;: cinq exercices</summary>
+<summary class="exercice-titre">Codes correcteurs&nbsp;: sept exercices</summary>
 <p><b>1.</b> Pour le code de répétition de longueur $3$, donner une matrice génératrice, une matrice de contrôle, la distance minimale et les syndromes des trois erreurs simples.</p>
 <details class="solution">
 <summary>Solution</summary>
@@ -738,6 +934,16 @@ Chaque notion des codes correcteurs est une notion d'algèbre linéaire.
 <details class="solution">
 <summary>Solution</summary>
 <p>Il faut $r$ équations avec $2^r - 1 \geq 11 + r$. Pour $r = 3$, $7 < 14$&nbsp;; pour $r = 4$, $15 \geq 15$&nbsp;: $r = 4$ convient, et c'est un code de Hamming <i>complet</i>, de longueur $n = 2^4 - 1 = 15$ et de dimension $k = 11$. Son rendement est $\frac{11}{15} \approx 0{,}73$.</p>
+</details>
+<p><b>6.</b> Le code $C \subset \mathbb{F}_2^4$ est engendré par $(1,1,0,0)$ et $(0,0,1,1)$. Donner une matrice de contrôle. Que remarque-t-on&nbsp;?</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>Un mot $x = (x_1, x_2, x_3, x_4)$ est dans $C$ si et seulement si $x_1 = x_2$ et $x_3 = x_4$, soit les équations $x_1 + x_2 = 0$ et $x_3 + x_4 = 0$&nbsp;: $H = \begin{pmatrix} 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 \end{pmatrix}$. Les lignes de $H$ sont <b>les générateurs de $C$</b>&nbsp;: $C^{\perp} = C$, le code est <b>auto-dual</b> (la dimension est $2 = 4/2$). Géométriquement, c'est un sous-espace égal à son orthogonal, ce qui n'arrive jamais sur les réels.</p>
+</details>
+<p><b>7.</b> Le code $C \subset \mathbb{F}_2^5$ a pour matrice de contrôle $H = \begin{pmatrix} 1 & 0 & 1 & 1 & 0 \\ 0 & 1 & 0 & 1 & 1 \end{pmatrix}$. Trouver une matrice génératrice, puis retrouver $H$ à partir d'elle.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>$H$ est déjà réduite&nbsp;: pivots en colonnes $1$ et $2$, inconnues libres $x_3$, $x_4$, $x_5$, avec $x_1 = x_3 + x_4$ et $x_2 = x_4 + x_5$. Les trois solutions sont $(1,0,1,0,0)$ pour $x_3 = 1$, $(1,1,0,1,0)$ pour $x_4 = 1$ et $(0,1,0,0,1)$ pour $x_5 = 1$&nbsp;: ce sont les colonnes de $G$. Inversement, le noyau de la matrice dont les lignes sont ces trois vecteurs (par pivot) a pour base $(1,0,1,1,0)$ et $(0,1,0,1,1)$, les lignes de $H$&nbsp;: les deux conversions se compensent.</p>
 </details>
 </details>
 
