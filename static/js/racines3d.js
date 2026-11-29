@@ -52,8 +52,8 @@ if (hote) {
     };
 
     function construire() {
-      let a = parseFloat(sa.value), b = parseFloat(sb.value), c = parseFloat(sc.value);
-      if (Math.abs(a) < 0.5) { a = a < 0 ? -0.5 : 0.5; }
+      /* le curseur de a va de -1,5 à 1,5 et saute la zone |a| < 0,5 (parabole trop plate) : a = curseur ± 0,5 */
+      const ua = parseFloat(sa.value), b = parseFloat(sb.value), c = parseFloat(sc.value), a = ua < 0 ? ua - 0.5 : ua + 0.5;
       document.getElementById('r3-av').textContent = fr(a, 2);
       document.getElementById('r3-bv').textContent = fr(b, 1);
       document.getElementById('r3-cv').textContent = fr(c, 1);

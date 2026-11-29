@@ -471,10 +471,10 @@ Dans la scène suivante, le plan horizontal est le plan complexe (l'axe réel en
 
 <div class="fig" style="max-width:46rem">
 <div class="fig-titre">Les racines cachées d'une parabole</div>
-<div id="r3-ctl">
-<p class="fig-ctl"><label for="r3-a">$a$ = <span id="r3-av" class="badge"></span></label><input type="range" id="r3-a" min="-2" max="2" step="0.25" value="1"></p>
-<p class="fig-ctl"><label for="r3-b">$b$ = <span id="r3-bv" class="badge"></span></label><input type="range" id="r3-b" min="-5" max="5" step="0.5" value="-2"></p>
-<p class="fig-ctl"><label for="r3-c">$c$ = <span id="r3-cv" class="badge"></span></label><input type="range" id="r3-c" min="-6" max="6" step="0.5" value="3"></p>
+<div id="r3-ctl" class="ctl-grid2">
+<p class="fig-ctl"><label for="r3-a">$a$ = <span id="r3-av" class="badge"></span></label><input type="range" id="r3-a" min="-1.5" max="1.5" step="0.05" value="0.5"></p>
+<p class="fig-ctl"><label for="r3-b">$b$ = <span id="r3-bv" class="badge"></span></label><input type="range" id="r3-b" min="-5" max="5" step="0.1" value="-2"></p>
+<p class="fig-ctl"><label for="r3-c">$c$ = <span id="r3-cv" class="badge"></span></label><input type="range" id="r3-c" min="-6" max="6" step="0.1" value="3"></p>
 </div>
 <div class="scene3d" id="r3-scene"></div>
 <p class="fig-ctl"><button type="button" data-r3-vue="face">Vue de face</button><button type="button" data-r3-vue="cote">Vue de côté</button><button type="button" data-r3-vue="dessus">Vue de dessus</button><button type="button" data-r3-vue="depart">Vue de départ</button></p>
