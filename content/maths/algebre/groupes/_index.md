@@ -21,12 +21,6 @@ csscommun = ["maths.css", "maths-matrices.css"]
     display: inline-block;
     margin: 0.1em 0.6em;
 }
-.ctl-grid2
-{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 0.2em 1.4em;
-}
 .ctl-grid3
 {
     display: grid;
@@ -545,7 +539,7 @@ Les dimensions s'additionnent bien&nbsp;: $(2j\_1+1)(2j\_2+1) = \sum\_{J = |j\_1
 
 <div class="fig">
 <div class="fig-titre">Addition de deux moments cinétiques</div>
-<p class="fig-ctl"><label>Cas&nbsp;: <select id="gj-pre"><option value="0">Deux spins 1/2 (singulet et triplet)</option><option value="1">Orbite l = 1 et spin 1/2</option><option value="2">Deux moments j = 1</option><option value="3">Hyperfin de l'hydrogène (proton, électron)</option><option value="4">Personnalisé</option></select></label></p>
+<p class="fig-ctl"><label>Cas&nbsp;: <select id="gj-pre" class="sel-seul"><option value="0">Deux spins 1/2 (singulet et triplet)</option><option value="1">Orbite l = 1 et spin 1/2</option><option value="2">Deux moments j = 1</option><option value="3">Hyperfin de l'hydrogène (proton, électron)</option><option value="4">Personnalisé</option></select></label></p>
 <div class="ctl-grid2">
 <p class="fig-ctl"><label for="gj-j1">Premier moment $j_1$&nbsp;: <span id="gj-j1v" class="badge"></span></label><input type="range" id="gj-j1" min="0" max="6" step="1" value="2"></p>
 <p class="fig-ctl"><label for="gj-j2">Second moment $j_2$&nbsp;: <span id="gj-j2v" class="badge"></span></label><input type="range" id="gj-j2" min="0" max="6" step="1" value="2"></p>

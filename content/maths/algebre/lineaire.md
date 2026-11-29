@@ -131,7 +131,7 @@ On retrouve plusieurs notions de l'algèbre linéaire. Le résidu appartient à 
 <div class="fig la">
 <div class="fig-titre">La projection dans l'espace&nbsp;: trois mesures, deux paramètres</div>
 <div id="p3-ctl">
-<p class="fig-ctl"><label>Plan&nbsp;: <select id="p3-p"><option value="0">colonnes (1, 1, 1) et (1, 2, 3) : droite à trois points</option><option value="1">colonnes (1, 0, 0) et (0, 1, 0) : plan horizontal</option><option value="2">colonnes (1, 0, 1) et (0, 1, 2) : plan incliné</option></select></label></p>
+<p class="fig-ctl"><label>Plan&nbsp;: <select id="p3-p" class="sel-seul"><option value="0">colonnes (1, 1, 1) et (1, 2, 3) : droite à trois points</option><option value="1">colonnes (1, 0, 0) et (0, 1, 0) : plan horizontal</option><option value="2">colonnes (1, 0, 1) et (0, 1, 2) : plan incliné</option></select></label></p>
 <div class="ctl-grid2">
 <p class="fig-ctl"><label for="p3-b1">$b_1 = y_1$&nbsp;: <span id="p3-b1v" class="badge"></span></label><input type="range" id="p3-b1" min="-3.5" max="3.5" step="0.1" value="0.5"></p>
 <p class="fig-ctl"><label for="p3-b2">$b_2 = y_2$&nbsp;: <span id="p3-b2v" class="badge"></span></label><input type="range" id="p3-b2" min="-3.5" max="3.5" step="0.1" value="3.2"></p>
@@ -606,12 +606,12 @@ Le pivot de Gauss est une procédure mécanique&nbsp;; trois exemples, d'abord s
 
 <div class="fig">
 <div class="fig-titre">Un plan, deux descriptions</div>
-<p class="fig-ctl"><label>Plan&nbsp;: <select id="pd-p"><option value="0">engendré par (1, 0, 1) et (0, 1, 2)</option><option value="1">engendré par (1, 1, 0) et (0, 0, 1)</option><option value="2">engendré par (1, 0, 0) et (0, 1, 0)</option></select></label></p>
+<p class="fig-ctl"><label>Plan&nbsp;: <select id="pd-p" class="sel-seul"><option value="0">engendré par (1, 0, 1) et (0, 1, 2)</option><option value="1">engendré par (1, 1, 0) et (0, 0, 1)</option><option value="2">engendré par (1, 0, 0) et (0, 1, 0)</option></select></label></p>
 <div class="ctl-grid2">
 <p class="fig-ctl"><label for="pd-s">Coefficient $s$ de $\vec{u}$&nbsp;: <span id="pd-sv" class="badge"></span></label><input type="range" id="pd-s" min="-1" max="1" step="0.1" value="0.6"></p>
 <p class="fig-ctl"><label for="pd-t">Coefficient $t$ de $\vec{v}$&nbsp;: <span id="pd-tv" class="badge"></span></label><input type="range" id="pd-t" min="-1" max="1" step="0.1" value="0.5"></p>
-</div>
 <p class="fig-ctl"><label for="pd-a">Point de vue&nbsp;: <span id="pd-av" class="badge"></span></label><input type="range" id="pd-a" min="-180" max="180" step="5" value="-35"></p>
+</div>
 <svg id="pd-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="Un plan de l'espace engendré par deux vecteurs, et le vecteur normal qui lui est orthogonal"></svg>
 <p class="fig-val" id="pd-val"></p>
 <p class="fig-val note">Les colonnes de $G$ ($\vec{u}$ en bleu, $\vec{v}$ en orange) <b>engendrent</b> le plan&nbsp;: tout point est $s\vec{u} + t\vec{v}$. La ligne de $H$ ($\vec{n}$ en vert) <b>définit</b> le plan par l'équation $\vec{n}\cdot x = 0$&nbsp;: c'est le vecteur orthogonal au plan. Ici $\vec{n} = \vec{u} \times \vec{v}$.</p>

@@ -483,3 +483,19 @@ details.solution > summary
 {
     padding: 0 0.3em;
 }
+/* Curseurs alignés en colonnes (autant que la largeur le permet) */
+.ctl-grid2
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.2em 1.4em;
+}
+.ctl-grid2 > .fig-ctl
+{
+    margin: 0.2em 0;
+    min-width: 0;
+}
+.ctl-grid2 .fig-ctl input[type="range"]
+{
+    width: 100%;
+}
