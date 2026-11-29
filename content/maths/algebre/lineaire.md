@@ -500,12 +500,12 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
 <p class="fig-ctl"><button type="button" id="vn-c" class="on">Coder (changer les données)</button><button type="button" id="vn-p">Perturber (inverser un bit)</button><button type="button" id="vn-k">Corriger</button><button type="button" id="vn-e">Effacer les erreurs</button></p>
 <svg id="vn-svg" data-adapt="1" viewBox="0 0 400 340" role="img" aria-label="Trois cercles qui se recoupent en sept régions, une par bit du mot de Hamming"></svg>
 <p class="fig-val" id="vn-val"></p>
-<p class="fig-val note">Chaque région est une position du mot (son numéro est écrit dessous). Bordure bleue&nbsp;: bit de donnée&nbsp;; bordure orange&nbsp;: bit de redondance&nbsp;; case foncée&nbsp;: 1. Un cercle est <b style="color:#006C65">vert</b> si le nombre de cases foncées qu'il contient est pair, <b style="color:#DC2626">rouge</b> sinon.</p>
+<p class="fig-val note">Chaque région est une position du mot (son numéro est écrit dedans). Bordure bleue&nbsp;: bit de donnée&nbsp;; bordure orange&nbsp;: bit de redondance&nbsp;; disque foncé&nbsp;: 1. Un cercle est <b style="color:#006C65">vert</b> si le nombre de cases foncées qu'il contient est pair, <b style="color:#DC2626">rouge</b> sinon.</p>
 </div>
 <script>
 (function () {
   var svg = document.getElementById('vn-svg'), val = document.getElementById('vn-val'), m = [1, 0, 1, 1], e = [0, 0, 0, 0, 0, 0, 0], mode = 'c';
-  var REG = { 1: [105, 103], 2: [295, 103], 4: [200, 270], 3: [200, 97], 5: [140, 187], 6: [260, 187], 7: [200, 158] }, CEN = [[150, 135], [250, 135], [200, 207]], R = 100, NOM = ['A', 'B', 'C'], COL = ['#004D80', '#C2770B', '#970E53'];
+  var REG = { 1: [100, 112], 2: [300, 112], 4: [200, 266], 3: [200, 79], 5: [139, 190], 6: [261, 190], 7: [200, 163] }, CEN = [[150, 135], [250, 135], [200, 207]], R = 100, NOM = ['A', 'B', 'C'], COL = ['#004D80', '#C2770B', '#970E53'];
   function larg(el) { var w = el.getBoundingClientRect().width || (el.parentNode && el.parentNode.getBoundingClientRect().width) || 320; return Math.round(Math.max(240, Math.min(w, 1000))); }
   function mot() { var x = [0, 0, 0, 0, 0, 0, 0]; x[2] = m[0]; x[4] = m[1]; x[5] = m[2]; x[6] = m[3]; x[0] = x[2] ^ x[4] ^ x[6]; x[1] = x[2] ^ x[5] ^ x[6]; x[3] = x[4] ^ x[5] ^ x[6]; return x; }
   function dessiner() {
@@ -515,15 +515,16 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
     var W = larg(svg), k0 = Math.min(1.05, W / 400), large = W >= 600, H = Math.round(340 * k0), tx = large ? W * 0.44 + (W * 0.56 - 400 * k0) / 2 : (W - 400 * k0) / 2;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     h += '<g transform="translate(' + tx.toFixed(1) + ' 0) scale(' + k0.toFixed(3) + ')">';
-    CEN.forEach(function (c, k) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + R + '" fill="' + COL[k] + '" fill-opacity="0.07" stroke="' + (p[k] ? '#DC2626' : '#006C65') + '" stroke-width="' + (p[k] ? 4 : 3) + '"/>'; });
+    CEN.forEach(function (c, k) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + R + '" fill="' + COL[k] + '" fill-opacity="0.1" stroke="' + (p[k] ? '#DC2626' : '#2E8B80') + '" stroke-width="' + (p[k] ? 3.2 : 2.4) + '"/>'; });
     h += '<text x="62" y="40" font-size="15" fill="' + COL[0] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 1</text><text x="338" y="40" text-anchor="end" font-size="15" fill="' + COL[1] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 2</text><text x="200" y="334" text-anchor="middle" font-size="15" fill="' + COL[2] + '" font-weight="bold" font-family="Georgia,serif" font-style="italic">règle 3</text>';
+    h += '<defs><filter id="vn-om" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0F172A" flood-opacity="0.28"/></filter></defs>';
     for (pos = 1; pos <= 7; pos++) {
       var c = REG[pos], donnee = [3, 5, 6, 7].indexOf(pos) >= 0, v = y[pos - 1];
-      h += '<g data-p="' + pos + '" style="cursor:pointer"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="22" fill="#fff" fill-opacity="0.01"/>';
-      h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="15" fill="' + (v ? '#0F2A44' : '#F1F5F9') + '" stroke="' + (donnee ? '#004D80' : '#C2770B') + '" stroke-width="3"/>';
-      if (e[pos - 1]) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="21" fill="none" stroke="#DC2626" stroke-width="2.6"/>'; }
-      if (syn === pos) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="27" fill="none" stroke="#970E53" stroke-width="2" stroke-dasharray="4 3"/>'; }
-      h += '<text x="' + c[0] + '" y="' + (c[1] + 33) + '" text-anchor="middle" font-size="13.5" fill="#64748B">' + pos + '</text></g>';
+      h += '<g data-p="' + pos + '" style="cursor:pointer"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="24" fill="#fff" fill-opacity="0.01"/>';
+      if (syn === pos) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="27" fill="none" stroke="#970E53" stroke-width="2.2" stroke-dasharray="5 3.5"/>'; }
+      h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="17" fill="' + (v ? '#0F2A44' : '#FFFFFF') + '" stroke="' + (donnee ? '#2F6DB5' : '#D98E1F') + '" stroke-width="3" filter="url(#vn-om)"/>';
+      if (e[pos - 1]) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="22.5" fill="none" stroke="#DC2626" stroke-width="2.6"/>'; }
+      h += '<text x="' + c[0] + '" y="' + (c[1] + 5.2) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="' + (v ? '#FFFFFF' : '#475569') + '" font-family="Georgia,serif" pointer-events="none">' + pos + '</text></g>';
     }
     h += '</g>';
     if (large) {
