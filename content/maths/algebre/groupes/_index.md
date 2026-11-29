@@ -427,16 +427,18 @@ Les groupes de Lie portent le nom du mathématicien norvégien Sophus Lie (1842-
 
 ### Un bestiaire
 
-<table class="tbl">
-<tr><th>groupe</th><th>éléments</th><th>dim.</th><th>exemple physique</th></tr>
-<tr><td>$\mathrm{U}(1)$</td><td>nombres $\mathrm{e}^{\mathrm{i}\theta}$ de module $1$</td><td>$1$</td><td>phase de la fonction d'onde, jauge électromagnétique</td></tr>
-<tr><td>$\mathrm{SO}(2)$</td><td>rotations du plan</td><td>$1$</td><td>symétrie d'un potentiel central en dimension $2$ ($\mathrm{SO}(2) \simeq \mathrm{U}(1)$)</td></tr>
-<tr><td>$\mathbb{R}^n$</td><td>translations</td><td>$n$</td><td>translations de l'espace et du temps</td></tr>
-<tr><td>$\mathrm{SO}(3)$</td><td>rotations de l'espace</td><td>$3$</td><td>moment cinétique, atome</td></tr>
-<tr><td>$\mathrm{SU}(2)$</td><td>matrices $2 \times 2$ unitaires de déterminant $1$</td><td>$3$</td><td>spin, isospin, interaction faible</td></tr>
-<tr><td>$\mathrm{SU}(3)$</td><td>matrices $3 \times 3$ unitaires de déterminant $1$</td><td>$8$</td><td>couleur des quarks, saveur</td></tr>
-<tr><td>$\mathrm{SO}(1, 3)$</td><td>rotations et changements de référentiel (boosts)</td><td>$6$</td><td>relativité restreinte (groupe de Lorentz)</td></tr>
-<tr><td>$\mathrm{GL}_n(\mathbb{R})$</td><td>matrices $n \times n$ inversibles</td><td>$n^2$</td><td>changements de base</td></tr>
+<table class="dico">
+<thead><tr><th>groupe</th><th>éléments</th><th>dim.</th><th>exemple physique</th></tr></thead>
+<tbody>
+<tr><td data-l="Groupe">$\mathrm{U}(1)$</td><td data-l="Éléments">nombres $\mathrm{e}^{\mathrm{i}\theta}$ de module $1$</td><td data-l="Dimension">$1$</td><td data-l="Exemple physique">phase de la fonction d'onde, jauge électromagnétique</td></tr>
+<tr><td data-l="Groupe">$\mathrm{SO}(2)$</td><td data-l="Éléments">rotations du plan</td><td data-l="Dimension">$1$</td><td data-l="Exemple physique">symétrie d'un potentiel central en dimension $2$ ($\mathrm{SO}(2) \simeq \mathrm{U}(1)$)</td></tr>
+<tr><td data-l="Groupe">$\mathbb{R}^n$</td><td data-l="Éléments">translations</td><td data-l="Dimension">$n$</td><td data-l="Exemple physique">translations de l'espace et du temps</td></tr>
+<tr><td data-l="Groupe">$\mathrm{SO}(3)$</td><td data-l="Éléments">rotations de l'espace</td><td data-l="Dimension">$3$</td><td data-l="Exemple physique">moment cinétique, atome</td></tr>
+<tr><td data-l="Groupe">$\mathrm{SU}(2)$</td><td data-l="Éléments">matrices $2 \times 2$ unitaires de déterminant $1$</td><td data-l="Dimension">$3$</td><td data-l="Exemple physique">spin, isospin, interaction faible</td></tr>
+<tr><td data-l="Groupe">$\mathrm{SU}(3)$</td><td data-l="Éléments">matrices $3 \times 3$ unitaires de déterminant $1$</td><td data-l="Dimension">$8$</td><td data-l="Exemple physique">couleur des quarks, saveur</td></tr>
+<tr><td data-l="Groupe">$\mathrm{SO}(1, 3)$</td><td data-l="Éléments">rotations et changements de référentiel (boosts)</td><td data-l="Dimension">$6$</td><td data-l="Exemple physique">relativité restreinte (groupe de Lorentz)</td></tr>
+<tr><td data-l="Groupe">$\mathrm{GL}_n(\mathbb{R})$</td><td data-l="Éléments">matrices $n \times n$ inversibles</td><td data-l="Dimension">$n^2$</td><td data-l="Exemple physique">changements de base</td></tr>
+</tbody>
 </table>
 
 Quelques remarques de géométrie. $\mathrm{U}(1)$ est un **cercle**. Tout élément de $\mathrm{SU}(2)$ s'écrit $\begin{pmatrix} a & -\bar{b} \\\\ b & \bar{a} \end{pmatrix}$ avec $|a|^2 + |b|^2 = 1$ ($a$ et $b$ complexes), ce qui est l'équation de la sphère $S^3$ de dimension $3$ dans $\mathbb{R}^4$&nbsp;: $\mathrm{SU}(2)$ est une **sphère** en dimension $3$. Ces groupes sont **compacts** (bornés et fermés, comme un cercle ou une sphère). Les groupes de Lorentz et de Poincaré ne le sont pas, car les vitesses peuvent s'approcher de celle de la lumière sans limite.
@@ -449,7 +451,7 @@ Près de l'identité, un élément d'un groupe de Lie s'écrit «&nbsp;$1 + \var
 
 <p>Pour $\mathrm{U}(1)$, le cercle des nombres $\mathrm{e}^{\mathrm{i}\theta}$, l'espace tangent en $1$ est la droite $\mathrm{i}\mathbb{R}$ et l'exponentielle enroule cette droite sur le cercle.</p>
 
-<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:300px"><svg viewBox="0 0 300 210" role="img" aria-label="Le cercle U(1) et sa tangente en 1"><circle cx="84" cy="100" r="70" fill="#F4F8FC" stroke="#0B4F7C" stroke-width="2.4"/><line x1="154" y1="10" x2="154" y2="200" stroke="#970E53" stroke-width="2.2"/><path d="M154 100 A70 70 0 0 0 124.2 42.7" fill="none" stroke="#006C65" stroke-width="4"/><circle cx="154" cy="100" r="5" fill="#1E293B" stroke="#fff" stroke-width="1.5"/><circle cx="124.2" cy="42.7" r="5" fill="#006C65" stroke="#fff" stroke-width="1.5"/><circle cx="154" cy="32.8" r="4.5" fill="#970E53" stroke="#fff" stroke-width="1.5"/></svg><span class="sch-l s" style="left:54.67%;top:54.29%">$1$</span><span class="sch-l e" style="left:37.38%;top:15.55%;color:#006C65">$\mathrm{e}^{\mathrm{i}\theta}$</span><span class="sch-l s" style="left:54.67%;top:15.62%;color:#970E53">$\mathrm{i}\theta$</span><span class="sch-l s" style="left:54.67%;top:80.00%;color:#970E53">espace tangent</span><span class="sch-l s" style="left:54.67%;top:90.48%;color:#970E53">$\mathrm{i}\mathbb{R}$</span><span class="sch-l" style="left:28.00%;top:47.62%;color:#0B4F7C">$\mathrm{U}(1)$</span></div></div><p class="schema-cap">L'exponentielle enroule la droite tangente $\mathrm{i}\mathbb{R}$ sur le cercle $\mathrm{U}(1)$&nbsp;: le point $\mathrm{i}\theta$ de la tangente est envoyé sur $\mathrm{e}^{\mathrm{i}\theta}$.</p></div>
+<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:300px"><svg viewBox="0 0 300 210" role="img" aria-label="Le cercle U(1) et sa tangente en 1"><circle cx="84" cy="100" r="70" fill="#F4F8FC" stroke="#0B4F7C" stroke-width="2.4"/><line x1="154" y1="10" x2="154" y2="200" stroke="#970E53" stroke-width="2.2"/><path d="M154 100 A70 70 0 0 0 124.2 42.7" fill="none" stroke="#006C65" stroke-width="4"/><circle cx="154" cy="100" r="5" fill="#1E293B" stroke="#fff" stroke-width="1.5"/><circle cx="124.2" cy="42.7" r="5" fill="#006C65" stroke="#fff" stroke-width="1.5"/><circle cx="154" cy="32.8" r="4.5" fill="#970E53" stroke="#fff" stroke-width="1.5"/></svg><span class="sch-l s" style="left:54.67%;top:54.29%">$1$</span><span class="sch-l" style="left:42.05%;top:9.84%;color:#006C65">$\mathrm{e}^{\mathrm{i}\theta}$</span><span class="sch-l s" style="left:54.67%;top:15.62%;color:#970E53">$\mathrm{i}\theta$</span><span class="sch-l s" style="left:54.67%;top:80.00%;color:#970E53">espace tangent</span><span class="sch-l s" style="left:54.67%;top:90.48%;color:#970E53">$\mathrm{i}\mathbb{R}$</span><span class="sch-l" style="left:28.00%;top:47.62%;color:#0B4F7C">$\mathrm{U}(1)$</span></div></div><p class="schema-cap">L'exponentielle enroule la droite tangente $\mathrm{i}\mathbb{R}$ sur le cercle $\mathrm{U}(1)$&nbsp;: le point $\mathrm{i}\theta$ de la tangente est envoyé sur $\mathrm{e}^{\mathrm{i}\theta}$.</p></div>
 
 Pour $\mathrm{U}(1)$, le générateur est $\mathrm{i}$ et $\exp(\mathrm{i}\theta) = \mathrm{e}^{\mathrm{i}\theta}$. Pour les rotations du plan, c'est la matrice $T = \begin{pmatrix} 0 & -1 \\\\ 1 & 0 \end{pmatrix}$, dont les puissances successives sont $T, -1, -T, 1, \dots$&nbsp;: la série donne $\exp(\theta T) = \cos\theta + T\sin\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\\\ \sin\theta & \cos\theta \end{pmatrix}$, la rotation d'angle $\theta$. Pour les rotations de l'espace, il y a trois générateurs, un par axe&nbsp;:
 
@@ -845,13 +847,9 @@ Mais les groupes de Lie font plus que fournir des lois de conservation&nbsp;:
 
 Les démonstrations de la théorie des groupes finis et de leurs représentations (théorème de Cayley, classes, quotients, lemme de Schur, relations d'orthonormalité, représentation régulière, produit tensoriel et théorème de Wigner-Eckart) sont détaillées dans les deux chapitres suivants.
 
-<div style="overflow-x: auto;font-size:1.2em;">
-<table>
-  <tr>
-    <th style="text-align:center;"><a href="./groupe1" style="color:#FFA601;">Les groupes discrets</a></th>
-<th style="text-align:center;"><a href="./groupe2" style="color:#FF7D74;">Leurs représentations</a></th>
-  </tr>
-</table>
+<div class="sch-wrap cartes-liens">
+<a class="carte-lien" href="./groupe1/"><b>Les groupes discrets</b><span>Cayley, classes, quotients, conjugaison</span></a>
+<a class="carte-lien" href="./groupe2/"><b>Leurs représentations</b><span>irréductibles, caractères, Schur, produit tensoriel</span></a>
 </div>
 
 ## Sources
