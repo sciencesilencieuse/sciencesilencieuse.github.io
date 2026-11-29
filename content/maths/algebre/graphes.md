@@ -582,7 +582,7 @@ table.dico
 }
 .anim
 {
-    max-width: none;
+    max-width: 800px;
 }
 </style>
 

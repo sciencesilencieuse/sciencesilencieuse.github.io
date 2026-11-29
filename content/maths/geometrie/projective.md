@@ -797,8 +797,8 @@ Un œil, ou un appareil photo, est un point d'où partent des rayons vers les ob
   }
   function dessiner() {
     var th = parseFloat(st.value) * Math.PI / 180, ph = parseFloat(si.value) * Math.PI / 180, C = cam(th, ph), dpr = Math.min(2, window.devicePixelRatio || 1);
-    var Wc = cv.clientWidth || 360, Hc = Math.round(Math.min(0.65 * Wc, 520)), sc = Hc / H0;
-    W0 = Wc / sc; CX = W0 / 2;
+    var Wc = cv.clientWidth || 360, Hc = Math.round(Math.min(0.62 * Wc, 500)), sc = Math.max(1, Math.min(1.3, Wc / 430));
+    W0 = Wc / sc; H0 = Hc / sc; CX = W0 / 2; CY = 0.4 * H0; F = 165 * H0 / 250;
     cv.width = Math.round(Wc * dpr); cv.height = Math.round(Hc * dpr); cv.style.height = Hc + 'px';
     ctx.setTransform(dpr * sc, 0, 0, dpr * sc, 0, 0);
     tv.textContent = Math.round(th * 180 / Math.PI) + '°'; iv.textContent = Math.round(ph * 180 / Math.PI) + '°';

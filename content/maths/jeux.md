@@ -230,7 +230,7 @@ details.encadre[open] > summary.encadre-titre::before
 }
 .anim
 {
-    max-width: none;
+    max-width: 800px;
 }
 </style>
 

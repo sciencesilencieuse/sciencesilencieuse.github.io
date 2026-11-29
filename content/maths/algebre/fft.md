@@ -992,7 +992,7 @@ En répétant, $F\_N$ se factorise en $\log\_2 N$ matrices creuses (deux coeffic
 <p class="fig-ctl"><label for="fb-n">Nombre de points $N$&nbsp;: </label><select id="fb-n" class="sel-seul"><option value="4">4</option><option value="8" selected>8</option><option value="16">16</option></select></p>
 <p class="fig-ctl"><label for="fb-l">Niveau de découpage $\ell$&nbsp;: <span id="fb-lv" class="badge"></span></label><input type="range" id="fb-l" min="0" max="3" step="1" value="1"></p>
 <div id="fb-row" class="fb-row" aria-label="Indices regroupés par parité à chaque niveau"></div>
-<svg id="fb-svg" viewBox="0 0 400 200" role="img" aria-label="Schéma en papillons de la FFT"></svg>
+<svg id="fb-svg" data-adapt="1" viewBox="0 0 400 200" role="img" aria-label="Schéma en papillons de la FFT"></svg>
 <p class="fig-val" id="fb-val"></p>
 </div>
 <script>
@@ -1103,7 +1103,7 @@ Dans la figure suivante, le navigateur chronomètre en direct les deux méthodes
 <div class="fig-titre">Produit direct contre FFT, chronométrés dans votre navigateur</div>
 <p class="fig-ctl"><label for="fc-max">Taille maximale $n$ (nombre de coefficients de chaque polynôme)&nbsp;:</label><select id="fc-max" class="sel-seul"><option value="10">1 024</option><option value="12">4 096</option><option value="13" selected>8 192</option><option value="14">16 384</option></select></p>
 <p class="fig-ctl"><button type="button" id="fc-go">Lancer le chronométrage ▶</button></p>
-<svg id="fc-svg" viewBox="0 0 400 270" role="img" aria-label="Temps de calcul du produit direct et par FFT selon la taille, en échelles logarithmiques"></svg>
+<svg id="fc-svg" data-adapt="1" viewBox="0 0 400 270" role="img" aria-label="Temps de calcul du produit direct et par FFT selon la taille, en échelles logarithmiques"></svg>
 <p class="fig-val" id="fc-val"></p>
 <p class="fig-val note"><span class="la-sw" style="background:#004D80"></span> produit direct &nbsp; <span class="la-sw" style="background:#C2770B"></span> produit par FFT &nbsp; Échelles logarithmiques sur les deux axes&nbsp;: une droite de pente $p$ correspond à un temps proportionnel à $n^p$.</p>
 </div>
@@ -1207,8 +1207,8 @@ C'est exactement ce que fait la multiplication de polynômes par FFT. Elle a un 
 <p class="fig-ctl"><label for="fd-b">Bruit&nbsp;: <span id="fd-bv" class="badge"></span></label><input type="range" id="fd-b" min="0" max="1.5" step="0.05" value="0.6"></p>
 <p class="fig-ctl"><button type="button" id="fd-nb">Nouveau bruit</button></p>
 <p class="fig-ctl"><label for="fd-c">Fréquence de coupure&nbsp;: <span id="fd-cv" class="badge"></span></label><input type="range" id="fd-c" min="1" max="64" step="1" value="24"></p>
-<svg id="fd-sig" viewBox="0 0 400 150" role="img" aria-label="Le signal bruité et le signal filtré"></svg>
-<svg id="fd-spec" viewBox="0 0 400 140" role="img" aria-label="Le spectre du signal" style="margin-top:0.5em"></svg>
+<svg id="fd-sig" data-adapt="1" viewBox="0 0 400 150" role="img" aria-label="Le signal bruité et le signal filtré"></svg>
+<svg id="fd-spec" data-adapt="1" viewBox="0 0 400 140" role="img" aria-label="Le spectre du signal" style="margin-top:0.5em"></svg>
 <p class="fig-val" id="fd-val"></p>
 <p class="fig-val note"><span class="la-sw" style="background:#CBD5E1"></span> signal bruité &nbsp; <span class="la-sw" style="background:#004D80"></span> signal filtré &nbsp; <span class="la-sw" style="background:#C2770B"></span> fréquences conservées du spectre. Le signal est échantillonné en $128$ points&nbsp;; le spectre s'arrête à la fréquence $64$.</p>
 </div>

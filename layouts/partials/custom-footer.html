@@ -65,5 +65,12 @@
       } else { i++; }
     }
   });
+  /* Graphes à géométrie fixe : agrandis au plus 1,4 fois (traits et textes restent nets) ;
+     ceux marqués data-adapt se redessinent à la largeur réelle du cadre */
+  document.querySelectorAll('.fig svg[id]:not([data-adapt])').forEach(function (s) {
+    if (s.parentNode.classList.contains('duo')) { return; }
+    var v = (s.getAttribute('viewBox') || '').trim().split(/[ ,]+/).map(Number);
+    if (v.length === 4 && v[2] > 0) { s.style.setProperty('max-width', Math.round(v[2] * 1.4) + 'px', 'important'); }
+  });
 })();
 </script>

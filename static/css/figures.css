@@ -63,10 +63,28 @@
     width: 100%;
 }
 
-/* Tous les cadres (définitions, théorèmes, encadrés, exercices, animations) occupent la largeur de la page */
-.bloc, .encadre, .exercice, .fig
+/* Définitions, théorèmes, encadrés et exercices occupent la largeur de la page ;
+   les animations sont limitées à 800 px, comme les vidéos */
+.bloc, .encadre, .exercice
 {
     max-width: none !important;
+}
+.fig
+{
+    max-width: 800px !important;
+    margin-left: auto;
+    margin-right: auto;
+}
+.fig svg[id]
+{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+.fig .duo > svg#fa-svg
+{
+    flex: 0 1 260px;
+    max-width: 260px !important;
 }
 .fig .rel
 {
