@@ -336,9 +336,6 @@ Le sinus de ces cinq angles s'écrit $\frac{\sqrt{0}}{2}, \frac{\sqrt{1}}{2}, \f
 
 ![](/cercleder.png?width=1000)
 
-L'animation suivante fait apparaître les courbes du cosinus, du sinus et de la tangente en déroulant le cercle.
-
-![](/cerclecos.gif)
 
 <details class="encadre">
 <summary class="encadre-titre">Pourquoi des radians&nbsp;?</summary>
