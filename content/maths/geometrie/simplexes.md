@@ -2,32 +2,33 @@
 title = "Simplexes"
 date = 2026-10-31T15:00:00+01:00
 weight = 6
+csscommun = ["maths.css"]
 +++
 
 <style>
-  #grosseformule
+#grosseformule
   {
    overflow-x:auto;
   }
- #correc
+#correc
   {
     color: #006C65;
     border-left: solid 10px #C7DDDC;
   }
- #comm
+#comm
   {
     color: #004D80;
     border-left: solid 10px #B3CAD9;
   }
- #commsum
+#commsum
   {
     color: #004D80;
   }
- #correcsum
+#correcsum
   {
     color: #006C65;
   }
-  #preuve
+#preuve
 {
     background-color:#EAEAEA;
     border-radius:10px;
@@ -54,25 +55,15 @@ weight = 6
     margin-top: 15px;
     margin-bottom: 15px;
 }
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
 ul
 {
 margin-top:0em;
 margin-bottom:0.5em;
 }
-/* Pour rétablir le comportement de details */
 details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
+  display: list-item;     
+  cursor: pointer;        
 }
-
 details > summary:first-of-type {
   list-style: disclosure-closed inside;
 }
@@ -172,7 +163,13 @@ Le volume est la «&nbsp;somme continue&nbsp;» (l'intégrale) des volumes des t
 <div class="svg-container">
 <svg viewBox="0 0 280 250" role="img" aria-label="Le triangle Δ₂ découpé en tranches horizontales" style="width:100%;max-width:280px;height:auto;">
 <defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#94a3b8" stroke-width="1.6"/></marker></defs>
-<style>.sx2-t{transform:translate(55px,215px) scale(0.62) translate(-55px,-215px)}.sx2-z{transform:translate(0.0px,-105.4px)}@media (prefers-reduced-motion:no-preference){.sx2-t{animation:sx2-a 6s ease-in-out infinite alternate}.sx2-z{animation:sx2-b 6s ease-in-out infinite alternate}}@keyframes sx2-a{from{transform:translate(55px,215px) scale(0.12) translate(-55px,-215px)}to{transform:translate(55px,215px) scale(0.88) translate(-55px,-215px)}}@keyframes sx2-b{from{transform:translate(0.0px,-20.4px)}to{transform:translate(0.0px,-149.6px)}}</style>
+<style>
+.sx2-t{transform:translate(55px,215px) scale(0.62) translate(-55px,-215px)}
+.sx2-z{transform:translate(0.0px,-105.4px)}
+@media (prefers-reduced-motion:no-preference){.sx2-t{animation:sx2-a 6s ease-in-out infinite alternate}.sx2-z{animation:sx2-b 6s ease-in-out infinite alternate}}
+@keyframes sx2-a{from{transform:translate(55px,215px) scale(0.12) translate(-55px,-215px)}to{transform:translate(55px,215px) scale(0.88) translate(-55px,-215px)}}
+@keyframes sx2-b{from{transform:translate(0.0px,-20.4px)}to{transform:translate(0.0px,-149.6px)}}
+</style>
 <polygon points="55.0,215.0 225.0,215.0 225.0,45.0 55.0,45.0" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/>
 <polygon points="55.0,215.0 55.0,45.0 225.0,45.0" fill="#004D80" fill-opacity="0.07" stroke="#004D80" stroke-width="1.5" stroke-linejoin="round"/>
 <line x1="55.0" y1="198.0" x2="72.0" y2="198.0" stroke="#004D80" stroke-opacity="0.22"/>
@@ -215,7 +212,13 @@ Le $\frac{1}{2}$ du triangle n'est donc rien d'autre que la **longueur moyenne d
 <div class="svg-container">
 <svg viewBox="15 55 320 300" role="img" aria-label="Le tétraèdre Δ₃, pyramide renversée de base Δ₂, découpé en tranches" style="width:100%;max-width:320px;height:auto;">
 <defs><marker id="fl3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#94a3b8" stroke-width="1.6"/></marker></defs>
-<style>.sx3-t{transform:translate(60px,300px) scale(0.62) translate(-60px,-300px)}.sx3-z{transform:translate(0.0px,-105.4px)}@media (prefers-reduced-motion:no-preference){.sx3-t{animation:sx3-a 6s ease-in-out infinite alternate}.sx3-z{animation:sx3-b 6s ease-in-out infinite alternate}}@keyframes sx3-a{from{transform:translate(60px,300px) scale(0.12) translate(-60px,-300px)}to{transform:translate(60px,300px) scale(0.88) translate(-60px,-300px)}}@keyframes sx3-b{from{transform:translate(0.0px,-20.4px)}to{transform:translate(0.0px,-149.6px)}}</style>
+<style>
+.sx3-t{transform:translate(60px,300px) scale(0.62) translate(-60px,-300px)}
+.sx3-z{transform:translate(0.0px,-105.4px)}
+@media (prefers-reduced-motion:no-preference){.sx3-t{animation:sx3-a 6s ease-in-out infinite alternate}.sx3-z{animation:sx3-b 6s ease-in-out infinite alternate}}
+@keyframes sx3-a{from{transform:translate(60px,300px) scale(0.12) translate(-60px,-300px)}to{transform:translate(60px,300px) scale(0.88) translate(-60px,-300px)}}
+@keyframes sx3-b{from{transform:translate(0.0px,-20.4px)}to{transform:translate(0.0px,-149.6px)}}
+</style>
 <line x1="60.0" y1="300.0" x2="210.0" y2="330.0" stroke="#cbd5e1" stroke-dasharray="4 4"/>
 <line x1="60.0" y1="300.0" x2="140.0" y2="245.0" stroke="#cbd5e1" stroke-dasharray="4 4"/>
 <line x1="60.0" y1="300.0" x2="60.0" y2="130.0" stroke="#cbd5e1" stroke-dasharray="4 4"/>
@@ -337,7 +340,21 @@ Géométriquement, les trois plans $t\_1 = t\_2$, $t\_2 = t\_3$ et $t\_1 = t\_3$
 
 <div class="svg-container">
 <svg viewBox="15 15 290 320" role="img" aria-label="Le cube unité éclaté en six tétraèdres disposés autour de sa grande diagonale" style="width:100%;max-width:290px;height:auto;">
-<style>.cb4{transform:translate(-5.8px,-13.4px)}@keyframes cb4-k{from{transform:translate(-1.5px,-3.4px)}to{transform:translate(-9.7px,-22.4px)}}.cb5{transform:translate(9.6px,-11.4px)}@keyframes cb5-k{from{transform:translate(2.4px,-2.8px)}to{transform:translate(16.0px,-19.0px)}}.cb1{transform:translate(-15.4px,-2.0px)}@keyframes cb1-k{from{transform:translate(-3.9px,-0.5px)}to{transform:translate(-25.7px,-3.4px)}}.cb3{transform:translate(15.4px,2.0px)}@keyframes cb3-k{from{transform:translate(3.9px,0.5px)}to{transform:translate(25.7px,3.4px)}}.cb0{transform:translate(-9.6px,11.4px)}@keyframes cb0-k{from{transform:translate(-2.4px,2.8px)}to{transform:translate(-16.0px,19.0px)}}.cb2{transform:translate(5.8px,13.4px)}@keyframes cb2-k{from{transform:translate(1.5px,3.4px)}to{transform:translate(9.7px,22.4px)}}@media (prefers-reduced-motion:no-preference){.cb4{animation:cb4-k 7s ease-in-out infinite alternate}.cb5{animation:cb5-k 7s ease-in-out infinite alternate}.cb1{animation:cb1-k 7s ease-in-out infinite alternate}.cb3{animation:cb3-k 7s ease-in-out infinite alternate}.cb0{animation:cb0-k 7s ease-in-out infinite alternate}.cb2{animation:cb2-k 7s ease-in-out infinite alternate}}</style>
+<style>
+.cb4{transform:translate(-5.8px,-13.4px)}
+@keyframes cb4-k{from{transform:translate(-1.5px,-3.4px)}to{transform:translate(-9.7px,-22.4px)}}
+.cb5{transform:translate(9.6px,-11.4px)}
+@keyframes cb5-k{from{transform:translate(2.4px,-2.8px)}to{transform:translate(16.0px,-19.0px)}}
+.cb1{transform:translate(-15.4px,-2.0px)}
+@keyframes cb1-k{from{transform:translate(-3.9px,-0.5px)}to{transform:translate(-25.7px,-3.4px)}}
+.cb3{transform:translate(15.4px,2.0px)}
+@keyframes cb3-k{from{transform:translate(3.9px,0.5px)}to{transform:translate(25.7px,3.4px)}}
+.cb0{transform:translate(-9.6px,11.4px)}
+@keyframes cb0-k{from{transform:translate(-2.4px,2.8px)}to{transform:translate(-16.0px,19.0px)}}
+.cb2{transform:translate(5.8px,13.4px)}
+@keyframes cb2-k{from{transform:translate(1.5px,3.4px)}to{transform:translate(9.7px,22.4px)}}
+@media (prefers-reduced-motion:no-preference){.cb4{animation:cb4-k 7s ease-in-out infinite alternate}.cb5{animation:cb5-k 7s ease-in-out infinite alternate}.cb1{animation:cb1-k 7s ease-in-out infinite alternate}.cb3{animation:cb3-k 7s ease-in-out infinite alternate}.cb0{animation:cb0-k 7s ease-in-out infinite alternate}.cb2{animation:cb2-k 7s ease-in-out infinite alternate}}
+</style>
 <line x1="160.0" y1="217.5" x2="160.0" y2="122.5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4"/>
 <g class="cb4"><polygon points="160.0,208.3 84.1,127.8 160.0,131.7" fill="#d0dee8" stroke="#004D80" stroke-opacity="0.75" stroke-width="1.1" stroke-linejoin="round"/><polygon points="160.0,208.3 173.4,68.8 160.0,131.7" fill="#d9e4ec" stroke="#004D80" stroke-opacity="0.75" stroke-width="1.1" stroke-linejoin="round"/><polygon points="84.1,127.8 173.4,68.8 160.0,131.7" fill="#d0dee8" stroke="#004D80" stroke-opacity="0.75" stroke-width="1.1" stroke-linejoin="round"/></g>
 <g class="cb5"><polygon points="160.0,208.3 249.3,149.3 160.0,131.7" fill="#d3e0e9" stroke="#004D80" stroke-opacity="0.75" stroke-width="1.1" stroke-linejoin="round"/><polygon points="249.3,149.3 173.4,68.8 160.0,131.7" fill="#d3e1e9" stroke="#004D80" stroke-opacity="0.75" stroke-width="1.1" stroke-linejoin="round"/></g>
@@ -437,7 +454,23 @@ L'idée est de couper chaque côté en deux morceaux, un de longueur $1$ et un d
 <text x="24.0" y="47.7" text-anchor="end" font-size="13" fill="#334155" font-family="Georgia,'Times New Roman',serif" >1/n</text>
 </svg>
 <svg viewBox="0 0 300 320" role="img" aria-label="Le cube dilaté éclaté en huit morceaux : un cœur, trois plaques, trois baguettes et un dé de coin" style="width:100%;max-width:300px;height:auto;">
-<style>.cd001{transform:translate(0.0px,-31.6px)}@keyframes cd001-k{from{transform:translate(0.0px,-12.6px)}to{transform:translate(0.0px,-42.2px)}}.cd010{transform:translate(-15.8px,13.3px)}@keyframes cd010-k{from{transform:translate(-6.3px,5.3px)}to{transform:translate(-21.1px,17.7px)}}.cd100{transform:translate(30.7px,7.0px)}@keyframes cd100-k{from{transform:translate(12.3px,2.8px)}to{transform:translate(40.9px,9.3px)}}.cd011{transform:translate(-15.8px,-18.3px)}@keyframes cd011-k{from{transform:translate(-6.3px,-7.3px)}to{transform:translate(-21.1px,-24.5px)}}.cd101{transform:translate(30.7px,-24.7px)}@keyframes cd101-k{from{transform:translate(12.3px,-9.9px)}to{transform:translate(40.9px,-32.9px)}}.cd110{transform:translate(14.9px,20.2px)}@keyframes cd110-k{from{transform:translate(5.9px,8.1px)}to{transform:translate(19.8px,27.0px)}}.cd111{transform:translate(14.9px,-11.4px)}@keyframes cd111-k{from{transform:translate(5.9px,-4.6px)}to{transform:translate(19.8px,-15.2px)}}@media (prefers-reduced-motion:no-preference){.cd001{animation:cd001-k 7s ease-in-out infinite alternate}.cd010{animation:cd010-k 7s ease-in-out infinite alternate}.cd100{animation:cd100-k 7s ease-in-out infinite alternate}.cd011{animation:cd011-k 7s ease-in-out infinite alternate}.cd101{animation:cd101-k 7s ease-in-out infinite alternate}.cd110{animation:cd110-k 7s ease-in-out infinite alternate}.cd111{animation:cd111-k 7s ease-in-out infinite alternate}}</style>
+<style>
+.cd001{transform:translate(0.0px,-31.6px)}
+@keyframes cd001-k{from{transform:translate(0.0px,-12.6px)}to{transform:translate(0.0px,-42.2px)}}
+.cd010{transform:translate(-15.8px,13.3px)}
+@keyframes cd010-k{from{transform:translate(-6.3px,5.3px)}to{transform:translate(-21.1px,17.7px)}}
+.cd100{transform:translate(30.7px,7.0px)}
+@keyframes cd100-k{from{transform:translate(12.3px,2.8px)}to{transform:translate(40.9px,9.3px)}}
+.cd011{transform:translate(-15.8px,-18.3px)}
+@keyframes cd011-k{from{transform:translate(-6.3px,-7.3px)}to{transform:translate(-21.1px,-24.5px)}}
+.cd101{transform:translate(30.7px,-24.7px)}
+@keyframes cd101-k{from{transform:translate(12.3px,-9.9px)}to{transform:translate(40.9px,-32.9px)}}
+.cd110{transform:translate(14.9px,20.2px)}
+@keyframes cd110-k{from{transform:translate(5.9px,8.1px)}to{transform:translate(19.8px,27.0px)}}
+.cd111{transform:translate(14.9px,-11.4px)}
+@keyframes cd111-k{from{transform:translate(5.9px,-4.6px)}to{transform:translate(19.8px,-15.2px)}}
+@media (prefers-reduced-motion:no-preference){.cd001{animation:cd001-k 7s ease-in-out infinite alternate}.cd010{animation:cd010-k 7s ease-in-out infinite alternate}.cd100{animation:cd100-k 7s ease-in-out infinite alternate}.cd011{animation:cd011-k 7s ease-in-out infinite alternate}.cd101{animation:cd101-k 7s ease-in-out infinite alternate}.cd110{animation:cd110-k 7s ease-in-out infinite alternate}.cd111{animation:cd111-k 7s ease-in-out infinite alternate}}
+</style>
 <g><polygon points="118.0,97.0 184.0,112.0 150.0,140.5 84.0,125.6" fill="#e6edf2" stroke="#004D80" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/><polygon points="184.0,180.0 150.0,208.5 150.0,140.5 184.0,112.0" fill="#ccdbe6" stroke="#004D80" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/><polygon points="84.0,193.6 150.0,208.5 150.0,140.5 84.0,125.6" fill="#d9e4ec" stroke="#004D80" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/></g>
 <g class="cd001"><polygon points="118.0,74.3 184.0,89.3 150.0,117.9 84.0,102.9" fill="#b2cad9" stroke="#004D80" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/><polygon points="184.0,112.0 150.0,140.5 150.0,117.9 184.0,89.3" fill="#99b8cc" stroke="#004D80" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/><polygon points="84.0,125.6 150.0,140.5 150.0,117.9 84.0,102.9" fill="#a6c1d3" stroke="#004D80" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/></g>
 <g class="cd010"><polygon points="84.0,125.6 150.0,140.5 138.6,150.0 72.7,135.1" fill="#b2cad9" stroke="#004D80" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/><polygon points="150.0,208.5 138.6,218.0 138.6,150.0 150.0,140.5" fill="#99b8cc" stroke="#004D80" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/><polygon points="72.7,203.1 138.6,218.0 138.6,150.0 72.7,135.1" fill="#a6c1d3" stroke="#004D80" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/></g>

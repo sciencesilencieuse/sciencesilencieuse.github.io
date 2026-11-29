@@ -4,28 +4,29 @@ date = 2021-03-06T14:20:50+01:00
 weight = 1
 chapter = false
 hidden = true
+csscommun = ["maths.css"]
 +++
 
 <style>
- #correc
+#correc
   {
     color: #006C65;
     border-left: solid 10px #C7DDDC;
   }
- #comm
+#comm
   {
     color: #004D80;
     border-left: solid 10px #B3CAD9;
   }
- #commsum
+#commsum
   {
     color: #004D80;
   }
- #correcsum
+#correcsum
   {
     color: #006C65;
   }
-  #grosseformule 
+#grosseformule 
 {
     overflow-x: auto; 
 }
@@ -46,14 +47,6 @@ hidden = true
     background-color:#FBE1DE;
     border-radius:10px;
     padding:5px 20px 5px 20px;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
 }
 ul
 {

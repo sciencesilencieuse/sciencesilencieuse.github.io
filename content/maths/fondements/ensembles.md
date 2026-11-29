@@ -2,28 +2,29 @@
 title = "Les ensembles de nombres"
 date = 2021-03-06T14:20:50+01:00
 weight = 1
+csscommun = ["maths.css"]
 +++
 
 <style>
- #correc
+#correc
   {
     color: #006C65;
     border-left: solid 10px #C7DDDC;
   }
- #comm
+#comm
   {
     color: #004D80;
     border-left: solid 10px #B3CAD9;
   }
- #commsum
+#commsum
   {
     color: #004D80;
   }
- #correcsum
+#correcsum
   {
     color: #006C65;
   }
- #grosseformule 
+#grosseformule 
 {
     overflow-x: auto; 
 }
@@ -45,51 +46,10 @@ weight = 1
     border-radius:10px;
     padding:5px 20px 5px 20px;
 }
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
 ul
 {
 margin-top:-0.5em;
 margin-bottom:0em;
-}
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-details.encadre > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.encadre > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.encadre > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.encadre[open] > summary::before
-{
-    content: "\25BE\00A0";
 }
 </style>
 
@@ -504,7 +464,6 @@ Comme $\alpha^2 >2$, il reste un peu de place entre $\alpha^2$ et $2$ pour y cal
 On aura alors $\left(\alpha-\frac 1 n\right)^2 >2$, donc $\alpha - \frac{1}{n}$ est un majorant de $T$, or $\alpha - \frac{1}{n}<\alpha$, ce qui implique qu'on ait trouvé un plus petit majorant que le plus petit majorant...
 
 
-
 </div>
 
 
@@ -869,7 +828,6 @@ $$\mathbb{R} = \mathcal{C} / \sim$$
 </div>
 
 
-
 {{%notice type="note" round="true"%}}
 C'est exactement la même année, 1872, que Cantor publie sa construction par les classes d'équivalence de suites, et que Richard Dedekind publie son traité (Stetigkeit und irrationale Zahlen) où il présente sa méthode par les coupures.<br>
 Les deux hommes (qui étaient amis et correspondaient beaucoup) ont résolu le problème de la nature du continu géométrique au même moment, par deux voies totalement différentes.
@@ -1062,7 +1020,6 @@ D'autres ont joué à changer de géométrie avec les **nombres $p$-adiques** qu
 On n'obtient plus alors la droite réelle mais une géométrie fractale...
 
 Manipuler les infinis en les intégrant aux systèmes de nombres est une autre tentation qui a donné naissance au corps ordonné des **nombres hyperréels** (une extension des nombres réels où la propriété d'Archimède ne tient plus et où la notion de limite n'a plus d'utilité).
-
 
 
 >Source :<br>

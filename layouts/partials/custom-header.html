@@ -32,6 +32,10 @@ window.addEventListener('load', function () {
 <link rel="stylesheet" href="{{ printf "css/%s" . | relURL }}{{ if not $.Site.Params.disableAssetsBusting }}?{{ now.Unix }}{{ end }}">
 {{ end }}
 
+{{ range .Params.csscommun }}
+<link rel="stylesheet" href="{{ printf "css/%s" . | relURL }}{{ if not $.Site.Params.disableAssetsBusting }}?{{ now.Unix }}{{ end }}">
+{{ end }}
+
 {{ if .Params.js }}
 <script src="{{ .Params.js }}"></script>
 {{ end }}

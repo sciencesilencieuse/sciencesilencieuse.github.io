@@ -2,114 +2,13 @@
 title = "Nombres particuliers"
 date = 2021-03-06T14:20:50+01:00
 weight = 3
+csscommun = ["maths.css"]
 +++
 
 <style>
-mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; }
-h2
-{
-color:#970E53 !important;
-}
 h2 a
 {
 color: inherit !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-.bloc
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid;
-    border-radius: 12px;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.bloc-titre
-{
-    font-weight: bold;
-    margin-bottom: 0.3em;
-}
-.bloc-def { border-color: #004D80; background: #EEF4FA; }
-.bloc-prop { border-color: #C2770B; background: #FDF6EC; }
-.bloc-theo { border-color: #970E53; background: #FBF1F5; }
-.bloc-preuve { border-color: #64748B; background: #F1F5F9; }
-.bloc-def > .bloc-titre { color: #004D80; }
-.bloc-prop > .bloc-titre { color: #C2770B; }
-.bloc-theo > .bloc-titre { color: #970E53; }
-.bloc-preuve > .bloc-titre { color: #475569; }
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-details.encadre > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.encadre > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.encadre > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.encadre[open] > summary::before
-{
-    content: "\25BE\00A0";
-}
-.exercice
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #6B4FA0;
-    border-radius: 12px;
-    background: #F6F3FA;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.exercice-titre
-{
-    font-weight: bold;
-    color: #6B4FA0;
-    margin-bottom: 0.3em;
-}
-details.exercice > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.exercice > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.exercice > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.exercice[open] > summary::before
-{
-    content: "\25BE\00A0";
-}
-details.solution > summary
-{
-    cursor: pointer;
-    color: #6B4FA0;
-    font-style: italic;
 }
 .tableau-large
 {

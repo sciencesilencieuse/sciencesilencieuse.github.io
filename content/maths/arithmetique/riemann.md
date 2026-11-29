@@ -2,6 +2,7 @@
 title = "L'hypothèse de Riemann"
 date = 2026-11-21T10:00:00+01:00
 weight = 5
+csscommun = ["maths.css"]
 +++
 
 <style>
@@ -86,12 +87,6 @@ details[open] > summary:first-of-type {
     background: #F3F8F7;
     padding: 0.6em 1.3em 0.4em 1.3em;
 }
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
 .encadre > details > summary.encadre-titre
 {
     cursor: pointer;
@@ -142,14 +137,6 @@ details[open] > summary:first-of-type {
 {
     accent-color: #004D80;
 }
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
 ul, ol
 {
 margin-top:0em;
@@ -158,12 +145,6 @@ margin-bottom:0.5em;
 @media (max-width: 480px)
 {
     #body-inner .anchor { display: none; }
-}
-mjx-container[display="true"]
-{
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
 }
 h1{
 overflow-x:auto;

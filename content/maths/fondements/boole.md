@@ -2,60 +2,28 @@
 title = "Langage logique"
 date = 2021-03-06T14:20:50+01:00
 weight = 1
+csscommun = ["maths.css"]
 +++
 
 <style>
- #correc
+#correc
   {
     color: #006C65;
     border-left: solid 10px #C7DDDC;
   }
- #comm
+#comm
   {
     color: #004D80;
     border-left: solid 10px #B3CAD9;
   }
- #commsum
+#commsum
   {
     color: #004D80;
   }
- #correcsum
+#correcsum
   {
     color: #006C65;
   }
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-details.encadre > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.encadre > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.encadre > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.encadre[open] > summary::before
-{
-    content: "\25BE\00A0";
-}
 </style>
 
 
@@ -96,7 +64,5 @@ Ces deux lois établissent une relation de dualité entre la disjonction ($\lor$
 <div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
 {{<youtube 1AfImqVyL_o>}}
 </div>
-
-
 
 

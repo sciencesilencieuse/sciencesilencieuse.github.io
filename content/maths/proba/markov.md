@@ -2,24 +2,25 @@
 title = "Chaînes de Markov"
 date = 2021-03-06T14:20:50+01:00
 weight = 2
+csscommun = ["maths.css"]
 +++
 
 <style>
- #correc
+#correc
   {
     color: #006C65;
     border-left: solid 10px #C7DDDC;
   }
- #comm
+#comm
   {
     color: #004D80;
     border-left: solid 10px #B3CAD9;
   }
- #commsum
+#commsum
   {
     color: #004D80;
   }
- #correcsum
+#correcsum
   {
     color: #006C65;
   }
@@ -67,20 +68,10 @@ weight = 2
     font-style: italic;
     margin-top: -0.6em;
 }
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-/* Pour rétablir le comportement de details */
 details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
+  display: list-item;     
+  cursor: pointer;        
 }
-
 details > summary:first-of-type {
   list-style: disclosure-closed inside;
 }
@@ -308,21 +299,6 @@ margin-top:0em;
     background: #EEF3F7 !important;
     border-color: #004D80 !important;
     box-shadow: inset 0 0 0 1px #004D80;
-}
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
 }
 .tm-note
 {

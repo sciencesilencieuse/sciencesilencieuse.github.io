@@ -1,0 +1,250 @@
+/* Styles complémentaires : cases et matrices colorées (.c, .la-*), légendes, dictionnaires.
+   À déclarer après maths.css : csscommun = ["maths.css", "maths-matrices.css"]. */
+.la
+{
+    --s: 32px;
+}
+@media (max-width: 420px)
+{
+    .la
+    {
+        --s: 27px;
+    }
+}
+.c
+{
+    display: inline-block;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 7px;
+    box-sizing: border-box;
+    border: 1.5px solid transparent;
+    flex: none;
+}
+.c-d { background: #E3EEF8; border-color: #C5D9EA; }
+.c-d.u { background: #004D80; border-color: #004D80; }
+.c-p { background: #FBF0DD; border-color: #EDD3A8; }
+.c-p.u { background: #C2770B; border-color: #C2770B; }
+.c-s { background: #F6E3EC; border-color: #E6BDD0; }
+.c-s.u { background: #970E53; border-color: #970E53; }
+.c.clic { cursor: pointer; }
+.c.clic:hover { filter: brightness(0.9); }
+.c.err { box-shadow: 0 0 0 3px #DC2626; }
+.c.pv { box-shadow: 0 0 0 3px #970E53; }
+.c.corr { box-shadow: 0 0 0 3px #006C65; }
+.c.dim { opacity: 0.28; }
+.c.mini { width: 13px; height: 13px; border-radius: 4px; vertical-align: middle; }
+.c.mini2 { width: 20px; height: 20px; border-radius: 5px; }
+.la-sw
+{
+    display: inline-block;
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+    vertical-align: middle;
+}
+.la-lg
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin: 3px 0;
+}
+.la-lg.inl
+{
+    display: inline-flex;
+    margin: 0 0.2em;
+    vertical-align: middle;
+}
+.la-lab
+{
+    width: 4.6em;
+    text-align: right;
+    padding-right: 0.5em;
+    color: #475569;
+    font-style: italic;
+}
+.la-trait
+{
+    height: 2px;
+    margin: 4px auto;
+    width: calc(6 * (var(--s) + 3px) + 4.6em);
+    max-width: 100%;
+    background: #94A3B8;
+}
+.la-eq
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    margin: 0.4em 0;
+}
+.la-op
+{
+    font-size: 1.5em;
+    color: #475569;
+}
+.la-ent
+{
+    display: grid;
+    grid-template-columns: repeat(4, var(--s));
+    gap: 3px;
+    margin-bottom: 4px;
+    text-align: center;
+    font-size: 0.85em;
+    color: #94A3B8;
+}
+.la-colh.on
+{
+    color: #970E53;
+    font-weight: bold;
+}
+.la-g4
+{
+    display: grid;
+    grid-template-columns: repeat(4, var(--s));
+    gap: 3px;
+}
+.la-col
+{
+    display: grid;
+    gap: 3px;
+}
+.la-col7
+{
+    display: grid;
+    gap: 0;
+}
+.la-nom
+{
+    font-size: 0.8em;
+    color: #64748B;
+    width: 1.8em;
+    text-align: left;
+    font-style: italic;
+}
+.la-bloc
+{
+    margin: 0.5em 0;
+    text-align: center;
+}
+.la-titre
+{
+    font-size: 0.85em;
+    color: #475569;
+    margin-bottom: 2px;
+}
+.la-g7
+{
+    display: grid;
+    grid-template-columns: repeat(7, var(--s));
+    gap: 3px;
+    justify-content: center;
+}
+.la-gk
+{
+    display: grid;
+    gap: 3px;
+    justify-content: center;
+}
+.la-barres
+{
+    margin-bottom: 3px;
+}
+.la-barre
+{
+    height: 6px;
+    border-radius: 3px;
+}
+.la-barre.pv { background: #970E53; }
+.la-barre.lb { background: #004D80; }
+.la-boules
+{
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: 2px;
+    max-width: 440px;
+    margin: 0.4em auto;
+}
+.la-bc
+{
+    aspect-ratio: 1;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.la-bc.sel
+{
+    outline: 3px solid #0F172A;
+    outline-offset: -1px;
+}
+.la-info
+{
+    text-align: center;
+    min-height: 3.4em;
+    margin: 0.3em 0;
+}
+.la-aide
+{
+    color: #64748B;
+    font-size: 0.92em;
+}
+table.dico
+{
+    border-collapse: collapse;
+    border: none;
+    margin: 1em auto;
+    font-size: 0.92em;
+    width: 100%;
+    max-width: 44rem;
+}
+.dico th
+{
+    background: #EEF4FA;
+    color: #004D80;
+    border: none;
+    border-bottom: 2px solid #004D80;
+    padding: 0.35em 0.6em;
+    text-align: left;
+}
+.dico td
+{
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0.4em 0.6em;
+    vertical-align: top;
+    text-align: left;
+}
+@media (max-width: 640px)
+{
+    .dico thead
+    {
+        display: none;
+    }
+    table.dico, .dico tbody, .dico tr, .dico td
+    {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .dico tr
+    {
+        border: 1px solid #D5DFEA;
+        border-radius: 10px;
+        margin: 0.6em 0;
+        padding: 0.3em 0.7em;
+        background: #FAFCFE;
+    }
+    .dico td
+    {
+        border: none;
+        padding: 0.15em 0;
+    }
+    .dico td::before
+    {
+        content: attr(data-l) " : ";
+        font-weight: bold;
+        color: #004D80;
+    }
+}

@@ -2,98 +2,14 @@
 title = "Formes différentielles"
 date = 2026-11-15T12:00:00+01:00
 weight = 7
+csscommun = ["maths.css"]
 +++
 
 <style>
-.bloc
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid;
-    border-radius: 12px;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.bloc-titre
-{
-    font-weight: bold;
-    margin-bottom: 0.3em;
-}
-.bloc-def { border-color: #004D80; background: #EEF4FA; }
-.bloc-prop { border-color: #C2770B; background: #FDF6EC; }
-.bloc-theo { border-color: #970E53; background: #FBF1F5; }
-.bloc-def > .bloc-titre { color: #004D80; }
-.bloc-prop > .bloc-titre { color: #C2770B; }
-.bloc-theo > .bloc-titre { color: #970E53; }
 .bloc-def > .bloc-titre::before { content: "Définition ("; }
 .bloc-prop > .bloc-titre::before { content: "Propriété ("; }
 .bloc-theo > .bloc-titre::before { content: "Théorème ("; }
 .bloc-titre::after { content: ")"; }
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-details.encadre > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.encadre > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.encadre > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.encadre[open] > summary::before
-{
-    content: "\25BE\00A0";
-}
-.exercice
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #6B4FA0;
-    border-radius: 12px;
-    background: #F6F3FA;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.exercice-titre
-{
-    font-weight: bold;
-    color: #6B4FA0;
-    margin-bottom: 0.3em;
-}
-details.exercice > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.exercice > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.exercice > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.exercice[open] > summary::before
-{
-    content: "\25BE\00A0";
-}
 .svg-container {
     position: relative;
     margin-left: auto;
@@ -102,14 +18,6 @@ details.exercice[open] > summary::before
     text-align: center;
     margin-top: 15px;
     margin-bottom: 15px;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
 }
 ul
 {
@@ -163,12 +71,6 @@ margin-bottom:0.5em;
 @media (max-width: 480px)
 {
     #body-inner .anchor { display: none; }
-}
-mjx-container[display="true"]
-{
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
 }
 h1{
 overflow-x:auto;
