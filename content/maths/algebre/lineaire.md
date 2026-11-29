@@ -551,7 +551,7 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
       return r + '</div>';
     }
     var recu = e.some(function (v) { return v; });
-    document.getElementById('vn-mots').innerHTML = '<div style="text-align:center">' + rangee('Mot envoyé', x, null) + (recu ? rangee('Mot reçu (bits inversés cerclés en rouge)', y, e) : '') + '</div>';
+    document.getElementById('vn-mots').innerHTML = '<div style="text-align:center;padding:2px 0 10px">' + rangee('Mot envoyé', x, null) + (recu ? rangee('Mot reçu (bits inversés cerclés en rouge)', y, e) : '') + '</div>';
     var nb = e.reduce(function (a, b) { return a + b; }, 0), msg;
     for (j = 0; j < 3; j++) { if (p[j]) { faux.push(NOM[j]); } }
     if (!faux.length) { msg = nb ? '<b style="color:#DC2626">Les trois cercles sont justes malgré ' + nb + ' erreurs</b>&nbsp;: le mot reçu est un autre mot valide, l\'erreur est invisible.' : 'Les trois règles sont vraies&nbsp;: ce mot est un mot du code. Changer une donnée recalcule les trois bits de redondance, pour que chaque cercle contienne un nombre pair de cases foncées.'; }
