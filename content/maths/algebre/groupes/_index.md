@@ -530,7 +530,7 @@ le développement à l'ordre deux des exponentielles. **Faire un petit tour avan
     ca.style.display = mode === 'a' ? 'block' : 'none'; cb.style.display = mode === 'b' ? 'block' : 'none';
     document.getElementById('gr-v1').textContent = a1.value + '°'; document.getElementById('gr-v2').textContent = a2.value + '°'; document.getElementById('gr-ev').textContent = se.value + '°';
     if (mode === 'a') {
-      var R1 = rot(+x1.value, +a1.value), R2 = rot(+x2.value, +a2.value), cw = W / 3, s = Math.max(24, Math.min(60, cw * 0.36)), H = Math.round(2 * (s * 2.7) + 34);
+      var R1 = rot(+x1.value, +a1.value), R2 = rot(+x2.value, +a2.value), cw = W / 3, s = Math.max(22, Math.min(60, cw * (W < 520 ? 0.27 : 0.36))), H = Math.round(2 * (s * 2.7) + 34);
       var rows = [[R1, R2, 'R₁', 'R₂'], [R2, R1, 'R₂', 'R₁']], fin = [];
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       rows.forEach(function (r, q) {
@@ -543,16 +543,30 @@ le développement à l'ordre deux des exponentielles. **Faire un petit tour avan
       h += '<line x1="12" y1="' + (H / 2) + '" x2="' + (W - 12) + '" y2="' + (H / 2) + '" stroke="#E2E8F0"/>';
       svg.innerHTML = h;
       var dm = mul([[fin[0][0][0], fin[0][1][0], fin[0][2][0]], [fin[0][0][1], fin[0][1][1], fin[0][2][1]], [fin[0][0][2], fin[0][1][2], fin[0][2][2]]], fin[1]), d = aa(dm).ang;
-      val.innerHTML = d < 0.5 ? 'Les deux ordres donnent la <b>même orientation</b>&nbsp;: ces rotations commutent (même axe, ou angles particuliers).' : 'Les deux orientations finales diffèrent d\'une rotation de <b style="color:#970E53">' + nb(d, 0) + '°</b>&nbsp;: $R_2 R_1 \\neq R_1 R_2$.';
+      val.innerHTML = d < 0.5 ? 'Les deux ordres donnent la <b>même orientation</b>&nbsp;: ces rotations commutent (même axe, ou angles particuliers).' : 'Les deux orientations finales diffèrent d\'une rotation de <b style="color:#970E53">' + nb(d, 0) + '°</b>&nbsp;: <i>R</i><sub>2</sub><i>R</i><sub>1</sub> ≠ <i>R</i><sub>1</sub><i>R</i><sub>2</sub>.';
     } else {
-      var e = +se.value, seq = [rot(0, e), rot(1, e), rot(0, -e), rot(1, -e)], lab = ['Rx(ε)', 'Ry(ε)', 'Rx(−ε)', 'Ry(−ε)'], cw2 = W / 5, s2 = Math.max(20, Math.min(56, cw2 * 0.4)), M = ID, y2 = s2 * 1.2 + 8, Ms = [ID];
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Math.round(s2 * 2.8 + 26));
+      var e = +se.value, seq = [rot(0, e), rot(1, e), rot(0, -e), rot(1, -e)], lab = ['Rx(ε)', 'Ry(ε)', 'Rx(−ε)', 'Ry(−ε)'], cw2 = W / 5, s2 = Math.max(20, Math.min(56, cw2 * 0.32)), M = ID, y2 = s2 * 1.2 + 8, Ms = [ID];
       for (i = 0; i < 4; i++) { M = mul(seq[i], M); Ms.push(M); }
-      for (i = 0; i < 5; i++) { h += cube(Ms[i], cw2 * (i + 0.5), y2, s2); if (i < 4) { h += fl(cw2 * (i + 0.5) + s2 * 1.05, cw2 * (i + 1.5) - s2 * 1.05, y2, lab[i]); } }
-      h += '<text x="' + (cw2 * 4.5) + '" y="' + (y2 + s2 * 1.3 + 12) + '" text-anchor="middle" font-size="11.5" fill="#970E53">arrivée ≠ départ</text>';
+      if (W >= 520) {
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Math.round(s2 * 2.8 + 26));
+        for (i = 0; i < 5; i++) { h += cube(Ms[i], cw2 * (i + 0.5), y2, s2); if (i < 4) { h += fl(cw2 * (i + 0.5) + s2 * 1.05, cw2 * (i + 1.5) - s2 * 1.05, y2, lab[i]); } }
+        h += '<text x="' + (cw2 * 4.5) + '" y="' + (y2 + s2 * 1.3 + 12) + '" text-anchor="middle" font-size="11.5" fill="#970E53">arrivée ≠ départ</text>';
+      } else {
+        var cwn = W / 3, sn = Math.max(22, Math.min(60, cwn * 0.27)), Hn = Math.round(2 * (sn * 2.7) + 34), rowsb = [[0, 1, 2], [2, 3, 4]];
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hn);
+        rowsb.forEach(function (rw, q) {
+          var yq = sn * 1.15 + 6 + q * (Hn / 2);
+          rw.forEach(function (ix, c) {
+            h += cube(Ms[ix], cwn * (c + 0.5), yq, sn);
+            if (c < 2) { h += fl(cwn * (c + 0.5) + sn * 1.1, cwn * (c + 1.5) - sn * 1.1, yq, lab[rw[0] + c]); }
+          });
+        });
+        h += '<line x1="12" y1="' + (Hn / 2) + '" x2="' + (W - 12) + '" y2="' + (Hn / 2) + '" stroke="#E2E8F0"/>';
+        h += '<text x="' + (cwn * 2.5) + '" y="' + (sn * 1.15 + 6 + Hn / 2 + sn * 1.2 + 4) + '" text-anchor="middle" font-size="11.5" fill="#970E53">arrivée ≠ départ</text>';
+      }
       svg.innerHTML = h;
       var r = aa(M), eps2 = e * Math.PI / 180, a2d = eps2 * eps2 * 180 / Math.PI;
-      val.innerHTML = 'Après les quatre rotations, il reste une rotation d\'angle <b style="color:#970E53">' + nb(r.ang, 1) + '°</b> autour de l\'axe $(' + r.ax.map(function (x) { return nb(Math.abs(x) < 0.005 ? 0 : x, 2); }).join(' ; ') + ')$, proche de l\'axe $z$ (exactement $z$ à la limite $\\varepsilon \\to 0$). Pour $\\varepsilon$ petit, l\'angle vaut $\\varepsilon^2$&nbsp;: ici $\\varepsilon^2 = ' + nb(a2d, 1) + '°$. C\'est la relation $[T_x, T_y] = T_z$.';
+      val.innerHTML = 'Après les quatre rotations, il reste une rotation d\'angle <b style="color:#970E53">' + nb(r.ang, 1) + '°</b> autour de l\'axe (' + r.ax.map(function (x) { return nb(Math.abs(x) < 0.005 ? 0 : x, 2); }).join(' ; ') + '), proche de l\'axe <i>z</i> (exactement <i>z</i> à la limite ε → 0). Pour ε petit, l\'angle vaut ε<sup>2</sup>&nbsp;: ici ε<sup>2</sup> = ' + nb(a2d, 1) + '°. C\'est la relation [<i>T</i><sub>x</sub>, <i>T</i><sub>y</sub>] = <i>T</i><sub>z</sub>.';
     }
     if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([val]).catch(function () {}); }
   }
