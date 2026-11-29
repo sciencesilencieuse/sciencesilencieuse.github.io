@@ -82,7 +82,7 @@ overflow-x:auto;
 
 Un vecteur est une flèche&nbsp;: un déplacement, une vitesse. Mais beaucoup de grandeurs ne sont pas des flèches. La variation d'altitude quand on fait un pas sur une carte, le travail d'une force pendant un déplacement, la variation d'énergie d'un gaz qu'on comprime sont des **mesureurs**, qui à chaque flèche associent un nombre. Les **formes différentielles** sont ces mesureurs, avec le calcul qui va avec.
 
-Ce formalisme apporte trois choses&nbsp;:
+Trois propriétés caractérisent ce formalisme&nbsp;:
 <ol>
 <li>Il distingue dès le départ les flèches et les mesureurs. L'histoire des indices en haut et en bas (composantes contravariantes et covariantes) devient une simple différence de nature entre deux objets.</li>
 <li>Il s'écrit de la même façon dans tous les systèmes de coordonnées. Les facteurs parasites des coordonnées polaires ou sphériques disparaissent des formules, et se retrouvent dans les dessins, où l'on sait les lire.</li>
@@ -142,23 +142,70 @@ window.FG = (function () {
     });
     return out;
   }
-  // sur écran étroit, le panneau de lecture (à droite du dessin) passe sous le dessin : dessin et texte restent lisibles
+  // texte SVG restant (étiquettes courtes) : taille réelle d'au moins px pixels à l'écran (0 : taille d'origine)
+  function minText(svg, px) {
+    var r = svg.getBoundingClientRect(), vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || !vb.width || !r.width) return;
+    var sc = r.width / vb.width;
+    [].forEach.call(svg.querySelectorAll('text'), function (t) {
+      if (t.closest && t.closest('g[style*="display: none"]')) return;
+      var f0 = t.getAttribute('data-f0');
+      if (f0 === null) { f0 = parseFloat(getComputedStyle(t).fontSize) || 12; t.setAttribute('data-f0', f0); } else { f0 = parseFloat(f0); }
+      t.style.fontSize = (px ? Math.max(f0, px / sc) : f0) + 'px';
+    });
+  }
+  // convertit le contenu d'un <text> SVG (tspan avec dy, italique, gras, couleur) en HTML
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function toHTML(t) {
+    var out = '', shift = 0;
+    [].slice.call(t.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) { out += esc(n.nodeValue); return; }
+      if (!n.getAttribute) return;
+      shift += parseFloat(n.getAttribute('dy') || 0);
+      var st = '';
+      if (n.getAttribute('font-style') === 'italic') st += 'font-style:italic;';
+      if (n.getAttribute('font-weight') === 'bold') st += 'font-weight:bold;';
+      if (n.getAttribute('fill')) st += 'color:' + n.getAttribute('fill') + ';';
+      var tag = shift < -2 ? 'sup' : (shift > 2 ? 'sub' : 'span');
+      out += '<' + tag + (st ? ' style="' + st + '"' : '') + '>' + esc(n.textContent) + '</' + tag + '>';
+    });
+    return out;
+  }
+  // sur écran étroit, le panneau de lecture (à droite du dessin) devient du texte HTML à la taille du corps du texte, sous le dessin
   function responsive(svg, panelX) {
     var vb = svg.getAttribute('viewBox').split(/\s+/).map(Number), H0 = vb[3];
     var texts = [].slice.call(svg.querySelectorAll('text')).filter(function (t) { return parseFloat(t.getAttribute('x')) >= panelX - 6; });
     if (!texts.length) return;
     var g = el('g', {}, svg); texts.forEach(function (t) { g.appendChild(t); });
-    var ys = texts.map(function (t) { return parseFloat(t.getAttribute('y')); }), y0 = Math.min.apply(null, ys) - 16, y1 = Math.max.apply(null, ys) + 8;
+    var box = document.createElement('div'); box.className = 'fg-panel'; box.style.display = 'none';
+    svg.parentNode.insertBefore(box, svg.nextSibling);
+    var narrow = false;
+    function sync() {
+      var h = '', prev = null;
+      texts.forEach(function (t) {
+        var c = toHTML(t); if (!t.textContent.replace(/\s/g, '')) return;
+        var y = parseFloat(t.getAttribute('y')), fs = parseFloat(t.getAttribute('font-size') || 13), st = '';
+        if (prev !== null && y - prev > 26) st += 'margin-top:0.8em;';
+        if (fs >= 20) st += 'font-size:1.5em;line-height:1.2;'; else if (fs < 13) st += 'font-size:0.9em;';
+        if (t.getAttribute('font-weight') === 'bold') st += 'font-weight:bold;';
+        if (t.getAttribute('font-style') === 'italic') st += 'font-style:italic;';
+        if (t.getAttribute('fill')) st += 'color:' + t.getAttribute('fill') + ';';
+        h += '<div style="' + st + '">' + c + '</div>'; prev = y;
+      });
+      box.innerHTML = h;
+    }
+    var mo = window.MutationObserver ? new MutationObserver(function () { if (narrow) sync(); }) : null;
+    if (mo) mo.observe(g, { childList: true, subtree: true, characterData: true });
     function apply() {
-      var narrow = (svg.parentNode.clientWidth || 600) < 520;
-      if (narrow) { svg.setAttribute('viewBox', '0 0 ' + (panelX - 4) + ' ' + (H0 + (y1 - y0))); g.setAttribute('transform', 'translate(' + (14 - panelX) + ',' + (H0 - y0 + 4) + ')'); }
-      else { svg.setAttribute('viewBox', vb.join(' ')); g.removeAttribute('transform'); }
+      narrow = (svg.parentNode.clientWidth || 600) < 520;
+      if (narrow) { svg.setAttribute('viewBox', '0 0 ' + (panelX - 4) + ' ' + H0); g.style.display = 'none'; box.style.display = ''; sync(); minText(svg, 12.5); }
+      else { svg.setAttribute('viewBox', vb.join(' ')); g.style.display = ''; box.style.display = 'none'; minText(svg, 0); }
     }
     apply(); window.addEventListener('resize', apply);
     if (window.ResizeObserver) new ResizeObserver(apply).observe(svg.parentNode);
   }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return { responsive: responsive, T: T, $: $, el: el, put: put, pt: pt, drag: drag, fmt: fmt, clamp: clamp, contours: contours, reduce: reduce };
+  return { minText: minText, responsive: responsive, T: T, $: $, el: el, put: put, pt: pt, drag: drag, fmt: fmt, clamp: clamp, contours: contours, reduce: reduce };
 })();
 </script>
 
@@ -805,6 +852,25 @@ Le $1/r$ vient de la métrique $g = \mathrm{d}r^2 + r^2\\,\mathrm{d}\theta^2$, q
 
 Quand une grandeur est naturellement un mesureur (une variation, une force dérivant d'un potentiel, un travail), on n'a pas besoin de métrique.
 
+<details class="exercice">
+<summary class="exercice-titre">Différentielle et coordonnées polaires&nbsp;: trois exercices</summary>
+<p><b>1.</b> Soit $f(x, y) = x^2 y$. Écrire $\mathrm{d}f$, puis calculer $\mathrm{d}f_P(\vec u)$ pour $P = (1, 1)$ et $\vec u = (1, 2)$.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>$\mathrm{d}f = 2xy\,\mathrm{d}x + x^2\,\mathrm{d}y$. En $P$, c'est $2\,\mathrm{d}x + \mathrm{d}y$, qui vaut $2 \times 1 + 1 \times 2 = 4$ sur $\vec u$. On le vérifie avec la définition&nbsp;: $f(1 + \varepsilon, 1 + 2\varepsilon) = (1 + \varepsilon)^2(1 + 2\varepsilon) = 1 + 4\varepsilon + O(\varepsilon^2)$, de dérivée $4$ en $\varepsilon = 0$.</p>
+</details>
+<p><b>2.</b> Écrire $f = x^2 + y^2$ en coordonnées polaires, calculer $\mathrm{d}f$, puis le gradient avec la métrique $g = \mathrm{d}r^2 + r^2\,\mathrm{d}\theta^2$.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>$f = r^2$ et $\mathrm{d}f = 2r\,\mathrm{d}r$. Comme $g^{rr} = 1$, le gradient est $\vec\nabla f = 2r\,\vec e_r$, de norme $2r$. En cartésiennes, $\vec\nabla f = (2x, 2y)$ est bien de norme $2r$.</p>
+</details>
+<p><b>3.</b> Calculer le gradient de $f = \theta$ (l'angle polaire) et sa norme.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>$\mathrm{d}\theta$ a pour seule composante $1$ sur $\mathrm{d}\theta$. Avec $g^{\theta\theta} = 1/r^2$, $\vec\nabla\theta = \frac{1}{r^2}\vec e_\theta$, et comme $\vec e_\theta$ est de longueur $r$, la norme est $\frac{1}{r}$&nbsp;: le facteur $1/r$ vient de la métrique. En cartésiennes, $\vec\nabla\theta = \frac{(-y,\ x)}{x^2 + y^2}$, de norme $\frac{1}{r}$.</p>
+</details>
+</details>
+
 ## Intégrer une 1-forme {#integrer}
 
 Un chemin est une suite de petits déplacements, et une 1-forme associe un nombre à chaque petit déplacement&nbsp;: on additionne ces nombres. Soit $\gamma$ un chemin de $A$ à $B$, parcouru par un point de vecteur position $\vec r(t)$ pour $t \in [a, b]$, avec la vitesse $\vec v(t) = \mathrm{d}\vec r/\mathrm{d}t$. Découpons $[a, b]$ en $N$ pas $\Delta t$. Pendant le pas qui commence à $t\_k$, le point se déplace, au premier ordre, de $\vec v(t\_k)\\,\Delta t$, et la 1-forme, prise au point $\vec r(t\_k)$, donne sur ce déplacement le nombre
@@ -979,6 +1045,20 @@ Si la vitesse dérive d'un potentiel, $\vec w = \vec\nabla\varphi$, la 1-forme e
 <p>Dans un fluide parfait, la circulation autour d'un circuit fermé entraîné par l'écoulement ne change pas au cours du temps. Les formes en donnent une démonstration de quelques lignes. Soit $\gamma(t)$ un circuit formé de particules du fluide, et $\Gamma(t) = \oint_{\gamma(t)}\vec w\cdot\mathrm{d}\vec r$ sa circulation. Elle varie pour deux raisons.</p>
 <p>D'abord, la vitesse de chaque particule change&nbsp;: cela donne $\oint\frac{D\vec w}{Dt}\cdot\mathrm{d}\vec r$ (la dérivée est celle qui suit la particule). Pour un fluide dont la pression ne dépend que de la densité, soumis à une force dérivant d'un potentiel $\Phi$, l'équation d'Euler s'écrit $\frac{D\vec w}{Dt} = -\vec\nabla(h + \Phi)$, où $h$ est l'enthalpie par unité de masse. Cette intégrale est donc celle de la forme exacte $-\mathrm{d}(h + \Phi)$ sur une boucle fermée&nbsp;: elle est nulle. Ensuite, le circuit se déforme&nbsp;: deux particules voisines s'écartent de leur différence de vitesse, donc $\mathrm{d}\vec r$ varie de $\mathrm{d}\vec w$. Cela donne $\oint\vec w\cdot\mathrm{d}\vec w = \oint\mathrm{d}\big(\tfrac12|\vec w|^2\big)$, encore une forme exacte, donc encore nulle.</p>
 <p>Les deux termes sont des circulations de formes exactes, donc $\mathrm{d}\Gamma/\mathrm{d}t = 0$. Un écoulement dont la circulation est nulle sur tout circuit (un écoulement irrotationnel) le reste&nbsp;; et la circulation d'un tourbillon se conserve en le suivant. La viscosité, une pression qui dépend aussi de la température ou une force non conservative cassent l'exactitude des formes ci-dessus&nbsp;: c'est là que la vorticité peut se créer.</p>
+</details>
+
+<details class="exercice">
+<summary class="exercice-titre">Intégrer une 1-forme&nbsp;: deux exercices</summary>
+<p><b>1.</b> Soit $\alpha = y\,\mathrm{d}x + x\,\mathrm{d}y$. Calculer $\int_\gamma\alpha$ pour le segment droit $\gamma_1$ de $(0, 0)$ à $(1, 1)$, puis pour le chemin $\gamma_2$ qui va de $(0, 0)$ à $(1, 0)$ puis à $(1, 1)$. Conclure.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>Sur $\gamma_1$, $x = y = t$ et $\alpha = 2t\,\mathrm{d}t$, d'où $\int_0^1 2t\,\mathrm{d}t = 1$. Sur $\gamma_2$, le premier côté a $y = 0$ et $\mathrm{d}y = 0$ (contribution $0$), le second a $x = 1$ et $\mathrm{d}x = 0$ (contribution $\int_0^1\mathrm{d}y = 1$). Les deux chemins donnent $1$, car $\alpha = \mathrm{d}(xy)$ est exacte&nbsp;: l'intégrale vaut $xy$ à l'arrivée moins $xy$ au départ.</p>
+</details>
+<p><b>2.</b> Soit $\beta = -y\,\mathrm{d}x + x\,\mathrm{d}y$. Calculer $\oint\beta$ sur le cercle de rayon $R$ parcouru une fois dans le sens trigonométrique. La forme $\beta$ est-elle exacte&nbsp;?</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>Avec $x = R\cos t$ et $y = R\sin t$, $\beta = R^2\sin^2 t\,\mathrm{d}t + R^2\cos^2 t\,\mathrm{d}t = R^2\,\mathrm{d}t$, d'où $\oint\beta = 2\pi R^2$, non nul. Une forme exacte aurait une circulation nulle sur toute boucle fermée&nbsp;: $\beta$ n'est pas exacte. On retrouve aussi $\mathrm{d}\beta = 2\,\mathrm{d}x\wedge\mathrm{d}y$ et le théorème de Stokes, $2 \times \text{aire du disque} = 2\pi R^2$.</p>
+</details>
 </details>
 
 ## Aires orientées&nbsp;: les 2-formes {#aires}
@@ -1167,6 +1247,8 @@ En dimension $3$, une 2-forme mesure des petites surfaces orientées&nbsp;: on l
 
 ## La différentielle extérieure et le théorème de Stokes {#stokes}
 
+### La différentielle extérieure
+
 Le théorème fondamental de l'analyse dit que l'intégrale de $\mathrm{d}f$ le long d'un chemin ne dépend que de son bord, ses deux extrémités&nbsp;: $\int\_\gamma\mathrm{d}f = f(B) - f(A)$. Existe-t-il un énoncé analogue pour une surface, dont le bord est une courbe fermée&nbsp;? Pour le formuler, il faut une opération qui prolonge $f \mapsto \mathrm{d}f$ aux formes de tout degré.
 
 <div class="bloc bloc-def">
@@ -1180,12 +1262,26 @@ $$\mathrm{d}\alpha = \mathrm{d}P\wedge\mathrm{d}x + \mathrm{d}Q\wedge\mathrm{d}y
 
 Les termes en $\mathrm{d}x\wedge\mathrm{d}x$ et $\mathrm{d}y\wedge\mathrm{d}y$ s'annulent par antisymétrie. On lit $\mathrm{d}\alpha$ comme la circulation de $\alpha$ par unité d'aire&nbsp;: c'est le rotationnel. Appliquée deux fois à une fonction, la différentielle extérieure donne zéro&nbsp;: avec $P = \partial f/\partial x$ et $Q = \partial f/\partial y$, le coefficient de $\mathrm{d}x\wedge\mathrm{d}y$ est $\frac{\partial^2f}{\partial x\\,\partial y} - \frac{\partial^2f}{\partial y\\,\partial x} = 0$ (théorème de Schwarz).
 
+Quelques exemples, avec $\mathrm{d}(P\,\mathrm{d}x + Q\,\mathrm{d}y) = \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\mathrm{d}x\wedge\mathrm{d}y$&nbsp;:
+
+<div style="overflow-x:auto"><table class="tbl">
+<tr><th>forme $\alpha$</th><th>$\mathrm{d}\alpha$</th><th>lecture</th></tr>
+<tr><td>$x\,\mathrm{d}y$</td><td>$\mathrm{d}x\wedge\mathrm{d}y$</td><td>circulation par unité d'aire $= 1$</td></tr>
+<tr><td>$y\,\mathrm{d}x$</td><td>$-\mathrm{d}x\wedge\mathrm{d}y$</td><td>circulation par unité d'aire $= -1$</td></tr>
+<tr><td>$-y\,\mathrm{d}x + x\,\mathrm{d}y$</td><td>$2\,\mathrm{d}x\wedge\mathrm{d}y$</td><td>circulation par unité d'aire $= 2$ (champ tournant)</td></tr>
+<tr><td>$y\,\mathrm{d}x + x\,\mathrm{d}y = \mathrm{d}(xy)$</td><td>$0$</td><td>forme exacte, donc fermée</td></tr>
+</table></div>
+
+Pour $\alpha = -y\,\mathrm{d}x + x\,\mathrm{d}y$ et le carré unité parcouru dans le sens trigonométrique, on peut calculer la circulation côté par côté. Sur $(0,0)\to(1,0)$, $y = 0$ et $\mathrm{d}y = 0$&nbsp;: la contribution est $0$. Sur $(1,0)\to(1,1)$, $x = 1$ et $\mathrm{d}x = 0$&nbsp;: $\int\_0^1\mathrm{d}y = 1$. Sur $(1,1)\to(0,1)$, $y = 1$ et $\mathrm{d}y = 0$&nbsp;: $\int\_1^0(-1)\,\mathrm{d}x = 1$. Sur $(0,1)\to(0,0)$, $x = 0$ et $\mathrm{d}x = 0$&nbsp;: $0$. Le total vaut $2$, comme $\int\_D 2\,\mathrm{d}x\,\mathrm{d}y = 2 \times 1$.
+
 <div class="bloc bloc-prop">
 <div class="bloc-titre">d∘d = 0</div>
 
 Pour toute forme $\alpha$, $\mathrm{d}(\mathrm{d}\alpha) = 0$, ce que l'on écrit $\mathrm{d}\circ\mathrm{d} = 0$.
 
 </div>
+
+### Le théorème de Stokes
 
 L'énoncé cherché est le suivant.
 
@@ -1367,31 +1463,23 @@ quel que soit $R$&nbsp;: c'est le théorème d'Ampère. Si $\vec B^\flat$ était
 <p>Hors d'un solénoïde très long, de flux magnétique $\Phi$, le champ $\vec B$ est nul, mais pas le potentiel vecteur&nbsp;: on peut le prendre égal à $A = \frac{\Phi}{2\pi}\,\mathrm{d}\theta$, la 1-forme du fil, à un facteur près. Elle est fermée, puisque $\mathrm{d}A = B = 0$, et pourtant elle n'est pas exacte&nbsp;: $\oint A = \Phi \neq 0$ sur toute boucle qui entoure le solénoïde. Aucune fonction $\Lambda$ ne vérifie $A = \mathrm{d}\Lambda$ sur toute la région extérieure, si bien qu'on ne peut pas supprimer $A$ par un changement de jauge.</p>
 <p>En mécanique quantique, la fonction d'onde d'une particule de charge $q$ qui suit un chemin $\gamma$ est déphasée de $\frac{q}{\hbar}\int_\gamma A$. Deux faisceaux qui contournent le solénoïde par ses deux côtés ont un déphasage relatif $\frac{q}{\hbar}\oint A = \frac{q\Phi}{\hbar}$, que la figure d'interférence révèle, alors que les particules ne traversent aucune région où $\vec B \neq \vec 0$. Prévu par Ehrenberg et Siday en 1949, puis par Aharonov et Bohm en 1959, l'effet a été observé par Chambers en 1960. Ce que la physique mesure est la circulation de $A$, c'est-à-dire la partie «&nbsp;fermée mais pas exacte&nbsp;» de $A$, et non $A$ lui-même.</p>
 <div class="svg-container">
-<svg id="fa-svg" viewBox="0 0 600 300" role="img" aria-label="Schéma de l'expérience d'interférence d'Aharonov et Bohm. Une source d'électrons éclaire un mur percé de deux fentes. Les deux faisceaux contournent par le haut et par le bas un solénoïde qui contient un flux magnétique, et se recombinent sur un écran où l'on observe des franges. Le champ magnétique est nul sur les trajets des électrons, mais le potentiel vecteur circule autour du solénoïde. Quand on fait varier le flux, les franges se déplacent, et la figure est identique quand le flux augmente d'un quantum h/q." style="width:100%;max-width:600px;height:auto;">
+<div class="sch-fig" style="--w:600px;max-width:600px"><svg id="fa-svg" viewBox="0 0 600 300" role="img" aria-label="Schéma de l'expérience d'interférence d'Aharonov et Bohm. Une source d'électrons éclaire un mur percé de deux fentes. Les deux faisceaux contournent par le haut et par le bas un solénoïde qui contient un flux magnétique, et se recombinent sur un écran où l'on observe des franges. Le champ magnétique est nul sur les trajets des électrons, mais le potentiel vecteur circule autour du solénoïde. Quand on fait varier le flux, les franges se déplacent, et la figure est identique quand le flux augmente d'un quantum h/q." >
 <defs><marker id="fam" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#970E53"/></marker></defs>
 <circle cx="40" cy="150" r="7" fill="#334155"/>
-<text x="40" y="176" font-size="15" text-anchor="middle" fill="#475569" font-family="Georgia,'Times New Roman',serif">source</text>
-<text x="40" y="190" font-size="15" text-anchor="middle" fill="#475569" font-family="Georgia,'Times New Roman',serif">d'électrons</text>
 <line x1="47" y1="150" x2="106" y2="110" stroke="#94a3b8" stroke-width="1.2"/>
 <line x1="47" y1="150" x2="106" y2="190" stroke="#94a3b8" stroke-width="1.2"/>
 <rect x="105" y="30" width="7" height="75" fill="#475569"/>
 <rect x="105" y="115" width="7" height="70" fill="#475569"/>
 <rect x="105" y="195" width="7" height="75" fill="#475569"/>
-<text x="108" y="22" font-size="15" text-anchor="middle" fill="#475569" font-family="Georgia,'Times New Roman',serif">deux fentes</text>
 <path d="M112,110 Q260,40 520,150" fill="none" stroke="#004D80" stroke-width="2.2"/>
 <path d="M112,190 Q260,260 520,150" fill="none" stroke="#C2770B" stroke-width="2.2"/>
-<text x="330" y="68" font-size="15" fill="#004D80" font-style="italic" font-family="Georgia,'Times New Roman',serif">chemin 1</text>
-<text x="330" y="244" font-size="15" fill="#C2770B" font-style="italic" font-family="Georgia,'Times New Roman',serif">chemin 2</text>
 <circle cx="260" cy="150" r="24" fill="#FBE1DE" stroke="#970E53" stroke-width="1.8"/>
-<text x="260" y="156" font-size="20" text-anchor="middle" fill="#970E53" font-weight="bold" font-family="Georgia,'Times New Roman',serif">B</text>
 <path d="M299.5,135.6 A42,42 0 1 0 299.5,164.4" fill="none" stroke="#970E53" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#fam)"/>
-<text x="316" y="155" font-size="15" fill="#970E53" font-family="Georgia,'Times New Roman',serif">A circule, B = 0 ici</text>
 <line x1="520" y1="40" x2="520" y2="260" stroke="#334155" stroke-width="3"/>
-<text x="520" y="278" font-size="15" text-anchor="middle" fill="#475569" font-family="Georgia,'Times New Roman',serif">écran</text>
 <path id="fa-ref" d="M0,0" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3"/>
 <path id="fa-cur" d="M0,0" fill="none" stroke="#970E53" stroke-width="2"/>
-<text x="560" y="34" font-size="14" text-anchor="middle" fill="#475569" font-family="Georgia,'Times New Roman',serif">intensité</text>
-</svg>
+</svg><span class="sch-l" style="left:6.67%;top:58.67%;color:#475569">$S$</span><span class="sch-l" style="left:18.00%;top:5.33%;color:#475569">$F$</span><span class="sch-l" style="left:55.00%;top:22.00%;color:#004D80">$1$</span><span class="sch-l" style="left:55.00%;top:81.33%;color:#C2770B">$2$</span><span class="sch-l" style="left:43.33%;top:50.00%;color:#970E53;font-weight:bold">$B$</span><span class="sch-l s" style="left:52.67%;top:50.00%;color:#970E53">$A$</span><span class="sch-l" style="left:86.67%;top:94.67%;color:#475569">$E$</span><span class="sch-l" style="left:93.33%;top:7.33%;color:#475569">$I$</span></div>
+<p class="sch-n" style="text-align:center;margin:0.2em 0">$S$&nbsp;: source d'électrons&nbsp;; $F$&nbsp;: deux fentes&nbsp;; $1$ et $2$&nbsp;: les deux chemins&nbsp;; $A$&nbsp;: le potentiel vecteur circule autour du solénoïde, où $B = 0$&nbsp;; $E$&nbsp;: écran&nbsp;; $I$&nbsp;: intensité (courbe rose).</p>
 <div style="display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;align-items:center;margin:2px 0 6px;font-size:0.92em;">
 <label style="display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:normal;"><span>flux <i>&Phi;</i> / <i>&Phi;</i><sub>0</sub></span> <input type="range" class="fig-range" id="fa-f" min="0" max="2" step="0.05" value="0.5" style="width:140px;margin:0;"> <span id="fa-fv" style="min-width:2.6em;">0,50</span></label>
 <span id="fa-dl-t">déphasage <i>qΦ/ħ</i> = <span id="fa-dl">3,14 rad</span></span>
@@ -1535,6 +1623,25 @@ quel que soit $R$&nbsp;: c'est le théorème d'Ampère. Si $\vec B^\flat$ était
 </div>
 <p>Ce principe est le miroir géométrique de $\mathrm{d}\circ\mathrm{d} = 0$. Le théorème de Stokes, appliqué deux fois, donne $\int_{\partial\partial D}\alpha = \int_{\partial D}\mathrm{d}\alpha = \int_D\mathrm{d}\mathrm{d}\alpha$. Comme $\partial\partial D$ est vide, le membre de gauche est nul pour toute région $D$, donc $\mathrm{d}\mathrm{d}\alpha = 0$.</p>
 <p>Wheeler en tire la conservation de l'énergie-impulsion. Le tenseur d'Einstein $G$ est ce qu'il appelle le <em>moment de rotation</em>, une mesure de la courbure d'un petit cube d'espace-temps. L'équation d'Einstein dit que le moment de rotation associé à un cube à trois dimensions est $8\pi$ fois l'énergie-impulsion qu'il contient. Or le bord d'un bloc d'espace-temps à quatre dimensions est formé de huit de ces cubes, et, comme le bord d'un bord est vide, la somme de leurs moments de rotation est automatiquement nulle. C'est l'identité de Bianchi contractée, $\nabla_\mu G^{\mu\nu} = 0$. L'équation $G = 8\pi T$ entraîne alors $\nabla_\mu T^{\mu\nu} = 0$ : la conservation n'est pas une hypothèse ajoutée, c'est une identité géométrique, du même type que $B = \mathrm{d}A \Rightarrow \mathrm{d}B = 0$ en électromagnétisme.</p>
+</details>
+
+<details class="exercice">
+<summary class="exercice-titre">Différentielle extérieure et théorème de Stokes&nbsp;: trois exercices</summary>
+<p><b>1.</b> Calculer $\mathrm{d}\alpha$ pour $\alpha = x^2 y\,\mathrm{d}x + x\,\mathrm{d}y$, puis la circulation de $\alpha$ sur le bord du carré unité parcouru dans le sens trigonométrique, de deux façons.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>Avec $P = x^2 y$ et $Q = x$, $\mathrm{d}\alpha = \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\mathrm{d}x\wedge\mathrm{d}y = (1 - x^2)\,\mathrm{d}x\wedge\mathrm{d}y$. Par Stokes, la circulation vaut $\int_0^1\int_0^1(1 - x^2)\,\mathrm{d}x\,\mathrm{d}y = 1 - \frac{1}{3} = \frac{2}{3}$. Côté par côté&nbsp;: sur $y = 0$, $0$&nbsp;; sur $x = 1$, $\int_0^1 x\,\mathrm{d}y = 1$&nbsp;; sur $y = 1$ (de $x = 1$ à $x = 0$), $\int_1^0 x^2\,\mathrm{d}x = -\frac{1}{3}$&nbsp;; sur $x = 0$, $0$. Le total est aussi $\frac{2}{3}$.</p>
+</details>
+<p><b>2.</b> Montrer que $\alpha = 2xy\,\mathrm{d}x + x^2\,\mathrm{d}y$ est fermée et trouver une fonction $f$ telle que $\mathrm{d}f = \alpha$.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>$\mathrm{d}\alpha = (2x - 2x)\,\mathrm{d}x\wedge\mathrm{d}y = 0$&nbsp;: $\alpha$ est fermée. La fonction $f = x^2 y$ convient, car $\mathrm{d}f = 2xy\,\mathrm{d}x + x^2\,\mathrm{d}y$. Elle est définie à une constante près.</p>
+</details>
+<p><b>3.</b> Sur le plan privé de l'origine, montrer que $\omega = \dfrac{-y\,\mathrm{d}x + x\,\mathrm{d}y}{x^2 + y^2}$ est fermée, calculer sa circulation sur le cercle de rayon $2$, et conclure.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>Avec $P = \frac{-y}{x^2 + y^2}$ et $Q = \frac{x}{x^2 + y^2}$, $\frac{\partial Q}{\partial x} = \frac{y^2 - x^2}{(x^2 + y^2)^2} = \frac{\partial P}{\partial y}$&nbsp;: $\mathrm{d}\omega = 0$. Sur le cercle $x = 2\cos t$, $y = 2\sin t$, $\omega = \frac{4\sin^2 t + 4\cos^2 t}{4}\,\mathrm{d}t = \mathrm{d}t$, de circulation $2\pi \neq 0$. La forme $\omega$ est fermée mais pas exacte sur ce domaine&nbsp;: c'est $\mathrm{d}\theta$, qui n'est la différentielle d'aucune fonction définie sur tout le plan privé de l'origine.</p>
+</details>
 </details>
 
 ## Application&nbsp;: retour sur les moments {#hamilton}
@@ -1725,25 +1832,34 @@ $$\left(\frac{\partial T}{\partial V}\right)\_S = -\left(\frac{\partial P}{\part
 
 </div>
 
+Vérifions la relation sur le gaz parfait monoatomique, avec $nR = 1$ et $S = \frac{3}{2}\ln T + \ln V$ (à une constante près). On en tire $T = \mathrm{e}^{2S/3}\,V^{-2/3}$, puis $P = T/V = \mathrm{e}^{2S/3}\,V^{-5/3}$. Les deux dérivées valent
+$$\left(\frac{\partial T}{\partial V}\right)\_S = -\frac{2}{3}\,\mathrm{e}^{2S/3}V^{-5/3} = -\frac{2}{3}P, \qquad \left(\frac{\partial P}{\partial S}\right)\_V = \frac{2}{3}\,\mathrm{e}^{2S/3}V^{-5/3} = \frac{2}{3}P,$$
+donc $\left(\frac{\partial T}{\partial V}\right)\_S = -\left(\frac{\partial P}{\partial S}\right)\_V$, comme annoncé.
+
 Le contenu géométrique de l'égalité $\mathrm{d}T\wedge\mathrm{d}S = \mathrm{d}P\wedge\mathrm{d}V$ est plus parlant&nbsp;: les aires orientées sont **les mêmes dans le plan $(S, T)$ et dans le plan $(V, P)$**. Comme les plans $(q, p)$ de l'espace des phases, ces deux couples de variables conjuguées partagent la même «&nbsp;aire&nbsp;». L'aire d'un cycle est le travail, $\oint P\\,\mathrm{d}V = \oint T\\,\mathrm{d}S$, puisque $\oint\mathrm{d}U = 0$.
 
-<div class="svg-container">
-<svg id="f9-svg" viewBox="0 0 600 330" role="img" aria-label="Un cycle de Carnot d'un gaz parfait dessiné dans deux plans : le plan (V, P) à gauche, où il a une forme courbe, et le plan (S, T) à droite, où c'est un rectangle. L'aire du cycle, c'est-à-dire le travail fourni, est la même dans les deux plans. On peut modifier la température de la source froide et le rapport des volumes." style="width:100%;max-width:600px;height:auto;">
+<div class="svg-container" style="display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:flex-start;">
+<svg id="f9-svg" viewBox="0 20 300 300" role="img" aria-label="Un cycle de Carnot d'un gaz parfait dans le plan (V, P), où il a une forme courbe. L'aire du cycle est le travail fourni. On peut modifier la température de la source froide et le rapport des volumes." style="flex:0 1 300px;max-width:100%;height:auto;">
 <line x1="50" y1="290" x2="290" y2="290" stroke="#94a3b8"/><line x1="50" y1="290" x2="50" y2="96" stroke="#94a3b8"/>
-<line x1="350" y1="290" x2="590" y2="290" stroke="#94a3b8"/><line x1="350" y1="290" x2="350" y2="96" stroke="#94a3b8"/>
 <polygon id="f9-a" points="0,0" fill="#004D80" fill-opacity="0.2" stroke="#004D80" stroke-width="2" stroke-linejoin="round"/>
-<polygon id="f9-b" points="0,0" fill="#970E53" fill-opacity="0.2" stroke="#970E53" stroke-width="2" stroke-linejoin="round"/>
-<g id="f9-l" font-size="13.5" font-family="Georgia,'Times New Roman',serif" font-style="italic" fill="#334155"></g>
+<g id="f9-l" font-size="14" font-family="Georgia,'Times New Roman',serif" font-style="italic" fill="#334155"></g>
 <text x="170" y="84" text-anchor="middle" font-size="13.5" fill="#004D80" font-family="Georgia,'Times New Roman',serif">plan (<tspan font-style="italic">V</tspan>, <tspan font-style="italic">P</tspan>)</text>
-<text x="470" y="84" text-anchor="middle" font-size="13.5" fill="#970E53" font-family="Georgia,'Times New Roman',serif">plan (<tspan font-style="italic">S</tspan>, <tspan font-style="italic">T</tspan>)</text>
-<text x="290" y="306" text-anchor="end" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">V</text><text x="44" y="102" text-anchor="end" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">P</text>
-<text x="590" y="306" text-anchor="end" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">S</text><text x="344" y="102" text-anchor="end" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">T</text>
+<text x="290" y="306" text-anchor="end" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">V</text>
+<text x="44" y="102" text-anchor="end" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">P</text>
 <text id="f9-ta" x="170" y="40" text-anchor="middle" font-size="15" font-weight="bold" fill="#004D80" font-family="Georgia,'Times New Roman',serif"></text>
-<text id="f9-tb" x="470" y="40" text-anchor="middle" font-size="15" font-weight="bold" fill="#970E53" font-family="Georgia,'Times New Roman',serif"></text>
 <text x="170" y="58" text-anchor="middle" font-size="12" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">aire du cycle</text>
+</svg>
+<svg id="f9-svg2" viewBox="300 20 300 300" role="img" aria-label="Le même cycle de Carnot dans le plan (S, T), où c'est un rectangle de même aire. L'aire du cycle est le travail fourni." style="flex:0 1 300px;max-width:100%;height:auto;">
+<line x1="350" y1="290" x2="590" y2="290" stroke="#94a3b8"/><line x1="350" y1="290" x2="350" y2="96" stroke="#94a3b8"/>
+<polygon id="f9-b" points="0,0" fill="#970E53" fill-opacity="0.2" stroke="#970E53" stroke-width="2" stroke-linejoin="round"/>
+<g id="f9-l2" font-size="14" font-family="Georgia,'Times New Roman',serif" font-style="italic" fill="#334155"></g>
+<text x="470" y="84" text-anchor="middle" font-size="13.5" fill="#970E53" font-family="Georgia,'Times New Roman',serif">plan (<tspan font-style="italic">S</tspan>, <tspan font-style="italic">T</tspan>)</text>
+<text x="590" y="306" text-anchor="end" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">S</text>
+<text x="344" y="102" text-anchor="end" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">T</text>
+<text id="f9-tb" x="470" y="40" text-anchor="middle" font-size="15" font-weight="bold" fill="#970E53" font-family="Georgia,'Times New Roman',serif"></text>
 <text x="470" y="58" text-anchor="middle" font-size="12" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">aire du cycle</text>
 </svg>
-<div style="display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;margin:2px 0 6px;font-size:0.92em;">
+<div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;margin:2px 0 6px;font-size:0.92em;">
 <label style="display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:normal;"><span><i>T</i><sub>f</sub> / <i>T</i><sub>c</sub></span> <input type="range" class="fig-range" id="f9-t" min="0.4" max="0.9" step="0.01" value="0.5" style="width:120px;margin:0;"> <span id="f9-tv" style="min-width:2.4em;">0,50</span></label>
 <label style="display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:normal;"><span><i>V</i><sub>B</sub> / <i>V</i><sub>A</sub></span> <input type="range" class="fig-range" id="f9-r" min="1.3" max="2.2" step="0.05" value="2" style="width:120px;margin:0;"> <span id="f9-rv" style="min-width:2.4em;">2,00</span></label>
 </div>
@@ -1768,10 +1884,10 @@ Le contenu géométrique de l'égalité $\mathrm{d}T\wedge\mathrm{d}S = \mathrm{
     F.$('f9-b').setAttribute('points', rect.map(function (q) { return (OSX + ssx * q[0]).toFixed(1) + ',' + (ORY - ssy * q[1]).toFixed(1); }).join(' '));
     var A1 = area(pts), A2 = area(rect);
     F.$('f9-ta').textContent = F.fmt(A1, 3); F.$('f9-tb').textContent = F.fmt(A2, 3);
-    var lb = F.$('f9-l'); while (lb.firstChild) lb.removeChild(lb.firstChild);
-    function lab(x, y, t, anc) { var e = F.el('text', { x: x, y: y, 'text-anchor': anc || 'middle' }, lb); e.textContent = t; }
+    var lb = F.$('f9-l'), lb2 = F.$('f9-l2'); while (lb.firstChild) lb.removeChild(lb.firstChild); while (lb2.firstChild) lb2.removeChild(lb2.firstChild);
+    function lab(x, y, t, anc, grp) { var e = F.el('text', { x: x, y: y, 'text-anchor': anc || 'middle' }, grp || lb); e.textContent = t; }
     lab(ORX + sx * VA - 2, ORY - sy * 1 - 8, 'A'); lab(ORX + sx * VB + 8, ORY - sy / VB - 6, 'B'); lab(ORX + sx * VC + 8, ORY - sy * tf / VC - 6, 'C'); lab(ORX + sx * VD - 4, ORY - sy * tf / VD + 16, 'D');
-    lab(OSX + ssx * 0 - 10, ORY - ssy * 1 + 4, 'A', 'end'); lab(OSX + ssx * dS + 12, ORY - ssy * 1 + 4, 'B', 'start'); lab(OSX + ssx * dS + 12, ORY - ssy * tf + 4, 'C', 'start'); lab(OSX - 10, ORY - ssy * tf + 4, 'D', 'end');
+    lab(OSX + ssx * 0 - 10, ORY - ssy * 1 + 4, 'A', 'end', lb2); lab(OSX + ssx * dS + 12, ORY - ssy * 1 + 4, 'B', 'start', lb2); lab(OSX + ssx * dS + 12, ORY - ssy * tf + 4, 'C', 'start', lb2); lab(OSX - 10, ORY - ssy * tf + 4, 'D', 'end', lb2);
     F.$('f9-tv').textContent = F.fmt(tf); F.$('f9-rv').textContent = F.fmt(r);
     svg.setAttribute('data-vals', [A1, A2, (1 - tf) * dS].map(function (x) { return x.toFixed(5); }).join(','));
   }
@@ -1787,6 +1903,15 @@ Le contenu géométrique de l'égalité $\mathrm{d}T\wedge\mathrm{d}S = \mathrm{
 <summary class="encadre-titre">Carathéodory et le second principe</summary>
 <p>En 1909, Constantin Carathéodory refonde la thermodynamique sans machine thermique ni notion première de chaleur. Il part du premier principe, qui définit sur l'espace des états la 1-forme de Pfaff $\delta Q = \mathrm{d}U + P\,\mathrm{d}V$, et d'un postulat d'inaccessibilité adiabatique&nbsp;: dans tout voisinage d'un état, il existe des états qu'aucune transformation adiabatique ne peut atteindre. Un théorème sur les formes de Pfaff traduit ce postulat en une propriété d'intégrabilité de $\delta Q_{\mathrm{rev}}$&nbsp;: la forme admet un facteur intégrant, d'où l'existence d'une température absolue $T$ et d'une entropie $S$ telles que $\delta Q_{\mathrm{rev}} = T\,\mathrm{d}S$.</p>
 <p>Pour deux variables d'état, comme $(S, V)$ dans cette page, toute forme de Pfaff admet localement un facteur intégrant, et le résultat ne dit rien de plus. À partir de trois variables, c'est une condition (celle de Frobenius, $\alpha\wedge\mathrm{d}\alpha = 0$), que le postulat de Carathéodory impose. L'entropie apparaît alors comme la fonction dont les surfaces de niveau sont les états reliés par des transformations adiabatiques réversibles.</p>
+</details>
+
+<details class="exercice">
+<summary class="exercice-titre">Thermodynamique&nbsp;: un exercice</summary>
+<p><b>1.</b> À partir de l'enthalpie, $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$, montrer que $\left(\frac{\partial T}{\partial P}\right)_S = \left(\frac{\partial V}{\partial S}\right)_P$.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>La différentielle extérieure donne $0 = \mathrm{d}T\wedge\mathrm{d}S + \mathrm{d}V\wedge\mathrm{d}P$. Prenons $(S, P)$ pour variables&nbsp;: $\mathrm{d}T = T_S\,\mathrm{d}S + T_P\,\mathrm{d}P$ et $\mathrm{d}V = V_S\,\mathrm{d}S + V_P\,\mathrm{d}P$ (indices&nbsp;: dérivées partielles). Alors $\mathrm{d}T\wedge\mathrm{d}S = T_P\,\mathrm{d}P\wedge\mathrm{d}S = -T_P\,\mathrm{d}S\wedge\mathrm{d}P$ et $\mathrm{d}V\wedge\mathrm{d}P = V_S\,\mathrm{d}S\wedge\mathrm{d}P$, d'où $(V_S - T_P)\,\mathrm{d}S\wedge\mathrm{d}P = 0$, c'est-à-dire $T_P = V_S$.</p>
+</details>
 </details>
 
 ## Application&nbsp;: l'électromagnétisme {#maxwell}
@@ -1822,13 +1947,17 @@ Le sens est géométrique&nbsp;: les lignes de $\mathrm{d}x$ sont les plans $x =
 
 En dimension $2$, $\star\mathrm{d}x = \mathrm{d}y$ et $\star\mathrm{d}y = -\mathrm{d}x$&nbsp;: $\star$ fait tourner d'un quart de tour la pile de lignes. C'est la rotation que l'on rencontre dans le champ hamiltonien $X\_H$, la «&nbsp;pente tournée d'un quart de tour&nbsp;». En coordonnées polaires, $\star\mathrm{d}r = r\\,\mathrm{d}\theta$ et $\star\mathrm{d}\theta = -\mathrm{d}r/r$&nbsp;: $\star$ dépend de la métrique, qui fait de $\mathrm{d}r$ et de $r\\,\mathrm{d}\theta$ les deux 1-formes «&nbsp;de longueur $1$&nbsp;» (et non de $\mathrm{d}\theta$).
 
-Voici ce qu'il permet de faire&nbsp;:
+<div class="schema"><div class="sch-wrap" style="align-items:flex-start"><div class="sch-card" style="--w:340px"><p class="sch-h">dimension $2$</p><div class="sch-fig" style="--w:340px"><svg viewBox="0 0 340 130" role="img" aria-label="Un quart de tour de la pile de lignes"><defs><marker id="hd2m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><line x1="28" y1="20" x2="28" y2="100" stroke="#0B4F7C" stroke-width="2"/><line x1="46" y1="20" x2="46" y2="100" stroke="#0B4F7C" stroke-width="2"/><line x1="64" y1="20" x2="64" y2="100" stroke="#0B4F7C" stroke-width="2"/><line x1="82" y1="20" x2="82" y2="100" stroke="#0B4F7C" stroke-width="2"/><line x1="100" y1="20" x2="100" y2="100" stroke="#0B4F7C" stroke-width="2"/><rect x="20" y="14" width="94" height="92" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1"/><line x1="150" y1="60" x2="198" y2="60" stroke="#64748B" stroke-width="1.8" marker-end="url(#hd2m)"/><line x1="236" y1="28" x2="316" y2="28" stroke="#970E53" stroke-width="2"/><line x1="236" y1="46" x2="316" y2="46" stroke="#970E53" stroke-width="2"/><line x1="236" y1="64" x2="316" y2="64" stroke="#970E53" stroke-width="2"/><line x1="236" y1="82" x2="316" y2="82" stroke="#970E53" stroke-width="2"/><line x1="236" y1="100" x2="316" y2="100" stroke="#970E53" stroke-width="2"/><rect x="228" y="14" width="94" height="92" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1"/></svg><span class="sch-l" style="left:19.71%;top:93.85%;color:#0B4F7C">$\mathrm{d}x$</span><span class="sch-l" style="left:51.18%;top:33.85%;color:#64748B">$\star$</span><span class="sch-l" style="left:80.88%;top:93.85%;color:#970E53">$\star\mathrm{d}x = \mathrm{d}y$</span></div><p class="sch-n">lignes $x = \text{cste}$ puis lignes $y = \text{cste}$&nbsp;: $\star$ tourne la pile d'un quart de tour</p></div><div class="sch-card" style="--w:380px"><p class="sch-h">dimension $3$</p><div class="sch-fig" style="--w:380px"><svg viewBox="0 0 380 170" role="img" aria-label="Une pile de plans devient un faisceau de tubes"><defs><marker id="hd3m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><polygon points="30,130 30,70 62,46 62,106" fill="#DCE8F4" fill-opacity="0.55" stroke="#0B4F7C" stroke-width="1.4"/><polygon points="56,130 56,70 88,46 88,106" fill="#DCE8F4" fill-opacity="0.55" stroke="#0B4F7C" stroke-width="1.4"/><polygon points="82,130 82,70 114,46 114,106" fill="#DCE8F4" fill-opacity="0.55" stroke="#0B4F7C" stroke-width="1.4"/><polygon points="108,130 108,70 140,46 140,106" fill="#DCE8F4" fill-opacity="0.55" stroke="#0B4F7C" stroke-width="1.4"/><line x1="172" y1="82" x2="214" y2="82" stroke="#64748B" stroke-width="1.8" marker-end="url(#hd3m)"/><line x1="239.8" y1="117.4" x2="317.8" y2="117.4" stroke="#970E53" stroke-width="1.8"/><ellipse cx="317.8" cy="117.4" rx="3" ry="3" fill="#970E53"/><line x1="251" y1="109" x2="329" y2="109" stroke="#970E53" stroke-width="1.8"/><ellipse cx="329" cy="109" rx="3" ry="3" fill="#970E53"/><line x1="262.2" y1="100.6" x2="340.2" y2="100.6" stroke="#970E53" stroke-width="1.8"/><ellipse cx="340.2" cy="100.6" rx="3" ry="3" fill="#970E53"/><line x1="239.8" y1="96.4" x2="317.8" y2="96.4" stroke="#970E53" stroke-width="1.8"/><ellipse cx="317.8" cy="96.4" rx="3" ry="3" fill="#970E53"/><line x1="251" y1="88" x2="329" y2="88" stroke="#970E53" stroke-width="1.8"/><ellipse cx="329" cy="88" rx="3" ry="3" fill="#970E53"/><line x1="262.2" y1="79.6" x2="340.2" y2="79.6" stroke="#970E53" stroke-width="1.8"/><ellipse cx="340.2" cy="79.6" rx="3" ry="3" fill="#970E53"/><line x1="239.8" y1="75.4" x2="317.8" y2="75.4" stroke="#970E53" stroke-width="1.8"/><ellipse cx="317.8" cy="75.4" rx="3" ry="3" fill="#970E53"/><line x1="251" y1="67" x2="329" y2="67" stroke="#970E53" stroke-width="1.8"/><ellipse cx="329" cy="67" rx="3" ry="3" fill="#970E53"/><line x1="262.2" y1="58.6" x2="340.2" y2="58.6" stroke="#970E53" stroke-width="1.8"/><ellipse cx="340.2" cy="58.6" rx="3" ry="3" fill="#970E53"/></svg><span class="sch-l" style="left:50.79%;top:38.82%;color:#64748B">$\star$</span><span class="sch-l" style="left:25.00%;top:89.41%;color:#0B4F7C">$\mathrm{d}x$</span><span class="sch-l" style="left:79.47%;top:89.41%;color:#970E53">$\star\mathrm{d}x = \mathrm{d}y\wedge\mathrm{d}z$</span></div><p class="sch-n">pile de plans $x = \text{cste}$ puis tubes parallèles à l'axe $x$</p></div></div><p class="schema-cap">L'opérateur $\star$ remplace une pile de lignes ou de plans par les lignes ou les tubes qui leur sont perpendiculaires.</p></div>
+
+L'opérateur $\star$ exprime&nbsp;:
 
 - le produit vectoriel, $\vec a\times\vec b = \big(\star(a^\flat\wedge b^\flat)\big)^\sharp$, où $\sharp$ est l'opération inverse de $\flat$ (elle associe à une 1-forme le vecteur correspondant)&nbsp;;
 - le calcul vectoriel, $\vec\nabla f = (\mathrm{d}f)^\sharp$, $\vec\nabla\times\vec A = \big(\star\mathrm{d}A^\flat\big)^\sharp$, $\vec\nabla\cdot\vec A = \star\mathrm{d}\star A^\flat$ et $\Delta f = \star\mathrm{d}\star\mathrm{d}f$&nbsp;;
 - la loi de Gauss, $\mathrm{d}\star E = \rho/\varepsilon\_0$ (avec $\rho$ la 3-forme densité de charge)&nbsp;: le flux de $E$ à travers une surface fermée, c'est-à-dire le nombre de tubes de champ qui la traversent, est la charge intérieure divisée par $\varepsilon\_0$.
 
 La différentielle extérieure $\mathrm{d}$ n'utilise pas la métrique, alors que $\star$ l'utilise&nbsp;: c'est la raison pour laquelle $\mathrm{d}B = 0$ est indépendante de la géométrie, et pas la loi de Gauss.
+
+<div class="schema"><div class="sch-wrap" style="align-items:flex-start"><div class="sch-card" style="--w:240px"><p class="sch-h">charge à l'intérieur</p><div class="sch-fig" style="--w:240px"><svg viewBox="0 0 240 190" role="img" aria-label="Tubes de champ qui sortent"><line x1="128" y1="95" x2="208" y2="95" stroke="#970E53" stroke-width="1.6"/><line x1="126.9" y1="91" x2="196.2" y2="51" stroke="#970E53" stroke-width="1.6"/><line x1="124" y1="88.1" x2="164" y2="18.8" stroke="#970E53" stroke-width="1.6"/><line x1="120" y1="87" x2="120" y2="7" stroke="#970E53" stroke-width="1.6"/><line x1="116" y1="88.1" x2="76" y2="18.8" stroke="#970E53" stroke-width="1.6"/><line x1="113.1" y1="91" x2="43.8" y2="51" stroke="#970E53" stroke-width="1.6"/><line x1="112" y1="95" x2="32" y2="95" stroke="#970E53" stroke-width="1.6"/><line x1="113.1" y1="99" x2="43.8" y2="139" stroke="#970E53" stroke-width="1.6"/><line x1="116" y1="101.9" x2="76" y2="171.2" stroke="#970E53" stroke-width="1.6"/><line x1="120" y1="103" x2="120" y2="183" stroke="#970E53" stroke-width="1.6"/><line x1="124" y1="101.9" x2="164" y2="171.2" stroke="#970E53" stroke-width="1.6"/><line x1="126.9" y1="99" x2="196.2" y2="139" stroke="#970E53" stroke-width="1.6"/><circle cx="120" cy="95" r="46" fill="none" stroke="#0B4F7C" stroke-width="2.2" stroke-dasharray="6 4"/><circle cx="120" cy="95" r="6" fill="#970E53" stroke="#fff" stroke-width="1.5"/></svg><span class="sch-l s" style="left:54.17%;top:39.47%;color:#970E53">$q$</span></div><p class="sch-n">$12$ tubes sortent de la surface&nbsp;: flux $= q/\varepsilon_0$</p></div><div class="sch-card" style="--w:240px"><p class="sch-h">charge à l'extérieur</p><div class="sch-fig" style="--w:240px"><svg viewBox="0 0 240 190" role="img" aria-label="Tubes de champ qui traversent"><line x1="36.8" y1="99.2" x2="209" y2="204.8" stroke="#970E53" stroke-width="1.6"/><line x1="37.2" y1="98.4" x2="220" y2="184.4" stroke="#970E53" stroke-width="1.6"/><line x1="37.6" y1="97.6" x2="228.7" y2="163" stroke="#970E53" stroke-width="1.6"/><line x1="37.8" y1="96.7" x2="234.9" y2="140.8" stroke="#970E53" stroke-width="1.6"/><line x1="38" y1="95.9" x2="238.7" y2="118.1" stroke="#970E53" stroke-width="1.6"/><line x1="38" y1="95" x2="240" y2="95" stroke="#970E53" stroke-width="1.6"/><line x1="38" y1="94.1" x2="238.7" y2="71.9" stroke="#970E53" stroke-width="1.6"/><line x1="37.8" y1="93.3" x2="234.9" y2="49.2" stroke="#970E53" stroke-width="1.6"/><line x1="37.6" y1="92.4" x2="228.7" y2="27" stroke="#970E53" stroke-width="1.6"/><line x1="37.2" y1="91.6" x2="220" y2="5.6" stroke="#970E53" stroke-width="1.6"/><line x1="36.8" y1="90.8" x2="209" y2="-14.8" stroke="#970E53" stroke-width="1.6"/><circle cx="150" cy="95" r="40" fill="#fff" fill-opacity="0.65" stroke="#0B4F7C" stroke-width="2.2" stroke-dasharray="6 4"/><circle cx="30" cy="95" r="6" fill="#970E53" stroke="#fff" stroke-width="1.5"/></svg><span class="sch-l s" style="left:10.83%;top:38.42%;color:#970E53">$q$</span></div><p class="sch-n">chaque tube qui entre ressort&nbsp;: flux net $= 0$</p></div></div><p class="schema-cap">Un champ électrique $E$ dessiné par ses tubes de champ. Le flux à travers une surface fermée est le nombre de tubes qui en sortent moins le nombre de ceux qui y entrent&nbsp;: il ne dépend que de la charge intérieure.</p></div>
 
 ### Les équations de Maxwell
 

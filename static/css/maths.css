@@ -829,3 +829,11 @@ details.solution > summary
 {
     margin: 1em 0;
 }
+.fg-panel
+{
+    max-width: 30em;
+    margin: 0.4em auto 0.6em;
+    padding: 0 0.3em;
+    text-align: left;
+    line-height: 1.4;
+}
