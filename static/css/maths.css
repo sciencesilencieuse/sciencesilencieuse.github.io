@@ -520,3 +520,18 @@ details.solution > summary
     max-width: 38rem;
     text-align: center;
 }
+.schema > svg.sv-n
+{
+    display: none;
+}
+@media (max-width: 560px)
+{
+    .schema > svg.sv-w
+    {
+        display: none;
+    }
+    .schema > svg.sv-n
+    {
+        display: block;
+    }
+}
