@@ -60,14 +60,14 @@ ul
 margin-top:0em;
 margin-bottom:0.5em;
 }
-details > summary:first-of-type {
+details:not(.encadre) > summary:first-of-type {
   display: list-item;     
   cursor: pointer;        
 }
-details > summary:first-of-type {
+details:not(.encadre) > summary:first-of-type {
   list-style: disclosure-closed inside;
 }
-details[open] > summary:first-of-type {
+details[open]:not(.encadre) > summary:first-of-type {
   list-style-type: disclosure-open;
 }
 .legende
@@ -191,6 +191,13 @@ $$
 Et la probabilité de s'arrêter exactement au $k$-ième tirage ($k \ge 2$) vaut $\displaystyle \mathbb{P}(N = k) = \mathbb{P}(N > k-1) - \mathbb{P}(N > k) = \frac{1}{(k-1)!} - \frac{1}{k!} = \frac{k - 1}{k!}$.
 
 </div>
+
+<details class="encadre">
+<summary class="encadre-titre">Le vestiaire de Montmort</summary>
+<p>Les $k$ nombres tirés ont un ordre relatif qui est une permutation de $\{1, \dots, k\}$ choisie uniformément parmi les $k!$ possibles&nbsp;: la probabilité que cette permutation soit l'identité, celle de la croissance, vaut $\frac{1}{k!}$. Le nombre $\mathrm{e}$ apparaît aussi dans un autre problème sur les permutations.</p>
+<p>Dans un restaurant, $n$ clients déposent leur chapeau au vestiaire, qui les rend au hasard. Quelle est la probabilité que personne ne reparte avec le sien&nbsp;? Pour $n = 4$, sur les $24$ façons de rendre les chapeaux, $9$ ne contentent personne&nbsp;: $37{,}5$&nbsp;%. Pour $n = 5$, $44$ sur $120$ ($36{,}7$&nbsp;%)&nbsp;; pour $n = 6$, $265$ sur $720$ ($36{,}8$&nbsp;%). Ensuite, le résultat ne bouge presque plus&nbsp;: avec dix clients comme avec dix mille, la probabilité vaut $1/\mathrm{e} \approx 36{,}79$&nbsp;%.</p>
+<p>Les permutations sans point fixe (les «&nbsp;dérangements&nbsp;») sont au nombre de $n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}$, c'est-à-dire $n!$ fois une somme partielle de la série de $\mathrm{e}^{-1}$. Le problème, dit «&nbsp;des rencontres&nbsp;», a été posé par Pierre Rémond de Montmort en 1708 à propos d'un jeu de cartes, puis résolu par Nicolas Bernoulli et Euler.</p>
+</details>
 
 
 ## Seuil de Gnedenko

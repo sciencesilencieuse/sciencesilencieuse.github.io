@@ -387,11 +387,6 @@ Croissante et majorée par $3$, la suite $(S\_n)$ converge vers une limite finie
 
 <br>
 
-<details class="encadre">
-<summary class="encadre-titre">Le vestiaire de Montmort</summary>
-<p>Dans un restaurant, $n$ clients déposent leur chapeau au vestiaire, qui les rend au hasard. Quelle est la probabilité que personne ne reparte avec le sien&nbsp;? Pour $n = 4$, sur les $24$ façons de rendre les chapeaux, $9$ ne contentent personne&nbsp;: $37{,}5$&nbsp;%. Pour $n = 5$, $44$ sur $120$ ($36{,}7$&nbsp;%)&nbsp;; pour $n = 6$, $265$ sur $720$ ($36{,}8$&nbsp;%). Ensuite, le résultat ne bouge presque plus&nbsp;: avec dix clients comme avec dix mille, la probabilité vaut $1/\mathrm{e} \approx 36{,}79$&nbsp;%.</p>
-<p>Les permutations sans point fixe (les «&nbsp;dérangements&nbsp;») sont au nombre de $n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}$, c'est-à-dire $n!$ fois une somme partielle de la série de $\mathrm{e}^{-1}$. Le problème, dit «&nbsp;des rencontres&nbsp;», a été posé par Pierre Rémond de Montmort en 1708 à propos d'un jeu de cartes, puis résolu par Nicolas Bernoulli et Euler.</p>
-</details>
 
 ### La suite de Bernoulli $u\_n = \left(1 + \frac{1}{n}\right)^n$
 
