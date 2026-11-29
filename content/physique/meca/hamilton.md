@@ -2,62 +2,25 @@
 title = "Bypass vers Hamilton"
 date = 2021-03-06T14:20:50+01:00
 weight = 3
+csscommun = ["maths.css"]
 +++
 
 <style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#axiom
-{
-    background-color:#E5F3E0;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#gros
-{
-    overflow-x: auto;
-    margin-top:-0.5em;
-    margin-bottom:-0.5em;
-}
+.bloc-def > .bloc-titre::before { content: "Définition ("; }
+.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
+.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
+.bloc-titre::after { content: ")"; }
 .svg-container
 {
+    position: relative;
+    margin: 15px auto;
+    max-width: 100%;
     text-align: center;
-    margin-top: 15px;
-    margin-bottom: 2px;
+}
+ul
+{
+    margin-top: 0;
+    margin-bottom: 0.5em;
 }
 .legende
 {
@@ -66,30 +29,6 @@ weight = 3
     color: #64748b;
     font-style: italic;
     margin-top: -0.6em;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
-
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-ul
-{
-margin-top:0em;
 }
 .tableau-large
 {
@@ -100,46 +39,6 @@ margin-top:0em;
     width: auto;
     min-width: 34rem;
     margin: 0 auto;
-}
-@media (max-width: 480px)
-{
-    #body-inner .anchor { display: none; }
-}
-.renvoi
-{
-    font-size: 0.9em;
-    color: #004D80;
-    margin-top: -0.4em;
-}
-.renvoi a
-{
-    color: #004D80 !important;
-    text-decoration: underline;
-}
-
-.encadre
-{
-    max-width: 42rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-.encadre > details > summary.encadre-titre
-{
-    cursor: pointer;
-    margin-bottom: 0.3em;
-}
-.encadre > details[open] > summary.encadre-titre
-{
-    margin-bottom: 0.6em;
 }
 .fig-btn
 {
@@ -182,11 +81,9 @@ margin-top:0em;
 {
     accent-color: #004D80;
 }
-mjx-container[display="true"]
+@media (max-width: 480px)
 {
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
+    #body-inner .anchor { display: none; }
 }
 </style>
 
@@ -269,7 +166,8 @@ Les équations du premier ordre se visualisent ainsi bien mieux que celles du se
 
 Supposons qu'on ait trouvé une nouvelle variable $p$, fonction de $x$ et $y$, telle que les équations du mouvement prennent la forme
 
-<div id="theo">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Forme hamiltonienne</div>
 
 $$\dot x = \frac{\partial H}{\partial p}, \qquad \dot p = -\frac{\partial H}{\partial x},$$
 
@@ -283,11 +181,7 @@ Pour un système à $n$ degrés de liberté, on demande la même chose pour chaq
 
 Calculons comment varie $H$ le long d'une trajectoire&nbsp;:
 
-<div id="gros">
-
 $$\frac{\mathrm{d}H}{\mathrm{d}t} = \frac{\partial H}{\partial x}\\,\dot x + \frac{\partial H}{\partial p}\\,\dot p = \frac{\partial H}{\partial x}\frac{\partial H}{\partial p} - \frac{\partial H}{\partial p}\frac{\partial H}{\partial x} = 0.$$
-
-</div>
 
 $H$ reste constant&nbsp;: les trajectoires sont les **courbes de niveau** de $H$. Si l'on se représente $H$ comme l'altitude d'un relief au-dessus du plan $(x, p)$, le système se promène sur les lignes de niveau de la carte topographique, sans jamais monter ni descendre. Dès qu'on connaît $H$, on connaît le dessin de toutes les trajectoires, sans rien résoudre.
 
@@ -1942,11 +1836,7 @@ Pendant $\mathrm{d}t$, tous les points du segment se déplacent, à peu de chose
 
 Il reste à calculer l'aire d'un tel parallélogramme. Si on le construit sur deux vecteurs $(a, b)$ et $(c, d)$, la figure de droite montre qu'on peut l'obtenir en partant du rectangle qui l'englobe, de côtés $a + c$ et $b + d$, et en retirant les morceaux qui dépassent&nbsp;:
 
-<div id="gros">
-
 $$(a + c)(b + d) - 2\times\frac{ab}{2} - 2\times\frac{cd}{2} - 2\\,bc = ad - bc.$$
-
-</div>
 
 C'est le **déterminant** des deux vecteurs. On retrouve deux cas simples&nbsp;: si le segment est vertical ($\mathrm{d}x = 0$), l'aire balayée est un parallélogramme de «&nbsp;hauteur&nbsp;» $\mathrm{d}p$ et de «&nbsp;largeur&nbsp;» $\dot x\\,\mathrm{d}t$, soit $\dot x\\,\mathrm{d}t\\,\mathrm{d}p$&nbsp;; si le déplacement est parallèle au segment, rien ne traverse, et le déterminant est nul.
 
@@ -2114,7 +2004,8 @@ $$\frac{\partial X^i}{\partial x^j} = \delta^i\_j + \mathrm{d}t\\,\frac{\partial
 
 c'est-à-dire $I + \mathrm{d}t\\,M$, où $M$ est la matrice des dérivées $\partial f^i/\partial x^j$. D'après ce qui précède, un petit volume $\mathcal{V}$ entourant le point varie au rythme
 
-<div id="theo">
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Variation d'un volume</div>
 
 $$\frac{1}{\mathcal{V}}\frac{\mathrm{d}\mathcal{V}}{\mathrm{d}t} = \mathrm{tr}\\,M = \sum\_i \frac{\partial f^i}{\partial x^i} = \mathrm{div}\\,f.$$
 
@@ -2140,9 +2031,8 @@ $$\mathrm{div}\\,f = \frac{\partial^2 H}{\partial x\\,\partial p} - \frac{\parti
 
 Tout étirement selon $x$ est compensé par une compression selon $p$, et inversement&nbsp;: c'est la structure «&nbsp;croisée&nbsp;» des équations de Hamilton, avec leur signe moins, qui le garantit. Avec $n$ degrés de liberté, le champ des vitesses a $2n$ composantes, $\dot x\_i = \partial H/\partial p\_i$ et $\dot p\_i = -\partial H/\partial x\_i$, et les termes de la divergence s'annulent de même deux à deux, pour chaque couple $(x\_i, p\_i)$.
 
-<div id="theo">
-
-**Théorème de Liouville**
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Liouville</div>
 
 L'écoulement engendré par les équations de Hamilton conserve les volumes de l'espace des phases.
 
@@ -2309,9 +2199,8 @@ $$H(r, \theta, p\_r, p\_\theta) = \frac{p\_r^2}{2m} + \frac{p\_\theta^2}{2m r^2}
 
 Les équations de Hamilton redonnent celles de Newton&nbsp;: $\dot r = \partial H/\partial p\_r$ et $\dot\theta = \partial H/\partial p\_\theta$ sont les définitions des moments, $\dot p\_r = -\partial H/\partial r$ est l'équation radiale, et $\dot p\_\theta = -\partial H/\partial\theta = 0$ l'équation angulaire.
 
-<div id="preuve">
-<details>
-<summary>le calcul&nbsp;: les quatre équations de Hamilton en coordonnées polaires</summary>
+<details class="encadre">
+<summary class="encadre-titre">le calcul&nbsp;: les quatre équations de Hamilton en coordonnées polaires</summary>
 
 **Les équations en $\dot r$ et $\dot\theta$.** On dérive $H$ par rapport aux moments&nbsp;:
 
@@ -2332,7 +2221,6 @@ $$\dot p\_\theta = \frac{\mathrm{d}}{\mathrm{d}t}\left(m r^2\dot\theta\right) = 
 et $r\ddot\theta + 2\dot r\dot\theta$ est la composante orthoradiale de l'accélération. Le potentiel $V(r)$ n'exerce aucune force orthoradiale&nbsp;: cette composante est nulle, ce qui est l'équation de Newton.
 
 </details>
-</div>
 
 Ces équations ont la forme de Hamilton&nbsp;: leur divergence est donc nulle (théorème de Liouville), et l'écoulement est incompressible dans les variables $(r, \theta, p\_r, p\_\theta)$, alors qu'il ne l'est pas dans $(r, \theta, \dot r, \dot\theta)$.
 
@@ -2354,9 +2242,8 @@ $$m\left(r\ddot\theta + 2\dot r\dot\theta\right) = -\frac{1}{r}\frac{\partial V}
 
 où des facteurs $r$ et $1/r$ n'appartiennent ni à la coordonnée ni au potentiel, mais à la base choisie.
 
-<div id="preuve">
-<details>
-<summary>le calcul&nbsp;: l'accélération en coordonnées polaires, projetée sur $\hat e_\theta$</summary>
+<details class="encadre">
+<summary class="encadre-titre">le calcul&nbsp;: l'accélération en coordonnées polaires, projetée sur $\hat e_\theta$</summary>
 
 Avec $\hat e\_r = (\cos\theta, \sin\theta)$ et $\hat e\_\theta = (-\sin\theta, \cos\theta)$, et $\theta$ dépendant du temps,
 
@@ -2375,7 +2262,6 @@ La base $(\hat e\_r, \hat e\_\theta)$ étant orthonormée, la composante de $\ve
 Pour le gradient, la règle de dérivation en chaîne donne $\frac{\partial V}{\partial\theta} = \vec\nabla V\cdot\frac{\partial\vec r}{\partial\theta}$, et $\frac{\partial\vec r}{\partial\theta} = r\\,\frac{\partial\hat e\_r}{\partial\theta} = r\\,\hat e\_\theta$. Donc $\hat e\_\theta\cdot\vec\nabla V = \frac{1}{r}\frac{\partial V}{\partial\theta}$.
 
 </details>
-</div>
 
 Exigeons donc de la base deux propriétés&nbsp;: les composantes de la vitesse sont exactement les $\dot q^i$, et les projections de la force sur les vecteurs de base exactement les $-\partial V/\partial q^i$. En notant $\vec e\_i$ les vecteurs de base[^einstein], cela s'écrit
 
@@ -2385,7 +2271,8 @@ $$\vec v = \dot q^i\\,\vec e\_i, \qquad \vec e\_i\cdot\vec\nabla V = \frac{\part
 
 La règle de dérivation en chaîne montre que ces deux propriétés se réalisent avec un même choix. D'une part, $\vec v = \frac{\mathrm{d}\vec r}{\mathrm{d}t} = \frac{\partial \vec r}{\partial q^i}\\,\dot q^i$&nbsp;; d'autre part, $\frac{\partial V}{\partial q^i} = \vec\nabla V\cdot\frac{\partial \vec r}{\partial q^i}$. Il suffit donc de prendre
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Base attachée aux coordonnées</div>
 
 $$\vec e\_i = \frac{\partial \vec r}{\partial q^i}.$$
 
@@ -2397,9 +2284,8 @@ $$\frac{\mathrm{d}}{\mathrm{d}t}\left(m r^2\dot\theta\right) = -\frac{\partial V
 
 Le membre de droite est exactement $-\partial V/\partial\theta$, et celui de gauche est la dérivée d'une seule quantité.
 
-<div id="preuve">
-<details>
-<summary>le calcul&nbsp;: de l'équation sur $\hat e_\theta$ à l'équation sur $\vec e_\theta$</summary>
+<details class="encadre">
+<summary class="encadre-titre">le calcul&nbsp;: de l'équation sur $\hat e_\theta$ à l'équation sur $\vec e_\theta$</summary>
 
 Multiplions par $r$ chacun des deux membres de $m\left(r\ddot\theta + 2\dot r\dot\theta\right) = -\frac{1}{r}\frac{\partial V}{\partial\theta}$&nbsp;:
 
@@ -2412,7 +2298,6 @@ $$\frac{\mathrm{d}}{\mathrm{d}t}\left(r^2\dot\theta\right) = r^2\ddot\theta + 2r
 En multipliant par la constante $m$, on obtient l'équation annoncée.
 
 </details>
-</div>
 
 Le facteur qui fait passer de $\hat e\_\theta$ à $\vec e\_\theta$ est fixé par la métrique. Les produits scalaires des vecteurs de base, qui donnent leurs longueurs et leurs angles, forment le **tenseur métrique**&nbsp;:
 
@@ -2639,9 +2524,8 @@ $$\vec a\cdot\vec e\_i = \frac{\mathrm{d}}{\mathrm{d}t}\left(\vec v\cdot\vec e\_
 
 Le premier terme est la dérivée de la **projection** de la vitesse sur $\vec e\_i$, une composante covariante, et non de $\dot q^i$. Le second est un terme correctif&nbsp;: le vecteur de base $\vec e\_i$ change au cours du mouvement, parce que le point se déplace, et ce changement ne fait intervenir que la métrique&nbsp;: $\vec v\cdot\frac{\mathrm{d}\vec e\_i}{\mathrm{d}t} = \frac12\frac{\partial g\_{kl}}{\partial q^i}\dot q^k\dot q^l$.
 
-<div id="preuve">
-<details>
-<summary>le calcul&nbsp;: projeter la loi de Newton sur $\vec e_i$</summary>
+<details class="encadre">
+<summary class="encadre-titre">le calcul&nbsp;: projeter la loi de Newton sur $\vec e_i$</summary>
 
 **Le membre de droite.** La règle de dérivation en chaîne donne $\frac{\partial V}{\partial q^i} = \vec\nabla V\cdot\frac{\partial\vec r}{\partial q^i} = \vec\nabla V\cdot\vec e\_i$. La projection de la force $-\vec\nabla V$ sur $\vec e\_i$ vaut donc $-\partial V/\partial q^i$.
 
@@ -2662,11 +2546,11 @@ $$\vec v\cdot\frac{\mathrm{d}\vec e\_i}{\mathrm{d}t} = \frac12\frac{\partial g\_
 **Conclusion.** En multipliant par $m$ la relation sur $\vec a\cdot\vec e\_i$, puis en l'égalant à la projection de la force, $-\partial V/\partial q^i$, on obtient l'équation écrite ci-dessous.
 
 </details>
-</div>
 
 On obtient les équations de Newton en coordonnées quelconques&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Équations de Newton en coordonnées quelconques</div>
 
 $$\frac{\mathrm{d}}{\mathrm{d}t}\left(m\\,g\_{ij}\\,\dot q^j\right) - \frac{m}{2}\\,\frac{\partial g\_{kl}}{\partial q^i}\\,\dot q^k\dot q^l = -\frac{\partial V}{\partial q^i}.$$
 
@@ -2680,7 +2564,8 @@ En l'absence de potentiel, ces équations décrivent les **géodésiques**, les 
 
 Les moments sont donc les projections de la quantité de mouvement sur les vecteurs de base&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Moment conjugué</div>
 
 $$p\_i = m\\,\vec v\cdot\vec e\_i = m\\,g\_{ij}\\,\dot q^j.$$
 
@@ -2739,9 +2624,8 @@ $$H(q, p) = \frac{1}{2m}\\,g^{ab}(q)\\,p\_a p\_b + U(q),$$
 
 où $U$ est une fonction de $q$ seul, la «&nbsp;constante d'intégration&nbsp;».
 
-<div id="preuve">
-<details>
-<summary>le calcul&nbsp;: inverser la relation, puis intégrer par rapport aux $p_j$</summary>
+<details class="encadre">
+<summary class="encadre-titre">le calcul&nbsp;: inverser la relation, puis intégrer par rapport aux $p_j$</summary>
 
 **Inverser la relation entre moments et vitesses.** La matrice $(g^{ij})$ est l'inverse de $(g\_{ij})$&nbsp;: $g^{ki}g\_{ij} = \delta^k\_j$. Multiplions $p\_i = m\\,g\_{ij}\dot q^j$ par $g^{ki}$ et sommons sur $i$&nbsp;:
 
@@ -2758,7 +2642,6 @@ la dernière égalité venant de la symétrie $g^{aj} = g^{ja}$. La fonction $K$
 **$K$ est l'énergie cinétique.** On a $p\_k\dot q^k = m\\,g\_{kl}\dot q^l\dot q^k = 2T$, donc $T = \frac{1}{2}p\_k\dot q^k = \frac{1}{2m}g^{kj}p\_kp\_j = K$.
 
 </details>
-</div>
 
 **La seconde équation** fixe $U$. Elle demande $\dot p\_i = -\frac{1}{2m}\frac{\partial g^{ab}}{\partial q^i}p\_a p\_b - \frac{\partial U}{\partial q^i}$. Pour coïncider avec l'équation de Newton, il faut $U = V$, et il faut surtout que
 
@@ -2768,9 +2651,8 @@ Cette égalité dit que la dérivée de l'énergie cinétique par rapport à la 
 
 C'est une identité d'algèbre sur la matrice inverse, que démontrent les deux blocs suivants.
 
-<div id="preuve">
-<details>
-<summary>le calcul&nbsp;: la dérivée de la matrice inverse</summary>
+<details class="encadre">
+<summary class="encadre-titre">le calcul&nbsp;: la dérivée de la matrice inverse</summary>
 
 La matrice $(g^{ab})$ est l'inverse de $(g\_{ab})$&nbsp;: pour tout $q$,
 
@@ -2789,13 +2671,11 @@ En notation matricielle, $\partial(G^{-1}) = -G^{-1}\\,(\partial G)\\,G^{-1}$&nb
 *Vérification en coordonnées polaires.* Avec $g\_{\theta\theta} = r^2$ et $g^{\theta\theta} = 1/r^2$, la formule donne $\frac{\partial g^{\theta\theta}}{\partial r} = -\frac{1}{r^2}\cdot 2r\cdot\frac{1}{r^2} = -\frac{2}{r^3}$, qui est bien la dérivée de $1/r^2$.
 
 </details>
-</div>
 
 <br>
 
-<div id="preuve">
-<details>
-<summary>le calcul&nbsp;: de l'identité à la seconde équation de Hamilton</summary>
+<details class="encadre">
+<summary class="encadre-titre">le calcul&nbsp;: de l'identité à la seconde équation de Hamilton</summary>
 
 **Le terme correctif en fonction des moments.** Remplaçons $\dot q^k = \frac{1}{m}g^{ka}p\_a$ et $\dot q^l = \frac{1}{m}g^{lb}p\_b$ dans le terme correctif de l'équation de Newton&nbsp;:
 
@@ -2818,11 +2698,11 @@ $$\dot p\_i = \frac{m}{2}\\,\frac{\partial g\_{kl}}{\partial q^i}\\,\dot q^k\dot
 La seconde équation de Hamilton, $\dot p\_i = -\frac{\partial H}{\partial q^i}$, donne quant à elle $-\frac{1}{2m}\frac{\partial g^{ab}}{\partial q^i}p\_a p\_b - \frac{\partial U}{\partial q^i}$. Les deux coïncident pour tous $(q, p)$ si et seulement si $\frac{\partial U}{\partial q^i} = \frac{\partial V}{\partial q^i}$, c'est-à-dire $U = V$ à une constante additive près, sans effet sur les équations du mouvement.
 
 </details>
-</div>
 
 Cette identité acquise, les deux équations de Hamilton sont vérifiées avec
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Hamiltonien en coordonnées quelconques</div>
 
 $$H(q, p) = \frac{1}{2m}\\,g^{ab}(q)\\,p\_a p\_b + V(q).$$
 
@@ -2832,8 +2712,7 @@ Le hamiltonien est l'énergie cinétique, exprimée avec les moments, plus l'én
 
 Pour un système de $N$ particules, il suffit de répéter le raisonnement pour chacune. Mieux&nbsp;: on peut voir les $N$ particules comme un seul point d'un espace de dimension $3N$, muni d'une métrique où chaque particule compte avec sa masse. Le système entier devient une seule particule, et tout ce qui précède s'applique tel quel.
 
-<div class="encadre">
-<details>
+<details class="encadre">
 <summary class="encadre-titre">Pour aller plus loin&nbsp;: une liberté de jauge, et le champ magnétique</summary>
 
 Le choix des moments n'est pas tout à fait unique. On peut ajouter aux deux membres de l'équation de Newton une même quantité $\frac{\mathrm{d}f\_i}{\mathrm{d}t} = \frac{\partial f\_i}{\partial q^j}\dot q^j$, où les $f\_i(q)$ sont des fonctions quelconques de la position, et définir les moments par $p\_i = m\\,g\_{ij}\dot q^j + f\_i(q)$. On obtient encore la forme hamiltonienne, avec
@@ -2849,7 +2728,6 @@ $$\vec p = m\vec v + e\vec A, \qquad H = \frac{(\vec p - e\vec A)^2}{2m} + V.$$
 Le moment n'est plus la quantité de mouvement $m\vec v$&nbsp;! Et comme $\vec A$ n'est défini qu'à un gradient près, $\vec p$ dépend d'un choix de jauge, sans que la physique en dépende.
 
 </details>
-</div>
 
 ## Changer de variables sans tout casser
 
@@ -2863,15 +2741,12 @@ $$\dot X = \frac{\partial X}{\partial x}\\,\dot x + \frac{\partial X}{\partial p
 
 Exprimons à leur tour les dérivées de $H$ à l'aide des nouvelles variables&nbsp;: $\frac{\partial H}{\partial p} = \frac{\partial H}{\partial X}\frac{\partial X}{\partial p} + \frac{\partial H}{\partial P}\frac{\partial P}{\partial p}$, et de même pour $\frac{\partial H}{\partial x}$. En remplaçant, les termes en $\frac{\partial H}{\partial X}$ s'éliminent, et il reste
 
-<div id="gros">
-
 $$\dot X = J\\,\frac{\partial H}{\partial P}, \qquad \text{et de même} \qquad \dot P = -J\\,\frac{\partial H}{\partial X},$$
-
-</div>
 
 où $J = \frac{\partial X}{\partial x}\frac{\partial P}{\partial p} - \frac{\partial X}{\partial p}\frac{\partial P}{\partial x}$ est le **jacobien** de la transformation, c'est-à-dire le facteur par lequel elle multiplie les aires.
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Transformation canonique en dimension 1</div>
 
 En dimension 1, une transformation est canonique si et seulement si son jacobien vaut $1$&nbsp;: elle doit **conserver les aires** de l'espace des phases.
 
@@ -2883,11 +2758,7 @@ C'est logique&nbsp;: l'écoulement hamiltonien conserve les aires, et l'on ne pe
 
 **Une rotation.** La transformation
 
-<div id="gros">
-
 $$X = x\cos s + p\sin s, \qquad P = -x\sin s + p\cos s$$
-
-</div>
 
 est une rotation de l'espace des phases d'un angle $s$&nbsp;: elle conserve les aires, elle est donc canonique. Pour $s = \pi/2$, elle donne $X = p$ et $P = -x$&nbsp;: la position et le moment échangent leurs rôles. En mécanique hamiltonienne, la distinction entre «&nbsp;position&nbsp;» et «&nbsp;moment&nbsp;» est une affaire de point de vue, une idée qui prendra tout son sens en mécanique quantique.
 
@@ -3090,9 +2961,8 @@ $$\frac{\mathrm{d}H}{\mathrm{d}s} = \frac{\partial H}{\partial x}\frac{\partial 
 
 Le même nombre, au signe près, mesure donc deux choses à la fois&nbsp;: la vitesse à laquelle $G$ varie quand on fait couler $H$, et la vitesse à laquelle $H$ varie quand on fait couler $G$.
 
-<div id="theo">
-
-**Théorème de Noether (version hamiltonienne)**
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Noether (version hamiltonienne)</div>
 
 Pour une fonction $G$ de l'espace des phases, les deux propriétés suivantes sont équivalentes&nbsp;:
 
@@ -3112,12 +2982,12 @@ Quelques exemples, qui sont autant de symétries bien connues&nbsp;:
 <li><b>Translation dans le temps.</b> Avec $G = H$, l'écoulement est le mouvement lui-même, et $\{H, H\} = 0$&nbsp;: la conservation de l'énergie est la symétrie par translation dans le temps.</li>
 </ul>
 
-<div class="encadre">
-<div class="encadre-titre">Pourquoi le théorème de Noether est-il d'ordinaire plus difficile&nbsp;?</div>
+<details class="encadre">
+<summary class="encadre-titre">Pourquoi le théorème de Noether est-il d'ordinaire plus difficile&nbsp;?</summary>
 <p>Emmy Noether l'a démontré en 1918, dans le cadre lagrangien. Il faut alors faire varier l'action, admettre que l'invariance ne soit vraie qu'à une dérivée totale près, et reconstruire la quantité conservée à partir de la symétrie. Ici, la démonstration tient à l'antisymétrie d'un déterminant.</p>
 <p>Rien n'est gratuit pour autant. Le travail a été fait en amont&nbsp;: toute fonction engendre un écoulement qui conserve les aires, et l'on a choisi des variables où positions et moments sont sur un pied d'égalité. Ce que le formalisme ne fait pas à notre place, c'est de <b>trouver</b> la fonction $G$ qui engendre la symétrie, ou les coordonnées où elle devient une simple translation.</p>
 <p>Cette égalité de traitement donne en revanche accès à des symétries qui ne sont pas des transformations de l'espace seul. Le problème de Kepler, par exemple, possède une grandeur conservée supplémentaire, le <b>vecteur de Runge-Lenz</b>, dont l'écoulement mélange positions et moments. Elle est difficile à deviner depuis l'espace des configurations, mais ici elle n'est qu'une fonction de plus sur l'espace des phases, dont on vérifie que le crochet avec $H$ s'annule. Et la réciproque (toute grandeur conservée engendre une symétrie) vient avec le même calcul.</p>
-</div>
+</details>
 
 ## Et ensuite&nbsp;?
 
