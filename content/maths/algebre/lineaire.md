@@ -498,6 +498,7 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
 <div class="fig la">
 <div class="fig-titre">Trois règles de parité, trois cercles</div>
 <p class="fig-ctl"><button type="button" id="vn-c" class="on">Coder (changer les données)</button><button type="button" id="vn-p">Perturber (inverser un bit)</button><button type="button" id="vn-k">Corriger</button><button type="button" id="vn-e">Effacer les erreurs</button></p>
+<div id="vn-mots" aria-live="polite"></div>
 <svg id="vn-svg" data-adapt="1" viewBox="0 0 400 340" role="img" aria-label="Trois cercles qui se recoupent en sept régions, une par bit du mot de Hamming"></svg>
 <p class="fig-val" id="vn-val"></p>
 <p class="fig-val note">Chaque région est une position du mot (son numéro est écrit dedans). Bordure bleue&nbsp;: bit de donnée&nbsp;; bordure orange&nbsp;: bit de redondance&nbsp;; disque foncé&nbsp;: 1. Un cercle est <b style="color:#006C65">vert</b> si le nombre de cases foncées qu'il contient est pair, <b style="color:#DC2626">rouge</b> sinon.</p>
@@ -524,7 +525,7 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
       if (syn === pos) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="27" fill="none" stroke="#970E53" stroke-width="2.2" stroke-dasharray="5 3.5"/>'; }
       h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="17" fill="' + (v ? '#0F2A44' : '#FFFFFF') + '" stroke="' + (donnee ? '#2F6DB5' : '#D98E1F') + '" stroke-width="3" filter="url(#vn-om)"/>';
       if (e[pos - 1]) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="22.5" fill="none" stroke="#DC2626" stroke-width="2.6"/>'; }
-      h += '<text x="' + c[0] + '" y="' + (c[1] + 5.2) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="' + (v ? '#FFFFFF' : '#475569') + '" font-family="Georgia,serif" pointer-events="none">' + pos + '</text></g>';
+      h += '<text x="' + c[0] + '" y="' + (c[1] + 5.4) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="' + (v ? '#FFFFFF' : '#475569') + '" font-family="system-ui,Arial,Helvetica,sans-serif" pointer-events="none">' + pos + '</text></g>';
     }
     h += '</g>';
     if (large) {
@@ -541,6 +542,16 @@ Si deux messages différents donnaient le même mot de code, on ne pourrait pas 
       h += '<text x="' + (lx) + '" y="' + (yy + 4) + '" font-size="12.5" fill="#334155">syndrome (règle 3, 2, 1 en binaire) : <tspan font-weight="bold">' + p[2] + p[1] + p[0] + '</tspan> = ' + syn + '</text>';
     }
     svg.innerHTML = h;
+    function rangee(titre, w, err) {
+      var r = '<div style="font-size:0.9em;color:#334155;margin:0.5em 0 0.2em"><b>' + titre + '</b></div><div style="display:flex;justify-content:center;gap:4px">';
+      w.forEach(function (b, i) {
+        var don = [2, 4, 5, 6].indexOf(i) >= 0;
+        r += '<div style="text-align:center"><div style="font-size:0.7em;color:#64748B;line-height:1.3">' + (i + 1) + '</div><div style="width:2em;height:2em;line-height:calc(2em - 4px);box-sizing:border-box;border-radius:6px;border:2px solid ' + (don ? '#2F6DB5' : '#D98E1F') + ';font-weight:bold;font-family:system-ui,Arial,sans-serif;background:' + (b ? '#0F2A44' : '#fff') + ';color:' + (b ? '#fff' : '#475569') + (err && err[i] ? ';box-shadow:0 0 0 2px #fff,0 0 0 4px #DC2626' : '') + '">' + b + '</div></div>';
+      });
+      return r + '</div>';
+    }
+    var recu = e.some(function (v) { return v; });
+    document.getElementById('vn-mots').innerHTML = '<div style="text-align:center">' + rangee('Mot envoyé', x, null) + (recu ? rangee('Mot reçu (bits inversés cerclés en rouge)', y, e) : '') + '</div>';
     var nb = e.reduce(function (a, b) { return a + b; }, 0), msg;
     for (j = 0; j < 3; j++) { if (p[j]) { faux.push(NOM[j]); } }
     if (!faux.length) { msg = nb ? '<b style="color:#DC2626">Les trois cercles sont justes malgré ' + nb + ' erreurs</b>&nbsp;: le mot reçu est un autre mot valide, l\'erreur est invisible.' : 'Les trois règles sont vraies&nbsp;: ce mot est un mot du code. Changer une donnée recalcule les trois bits de redondance, pour que chaque cercle contienne un nombre pair de cases foncées.'; }
