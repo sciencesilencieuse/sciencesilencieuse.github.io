@@ -234,7 +234,7 @@ window.FANO = (function () {
     for (i = 0; i < 7; i++) { h += trace(i, 'data-l="' + i + '" fill="none" stroke="#fff" stroke-opacity="0.01" stroke-width="18" style="cursor:pointer"'); }
     for (j = 1; j <= 7; j++) {
       var lit = o.lit ? o.lit[j] : false, sel = o.pts && o.pts.indexOf(j) >= 0, anneau = o.anneau === j;
-      h += '<g data-p="' + j + '" style="cursor:pointer">' + (anneau ? '<circle cx="' + POS[j][0] + '" cy="' + POS[j][1] + '" r="24" fill="none" stroke="' + MAG + '" stroke-width="4"/>' : '') + (sel ? '<circle cx="' + POS[j][0] + '" cy="' + POS[j][1] + '" r="22" fill="none" stroke="' + MAG + '" stroke-width="3"/>' : '') + '<circle cx="' + POS[j][0] + '" cy="' + POS[j][1] + '" r="16" fill="' + (lit ? BLEU : '#fff') + '" stroke="' + BLEU + '" stroke-width="2.5"/><text x="' + POS[j][0] + '" y="' + (POS[j][1] + 5) + '" text-anchor="middle" font-size="15" font-family="Georgia,serif" fill="' + (lit ? '#fff' : BLEU) + '" pointer-events="none">' + j + '</text></g>';
+      h += '<g data-p="' + j + '" style="cursor:pointer">' + (anneau ? '<circle cx="' + POS[j][0] + '" cy="' + POS[j][1] + '" r="24" fill="none" stroke="' + MAG + '" stroke-width="4"/>' : '') + (sel ? '<circle cx="' + POS[j][0] + '" cy="' + POS[j][1] + '" r="22" fill="none" stroke="' + MAG + '" stroke-width="3"/>' : '') + '<circle cx="' + POS[j][0] + '" cy="' + POS[j][1] + '" r="16" fill="' + (lit ? BLEU : '#fff') + '" stroke="' + BLEU + '" stroke-width="2.5"/><text x="' + POS[j][0] + '" y="' + (POS[j][1] + 5.4) + '" text-anchor="middle" font-size="15" font-weight="bold" font-family="system-ui,Arial,Helvetica,sans-serif" fill="' + (lit ? '#fff' : BLEU) + '" pointer-events="none">' + j + '</text></g>';
     }
     return h;
   }
@@ -336,19 +336,21 @@ La correction d'erreur prend alors un sens géométrique. Si une seule case est 
 
 Cela redonne aussi la propriété de «&nbsp;code parfait&nbsp;»&nbsp;: tout mot de $\mathbb{F}\_2^7$ est soit un mot de code (syndrome nul), soit à distance $1$ d'un unique mot de code (syndrome égal à un point du plan), et $1 + 7 = 8 = 2^3$.
 
-<table class="dico">
+<div style="overflow-x:auto">
+<table class="tbl g" style="min-width:38em">
 <thead><tr><th>Plan de Fano</th><th>Code de Hamming</th><th>Algèbre linéaire</th></tr></thead>
 <tbody>
-<tr><td data-l="Plan de Fano">un point</td><td data-l="Code de Hamming">une position, une colonne de $H$</td><td data-l="Algèbre linéaire">un vecteur non nul de $\mathbb{F}_2^3$</td></tr>
-<tr><td data-l="Plan de Fano">une droite $\{a, b, a + b\}$</td><td data-l="Code de Hamming">un mot de code de poids $3$</td><td data-l="Algèbre linéaire">un plan vectoriel de $\mathbb{F}_2^3$</td></tr>
-<tr><td data-l="Plan de Fano">le complément d'une droite</td><td data-l="Code de Hamming">un mot de code de poids $4$ (ces sept mots forment le code dual)</td><td data-l="Algèbre linéaire">le complémentaire d'un plan, où une forme linéaire vaut $1$</td></tr>
-<tr><td data-l="Plan de Fano">trois points alignés</td><td data-l="Code de Hamming">trois colonnes de $H$ de somme nulle&nbsp;: la distance minimale vaut $3$</td><td data-l="Algèbre linéaire">une relation de dépendance linéaire $u + v + w = 0$</td></tr>
-<tr><td data-l="Plan de Fano">la droite qui joint $p$ et $q$</td><td data-l="Code de Hamming">deux erreurs en $p$ et $q$ donnent le syndrome $p + q$, troisième point de la droite</td><td data-l="Algèbre linéaire">le plan engendré par deux vecteurs indépendants</td></tr>
-<tr><td data-l="Plan de Fano">le point $P_j$</td><td data-l="Code de Hamming">le syndrome d'une erreur en position $j$</td><td data-l="Algèbre linéaire">l'image par $H$ du $j$-ième vecteur de base</td></tr>
-<tr><td data-l="Plan de Fano">$1 + 7 = 8$ (le point nul et les sept points)</td><td data-l="Code de Hamming">le code est parfait&nbsp;: tout mot est à distance au plus $1$ du code</td><td data-l="Algèbre linéaire">$H$ est surjective sur $\mathbb{F}_2^3$, qui compte $2^3 = 8$ éléments</td></tr>
-<tr><td data-l="Plan de Fano">la somme des sept points est nulle</td><td data-l="Code de Hamming">le mot dont toutes les cases sont foncées est un mot de code</td><td data-l="Algèbre linéaire">la somme des vecteurs non nuls de $\mathbb{F}_2^3$ est le vecteur nul</td></tr>
+<tr><td>un point</td><td>une position, une colonne de $H$</td><td>un vecteur non nul de $\mathbb{F}_2^3$</td></tr>
+<tr><td>une droite $\{a, b, a + b\}$</td><td>un mot de code de poids $3$</td><td>un plan vectoriel de $\mathbb{F}_2^3$</td></tr>
+<tr><td>le complément d'une droite</td><td>un mot de code de poids $4$ (ces sept mots forment le code dual)</td><td>le complémentaire d'un plan, où une forme linéaire vaut $1$</td></tr>
+<tr><td>trois points alignés</td><td>trois colonnes de $H$ de somme nulle&nbsp;: la distance minimale vaut $3$</td><td>une relation de dépendance linéaire $u + v + w = 0$</td></tr>
+<tr><td>la droite qui joint $p$ et $q$</td><td>deux erreurs en $p$ et $q$ donnent le syndrome $p + q$, troisième point de la droite</td><td>le plan engendré par deux vecteurs indépendants</td></tr>
+<tr><td>le point $P_j$</td><td>le syndrome d'une erreur en position $j$</td><td>l'image par $H$ du $j$-ième vecteur de base</td></tr>
+<tr><td>$1 + 7 = 8$ (le point nul et les sept points)</td><td>le code est parfait&nbsp;: tout mot est à distance au plus $1$ du code</td><td>$H$ est surjective sur $\mathbb{F}_2^3$, qui compte $2^3 = 8$ éléments</td></tr>
+<tr><td>la somme des sept points est nulle</td><td>le mot dont toutes les cases sont foncées est un mot de code</td><td>la somme des vecteurs non nuls de $\mathbb{F}_2^3$ est le vecteur nul</td></tr>
 </tbody>
 </table>
+</div>
 
 <details class="encadre">
 <summary class="encadre-titre">Dobble, ou comment faire correspondre des cartes</summary>
