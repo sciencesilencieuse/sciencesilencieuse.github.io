@@ -2199,6 +2199,8 @@ Le remède se lit sur la figure de droite&nbsp;: prendre le moment cinétique $p
 
 Il s'agit de construire, pour des coordonnées $q^i$ quelconques, les variables qui jouent le rôle de $p\_\theta$. Le point de départ est la loi de Newton, $m\vec a = -\vec\nabla V$. En coordonnées cartésiennes, c'est déjà un système d'équations sur les coordonnées, $m\ddot x = -\partial V/\partial x$ et $m\ddot y = -\partial V/\partial y$&nbsp;: ce sont les projections de l'équation vectorielle sur les deux axes. Pour des coordonnées quelconques, la marche à suivre est la même&nbsp;: projeter la loi de Newton sur des vecteurs bien choisis, un par coordonnée. Cela demande trois choses&nbsp;: une base de vecteurs liée aux coordonnées, les deux façons de lire un vecteur sur une telle base, puis la projection elle-même. Les moments apparaîtront à la dernière étape. Voyons d'abord ce que cela donne en coordonnées polaires, où l'on connaît déjà la réponse.
 
+Le vocabulaire des formes différentielles (vecteurs, mesureurs, métrique) dit la même chose plus brièvement&nbsp;: voir [Formes différentielles, retour sur les moments](/maths/geometrie/formes/#hamilton).
+
 ### L'exemple des coordonnées polaires
 
 Posons $p\_r = m\dot r$, $p\_\theta = m r^2\dot\theta$, et
@@ -3008,6 +3010,7 @@ Une fois les équations de Hamilton établies, plusieurs routes s'ouvrent.
 <ul>
 <li><b>Les quantités conservées.</b> Si une coordonnée n'apparaît pas dans le hamiltonien, son moment est conservé (c'est un cas particulier du <a href="#symetries">théorème de Noether</a>)&nbsp;: chercher une transformation canonique qui fasse disparaître le plus de coordonnées possible revient à résoudre le problème. C'est le programme de l'<b>équation de Hamilton-Jacobi</b>, l'une des méthodes les plus puissantes d'intégration exacte (voir <a href="../action/#jacobi">Jacobi</a> dans le panorama du principe de moindre action).</li>
 <li><b>L'algèbre des crochets.</b> Le crochet est bilinéaire, antisymétrique, et vérifie l'identité de Jacobi. Il en découle que, si $F$ et $G$ sont conservées, $\{F, G\}$ l'est aussi&nbsp;: les composantes $L_x$ et $L_y$ du moment cinétique conservées entraînent la conservation de $L_z = \{L_x, L_y\}$. En mécanique quantique, le crochet deviendra le commutateur&nbsp;: $\{f, H\} \to \frac{1}{\mathrm{i}\hbar}[\hat f, \hat H]$, et le théorème de Noether s'énoncera de la même façon, $[\hat G, \hat H] = 0$.</li>
+<li><b>La géométrie symplectique.</b> Les aires de l'espace des phases sont encodées par une 2-forme, la forme symplectique $\omega = \mathrm{d}q^i\wedge\mathrm{d}p_i$. Le champ hamiltonien $X_H$ se définit alors sans coordonnées par $\omega(X_H, \cdot) = \mathrm{d}H$, et le crochet de Poisson s'écrit $\{F, G\} = \omega(X_F, X_G)$ (voir <a href="/maths/geometrie/formes/#hamilton">Formes différentielles</a>).</li>
 <li><b>La physique statistique.</b> Le théorème de Liouville garantit que l'on peut raisonner sur des volumes de l'espace des phases, et compter les états en divisant ces volumes par une aire élémentaire, qui s'avérera être la constante de Planck $h$.</li>
 </ul>
 
