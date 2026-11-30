@@ -6,54 +6,9 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-#correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
-#comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
-#commsum
-  {
-    color: #004D80;
-  }
-#correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#axiom
-{
-    background-color:#E5F3E0;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#gros
-{
-    overflow-x: auto;
-    margin-top:-0.5em;
-    margin-bottom:-0.5em;
-}
+.bloc-def > .bloc-titre::before { content: "Définition ("; }
+.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
+.bloc-titre::after { content: ")"; }
 .svg-container
 {
     text-align: center;
@@ -67,16 +22,6 @@ csscommun = ["maths.css"]
     color: #64748b;
     font-style: italic;
     margin-top: -0.6em;
-}
-details > summary:first-of-type {
-  display: list-item;     
-  cursor: pointer;        
-}
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
 }
 ul
 {
@@ -95,78 +40,6 @@ margin-top:0em;
 @media (max-width: 480px)
 {
     #body-inner .anchor { display: none; }
-}
-.renvoi
-{
-    font-size: 0.9em;
-    color: #004D80;
-    margin-top: -0.4em;
-}
-.renvoi a
-{
-    color: #004D80 !important;
-    text-decoration: underline;
-}
-</style>
-<style>
-.bio
-{
-    max-width: 36rem;
-    margin: 1.3em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.7em 1.2em 0.5em 1.2em;
-    font-size: 0.92em;
-    line-height: 1.5;
-}
-.bio-tete
-{
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0 1em;
-}
-.bio-nom
-{
-    font-weight: bold;
-    color: #006C65;
-    font-size: 1.08em;
-}
-.bio-dates
-{
-    color: #64748b;
-    font-size: 0.92em;
-}
-.bio-frise
-{
-    position: relative;
-    height: 5px;
-    background: #D3E6E4;
-    border-radius: 3px;
-    margin: 0.5em 0 1.3em 0;
-}
-.bio-frise::before, .bio-frise::after
-{
-    position: absolute;
-    top: 7px;
-    font-size: 0.72em;
-    color: #94a3b8;
-}
-.bio-frise::before { content: "1600"; left: 0; }
-.bio-frise::after { content: "2000"; right: 0; }
-.bio-frise span
-{
-    position: absolute;
-    top: -1px;
-    height: 7px;
-    background: #006C65;
-    border-radius: 4px;
-}
-.bio p
-{
-    margin: 0.2em 0 0.3em 0;
 }
 .fig-commandes
 {
@@ -211,22 +84,6 @@ margin-top:0em;
 .tableau-large td:nth-child(n+2)
 {
     white-space: nowrap;
-}
-.video-fig
-{
-    margin: 15px auto 2px auto;
-    width: 640px;
-    max-width: 100%;
-}
-.video-fig video
-{
-    width: 100%;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-}
-#preuve ol
-{
-    margin-top: 0.3em;
 }
 .ising
 {
@@ -317,6 +174,107 @@ margin-top:0em;
     padding: 0.5em 0.9em;
     margin: 0.4em 0;
 }
+details.encadre ol { margin-top: 0.3em; }
+.mk-tab
+{
+    max-width: 34em;
+    margin: 0 auto;
+}
+.mk-ligne
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15em 0.8em;
+    margin: 0.35em 0;
+}
+.mk-lab
+{
+    flex: 0 0 9.5em;
+    text-align: right;
+}
+.mk-lab.mk-mu
+{
+    flex-basis: 3em;
+}
+.mk-barre
+{
+    flex: 1 1 13em;
+    display: flex;
+    gap: 2px;
+}
+.mk-barre > span
+{
+    flex: var(--p) 1 0;
+    min-width: 2.7em;
+    box-sizing: border-box;
+    padding: 0.15em 0;
+    border-width: 1.6px;
+    border-style: solid;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 1.3;
+}
+.mk-s { background: #f8efe2; border-color: #C2770B; }
+.mk-n { background: #eceef1; border-color: #64748b; }
+.mk-p { background: #e0eaf0; border-color: #004D80; }
+.mk-sep
+{
+    margin-top: 0.8em;
+}
+.mk-leg
+{
+    color: #64748B;
+    font-size: 0.9em;
+}
+.mk-chips
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2em 1.1em;
+}
+.mk-pc
+{
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    border-width: 1.6px;
+    border-style: solid;
+    border-radius: 3px;
+    vertical-align: -0.1em;
+}
+.mk-jours
+{
+    max-width: 100%;
+}
+.mk-rang
+{
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin: 3px 0;
+}
+.mk-rang .mk-pc
+{
+    width: 1.05em;
+    height: 1.9em;
+    flex: none;
+}
+.mk-jours .mk-chips
+{
+    margin-top: 0.5em;
+    color: #64748B;
+    font-size: 0.9em;
+}
+@media (max-width: 520px)
+{
+    .mk-lab { flex: 0 0 100%; text-align: center; }
+    .mk-lab.mk-mu { flex: 0 0 2.4em; text-align: right; }
+    .mk-ligne.mk-leg .mk-lab:empty { display: none; }
+    .mk-rang .mk-pc { width: 0.9em; }
+}
 </style>
 
 
@@ -326,11 +284,11 @@ Une **chaîne de Markov**, c'est un jeton qui saute de case en case au hasard, a
 
 Cette amnésie paraît être une limitation sévère. C'est au contraire ce qui rend ces objets si maniables, et si répandus&nbsp;: la météo du lendemain, une partie de pile ou face, un jeu de cartes qu'on bat, un marcheur égaré, un moteur de recherche, ou les milliards de spins d'un aimant qu'on simule sur ordinateur. Autant d'exemples de la polyvalence des chaînes de Markov.
 
-<div class="encadre">
-<div class="encadre-titre">Markov, Pouchkine et les voyelles</div>
+<details class="encadre">
+<summary class="encadre-titre">Markov, Pouchkine et les voyelles</summary>
 <p>En 1913, Andreï Markov publie la première application de ses chaînes, sur un terrain inattendu&nbsp;: le roman en vers <em>Eugène Onéguine</em> de Pouchkine. Il dispose les 20&nbsp;000 premières lettres du texte (sans espaces ni ponctuation) en tableaux de cent lettres, puis compte les voyelles, les consonnes et les paires de lettres consécutives. Sur les 19&nbsp;999 paires, les voyelles représentent 43&nbsp;% des lettres, mais une voyelle n'est suivie d'une autre voyelle que 1&nbsp;104 fois sur 8&nbsp;638 (13&nbsp;%), alors qu'une consonne est suivie d'une voyelle 7&nbsp;534 fois sur 11&nbsp;361 (66&nbsp;%). Les lettres ne sont pas indépendantes&nbsp;: chacune « se souvient » de la précédente. Markov essaie même une mémoire de deux lettres, qui rend encore mieux compte des fluctuations observées dans le texte.</p>
 <p>La théorie, elle, datait de 1906 et était née d'une querelle. Le mathématicien Pavel Nekrassov soutenait que la loi des grands nombres (les moyennes se stabilisent) exigeait des événements indépendants, et il en tirait même des conclusions théologiques sur le libre arbitre. Markov construisit ses chaînes pour lui démontrer que des événements enchaînés obéissent eux aussi à la loi des grands nombres&nbsp;; <em>Onéguine</em> en fournit, sept ans plus tard, l'illustration concrète.</p>
-</div>
+</details>
 
 ## Une promenade au hasard sur un graphe
 
@@ -379,8 +337,8 @@ Voici un modèle (très) simplifié de la météo&nbsp;: trois états, soleil, n
 <text x="470.0" y="583.0" text-anchor="middle" font-size="13" fill="#004D80" font-family="Georgia,'Times New Roman',serif" >pluie</text>
 <text id="mt-v2" x="470" y="559" font-size="13" fill="#334155" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round"></text>
 <text id="mt-day" x="560" y="420" font-size="13" fill="#64748b" text-anchor="end" font-family="Georgia,'Times New Roman',serif">jour 0</text>
-<text x="60.0" y="420.0" text-anchor="start" font-size="13" fill="#334155" font-family="Georgia,'Times New Roman',serif" >proportion des jours passés dans chaque état</text>
-<text x="560.0" y="437.0" text-anchor="end" font-size="12" fill="#64748b" font-family="Georgia,'Times New Roman',serif" >tirets : loi stationnaire</text>
+<text x="60.0" y="420.0" text-anchor="start" font-size="13" fill="#334155" font-family="Georgia,'Times New Roman',serif" >jours passés dans chaque état</text>
+<text x="560.0" y="446.0" text-anchor="end" font-size="12" fill="#64748b" font-family="Georgia,'Times New Roman',serif" >tirets : loi stationnaire</text>
 </svg>
 <div class="fig-commandes"><button type="button" id="mt-go">❚❚ Pause</button> <button type="button" id="mt-fast">Accélérer ×50</button> <button type="button" id="mt-reset">Remettre à zéro</button></div>
 </div>
@@ -394,10 +352,17 @@ $\displaystyle P=\begin{pmatrix}0{,}6 & 0{,}3 & 0{,}1\\ 0{,}3 & 0{,}4 & 0{,}3\\ 
 
 Chaque ligne est une loi de probabilité (ses termes sont positifs et de somme $1$)&nbsp;: c'est le « dé » qu'on lance quand le jeton se trouve dans l'état correspondant.
 
-<div id="def">
-<p><b>Chaîne de Markov.</b> Une suite d'états aléatoires $X_0, X_1, X_2,\dots$ à valeurs dans un ensemble fini $E$ est une chaîne de Markov de matrice de transition $P=(p_{ij})$ si, pour tout instant $t$ et tous états,</p>
+Voici la matrice comme trois dés. La ligne de l'état où se trouve le jeton est le dé que l'on lance, et chaque face a la longueur de sa probabilité.
+
+<div class="schema"><div class="mk-tab"><div class="mk-ligne"><span class="mk-lab">aujourd'hui&nbsp;: soleil</span><span class="mk-barre"><span class="mk-s" style="--p:60">$0{,}6$</span><span class="mk-n" style="--p:30">$0{,}3$</span><span class="mk-p" style="--p:10">$0{,}1$</span></span></div><div class="mk-ligne"><span class="mk-lab">aujourd'hui&nbsp;: nuages</span><span class="mk-barre"><span class="mk-s" style="--p:30">$0{,}3$</span><span class="mk-n" style="--p:40">$0{,}4$</span><span class="mk-p" style="--p:30">$0{,}3$</span></span></div><div class="mk-ligne"><span class="mk-lab">aujourd'hui&nbsp;: pluie</span><span class="mk-barre"><span class="mk-s" style="--p:20">$0{,}2$</span><span class="mk-n" style="--p:40">$0{,}4$</span><span class="mk-p" style="--p:40">$0{,}4$</span></span></div><div class="mk-ligne mk-leg"><span class="mk-lab">demain&nbsp;:</span><span class="mk-chips"><span><i class="mk-pc mk-s"></i> soleil</span><span><i class="mk-pc mk-n"></i> nuages</span><span><i class="mk-pc mk-p"></i> pluie</span></span></div></div><p class="schema-cap">Les trois lignes de $P$. Quand le jeton est sur « nuages », on lance le dé du milieu&nbsp;: il tombe sur « nuages » quatre fois sur dix.</p></div>
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">Chaîne de Markov</div>
+
+<p>Une suite d'états aléatoires $X_0, X_1, X_2,\dots$ à valeurs dans un ensemble fini $E$ est une chaîne de Markov de matrice de transition $P=(p_{ij})$ si, pour tout instant $t$ et tous états,</p>
 <p style="text-align:center;">$\mathbb{P}(X_{t+1}=j \mid X_t=i,\ X_{t-1}=i_{t-1},\dots,X_0=i_0)=\mathbb{P}(X_{t+1}=j\mid X_t=i)=p_{ij}.$</p>
 <p>La matrice $P$ est dite <b>stochastique</b>&nbsp;: ses coefficients sont positifs et chaque ligne a pour somme $1$.</p>
+
 </div>
 
 Ce qui rend le formalisme si agréable, c'est que **suivre la loi de probabilité revient à multiplier des matrices**. Notons $\mu\_t$ la loi de $X\_t$, écrite comme un vecteur ligne (par exemple $\mu\_0=(1,0,0)$ s'il fait beau le jour $0$). La formule des probabilités totales donne immédiatement&nbsp;:
@@ -407,6 +372,10 @@ $\displaystyle \mu_{t+1}=\mu_t\,P \qquad\text{et donc}\qquad \mu_t=\mu_0\,P^t.$
 </p>
 
 La case $(i,j)$ de $P^t$ est la probabilité d'aller de $i$ à $j$ en exactement $t$ pas. Toute la dynamique est contenue dans les puissances d'une matrice.
+
+Suivons la loi de la météo à partir d'un jour de soleil, $\mu\_0=(1,0,0)$. Le lendemain, c'est la première ligne de $P$&nbsp;: $\mu\_1=(0{,}6\;;\,0{,}3\;;\,0{,}1)$. Pour le surlendemain, chacun des trois cas se redistribue selon sa propre ligne, pondéré par sa probabilité. La probabilité de soleil vaut ainsi $0{,}6\times0{,}6+0{,}3\times0{,}3+0{,}1\times0{,}2=0{,}47$ (soleil puis soleil, nuages puis soleil, pluie puis soleil), et de même pour les deux autres&nbsp;:
+
+<div class="schema"><div class="mk-tab"><div class="mk-ligne"><span class="mk-lab mk-mu">$\mu_0$</span><span class="mk-barre"><span class="mk-s" style="--p:100">$1$</span></span></div><div class="mk-ligne"><span class="mk-lab mk-mu">$\mu_1$</span><span class="mk-barre"><span class="mk-s" style="--p:60">$0{,}60$</span><span class="mk-n" style="--p:30">$0{,}30$</span><span class="mk-p" style="--p:10">$0{,}10$</span></span></div><div class="mk-ligne"><span class="mk-lab mk-mu">$\mu_2$</span><span class="mk-barre"><span class="mk-s" style="--p:47">$0{,}47$</span><span class="mk-n" style="--p:34">$0{,}34$</span><span class="mk-p" style="--p:19">$0{,}19$</span></span></div><div class="mk-ligne"><span class="mk-lab mk-mu">$\mu_3$</span><span class="mk-barre"><span class="mk-s" style="--p:42.2">$0{,}42$</span><span class="mk-n" style="--p:35.3">$0{,}35$</span><span class="mk-p" style="--p:22.5">$0{,}23$</span></span></div><div class="mk-ligne"><span class="mk-lab mk-mu">$\mu_4$</span><span class="mk-barre"><span class="mk-s" style="--p:40.4">$0{,}40$</span><span class="mk-n" style="--p:35.8">$0{,}36$</span><span class="mk-p" style="--p:23.8">$0{,}24$</span></span></div><div class="mk-ligne mk-sep"><span class="mk-lab mk-mu">$\pi$</span><span class="mk-barre"><span class="mk-s" style="--p:39.3">$0{,}39$</span><span class="mk-n" style="--p:36.1">$0{,}36$</span><span class="mk-p" style="--p:24.6">$0{,}25$</span></span></div><div class="mk-ligne mk-leg"><span class="mk-lab"></span><span class="mk-chips"><span><i class="mk-pc mk-s"></i> soleil</span><span><i class="mk-pc mk-n"></i> nuages</span><span><i class="mk-pc mk-p"></i> pluie</span></span></div></div><p class="schema-cap">La loi de la météo après $0$ à $4$ jours, en partant d'un jour de soleil, et la loi stationnaire $\pi$. Chaque ligne se déduit de la précédente en la multipliant par $P$. Les barres cessent presque de changer dès le quatrième jour.</p></div>
 
 <div class="encadre">
 <div class="encadre-titre">Shannon et les textes de Markov</div>
@@ -470,9 +439,12 @@ $\displaystyle \pi(j)=\sum_{i}\pi(i)\,p_{ij}\qquad\text{pour chaque état } j.$
 
 La probabilité d'être en $j$ le lendemain est la somme des probabilités d'y arriver depuis chacun des états&nbsp;; à l'équilibre, ce qui entre dans chaque état compense exactement ce qui en sort. Il suffit d'y ajouter la condition $\sum\_j \pi(j)=1$ pour obtenir un système linéaire, que l'on résout comme n'importe quel autre.
 
-<div id="preuve">
-<details>
-<summary>le calcul pour la météo</summary>
+Sur la météo, cela se voit sur les flèches. Un jour donné, la fraction $\pi(i)\,p\_{ij}$ des jours passe de l'état $i$ à l'état $j$&nbsp;:
+
+<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:320px"><svg viewBox="0 0 320 250" role="img" aria-label="Flux quotidiens entre les trois états à l'équilibre"><defs><marker id="mkfx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><rect x="122" y="17" width="76" height="34" rx="17" fill="#f8efe2" stroke="#C2770B" stroke-width="2"/><rect x="14" y="191" width="76" height="34" rx="17" fill="#eceef1" stroke="#64748b" stroke-width="2"/><rect x="230" y="191" width="76" height="34" rx="17" fill="#e0eaf0" stroke="#004D80" stroke-width="2"/><line x1="140.3" y1="52.4" x2="59.8" y2="182.2" stroke="#64748B" stroke-width="2" marker-end="url(#mkfx)"/><line x1="71.7" y1="189.6" x2="152.2" y2="59.8" stroke="#64748B" stroke-width="2" marker-end="url(#mkfx)"/><line x1="167.8" y1="59.8" x2="248.3" y2="189.6" stroke="#64748B" stroke-width="2" marker-end="url(#mkfx)"/><line x1="260.2" y1="182.2" x2="179.7" y2="52.4" stroke="#64748B" stroke-width="2" marker-end="url(#mkfx)"/><line x1="96" y1="215" x2="224" y2="215" stroke="#64748B" stroke-width="2" marker-end="url(#mkfx)"/><line x1="224" y1="201" x2="96" y2="201" stroke="#64748B" stroke-width="2" marker-end="url(#mkfx)"/></svg><span class="sch-l" style="left:50.00%;top:13.60%;color:#8A5207">soleil</span><span class="sch-l" style="left:16.25%;top:83.20%;color:#475569">nuages</span><span class="sch-l" style="left:83.75%;top:83.20%;color:#004D80">pluie</span><span class="sch-l" style="left:26.22%;top:42.92%;color:#64748B">$7{,}2$</span><span class="sch-l" style="left:40.03%;top:53.88%;color:#64748B">$6{,}6$</span><span class="sch-l" style="left:59.97%;top:53.88%;color:#64748B">$2{,}4$</span><span class="sch-l" style="left:73.78%;top:42.92%;color:#64748B">$3{,}0$</span><span class="sch-l" style="left:50.00%;top:93.60%;color:#64748B">$6{,}6$</span><span class="sch-l" style="left:50.00%;top:72.80%;color:#64748B">$6{,}0$</span></div></div><p class="schema-cap">Flux entre états à l'équilibre, en unités de $1/61$ de jour (la valeur $61\,\pi(i)\,p_{ij}$ est écrite près de la flèche $i\to j$). Autour du soleil, il entre $6{,}6+3{,}0=9{,}6$ et il sort $7{,}2+2{,}4=9{,}6$&nbsp;; il en va de même pour les nuages ($13{,}2$) et pour la pluie ($9$).</p></div>
+
+<details class="encadre">
+<summary class="encadre-titre">le calcul pour la météo</summary>
 
 Notons $\pi=(\pi\_{\text{s}},\pi\_{\text{n}},\pi\_{\text{p}})$ les probabilités du soleil, des nuages et de la pluie. Chaque équation se lit sur une **colonne** de $P$&nbsp;: pour avoir du soleil demain, il faut du soleil aujourd'hui puis rester (probabilité $0{,}6$), ou des nuages puis une éclaircie ($0{,}3$), ou de la pluie puis une éclaircie ($0{,}2$). D'où le système&nbsp;:
 
@@ -491,16 +463,14 @@ Dans le langage de l'algèbre linéaire, $\pi$ est un **vecteur propre à gauche
 Pour une très grande chaîne (des milliards de pages web, par exemple), on ne résout pas le système&nbsp;: on part d'une loi quelconque et on la multiplie par $P$ encore et encore, exactement comme dans le triangle ci-dessus. C'est la **méthode de la puissance**, et le théorème de convergence assure qu'elle aboutit.
 
 </details>
-</div>
 
-<br>
-
-<div id="theo">
-<p><b>Théorème de convergence</b> 
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Convergence vers la loi stationnaire</div>
 
 Si la chaîne est <b>irréductible</b> (on peut aller de tout état à tout autre) et <b>apériodique</b> (elle n'est pas condamnée à revenir sur ses pas selon un rythme fixe), alors il existe une unique loi $\pi$ telle que $\pi P=\pi$, et pour toute loi de départ $\mu\_0$&nbsp;:</p>
 <p style="text-align:center;">$\mu_0P^t\xrightarrow[t\to\infty]{}\pi.$</p>
 <p>De plus, la proportion du temps passé dans chaque état $x$ tend vers $\pi(x)$ (loi des grands nombres de Markov).</p>
+
 </div>
 
 Chacune des deux hypothèses exclut une façon de ne pas converger.
@@ -535,9 +505,8 @@ Chacune des deux hypothèses exclut une façon de ne pas converger.
 </div>
 <p class="legende">À gauche, le jeton alterne à coup sûr&nbsp;: partie de A, sa loi vaut $(1,0)$, $(0,1)$, $(1,0)$… et ne converge jamais (pourtant $\left(\frac12,\frac12\right)$ est bien stationnaire). À droite, une fois dans l'un des deux mondes, on n'en sort plus&nbsp;: la limite dépend du point de départ.</p>
 
-<div id="preuve">
-<details>
-<summary>pourquoi ça converge&nbsp;: le cas de la grenouille</summary>
+<details class="encadre">
+<summary class="encadre-titre">pourquoi ça converge&nbsp;: le cas de la grenouille</summary>
 
 Le livre de Levin et Peres ouvre sur une grenouille qui vit sur deux nénuphars, E et O. Chaque matin, elle lance la pièce posée sur son nénuphar et saute sur l'autre si elle obtient pile&nbsp;: avec probabilité $p$ depuis E, $q$ depuis O. La matrice est $P=\begin{pmatrix}1-p&p\\\\ q&1-q\end{pmatrix}$ et la loi stationnaire vaut $\pi=\left(\frac{q}{p+q},\frac{p}{p+q}\right)$.
 
@@ -549,7 +518,6 @@ L'écart fond comme une suite géométrique de raison $1-p-q$, qui est la second
 
 Pour la météo, c'est pareil avec trois états&nbsp;: les valeurs propres de $P$ sont $1$, $\frac{2+\sqrt3}{10}\approx0{,}37$ et $\frac{2-\sqrt3}{10}\approx0{,}03$. La première correspond à $\pi$, les deux autres mesurent la vitesse à laquelle le reste s'efface&nbsp;: l'écart à l'équilibre est divisé par près de $3$ chaque jour, d'où la convergence en quelques pas visible dans le triangle.
 </details>
-</div>
 
 <div class="encadre" id="pagerank">
 <div class="encadre-titre">PageRank&nbsp;: la loi stationnaire qui a fait la fortune de Google</div>
@@ -623,16 +591,16 @@ Pour la météo, c'est pareil avec trois états&nbsp;: les valeurs propres de $P
   initWeb();
 })();
 </script>
-<p>Le saut aléatoire n'est pas qu'un détail&nbsp;: il rend la chaîne irréductible et apériodique, ce qui garantit l'existence, l'unicité et la convergence du classement, et il évite que l'internaute reste piégé dans un recoin du web sans liens sortants.</p>
+<p>Le saut aléatoire rend la chaîne irréductible et apériodique, ce qui garantit l'existence, l'unicité et la convergence du classement, et il évite que l'internaute reste piégé dans un recoin du web sans liens sortants.</p>
 <p>Pour écrire la chaîne, notons $P$ la matrice qui suit un lien au hasard (une page sans lien sortant renvoie vers toutes les pages) et $q$ la probabilité de saut aléatoire ($0{,}15$ ici). L'internaute obéit à la <b>matrice de Google</b> $G=(1-q)\,P+\dfrac{q}{n}\,\mathbf 1\mathbf 1^{\mathsf T}$, où $\mathbf 1\mathbf 1^{\mathsf T}$ est la matrice dont tous les coefficients valent $1$. Tous les coefficients de $G$ sont strictement positifs, ce qui assure l'irréductibilité et l'apériodicité dont on vient de parler, donc la convergence. L'écart à la loi stationnaire est divisé par $1-q$ au moins à chaque pas&nbsp;: avec $q=0{,}15$, une cinquantaine de multiplications par $G$ suffisent, puisque $0{,}85^{50}\approx3\times10^{-4}$.</p>
 </div>
 
-<div class="encadre">
-<div class="encadre-titre">Marcher sur un graphe non orienté&nbsp;: la loi stationnaire se lit sur le dessin</div>
+<details class="encadre">
+<summary class="encadre-titre">Marcher sur un graphe non orienté&nbsp;: la loi stationnaire se lit sur le dessin</summary>
 <p>Quand les liens sont réciproques (un graphe non orienté, comme un réseau routier ou une molécule) et que le marcheur choisit chacun de ses $d(s)$ voisins avec la même probabilité $1/d(s)$, la matrice de transition est $P=D^{-1}M$, où $M$ est la matrice d'adjacence (des $0$ et des $1$) et $D$ la matrice diagonale des degrés. Il n'y a plus de système à résoudre&nbsp;: la loi stationnaire est proportionnelle au nombre de voisins,</p>
 <p style="text-align:center;">$\pi(s)=\dfrac{d(s)}{2\,|A|},$</p>
 <p>où $|A|$ est le nombre d'arêtes. Pour s'en assurer, il suffit de vérifier l'équilibre détaillé&nbsp;: $\pi(s)\,P(s,t)=\dfrac{m_{st}}{2|A|}=\pi(t)\,P(t,s)$, puisque $M$ est symétrique. Un marcheur sur une étoile à cinq branches passe donc la moitié de son temps au centre, qui porte à lui seul la moitié des arêtes. Les valeurs propres de $P$, et donc la vitesse de convergence, se lisent elles aussi sur le graphe&nbsp;: la page <a href="/maths/algebre/graphes/#graphes-matrices-et-chaînes-de-markov">Graphes</a> explique comment, avec une animation qui fait marcher une foule de marcheurs sur plusieurs graphes (un graphe biparti y donne une chaîne périodique, un goulot d'étranglement une convergence lente).</p>
-</div>
+</details>
 
 <div class="encadre">
 <div class="encadre-titre">Sept battements suffisent</div>
@@ -1658,9 +1626,8 @@ On pourrait croire qu'une séquence gagne parce qu'elle sort plus vite en moyenn
 
 D'où viennent ces nombres&nbsp;? Une séquence qui « se recouvre » elle-même est lente à venir&nbsp;: un échec à la dernière lettre de FFF ne laisse aucun acquis, alors qu'un échec de FFP (on tire F au lieu de P) laisse FF, prêt à servir.
 
-<div id="preuve">
-<details>
-<summary>calculer le temps d'attente avec un casino (l'argument des parieurs)</summary>
+<details class="encadre">
+<summary class="encadre-titre">calculer le temps d'attente avec un casino (l'argument des parieurs)</summary>
 
 Voici un argument d'une élégance rare, présenté dans le livre de Levin et Peres. Installons un casino équitable où l'on parie sur chaque lancer&nbsp;: une mise de $k$ euros sur le bon côté rapporte $2k$, sinon elle est perdue.
 
@@ -1672,13 +1639,9 @@ Le casino étant équitable, les joueurs ne peuvent rien gagner en moyenne&nbsp;
 
 En général, le temps d'attente moyen d'une séquence est la somme des $2^k$ pour toutes les longueurs $k$ telles que les $k$ dernières lettres de la séquence coïncident avec ses $k$ premières&nbsp;: $8$ pour FFP (aucun recouvrement), $8+2=10$ pour FPF, $8+4+2=14$ pour FFF. Avec deux familles de parieurs, une par joueur, le même argument donne la formule de Conway pour les probabilités de victoire.
 </details>
-</div>
 
-<br>
-
-<div id="preuve">
-<details>
-<summary>la méthode générale&nbsp;: la matrice fondamentale d'une chaîne absorbante</summary>
+<details class="encadre">
+<summary class="encadre-titre">la méthode générale&nbsp;: la matrice fondamentale d'une chaîne absorbante</summary>
 
 Rangeons d'abord les états <b>transitoires</b> (départ, F, P, FF…), puis les états <b>absorbants</b> (les deux séquences gagnantes). La matrice de transition prend la forme par blocs
 
@@ -1700,7 +1663,6 @@ Son coefficient $N\_{ij}$ est le nombre moyen de passages par l'état $j$ en par
 C'est ainsi qu'est calculé exactement le tableau des 56 duels ci-dessus&nbsp;: une petite matrice à inverser par duel.
 
 </details>
-</div>
 
 ## Revenir chez soi
 
@@ -1739,9 +1701,8 @@ Lâchons maintenant un marcheur sur un réseau infini&nbsp;: à chaque pas, il c
 
 C'est le **théorème de Pólya** (1921)&nbsp;: en dimension 1 et 2, le marcheur revient presque sûrement à son point de départ, et même une infinité de fois (la marche est dite **récurrente**)&nbsp;; en dimension 3 et au-delà, il a une probabilité strictement positive (environ 66&nbsp;% en dimension 3) de ne jamais revenir (la marche est **transiente**). Shizuo Kakutani l'a résumé d'une formule&nbsp;: *un homme ivre finit toujours par retrouver sa maison, un oiseau ivre peut se perdre à jamais.*
 
-<div id="preuve">
-<details>
-<summary>pourquoi la dimension change tout</summary>
+<details class="encadre">
+<summary class="encadre-titre">pourquoi la dimension change tout</summary>
 
 L'argument se déroule en quatre temps.
 
@@ -1778,23 +1739,26 @@ Tout se ramène à une question d'analyse&nbsp;: cette série diverge-t-elle&nbs
 
 La dimension $2$ est le cas limite&nbsp;: la série harmonique diverge, mais avec une lenteur extrême, ce qui explique que la courbe bleue monte si paresseusement vers $100\\,\\%$.
 
-**L'image à retenir.** En $t$ pas, le marcheur visite au plus $t$ sites, alors que la région où il se promène en contient $t^{d/2}$. Sur une droite, cela fait $\sqrt t$ sites pour $t$ pas&nbsp;: il repasse partout, de nombreuses fois. Dans le plan, $t$ sites pour $t$ pas&nbsp;: c'est tout juste suffisant. Dans l'espace, $t\sqrt t$ sites pour $t$ pas&nbsp;: il y a trop de place, l'essentiel de la région n'est jamais visité, et l'origine a de bonnes chances d'en faire partie.
+**En image.** En $t$ pas, le marcheur visite au plus $t$ sites, alors que la région où il se promène en contient $t^{d/2}$. Sur une droite, cela fait $\sqrt t$ sites pour $t$ pas&nbsp;: il repasse partout, de nombreuses fois. Dans le plan, $t$ sites pour $t$ pas&nbsp;: c'est tout juste suffisant. Dans l'espace, $t\sqrt t$ sites pour $t$ pas&nbsp;: il y a trop de place, l'essentiel de la région n'est jamais visité, et l'origine a de bonnes chances d'en faire partie.
 
 </details>
-</div>
 
 Revenir est certain sur une droite, mais **combien de temps faut-il attendre&nbsp;?** Pour une chaîne finie, la réponse tient en une formule d'une simplicité désarmante, due à Mark Kac&nbsp;:
 
-<div id="theo">
-
-<b>Temps de retour</b> 
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Temps de retour (Kac)</div>
 
 Pour une chaîne irréductible de loi stationnaire $\pi$, le temps moyen pour revenir à un état $x$ en partant de $x$ vaut
 
 <p style="text-align:center;">$\mathbb{E}_x\left(\tau_x^+\right)=\dfrac{1}{\pi(x)}.$</p>
+
 </div>
 
 L'intuition est immédiate&nbsp;: si le jeton passe une fraction $\pi(x)$ de son temps en $x$, ses visites sont espacées en moyenne de $1/\pi(x)$ pas.
+
+Trente jours de météo, tirés par la chaîne du début&nbsp;:
+
+<div class="schema"><div class="mk-jours"><div class="mk-rang"><i class="mk-pc mk-s"></i><i class="mk-pc mk-s"></i><i class="mk-pc mk-p"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-s"></i><i class="mk-pc mk-s"></i><i class="mk-pc mk-s"></i><i class="mk-pc mk-s"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-s"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-s"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-s"></i></div><div class="mk-rang"><i class="mk-pc mk-n"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-p"></i><i class="mk-pc mk-p"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-s"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-s"></i><i class="mk-pc mk-n"></i><i class="mk-pc mk-p"></i><i class="mk-pc mk-s"></i><i class="mk-pc mk-n"></i></div><div class="mk-chips"><span><i class="mk-pc mk-s"></i> soleil</span><span><i class="mk-pc mk-n"></i> nuages</span><span><i class="mk-pc mk-p"></i> pluie</span></div></div><p class="schema-cap">Trente jours simulés, du jour $1$ (en haut à gauche) au jour $30$. Le soleil revient $12$ fois&nbsp;: un jour sur $2{,}5$ en moyenne, proche de $1/\pi(\text{soleil})=\frac{61}{24}\approx2{,}54$. Les écarts vont de $1$ à $8$ jours&nbsp;: la formule ne donne que la moyenne.</p></div>
 
 Cette formule a résolu l'un des grands paradoxes de la physique. En 1907, Paul et Tatiana Ehrenfest proposent un modèle jouet de gaz&nbsp;: $N$ particules réparties entre deux compartiments&nbsp;; à chaque instant, une particule tirée au hasard change de compartiment. Toutes au départ à gauche, elles se répartissent vite moitié-moitié, comme un gaz qui se détend.
 
@@ -2022,9 +1986,8 @@ Pourquoi de <em>petites</em> modifications&nbsp;? Parce qu'une grande modificati
 </div>
 <p class="legende">En haut, la règle sur un paysage d'énergie à deux vallées&nbsp;: la bille descend toujours, mais remonte parfois, d'autant plus facilement que la température est élevée. En bas, après 400&nbsp;000 pas, l'histogramme des positions visitées colle à la loi de Boltzmann.</p>
 
-<div id="preuve">
-<details>
-<summary>pourquoi la loi stationnaire est bien celle de Boltzmann&nbsp;: l'équilibre détaillé</summary>
+<details class="encadre">
+<summary class="encadre-titre">pourquoi la loi stationnaire est bien celle de Boltzmann&nbsp;: l'équilibre détaillé</summary>
 
 Une loi $\pi$ est stationnaire dès que le « trafic » entre deux états est le même dans les deux sens&nbsp;:
 
@@ -2038,7 +2001,6 @@ Vérifions-le pour Metropolis, avec une proposition symétrique (on propose $y$ 
 
 L'équilibre détaillé est satisfait&nbsp;: la loi de Boltzmann est stationnaire, et si la chaîne est irréductible et apériodique, elle converge vers elle. C'est une version microscopique du principe d'équilibre des réactions chimiques&nbsp;: à l'équilibre, chaque processus est exactement compensé par son inverse.
 </details>
-</div>
 
 En pratique, une simulation se déroule en deux temps.
 
@@ -2065,7 +2027,7 @@ Pour appliquer Metropolis, la modification proposée est la plus simple possible
 $\displaystyle \Delta E=2J\,\sigma_i\,(\sigma_{\text{haut}}+\sigma_{\text{bas}}+\sigma_{\text{gauche}}+\sigma_{\text{droite}}).$
 </p>
 
-Il n'y a que cinq cas possibles, selon le nombre de voisins avec lesquels le spin est d'accord (on prend $J=k=1$)&nbsp;:
+Il n'y a que cinq cas possibles, selon le nombre de voisins avec lesquels le spin est d'accord (on prend $J{=}k{=}1$)&nbsp;:
 
 <div class="tableau-large">
 
@@ -2114,7 +2076,7 @@ Quelques commentaires sur ce code.
 
 <ul>
 <li><b>Aucune physique n'est « programmée »</b>&nbsp;: ni domaines, ni température critique, ni transition. Il n'y a que la règle locale. Tout ce que l'on voit émerger à l'écran est une conséquence collective de ces quelques lignes.</li>
-<li><b>La grille est refermée sur elle-même</b>&nbsp;: grâce au reste de la division par $N$, le voisin de droite de la dernière colonne est la première colonne, et de même verticalement. La grille est donc un tore, sans bord. Ce détail aura son importance.</li>
+<li><b>La grille est refermée sur elle-même</b>&nbsp;: grâce au reste de la division par $N$, le voisin de droite de la dernière colonne est la première colonne, et de même verticalement. La grille est donc un tore, sans bord.</li>
 <li><b>L'unité de temps est le balayage</b>&nbsp;: $N^2=25\,600$ tentatives, soit en moyenne une par spin. La figure en effectue deux entre deux images, donc une centaine par seconde.</li>
 <li><b>Le test <code>Math.random() &lt; p</code></b> est la façon standard de réaliser un évènement de probabilité $p$. (Le vrai programme calcule à l'avance $\mathrm{e}^{-4/T}$ et $\mathrm{e}^{-8/T}$, les deux seules valeurs utiles, au lieu d'appeler l'exponentielle des millions de fois par seconde.)</li>
 <li><b>La mesure</b>&nbsp;: à chaque image, on calcule l'aimantation par spin $m=\frac{1}{N^2}\sum_i\sigma_i$, et le point rouge affiche $|m|$, légèrement lissé sur les dernières images.</li>
@@ -2148,7 +2110,7 @@ Faites l'expérience&nbsp;: la grille de $160\times160$ spins ci-dessous évolue
 </div>
 <div class="fig-commandes"><span>température&nbsp;: <span style="font-style:italic">T</span> = <span id="is-tv">2,00</span></span> <input type="range" id="is-t" min="1" max="4" step="0.01" value="2" aria-label="Température"> <button type="button" id="is-tc">aller à <span style="font-style:italic">T</span><sub>c</sub></button></div>
 <div class="fig-commandes"><button type="button" id="is-rand">Tout désordonner</button> <button type="button" id="is-up">Tout aligner</button> <button type="button" id="is-pause">❚❚ Pause</button> <button type="button" id="is-vite" aria-pressed="false">Accélérer ×10</button> <span>balayages&nbsp;: <span id="is-n">0</span></span></div>
-<p class="legende">Chaque pixel est un spin (bleu vers le haut, clair vers le bas). Le curseur règle la température (avec $J=k=1$). Le point rouge est l'aimantation mesurée, comparée à la valeur exacte. Partez du désordre à basse température&nbsp;: des domaines se forment et grossissent lentement (le bouton « Accélérer » fait défiler le temps dix fois plus vite). Placez-vous à $T_c$&nbsp;: des amas de toutes tailles apparaissent. Au-dessus, le désordre l'emporte.</p>
+<p class="legende">Chaque pixel est un spin (bleu vers le haut, clair vers le bas). Le curseur règle la température (avec $J{=}k{=}1$). Le point rouge est l'aimantation mesurée, comparée à la valeur exacte. Partez du désordre à basse température&nbsp;: des domaines se forment et grossissent lentement (le bouton « Accélérer » fait défiler le temps dix fois plus vite). Placez-vous à $T_c$&nbsp;: des amas de toutes tailles apparaissent. Au-dessus, le désordre l'emporte.</p>
 
 Il y a une **température critique**, $T\_c=\frac{2J}{k\ln(1+\sqrt2)}\approx2{,}27\\,J/k$. En dessous, une **aimantation spontanée** apparaît&nbsp;: une majorité de spins s'alignent d'eux-mêmes, sans champ extérieur. Au-dessus, elle est nulle. C'est une véritable **transition de phase**, celle d'un aimant qui perd son aimantation quand on le chauffe au-delà de son point de Curie (voir la page [Transitions de phase](../../../physique/phistat/chgt/)). Kramers et Wannier avaient localisé $T\_c$ dès 1941 par un argument de symétrie, et Lars Onsager a résolu le modèle exactement en 1944, un tour de force&nbsp;; mais pour presque tous les autres modèles, seule la simulation par MCMC donne accès aux propriétés de la transition.
 
@@ -2187,13 +2149,64 @@ Les mathématiciens ont donné à cette difficulté une forme précise. En desso
 
 Le remède, quand il existe, consiste à changer de chaîne tout en gardant la même loi stationnaire. Plutôt que de retourner les spins un par un, les algorithmes **d'amas** (Swendsen et Wang en 1987, Wolff en 1989) retournent d'un coup des paquets entiers de spins alignés, choisis de façon à respecter l'équilibre détaillé&nbsp;: le ralentissement critique disparaît presque complètement. Même loi $\pi$, autre matrice de transition, et un temps de mélange sans commune mesure&nbsp;: toute la théorie de cette page est là.
 
-<div class="encadre">
-<div class="encadre-titre">Los Alamos, 1953</div>
+<details class="encadre">
+<summary class="encadre-titre">Los Alamos, 1953</summary>
 <p>L'algorithme est publié en 1953 par Nicholas Metropolis, Arianna et Marshall Rosenbluth, Augusta et Edward Teller, sous le titre <em>Equation of State Calculations by Fast Computing Machines</em>. Il s'agit de calculer les propriétés d'un fluide de disques durs sur MANIAC, l'un des premiers ordinateurs, construit à Los Alamos pour les calculs des armes nucléaires. Selon les témoignages ultérieurs, l'essentiel du travail revient aux Rosenbluth&nbsp;: Arianna Rosenbluth écrivit le programme, Metropolis dirigeait la machine et signa en premier. En 1970, le statisticien W.&nbsp;K. Hastings généralise la méthode à des propositions non symétriques&nbsp;: c'est l'algorithme de Metropolis-Hastings, aujourd'hui au cœur des statistiques bayésiennes, de la cosmologie à la génétique.</p>
-</div>
+</details>
 
-<br>
+## Exercices
 
+<details class="exercice">
+<summary class="exercice-titre">Chaînes finies&nbsp;: trois exercices</summary>
+<p><b>1. Une machine en panne.</b> Chaque jour, une machine est en marche (M) ou en panne (R). Si elle est en marche, elle tombe en panne le lendemain avec probabilité $0{,}1$. Si elle est en panne, elle est réparée dans la nuit avec probabilité $0{,}5$.</p>
+<p>(a) Écrire la matrice de transition $P$. (b) Calculer la loi stationnaire $\pi$. (c) Quel est le temps moyen de retour à l'état R, en partant d'un jour de panne&nbsp;? (d) La machine est en marche aujourd'hui&nbsp;: quelle est la probabilité qu'elle soit en panne après-demain&nbsp;?</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>(a) Avec l'ordre (M, R), $P=\begin{pmatrix}0{,}9&0{,}1\\0{,}5&0{,}5\end{pmatrix}$.</p>
+<p>(b) À l'équilibre, ce qui quitte M compense ce qui quitte R&nbsp;: $0{,}1\,\pi(\mathrm M)=0{,}5\,\pi(\mathrm R)$, soit $\pi(\mathrm R)=\frac15\pi(\mathrm M)$. Avec $\pi(\mathrm M)+\pi(\mathrm R)=1$, on obtient $\pi=\left(\frac56,\frac16\right)$&nbsp;: la machine est en panne un jour sur six.</p>
+<p>(c) D'après la formule de Kac, le temps moyen de retour à R est $1/\pi(\mathrm R)=6$ jours.</p>
+<p>(d) Partant de $\mu_0=(1,0)$, on a $\mu_1=(0{,}9\,;0{,}1)$ puis $\mu_2=\mu_1P=(0{,}9\times0{,}9+0{,}1\times0{,}5\,;\,0{,}9\times0{,}1+0{,}1\times0{,}5)=(0{,}86\,;0{,}14)$. La probabilité cherchée est $0{,}14$.</p>
+</details>
+<p><b>2. Marcher sur un chemin.</b> Un marcheur se déplace sur le graphe A&ndash;B&ndash;C&ndash;D (quatre sommets alignés, trois arêtes). À chaque pas, il choisit un voisin au hasard, avec la même probabilité.</p>
+<p>(a) Calculer sa loi stationnaire avec la formule $\pi(s)=\frac{d(s)}{2|A|}$. (b) Quel est le temps moyen de retour en A&nbsp;? en B&nbsp;? (c) Partant de A, la loi de la position à l'instant $t$ converge-t-elle&nbsp;?</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>(a) Les degrés valent $1,2,2,1$ et le graphe a $3$ arêtes, donc $2|A|=6$ et $\pi=\left(\frac16,\frac13,\frac13,\frac16\right)$.</p>
+<p>(b) Par la formule de Kac, $1/\pi(\mathrm A)=6$ et $1/\pi(\mathrm B)=3$. Pour A, on peut le vérifier à la main&nbsp;: le marcheur va en B au premier pas, puis le temps moyen $h_{\mathrm B}$ pour atteindre A depuis B vérifie $h_{\mathrm B}=1+\frac12h_{\mathrm C}$, $h_{\mathrm C}=1+\frac12h_{\mathrm B}+\frac12h_{\mathrm D}$, $h_{\mathrm D}=1+h_{\mathrm C}$. On trouve $h_{\mathrm C}=3+h_{\mathrm B}$ puis $h_{\mathrm B}=5$, et le retour en A prend $1+5=6$ pas.</p>
+<p>(c) Non. Partant de A, le marcheur est en A ou C aux instants pairs et en B ou D aux instants impairs&nbsp;: la chaîne est périodique (le graphe est biparti) et sa loi oscille sans converger vers $\pi$. En revanche, la proportion du temps passé en chaque sommet tend bien vers $\pi$, car la chaîne est irréductible.</p>
+</details>
+<p><b>3. La grenouille.</b> Reprenons la grenouille des deux nénuphars E et O, avec $p=0{,}2$ (saut de E vers O) et $q=0{,}3$ (saut de O vers E). Calculer la loi stationnaire, puis le nombre minimal de jours après lequel l'écart à l'équilibre est divisé par $100$ au moins.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>$\pi=\left(\frac{q}{p+q},\frac{p}{p+q}\right)=(0{,}6\,;0{,}4)$. L'écart à l'équilibre est multiplié par $1-p-q=0{,}5$ chaque jour, donc divisé par $2^t$ après $t$ jours. Comme $2^6=64<100<128=2^7$, il faut $7$ jours.</p>
+</details>
+</details>
+
+<details class="exercice">
+<summary class="exercice-titre">Penney, Ehrenfest et Ising&nbsp;: trois exercices</summary>
+<p><b>4. Temps d'attente.</b> Avec l'argument des parieurs, calculer le temps d'attente moyen des séquences FPP, FPFP et FFPFF dans une suite de lancers d'une pièce équilibrée.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>On additionne les $2^k$ pour chaque longueur $k$ telle que les $k$ dernières lettres coïncident avec les $k$ premières (y compris $k$ égal à la longueur de la séquence).</p>
+<p>FPP&nbsp;: aucun recouvrement, donc $2^3=8$. FPFP&nbsp;: $2^4+2^2=20$ (les deux dernières lettres, FP, sont aussi les deux premières). FFPFF&nbsp;: $2^5+2^2+2^1=38$ (FF et F se retrouvent au début).</p>
+</details>
+<p><b>5. L'urne d'Ehrenfest à quatre particules.</b> Quatre particules sont réparties entre deux compartiments&nbsp;; à chaque pas, l'une d'elles, tirée au hasard, change de compartiment. L'état est le nombre $k\in\{0,\dots,4\}$ de particules à gauche.</p>
+<p>(a) Donner les probabilités de transition. (b) Vérifier que la loi $\pi=\frac1{16}(1,4,6,4,1)$ satisfait l'équilibre détaillé. (c) Quel est le temps moyen de retour à l'état «&nbsp;toutes à gauche&nbsp;»&nbsp;? (d) Même question avec $100$ particules, à raison d'un pas par seconde.</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>(a) De $k$, on passe à $k-1$ avec probabilité $\frac k4$ (on tire une particule de gauche) et à $k+1$ avec probabilité $\frac{4-k}4$.</p>
+<p>(b) Il faut $\pi(k)\,p(k,k+1)=\pi(k+1)\,p(k+1,k)$, soit $\binom4k\frac{4-k}{4}=\binom4{k+1}\frac{k+1}{4}$, ce qui est vrai car $\binom4k(4-k)=\frac{4!}{k!\,(3-k)!}=\binom4{k+1}(k+1)$. La loi est donc stationnaire&nbsp;: c'est la loi binomiale $\mathcal B\left(4,\frac12\right)$.</p>
+<p>(c) $\pi(4)=\frac1{16}$, donc le temps moyen de retour est $16$ pas.</p>
+<p>(d) Avec $100$ particules, $\pi(100)=2^{-100}$, donc le retour moyen demande $2^{100}\approx1{,}3\times10^{30}$ pas, soit environ $4\times10^{22}$ années à un pas par seconde, très au-delà de l'âge de l'Univers ($1{,}4\times10^{10}$ ans). Le retour est certain, mais on ne le verra jamais.</p>
+</details>
+<p><b>6. Un retournement de spin.</b> Dans le modèle d'Ising avec $J{=}k{=}1$, un spin $\sigma=+1$ a trois voisins valant $+1$ et un voisin valant $-1$. (a) Calculer la variation d'énergie $\Delta E$ si on le retourne. (b) Quelle est la probabilité d'accepter le retournement à $T=2$, puis à $T{=}T_c\approx2{,}27$&nbsp;? (c) À quelle température cette probabilité vaut-elle $\frac12$&nbsp;?</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>(a) $\Delta E=2\sigma\times(\text{somme des voisins})=2\times1\times(3-1)=4$, ce qui est la ligne «&nbsp;$3$ voisins alignés&nbsp;» du tableau.</p>
+<p>(b) La probabilité d'acceptation est $\mathrm e^{-4/T}$&nbsp;: $\mathrm e^{-2}\approx0{,}14$ à $T=2$, et $\mathrm e^{-4/2{,}27}\approx0{,}17$ à $T_c$.</p>
+<p>(c) $\mathrm e^{-4/T}=\frac12$ équivaut à $T=\frac{4}{\ln2}\approx5{,}8$. À cette température, un spin entouré de trois semblables se retourne une fois sur deux.</p>
+</details>
+</details>
 
 > Levin, D. A. et Peres, Y. *Markov Chains and Mixing Times*, 2<sup>e</sup> édition, American Mathematical Society (2017). [🌐](https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf)<br>
  Petruszewycz, M. « Chaînes de Markov discrètes dans le domaine linguistique : l'article de 1913 de A. A. Markov », *Publications des séminaires de mathématiques et informatique de Rennes*, fascicule 2 (1981). [🌐](https://www.numdam.org/item/PSMIR_1981___2_A3_0.pdf)<br>	
@@ -2615,6 +2628,19 @@ Le remède, quand il existe, consiste à changer de chaîne tout en gardant la m
       while ((m = re.exec(T)) !== null) starts.push(m.index + 2);
       tirage();
     }).catch(function () { etat.textContent = 'le texte de référence n\'a pas pu être chargé.'; btn.disabled = false; });
+  });
+})();
+</script>
+
+<script src="/js/figtexte.js"></script>
+<script>
+(function () {
+  [].forEach.call(document.querySelectorAll('.svg-container svg'), function (svg) {
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || vb.width < 300) { return; }
+    var t = svg.textContent, px = 10;
+    if (t.indexOf('montée de') >= 0) { px = 7.5; } else if (svg.id === 'pr-svg' || t.indexOf('dimension 3') >= 0) { px = 8.5; }
+    FigTexte.floor(svg, px);
   });
 })();
 </script>
