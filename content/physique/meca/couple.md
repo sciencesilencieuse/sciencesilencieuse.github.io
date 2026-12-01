@@ -132,6 +132,8 @@ Elles ne sont pas égales, bien que les deux forces le soient&nbsp;: la directio
 
 $$h = r\_1\sin\varphi\_1 = r\_2\sin\varphi\_2.$$
 
+<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:380px"><svg viewBox="0 0 380 250" role="img" aria-label="Le bras de levier h, distance du pivot O à la droite portée par la tige : dans les deux triangles rectangles O H M un et O H M deux, h vaut r un sinus phi un et r deux sinus phi deux"><defs><marker id="lv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><polygon points="36,132 27,148 45,148" fill="#CBD5E1" stroke="#475569" stroke-width="1.4"/><circle cx="36" cy="132" r="4" fill="#475569" stroke="#fff" stroke-width="1.2"/><line x1="74.7" y1="210.2" x2="315.5" y2="20.6" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="174" y1="132" x2="295" y2="36.7" stroke="#475569" stroke-width="3"/><line x1="36" y1="132" x2="174" y2="132" stroke="#94A3B8" stroke-width="2.2"/><line x1="36" y1="132" x2="295" y2="36.7" stroke="#94A3B8" stroke-width="2.2"/><line x1="36" y1="132" x2="88.8" y2="199.1" stroke="#B8680A" stroke-width="2.4"/><path d="M83.3 192 L90.3 186.4 L95.9 193.5" fill="none" stroke="#B8680A" stroke-width="1.3"/><path d="M146 132 A28 28 0 0 0 152 149.3" fill="none" stroke="#B8680A" stroke-width="1.6"/><path d="M268.7 46.4 A28 28 0 0 0 273 54" fill="none" stroke="#B8680A" stroke-width="1.6"/><circle cx="174" cy="132" r="7" fill="#0B4F7C" stroke="#fff" stroke-width="1.6"/><circle cx="295" cy="36.7" r="7" fill="#0B4F7C" stroke="#fff" stroke-width="1.6"/><circle cx="88.8" cy="199.1" r="3.5" fill="#B8680A" stroke="#fff" stroke-width="1.2"/></svg><span class="sch-l" style="left:7.89%;top:44.80%;color:#64748B">$O$</span><span class="sch-l" style="left:50.00%;top:60.00%;color:#0B4F7C">$M_1$</span><span class="sch-l" style="left:82.37%;top:16.28%;color:#0B4F7C">$M_2$</span><span class="sch-l" style="left:27.06%;top:85.23%;color:#B8680A">$H$</span><span class="sch-l" style="left:20.37%;top:59.60%;color:#64748B">$r_1$</span><span class="sch-l" style="left:40.92%;top:26.54%;color:#64748B">$r_2$</span><span class="sch-l" style="left:11.16%;top:67.02%;color:#B8680A">$h$</span><span class="sch-l" style="left:33.85%;top:59.09%;color:#B8680A">$\varphi_1$</span><span class="sch-l" style="left:63.86%;top:26.39%;color:#B8680A">$\varphi_2$</span></div></div><p class="schema-cap">La distance $h$ du pivot $O$ à la droite portée par la tige, avec son pied $H$. Dans le triangle rectangle $OHM_1$, $h = r_1\sin\varphi_1$&nbsp;; dans le triangle rectangle $OHM_2$, $h = r_2\sin\varphi_2$. Les angles en $M_1$ et en $M_2$ sont ceux du schéma précédent (angles opposés par le sommet).</p></div>
+
 Multiplions $T\_1 = T\sin\varphi\_1$ par $r\_1$ et $T\_2 = T\sin\varphi\_2$ par $r\_2$&nbsp;:
 
 <div class="bloc bloc-prop">
@@ -148,22 +150,34 @@ Les composantes tangentielles diffèrent, mais le produit «&nbsp;composante tan
 La figure rend la relation visible. Elle est réglée sur l'exemple de l'article, deux masses égales avec $r\_2 = 2r\_1$ et $\ddot\theta/\dot\theta^{\,2} = 1$, où la tige s'incline de $29^\circ$ côté $M\_1$ et de $14^\circ$ côté $M\_2$. Bougez les curseurs&nbsp;: les angles et la force $T$ changent beaucoup, les deux produits restent égaux.
 
 <div class="fig" id="cp-fig">
+<style>
+#cp-fig .sch-l { text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; }
+#cp-fig .cp-val { display: grid; grid-template-columns: max-content 1fr; gap: 0.3em 1.2em; text-align: left; max-width: 36rem; margin: 0.7em auto; padding: 0.7em 1.1em; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; font-size: 0.95em; color: #334155; line-height: 1.45; }
+#cp-fig .cp-val .k { color: #64748B; }
+#cp-fig .cp-val .ok { color: #006C65; font-weight: bold; }
+#cp-fig .cp-btns { margin: 0.5em 0 0.2em; }
+#cp-fig .cp-btns button { font: inherit; font-size: 0.92em; padding: 0.25em 1.1em; margin: 0.15em 0.25em; border: 1.5px solid #004D80; border-radius: 999px; background: #fff; color: #004D80; cursor: pointer; transition: background-color .15s; }
+#cp-fig .cp-btns button:hover { background: #EEF4FA; }
+#cp-fig .cp-btns button:focus-visible { outline: 2px solid #004D80; outline-offset: 2px; }
+@media (max-width: 520px) { #cp-fig .sch-l { font-size: 0.9em; } #cp-fig .cp-val { grid-template-columns: 1fr; gap: 0.05em; } #cp-fig .cp-val .k { margin-top: 0.4em; font-size: 0.9em; } }
+</style>
 <div class="fig-titre">Une tige qui s'incline&nbsp;: le même produit aux deux extrémités</div>
-<div class="sch-wrap"><div class="sch-fig" style="--w:460px">
-<svg id="cp-svg" viewBox="0 0 460 230" role="img" aria-label="Deux masses M1 et M2 reliées par une tige, tournant autour d'un pivot O avec une accélération angulaire. Une force F tangentielle pousse M2. La tige s'incline : elle exerce sur chaque masse une force T dirigée selon la tige, dont les composantes tangentielles T1 et T2 diffèrent. La distance h du pivot à la droite de la tige est représentée en pointillés. Trois curseurs règlent le rapport des masses, le rapport des rayons et le rapport de l'accélération angulaire au carré de la vitesse angulaire.">
+<div class="sch-wrap"><div class="sch-fig" style="--w:480px">
+<svg id="cp-svg" viewBox="0 0 460 290" role="img" aria-label="Deux masses M1 et M2 reliées par une tige, tournant autour d'un pivot O avec une accélération angulaire. Une force F tangentielle pousse M2. La tige s'incline : elle exerce sur chaque masse une force T portée par la tige, dont les composantes tangentielles T1 et T2, projections orthogonales de T, diffèrent. La distance h du pivot à la droite de la tige est représentée en pointillés. Trois curseurs règlent le rapport des masses, le rapport des rayons et le rapport de l'accélération angulaire au carré de la vitesse angulaire.">
 <defs>
 <marker id="cp-mp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#970E53"/></marker>
 <marker id="cp-mg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#006C65"/></marker>
 </defs>
 <g id="cp-g"></g>
 </svg>
-<span class="sch-l" id="cp-lO"><i>O</i></span>
+<span class="sch-l" id="cp-lO" style="color:#475569"><i>O</i></span>
 <span class="sch-l" id="cp-lm1" style="color:#0B4F7C"><i>m</i><sub>1</sub></span>
 <span class="sch-l" id="cp-lm2" style="color:#0B4F7C"><i>m</i><sub>2</sub></span>
 <span class="sch-l" id="cp-lF" style="color:#970E53"><i>F</i></span>
 <span class="sch-l" id="cp-lT1" style="color:#006C65"><i>T</i><sub>1</sub></span>
 <span class="sch-l" id="cp-lT2" style="color:#006C65"><i>T</i><sub>2</sub></span>
 <span class="sch-l" id="cp-lT" style="color:#006C65"><i>T</i></span>
+<span class="sch-l" id="cp-lTm" style="color:#006C65">−<i>T</i></span>
 <span class="sch-l" id="cp-lh" style="color:#B8680A"><i>h</i></span>
 </div></div>
 <div class="ctl-grid2">
@@ -171,28 +185,33 @@ La figure rend la relation visible. Elle est réglée sur l'exemple de l'article
 <p class="fig-ctl"><label for="cp-r">rayons&nbsp;: $r_2/r_1$ <span id="cp-rv" class="badge"></span></label><input type="range" id="cp-r" min="1.3" max="4" step="0.1" value="2"></p>
 <p class="fig-ctl"><label for="cp-a">rotation&nbsp;: $\ddot\theta/\dot\theta^{\,2}$ <span id="cp-av" class="badge"></span></label><input type="range" id="cp-a" min="0.05" max="3" step="0.05" value="1"></p>
 </div>
-<p class="fig-val" id="cp-val"></p>
-<p class="fig-val note">Forces en unités de $m_1r_1\ddot\theta$, longueurs en unités de $r_1$, avec $\ddot\theta = 1$ (d'où $F r_2 = J$). Les composantes $T_1$ et $T_2$ sont dessinées à la même échelle&nbsp;; la longueur de $\vec F$ et celle de $\vec T$ le long de la tige sont symboliques.</p>
+<p class="cp-btns"><button type="button" id="cp-play">▶ Raidir la tige</button><button type="button" id="cp-reset">↺ Exemple de l'article</button></p>
+<div class="cp-val" id="cp-val"></div>
+<p class="fig-val note">Forces en unités de $m_1r_1\ddot\theta$, longueurs en unités de $r_1$, avec $\ddot\theta = 1$ (d'où $F r_2 = J$). Les composantes $T_1$ et $T_2$ (pointillés) sont les projections orthogonales des forces $\vec T$ sur les directions tangentielles&nbsp;; la longueur de $\vec F$ est symbolique, et celle de $\vec T$ l'est aussi quand elle ne tient plus sur la tige.</p>
 </div>
 <script>
 (function () {
-  var W = 460, H = 230;
-  var svg = document.getElementById('cp-svg'), g = document.getElementById('cp-g');
+  var W = 460, H = 290;
+  var g = document.getElementById('cp-g');
   var sm = document.getElementById('cp-m'), sr = document.getElementById('cp-r'), sa = document.getElementById('cp-a');
+  var bplay = document.getElementById('cp-play'), breset = document.getElementById('cp-reset');
   function $(id) { return document.getElementById(id); }
   function nf(x, d) { return x.toFixed(d).replace('.', ','); }
   function ln(x1, y1, x2, y2, col, sw, extra) {
     return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + sw + '"' + (extra || '') + '/>';
   }
-  function arrow(x1, y1, x2, y2, col, mk, sw) {
+  function arrow(x1, y1, x2, y2, col, mk, sw, dash) {
     var L = Math.hypot(x2 - x1, y2 - y1) || 1, cut = 4 * 0.7 * sw;
-    return ln(x1, y1, x2 - (x2 - x1) / L * cut, y2 - (y2 - y1) / L * cut, col, sw, ' marker-end="url(#' + mk + ')"');
+    return ln(x1, y1, x2 - (x2 - x1) / L * cut, y2 - (y2 - y1) / L * cut, col, sw, ' marker-end="url(#' + mk + ')"' + (dash ? ' stroke-dasharray="' + dash + '"' : ''));
   }
-  function put(id, x, y, anchor) {
+  function put(id, x, y) {
     var e = $(id);
     e.style.left = (100 * x / W).toFixed(2) + '%';
     e.style.top = (100 * y / H).toFixed(2) + '%';
-    e.className = 'sch-l' + (anchor ? ' ' + anchor : '');
+  }
+  function mass(c, r) {
+    return '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#0B4F7C" stroke="#fff" stroke-width="2"/>' +
+      '<circle cx="' + (c[0] - r * 0.3).toFixed(1) + '" cy="' + (c[1] - r * 0.32).toFixed(1) + '" r="' + (r * 0.28).toFixed(1) + '" fill="#fff" fill-opacity="0.35"/>';
   }
   function update() {
     var mu = +sm.value, R = +sr.value, rho = +sa.value;
@@ -209,56 +228,83 @@ La figure rend la relation visible. Elle est réglée sur l'exemple de l'article
     var dd = -P1[0] * uv[0] - P1[1] * uv[1], PH = [P1[0] + uv[0] * dd, P1[1] + uv[1] * dd];
     var xs = [0, P1[0], P2[0], PH[0]], ys = [0, P1[1], P2[1], PH[1]];
     var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs), miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
-    var padx = 64, padt = 72, padb = 40;
+    var padx = 40, padt = 60, padb = 40;
     var sc = Math.min((W - 2 * padx) / Math.max(maxx - minx, 1e-6), (H - padt - padb) / Math.max(maxy - miny, 1e-6));
-    var ox = (W - sc * (maxx - minx)) / 2 - sc * minx, oy = H - padb + sc * miny;
+    var ox = (W - sc * (maxx - minx)) / 2 - sc * minx, oy = padt + ((H - padt - padb) - sc * (maxy - miny)) / 2 + sc * maxy;
     function X(p) { return [ox + sc * p[0], oy - sc * p[1]]; }
     var O = X([0, 0]), m1 = X(P1), m2 = X(P2), Hf = X(PH);
     var rod = Math.hypot(m2[0] - m1[0], m2[1] - m1[1]), u = [(m2[0] - m1[0]) / rod, (m2[1] - m1[1]) / rod];
     var t1 = [0, -1], t2 = [-Math.sin(d), -Math.cos(d)];
+    var rad1 = 10, rad2 = 10 * Math.sqrt(mu);
     var s = '';
-    s += ln(O[0], O[1], m1[0], m1[1], '#94A3B8', 2.2);
-    s += ln(O[0], O[1], m2[0], m2[1], '#E2E8F0', 1.4);
+    // triangle pivot-masses, rayons
+    s += '<polygon points="' + [O, m1, m2].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="#0B4F7C" fill-opacity="0.045"/>';
+    s += ln(O[0], O[1], m1[0], m1[1], '#64748B', 1.8);
+    s += ln(O[0], O[1], m2[0], m2[1], '#94A3B8', 1.3, ' stroke-dasharray="2 4"');
+    // bras de levier : pied H, angle droit
     s += ln(m1[0], m1[1], Hf[0], Hf[1], '#94A3B8', 1.4, ' stroke-dasharray="5 4"');
-    s += ln(O[0], O[1], Hf[0], Hf[1], '#B8680A', 2, ' stroke-dasharray="2 3"');
+    s += ln(O[0], O[1], Hf[0], Hf[1], '#B8680A', 2.2, ' stroke-linecap="round"');
     var wv = [O[0] - Hf[0], O[1] - Hf[1]], wl = Math.hypot(wv[0], wv[1]) || 1; wv = [wv[0] / wl * 8, wv[1] / wl * 8];
     var uu = [u[0] * 8, u[1] * 8];
     s += '<path d="M' + (Hf[0] + wv[0]).toFixed(1) + ' ' + (Hf[1] + wv[1]).toFixed(1) + ' L' + (Hf[0] + wv[0] + uu[0]).toFixed(1) + ' ' + (Hf[1] + wv[1] + uu[1]).toFixed(1) + ' L' + (Hf[0] + uu[0]).toFixed(1) + ' ' + (Hf[1] + uu[1]).toFixed(1) + '" fill="none" stroke="#B8680A" stroke-width="1.3"/>';
-    s += ln(m1[0], m1[1], m2[0], m2[1], '#475569', 3.2);
-    var rad1 = 8, rad2 = 8 * Math.sqrt(mu);
+    s += '<circle cx="' + Hf[0].toFixed(1) + '" cy="' + Hf[1].toFixed(1) + '" r="3" fill="#B8680A" stroke="#fff" stroke-width="1.2"/>';
+    // la tige : une barre
+    s += ln(m1[0], m1[1], m2[0], m2[1], '#94A3B8', 11, ' stroke-linecap="round"');
+    s += ln(m1[0], m1[1], m2[0], m2[1], '#E6EDF4', 8, ' stroke-linecap="round"');
+    // pivot
+    s += '<polygon points="' + O[0].toFixed(1) + ',' + O[1].toFixed(1) + ' ' + (O[0] - 10).toFixed(1) + ',' + (O[1] + 18).toFixed(1) + ' ' + (O[0] + 10).toFixed(1) + ',' + (O[1] + 18).toFixed(1) + '" fill="#CBD5E1" stroke="#475569" stroke-width="1.4"/>';
     s += '<circle cx="' + O[0].toFixed(1) + '" cy="' + O[1].toFixed(1) + '" r="4.5" fill="#475569" stroke="#fff" stroke-width="1.5"/>';
-    s += '<circle cx="' + m1[0].toFixed(1) + '" cy="' + m1[1].toFixed(1) + '" r="' + rad1 + '" fill="#0B4F7C" stroke="#fff" stroke-width="1.5"/>';
-    s += '<circle cx="' + m2[0].toFixed(1) + '" cy="' + m2[1].toFixed(1) + '" r="' + rad2.toFixed(1) + '" fill="#0B4F7C" stroke="#fff" stroke-width="1.5"/>';
-    // forces le long de la tige
-    var l = Math.min(46, 0.32 * rod), nv = [u[1] * 11, -u[0] * 11];
-    function tr(p, k, dir) { return [p[0] + dir * u[0] * k + nv[0], p[1] + dir * u[1] * k + nv[1]]; }
-    var a0 = tr(m1, rad1 + 3, 1), a1p = tr(m1, rad1 + 3 + l, 1), b0 = tr(m2, rad2 + 3, -1), b1p = tr(m2, rad2 + 3 + l, -1);
-    s += arrow(a0[0], a0[1], a1p[0], a1p[1], '#006C65', 'cp-mg', 2.6);
-    s += arrow(b0[0], b0[1], b1p[0], b1p[1], '#006C65', 'cp-mg', 2.6);
-    // composantes tangentielles (à l'échelle l'une de l'autre) et force extérieure
-    var k = 46, a1 = k * T1, a2 = k * T2;
-    s += arrow(m1[0], m1[1] - rad1, m1[0] + t1[0] * (rad1 + a1), m1[1] + t1[1] * (rad1 + a1), '#006C65', 'cp-mg', 2.2).replace('/>', ' stroke-dasharray="6 3"/>');
-    s += arrow(m2[0] - t2[0] * rad2, m2[1] - t2[1] * rad2, m2[0] - t2[0] * (rad2 + a2), m2[1] - t2[1] * (rad2 + a2), '#006C65', 'cp-mg', 2.2).replace('/>', ' stroke-dasharray="6 3"/>');
-    s += arrow(m2[0] + t2[0] * rad2, m2[1] + t2[1] * rad2, m2[0] + t2[0] * (rad2 + 60), m2[1] + t2[1] * (rad2 + 60), '#970E53', 'cp-mp', 3);
+    // forces de la tige, portées par la tige ; composantes tangentielles = projections orthogonales
+    var LT = Math.min(46 / Math.sin(p1), 0.4 * rod);
+    var A = [m1[0] + u[0] * LT, m1[1] + u[1] * LT], B = [m2[0] - u[0] * LT, m2[1] - u[1] * LT];
+    var kA = (A[0] - m1[0]) * t1[0] + (A[1] - m1[1]) * t1[1], FA = [m1[0] + kA * t1[0], m1[1] + kA * t1[1]];
+    var kB = (B[0] - m2[0]) * t2[0] + (B[1] - m2[1]) * t2[1], FB = [m2[0] + kB * t2[0], m2[1] + kB * t2[1]];
+    s += ln(A[0], A[1], FA[0], FA[1], '#006C65', 1.5, ' stroke-dasharray="3 3"');
+    s += ln(B[0], B[1], FB[0], FB[1], '#006C65', 1.5, ' stroke-dasharray="3 3"');
+    s += mass(m1, rad1) + mass(m2, rad2);
+    if (Math.abs(kA) > rad1 + 6) s += arrow(m1[0] + t1[0] * rad1, m1[1] + t1[1] * rad1, FA[0], FA[1], '#006C65', 'cp-mg', 2.2, '6 3');
+    if (Math.abs(kB) > rad2 + 6) s += arrow(m2[0] + t2[0] * rad2 * Math.sign(kB), m2[1] + t2[1] * rad2 * Math.sign(kB), FB[0], FB[1], '#006C65', 'cp-mg', 2.2, '6 3');
+    s += arrow(m1[0] + u[0] * rad1, m1[1] + u[1] * rad1, A[0], A[1], '#006C65', 'cp-mg', 3.2);
+    s += arrow(m2[0] - u[0] * rad2, m2[1] - u[1] * rad2, B[0], B[1], '#006C65', 'cp-mg', 3.2);
+    s += arrow(m2[0] + t2[0] * rad2, m2[1] + t2[1] * rad2, m2[0] + t2[0] * (rad2 + 52), m2[1] + t2[1] * (rad2 + 52), '#970E53', 'cp-mp', 3.4);
     g.innerHTML = s;
     // étiquettes
-    put('cp-lO', O[0] - 8, O[1] + 18);
-    put('cp-lm1', m1[0] + 4, m1[1] + 22);
-    put('cp-lm2', m2[0] + rad2 + 14, m2[1] + 10);
-    put('cp-lF', m2[0] + t2[0] * (rad2 + 60) + 14, m2[1] + t2[1] * (rad2 + 60) - 4);
-    put('cp-lT1', m1[0] - 2, m1[1] - rad1 - a1 - 16);
-    put('cp-lT2', m2[0] - t2[0] * (rad2 + a2) + 16, m2[1] - t2[1] * (rad2 + a2) + 8);
-    var tm = [(m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2];
-    put('cp-lT', tm[0] - nv[0] * 1.9, tm[1] - nv[1] * 1.9);
-    put('cp-lh', (O[0] + Hf[0]) / 2 + 12, (O[1] + Hf[1]) / 2 - 2);
-    $('cp-val').innerHTML =
-      'angles&nbsp;: <i>φ</i><sub>1</sub> = ' + nf(p1 * 180 / Math.PI, 1) + '° &nbsp;·&nbsp; <i>φ</i><sub>2</sub> = ' + nf(p2 * 180 / Math.PI, 1) + '°<br>' +
-      '<i>T</i><sub>1</sub> = ' + nf(T1, 2) + ' &nbsp;·&nbsp; <i>T</i><sub>2</sub> = ' + nf(T2, 2) + ' &nbsp;·&nbsp; <i>T</i><sub>1</sub>/<i>T</i><sub>2</sub> = ' + nf(T1 / T2, 2) + ' = <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub><br>' +
-      '<i>r</i><sub>1</sub><i>T</i><sub>1</sub> = ' + nf(1 * T1, 2) + ' &nbsp;=&nbsp; <i>r</i><sub>2</sub><i>T</i><sub>2</sub> = ' + nf(R * T2, 2) + ' &nbsp;=&nbsp; <i>T h</i> = ' + nf(T * h, 2) + '<br>' +
-      '<i>F r</i><sub>2</sub> = ' + nf(F * R, 2) + ' &nbsp;=&nbsp; <i>m</i><sub>1</sub><i>r</i><sub>1</sub>² + <i>m</i><sub>2</sub><i>r</i><sub>2</sub>² = ' + nf(1 + mu * R * R, 2) + '<br>' +
-      'force le long de la tige&nbsp;: <i>T</i> = ' + nf(T, 2);
+    put('cp-lO', O[0] - 20, O[1] - 2);
+    put('cp-lm1', m1[0] + 12, m1[1] + 22);
+    put('cp-lm2', m2[0] + rad2 + 14, m2[1] - 8);
+    put('cp-lF', m2[0] + t2[0] * (rad2 + 52) + 14, m2[1] + t2[1] * (rad2 + 52) - 4);
+    put('cp-lT1', m1[0] - 20, (m1[1] + FA[1]) / 2);
+    put('cp-lT2', FB[0] + 26, FB[1] + 22);
+    put('cp-lT', A[0] - u[1] * 20 - u[0] * 6, A[1] + u[0] * 20 - u[1] * 6);
+    put('cp-lTm', B[0] + u[1] * 24 - u[0] * 4, B[1] - u[0] * 24 - u[1] * 4);
+    put('cp-lh', (O[0] + Hf[0]) / 2 + 13, (O[1] + Hf[1]) / 2 - 2);
+    var rows = [
+      ['angles', '<i>φ</i><sub>1</sub> = ' + nf(p1 * 180 / Math.PI, 1) + '° &nbsp;·&nbsp; <i>φ</i><sub>2</sub> = ' + nf(p2 * 180 / Math.PI, 1) + '°'],
+      ['composantes tangentielles', '<i>T</i><sub>1</sub> = ' + nf(T1, 2) + ' &nbsp;·&nbsp; <i>T</i><sub>2</sub> = ' + nf(T2, 2) + ' &nbsp;·&nbsp; <i>T</i><sub>1</sub>/<i>T</i><sub>2</sub> = ' + nf(T1 / T2, 2) + ' = <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>'],
+      ['même produit aux deux bouts', '<span class="ok"><i>r</i><sub>1</sub><i>T</i><sub>1</sub> = ' + nf(T1, 2) + ' = <i>r</i><sub>2</sub><i>T</i><sub>2</sub> = ' + nf(R * T2, 2) + ' = <i>T h</i> = ' + nf(T * h, 2) + '</span>'],
+      ['loi de rotation', '<span class="ok"><i>F r</i><sub>2</sub> = ' + nf(F * R, 2) + ' = <i>m</i><sub>1</sub><i>r</i><sub>1</sub>² + <i>m</i><sub>2</sub><i>r</i><sub>2</sub>² = ' + nf(1 + mu * R * R, 2) + '</span>'],
+      ['force le long de la tige', '<i>T</i> = ' + nf(T, 2)]
+    ];
+    $('cp-val').innerHTML = rows.map(function (r) { return '<span class="k">' + r[0] + '</span><span>' + r[1] + '</span>'; }).join('');
   }
-  [sm, sr, sa].forEach(function (e) { e.addEventListener('input', update); });
+  var raf = null;
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } bplay.textContent = '▶ Raidir la tige'; }
+  bplay.addEventListener('click', function () {
+    if (raf) { stop(); return; }
+    var from = +sa.value, to = 0.05, t0 = null, dur = 4200;
+    if (from < 0.3) { from = 2.6; }
+    bplay.textContent = '❚❚ Pause';
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 2);
+      sa.value = from + (to - from) * e;
+      update();
+      if (k < 1) { raf = requestAnimationFrame(step); } else { stop(); }
+    }
+    raf = requestAnimationFrame(step);
+  });
+  breset.addEventListener('click', function () { stop(); sm.value = 1; sr.value = 2; sa.value = 1; update(); });
+  [sm, sr, sa].forEach(function (e) { e.addEventListener('input', function () { stop(); update(); }); });
   update();
 })();
 </script>
