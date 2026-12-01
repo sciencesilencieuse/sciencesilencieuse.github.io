@@ -27,6 +27,23 @@ chapter = false
 </div>
 </div>
 
+<div class="math-card c-violet">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M8 30l-6 12h12z" style="fill:#E3E7EC;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M8 30H38" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="38" cy="30" r="5.5" style="fill:var(--acc)"/><path d="M38 23V9" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M38 5L34.4 11.5L41.6 11.5z" style="fill:#4B5563"/></svg></span>
+<h3><a href="./couple/">L'origine du couple</a></h3>
+</div>
+<div class="carte-texte">Pourquoi multiplier la force par le rayon&nbsp;? Reconstruire la loi de rotation à partir des lois de Newton, et voir ce que la démonstration habituelle passe sous silence.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./couple/#une-masse-un-calcul-qui-ne-prouve-rien" class="math-btn">Une masse</a>
+  <a href="./couple/#deux-masses-la-généralisation-naïve" class="math-btn">Deux masses</a>
+  <a href="./couple/#ce-que-newton-permet-aux-forces-entre-deux-corps" class="math-btn">Troisième loi</a>
+  <a href="./couple/#une-tige-qui-sincline" class="math-btn">La tige qui s'incline</a>
+  <a href="./couple/#le-moment-dune-force" class="math-btn">Le moment d'une force</a>
+</div>
+</div>
+</div>
+
 <div class="math-card c-canard">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M7 37c9-10 25-10 34 0" style="fill:none;stroke:#C9CFD7;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round"/><path d="M7 37c6-18 28-18 34 0" style="fill:none;stroke:#C9CFD7;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round"/><path d="M7 37C13 6 35 6 41 37" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="7" cy="37" r="3.4" style="fill:#4B5563"/><circle cx="41" cy="37" r="3.4" style="fill:#4B5563"/></svg></span>

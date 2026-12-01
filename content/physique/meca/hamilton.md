@@ -1,7 +1,7 @@
 +++
 title = "Bypass vers Hamilton"
 date = 2021-03-06T14:20:50+01:00
-weight = 3
+weight = 4
 csscommun = ["maths.css"]
 +++
 
@@ -3008,7 +3008,7 @@ Quelques exemples, qui sont autant de symétries bien connues&nbsp;:
 
 Une fois les équations de Hamilton établies, plusieurs routes s'ouvrent.
 <ul>
-<li><b>Les quantités conservées.</b> Si une coordonnée n'apparaît pas dans le hamiltonien, son moment est conservé (c'est un cas particulier du <a href="#symetries">théorème de Noether</a>)&nbsp;: chercher une transformation canonique qui fasse disparaître le plus de coordonnées possible revient à résoudre le problème. C'est le programme de l'<b>équation de Hamilton-Jacobi</b>, l'une des méthodes les plus puissantes d'intégration exacte (voir <a href="../action/#jacobi">Jacobi</a> dans le panorama du principe de moindre action).</li>
+<li><b>Les quantités conservées.</b> Si une coordonnée n'apparaît pas dans le hamiltonien, son moment est conservé (c'est un cas particulier du <a href="#symetries">théorème de Noether</a>)&nbsp;: chercher une transformation canonique qui fasse disparaître le plus de coordonnées possible revient à résoudre le problème. C'est le programme de l'<b>équation de Hamilton-Jacobi</b>, l'une des méthodes les plus puissantes d'intégration exacte (voir <a href="../action/#jacobi">Jacobi</a> dans le panorama du principe de moindre action). Pour la rotation, la conservation du moment cinétique repose sur la forme forte de la troisième loi&nbsp;: voir <a href="../couple/">L'origine du couple</a>.</li>
 <li><b>L'algèbre des crochets.</b> Le crochet est bilinéaire, antisymétrique, et vérifie l'identité de Jacobi. Il en découle que, si $F$ et $G$ sont conservées, $\{F, G\}$ l'est aussi&nbsp;: les composantes $L_x$ et $L_y$ du moment cinétique conservées entraînent la conservation de $L_z = \{L_x, L_y\}$. En mécanique quantique, le crochet deviendra le commutateur&nbsp;: $\{f, H\} \to \frac{1}{\mathrm{i}\hbar}[\hat f, \hat H]$, et le théorème de Noether s'énoncera de la même façon, $[\hat G, \hat H] = 0$.</li>
 <li><b>La géométrie symplectique.</b> Les aires de l'espace des phases sont encodées par une 2-forme, la forme symplectique $\omega = \mathrm{d}q^i\wedge\mathrm{d}p_i$. Le champ hamiltonien $X_H$ se définit alors sans coordonnées par $\omega(X_H, \cdot) = \mathrm{d}H$, et le crochet de Poisson s'écrit $\{F, G\} = \omega(X_F, X_G)$ (voir <a href="/maths/geometrie/formes/#hamilton">Formes différentielles</a>).</li>
 <li><b>La physique statistique.</b> Le théorème de Liouville garantit que l'on peut raisonner sur des volumes de l'espace des phases, et compter les états en divisant ces volumes par une aire élémentaire, qui s'avérera être la constante de Planck $h$.</li>
