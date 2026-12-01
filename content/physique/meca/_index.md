@@ -30,7 +30,7 @@ chapter = false
 <div class="math-card c-violet">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M8 30l-6 12h12z" style="fill:#E3E7EC;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M8 30H38" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="38" cy="30" r="5.5" style="fill:var(--acc)"/><path d="M38 23V9" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M38 5L34.4 11.5L41.6 11.5z" style="fill:#4B5563"/></svg></span>
-<h3><a href="./couple/">L'origine du couple</a></h3>
+<h3><a href="./couple/">L'origine du moment d'une force</a></h3>
 </div>
 <div class="carte-texte">Pourquoi multiplier la force par le rayon&nbsp;? Reconstruire la loi de rotation à partir des lois de Newton, et voir ce que la démonstration habituelle passe sous silence.</div>
 <div class="theme-subgroup">
