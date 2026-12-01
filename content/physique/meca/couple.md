@@ -147,7 +147,7 @@ $$r\_1T\_1 = T\\,h = r\_2T\_2,\qquad\text{soit}\qquad\frac{T\_1}{T\_2} = \frac{r
 
 Les composantes tangentielles diffèrent, mais le produit «&nbsp;composante tangentielle × rayon&nbsp;» est le même aux deux bouts, et il vaut la force multipliée par le **bras de levier** $h$ (la distance du pivot à la droite qui porte la force). La masse la plus éloignée du pivot reçoit la plus petite composante tangentielle. C'est la raison d'être du produit $rF$&nbsp;: c'est la seule pondération $w(r)$ pour laquelle $w(r\_1)T\_1 = w(r\_2)T\_2$ quelle que soit l'inclinaison, car $T\_1/T\_2 = r\_2/r\_1$ impose $w \propto r$.
 
-La figure rend la relation visible. Elle est réglée sur l'exemple de l'article, deux masses égales avec $r\_2 = 2r\_1$ et $\ddot\theta/\dot\theta^{\,2} = 1$, où la tige s'incline de $29^\circ$ côté $M\_1$ et de $14^\circ$ côté $M\_2$. Bougez les curseurs&nbsp;: les angles et la force $T$ changent beaucoup, les deux produits restent égaux.
+La figure rend la relation visible. Deux masses égales avec $r\_2 = 2r\_1$ et $\ddot\theta/\dot\theta^{\,2} = 1$, où la tige s'incline de $29^\circ$ côté $M\_1$ et de $14^\circ$ côté $M\_2$. Bougez les curseurs&nbsp;: les angles et la force $T$ changent beaucoup, les deux produits restent égaux.
 
 <div class="fig" id="cp-fig">
 <style>
