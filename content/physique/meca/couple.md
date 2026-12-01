@@ -166,6 +166,7 @@ La figure rend la relation visible. Deux masses égales avec $r\_2 = 2r\_1$ et $
 <svg id="cp-svg" viewBox="0 0 460 290" role="img" aria-label="Deux masses M1 et M2 reliées par une tige, tournant autour d'un pivot O avec une accélération angulaire. Une force F tangentielle pousse M2. La tige s'incline : elle exerce sur chaque masse une force T portée par la tige, dont les composantes tangentielles T1 et T2, projections orthogonales de T, diffèrent. La distance h du pivot à la droite de la tige est représentée en pointillés. Trois curseurs règlent le rapport des masses, le rapport des rayons et le rapport de l'accélération angulaire au carré de la vitesse angulaire.">
 <defs>
 <marker id="cp-mp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#970E53"/></marker>
+<marker id="cp-mw" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#fff"/></marker>
 <marker id="cp-mg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#006C65"/></marker>
 </defs>
 <g id="cp-g"></g>
@@ -187,7 +188,7 @@ La figure rend la relation visible. Deux masses égales avec $r\_2 = 2r\_1$ et $
 </div>
 <p class="cp-btns"><button type="button" id="cp-play">▶ Raidir la tige</button><button type="button" id="cp-reset">↺ Exemple de l'article</button></p>
 <div class="cp-val" id="cp-val"></div>
-<p class="fig-val note">Forces en unités de $m_1r_1\ddot\theta$, longueurs en unités de $r_1$, avec $\ddot\theta = 1$ (d'où $F r_2 = J$). Les composantes $T_1$ et $T_2$ (pointillés) sont les projections orthogonales des forces $\vec T$ sur les directions tangentielles&nbsp;; la longueur de $\vec F$ est symbolique, et celle de $\vec T$ l'est aussi quand elle ne tient plus sur la tige.</p>
+<p class="fig-val note">Forces en unités de $m_1r_1\ddot\theta$, longueurs en unités de $r_1$, avec $\ddot\theta = 1$ (d'où $F r_2 = J$). Les composantes $T_1$ et $T_2$ (pointillés) sont les projections orthogonales des forces $\vec T$ sur les directions tangentielles&nbsp;; la longueur de $\vec F$ est symbolique, et celle de $\vec T$ l'est aussi quand elle ne tient plus sur la tige. Les flèches de $T_1$ et de $T_2$ sont proportionnelles à leur valeur&nbsp;: quand la tige se raidit, elles deviennent minuscules alors que $T$ augmente.</p>
 </div>
 <script>
 (function () {
@@ -201,7 +202,7 @@ La figure rend la relation visible. Deux masses égales avec $r\_2 = 2r\_1$ et $
     return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + sw + '"' + (extra || '') + '/>';
   }
   function arrow(x1, y1, x2, y2, col, mk, sw, dash) {
-    var L = Math.hypot(x2 - x1, y2 - y1) || 1, cut = 4 * 0.7 * sw;
+    var L = Math.hypot(x2 - x1, y2 - y1) || 1, cut = Math.min(4 * 0.7 * sw, Math.max(L - 0.8, 0));
     return ln(x1, y1, x2 - (x2 - x1) / L * cut, y2 - (y2 - y1) / L * cut, col, sw, ' marker-end="url(#' + mk + ')"' + (dash ? ' stroke-dasharray="' + dash + '"' : ''));
   }
   function put(id, x, y) {
@@ -235,7 +236,7 @@ La figure rend la relation visible. Deux masses égales avec $r\_2 = 2r\_1$ et $
     var O = X([0, 0]), m1 = X(P1), m2 = X(P2), Hf = X(PH);
     var rod = Math.hypot(m2[0] - m1[0], m2[1] - m1[1]), u = [(m2[0] - m1[0]) / rod, (m2[1] - m1[1]) / rod];
     var t1 = [0, -1], t2 = [-Math.sin(d), -Math.cos(d)];
-    var rad1 = 10, rad2 = 10 * Math.sqrt(mu);
+    var rad1 = 9, rad2 = 9 * Math.sqrt(mu);
     var s = '';
     // triangle pivot-masses, rayons
     s += '<polygon points="' + [O, m1, m2].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="#0B4F7C" fill-opacity="0.045"/>';
@@ -262,8 +263,15 @@ La figure rend la relation visible. Deux masses égales avec $r\_2 = 2r\_1$ et $
     s += ln(A[0], A[1], FA[0], FA[1], '#006C65', 1.5, ' stroke-dasharray="3 3"');
     s += ln(B[0], B[1], FB[0], FB[1], '#006C65', 1.5, ' stroke-dasharray="3 3"');
     s += mass(m1, rad1) + mass(m2, rad2);
-    if (Math.abs(kA) > rad1 + 6) s += arrow(m1[0] + t1[0] * rad1, m1[1] + t1[1] * rad1, FA[0], FA[1], '#006C65', 'cp-mg', 2.2, '6 3');
-    if (Math.abs(kB) > rad2 + 6) s += arrow(m2[0] + t2[0] * rad2 * Math.sign(kB), m2[1] + t2[1] * rad2 * Math.sign(kB), FB[0], FB[1], '#006C65', 'cp-mg', 2.2, '6 3');
+    function comp(m, k, P, rad) {
+      var len = Math.abs(k);
+      if (len < 1.2) return '';
+      var sw = Math.min(2.2, Math.max(0.9, len / 9)), v = [(P[0] - m[0]) / len, (P[1] - m[1]) / len];
+      if (len <= rad + 4) return arrow(m[0], m[1], P[0], P[1], '#fff', 'cp-mw', sw);
+      var E = [m[0] + v[0] * rad, m[1] + v[1] * rad];
+      return ln(m[0], m[1], E[0], E[1], '#fff', sw) + arrow(E[0], E[1], P[0], P[1], '#006C65', 'cp-mg', sw, len > rad + 18 ? '6 3' : '');
+    }
+    s += comp(m1, kA, FA, rad1) + comp(m2, kB, FB, rad2);
     s += arrow(m1[0] + u[0] * rad1, m1[1] + u[1] * rad1, A[0], A[1], '#006C65', 'cp-mg', 3.2);
     s += arrow(m2[0] - u[0] * rad2, m2[1] - u[1] * rad2, B[0], B[1], '#006C65', 'cp-mg', 3.2);
     s += arrow(m2[0] + t2[0] * rad2, m2[1] + t2[1] * rad2, m2[0] + t2[0] * (rad2 + 52), m2[1] + t2[1] * (rad2 + 52), '#970E53', 'cp-mp', 3.4);
@@ -271,10 +279,11 @@ La figure rend la relation visible. Deux masses égales avec $r\_2 = 2r\_1$ et $
     // étiquettes
     put('cp-lO', O[0] - 20, O[1] - 2);
     put('cp-lm1', m1[0] + 12, m1[1] + 22);
-    put('cp-lm2', m2[0] + rad2 + 14, m2[1] - 8);
+    put('cp-lm2', m2[0] + rad2 + 16, m2[1] - 16);
     put('cp-lF', m2[0] + t2[0] * (rad2 + 52) + 14, m2[1] + t2[1] * (rad2 + 52) - 4);
-    put('cp-lT1', m1[0] - 20, (m1[1] + FA[1]) / 2);
-    put('cp-lT2', FB[0] + 26, FB[1] + 22);
+    put('cp-lT1', m1[0] - 17, m1[1] - Math.max(Math.abs(kA) / 2, rad1 + 9));
+    var d2 = Math.sign(kB) || -1, e2 = Math.max(Math.abs(kB) / 2, rad2 + 9), nr = [Math.cos(d), -Math.sin(d)];
+    put('cp-lT2', m2[0] + t2[0] * d2 * e2 + nr[0] * 17, m2[1] + t2[1] * d2 * e2 + nr[1] * 17);
     put('cp-lT', A[0] - u[1] * 20 - u[0] * 6, A[1] + u[0] * 20 - u[1] * 6);
     put('cp-lTm', B[0] + u[1] * 24 - u[0] * 4, B[1] - u[0] * 24 - u[1] * 4);
     put('cp-lh', (O[0] + Hf[0]) / 2 + 13, (O[1] + Hf[1]) / 2 - 2);
