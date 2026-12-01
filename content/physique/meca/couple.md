@@ -321,11 +321,11 @@ La figure rend la relation visible. Deux masses égales avec $r\_2 = 2r\_1$ et $
 <details class="encadre">
 <summary class="encadre-titre">le calcul de l'inclinaison</summary>
 
-Les masses tournent avec la même vitesse angulaire $\dot\theta$ et la même accélération angulaire $\ddot\theta$. Pour $M\_1$, la composante tangentielle du principe fondamental de la dynamique donne $T\sin\varphi\_1 = m\_1r\_1\ddot\theta$. Pour $M\_2$, la composante radiale donne $T\cos\varphi\_2 = m\_2r\_2\dot\theta^{\,2}$ (la force de la tige vers l'intérieur fournit l'accélération centripète), et la composante tangentielle donne $F - T\sin\varphi\_2 = m\_2r\_2\ddot\theta$.
+Les masses tournent avec la même vitesse angulaire $\dot\theta$ et la même accélération angulaire $\ddot\theta$. Pour $M\_1$, la composante tangentielle du principe fondamental de la dynamique donne $T\sin\varphi\_1 = m\_1r\_1\ddot\theta$. Pour $M\_2$, la composante radiale donne $T\cos\varphi\_2 = m\_2r\_2\dot\theta^{\\,2}$ (la force de la tige vers l'intérieur fournit l'accélération centripète), et la composante tangentielle donne $F - T\sin\varphi\_2 = m\_2r\_2\ddot\theta$.
 
 La relation $r\_1\sin\varphi\_1 = r\_2\sin\varphi\_2$ permet d'écrire $T\sin\varphi\_2 = \dfrac{r\_1}{r\_2}\\,T\sin\varphi\_1 = \dfrac{m\_1r\_1^2}{r\_2}\\,\ddot\theta$. En divisant par la composante radiale de $M\_2$,
 
-$$\tan\varphi\_2 = \frac{m\_1}{m\_2}\left(\frac{r\_1}{r\_2}\right)^2\frac{\ddot\theta}{\dot\theta^{\,2}},\qquad \sin\varphi\_1 = \frac{r\_2}{r\_1}\sin\varphi\_2.$$
+$$\tan\varphi\_2 = \frac{m\_1}{m\_2}\left(\frac{r\_1}{r\_2}\right)^2\frac{\ddot\theta}{\dot\theta^{\\,2}},\qquad \sin\varphi\_1 = \frac{r\_2}{r\_1}\sin\varphi\_2.$$
 
 Avec $m\_1 = m\_2$, $r\_2 = 2r\_1$ et $\ddot\theta = \dot\theta^{\,2}$, on obtient $\tan\varphi\_2 = \frac14$, donc $\varphi\_2 \approx 14^\circ$ et $\sin\varphi\_1 = 2\sin\varphi\_2 \approx 0{,}485$, soit $\varphi\_1 \approx 29^\circ$. L'angle $\varphi\_1$ existe tant que $\frac{r\_2}{r\_1}\sin\varphi\_2 \leqslant 1$&nbsp;; au-delà, il n'y a plus de configuration stationnaire, et le curseur de la figure s'arrête avant.
 </details>
@@ -344,7 +344,7 @@ Comme $r\_1T\_1 = r\_2T\_2$, la somme élimine la force interne&nbsp;:
 
 $$r\_2F = (m\_1r\_1^2 + m\_2r\_2^2)\\,\ddot\theta.$$
 
-Chaque morceau de la loi des manuels a maintenant une origine. Le facteur $r\_i$ est celui qui rend les forces internes éliminables. Le $r\_i^2$ du moment d'inertie vient de ce facteur, multiplié par le $r\_i$ de l'accélération $a\_i = r\_i\ddot\theta$. Pour l'exemple chiffré de la section «&nbsp;Deux masses&nbsp;», la loi donne $2rF = 5mr^2\ddot\theta$, soit $\ddot\theta = \frac{2F}{5mr}$&nbsp;: le résultat du bilan d'énergie, que le modèle aligné ne retrouvait pas.
+Chaque morceau de la formule des moments a maintenant une origine. Le facteur $r\_i$ est celui qui rend les forces internes éliminables. Le $r\_i^2$ du moment d'inertie vient de ce facteur, multiplié par le $r\_i$ de l'accélération $a\_i = r\_i\ddot\theta$. Pour l'exemple chiffré de la section «&nbsp;Deux masses&nbsp;», la loi donne $2rF = 5mr^2\ddot\theta$, soit $\ddot\theta = \frac{2F}{5mr}$&nbsp;: le résultat du bilan d'énergie, que le modèle aligné ne retrouvait pas.
 
 <div class="schema"><div class="sch-flow"><div class="sch-box wide ">$m_i\,a_{i,\mathrm t} = F_{i,\mathrm t} + f_{i,\mathrm t}$</div><div class="sch-down"><span>↓</span><span class="sch-n">le principe fondamental de la dynamique, masse par masse, dans la direction tangentielle</span></div><div class="sch-box wide ">$m_i r_i^2\,\ddot\theta = r_iF_{i,\mathrm t} + r_if_{i,\mathrm t}$</div><div class="sch-down"><span>↓</span><span class="sch-n">on multiplie chaque équation par le rayon $r_i$, car $r_1T_1 = r_2T_2$&nbsp;: c'est la pondération qui rend les forces internes éliminables</span></div><div class="sch-box wide ">$\Big(\sum m_ir_i^2\Big)\ddot\theta = \sum r_iF_{i,\mathrm t} + \underbrace{\sum r_if_{i,\mathrm t}}_{=\,0}$</div><div class="sch-down"><span>↓</span><span class="sch-n">on additionne&nbsp;: les forces internes se détruisent deux à deux</span></div><div class="sch-box wide p">$J\,\ddot\theta = \mathcal M$</div></div><p class="schema-cap">Du principe fondamental de la dynamique à la loi de rotation&nbsp;: le facteur $r_i$ est celui qui élimine les forces internes.</p></div>
 
