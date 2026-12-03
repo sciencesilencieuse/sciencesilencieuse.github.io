@@ -32,6 +32,8 @@ Aux confins des maths et de la physique, une des plus belles choses qui soient&n
 
 La page [Systèmes dynamiques](./dynamique/) explore ce monde à l'aide de dessins et de figures manipulables, du ressort amorti à l'attracteur de Lorenz.
 
+La page [Morphogenèse](./morphogenese/) montre comment les mêmes outils (diffusion, réaction, instabilité) expliquent l'apparition de formes dans un tissu vivant.
+
 
 {{< youtube-plus id="wkYMWw_NKoQ" ratio="16x9" width="800" shadow=true rounded=true >}}
 

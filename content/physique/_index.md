@@ -144,7 +144,7 @@ chapter = true
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M24 24c-5-10-19-13-20-3s13 10 20 3" style="fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M24 24c7-7 19-10 20 1s-14 11-20-1" style="fill:none;stroke:var(--acc2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M24 24c-4-8-14-10-15-3s10 8 15 3c6-6 15-8 15 1s-11 9-15-1" style="fill:none;stroke:var(--acc);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:0.6"/></svg></span>
 <h3><a href="./chaos/">Chaos</a></h3>
 </div>
-<div class="carte-texte">Attracteur de Lorenz, fractales et sensibilité aux conditions initiales&nbsp;: un désordre très organisé.</div>
+<div class="carte-texte">Attracteur de Lorenz, fractales et sensibilité aux conditions initiales&nbsp;: un désordre très organisé. Et la naissance des formes du vivant.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./chaos/dynamique/" class="math-btn">Systèmes dynamiques</a>
@@ -152,6 +152,7 @@ chapter = true
   <a href="./chaos/dynamique/#quand-un-paramètre-bouge-les-bifurcations" class="math-btn">Bifurcations</a>
   <a href="./chaos/dynamique/#du-cycle-au-chaos-les-doublements-de-période" class="math-btn">Doublements de période</a>
   <a href="./chaos/dynamique/#étirer-et-replier-lattracteur-étrange" class="math-btn">Attracteur étrange</a>
+  <a href="./chaos/morphogenese/" class="math-btn">Morphogenèse</a>
 </div>
 </div>
 </div>

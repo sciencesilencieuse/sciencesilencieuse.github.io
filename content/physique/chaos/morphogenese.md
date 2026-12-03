@@ -1,0 +1,229 @@
++++
+title = "Morphogenèse"
+date = 2026-12-03T12:00:00+01:00
+weight = 2
+csscommun = ["maths.css", "dyn.css"]
++++
+
+<style>
+.bloc-def > .bloc-titre::before { content: "Définition ("; }
+.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
+.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
+.bloc-titre::after { content: ")"; }
+.tableau-large
+{
+    overflow-x: auto;
+}
+.tableau-large table
+{
+    width: auto;
+    min-width: 22rem;
+    margin: 0 auto;
+}
+@media (max-width: 480px)
+{
+    #body-inner .anchor { display: none; }
+}
+</style>
+
+# Morphogenèse
+
+Un œuf fécondé est une cellule à peu près sphérique, sans haut ni bas, sans devant ni derrière. Quelques jours plus tard, c'est un embryon doté d'une tête, d'une queue, d'un dos et d'un ventre. Quelques semaines plus tard, un zèbre dont le pelage porte des rayures. La **morphogenèse** (du grec *morphê*, la forme, et *genesis*, la naissance) étudie la façon dont les formes du vivant se mettent en place.
+
+Cette page ne suppose aucune connaissance de biologie ni de mathématiques avancées. Elle part d'une seule question, que l'on peut poser aussi bien à un physicien qu'à un biologiste&nbsp;: **comment une structure peut-elle apparaître à partir de quelque chose d'uniforme&nbsp;?** On y répond en deux temps. D'abord avec des signaux chimiques qui se répandent depuis une source (les gradients de morphogène)&nbsp;; ensuite avec une idée plus surprenante, celle d'Alan Turing&nbsp;: un tissu parfaitement uniforme peut former tout seul un motif. Chaque notion est accompagnée d'une figure que l'on peut manipuler.
+
+## Des cellules identiques qui font des choses différentes
+
+Presque toutes les cellules d'un animal contiennent le même ADN, le même «&nbsp;livre de recettes&nbsp;» qui décrit comment fabriquer les molécules dont l'organisme a besoin. Pourtant une cellule de la peau et une cellule du cœur sont très différentes&nbsp;: chacune utilise une partie du livre, et pas les mêmes pages. Pour lire les bonnes pages, une cellule doit en quelque sorte «&nbsp;savoir&nbsp;» où elle se trouve dans l'embryon, dans la future tête ou dans la future queue. Lewis Wolpert a appelé cela l'**information de position**.
+
+Une cellule n'a ni yeux ni boussole. Une solution simple&nbsp;: elle sent son environnement chimique. Une substance fabriquée à un endroit, qui se répand ensuite dans le tissu, est abondante près de sa source et rare loin d'elle. En mesurant sa **concentration** (la quantité de molécules par unité de volume), une cellule en déduit sa distance à la source.
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">Morphogène</div>
+
+Un **morphogène** (de *morphê* et *genos*, «&nbsp;qui engendre la forme&nbsp;») est une substance dont la concentration varie dans l'espace et dont chaque valeur déclenche une réponse différente des cellules.
+
+</div>
+
+Deux questions en découlent, qui structurent la suite. D'abord, comment une concentration variable s'établit-elle et se maintient-elle dans un tissu&nbsp;? Ensuite, si le tissu est parfaitement uniforme, d'où vient la première inégalité&nbsp;?
+
+## La diffusion&nbsp;: comment une substance se répand
+
+Une molécule en solution est bousculée en permanence par les molécules d'eau qui l'entourent. Elle change de direction au hasard, sans but, ce qu'on appelle une **marche aléatoire**. Aucune force ne la pousse d'un côté plutôt que de l'autre, et pourtant un grand nombre de molécules lâchées au même endroit finissent par s'étaler. La figure en montre quelques-unes (en haut) et l'histogramme de toutes (en bas).
+
+<div class="dyn-fig">
+<div class="fig-titre">Des marches au hasard qui s'étalent</div>
+<div class="mo-diffusion"></div>
+<p class="dyn-cap">1&nbsp;500 molécules partent du même point et font chacune une marche aléatoire. Les barres comptent les molécules par intervalle de position&nbsp;; la courbe magenta est la loi théorique (une gaussienne). Le curseur règle le coefficient de diffusion <i>D</i>.</p>
+</div>
+
+Chaque molécule fait ce qu'elle veut, et pourtant l'ensemble suit une loi précise. La répartition est une courbe en cloche, la **gaussienne**, dont la largeur croît comme la racine du temps (quadrupler le temps double la largeur). Le **coefficient de diffusion** $D$ mesure la vitesse d'étalement&nbsp;; il s'exprime en $\mathrm{m}^2/\mathrm{s}$, ou plus commodément en $\mu\mathrm{m}^2/\mathrm{s}$ dans un tissu.
+
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Équation de diffusion</div>
+
+Si $N$ molécules sont lâchées en $x = 0$ à l'instant $0$, leur concentration est à l'instant $t$
+
+$$c(x, t) = \frac{N}{\sqrt{4\pi Dt}}\\,\mathrm e^{-x^2/(4Dt)},$$
+
+une gaussienne de variance $2Dt$. Elle vérifie l'**équation de diffusion** (loi de Fick)
+
+$$\frac{\partial c}{\partial t} = D\\,\frac{\partial^2 c}{\partial x^2}.$$
+
+</div>
+
+L'équation se lit ainsi. La dérivée seconde $\partial^2 c/\partial x^2$ mesure la courbure du profil de concentration&nbsp;: elle est négative au sommet d'un pic et positive au fond d'un creux. Un pic voit donc sa concentration baisser, un creux la voit monter. **La diffusion nivelle les différences.**
+
+Les distances comptent beaucoup, car le temps qu'il faut pour traverser une longueur $L$ croît comme $L^2$&nbsp;: de l'ordre de $L^2/(2D)$. Pour une protéine qui diffuse avec $D = 5\ \mu\mathrm{m}^2/\mathrm{s}$&nbsp;:
+
+<div class="tableau-large">
+
+| distance | temps de diffusion |
+|:--|:--|
+| $100\ \mu\mathrm{m}$ (quelques cellules) | environ $17$ minutes |
+| $1\ \mathrm{mm}$ | environ $28$ heures |
+| $1\ \mathrm{cm}$ | environ $116$ jours |
+
+</div>
+
+La diffusion convient donc à des tissus minuscules et pas à des organismes entiers. Un motif de morphogène ne peut s'installer par diffusion que sur de petites distances, ce qui correspond à la taille des embryons au début du développement (environ $0{,}5\ \mathrm{mm}$ pour la drosophile).
+
+## Une source et une destruction&nbsp;: le gradient
+
+Si une source produit des molécules en un point et que rien ne les détruit, la diffusion finit par tout égaliser&nbsp;: le profil devient plat. Pour qu'un gradient subsiste, il faut que les molécules disparaissent. On suppose qu'elles sont dégradées (détruites ou capturées) avec une probabilité $k$ par seconde, ce qui leur donne une durée de vie moyenne $1/k$. Le profil résulte alors d'un équilibre&nbsp;: la diffusion étale, la dégradation efface.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un gradient de morphogène et le drapeau français</div>
+<div class="mo-gradient"></div>
+<p class="dyn-cap">Une source (orange) maintient la concentration à gauche. La courbe bleue est la concentration à l'instant indiqué, les pointillés magenta sa valeur d'équilibre. Chaque case de la rangée est une cellule, colorée selon la concentration qu'elle mesure&nbsp;: bleu au-dessus de 50&nbsp;% de la concentration à la source, blanc entre 20 et 50&nbsp;%, rouge en dessous. Changez la diffusion, la durée de vie ou la taille.</p>
+</div>
+
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Gradient stationnaire</div>
+
+Avec une source qui impose $c = c\_0$ en $x = 0$, la concentration vérifie
+
+$$\frac{\partial c}{\partial t} = D\\,\frac{\partial^2 c}{\partial x^2} - k\\,c.$$
+
+Quand $t$ est grand, le profil ne change plus. L'équation $D\\,c'' = k\\,c$ donne alors une exponentielle décroissante,
+
+$$c(x) = c\_0\\,\mathrm e^{-x/\lambda},\qquad \lambda = \sqrt{\frac Dk}.$$
+
+</div>
+
+La **longueur de décroissance** $\lambda$ a une lecture simple&nbsp;: c'est, à un facteur près, la distance que parcourt une molécule par diffusion pendant sa durée de vie, puisque $\lambda = \sqrt{D \times (1/k)}$. Une substance qui diffuse bien et qui vit longtemps porte loin&nbsp;; une substance qui diffuse mal ou qui est détruite vite ne porte pas.
+
+Reste la lecture par les cellules. Chacune compare la concentration locale à des **seuils** et réagit en conséquence. Avec deux seuils, un embryon se divise en trois zones, comme les trois bandes d'un drapeau. C'est le **modèle du drapeau français** de Wolpert&nbsp;: la zone bleue est celle où la concentration dépasse le premier seuil, la zone blanche celle où elle est comprise entre les deux, la zone rouge celle où elle est inférieure au second.
+
+Le modèle décrit des embryons réels. Chez la drosophile, la protéine Bicoid est produite à l'avant de l'œuf et forme un gradient sur environ la moitié de sa longueur, de l'ordre de $0{,}5\ \mathrm{mm}$, avec une longueur de décroissance de l'ordre de $100\ \mu\mathrm{m}$. Les cellules y lisent leur position et mettent en route des gènes différents selon la concentration.
+
+Le modèle a aussi une limite, que la figure met en évidence. Faites varier la taille de l'embryon&nbsp;: les largeurs absolues des zones ne changent pas, puisqu'elles ne dépendent que de $D$ et de $k$, mais leurs proportions changent. Or les embryons réels, même quand leur taille varie un peu, gardent des proportions presque identiques. Le gradient seul n'explique pas cette adaptation à l'échelle.
+
+Enfin, ce mécanisme a besoin d'une source déjà placée au bon endroit. L'asymétrie est déjà là&nbsp;; la question de son origine reste entière.
+
+## Faire naître un motif à partir de rien&nbsp;: l'idée de Turing
+
+Considérons un tissu parfaitement uniforme, sans source et sans aucune direction privilégiée. La diffusion seule ne peut rien y faire&nbsp;: elle efface les différences. En 1952, le mathématicien Alan Turing a montré qu'il n'en est plus ainsi quand plusieurs substances **réagissent** les unes sur les autres tout en diffusant à des vitesses différentes.
+
+Une image aide. Imaginons un feu de prairie. Le feu se propage (c'est un **activateur**&nbsp;: là où il y a du feu, il y en a de plus en plus), et il attire des pompiers (un **inhibiteur**, qui éteint le feu). Si les pompiers se déplacent beaucoup plus vite que le feu, ils sont déjà en place autour de chaque foyer et empêchent le feu de se propager au-delà d'une certaine distance. Le résultat n'est ni un incendie général ni une prairie intacte&nbsp;: ce sont des foyers séparés par une distance caractéristique. La règle est&nbsp;: **activation à courte portée, inhibition à longue portée.**
+
+<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:360px"><svg viewBox="0 0 360 230" role="img" aria-label="Schéma d'un système activateur-inhibiteur : l'activateur s'auto-active et active l'inhibiteur, qui l'inhibe ; l'inhibiteur diffuse plus loin"><defs><marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><circle cx="100" cy="112" r="30" fill="#F6DCE8" stroke="#970E53" stroke-width="2.4"/><circle cx="260" cy="112" r="30" fill="#DCE8F4" stroke="#0B4F7C" stroke-width="2.4"/><defs><marker id="moa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#006C65"/></marker></defs><path d="M88 86 C64 30 136 30 109 81" fill="none" stroke="#006C65" stroke-width="2.4" marker-end="url(#moa)"/><defs><marker id="mob" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#006C65"/></marker></defs><line x1="133" y1="100" x2="220.3" y2="100" stroke="#006C65" stroke-width="2.4" marker-end="url(#mob)"/><line x1="227" y1="126" x2="136" y2="126" stroke="#B3261E" stroke-width="2.4"/><line x1="136" y1="117" x2="136" y2="135" stroke="#B3261E" stroke-width="2.8"/><defs><marker id="moc" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker></defs><line x1="82" y1="188" x2="112.4" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#moc)"/><defs><marker id="moc2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker></defs><line x1="118" y1="188" x2="87.6" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#moc2)"/><defs><marker id="mod" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker></defs><line x1="204" y1="188" x2="310.4" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#mod)"/><defs><marker id="mod2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker></defs><line x1="316" y1="188" x2="209.6" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#mod2)"/></svg><span class="sch-l" style="left:27.78%;top:48.70%;color:#970E53">$u$</span><span class="sch-l" style="left:72.22%;top:48.70%;color:#0B4F7C">$v$</span><span class="sch-l" style="left:27.78%;top:10.43%;color:#006C65;font-size:.85em">active sa propre production</span><span class="sch-l" style="left:50.00%;top:35.65%;color:#006C65;font-size:.85em">active</span><span class="sch-l" style="left:50.00%;top:64.35%;color:#B3261E;font-size:.85em">inhibe</span><span class="sch-l" style="left:27.78%;top:68.26%;color:#970E53">activateur</span><span class="sch-l" style="left:72.22%;top:68.26%;color:#0B4F7C">inhibiteur</span><span class="sch-l" style="left:27.78%;top:90.43%;color:#64748B;font-size:.85em">diffuse peu</span><span class="sch-l" style="left:72.22%;top:90.43%;color:#64748B;font-size:.85em">diffuse beaucoup</span></div></div><p class="schema-cap">Le principe de l'activateur-inhibiteur : activation locale, inhibition à longue portée.</p></div>
+
+Dans le schéma, l'activateur $u$ s'auto-entretient et provoque la production de l'inhibiteur $v$, qui le freine. Le point essentiel est que l'inhibiteur diffuse plus loin que l'activateur. Un excès local d'activateur s'amplifie sur place, et l'inhibiteur qu'il fabrique va freiner les régions voisines&nbsp;: les pics se forment, et ils s'écartent les uns des autres.
+
+## Réaction et diffusion&nbsp;: le calcul
+
+Notons $u$ et $v$ les concentrations de l'activateur et de l'inhibiteur. Chacune évolue sous l'effet de la diffusion et d'une réaction qui dépend des deux concentrations&nbsp;:
+
+$$\frac{\partial u}{\partial t} = D\_u\\,\frac{\partial^2 u}{\partial x^2} + f(u, v),\qquad \frac{\partial v}{\partial t} = D\_v\\,\frac{\partial^2 v}{\partial x^2} + g(u, v).$$
+
+On commence par un état uniforme $(u^\*, v^\*)$ où la réaction s'équilibre ($f = g = 0$), et on suppose qu'il est stable en l'absence de diffusion&nbsp;: un petit écart s'efface. On ajoute alors une petite modulation de longueur d'onde $2\pi/k$, d'amplitude $\varepsilon\\,\cos(kx)$. Tant que $\varepsilon$ est petit, chaque amplitude évolue comme $\mathrm e^{\sigma t}$, et le **taux de croissance** $\sigma(k)$ est la plus grande des valeurs propres de la matrice
+
+$$\begin{pmatrix} f\_u - D\_u k^2 & f\_v\\\\ g\_u & g\_v - D\_v k^2\end{pmatrix},$$
+
+où $f\_u$, $f\_v$, $g\_u$, $g\_v$ sont les dérivées partielles de $f$ et $g$ en $(u^\*, v^\*)$. Si $\sigma(k) > 0$ pour un $k$, la modulation de cette longueur d'onde grandit, et le mode $k^\*$ de plus grand taux $\sigma$ domine.
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Instabilité de Turing</div>
+
+Posons $d = D\_v/D\_u$. L'état uniforme est stable sans diffusion si $f\_u + g\_v < 0$ et $f\_u g\_v - f\_v g\_u > 0$. Il devient instable avec la diffusion, pour une plage de nombres d'onde $k$, si
+
+$$d\\,f\_u + g\_v > 0\qquad\text{et}\qquad (d\\,f\_u + g\_v)^2 > 4d\\,(f\_u g\_v - f\_v g\_u).$$
+
+</div>
+
+Avec un activateur ($f\_u > 0$) et un inhibiteur ($g\_v < 0$), la première condition demande $d > 1$&nbsp;: l'inhibiteur doit diffuser plus vite que l'activateur. La seconde impose un rapport nettement plus grand, de l'ordre de la dizaine. La figure ci-dessous applique ce calcul à un modèle d'activateur-inhibiteur classique, celui de Gierer et Meinhardt&nbsp;:
+
+$$\begin{aligned}\frac{\partial u}{\partial t} &= \frac{\partial^2 u}{\partial x^2} + \gamma\Big(a - u + \frac{u^2}{v}\Big),\\\\ \frac{\partial v}{\partial t} &= d\\,\frac{\partial^2 v}{\partial x^2} + \gamma\\,(u^2 - v),\end{aligned}$$
+
+avec $a = 0{,}1$ et $\gamma = 4$. L'état uniforme est $u^\* = 1 + a$ et $v^\* = (u^\*)^2$.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un motif qui naît du bruit</div>
+<div class="mo-turing"></div>
+<p class="dyn-cap">À gauche, le taux de croissance <i>σ</i> en fonction du nombre d'onde <i>k</i>. Les modes <i>k</i> compatibles avec le domaine (périodique, de longueur <i>L</i>) sont les points&nbsp;: pleins quand ils croissent, creux quand ils s'éteignent. À droite, la simulation&nbsp;: l'espace est horizontal, le temps descend, la couleur indique la concentration de l'activateur. Au départ, l'état est uniforme à un bruit près.</p>
+</div>
+
+La figure montre trois choses.
+
+<ul>
+<li>Le rapport $d$ doit dépasser un <b>seuil</b>, d'environ $8{,}2$&nbsp;: en dessous, la courbe $\sigma(k)$ reste négative et rien ne se passe, l'état uniforme est stable.</li>
+<li>Au-dessus du seuil, le motif a une <b>longueur d'onde propre</b>, $2\pi/k^\*$, qui ne dépend que des réactions et des diffusions. Augmentez la taille du domaine&nbsp;: le nombre de motifs augmente, leur taille ne change pas.</li>
+<li>La position des motifs n'est pas imposée par une source&nbsp;: elle dépend du bruit initial. Relancez la simulation, vous obtiendrez le même type de motif, mais pas au même endroit.</li>
+</ul>
+
+## Taches, rayures, labyrinthes
+
+En deux dimensions, la même idée donne des motifs plus variés. La figure suivante simule un système de réaction chimique, dit de Gray et Scott. Une espèce $U$ est approvisionnée à un taux $f$&nbsp;; une autre, $V$, se multiplie aux dépens de $U$ (réaction $U + 2V \to 3V$) et disparaît à un taux $f + k$. Les deux espèces diffusent, $V$ moitié moins vite que $U$&nbsp;:
+
+$$\begin{aligned}\frac{\partial u}{\partial t} &= D\_u\\,\nabla^2 u - uv^2 + f\\,(1 - u),\\\\ \frac{\partial v}{\partial t} &= D\_v\\,\nabla^2 v + uv^2 - (f + k)\\,v.\end{aligned}$$
+
+<div class="dyn-fig">
+<div class="fig-titre">Réaction-diffusion en deux dimensions</div>
+<div class="mo-gs"></div>
+<p class="dyn-cap">La couleur donne la concentration de <i>V</i> (blanc&nbsp;: nulle, bleu puis magenta&nbsp;: de plus en plus forte). Les boutons règlent les deux paramètres <i>f</i> et <i>k</i> sur des valeurs qui donnent chacune un type de motif&nbsp;; les curseurs permettent d'explorer les valeurs voisines. Cliquez dans la grille pour y déposer de la substance <i>V</i>.</p>
+</div>
+
+Seuls deux nombres ($f$ et $k$) distinguent les points, les rayures, les vers ou les labyrinthes. Le type de motif change quand ces paramètres franchissent certaines valeurs&nbsp;: c'est une succession de bifurcations, au sens de la page [Systèmes dynamiques](../dynamique/#quand-un-paramètre-bouge-les-bifurcations).
+
+Des motifs de Turing ont été observés dans une réaction chimique en gel, en 1990, puis dans des tissus vivants&nbsp;: les rayures qui se déplacent sur la peau d'un poisson-ange, l'espacement des follicules pileux, la formation des doigts de la souris. Il faut toutefois rester prudent. Dans la plupart des cas biologiques, plus de deux molécules interviennent, les cellules se déplacent et se déforment, et les forces mécaniques jouent leur rôle&nbsp;; le mécanisme d'activation locale et d'inhibition à longue portée y est plus souvent un principe organisateur qu'un modèle à deux équations.
+
+La géométrie compte aussi. La longueur d'onde propre est fixée, donc une région étroite ne peut porter qu'une seule rangée de motifs&nbsp;: des rayures. Une grande région peut porter des taches. Cela prédit qu'un animal peut avoir un corps tacheté et une queue rayée, comme le guépard, mais pas l'inverse, ce qui s'accorde avec les pelages observés (c'est un argument de J. D. Murray).
+
+## Deux idées pour une question
+
+Gradient de morphogène et instabilité de Turing répondent à la même question par deux mécanismes différents.
+
+<div class="tableau-large">
+
+| | gradient de morphogène | instabilité de Turing |
+|:--|:--|:--|
+| point de départ | une source déjà placée (asymétrie préexistante) | un tissu uniforme, avec un peu de bruit |
+| échelle des motifs | longueur de décroissance $\lambda = \sqrt{D/k}$ | longueur d'onde propre $2\pi/k^\*$ |
+| position des motifs | fixée par la source | non imposée, dépend du bruit |
+| si le domaine grandit | les proportions changent | le nombre de motifs augmente |
+
+</div>
+
+Dans un embryon réel, les deux se combinent. Une asymétrie grossière (un gradient) fixe l'orientation, et des mécanismes de type Turing affinent le détail, par exemple en espaçant des doigts ou des plumes régulièrement. Les modèles mathématiques disent ce qui est *possible* et donnent des critères précis&nbsp;; l'expérience dit lequel de ces mécanismes est à l'œuvre dans un tissu donné.
+
+## Et ensuite&nbsp;?
+
+<ul>
+<li><b>Les motifs comme bifurcations.</b> L'instabilité de Turing est une bifurcation de l'état uniforme dans un système étendu dans l'espace. Le vocabulaire de la page <a href="../dynamique/">Systèmes dynamiques</a> (stabilité, valeurs propres, bifurcation) s'y applique tel quel.</li>
+<li><b>La croissance.</b> Ici le tissu est de taille fixe. Dans un embryon, il croît, ce qui modifie en continu les longueurs d'onde disponibles et peut transformer des taches en rayures.</li>
+<li><b>Les ondes et les spirales.</b> Les mêmes équations, avec d'autres réactions, donnent des ondes chimiques et des spirales, comme dans la réaction de Belousov-Jabotinsky ou dans le cœur.</li>
+</ul>
+
+> Turing, A. M. «&nbsp;The chemical basis of morphogenesis&nbsp;», *Philosophical Transactions of the Royal Society B* 237, 37-72 (1952).<br><br>
+ Wolpert, L. «&nbsp;Positional information and the spatial pattern of cellular differentiation&nbsp;», *Journal of Theoretical Biology* 25, 1-47 (1969).<br><br>
+ Gierer, A. et Meinhardt, H. «&nbsp;A theory of biological pattern formation&nbsp;», *Kybernetik* 12, 30-39 (1972).<br><br>
+ Pearson, J. E. «&nbsp;Complex patterns in a simple system&nbsp;», *Science* 261, 189-192 (1993).<br><br>
+ Kondo, S. et Miura, T. «&nbsp;Reaction-diffusion model as a framework for understanding biological pattern formation&nbsp;», *Science* 329, 1616-1620 (2010).<br><br>
+ Castets, V., Dulos, E., Boissonade, J. et De Kepper, P. «&nbsp;Experimental evidence of a sustained standing Turing-type nonequilibrium chemical pattern&nbsp;», *Physical Review Letters* 64, 2953-2956 (1990).<br><br>
+ Kondo, S. et Asai, R. «&nbsp;A reaction-diffusion wave on the skin of the marine angelfish *Pomacanthus*&nbsp;», *Nature* 376, 765-768 (1995).<br><br>
+ Raspopovic, J., Marcon, L., Russo, L. et Sharpe, J. «&nbsp;Digit patterning is controlled by a Bmp-Sox9-Wnt Turing network modulated by morphogen gradients&nbsp;», *Science* 345, 566-570 (2014).<br><br>
+ Murray, J. D. *Mathematical Biology II: Spatial Models and Biomedical Applications*, 3<sup>e</sup> édition, Springer (2003).
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/morpho.js"></script>
