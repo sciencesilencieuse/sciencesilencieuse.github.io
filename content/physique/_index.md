@@ -116,7 +116,6 @@ chapter = true
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./tqc/oh/" class="math-btn">Oscillateur harmonique</a>
-  <a href="./tqc/tqcd/" class="math-btn">TQC-4</a>
   <a href="./tqc/gifted_amateur/" class="math-btn">Gifted Amateur</a>
   <a href="./tqc/qed-light/" class="math-btn">QED light</a>
 </div>
