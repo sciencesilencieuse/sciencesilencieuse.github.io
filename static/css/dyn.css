@@ -1,0 +1,124 @@
+/* Systèmes dynamiques : cadres des figures et commandes (chargé avec maths.css par csscommun). */
+.dyn-fig
+{
+    max-width: 46rem;
+    margin: 1.5em auto;
+    padding: 0.7em 1em 0.5em;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    background: #FBFCFE;
+}
+.dyn-fig > .fig-titre
+{
+    text-align: center;
+    font-weight: bold;
+    color: #004D80;
+    margin: 0 0 0.5em;
+    padding-bottom: 0.4em;
+    border-bottom: 1px solid #E8EEF4;
+}
+.dyn-fig > .dyn-cap
+{
+    font-size: 0.88em;
+    color: #64748B;
+    text-align: center;
+    margin: 0.3em auto 0.2em;
+    max-width: 38rem;
+}
+.dyn-stage
+{
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+}
+.dyn-stage canvas
+{
+    display: block;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #fff;
+    touch-action: manipulation;
+}
+.dyn-etq
+{
+    position: absolute;
+    color: #475569;
+    pointer-events: none;
+    text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff;
+    line-height: 1;
+}
+.dyn-duo
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7em;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 0.2em 0;
+}
+.dyn-duo > div
+{
+    flex: 1 1 12.5rem;
+    min-width: 0;
+}
+.dyn-ctl
+{
+    margin: 0.5em 0 0;
+}
+.dyn-btns
+{
+    text-align: center;
+    margin: 0.4em 0 0.2em;
+}
+.dyn-btns button
+{
+    font: inherit;
+    font-size: 0.9em;
+    padding: 0.2em 1em;
+    margin: 0.15em 0.2em;
+    border: 1.5px solid #004D80;
+    border-radius: 999px;
+    background: #fff;
+    color: #004D80;
+    cursor: pointer;
+    transition: background-color .15s;
+}
+.dyn-btns button:hover
+{
+    background: #EEF4FA;
+}
+.dyn-btns button:focus-visible
+{
+    outline: 2px solid #004D80;
+    outline-offset: 2px;
+}
+.dyn-info
+{
+    text-align: center;
+    margin: 0.5em auto 0.2em;
+    line-height: 1.45;
+}
+.dyn-gal
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.9em 0.8em;
+    max-width: 46rem;
+    margin: 1.4em auto;
+}
+.dyn-gal figure
+{
+    margin: 0;
+    text-align: center;
+}
+.dyn-gal figcaption
+{
+    font-size: 0.88em;
+    color: #475569;
+    line-height: 1.3;
+    margin-top: 0.3em;
+}
+.dyn-gal .dyn-portrait
+{
+    margin: 0 auto;
+}

@@ -145,6 +145,15 @@ chapter = true
 <h3><a href="./chaos/">Chaos</a></h3>
 </div>
 <div class="carte-texte">Attracteur de Lorenz, fractales et sensibilité aux conditions initiales&nbsp;: un désordre très organisé.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./chaos/dynamique/" class="math-btn">Systèmes dynamiques</a>
+  <a href="./chaos/dynamique/#le-cycle-limite-et-la-section-de-poincaré" class="math-btn">Cycle limite</a>
+  <a href="./chaos/dynamique/#quand-un-paramètre-bouge-les-bifurcations" class="math-btn">Bifurcations</a>
+  <a href="./chaos/dynamique/#du-cycle-au-chaos-les-doublements-de-période" class="math-btn">Doublements de période</a>
+  <a href="./chaos/dynamique/#étirer-et-replier-lattracteur-étrange" class="math-btn">Attracteur étrange</a>
+</div>
+</div>
 </div>
 
 <div class="math-card c-canard">
