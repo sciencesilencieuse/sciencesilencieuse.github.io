@@ -182,8 +182,27 @@
     var A = D.scene(top, 0.62, ['x', 'z'], [-24, 24, 0, 52], 700);
     var bas = el('div', 'dyn-duo'); host.appendChild(bas);
     var gC = el('div'), gD = el('div'); bas.appendChild(gC); bas.appendChild(gD);
-    var C = D.scene(gC, 0.8, ['t', 'log₁₀ d'], [0, T, -9.5, 2]), E = D.scene(gD, 0.8, ['zₙ', 'zₙ₊₁'], [28, 50, 28, 50]);
+    var C = D.scene(gC, 0.8, ['t', ''], [0, T, -9.5, 2.3]), E = D.scene(gD, 0.8, ['zₙ', 'zₙ₊₁'], [28, 50, 28, 50]);
     var self = { surveille: host, visible: true, anime: true };
+    var LAM = 0.9056, ELL = (function () {
+      // taille typique de l'attracteur : distance moyenne entre deux de ses points
+      var q = [1.0, 1.0, 20.0], pts = [], n;
+      for (n = 0; n < 4000; n++) q = rkL(q, 0.01);
+      for (n = 0; n < 12000; n++) { q = rkL(q, 0.01); if (n % 6 === 0) pts.push(q); }
+      var tot = 0, c = 0;
+      for (n = 0; n < pts.length - 40; n++) { var p2 = pts[(n * 37 + 11) % pts.length]; tot += Math.hypot(pts[n][0] - p2[0], pts[n][1] - p2[1], pts[n][2] - p2[2]); c++; }
+      return tot / c;
+    })();
+    var etqs = {};
+    function etq(id, html, col) {
+      if (!etqs[id]) { var e = el('span', 'sch-l dyn-etq', html); e.style.color = col; e.style.fontSize = '0.88em'; C.wrap.appendChild(e); etqs[id] = e; }
+      if (etqs[id].innerHTML !== html) etqs[id].innerHTML = html;
+      return etqs[id];
+    }
+    function pose(e, x, y, ancre) {
+      e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.right = 'auto'; e.style.bottom = 'auto';
+      e.style.transform = ancre === 'e' ? 'translate(-100%, -50%)' : ancre === 's' ? 'translate(0, -50%)' : 'translate(-50%, -50%)';
+    }
     function init() {
       a = [1.0, 1.0, 20.0]; for (var n = 0; n < 8000; n++) a = rkL(a, dt);   // on part de l'attracteur
       b = [a[0] + eps, a[1], a[2]]; t = 0; nstep = 0; trA = [a[0], a[2]]; trB = [b[0], b[2]]; dist = [[0, Math.log10(eps)]]; maxZ = []; fini = false; self.anime = true; D.lancer();
@@ -222,11 +241,21 @@
       trace(g, trA, '#0B4F7C'); trace(g, trB, '#970E53');
       g.fillStyle = '#0B4F7C'; g.strokeStyle = '#fff'; g.lineWidth = 1.8; g.beginPath(); g.arc(A.px(a[0]), A.py(a[2]), 5.5, 0, TAU); g.fill(); g.stroke();
       g.fillStyle = '#970E53'; g.beginPath(); g.arc(A.px(b[0]), A.py(b[2]), 3.8, 0, TAU); g.fill(); g.stroke();
-      // distance
+      // distance entre les deux trajectoires
       g = C.ctx; g.fillStyle = '#fff'; g.fillRect(0, 0, C.W, C.H);
-      g.strokeStyle = '#E2E8F0'; g.lineWidth = 1; for (i = -8; i <= 2; i += 2) { g.beginPath(); g.moveTo(0, C.py(i)); g.lineTo(C.W, C.py(i)); g.stroke(); }
-      g.strokeStyle = '#94A3B8'; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(C.px(0), C.py(Math.log10(eps))); g.lineTo(C.px(T), C.py(Math.log10(eps) + 0.3935 * T)); g.stroke(); g.setLineDash([]);
-      g.strokeStyle = '#970E53'; g.lineWidth = 2; g.beginPath(); dist.forEach(function (q, k) { var x = C.px(q[0]), y = C.py(q[1]); if (k) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke();
+      var l0 = Math.log10(eps), lE = Math.log10(ELL), tSat = (Math.log(ELL) - Math.log(eps)) / LAM, pente = LAM * Math.LOG10E;
+      g.fillStyle = 'rgba(0,108,101,.07)'; g.fillRect(0, 0, C.W, C.py(lE));
+      g.strokeStyle = '#EEF2F7'; g.lineWidth = 1; for (i = -8; i <= 2; i += 2) { g.beginPath(); g.moveTo(0, C.py(i)); g.lineTo(C.W, C.py(i)); g.stroke(); }
+      g.strokeStyle = '#006C65'; g.lineWidth = 1.5; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(0, C.py(lE)); g.lineTo(C.W, C.py(lE)); g.stroke(); g.setLineDash([]);
+      var tFin = Math.min(T, tSat);
+      g.strokeStyle = '#64748B'; g.lineWidth = 1.8; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(C.px(0), C.py(l0)); g.lineTo(C.px(tFin), C.py(l0 + pente * tFin)); g.stroke(); g.setLineDash([]);
+      if (tSat <= T) { g.strokeStyle = 'rgba(100,116,139,.55)'; g.lineWidth = 1.2; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(C.px(tSat), C.py(lE)); g.lineTo(C.px(tSat), C.H); g.stroke(); g.setLineDash([]); }
+      g.strokeStyle = '#970E53'; g.lineWidth = 2.4; g.lineJoin = 'round'; g.beginPath(); dist.forEach(function (q, k) { var x = C.px(q[0]), y = C.py(q[1]); if (k) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke();
+      if (dist.length) { var last = dist[dist.length - 1]; g.fillStyle = '#970E53'; g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(C.px(last[0]), C.py(last[1]), 4, 0, TAU); g.fill(); g.stroke(); }
+      pose(etq('ell', '<i>ℓ</i> : taille de l\'attracteur', '#006C65'), C.W - 6, C.py(lE) + 30, 'e');
+      pose(etq('pente', '<span style="display:inline-block;width:26px;border-top:2px dashed #64748B;vertical-align:middle;margin-right:6px"></span><i>d</i>₀e<sup><i>λt</i></sup>, <i>λ</i> = 0,906', '#475569'), C.W - 6, C.py(-6.5), 'e');
+      if (tSat <= T) pose(etq('sat', '<i>t</i>* = ' + nf(tSat, 1), '#475569'), Math.min(C.px(tSat) + 5, C.W - 46), C.H - 12, 's'); else pose(etq('sat', '', '#475569'), 0, -50, 's');
+      for (i = -8; i <= 0; i += 4) pose(etq('y' + i, '10<sup>' + i + '</sup>', '#94A3B8'), 3, C.py(i) - 9, 's');
       // application de Lorenz
       g = E.ctx; g.fillStyle = '#fff'; g.fillRect(0, 0, E.W, E.H);
       g.strokeStyle = '#94A3B8'; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(E.px(28), E.py(28)); g.lineTo(E.px(50), E.py(50)); g.stroke(); g.setLineDash([]);
