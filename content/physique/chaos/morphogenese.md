@@ -30,7 +30,7 @@ csscommun = ["maths.css", "dyn.css"]
 
 Un œuf fécondé est une cellule à peu près sphérique, sans haut ni bas, sans devant ni derrière. Quelques jours plus tard, c'est un embryon doté d'une tête, d'une queue, d'un dos et d'un ventre. Quelques semaines plus tard, un zèbre dont le pelage porte des rayures. La **morphogenèse** (du grec *morphê*, la forme, et *genesis*, la naissance) étudie la façon dont les formes du vivant se mettent en place.
 
-Cette page ne suppose aucune connaissance de biologie ni de mathématiques avancées. Elle part d'une seule question, que l'on peut poser aussi bien à un physicien qu'à un biologiste&nbsp;: **comment une structure peut-elle apparaître à partir de quelque chose d'uniforme&nbsp;?** On y répond en deux temps. D'abord avec des signaux chimiques qui se répandent depuis une source (les gradients de morphogène)&nbsp;; ensuite avec une idée plus surprenante, celle d'Alan Turing&nbsp;: un tissu parfaitement uniforme peut former tout seul un motif. Chaque notion est accompagnée d'une figure que l'on peut manipuler.
+**Comment une structure peut-elle apparaître à partir de quelque chose d'uniforme&nbsp;?** 
 
 ## Des cellules identiques qui font des choses différentes
 
@@ -207,23 +207,21 @@ Gradient de morphogène et instabilité de Turing répondent à la même questio
 
 Dans un embryon réel, les deux se combinent. Une asymétrie grossière (un gradient) fixe l'orientation, et des mécanismes de type Turing affinent le détail, par exemple en espaçant des doigts ou des plumes régulièrement. Les modèles mathématiques disent ce qui est *possible* et donnent des critères précis&nbsp;; l'expérience dit lequel de ces mécanismes est à l'œuvre dans un tissu donné.
 
-## Et ensuite&nbsp;?
+## Pour aller plus loin
 
-<ul>
-<li><b>Les motifs comme bifurcations.</b> L'instabilité de Turing est une bifurcation de l'état uniforme dans un système étendu dans l'espace. Le vocabulaire de la page <a href="../dynamique/">Systèmes dynamiques</a> (stabilité, valeurs propres, bifurcation) s'y applique tel quel.</li>
-<li><b>La croissance.</b> Ici le tissu est de taille fixe. Dans un embryon, il croît, ce qui modifie en continu les longueurs d'onde disponibles et peut transformer des taches en rayures.</li>
-<li><b>Les ondes et les spirales.</b> Les mêmes équations, avec d'autres réactions, donnent des ondes chimiques et des spirales, comme dans la réaction de Belousov-Jabotinsky ou dans le cœur.</li>
-</ul>
+### Les motifs comme bifurcations
 
-> Turing, A. M. «&nbsp;The chemical basis of morphogenesis&nbsp;», *Philosophical Transactions of the Royal Society B* 237, 37-72 (1952).<br><br>
- Wolpert, L. «&nbsp;Positional information and the spatial pattern of cellular differentiation&nbsp;», *Journal of Theoretical Biology* 25, 1-47 (1969).<br><br>
- Gierer, A. et Meinhardt, H. «&nbsp;A theory of biological pattern formation&nbsp;», *Kybernetik* 12, 30-39 (1972).<br><br>
- Pearson, J. E. «&nbsp;Complex patterns in a simple system&nbsp;», *Science* 261, 189-192 (1993).<br><br>
- Kondo, S. et Miura, T. «&nbsp;Reaction-diffusion model as a framework for understanding biological pattern formation&nbsp;», *Science* 329, 1616-1620 (2010).<br><br>
- Castets, V., Dulos, E., Boissonade, J. et De Kepper, P. «&nbsp;Experimental evidence of a sustained standing Turing-type nonequilibrium chemical pattern&nbsp;», *Physical Review Letters* 64, 2953-2956 (1990).<br><br>
- Kondo, S. et Asai, R. «&nbsp;A reaction-diffusion wave on the skin of the marine angelfish *Pomacanthus*&nbsp;», *Nature* 376, 765-768 (1995).<br><br>
- Raspopovic, J., Marcon, L., Russo, L. et Sharpe, J. «&nbsp;Digit patterning is controlled by a Bmp-Sox9-Wnt Turing network modulated by morphogen gradients&nbsp;», *Science* 345, 566-570 (2014).<br><br>
- Murray, J. D. *Mathematical Biology II: Spatial Models and Biomedical Applications*, 3<sup>e</sup> édition, Springer (2003).
+L'instabilité de Turing est une bifurcation de l'état uniforme dans un système étendu dans l'espace. Le vocabulaire de la page <a href="../dynamique/">Systèmes dynamiques</a> (stabilité, valeurs propres, bifurcation) s'y applique tel quel.
+
+### La croissance 
+
+Ici le tissu est de taille fixe. Dans un embryon, il croît, ce qui modifie en continu les longueurs d'onde disponibles et peut transformer des taches en rayures.
+
+### Les ondes et les spirales
+
+Les mêmes équations, avec d'autres réactions, donnent des ondes chimiques et des spirales, comme dans la réaction de Belousov-Jabotinsky ou dans le cœur.
+
+
 
 <script src="/js/dynsys.js"></script>
 <script src="/js/morpho.js"></script>

@@ -20,7 +20,6 @@ csscommun = ["maths.css", "dyn.css"]
 
 Comprendre un système qui évolue, c'est rarement en écrire la solution. C'est le plus souvent le **dessiner**&nbsp;: tracer la carte de tous les comportements possibles et y reconnaître des formes (points d'équilibre, boucles, enroulements, papillons) dont chacune raconte une histoire. C'est la façon de faire de Ralph Abraham et Christopher Shaw dans *Dynamics: The Geometry of Behavior*, quatre volumes où chaque notion est introduite par un dessin avant de l'être par une équation.
 
-Cette page suit la même idée. Chaque section commence par une figure que l'on peut manipuler (un clic dans un plan de phase lance une trajectoire, les curseurs changent le système), et l'écriture mathématique vient ensuite dire précisément ce qu'on vient de voir. On passe ainsi du ressort à l'attracteur de Lorenz en six étapes&nbsp;: l'état, le champ de vecteurs, le zoo des équilibres, les cycles, les bifurcations, puis le chaos.
 
 ## Un état, c'est un point
 
@@ -204,19 +203,25 @@ Le comportement à long terme d'un système dissipatif se range, pour l'essentie
 <li>l'<b>attracteur étrange</b>&nbsp;: mouvement apériodique, sensible aux conditions initiales, sur un ensemble fractal (Lorenz).</li>
 </ul>
 
-## Et ensuite&nbsp;?
+## Pour aller plus lojn
 
-<ul>
-<li><b>Mesurer le chaos.</b> L'exposant de Lyapunov et la dimension fractale d'un attracteur se calculent à partir d'une série temporelle, et permettent de reconnaître le chaos dans des données expérimentales.</li>
-<li><b>Le chaos hamiltonien.</b> Sans dissipation, le chaos existe aussi, mais sous une autre forme, sans attracteur&nbsp;: tores brisés, résonances, théorème KAM.</li>
-<li><b>Au-delà des équations différentielles ordinaires.</b> Retards, réseaux de systèmes couplés, équations aux dérivées partielles (turbulence)&nbsp;: les mêmes images (bifurcations, cycles, attracteurs) s'y retrouvent.</li>
-</ul>
+### Mesurer le chaos 
 
-La page [Chaos](../) montre l'attracteur de Lorenz en trois dimensions.
+L'exposant de Lyapunov et la dimension fractale d'un attracteur se calculent à partir d'une série temporelle, et permettent de reconnaître le chaos dans des données expérimentales.</li>
 
-> Abraham, R. H. et Shaw, C. D. *Dynamics: The Geometry of Behavior*, parties 1 à 4 (*Periodic Behavior*, *Chaotic Behavior*, *Global Behavior*, *Bifurcation Behavior*), Aerial Press (1982-1988), réédité par Addison-Wesley (1992).<br><br>
- Strogatz, S. H. *Nonlinear Dynamics and Chaos*, 2<sup>e</sup> édition, Westview Press (2014).<br><br>
- Guckenheimer, J. et Holmes, P. *Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields*, Springer (1983).
+### Le chaos hamiltonien
+
+Sans dissipation, le chaos existe aussi, mais sous une autre forme, sans attracteur&nbsp;: tores brisés, résonances, théorème KAM.
+
+### Au-delà des équations différentielles ordinaires 
+
+Retards, réseaux de systèmes couplés, équations aux dérivées partielles (turbulence)&nbsp;: les mêmes images (bifurcations, cycles, attracteurs) s'y retrouvent.
+
+
+## Sources 
+
+> Abraham, R. H. et Shaw, C. D. *Dynamics: The Geometry of Behavior*, parties 1 à 4 (*Periodic Behavior*, *Chaotic Behavior*, *Global Behavior*, *Bifurcation Behavior*), Aerial Press (1982-1988), réédité par Addison-Wesley (1992).<br>
+ Strogatz, S. H. *Nonlinear Dynamics and Chaos*, 2<sup>e</sup> édition, Westview Press (2014).
 
 <script src="/js/dynsys.js"></script>
 <script src="/js/dynsys2.js"></script>
