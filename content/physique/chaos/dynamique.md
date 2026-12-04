@@ -203,12 +203,13 @@ Le comportement à long terme d'un système dissipatif se range, pour l'essentie
 <li>l'<b>attracteur étrange</b>&nbsp;: mouvement apériodique, sensible aux conditions initiales, sur un ensemble fractal (Lorenz).</li>
 </ul>
 
-## Pour aller plus lojn
+## Pour aller plus loin
 
 ### Mesurer le chaos 
 
 L'exposant de Lyapunov et la dimension fractale d'un attracteur se calculent à partir d'une série temporelle, et permettent de reconnaître le chaos dans des données expérimentales.
 
+Articles en accès libre&nbsp;: A. Wolf, J. B. Swift, H. L. Swinney et J. A. Vastano, [« Determining Lyapunov exponents from a time series »](https://venturi.soe.ucsc.edu/sites/default/files/Lyapunov_exponents.pdf), *Physica D* 16 (1985), l'article de référence sur le calcul de l'exposant de Lyapunov à partir de données (copie hébergée par l'université de Californie à Santa Cruz)&nbsp;; É. Ghys, [« L'attracteur de Lorenz, paradigme du chaos »](https://seminaire-poincare.pages.math.cnrs.fr/ghys.pdf), Séminaire Poincaré (2010), en français.
 
 ### Le chaos hamiltonien
 
@@ -216,11 +217,15 @@ Sans dissipation, le chaos existe aussi, mais sous une autre forme, sans attract
 
 Pour en savoir plus&nbsp;: un [article de Quanta Magazine (2023)](https://www.quantamagazine.org/new-math-shows-when-solar-systems-become-unstable-20230516/) sur l'instabilité à long terme des systèmes planétaires, qui met en scène les idées d'Arnold et de la théorie KAM (en anglais).
 
+Articles en accès libre&nbsp;: M. Hénon et C. Heiles, [« The applicability of the third integral of motion: some numerical experiments »](https://ui.adsabs.harvard.edu/abs/1964AJ.....69...73H/abstract), *The Astronomical Journal* 69 (1964), l'étude numérique où l'on voit apparaître à la fois des orbites régulières et des orbites chaotiques (numérisation accessible depuis la fiche ADS)&nbsp;; J. Laskar, [« Is the Solar System stable? »](https://arxiv.org/abs/1209.5996), arXiv (2012), une synthèse de trois siècles de travaux sur la stabilité du système solaire.
+
 ### Au-delà des équations différentielles ordinaires 
 
 Retards, réseaux de systèmes couplés, équations aux dérivées partielles (turbulence)&nbsp;: les mêmes images (bifurcations, cycles, attracteurs) s'y retrouvent.
 
 Pour en savoir plus&nbsp;: la conférence TED de Steven Strogatz, [*The science of sync*](https://www.ted.com/talks/steven_strogatz_on_sync) (vidéo sous-titrée, sur les systèmes couplés qui se synchronisent)&nbsp;; sur la turbulence, l'article de Quanta Magazine [*The Trouble With Turbulence*](https://www.quantamagazine.org/the-trouble-with-turbulence-20190128/) et la vidéo [*What Is Turbulence?*](https://www.quantamagazine.org/videos/what-is-turbulence/) (en anglais).
+
+Articles en accès libre&nbsp;: A. Arenas, A. Díaz-Guilera, J. Kurths, Y. Moreno et C. Zhou, [« Synchronization in complex networks »](https://arxiv.org/abs/0805.2976), *Physics Reports* 469 (2008)&nbsp;; [une synthèse sur l'article de Mackey et Glass (1977)](https://arxiv.org/abs/2001.09010) sur les équations à retard, l'oscillation et le chaos en physiologie, arXiv (2020)&nbsp;; D. Ruelle et F. Takens, [« On the nature of turbulence »](https://www.numdam.org/item/RCP25_1971__12__A2_0/) (1971), version de l'exposé de Strasbourg numérisée sur Numdam, qui fait de la turbulence une succession de bifurcations menant à un attracteur étrange.
 
 ## Sources 
 
