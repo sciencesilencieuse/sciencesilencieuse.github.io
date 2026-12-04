@@ -129,15 +129,28 @@
     return disc >= 0 ? (tr + Math.sqrt(disc)) / 2 : tr / 2;
   }
   function Turing(host) {
-    var d = 12, L = 30, N = 150, u, v, t = 0, TMAX = 110, rows = [], RM = 0.5, nextRow = 0;
+    var d = 12, L = 30, N = 150, u, v, t = 0, TMAX = 110, RM = 0.5, NR = Math.floor(TMAX / RM), nextRow = 0, KMAX = 2.0, nrem = 0;
     var box = el('div', 'dyn-duo'); host.appendChild(box);
     var g1 = el('div'), g2 = el('div'); box.appendChild(g1); box.appendChild(g2);
-    var A = D.scene(g1, 0.95, ['k', 'σ'], [0, 3, -0.8, 1.1]), B = D.scene(g2, 0.95, ['x', 't'], [0, 1, 0, 1]);
+    var A = D.scene(g1, 1.0, ['k', 'σ'], [0, KMAX, -1, 1]), B = D.scene(g2, 1.0, ['x', 't'], [0, 1, 0, 1]);
+    var etqK = el('span', 'sch-l dyn-etq', '<i>k</i>*'); etqK.style.color = '#970E53'; etqK.style.transform = 'none'; A.wrap.appendChild(etqK);
+    var etqU = el('span', 'sch-l dyn-etq', '<i>u</i>'); etqU.style.transform = 'none'; etqU.style.left = '6px'; etqU.style.bottom = '4px'; etqU.style.top = 'auto'; etqU.style.right = 'auto'; B.wrap.appendChild(etqU);
+    var kc = document.createElement('canvas'); kc.width = N; kc.height = NR;
+    var kg = kc.getContext('2d'), kimg = kg.createImageData(N, NR);
     var self = { surveille: host, visible: true, anime: true };
+    function palette(q) {
+      q = clamp(q, 0, 1);
+      return q < 0.5 ? mix(hex('#F4F8FC'), hex('#0B4F7C'), q * 2) : mix(hex('#0B4F7C'), hex('#970E53'), (q - 0.5) * 2);
+    }
+    function ajouteLigne(r, row) {
+      for (var i = 0; i < N; i++) { var c = palette(Math.pow(clamp((row[i] - 0.3) / 1.6, 0, 1), 1.6)), o = 4 * (r * N + i); kimg.data[o] = c[0]; kimg.data[o + 1] = c[1]; kimg.data[o + 2] = c[2]; kimg.data[o + 3] = 255; }
+      kg.putImageData(kimg, 0, 0);
+    }
     function init() {
       var J = jacobienne(); u = new Float64Array(N); v = new Float64Array(N);
       for (var i = 0; i < N; i++) { u[i] = J.u + 0.02 * (Math.random() - 0.5); v[i] = J.v + 0.02 * (Math.random() - 0.5); }
-      t = 0; rows = []; nextRow = 0; self.anime = true; D.lancer(); texte(); dessiner();
+      t = 0; nextRow = 0; nrem = 0; kimg.data.fill(0); kg.putImageData(kimg, 0, 0);
+      self.anime = true; D.lancer(); texte(); dessiner();
     }
     function kStar() { var best = -9, bk = 0; for (var k = 0.01; k < 3; k += 0.005) { var s = sigma(k, d); if (s > best) { best = s; bk = k; } } return best > 0 ? bk : 0; }
     function instable() {
@@ -145,24 +158,56 @@
       return false;
     }
     function dessiner() {
-      var g = A.ctx, W = A.W, H = A.H, i;
+      var g = A.ctx, W = A.W, H = A.H, i, k, ks = [], mn = 9, mx = -9;
+      for (i = 0; i <= 240; i++) { k = KMAX * i / 240; var sg = sigma(k, d); ks.push(sg); if (sg < mn) mn = sg; if (sg > mx) mx = sg; }
+      // l'échelle verticale englobe toute la courbe : rien n'est tronqué
+      var y0 = Math.min(mn * 1.1 - 0.12, -0.5), y1 = Math.max(mx * 1.2 + 0.3, 0.7);
+      A.r = [0, KMAX, y0, y1];
       g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-      g.strokeStyle = '#94A3B8'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, A.py(0)); g.lineTo(W, A.py(0)); g.stroke();
-      // bande instable
-      g.fillStyle = 'rgba(151,14,83,.10)'; var on = false, k0 = 0;
-      for (var k = 0; k <= 3.001; k += 0.01) { var s = sigma(k, d) > 0; if (s && !on) { on = true; k0 = k; } if ((!s || k > 2.99) && on) { on = false; g.fillRect(A.px(k0), 0, A.px(k) - A.px(k0), H); } }
-      g.strokeStyle = '#0B4F7C'; g.lineWidth = 2.6; g.beginPath();
-      for (i = 0; i <= 300; i++) { var kk = 3 * i / 300, px = A.px(kk), py = A.py(clamp(sigma(kk, d), -0.8, 1.1)); if (i) g.lineTo(px, py); else g.moveTo(px, py); }
+      // graduations
+      g.strokeStyle = '#EEF2F7'; g.lineWidth = 1;
+      for (k = 0.5; k < KMAX; k += 0.5) { g.beginPath(); g.moveTo(A.px(k), 0); g.lineTo(A.px(k), H); g.stroke(); }
+      // zone où σ > 0 : bande instable
+      var on = false, kk0 = 0;
+      g.fillStyle = 'rgba(151,14,83,.09)';
+      for (i = 0; i <= 240; i++) { k = KMAX * i / 240; var pos = ks[i] > 0; if (pos && !on) { on = true; kk0 = k; } if ((!pos || i === 240) && on) { on = false; g.fillRect(A.px(kk0), 0, A.px(k) - A.px(kk0), H); } }
+      // axe σ = 0
+      g.strokeStyle = '#64748B'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, A.py(0)); g.lineTo(W, A.py(0)); g.stroke();
+      // aire sous la courbe au-dessus de 0
+      g.fillStyle = 'rgba(11,79,124,.16)'; g.beginPath(); g.moveTo(A.px(0), A.py(0));
+      for (i = 0; i <= 240; i++) { k = KMAX * i / 240; g.lineTo(A.px(k), A.py(Math.max(ks[i], 0))); }
+      g.lineTo(A.px(KMAX), A.py(0)); g.closePath(); g.fill();
+      // courbe
+      g.strokeStyle = '#0B4F7C'; g.lineWidth = 2.8; g.lineJoin = 'round'; g.beginPath();
+      for (i = 0; i <= 240; i++) { k = KMAX * i / 240; var px = A.px(k), py = A.py(ks[i]); if (i) g.lineTo(px, py); else g.moveTo(px, py); }
       g.stroke();
-      // modes permis dans un domaine périodique de longueur L : k = 2πn/L
-      for (var n = 0; 2 * Math.PI * n / L < 3; n++) { var km = 2 * Math.PI * n / L; g.fillStyle = sigma(km, d) > 0 ? '#970E53' : '#fff'; g.strokeStyle = '#970E53'; g.lineWidth = 1.6; g.beginPath(); g.arc(A.px(km), A.py(clamp(sigma(km, d), -0.8, 1.1)), 4.2, 0, TAU); g.fill(); g.stroke(); }
-      // cinétique : kymographe
-      g = B.ctx; W = B.W; H = B.H; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-      var nr = Math.floor(TMAX / RM);
-      for (var r = 0; r < rows.length; r++) {
-        var y0 = H * r / nr, hh = H / nr + 0.6, row = rows[r];
-        for (i = 0; i < N; i++) { var q = clamp((row[i] - 0.25) / 1.7, 0, 1), cc = mix(hex('#F4F8FC'), hex('#0B4F7C'), q); g.fillStyle = 'rgb(' + (cc[0] | 0) + ',' + (cc[1] | 0) + ',' + (cc[2] | 0) + ')'; g.fillRect(W * i / N, y0, W / N + 0.6, hh); }
+      // modes compatibles avec le domaine périodique : k = 2πn/L
+      for (var n = 1; 2 * Math.PI * n / L <= KMAX; n++) {
+        var km = 2 * Math.PI * n / L, sm = sigma(km, d);
+        g.fillStyle = sm > 0 ? '#970E53' : '#fff'; g.strokeStyle = '#970E53'; g.lineWidth = 1.6; g.beginPath(); g.arc(A.px(km), A.py(sm), 4, 0, TAU); g.fill(); g.stroke();
       }
+      // mode le plus amplifié
+      var kst = kStar();
+      if (kst > 0) {
+        g.strokeStyle = 'rgba(151,14,83,.8)'; g.lineWidth = 1.4; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(A.px(kst), A.py(0)); g.lineTo(A.px(kst), 0); g.stroke(); g.setLineDash([]);
+        etqK.style.display = ''; etqK.style.left = Math.min(A.px(kst) + 5, W - 24) + 'px'; etqK.style.top = '4px'; etqK.style.right = 'auto'; etqK.style.bottom = 'auto';
+      } else etqK.style.display = 'none';
+      // droite : kymographe et profil instantané
+      g = B.ctx; W = B.W; H = B.H;
+      g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+      var Hk = Math.round(H * 0.72), nf_ = Math.max(1, nrem);
+      g.imageSmoothingEnabled = true;
+      g.drawImage(kc, 0, 0, N, nf_, 0, 0, W, Hk * nf_ / NR);
+      g.strokeStyle = '#E2E8F0'; g.lineWidth = 1; g.strokeRect(0.5, 0.5, W - 1, Hk - 1);
+      // profil de l'activateur à l'instant courant
+      var base = H - 10, top = Hk + 14, J = jacobienne(), fy = function (val) { return base - (base - top) * clamp(val / 2.2, 0, 1); };
+      g.strokeStyle = '#94A3B8'; g.lineWidth = 1.2; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(0, fy(J.u)); g.lineTo(W, fy(J.u)); g.stroke(); g.setLineDash([]);
+      g.fillStyle = 'rgba(11,79,124,.14)'; g.strokeStyle = '#0B4F7C'; g.lineWidth = 2; g.beginPath();
+      for (i = 0; i < N; i++) { var xx = W * (i + 0.5) / N, yy = fy(u[i]); if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); }
+      g.stroke(); g.lineTo(W, base); g.lineTo(0, base); g.closePath(); g.fill();
+      // repère du temps courant sur le kymographe
+      var ty = Hk * nf_ / NR;
+      g.fillStyle = '#970E53'; g.beginPath(); g.moveTo(0, ty); g.lineTo(8, ty - 5); g.lineTo(8, ty + 5); g.closePath(); g.fill();
     }
     function texte() {
       var ks = kStar();
@@ -179,7 +224,7 @@
         }
         var tu = u; u = nu; nu = tu; var tv = v; v = nv; nv = tv;
         t += dt;
-        if (t >= nextRow * RM) { rows.push(Float64Array.from(u)); nextRow++; }
+        if (t >= nextRow * RM && nextRow < NR) { ajouteLigne(nextRow, u); nextRow++; nrem = nextRow; }
         if (t >= TMAX) break;
       }
       dessiner();
