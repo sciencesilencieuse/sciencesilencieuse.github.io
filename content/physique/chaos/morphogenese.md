@@ -213,13 +213,19 @@ Dans un embryon réel, les deux se combinent. Une asymétrie grossière (un grad
 
 L'instabilité de Turing est une bifurcation de l'état uniforme dans un système étendu dans l'espace. Le vocabulaire de la page <a href="../dynamique/">Systèmes dynamiques</a> (stabilité, valeurs propres, bifurcation) s'y applique tel quel.
 
+Pour en savoir plus&nbsp;: le billet [M is for Morphogenesis](https://www.maths.ox.ac.uk/outreach/oxford-mathematics-alphabet/m-morphogenesis) (Oxford Mathematics, en anglais)&nbsp;; la page [Turing pattern](https://en.wikipedia.org/wiki/Turing_pattern) (Wikipedia, en anglais)&nbsp;; et la page [Morphogenèse](https://fr.wikipedia.org/wiki/Morphogen%C3%A8se) (Wikipédia).
+
 ### La croissance 
 
 Ici le tissu est de taille fixe. Dans un embryon, il croît, ce qui modifie en continu les longueurs d'onde disponibles et peut transformer des taches en rayures.
 
+Pour en savoir plus&nbsp;: l'article [How the zebra got its stripes, with Alan Turing](https://www.ted.com/ideas/how-the-zebra-got-its-stripes-with-alan-turing/) (TED Ideas, en anglais), qui raconte notamment que les rayures du poisson-ange gardent le même espacement et deviennent plus nombreuses à mesure que le poisson grandit&nbsp;; et un [article de Knowable Magazine (2024)](https://knowablemagazine.org/content/article/living-world/2024/animal-patterns-spots-stripes-explained-turing-mechanism) sur les taches et les rayures des animaux et le mécanisme de Turing (en anglais).
+
 ### Les ondes et les spirales
 
 Les mêmes équations, avec d'autres réactions, donnent des ondes chimiques et des spirales, comme dans la réaction de Belousov-Jabotinsky ou dans le cœur.
+
+Pour en savoir plus&nbsp;: l'article avec vidéo [Mesmerizing Patterns in Chemical Waves](https://physics.aps.org/articles/v12/148) (APS Physics, en anglais), qui compare les ondes chimiques de la réaction de Belousov-Zhabotinsky aux ondes électriques du cœur&nbsp;; la page [Belousov–Zhabotinsky reaction](https://en.wikipedia.org/wiki/Belousov%E2%80%93Zhabotinsky_reaction) (Wikipedia, en anglais)&nbsp;; et une [vidéo accélérée de la réaction](https://sites.ac-nancy-metz.fr/physique/SiteAcademiqueOld/ancien_site/video/video2.htm) (académie de Nancy-Metz, en français).
 
 
 

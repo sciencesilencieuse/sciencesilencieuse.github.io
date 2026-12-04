@@ -207,15 +207,21 @@ Le comportement à long terme d'un système dissipatif se range, pour l'essentie
 
 ### Mesurer le chaos 
 
-L'exposant de Lyapunov et la dimension fractale d'un attracteur se calculent à partir d'une série temporelle, et permettent de reconnaître le chaos dans des données expérimentales.</li>
+L'exposant de Lyapunov et la dimension fractale d'un attracteur se calculent à partir d'une série temporelle, et permettent de reconnaître le chaos dans des données expérimentales.
+
+Pour en savoir plus&nbsp;: la page [Exposant de Liapounov](https://fr.wikipedia.org/wiki/Exposant_de_Liapounov) (Wikipédia), la page [Lyapunov dimension](https://en.wikipedia.org/wiki/Lyapunov_dimension) (Wikipedia, en anglais), et une [conférence d'Étienne Ghys sur l'effet papillon et l'attracteur étrange](https://www.enseignementsup-recherche.gouv.fr/ressources-pedagogiques/notice/view/oai%253Auved.fr%253A2871.leffet-papillon) (ressource UVED, en français).
 
 ### Le chaos hamiltonien
 
 Sans dissipation, le chaos existe aussi, mais sous une autre forme, sans attracteur&nbsp;: tores brisés, résonances, théorème KAM.
 
+Pour en savoir plus&nbsp;: la page [Théorème KAM](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_KAM) (Wikipédia), et un [article de Quanta Magazine (2023)](https://www.quantamagazine.org/new-math-shows-when-solar-systems-become-unstable-20230516/) sur l'instabilité à long terme des systèmes planétaires, qui met en scène les idées d'Arnold et de la théorie KAM (en anglais).
+
 ### Au-delà des équations différentielles ordinaires 
 
 Retards, réseaux de systèmes couplés, équations aux dérivées partielles (turbulence)&nbsp;: les mêmes images (bifurcations, cycles, attracteurs) s'y retrouvent.
+
+Pour en savoir plus&nbsp;: la conférence TED de Steven Strogatz, [*The science of sync*](https://www.ted.com/talks/steven_strogatz_on_sync) (vidéo sous-titrée, sur les systèmes couplés qui se synchronisent)&nbsp;; sur la turbulence, l'article de Quanta Magazine [*The Trouble With Turbulence*](https://www.quantamagazine.org/the-trouble-with-turbulence-20190128/) et la vidéo [*What Is Turbulence?*](https://www.quantamagazine.org/videos/what-is-turbulence/) (en anglais), ou la page [Turbulence](https://fr.wikipedia.org/wiki/Turbulence) (Wikipédia).
 
 
 ## Sources 
