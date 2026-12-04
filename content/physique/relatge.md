@@ -28,26 +28,6 @@ weight = 4
 
 # Relativité générale
 
-Le plus impressionnant livre sur la relativité générale est sans conteste à mes yeux "**A Journey into Gravity
-and Spacetime**" du génial **John Archibald Wheeler**. Il réussit le tour de force d'expliquer la relativité générale quasiment sans mathématiques tout en n'esquivant rien de la profondeur conceptuelle de la théorie, au contraire.<br>
-Le livre démarre par un long poème dont les derniers vers dévoilent la notion au cœur de son explication, relation fondamentale de la topologie algébrique qui peut sembler de prime abord assez cryptique&nbsp;: **le bord d'un bord est vide**.
-> Help me to make this account<br>
-A radiant testimony<br>
-To the wonderful simplicity<br>
-Of the principle that the boundary of a boundary is zero,<br>
-Heart of Einstein's great 1915,<br>
-Battle-tested, and still standard <br>
-Geometric account of your action, oh Gravity.
-
-Wheeler est aussi l'un des 3 auteurs (les deux autres sont ses anciens thésards Kip Thorne et Charles Misner) de la bible de la relat, alias le "gros livre noir" ou MTW, bien sûr beaucoup plus touffu et mathématique que son "*voyage dans la gravité et l'espace-temps*", mais enrobé d'une narration, là aussi, assez singulière.
-
-![](/mtw.png?width=400px)
-
-
-Vidéo sur les ondes gravitationnelles et sur leur détection par le clignotement des pulsars.
-
-{{< youtube-plus id="qK5qKJeM41Y" ratio="16x9" width="800" shadow="true" rounded="true" >}}
-
 
 Je m'étais lancé, il y a longtemps, dans la rédaction de notes "améliorées" après visionnage [de ces vidéos de **Leonard Susskind**](https://www.youtube.com/playlist?list=PL6C8BDEEBA6BDC78D) sur la relativité générale.<br>
 Susskind est un immense physicien théoricien et les vidéos sont des captations de ses cours donnés dans le cadre du Stanford Continuing Studies Program (sorte de cours du soir pour enthousiastes).
@@ -65,6 +45,26 @@ Susskind est un immense physicien théoricien et les vidéos sont des captations
 - [**La partie 5**](http://cordier-phychi.toile-libre.org/phy/Accueil_files/3tests.pdf) se concentre sur les 3 tests historiques de la relativité générale.
 
 <br>
+
+Vidéo sur les ondes gravitationnelles et sur leur détection par le clignotement des pulsars.
+
+{{< youtube-plus id="qK5qKJeM41Y" ratio="16x9" width="800" shadow="true" rounded="true" >}}
+
+<br>
+
+un des livres les plus impressionnants à mes yeux sur la relativité générale  est le **A Journey into Gravity and Spacetime** du génial **John Archibald Wheeler**. Il réussit le tour de force d'expliquer la relativité générale quasiment sans mathématiques tout en n'esquivant rien de la profondeur conceptuelle de la théorie, au contraire.
+
+Wheeler est aussi l'un des 3 auteurs (les deux autres sont ses anciens thésards Kip Thorne et Charles Misner) de la bible de la relat, alias le "gros livre noir" ou MTW, bien sûr beaucoup plus touffu et mathématique que son "*voyage dans la gravité et l'espace-temps*", mais enrobé d'une narration, là aussi, assez singulière.
+
+![](/mtw.png?width=400px)
+
+Deux chouettes vidéos de FloatHeadPhysics qui utilisent le petit livre original *Relativity Visualized* de Lewis Epstein&nbsp;:
+
+<center>
+<div style="position:relative;width:300px;max-width:100%;">
+<img src="/lewis.png" style="border-radius:20px;">
+</div>
+</center>
 
 {{< youtube-plus id="05jFhuRs-w0" ratio="16x9" width="800" shadow="true" rounded="true" >}}
 
