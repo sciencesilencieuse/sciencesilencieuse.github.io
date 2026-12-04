@@ -213,7 +213,7 @@ Dans un embryon réel, les deux se combinent. Une asymétrie grossière (un grad
 
 L'instabilité de Turing est une bifurcation de l'état uniforme dans un système étendu dans l'espace. Le vocabulaire de la page <a href="../dynamique/">Systèmes dynamiques</a> (stabilité, valeurs propres, bifurcation) s'y applique tel quel.
 
-Pour en savoir plus&nbsp;: le billet [M is for Morphogenesis](https://www.maths.ox.ac.uk/outreach/oxford-mathematics-alphabet/m-morphogenesis) (Oxford Mathematics, en anglais)&nbsp;; la page [Turing pattern](https://en.wikipedia.org/wiki/Turing_pattern) (Wikipedia, en anglais)&nbsp;; et la page [Morphogenèse](https://fr.wikipedia.org/wiki/Morphogen%C3%A8se) (Wikipédia).
+Pour en savoir plus&nbsp;: le billet [M is for Morphogenesis](https://www.maths.ox.ac.uk/outreach/oxford-mathematics-alphabet/m-morphogenesis) (Oxford Mathematics, en anglais).
 
 ### La croissance 
 
@@ -225,7 +225,7 @@ Pour en savoir plus&nbsp;: l'article [How the zebra got its stripes, with Alan T
 
 Les mêmes équations, avec d'autres réactions, donnent des ondes chimiques et des spirales, comme dans la réaction de Belousov-Jabotinsky ou dans le cœur.
 
-Pour en savoir plus&nbsp;: l'article avec vidéo [Mesmerizing Patterns in Chemical Waves](https://physics.aps.org/articles/v12/148) (APS Physics, en anglais), qui compare les ondes chimiques de la réaction de Belousov-Zhabotinsky aux ondes électriques du cœur&nbsp;; la page [Belousov–Zhabotinsky reaction](https://en.wikipedia.org/wiki/Belousov%E2%80%93Zhabotinsky_reaction) (Wikipedia, en anglais)&nbsp;; et une [vidéo accélérée de la réaction](https://sites.ac-nancy-metz.fr/physique/SiteAcademiqueOld/ancien_site/video/video2.htm) (académie de Nancy-Metz, en français).
+Pour en savoir plus&nbsp;: l'article avec vidéo [Mesmerizing Patterns in Chemical Waves](https://physics.aps.org/articles/v12/148) (APS Physics, en anglais), qui compare les ondes chimiques de la réaction de Belousov-Zhabotinsky aux ondes électriques du cœur&nbsp;; et une [vidéo accélérée de la réaction](https://sites.ac-nancy-metz.fr/physique/SiteAcademiqueOld/ancien_site/video/video2.htm) (académie de Nancy-Metz, en français).
 
 
 
