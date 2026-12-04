@@ -177,7 +177,7 @@
     return [s[0] + dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), s[1] + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]), s[2] + dt / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2])];
   }
   function Lorenz(host) {
-    var eps = 1e-5, T = 45, dt = 0.01, a, b, t, trA, trB, dist, maxZ, fini = false;
+    var eps = 1e-5, T = 45, dt = 0.005, QUEUE = 6000, a, b, t, trA, trB, dist, maxZ, fini = false, fond = null, fondW = 0, fondH = 0, nstep = 0;
     var top = el('div'); host.appendChild(top);
     var A = D.scene(top, 0.62, ['x', 'z'], [-24, 24, 0, 52], 700);
     var bas = el('div', 'dyn-duo'); host.appendChild(bas);
@@ -185,24 +185,43 @@
     var C = D.scene(gC, 0.8, ['t', 'log₁₀ d'], [0, T, -9.5, 2]), E = D.scene(gD, 0.8, ['zₙ', 'zₙ₊₁'], [28, 50, 28, 50]);
     var self = { surveille: host, visible: true, anime: true };
     function init() {
-      a = [1.0, 1.0, 20.0]; for (var n = 0; n < 4000; n++) a = rkL(a, dt);   // on part de l'attracteur
-      b = [a[0] + eps, a[1], a[2]]; t = 0; trA = [[a[0], a[2]]]; trB = [[b[0], b[2]]]; dist = [[0, Math.log10(eps)]]; maxZ = []; fini = false; self.anime = true; D.lancer();
+      a = [1.0, 1.0, 20.0]; for (var n = 0; n < 8000; n++) a = rkL(a, dt);   // on part de l'attracteur
+      b = [a[0] + eps, a[1], a[2]]; t = 0; nstep = 0; trA = [a[0], a[2]]; trB = [b[0], b[2]]; dist = [[0, Math.log10(eps)]]; maxZ = []; fini = false; self.anime = true; D.lancer();
       self.zp = a[2]; self.zpp = null;
+    }
+    // l'attracteur complet, en filigrane : calculé une fois par taille d'écran, à la résolution réelle
+    function construireFond() {
+      var d = Math.min(3, Math.max(2, window.devicePixelRatio || 1)), c = document.createElement('canvas');
+      c.width = Math.round(A.W * d); c.height = Math.round(A.H * d);
+      var g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+      var s = [1.0, 1.0, 20.0], n;
+      for (n = 0; n < 4000; n++) s = rkL(s, 0.005);
+      g.strokeStyle = 'rgba(100,116,139,.22)'; g.lineWidth = 0.8; g.lineJoin = 'round'; g.beginPath(); g.moveTo(A.px(s[0]), A.py(s[2]));
+      for (n = 0; n < 90000; n++) { s = rkL(s, 0.005); g.lineTo(A.px(s[0]), A.py(s[2])); }
+      g.stroke();
+      fond = c; fondW = A.W; fondH = A.H;
+    }
+    function trace(g, tr, col) {
+      var N = tr.length / 2, m = Math.min(N, QUEUE), i0 = N - m, bandes = 30, per = Math.ceil(m / bandes), k, i;
+      g.strokeStyle = col; g.lineWidth = 1.9; g.lineJoin = 'round'; g.lineCap = 'round';
+      for (k = 0; k < bandes; k++) {
+        var s0 = i0 + k * per, s1 = Math.min(N - 1, s0 + per);
+        if (s0 >= s1) break;
+        g.globalAlpha = 0.12 + 0.88 * Math.pow((k + 1) / bandes, 1.4);
+        g.beginPath(); g.moveTo(A.px(tr[2 * s0]), A.py(tr[2 * s0 + 1]));
+        for (i = s0 + 1; i <= s1; i++) g.lineTo(A.px(tr[2 * i]), A.py(tr[2 * i + 1]));
+        g.stroke();
+      }
+      g.globalAlpha = 1;
     }
     function dessiner() {
       var g = A.ctx, i, W = A.W, H = A.H;
+      if (!fond || fondW !== W || fondH !== H) construireFond();
       g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-      function trace(tr, col, n) {
-        var m = Math.min(tr.length, n);
-        for (i = tr.length - m; i < tr.length - 1; i++) {
-          g.strokeStyle = col; g.globalAlpha = 0.15 + 0.85 * (i - (tr.length - m)) / m; g.lineWidth = 1.6;
-          g.beginPath(); g.moveTo(A.px(tr[i][0]), A.py(tr[i][1])); g.lineTo(A.px(tr[i + 1][0]), A.py(tr[i + 1][1])); g.stroke();
-        }
-        g.globalAlpha = 1;
-      }
-      trace(trA, '#0B4F7C', 900); trace(trB, '#970E53', 900);
-      g.fillStyle = '#0B4F7C'; g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.beginPath(); g.arc(A.px(a[0]), A.py(a[2]), 5, 0, TAU); g.fill(); g.stroke();
-      g.fillStyle = '#970E53'; g.beginPath(); g.arc(A.px(b[0]), A.py(b[2]), 5, 0, TAU); g.fill(); g.stroke();
+      g.drawImage(fond, 0, 0, W, H);
+      trace(g, trA, '#0B4F7C'); trace(g, trB, '#970E53');
+      g.fillStyle = '#0B4F7C'; g.strokeStyle = '#fff'; g.lineWidth = 1.8; g.beginPath(); g.arc(A.px(a[0]), A.py(a[2]), 5.5, 0, TAU); g.fill(); g.stroke();
+      g.fillStyle = '#970E53'; g.beginPath(); g.arc(A.px(b[0]), A.py(b[2]), 3.8, 0, TAU); g.fill(); g.stroke();
       // distance
       g = C.ctx; g.fillStyle = '#fff'; g.fillRect(0, 0, C.W, C.H);
       g.strokeStyle = '#E2E8F0'; g.lineWidth = 1; for (i = -8; i <= 2; i += 2) { g.beginPath(); g.moveTo(0, C.py(i)); g.lineTo(C.W, C.py(i)); g.stroke(); }
@@ -215,11 +234,12 @@
     }
     self.pas = function () {
       if (fini) { self.anime = false; return; }
-      for (var s = 0; s < 6; s++) {
+      for (var s = 0; s < 12; s++) {
         a = rkL(a, dt); b = rkL(b, dt); t += dt;
         if (self.zpp !== null && self.zp > self.zpp && self.zp > a[2]) maxZ.push(self.zp);
         self.zpp = self.zp; self.zp = a[2];
-        if (Math.round(t / dt) % 5 === 0) { trA.push([a[0], a[2]]); trB.push([b[0], b[2]]); var d = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); dist.push([t, Math.log10(Math.max(d, 1e-12))]); }
+        nstep++; trA.push(a[0], a[2]); trB.push(b[0], b[2]);
+        if (nstep % 10 === 0) { var d = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); dist.push([t, Math.log10(Math.max(d, 1e-12))]); }
       }
       if (t >= T) { fini = true; }
       dessiner();
