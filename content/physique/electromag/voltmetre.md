@@ -34,9 +34,9 @@ Reconstruisons le problème à partir de zéro, en suivant un article de Robert 
 
 ## Ce que dit la loi des mailles, et ce qu'elle suppose
 
-La **tension** entre deux points $A$ et $B$ est le travail qu'il faut fournir, par unité de charge, pour amener une petite charge de $A$ à $B$ le long d'un chemin $C$&nbsp;:
+La **tension** entre deux points $A$ et $B$ est le travail qu'il faut fournir, par unité de charge, pour amener une petite charge de $A$ à $B$ le long d'un chemin $\mathcal{C}$&nbsp;:
 
-$$U\_C = \int\_{A,\\,C}^{B} \vec E\cdot\mathrm d\vec\ell.$$
+$$U\_\mathcal{C} = \int\_{A,\\,\mathcal{C}}^{B} \vec E\cdot\mathrm d\vec\ell.$$
 
 Dans un circuit en régime permanent, le champ électrique dérive d'un potentiel, $\vec E = -\overrightarrow{\mathrm{grad}}\\,V$. Le travail ne dépend alors pas du chemin, et la tension est la différence de potentiel $V\_A - V\_B$. Parcourir une maille, c'est revenir au point de départ&nbsp;: la somme des tensions rencontrées est nulle. C'est la **loi des mailles**,
 
@@ -46,7 +46,7 @@ Elle repose donc sur une hypothèse, que l'on oublie vite parce qu'elle est pres
 
 $$\oint\_\Gamma \vec E\cdot\mathrm d\vec\ell = e\_\Gamma = -\frac{\mathrm d\Phi\_\Gamma}{\mathrm dt}.$$
 
-La circulation $e\_\Gamma$ est la **force électromotrice** (f.é.m.) induite dans la boucle. Elle n'est plus nulle dès que le flux à travers $\Gamma$ varie. La « tension entre $A$ et $B$ » n'est alors plus une propriété des deux points, mais du **chemin** choisi pour aller de l'un à l'autre. Le reste de la page en tire les conséquences.
+La circulation $e\_\Gamma$ est la **force électromotrice** (f.é.m.) induite dans la boucle. Elle n'est plus nulle dès que le flux à travers $\Gamma$ varie. La « tension entre $A$ et $B$ » n'est alors plus une propriété des deux points, mais du **chemin** choisi pour aller de l'un à l'autre.
 
 ## Le montage
 
