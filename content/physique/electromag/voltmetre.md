@@ -28,9 +28,9 @@ csscommun = ["maths.css", "dyn.css"]
 
 # Loi des mailles, induction et voltmètres
 
-Deux voltmètres, branchés aux deux mêmes points d'un circuit, affichent des valeurs différentes, et même de signes opposés. Ce n'est pas un défaut des appareils&nbsp;: dans certains montages où un flux magnétique varie, c'est ce que prévoit la physique. Le montage a été montré par Walter Lewin dans son cours d'électromagnétisme du MIT (leçon 16 du cours 8.02). Il a opposé Lewin à Mehdi Sadaghdar, de la chaîne ElectroBoom, en 2018&nbsp;: la loi des mailles est-elle fausse&nbsp;?
+Deux voltmètres, branchés aux deux mêmes points d'un circuit, affichent des valeurs différentes, et même de signes opposés. Ce n'est pas un défaut des appareils&nbsp;: dans certains montages où un flux magnétique varie, c'est ce que prévoit la physique. Cela met-il en défaut la loi des mailles&nbsp;?
 
-Cette page reconstruit le problème à partir de zéro, en suivant un article de Robert Romer (*American Journal of Physics*, 1982) qui en donne la solution complète, puis revient sur la querelle. Elle tient en une question&nbsp;: **que mesure exactement un voltmètre**, quand le champ électrique n'est plus celui d'une simple différence de potentiel&nbsp;?
+Reconstruisons le problème à partir de zéro, en suivant un article de Robert Romer (*American Journal of Physics*, 1982) qui en donne la solution complète. Elle tient en une question&nbsp;: **que mesure exactement un voltmètre**, quand le champ électrique n'est plus celui d'une simple différence de potentiel&nbsp;?
 
 ## Ce que dit la loi des mailles, et ce qu'elle suppose
 
