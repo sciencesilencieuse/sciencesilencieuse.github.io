@@ -172,11 +172,32 @@ Les deux interlocuteurs ont raison, et sur des énoncés différents. La physici
 
 ## Pour aller plus loin
 
+### Un argument de symétrie
+
+McGuyer (2012) retrouve le signe et la parité des lectures sans calcul d'intégrale, dans le cas où les deux résistances sont égales ($R\_1 = R\_2$). Le dispositif {solénoïde, anneau de deux résistances égales} est invariant par rotation autour de l'axe du solénoïde. Deux transformations laissent donc la physique inchangée.
+
 <ul>
-<li><b>L'inductance.</b> La tension aux bornes d'une bobine, $-L\,\mathrm di/\mathrm dt$, est un cas particulier du même problème&nbsp;: l'intérieur de la bobine est une région où le champ varie. Romer y revient dans la dernière section de son article.</li>
-<li><b>Le même problème, autrement.</b> McGuyer (2012) donne un argument de symétrie très court pour les lectures des voltmètres&nbsp;; Nicholson (2005) traite la question de la lecture d'un voltmètre dans un cadre plus général.</li>
-<li><b>L'énergie.</b> Wood et coll. (2004) relient la loi de Faraday, la loi de Lenz et la conservation de l'énergie.</li>
+<li><b>Rotation de 180° autour de l'axe du solénoïde.</b> Elle échange les deux voltmètres, et comme elle échange aussi $A$ et $B$, elle inverse leurs polarités&nbsp;: l'ancien $V_1$ se retrouve à droite, borne rouge en $B$. Le dispositif étant le même qu'avant, un voltmètre placé à droite avec la borne rouge en $B$ lit $V_1$. Branché comme $V_2$, c'est-à-dire borne rouge en $A$, il lit l'opposé&nbsp;: $V_2 = -V_1$.</li>
+<li><b>Réflexion par rapport à la droite $AB$.</b> Elle échange les deux voltmètres sans toucher à leurs polarités, mais elle inverse le sens du courant dans le solénoïde, donc le signe de $\alpha$. Les lectures étant proportionnelles à $\alpha$, $V_1(-\alpha) = V_2(\alpha)$, soit $-V_1(\alpha) = V_2(\alpha)$&nbsp;: même conclusion.</li>
 </ul>
+
+La symétrie donne $V\_1 = -V\_2$&nbsp;; la circulation de $\vec E$, $V\_1 - V\_2 = \alpha$, fournit le reste&nbsp;: $V\_1 = \alpha/2$ et $V\_2 = -\alpha/2$, ce que donnent les formules de la section «&nbsp;Le calcul&nbsp;» pour $R\_1 = R\_2$. Lorsque $R\_1 \neq R\_2$, la symétrie est brisée et il faut le calcul complet.
+
+Le même raisonnement explique le contraste avec un circuit où une pile remplace le solénoïde (pile branchée entre $A$ et $B$, sans flux variable). La réflexion par rapport à $AB$ échange alors les voltmètres sans inverser aucun courant&nbsp;: les deux lectures sont égales. C'est la situation où la loi des mailles, au sens usuel, s'applique.
+
+### L'inductance
+
+La tension aux bornes d'une bobine, $V = L\,\mathrm dI/\mathrm dt$ au signe près, est un cas particulier du même problème. Le cœur d'une bobine est une région où $\partial \vec B/\partial t \neq 0$, donc où $\mathrm{rot}\,\vec E \neq 0$&nbsp;: on ne peut pas y définir un potentiel scalaire à une seule valeur. Romer le signale dans la dernière section de son article, en s'interrogeant sur ce que signifie alors « tension ».
+
+Le calcul est analogue à celui du montage de Romer. Dans une bobine idéale, le fil n'a pas de résistance, donc le champ électrique total y est nul&nbsp;: la partie électrostatique compense la partie induite tout le long de l'enroulement. Fermons la boucle par un chemin extérieur, qui est celui du voltmètre. La circulation de $\vec E$ sur cette boucle est $-\mathrm d\Phi/\mathrm dt = -L\,\mathrm dI/\mathrm dt$, et la contribution de l'enroulement est nulle. La lecture vaut donc $\pm L\,\mathrm dI/\mathrm dt$ selon l'orientation, et, comme dans le montage de Romer, elle ne dépend pas du chemin extérieur tant que celui-ci ne traverse pas le cœur de la bobine. Un fil qui s'enroule autour de la bobine avant de rejoindre le voltmètre ajoute à la lecture $\mathrm d\Phi/\mathrm dt$ par tour, comme les boutons « tours du fil rouge » de la figure.
+
+### L'énergie
+
+L'énergie permet de recouper le signe du courant et la valeur $V\_1 - V\_2 = \alpha$. Dans le montage, la puissance dissipée par effet Joule est $I^2(R\_1 + R\_2)$. Avec $I = \alpha/(R\_1 + R\_2)$, elle vaut $\alpha I = (V\_1 - V\_2)\,I$&nbsp;: c'est la puissance de la f.é.m. induite $e = \alpha$ dans la boucle. Les voltmètres, supposés idéaux, ne tirent aucun courant et ne dissipent rien, de sorte que leurs lectures différentes ne coûtent aucune énergie.
+
+Cette puissance vient du circuit qui alimente le solénoïde. D'après la loi de Lenz, le courant induit circule dans le sens trigonométrique, de façon à créer un champ opposé à la croissance de $\vec B$&nbsp;; le générateur doit fournir un travail supplémentaire contre ce champ. Si le courant circulait dans l'autre sens, la boucle renforcerait la croissance du champ qui l'a créé, et l'énergie ne serait pas conservée. Wood et coll. (2004) développent le lien entre loi de Faraday, loi de Lenz et conservation de l'énergie.
+
+Sur la lecture d'un voltmètre en présence d'induction, voir aussi Nicholson (2005), et Peters (1984) sur le rôle des f.é.m. induites dans des circuits simples.
 
 > Romer, R. H. «&nbsp;What do “voltmeters” measure?: Faraday's law in a multiply connected region&nbsp;», *American Journal of Physics* 50 (12), 1089-1093 (1982). [🌐](https://doi.org/10.1119/1.12923)<br>
  Nicholson, H. W. «&nbsp;What does the voltmeter read?&nbsp;», *American Journal of Physics* 73 (12), 1194-1196 (2005). [🌐](https://doi.org/10.1119/1.1997171)<br>
