@@ -2,214 +2,59 @@
 title = "Électromagnétisme"
 date = 2021-03-06T14:20:50+01:00
 weight = 2
+chapter = true
 +++
 
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-  #preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-</style>
+<h1 style="overflow-x: auto; font-size: clamp(1.6rem, 4vw, 2.7rem);">Électromagnétisme</h1>
 
-<h1 style="overflow-x:auto;">Électromagnétisme</h1>
+<p style="text-align:left;">
+Quelques questions d'électromagnétisme où l'intuition courante est mise à l'épreuve&nbsp;: le rayonnement d'une charge qui accélère, l'ordre de grandeur du champ qui fait claquer un arc, la déviation d'un filet d'eau, le lieu où se loge l'énergie magnétique, et ce que la loi des mailles devient quand le flux varie.
+</p>
 
-## Rayonnement
+<div class="math-container">
 
-> Source&nbsp;: Magnetism, Radiation, and Relativity
-Supplementary notes for a calculus-based introductory physics course
-Daniel V. Schroeder [🌐](https://physics.weber.edu/schroeder/mrr/MRRnotes.pdf)
+<div class="math-grid">
 
-Formule de Larmor et diffusion Rayleigh sans douleur jusqu'au bleu du ciel et au rougeoiement du soleil couchant. 
-
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube jqwOif-TwrM>}}
+<div class="math-card c-bleu">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><circle cx="11" cy="24" r="5" style="fill:var(--acc)"/><path d="M19.0 15.1A12 12 0 0 1 19.0 32.9" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M24.4 9.1A20 20 0 0 1 24.4 38.9" style="fill:none;stroke:#9AA3AE;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M29.7 3.2A28 28 0 0 1 29.7 44.8" style="fill:none;stroke:#C9CFD7;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./rayonnement/">Rayonnement</a></h3>
+</div>
+<div class="carte-texte">Pourquoi une charge qui accélère rayonne, du champ de Coulomb déformé à la formule de Larmor et au bleu du ciel. Une vidéo, trois animations et le fil du raisonnement.</div>
 </div>
 
-<br>
+<div class="math-card c-rouge">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><rect x="3" y="15" width="7" height="18" rx="1.5" style="fill:#C9CFD7"/><rect x="38" y="15" width="7" height="18" rx="1.5" style="fill:#C9CFD7"/><path d="M10 24L18 17L24 30L31 19L38 24" style="fill:none;stroke:var(--acc2);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M10 24L18 17L24 30L31 19L38 24" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./arcs/">Arcs électriques</a></h3>
+</div>
+<div class="carte-texte">Où on essaye de retrouver l'ordre de grandeur de la valeur du champ électrique qui rend l'air conducteur.</div>
+</div>
 
-Trois animations montrant le champ rayonné (densité et lignes) pour diverses accélérations (rebond, arrêt brutal, oscillation).
+<div class="math-card c-canard">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><circle cx="38" cy="14" r="7.5" style="fill:#C9CFD7;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M12 4C12 20 18 31 30 43" style="fill:none;stroke:var(--acc);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="31.5" cy="43.5" r="1.8" style="fill:var(--acc)"/><circle cx="26" cy="46" r="1.2" style="fill:var(--acc2)"/></svg></span>
+<h3><a href="./filetdeau/">Déviation du filet d'eau</a></h3>
+</div>
+<div class="carte-texte">Retour sur un classique des salles de classe&nbsp;: la déviation d'un filet d'eau par une règle ou un ballon frottés. L'expérience est souvent annoncée comme démontrant le caractère polaire de l'eau, alors que la polarité des molécules n'y est pas pour grand-chose.</div>
+</div>
 
-<video width="640" controls poster="/posterem1.png" style="display:block;max-width:100%;position:relative;margin-left:auto;margin-right: auto; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-  <source src="/allerretour.mp4" type="video/mp4">
-</video>
+<div class="math-card c-orange">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M38 19.5V9H11V39H38V28.5" style="fill:none;stroke:#C9CFD7;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-linecap:butt"/><path d="M4.5 15 H17.5" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M4.5 21 H17.5" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M4.5 27 H17.5" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M4.5 33 H17.5" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><rect x="34" y="21" width="9" height="6" rx="1.4" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./faroux/">L'expérience de Faroux</a></h3>
+</div>
+<div class="carte-texte">Un petit-beurre dans l'entrefer d'un électroaimant fait monter la masse bien plus haut&nbsp;: l'énergie magnétique ne se loge pas dans le fer mais dans l'air de l'entrefer.</div>
+</div>
 
-<br>
+<div class="math-card c-magenta">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M10 13H38V35H10Z" style="fill:none;stroke:#9AA3AE;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24" cy="24" r="6.5" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M21.5 21.5L26.5 26.5M26.5 21.5L21.5 26.5" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="9" cy="24" r="5" style="fill:#fff;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="39" cy="24" r="5" style="fill:#fff;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./voltmetre/">Loi des mailles et induction</a></h3>
+</div>
+<div class="carte-texte">Deux voltmètres branchés aux mêmes points d'un circuit, dans un champ magnétique variable, lisent des valeurs différentes. Ce que la loi des mailles suppose, et ce que mesure vraiment un voltmètre.</div>
+</div>
 
-<video width="640" poster="/posterem2.png" controls style="display:block;max-width:100%;position:relative;margin-left:auto;margin-right: auto; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-  <source src="/gostop.mp4" type="video/mp4">
-</video>
+</div>
 
-<br>
-
-<video width="640" controls loop poster="/posterem3.png" style="display:block;max-width:100%;position:relative;margin-left:auto;margin-right: auto; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-  <source src="/oscill2.mp4" type="video/mp4">
-</video>
-
-<br>
-
-{{< rawhtml >}}
-<details>
-<summary><a>▶︎&nbsp;Code Python pour cette dernière vidéo</a></summary>
-<pre><code class="language-python">import numpy as np
-import matplotlib.pyplot as plt
-from scipy.optimize import fsolve
-import os
-
-x0 = 0.2
-
-def beta_function(t):
-    return np.array([0.,-x0*c*np.sin(np.pi*t),0]) 
-def beta_dot_function(t):
-    return np.array([0,-x0*c*np.pi*np.cos(np.pi*t),0])
-
-c = 1
-
-def r_0(t):
-    return np.array([float(0.),float(x0*c/np.pi*np.cos(np.pi*t)),0]) 
-
-def determinetprime(r,r_0,t):
-    """
-    r_0(t_prime) est la fonction donnant la position au cours du temps
-    r est le point où on cherche la valeur du champ
-    """
-    def func(t_prime):
-        return t - t_prime - np.linalg.norm(r - r_0(t_prime)) / c
-    t_prime_initial_guess = t - 1
-    t_prime_solution = fsolve(func, t_prime_initial_guess)
-    return t_prime_solution[0]
-
-def champ_vectorized(x_grid, y_grid, r_0_func, beta_function, beta_dot_function, t):
-    q = 1
-    E_field = np.zeros(x_grid.shape + (3,))  # Initialisation d'un tableau 3D pour le champ électrique
-    for i in range(x_grid.shape[0]):
-        for j in range(x_grid.shape[1]):
-            r = np.array([x_grid[i, j], y_grid[i, j], 0])
-            tprime = determinetprime(r, r_0_func, t)
-            beta = beta_function(tprime)
-            beta_dot = beta_dot_function(tprime)
-            r0 = r_0_func(tprime)
-            R = r - r0
-            R_norm = np.linalg.norm(R)
-            R_hat = R / R_norm
-            gamma = 1 / np.sqrt(1 - np.dot(beta, beta))
-            term1_numerator = R_hat - beta
-            term1_denominator = gamma**2 * R_norm**2 * (1 - np.dot(R_hat, beta))**3
-            term1 = term1_numerator / term1_denominator
-            term2_numerator = np.cross(R_hat, np.cross(R_hat - beta, beta_dot))
-            term2_denominator = c * R_norm * (1 - np.dot(R_hat, beta))**3
-            term2 = term2_numerator / term2_denominator
-            E = q * (term1 + term2)
-            E_field[i, j, :] = E
-    return E_field
-
-def calculate_field_line_point(r0, beta, n_hat, t, t_prime):
-    gamma = 1 / np.sqrt(1 - np.dot(beta, beta))  # Facteur de Lorentz
-    if np.linalg.norm(beta) != 0:
-        beta_hat = beta/np.linalg.norm(beta)
-    else:
-        beta_hat = np.array([0.0,0.0,0.0])
-    term_inside_brackets = beta + ((1/gamma - 1) * np.dot(n_hat, beta_hat) * beta_hat + n_hat) / (gamma * (1 + np.dot(n_hat, beta)))
-    return r0 + c * (t - t_prime) * term_inside_brackets
-
-# Fonction pour tracer les lignes de champ à partir d'une position donnée à l'instant t
-def plot_field_lines(r0_func, beta_func, t, num_lines=24, num_points=500, step=0.05):
-    for i in range(num_lines):
-        n_hat = np.array([np.cos(i/num_lines*2*np.pi),np.sin(i/num_lines*2*np.pi),0])
-        line_points = []
-        t_prime = t  # Initialisation de t' à la valeur de t pour le début de la ligne de champ
-        for _ in range(num_points):
-            r0 = r0_func(t_prime)
-            beta = beta_func(t_prime)
-            point = calculate_field_line_point(r0, beta, n_hat, t, t_prime)
-            line_points.append(point)
-            t_prime -= step  # Décrémentation de t' pour suivre la ligne de champ vers le passé
-
-        line_points = np.array(line_points)
-        plt.plot(line_points[:, 0], line_points[:, 1], 'r-')  # Trace la ligne en rouge
-
-# Set up grid for field calculation
-x_range = np.linspace(-12, 12, 1200)
-y_range = np.linspace(-6, 6, 600)
-x_grid, y_grid = np.meshgrid(x_range, y_range)
-
-# Créer le répertoire pour les images si nécessaire
-output_dir = "animation"
-if not os.path.exists(output_dir):
-    os.makedirs(output_dir)
-
-# Définir la plage de temps et le nombre d'images
-time_values = np.linspace(0, 2, num=51)  # 401 images pour t de 0 à 4
-for i, t in enumerate(time_values):
-    plt.figure(figsize=(15, 10), dpi=150)
-    plot_field_lines(r_0, beta_function, t)
-    
-    E_field_grid = champ_vectorized(x_grid, y_grid, r_0, beta_function, beta_dot_function, t)
-    E_field_magnitude = np.linalg.norm(E_field_grid, axis=2)
-    
-    plt.imshow(np.log10(E_field_magnitude), extent=(x_range.min(), x_range.max(), y_range.min(), y_range.max()), cmap='Spectral_r', aspect='equal')
-    plt.axis('off')
-    
-    # Construire le nom de fichier avec un remplissage de zéros
-    filename = f"image{str(i).zfill(4)}.png"
-    filepath = os.path.join(output_dir, filename)
-    
-    # Sauvegarder l'image
-    plt.savefig(filepath, bbox_inches='tight', pad_inches=0, transparent=True)
-    
-    # Fermer la figure pour libérer de la mémoire
-    plt.close()
-</code></pre>
-
-Ce code a été obtenu à partir de <a href="https://www.semanticscholar.org/reader/a191a033a804675960f62d8554ab8475b2d35501">cet article</a> et de <a href="https://physics.stackexchange.com/questions/296904/electric-field-associated-with-moving-charge">cette page de forum</a>.
-
-</details>
-{{< /rawhtml >}}
-
-<br>
-
-## [Arcs électriques](./arcs)
-
-Où on essaye de retrouver l'ordre de grandeur de la valeur du champ électrique qui rend l'air conducteur.
-
-
-## [Déviation du filet d'eau](./filetdeau)
-
-Retour sur un classique des salles de classes&nbsp;: la déviation d'un filet d'eau par l'approche d'une règle ou d'un ballon de baudruche frottés sur un pull en laine. L'expérience est souvent annoncé comme démontrant le caractère polaire de l'eau bien que la polarité des molécules n'y soit pas pour grand-chose.
-
-
-## [L'expérience de Faroux](./faroux)
-
-Une bobine sur un noyau de fer restitue son énergie à un moteur qui soulève une masse. On glisse un petit-beurre dans l'entrefer, et la masse monte bien plus haut&nbsp;! Où l'on découvre que l'énergie magnétique ne se loge pas dans le fer mais dans l'air de l'entrefer.
-
+</div>

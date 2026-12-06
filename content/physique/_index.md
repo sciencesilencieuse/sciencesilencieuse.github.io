@@ -39,7 +39,7 @@ chapter = true
 <div class="carte-texte">Le rayonnement d'une charge accélérée, des arcs électriques, un filet d'eau dévié, l'expérience de Faroux et la loi des mailles en présence d'induction.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./electromag/#rayonnement" class="math-btn">Rayonnement</a>
+  <a href="./electromag/rayonnement/" class="math-btn">Rayonnement</a>
   <a href="./electromag/arcs/" class="math-btn">Arcs électriques</a>
   <a href="./electromag/filetdeau/" class="math-btn">Filet d'eau</a>
   <a href="./electromag/faroux/" class="math-btn">Expérience de Faroux</a>
