@@ -28,6 +28,8 @@ Série de vidéos sur la relativité restreinte avec un angle plutôt géométri
 
 {{< youtube-plus id="Re5ntKoVDjU" ratio="16x9" width="800" shadow="true" rounded="true" >}}
 
+<br>
+
 ### Diagrammes d'espace-« temps propre »
 
 **FloatHeadPhysics** communique bien dans la vidéo suivante la joie de la découverte d'un modèle explicatif simple. Ici, elle vient de ce merveilleux petit livre illustré&nbsp;: [*Relativity visualized* de Lewis Carroll Epstein](https://archive.org/details/L.EpsteinRelativityVisualizedelemTxt1994Insight/mode/2up?view=theater).
@@ -47,13 +49,20 @@ Résultat, la notion d'événement perd son sens&nbsp;: dans un diagramme de Min
 
 </div>
 
+<br>
+
 ## Masse du photon
 
 {{< youtube-plus id="wiBsfvW5AWY" ratio="16x9" width="800" shadow="true" rounded="true" >}}
 
+
+<br>
+
 ## Paradoxe des jumeaux
 
 {{< youtube-plus id="wmuh2K08jwY" ratio="16x9" width="800" shadow="true" rounded="true" >}}
+
+<br>
 
 ### Un demi-tour progressif d'Alice
 
@@ -80,6 +89,8 @@ Pendant le demi-tour, la droite de simultanéité d'Alice pivote, et l'âge de B
 $$\frac{d t_{\text{Bob}}}{dt}=1-v^2-x\\,\frac{dv}{dt}.$$
 
 Pendant le demi-tour, $dv/dt<0$&nbsp;: le terme $-x\\,dv/dt$ est positif, et d'autant plus grand que Alice est loin de Bob et que le demi-tour est bref. Avec le bouton «&nbsp;Demi-tour brutal&nbsp;», cette avance devient un saut, de $2v_0\\,x_{\max}$ où $x_{\max}$ est la distance au moment du demi-tour. Bob n'a pourtant rien vécu de particulier à ce moment-là&nbsp;: c'est la définition du «&nbsp;maintenant&nbsp;» d'Alice qui a pivoté.
+
+<br>
 
 ## Champ magnétique
 
