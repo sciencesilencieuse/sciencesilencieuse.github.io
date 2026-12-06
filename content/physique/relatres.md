@@ -71,7 +71,7 @@ Dans la version la plus simple, Alice fait demi-tour instantanément&nbsp;: sa v
 <div class="dyn-fig">
 <div class="fig-titre">Les âges des jumeaux pendant le demi-tour d'Alice</div>
 <div class="jm-fig"></div>
-<p class="dyn-cap">À gauche, le diagramme d'espace-temps (le temps monte, l'espace est à l'horizontale)&nbsp;: la ligne d'univers de Bob est verticale, celle d'Alice part, fait demi-tour et revient. Les points roses sont les anniversaires de Bob (un par unité de temps), les points bleus ceux d'Alice (un par unité de temps propre). Faites glisser verticalement dans le diagramme, ou utilisez le curseur, pour changer le temps de Bob. À droite, l'âge d'Alice selon Bob (haut) et l'âge de Bob selon Alice (bas)&nbsp;; la diagonale en pointillés correspond à deux âges égaux.</p>
+<p class="dyn-cap">À gauche, le diagramme d'espace-temps (le temps monte, l'espace est à l'horizontale)&nbsp;; à droite, l'âge d'Alice selon Bob (haut) et l'âge de Bob selon Alice (bas), la diagonale en pointillés marquant l'égalité des âges. Faites glisser verticalement dans le diagramme ou horizontalement dans un graphe, ou utilisez le premier curseur, pour changer le temps de Bob. Les nombres en ambre sont l'âge de l'émetteur au départ de chaque signal. L'échelle du diagramme s'adapte à l'amplitude du voyage d'Alice.</p>
 </div>
 
 ### Lecture de la simulation

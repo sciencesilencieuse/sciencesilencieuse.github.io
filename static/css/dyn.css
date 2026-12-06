@@ -159,34 +159,177 @@
     text-align: center;
 }
 
-/* Paradoxe des jumeaux (jumeaux.js) */
+/* Paradoxe des jumeaux (jumeaux.js) : tous les cadres ont une taille fixe */
 .jm-grid
 {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6em 1.2em;
+    gap: 0.9em 1.2em;
     justify-content: center;
     align-items: flex-start;
 }
 .jm-gauche
 {
-    flex: 0 1 15rem;
+    flex: 0 0 14rem;
+    width: 14rem;
+    max-width: 100%;
     min-width: 0;
-    width: 100%;
-    max-width: 15rem;
 }
 .jm-droite
 {
-    flex: 1 1 15rem;
-    min-width: 0;
+    flex: 1 1 18rem;
     max-width: 22rem;
+    min-width: 0;
 }
-.jm-titre
+.jm-fig
 {
-    margin: 0.2em 0 0.3em;
-    text-align: center;
+    container-type: inline-size;
+}
+@container (max-width: 33rem)
+{
+    .jm-gauche
+    {
+        flex: 1 1 100%;
+        width: 100%;
+        max-width: 22rem;
+    }
+    .jm-droite
+    {
+        flex: 1 1 100%;
+    }
 }
 .jm-graphe + .jm-graphe
 {
     margin-top: 0.6em;
+}
+.jm-titre
+{
+    margin: 0 0 0.3em;
+    height: 1.5em;
+    line-height: 1.5em;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.jm-fig .dyn-stage canvas
+{
+    box-sizing: border-box;
+}
+.jm-leg
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2em 1.1em;
+    margin: 0.8em 0 0.6em;
+    font-size: 0.86em;
+    color: #475569;
+}
+.jm-leg > span
+{
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+.jm-pt
+{
+    display: inline-block;
+    box-sizing: border-box;
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: 50%;
+    margin-right: 0.4em;
+}
+.jm-tr
+{
+    display: inline-block;
+    width: 1.5em;
+    height: 0;
+    border-top: 2px dashed;
+    margin-right: 0.4em;
+}
+.jm-tr.jm-plein
+{
+    border-top-style: solid;
+}
+.jm-lect
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5em 0.7em;
+    margin: 0.4em 0 0.7em;
+}
+.jm-carte
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 0.6em;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    background: #fff;
+    padding: 0.25em 0.8em;
+    line-height: 1.5;
+}
+.jm-k
+{
+    font-size: 0.88em;
+    color: #64748B;
+}
+.jm-v
+{
+    font-variant-numeric: tabular-nums;
+}
+.jm-curs
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.7em 1.6em;
+    margin: 0.6em 0 0.2em;
+}
+.jm-cur
+{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 0.7em;
+    min-width: 0;
+}
+.jm-nom
+{
+    grid-column: 1 / -1;
+    font-weight: bold;
+    color: #334155;
+}
+.jm-cur input[type="range"]
+{
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    margin: 0.3em 0 0;
+    accent-color: #004D80;
+}
+.jm-val
+{
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 4.4em;
+    margin-top: 0.3em;
+    text-align: center;
+    padding: 0 0.5em;
+    border-radius: 999px;
+    background: #EAF1F8;
+    color: #004D80;
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+}
+.jm-btns button.jm-large
+{
+    min-width: 8.2em;
+}
+.jm-btns button:last-child
+{
+    min-width: 8.2em;
 }
