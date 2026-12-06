@@ -5,6 +5,16 @@ weight = 2
 csscommun = ["maths.css", "dyn.css"]
 +++
 
+<style>
+.dessin
+{
+position:relative;
+margin:auto;
+max-width:100%;
+width:500px;
+}
+</style>
+
 # Arcs électriques
 
 Le champ disruptif d'un isolant, ou plutôt sa rigidité diélectrique, désigne la valeur de champ électrique maximale que le milieu peut supporter avant le déclenchement d’un arc électrique, ou claquage.
@@ -13,7 +23,7 @@ Pour l'air, la valeur fréquemment admise est de $\pu{36 kV/cm}$ dans l'air sec 
 
 Comment retrouver cet ordre de grandeur à partir de considérations physiques simples&nbsp;?
 
-<div class="schema"><img src="/eclairredon.png" alt="Un éclair dans un ciel peint"></div>
+<div class="dessin"><img src="/eclairredon.png" alt="Un éclair dans un ciel peint"></div>
 
 ## Une cascade d'ionisations
 
@@ -33,7 +43,7 @@ Faisons le point sur le libre parcours moyen dans un gaz de particules identique
 
 La **section efficace de collision** $\sigma$ vaut $\pi d^2$.
 
-<div class="schema"><img src="/seceff.png" alt="Section efficace de collision de deux molécules"><p class="schema-cap">Deux molécules de diamètre $d$ entrent en collision quand leurs centres passent à moins de $d$ l'un de l'autre&nbsp;: la section efficace est un disque de rayon $d$.</p></div>
+<div class="dessin"><img src="/seceff.png" alt="Section efficace de collision de deux molécules"><p class="schema-cap">Deux molécules de diamètre $d$ entrent en collision quand leurs centres passent à moins de $d$ l'un de l'autre&nbsp;: la section efficace est un disque de rayon $d$.</p></div>
 
 ### La vitesse relative
 
@@ -46,7 +56,7 @@ v_{rel}&=\sqrt{\vec{v}\_{rel}\cdot \vec{v}\_{rel}}\\\\
 \end{aligned}
 $$
 
-<div class="schema"><img src="/vreleclair.png" alt="Vitesse relative de deux molécules"><p class="schema-cap">La vitesse relative de deux molécules, $\vec v_\text{rel} = \vec v_2 - \vec v_1$.</p></div>
+<div class="dessin" style="width:400px !important;"><img src="/vreleclair.png" alt="Vitesse relative de deux molécules"><p class="schema-cap">La vitesse relative de deux molécules, $\vec v_\text{rel} = \vec v_2 - \vec v_1$.</p></div>
 
 Pour obtenir la vitesse relative moyenne, on va supposer que les vitesses des particules se répartissent aléatoirement selon une certaine distribution de probabilité.
 
@@ -64,7 +74,7 @@ On suppose en effet que les vitesses des particules 1 et 2 ne sont pas corrélé
 
 Le nombre de collisions d'une particule pendant un laps de temps $\Delta t$ peut être estimé comme le nombre moyen de fois que le centre de masse d'une particule se trouve dans le volume balayé par la section efficace $\sigma$ pendant $\Delta t$, c'est-à-dire sur une distance $\overline{v\_{rel}}\Delta t$.
 
-<div class="schema"><img src="/volcross.png" alt="Volume balayé par la section efficace pendant Δt"><p class="schema-cap">Pendant $\Delta t$, une particule balaie un cylindre de section $\sigma$ et de longueur $\overline{v_\text{rel}}\,\Delta t$&nbsp;: toute molécule dont le centre s'y trouve est percutée.</p></div>
+<div class="dessin"><img src="/volcross.png" alt="Volume balayé par la section efficace pendant Δt"><p class="schema-cap">Pendant $\Delta t$, une particule balaie un cylindre de section $\sigma$ et de longueur $\overline{v_\text{rel}}\,\Delta t$&nbsp;: toute molécule dont le centre s'y trouve est percutée.</p></div>
 
 Le volume en question vaut $V=\sigma \\,\overline{v\_{rel}}\\,\Delta t$.
 
