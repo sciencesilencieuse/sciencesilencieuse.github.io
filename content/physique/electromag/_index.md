@@ -8,7 +8,8 @@ chapter = true
 <h1 style="overflow-x: auto; font-size: clamp(1.6rem, 4vw, 2.7rem);">Électromagnétisme</h1>
 
 <p style="text-align:left;">
-Quelques questions d'électromagnétisme où l'intuition courante est mise à l'épreuve&nbsp;: le rayonnement d'une charge qui accélère, l'ordre de grandeur du champ qui fait claquer un arc, la déviation d'un filet d'eau, le lieu où se loge l'énergie magnétique, et ce que la loi des mailles devient quand le flux varie.
+Où l'on tente de retrouver l'explication de phénomènes à partir de raisonnements simples&nbsp;:  le rayonnement d'une charge qui accélère, l'ordre de grandeur du champ qui fait claquer un arc.<br>
+Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la déviation d'un filet d'eau, le lieu où se loge l'énergie magnétique, et ce que la loi des mailles devient quand le flux varie.
 </p>
 
 <div class="math-container">
