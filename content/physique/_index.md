@@ -40,6 +40,7 @@ chapter = true
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./electromag/rayonnement/" class="math-btn">Rayonnement</a>
+  <a href="./electromag/champmagnetique/" class="math-btn">Champ magnétique</a>
   <a href="./electromag/arcs/" class="math-btn">Arcs électriques</a>
   <a href="./electromag/filetdeau/" class="math-btn">Filet d'eau</a>
   <a href="./electromag/faroux/" class="math-btn">Expérience de Faroux</a>

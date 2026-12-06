@@ -8,7 +8,7 @@ chapter = true
 <h1 style="overflow-x: auto; font-size: clamp(1.6rem, 4vw, 2.7rem);">Électromagnétisme</h1>
 
 <p style="text-align:left;">
-Où l'on tente de retrouver l'explication de phénomènes à partir de raisonnements simples&nbsp;:  le rayonnement d'une charge qui accélère, l'ordre de grandeur du champ qui fait claquer un arc.<br>
+Où l'on tente de retrouver l'explication de phénomènes à partir de raisonnements simples&nbsp;:  le rayonnement d'une charge qui accélère, l'origine relativiste du champ magnétique, l'ordre de grandeur du champ qui fait claquer un arc.<br>
 Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la déviation d'un filet d'eau, le lieu où se loge l'énergie magnétique, et ce que la loi des mailles devient quand le flux varie.
 </p>
 
@@ -22,6 +22,14 @@ Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la dév
 <h3><a href="./rayonnement/">Rayonnement</a></h3>
 </div>
 <div class="carte-texte">Pourquoi une charge qui accélère rayonne, du champ de Coulomb déformé à la formule de Larmor et au bleu du ciel. Une vidéo, trois animations et le fil du raisonnement.</div>
+</div>
+
+<div class="math-card c-vert">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" style="fill:none;stroke:#9AA3AE;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24" cy="24" r="21" style="fill:none;stroke:#C9CFD7;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24" cy="24" r="7" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M21.5 21.5L26.5 26.5M26.5 21.5L21.5 26.5" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./champmagnetique/">Champ magnétique</a></h3>
+</div>
+<div class="carte-texte">D'où vient la force magnétique d'un fil sur une charge&nbsp;? De la contraction des longueurs, vue depuis le référentiel de la charge. Une vidéo et le fil du raisonnement.</div>
 </div>
 
 <div class="math-card c-rouge">

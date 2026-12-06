@@ -1,7 +1,7 @@
 +++
 title = "Loi des mailles et induction"
 date = 2026-12-05T12:00:00+01:00
-weight = 5
+weight = 6
 csscommun = ["maths.css", "dyn.css"]
 +++
 
