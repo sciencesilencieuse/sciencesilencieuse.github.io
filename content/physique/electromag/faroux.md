@@ -2,78 +2,10 @@
 title = "L'expérience de Faroux"
 date = 2026-11-01T15:00:00+01:00
 weight = 4
+csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-  #grosseformule
-  {
-   overflow-x:auto;
-  }
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
-  #preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-.svg-container {
-    position: relative;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 100%;
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 15px;
-}
-h3
-{
-color:#004D80 !important;
-}
-ul
-{
-margin-top:0em;
-margin-bottom:0.5em;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;
-  cursor: pointer;
-}
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
 .fx-btn {
   background:#ffffff; color:#004D80; border:1px solid #B3CAD9; border-radius:20px;
   padding:6px 14px; font-size:0.85em; font-weight:600; cursor:pointer;
@@ -81,39 +13,6 @@ details[open] > summary:first-of-type {
 .fx-btn:hover { background:#f1f6fa; }
 .fx-btn.fx-on { background:#004D80; color:#ffffff; border-color:#004D80; }
 .fx-num { font-family:ui-monospace, Menlo, monospace; font-weight:700; white-space:nowrap; }
-/* Remarques : un aparté discret, sans changer la couleur du texte */
-.fx-note {
-  background:#f5f7fa;
-  border-radius:10px;
-  padding:4px 20px;
-  margin:20px 0;
-  font-size:0.94em;
-}
-.fx-note > p:first-child::before {
-  content:"Remarque";
-  display:block;
-  font-size:0.78em;
-  font-weight:700;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-  color:#64748b;
-  margin-bottom:2px;
-}
-/* Résultats à retenir */
-.fx-key {
-  background-color:#FBE1DE;
-  border-radius:10px;
-  padding:4px 20px;
-  margin:20px 0;
-}
-.fx-key > p:first-child {
-  font-size:0.78em;
-  font-weight:700;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-  color:#970E53;
-  margin-bottom:0;
-}
 </style>
 
 
@@ -121,8 +20,8 @@ details[open] > summary:first-of-type {
 
 Ou comment bien angoisser des agrégatifs de physique quelques jours avant le concours...
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:480px;max-width:100%;">
-<img src="/faroux_montage.jpg" alt="Le montage : une bobine sur un U de fer doux fermé par un barreau, alimentée par un générateur à travers un interrupteur ; un moteur en série avec une diode est branché aux bornes de la bobine et soulève une masse" style="box-shadow:none;background:none;">
+<div class="schema">
+<img src="/faroux_montage.jpg" alt="Le montage : une bobine sur un U de fer doux fermé par un barreau, alimentée par un générateur à travers un interrupteur ; un moteur en série avec une diode est branché aux bornes de la bobine et soulève une masse">
 </div>
 
 Interrupteur fermé, on alimente la bobine. Puis on ouvre. Le moteur se met alors en route et remonte la masse.
@@ -141,9 +40,8 @@ Avec un peu d'obstination et beaucoup de feignantise, on finit par trouver la so
 
 Mais avant cela, un résumé pour les pressés (attention, *spoiler*)&nbsp;:
 
-<div class="fx-key">
-
-En bref
+<div class="bloc bloc-theo">
+<div class="bloc-titre">En bref</div>
 
 L'énergie stockée dans la bobine (et restituée au moteur) vaut $W = \int I\\,\mathrm{d}\Phi$, où $I$ est l'intensité et $\Phi$ le flux magnétique à travers la bobine. Le fer **plafonne** le flux (il sature), mais l'entrefer **repousse** la saturation vers les grands courants. À flux final quasi identique, il faut donc «&nbsp;payer&nbsp;» chaque $\mathrm{d}\Phi$ avec un courant plus grand&nbsp;: l'intégrale augmente.
 
@@ -157,7 +55,8 @@ Place au délayage.
 
 Voici le montage, redessiné en schéma électrique. Ferme puis ouvre l'interrupteur&nbsp;: les points matérialisent le courant, la jauge l'énergie magnétique stockée dans la bobine.
 
-<div id="faroux-circuit" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:14px 16px 16px; margin:20px auto; max-width:680px; font-family:system-ui,-apple-system,sans-serif; color:#1e293b;">
+<div id="faroux-circuit" class="dyn-fig">
+<div class="fig-titre">Le montage en schéma électrique</div>
 <svg id="fcSvg" viewBox="0 0 640 285" role="img" aria-label="Schéma électrique animé : alimentation, interrupteur, bobine à noyau de fer, diode et moteur qui soulève une masse" style="width:100%;height:auto;display:block;">
 <g stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round">
 <path d="M60,128 V50 H130"/><path d="M180,50 H335"/><path d="M365,50 H450 V116"/><path d="M450,164 V230 H60 V140"/>
@@ -238,17 +137,14 @@ La puissance fournie par l'alimentation, $UI$, se partage entre l'effet Joule $r
 
 L'énergie stockée dans la bobine vaut alors&nbsp;:
 
-<div class="fx-key">
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Énergie stockée dans une bobine</div>
 
-Énergie stockée dans une bobine
+$$W = \int I\\,\mathrm{d}\Phi$$
 
-<div id="grosseformule">
+et, sans fer&nbsp;:
 
-$$
-W = \int I\\,\mathrm{d}\Phi \qquad\text{et, sans fer,}\qquad W = \int\_0^{I\_\text{max}} L I\\,\mathrm{d}I = \frac{1}{2}LI\_\text{max}^2
-$$
-
-</div>
+$$W = \int\_0^{I\_\text{max}} L I\\,\mathrm{d}I = \frac{1}{2}LI\_\text{max}^2$$
 
 </div>
 
@@ -260,7 +156,7 @@ Mais sans fer, point de petit LU.
 
 Reprenons l'analogie mécanique. Le fer a une action bien étrange&nbsp;: il commence par augmenter énormément la masse de la bille, tant que sa vitesse est faible, puis, pouf, il fait disparaître ce gain de masse. Au final, l'énergie stockée est bien plus importante (on a dû beaucoup plus lutter pour faire avancer la bille), alors que la vitesse atteinte est la même&nbsp;: on garde toujours le même $I\_\text{max} = U/r$.
 
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 600 150" role="img" aria-label="Analogie mécanique : sans fer, la bille garde la même masse ; avec le fer, sa masse enfle aux faibles vitesses puis redevient normale" style="width:100%;max-width:600px;height:auto;">
 <defs><marker id="fbl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#b9a7d9" stroke-width="1.8"/></marker></defs>
 <line x1="120" y1="40" x2="585" y2="40" stroke="#d9cdee" stroke-width="5" stroke-linecap="round" marker-end="url(#fbl)"/>
@@ -289,6 +185,7 @@ Reprenons l'analogie mécanique. Le fer a une action bien étrange&nbsp;: il com
 <circle cx="560.0" cy="108" r="8" fill="#eef2f7" stroke="#334155" stroke-width="1.6"/><circle cx="557.2" cy="105.2" r="2.2" fill="#ffffff"/>
 <text x="560" y="145" text-anchor="end" font-size="12" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">vitesse croissante (courant croissant) →</text>
 </svg>
+<p class="schema-cap">Analogie mécanique : sans fer, la bille garde la même masse ; avec le fer, sa masse enfle aux faibles vitesses puis redevient normale.</p>
 </div>
 
 Le matériau ferromagnétique démultiplie le flux à travers la bobine, et donc sa variation. Le champ créé par la bobine oriente les moments magnétiques des atomes du fer (en pratique, en déplaçant les parois entre domaines magnétiques). Le matériau produit alors à son tour un champ de même sens, mais bien plus grand que celui de la bobine&nbsp;: les spins «&nbsp;coopèrent&nbsp;», c'est ce qui permet le gain.
@@ -301,7 +198,7 @@ Mais n'oublions pas qu'un matériau ferromagnétique **sature**&nbsp;! Une fois 
 
 Le flux à travers la bobine a ainsi l'allure suivante, et l'énergie stockée $W = \int I\\,\mathrm{d}\Phi$ est l'aire comprise entre la courbe et l'axe des flux&nbsp;: on découpe cet axe en petites tranches $\mathrm{d}\Phi$, chacune «&nbsp;payée&nbsp;» au prix du courant $I$ qui la produit.
 
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 480 290" role="img" aria-label="Courbe du flux Φ en fonction du courant I pour une bobine à noyau de fer : l’énergie stockée est l’aire comprise entre la courbe et l’axe des flux, découpée en tranches I dΦ" style="width:100%;max-width:480px;height:auto;">
 <defs><marker id="fphi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#94a3b8" stroke-width="1.6"/></marker><marker id="fphr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#970E53" stroke-width="1.6"/></marker></defs>
 <polygon points="55.0,250.0 56.7,246.5 58.3,243.0 60.0,239.6 61.7,236.1 63.4,232.6 65.0,229.2 66.7,225.8 68.4,222.4 70.0,219.0 71.7,215.6 73.4,212.3 75.1,209.0 76.7,205.7 78.4,202.4 80.1,199.2 81.7,196.0 83.4,192.9 85.1,189.8 86.7,186.7 88.4,183.7 90.1,180.7 91.8,177.8 93.4,174.9 95.1,172.0 96.8,169.2 98.4,166.5 100.1,163.8 101.8,161.1 103.5,158.5 105.1,156.0 106.8,153.5 108.5,151.0 110.1,148.6 111.8,146.3 113.5,144.0 115.2,141.8 116.8,139.6 118.5,137.4 120.2,135.3 121.8,133.3 123.5,131.3 125.2,129.4 126.8,127.5 128.5,125.7 130.2,123.9 131.9,122.1 133.5,120.5 135.2,118.8 136.9,117.2 138.5,115.7 140.2,114.1 141.9,112.7 143.6,111.2 145.2,109.9 146.9,108.5 148.6,107.2 150.2,105.9 151.9,104.7 153.6,103.5 155.3,102.4 156.9,101.3 158.6,100.2 160.3,99.1 161.9,98.1 163.6,97.1 165.3,96.2 166.9,95.2 168.6,94.3 170.3,93.5 172.0,92.6 173.6,91.8 175.3,91.1 177.0,90.3 178.6,89.6 180.3,88.8 182.0,88.2 183.7,87.5 185.3,86.9 187.0,86.2 188.7,85.6 190.3,85.0 192.0,84.5 193.7,83.9 195.4,83.4 197.0,82.9 198.7,82.4 200.4,81.9 202.0,81.5 203.7,81.0 205.4,80.6 207.0,80.2 208.7,79.8 210.4,79.4 212.1,79.0 213.7,78.7 215.4,78.3 217.1,78.0 218.7,77.7 220.4,77.3 222.1,77.0 223.8,76.7 225.4,76.4 227.1,76.2 228.8,75.9 230.4,75.6 232.1,75.4 233.8,75.1 235.5,74.9 237.1,74.7 238.8,74.5 240.5,74.2 242.1,74.0 243.8,73.8 245.5,73.6 247.1,73.4 248.8,73.3 250.5,73.1 252.2,72.9 253.8,72.7 255.5,72.6 257.2,72.4 258.8,72.3 260.5,72.1 262.2,72.0 263.9,71.8 265.5,71.7 267.2,71.6 268.9,71.4 270.5,71.3 272.2,71.2 273.9,71.1 275.6,71.0 277.2,70.8 278.9,70.7 280.6,70.6 282.2,70.5 283.9,70.4 285.6,70.3 287.2,70.2 288.9,70.1 290.6,70.0 292.3,69.9 293.9,69.9 295.6,69.8 297.3,69.7 298.9,69.6 300.6,69.5 302.3,69.4 304.0,69.4 305.6,69.3 307.3,69.2 309.0,69.1 310.6,69.1 312.3,69.0 314.0,68.9 315.7,68.9 317.3,68.8 319.0,68.7 320.7,68.7 322.3,68.6 324.0,68.5 325.7,68.5 327.3,68.4 329.0,68.4 330.7,68.3 332.4,68.3 334.0,68.2 335.7,68.1 337.4,68.1 339.0,68.0 340.7,68.0 342.4,67.9 344.1,67.9 345.7,67.8 347.4,67.8 349.1,67.7 350.7,67.7 352.4,67.6 354.1,67.6 355.8,67.5 357.4,67.5 359.1,67.4 360.8,67.4 362.4,67.3 364.1,67.3 365.8,67.2 367.4,67.2 369.1,67.1 370.8,67.1 372.5,67.1 374.1,67.0 375.8,67.0 377.5,66.9 379.1,66.9 380.8,66.8 382.5,66.8 384.2,66.8 385.8,66.7 387.5,66.7 55.0,66.7" fill="#fbe7a8" fill-opacity="0.75"/>
@@ -319,13 +216,15 @@ Le flux à travers la bobine a ainsi l'allure suivante, et l'énergie stockée $
 <path d="M 219,144 C 185,120 150,114 114,98" fill="none" stroke="#970E53" stroke-width="1.2" marker-end="url(#fphr)"/>
 <text x="444.5" y="55.3" text-anchor="end" font-size="12" fill="#004D80" font-family="Georgia,'Times New Roman',serif" font-style="italic">saturation</text>
 </svg>
+<p class="schema-cap">Courbe du flux Φ en fonction du courant I pour une bobine à noyau de fer : l’énergie stockée est l’aire comprise entre la courbe et l’axe des flux, découpée en tranches I dΦ.</p>
 </div>
 
 Deux sources contribuent au flux&nbsp;: l'une, propre à la bobine, croît en $LI$&nbsp;; l'autre, créée par le fer, écrase totalement la première (des milliers de fois plus grande tant que le fer n'est pas saturé).
 
 Le flux n'a plus de formule analytique simple, mais peu importe&nbsp;: on va pouvoir résoudre notre problème graphiquement.
 
-<div class="fx-note">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Remarque</div>
 
 Pas d'histoire d'hystérésis ici&nbsp;: le cycle d'un fer doux est très étroit, et on le néglige. La restitution d'énergie suit donc, à peu de chose près, le même chemin que la charge. Le noyau est d'ailleurs feuilleté pour limiter les courants de Foucault.
 
@@ -341,7 +240,8 @@ Il suffit que le fer arrive à saturation pour un courant plus grand. C'est là 
 
 À toi de jouer avec l'épaisseur de la cale&nbsp;:
 
-<div id="faroux-gap" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:14px 16px 16px; margin:20px auto; max-width:720px; font-family:system-ui,-apple-system,sans-serif; color:#1e293b;">
+<div id="faroux-gap" class="dyn-fig">
+<div class="fig-titre">Énergie stockée en fonction de l'entrefer</div>
 <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center;">
 <svg id="fgCore" viewBox="0 0 190 220" role="img" aria-label="Le circuit magnétique, entrefer exagéré ; la couleur du fer indique le champ atteint" style="flex:0 1 170px; width:170px; max-width:40%; height:auto;"></svg>
 <svg id="fgPhi" viewBox="0 0 380 260" role="img" aria-label="Flux Φ en fonction du courant I pour l'entrefer choisi, comparé au fer au contact ; l'aire jaune est l'énergie stockée" style="flex:1 1 320px; max-width:440px; height:auto;"></svg>
@@ -384,7 +284,7 @@ Le champ se calcule avec le théorème d'Ampère, version milieux magnétiques&n
 
 Prenons la ligne de champ moyenne, en pointillés&nbsp;: elle parcourt une longueur $\ell$ dans le fer et traverse deux entrefers d'épaisseur $e$.
 
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 430 300" role="img" aria-label="Circuit magnétique : un U de fer et un barreau séparés par deux entrefers d'épaisseur e ; la ligne de champ moyenne, en pointillés, traverse la bobine, le fer et les deux entrefers" style="width:100%;max-width:430px;height:auto;">
 <defs>
 <marker id="fmA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#7a1f3d" stroke-width="1.6"/></marker>
@@ -415,6 +315,7 @@ Prenons la ligne de champ moyenne, en pointillés&nbsp;: elle parcourt une longu
 <text x="215" y="212" text-anchor="middle" font-size="12.5" fill="#970E53" font-family="Georgia,'Times New Roman',serif" font-style="italic">ligne de champ moyenne</text>
 <text x="215" y="226" text-anchor="middle" font-size="11.5" fill="#970E53" font-family="Georgia,'Times New Roman',serif" font-style="italic">(longueur ℓ dans le fer)</text>
 </svg>
+<p class="schema-cap">Circuit magnétique : un U de fer et un barreau séparés par deux entrefers d'épaisseur e ; la ligne de champ moyenne, en pointillés, traverse la bobine, le fer et les deux entrefers.</p>
 </div>
 
 Sur cette ligne, la bobine de $N$ spires parcourues par $I$ est enlacée une fois&nbsp;:
@@ -431,11 +332,8 @@ $$
 
 D'où, tant que le fer ne sature pas&nbsp;:
 
-<div class="fx-key">
-
-Champ et inductance avec entrefer
-
-<div id="grosseformule">
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Champ et inductance avec entrefer</div>
 
 $$
 B = \frac{\mu\_0 N I}{\dfrac{\ell}{\mu\_r} + 2e}
@@ -445,21 +343,20 @@ $$
 
 </div>
 
-</div>
-
 Tout se joue dans le dénominateur. Pour $\ell = \pu{45 cm}$ et $\mu\_r = 3000$, on a $\ell/\mu\_r \approx \pu{0,15 mm}$&nbsp;: **un entrefer d'un dixième de millimètre pèse autant que tout le fer du circuit**. Pour un même courant, l'entrefer diminue fortement le champ atteint&nbsp;; la saturation, qui survient quand $B$ atteint $B\_\text{sat}$, recule jusqu'à
 
 $$
 I\_\text{sat} = \frac{B\_\text{sat}}{\mu\_0 N}\left(\frac{\ell}{\mu\_r} + 2e\right)
 $$
 
-<div class="fx-note">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Remarque</div>
 
 On a supposé les lignes de champ parallèles dans l'entrefer. En réalité, elles s'épanouissent sur les bords, et la section effective est un peu plus grande que $s$. Pour un entrefer mince devant la largeur des pièces polaires, l'approximation est très raisonnable.
 
 </div>
 
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 460 190" role="img" aria-label="Dans l'entrefer, les lignes de champ réelles s'épanouissent sur les bords ; on les approxime par des lignes parallèles" style="width:100%;max-width:460px;height:auto;">
 <g fill="#f6e7b8" stroke="#d4b45a" stroke-width="1.3">
 <rect x="30" y="10" width="140" height="62" rx="3"/><rect x="30" y="100" width="140" height="62" rx="3"/>
@@ -477,15 +374,15 @@ On a supposé les lignes de champ parallèles dans l'entrefer. En réalité, ell
 <text x="100" y="182" text-anchor="middle" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">en réalité : les bords s'épanouissent</text>
 <text x="360" y="182" text-anchor="middle" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" font-style="italic">modèle : champ uniforme</text>
 </svg>
+<p class="schema-cap">Dans l'entrefer, les lignes de champ réelles s'épanouissent sur les bords ; on les approxime par des lignes parallèles.</p>
 </div>
 
 ## Où est stockée l'énergie&nbsp;?
 
 On peut aussi raisonner directement sur le champ. L'énergie magnétique est répartie dans l'espace avec une densité $\int H\\,\mathrm{d}B$, qui vaut dans le domaine linéaire&nbsp;:
 
-<div class="fx-key">
-
-Densité d'énergie magnétique
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Densité d'énergie magnétique</div>
 
 $$
 w\_\text{fer} = \frac{B^2}{2\mu\_0\mu\_r} \qquad\qquad w\_\text{air} = \frac{B^2}{2\mu\_0}
@@ -497,19 +394,14 @@ $$
 
 Le fer, lui, impose le champ&nbsp;: tant qu'il sature à $I\_\text{max}$, $B \approx B\_\text{sat}$ et l'énergie de l'entrefer vaut à peu près $\frac{B\_\text{sat}^2}{2\mu\_0} \times 2es$, proportionnelle à son épaisseur. Plus on l'élargit, mieux c'est... jusqu'au moment où le courant $I\_\text{max}$ ne suffit plus à saturer le fer. L'optimum correspond à $I\_\text{sat} = I\_\text{max}$&nbsp;:
 
-<div class="fx-key">
-
-Entrefer optimal
-
-<div id="grosseformule">
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Entrefer optimal</div>
 
 $$
 2e\_\text{opt} \approx \frac{\mu\_0 N I\_\text{max}}{B\_\text{sat}} - \frac{\ell}{\mu\_r}
 \qquad\qquad
 W\_\text{max} \approx \frac{1}{2}\\,N s B\_\text{sat}\\,I\_\text{max} = \frac{1}{2}\\,\Phi\_\text{sat}\\,I\_\text{max}
 $$
-
-</div>
 
 </div>
 
@@ -525,7 +417,8 @@ Au contact, l'énergie n'est pas négligeable&nbsp;: le fer ne sature pas brutal
 
 Avec une masse de $\pu{2 kg}$, de quoi passer d'une dizaine de centimètres à près d'un demi-mètre (c'est ce que montre la simulation du circuit, plus haut). Et dans la réalité, les frottements du moteur prélèvent une part à peu près fixe de l'énergie, ce qui pénalise surtout le premier cas. Spectaculaire&nbsp;!
 
-<div class="fx-note">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Remarque</div>
 
 Douze mille ampères-tours nécessitent une grosse alimentation... et posent des problèmes de sécurité. Une bobine de 500&nbsp;spires est prévue pour quelques ampères en continu&nbsp;: à $\pu{24 A}$, son cuivre chauffe de quelques degrés par seconde, ce qui reste supportable le temps d'une démonstration, à condition de ne pas oublier l'interrupteur fermé. Des dizaines d'ampères circulent dans le circuit, et la bobine emmagasine une douzaine de joules&nbsp;: si la diode est mal branchée ou lâche, rien n'empêche plus le courant de s'interrompre brutalement à l'ouverture, et la bobine impose une surtension considérable aux bornes de l'interrupteur.
 

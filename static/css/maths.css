@@ -841,3 +841,13 @@ details.solution > summary
 {
     text-align: left;
 }
+.schema > img
+{
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    background: none;
+    box-shadow: none;
+    border-radius: 10px;
+}
