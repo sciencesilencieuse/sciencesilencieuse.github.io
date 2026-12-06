@@ -158,3 +158,35 @@
     color: #64748B;
     text-align: center;
 }
+
+/* Paradoxe des jumeaux (jumeaux.js) */
+.jm-grid
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em 1.2em;
+    justify-content: center;
+    align-items: flex-start;
+}
+.jm-gauche
+{
+    flex: 0 1 15rem;
+    min-width: 0;
+    width: 100%;
+    max-width: 15rem;
+}
+.jm-droite
+{
+    flex: 1 1 15rem;
+    min-width: 0;
+    max-width: 22rem;
+}
+.jm-titre
+{
+    margin: 0.2em 0 0.3em;
+    text-align: center;
+}
+.jm-graphe + .jm-graphe
+{
+    margin-top: 0.6em;
+}
