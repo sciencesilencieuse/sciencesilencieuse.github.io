@@ -2,112 +2,8 @@
 title = "La déviation du filet d'eau"
 date = 2021-03-06T14:20:50+01:00
 weight = 3
+csscommun = ["maths.css", "dyn.css"]
 +++
-
-<style>
-  #grosseformule
-  {
-   overflow-x:auto;
-  }
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-  #preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-.svg-container {
-    position: relative;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 100%;
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 15px;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-ul
-{
-margin-top:0em;
-margin-bottom:0.5em;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
-
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-.encadre
-{
-    max-width: 42rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-.encadre .legende
-{
-    margin-top: 0;
-}
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-</style>
-
 
 # La déviation du filet d'eau
 
@@ -118,7 +14,6 @@ Dans la quasi-totalité des manuels scolaires, cette expérience (réalisée pou
 Il n'y a qu'un seul problème avec cette explication&nbsp;: **elle est physiquement fausse** (de plus de deux ordres de grandeur)&nbsp;!
 
 Comment le vérifier par un calcul d'ordres de grandeur à partir des lois de l'électrostatique et de la physique statistique, et quel est le véritable mécanisme à l'œuvre&nbsp;? Nous procéderons en trois temps&nbsp;: estimer d'abord l'effet des dipôles (il est minuscule), puis celui des ions dissous dans l'eau (il explique tout), et enfin examiner l'expérience qui permet de trancher&nbsp;: la charge des gouttes.
-
 
 ## Le mythe des dipôles face à l'agitation thermique
 
@@ -138,7 +33,7 @@ $$
 
 Elle est minimale ($-p\_0 E$) quand le dipôle est aligné sur le champ ($\theta = 0$) et maximale ($+p\_0 E$) quand il lui est opposé&nbsp;: le champ «&nbsp;préfère&nbsp;» les dipôles alignés, et l'énergie en jeu est de l'ordre de $p\_0 E$.
 
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 340 195" role="img" aria-label="Une molécule d'eau dont le dipôle fait l'angle θ avec le champ E" style="width:100%;max-width:340px;height:auto;">
 <defs><marker id="fta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#970E53" stroke-width="1.6"/></marker></defs>
 <defs><marker id="ftb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#004D80" stroke-width="1.6"/></marker></defs>
@@ -158,14 +53,13 @@ Elle est minimale ($-p\_0 E$) quand le dipôle est aligné sur le champ ($\theta
 <path d="M192.0,110.0 A62,62 0 0 0 178.9,71.8" fill="none" stroke="#334155" stroke-width="1.2"/>
 <text x="200.0" y="90.9" text-anchor="middle" font-size="15" fill="#334155" font-family="Georgia,'Times New Roman',serif" font-style="italic" >θ</text>
 </svg>
+<p class="schema-cap">Une molécule d'eau dont le moment dipolaire $\vec{p}_0$ fait l'angle $\theta$ avec le champ $\vec{E}$.</p>
 </div>
-<p class="legende">Une molécule d'eau dont le moment dipolaire $\vec{p}_0$ fait l'angle $\theta$ avec le champ $\vec{E}$.</p>
 
 **Face à l'agitation thermique.** Dans l'eau liquide, chaque molécule est bousculée en permanence par ses voisines, qui la font tourner au hasard. L'énergie typique de ces chocs est $k\_B T$. Comparons les deux&nbsp;:
 
-<div id="theo">
-
-<div id="grosseformule">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Rapport de l'énergie dipolaire à l'agitation thermique</div>
 
 $$
 \begin{aligned}
@@ -173,8 +67,6 @@ x = \frac{p_0 E}{k_B T} &= \frac{\pu{6,2e-30 C.m} \times \pu{1e5 V/m}}{\pu{1,38e
 &\approx \pu{1,5e-4} \ll 1
 \end{aligned}
 $$
-
-</div>
 
 </div>
 
@@ -196,7 +88,8 @@ $$
 
 où $\langle \cos^2\theta \rangle\_0$ est la moyenne de $\cos^2\theta$ sur toutes les directions de l'espace, prises au hasard. Or cette moyenne vaut exactement $\frac{1}{3}$, par un joli argument de symétrie&nbsp;: les carrés des trois cosinus directeurs d'une direction (avec les axes $Ox$, $Oy$ et $Oz$) ont pour somme $1$, et aucun des trois axes n'est privilégié, si bien que chacun vaut $\frac{1}{3}$ en moyenne. D'où&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Orientation moyenne des dipôles</div>
 
 $$
 \langle \cos\theta \rangle \approx \frac{x}{3} = \frac{p\_0 E}{3 k\_B T} \approx \pu{5e-5}.
@@ -204,12 +97,8 @@ $$
 
 </div>
 
-<br>
-
-<details style="background-color:#F4F4F4;border-radius:8px;padding:8px 15px;margin-bottom:1em;">
-<summary>Pour aller plus loin&nbsp;: la loi de Langevin exacte</summary>
-
-<div style="margin-top:0.5em;">
+<details class="encadre">
+<summary class="encadre-titre">Pour aller plus loin&nbsp;: la loi de Langevin exacte</summary>
 
 Sans faire l'approximation $x \ll 1$, la moyenne s'obtient en pondérant chaque direction par son facteur de Boltzmann. Les directions faisant l'angle $\theta$ avec le champ forment un cercle sur la sphère des directions, dont la taille est proportionnelle à $\sin\theta$ (l'élément d'angle solide vaut $2\pi \sin\theta \\, \mathrm{d}\theta$)&nbsp;: il y a beaucoup plus de directions proches de l'«&nbsp;équateur&nbsp;» ($\theta = 90°$) que des «&nbsp;pôles&nbsp;». En posant $u = \cos\theta$ (d'où $\mathrm{d}u = -\sin\theta \\, \mathrm{d}\theta$), il vient&nbsp;:
 
@@ -223,12 +112,11 @@ où $\mathcal{L}$ est la **fonction de Langevin**. Elle a deux régimes&nbsp;:
 <li>pour $x \gg 1$ (champ dominant), $\mathcal{L}(x) \to 1$&nbsp;: toutes les molécules sont alignées, comme dans les schémas des manuels. Mais avec $E = \pu{1e5 V/m}$, il faudrait pour cela que $k_B T$ devienne plus petit que $p_0 E$, c'est-à-dire refroidir l'eau en dessous de $\frac{p_0 E}{k_B} \approx \pu{0,05 K}$&nbsp;!</li>
 </ul>
 
-</div>
 </details>
 
 Autrement dit, tout se passe comme si une molécule sur vingt mille environ était alignée sur le champ, toutes les autres restant orientées au hasard.
 
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 270 215" role="img" aria-label="Molécules d'eau toutes alignées sur le champ, comme dans les manuels" style="width:100%;max-width:270px;height:auto;">
 <defs><marker id="fd0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#970E53" stroke-width="1.6"/></marker></defs>
 <style></style>
@@ -267,28 +155,23 @@ Autrement dit, tout se passe comme si une molécule sur vingt mille environ éta
 <g transform="translate(162,182)"><g class="ag22" style=""><line x1="-5" y1="0" x2="7" y2="-9" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/><line x1="-5" y1="0" x2="7" y2="9" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/><circle cx="-5" cy="0" r="7.5" fill="#004D80"/><circle cx="7" cy="-9" r="4.2" fill="#bfd2df" stroke="#004D80" stroke-width="0.8"/><circle cx="7" cy="9" r="4.2" fill="#bfd2df" stroke="#004D80" stroke-width="0.8"/></g></g>
 <g transform="translate(219,182)"><g class="ag23" style=""><line x1="-5" y1="0" x2="7" y2="-9" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/><line x1="-5" y1="0" x2="7" y2="9" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/><circle cx="-5" cy="0" r="7.5" fill="#004D80"/><circle cx="7" cy="-9" r="4.2" fill="#bfd2df" stroke="#004D80" stroke-width="0.8"/><circle cx="7" cy="9" r="4.2" fill="#bfd2df" stroke="#004D80" stroke-width="0.8"/></g></g>
 </svg>
+<p class="schema-cap">Dans les manuels, les molécules d'eau s'alignent sur le champ comme des aiguilles de boussole. À température ambiante, l'agitation thermique les fait tourner en tous sens&nbsp;: en moyenne, une sur vingt mille environ penche dans le sens du champ.</p>
 </div>
-<p class="legende">Dans les manuels, les molécules d'eau s'alignent sur le champ comme des aiguilles de boussole. À température ambiante, l'agitation thermique les fait tourner en tous sens&nbsp;: en moyenne, une sur vingt mille environ penche dans le sens du champ.</p>
 
 Ce faible alignement suffit-il à attirer le filet&nbsp;? Passons à l'échelle macroscopique&nbsp;: l'eau est un liquide polaire mais **électriquement neutre**, placé dans le champ non uniforme $\vec{E}(\vec{r})$ de la règle.
 
 En sommant les moments dipolaires moyens sur les $n \approx \pu{3,3e28 molécules/m3}$ de l'eau liquide (et en tenant compte des fortes corrélations d'orientation entre molécules voisines liées par liaisons hydrogène), le milieu acquiert un moment dipolaire par unité de volume, le **vecteur polarisation** $\vec{P}$. Toute cette physique microscopique se résume en un seul nombre, la permittivité relative de l'eau&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Permittivité relative et polarisation</div>
 
 Dans un diélectrique linéaire, homogène et isotrope de **permittivité diélectrique relative** $\varepsilon\_r$ ($\varepsilon\_r \approx 80$ pour l'eau liquide à $\pu{20 ^\circ C}$), le vecteur polarisation $\vec{P}$ est proportionnel au champ électrique $\vec{E}\_{\text{int}}$ qui règne *à l'intérieur* du milieu&nbsp;:
-
-<div id="grosseformule">
 
 $$
 \vec{P} = \varepsilon_0 (\varepsilon_r - 1)\vec{E}_{\text{int}}
 $$
 
 </div>
-
-</div>
-
-<br>
 
 <div class="encadre">
 <div class="encadre-titre">D'où vient cette formule, et que mesure $\varepsilon_r$&nbsp;?</div>
@@ -298,7 +181,7 @@ Nous venons de voir que l'alignement moyen de chaque molécule, $\langle\cos\the
 <p style="text-align:center;">$\vec{P}=\varepsilon_0\,\chi\,\vec{E}_{\text{int}},$</p>
 <p>où $\chi$, la <b>susceptibilité électrique</b>, est un nombre sans dimension qui dit combien de fois la réponse du matériau dépasse l'étalon $\varepsilon_0E$. Notre estimation à partir de molécules indépendantes donne $\chi\approx12$. La valeur mesurée est $\chi\approx79$&nbsp;: dans l'eau liquide, les molécules sont liées à leurs voisines par des liaisons hydrogène et basculent par petits groupes solidaires, ce qui amplifie la réponse.</p>
 <p><b>Ce que fait la polarisation&nbsp;: elle combat le champ qui l'a créée.</b> Prenons une lame d'eau placée en travers du champ. Au cœur de la lame, la tête positive de chaque dipôle côtoie la queue négative du suivant, et tout se compense. Mais sur les deux faces, il reste une couche de charges sans vis-à-vis&nbsp;: négatives d'un côté, positives de l'autre, à raison de $P$ coulombs par mètre carré (c'est pour cela que $P$ a l'unité d'une charge surfacique). Ces deux couches forment un condensateur miniature, qui crée dans la lame un champ $\frac{P}{\varepsilon_0}$ <em>opposé</em> au champ appliqué.</p>
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 600 318" role="img" aria-label="Une lame d'eau placée dans un champ électrique appliqué. Les dipôles qui s'orientent font apparaître des charges négatives sur une face et positives sur l'autre ; ces charges créent dans la lame un champ opposé au champ appliqué, si bien que le champ résultant à l'intérieur est beaucoup plus faible." style="width:100%;max-width:600px;height:auto;">
 <line x1="24" y1="62" x2="192" y2="62" stroke="#004D80" stroke-width="2.2"/><path d="M202,62 L191,57.4 L191,66.6 Z" fill="#004D80"/>
 <line x1="392" y1="62" x2="564" y2="62" stroke="#004D80" stroke-width="2.2"/><path d="M574,62 L563,57.4 L563,66.6 Z" fill="#004D80"/>
@@ -349,8 +232,8 @@ Nous venons de voir que l'alignement moyen de chaque molécule, $\langle\cos\the
 <line x1="236" y1="292" x2="250" y2="292" stroke="#334155" stroke-width="3"/><path d="M260,292 L249,287.4 L249,296.6 Z" fill="#334155"/>
 <text x="272" y="296" text-anchor="start" font-size="12.5" fill="#334155" font-family="Georgia,'Times New Roman',serif" ><tspan font-style="italic">E</tspan><tspan dy="3" font-size="9">int</tspan><tspan dy="-3" font-size="1"> </tspan>, soit <tspan font-style="italic">ε</tspan><tspan dy="3" font-size="9">r</tspan><tspan dy="-3"> fois moins que le champ appliqué</tspan></text>
 </svg>
+<p class="schema-cap">Les charges qui apparaissent sur les faces de la lame créent un champ opposé au champ appliqué. Dans l'eau, il l'annule presque entièrement.</p>
 </div>
-<p class="legende">Les charges qui apparaissent sur les faces de la lame créent un champ opposé au champ appliqué. Dans l'eau, il l'annule presque entièrement.</p>
 <p>Le champ qui règne réellement dans l'eau est donc $E_{\text{int}}=E-\frac{P}{\varepsilon_0}$. Et comme les molécules ne « voient » que ce champ-là, c'est lui qui fixe la polarisation&nbsp;: $P=\varepsilon_0\chi E_{\text{int}}$. C'est la raison du $\vec{E}_{\text{int}}$ dans la formule. En combinant les deux relations,</p>
 <p style="text-align:center;">$E_{\text{int}}=E-\chi E_{\text{int}}\qquad\Longrightarrow\qquad E_{\text{int}}=\dfrac{E}{1+\chi}=\dfrac{E}{\varepsilon_r}.$</p>
 <p><b>Voilà ce qu'est $\varepsilon_r=1+\chi$&nbsp;: le facteur par lequel le matériau affaiblit le champ électrique qui le traverse.</b> Le « 1 » est le champ appliqué, le « $\chi$ » la riposte du matériau. Dans le vide, $\varepsilon_r=1$&nbsp;: rien ne riposte, et $P=0$. Dans l'eau, $\varepsilon_r\approx80$&nbsp;: le champ est divisé par quatre-vingts. C'est d'ailleurs ainsi qu'on mesure $\varepsilon_r$ (on remplit un condensateur d'eau et l'on constate que la tension à ses bornes est divisée par 80), et c'est pour la même raison que l'eau dissout si bien les sels&nbsp;: l'attraction entre un ion positif et un ion négatif y est quatre-vingts fois plus faible que dans le vide.</p>
@@ -361,11 +244,10 @@ Quelle force le champ électrique extérieur $\vec{E}(\vec{r})$ exerce-t-il alor
 
 Un dipôle $\vec{p}$ plongé dans un champ électrique uniforme subit un couple qui tend à l'orienter, mais **aucune force résultante** puisque la force exercée sur la charge $+q$ compense exactement celle exercée sur la charge $-q$. Pour attirer un dipôle, il faut impérativement un **gradient de champ électrique**&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Force sur un dipôle (force de Kelvin)</div>
 
 La force résultante sur un dipôle élémentaire $\vec{p}$ placé dans un champ électrique inhomogène $\vec{E}(\vec{r})$ vaut $\vec{f} = (\vec{p}\cdot\vec{\nabla})\vec{E}$. Par sommation par unité de volume, la densité volumique de force dipolaire (appelée **force de Kelvin** ou force diélectrophorétique) qui s'exerce sur le liquide s'écrit&nbsp;:
-
-<div id="grosseformule">
 
 $$
 \vec{f}_{\text{dip}} = (\vec{P}\cdot\vec{\nabla})\vec{E}
@@ -373,14 +255,10 @@ $$
 
 </div>
 
-</div>
-
-<br>
-
 <div class="encadre">
 <div class="encadre-titre">Pourquoi un gradient&nbsp;? La force de Kelvin sans analyse vectorielle</div>
 <p>Un dipôle, ce sont deux charges opposées $+q$ et $-q$ séparées par une petite distance $d$, avec $p=qd$. Le champ tire la charge positive dans son sens et la charge négative en sens inverse. Tout dépend alors de ce que vaut le champ <em>à chacune des deux extrémités</em>.</p>
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 600 250" role="img" aria-label="À gauche, un dipôle dans un champ uniforme : les forces sur ses deux charges sont égales et opposées, la résultante est nulle. À droite, un dipôle dans un champ plus intense d'un côté : la charge située dans le champ fort est tirée plus fort que l'autre n'est repoussée, et le dipôle est attiré vers le champ fort." style="width:100%;max-width:600px;height:auto;">
 <defs><marker id="kem" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#970E53"/></marker></defs>
 <defs><marker id="ket" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#006C65"/></marker></defs>
@@ -420,8 +298,8 @@ $$
 <text x="450" y="205" text-anchor="middle" font-size="12.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" >la charge en champ fort est plus tirée que</text>
 <text x="450" y="223" text-anchor="middle" font-size="13" fill="#334155" font-family="Georgia,'Times New Roman',serif" >l'autre n'est repoussée : le dipôle avance</text>
 </svg>
+<p class="schema-cap">Un dipôle est un objet neutre&nbsp;: le champ ne peut le déplacer qu'en tirant inégalement sur ses deux extrémités.</p>
 </div>
-<p class="legende">Un dipôle est un objet neutre&nbsp;: le champ ne peut le déplacer qu'en tirant inégalement sur ses deux extrémités.</p>
 
 <p><b>Champ uniforme&nbsp;:</b><br>
 Le champ est le même aux deux bouts. Les deux forces, $+qE$ et $-qE$, se compensent exactement. Le dipôle peut pivoter s'il est de travers, mais son centre ne bouge pas. C'est une lutte à la corde entre deux équipes de même force.</p>
@@ -445,7 +323,8 @@ Un mètre cube d'eau contient un moment dipolaire total $P$. Il suffit donc de r
 </ul>
 </div>
 
-<div id="preuve">
+<div class="bloc bloc-ex">
+<div class="bloc-titre">Test en champ uniforme</div>
 
 C'est précisément le premier argument expérimental développé par Ziaei-Moayyed *et al.* dans l'article du *Journal of Chemical Education* référencé en fin de page&nbsp;: en faisant passer le filet d'eau entre les deux plaques parallèles d'un condensateur plan où règne un **champ électrique uniforme** ($\vec{\nabla} E = \vec{0}$), un jet purement dipolaire ne devrait subir strictement aucune force ($\vec{f}\_{\text{dip}} = \vec{0}$). Or l'expérience montre au contraire une déviation spectaculaire vers la plaque de signe opposé&nbsp;!
 
@@ -457,9 +336,8 @@ Dans le cas d'une règle électrisée, le champ électrique varie avec la distan
 
 L'encadré sur $\varepsilon\_r$ nous a prévenus&nbsp;: le champ qui règne dans l'eau est plus faible que le champ appliqué, parce que l'eau polarisée riposte. Ignorons-le délibérément dans un premier temps, et faisons comme si le champ à l'intérieur du filet était égal au champ extérieur créé par la règle, $\vec{E}\_{\text{int}} \approx \vec{E}$. C'est le cas le plus favorable aux dipôles&nbsp;: nous obtiendrons ainsi un **majorant** de leur effet. La densité volumique de force dipolaire vaut alors&nbsp;:
 
-<div id="theo">
-
-<div id="grosseformule">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Force dipolaire, calcul naïf</div>
 
 $$
 f_{\text{dip, naïf}} = \frac{\varepsilon_0(\varepsilon_r - 1)E^2}{r}
@@ -467,15 +345,10 @@ $$
 
 </div>
 
-</div>
-
-<br>
-
-<div id="preuve">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Calcul de la force dipolaire</div>
 
 En remplaçant $\vec{P} \approx \varepsilon\_0(\varepsilon\_r - 1)\vec{E}$ dans l'expression de la force de Kelvin, il vient&nbsp;:
-
-<div id="grosseformule">
 
 $$
 \begin{aligned}
@@ -485,31 +358,22 @@ $$
 \end{aligned}
 $$
 
-</div>
-
 où l'on a utilisé l'identité d'analyse vectorielle $\vec{\nabla}(E^2) = 2(\vec{E}\cdot\vec{\nabla})\vec{E} + 2\vec{E}\wedge(\vec{\nabla}\wedge\vec{E})$, qui se simplifie en électrostatique car le champ est à circulation conservative ($\vec{\nabla}\wedge\vec{E} = \vec{0}$).
 
 Puisque le champ radial créé par la règle varie en $E(r) \propto 1/r$ à la distance $r$ de son axe, on a $\frac{\mathrm{d}E}{\mathrm{d}r} = -\frac{E}{r}$, d'où la norme du gradient de $E^2$&nbsp;:
-
-<div id="grosseformule">
 
 $$
 \left\\|\vec{\nabla}\left(E^2\right)\right\\| = \left|\frac{\mathrm{d}}{\mathrm{d}r}\left(E^2\right)\right| = 2 E \left|\frac{\mathrm{d}E}{\mathrm{d}r}\right| = \frac{2 E^2}{r}
 $$
 
-</div>
-
 En multipliant par $\frac{1}{2}\varepsilon\_0(\varepsilon\_r - 1)$, on obtient bien $f\_{\text{dip, naïf}} = \frac{\varepsilon\_0(\varepsilon\_r - 1)E^2}{r}$.
 
 </div>
 
-<br>
-
 En divisant cette force volumique par la masse volumique de l'eau ($\rho = \pu{1000 kg/m3}$), on obtient une première estimation (très généreuse) de l'accélération transversale à $r = \pu{2 cm}$ de la règle&nbsp;:
 
-<div id="theo">
-
-<div id="grosseformule">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Accélération dipolaire, calcul naïf</div>
 
 $$
 \begin{aligned}
@@ -521,10 +385,6 @@ $$
 
 </div>
 
-</div>
-
-<br>
-
 Quelle déviation latérale une telle accélération transversale $a$ produit-elle sur le filet d'eau&nbsp;?
 
 Le filet ne tombe pas à vitesse constante. On ouvre à peine le robinet pour obtenir un filet fin et régulier ($v\_0 \approx \pu{0,3 à 0,4 m/s}$ à la sortie, en $z = 0$), puis l'eau accélère en chute libre selon la loi de Torricelli&nbsp;:
@@ -535,7 +395,9 @@ $$v\_z(z) = \sqrt{v\_0^2 + 2 g z}.$$
 
 Les mouvements horizontal et vertical étant indépendants, cette accélération verticale ne modifie pas la déviation latérale elle-même&nbsp;: elle fixe seulement la durée des **deux étapes** de la déviation, comme pour un faisceau d'électrons qui traverse puis quitte les plaques déviatrices d'un oscilloscope&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Les deux étapes de la déviation</div>
+
 <ul style="margin-top:1em; margin-bottom:0em;">
 <li><b>Étape 1 — Traversée de la zone d'interaction face à la règle ($h \approx \pu{5 cm}$)</b>&nbsp;: lorsque l'eau arrive à la hauteur de la règle (placée dans la partie haute continue du jet, vers $z \approx \pu{6 à 9 cm}$ sous le robinet), sa vitesse verticale vaut déjà $v_{z,1} = \sqrt{v_0^2 + 2gz} \approx \pu{1,2 m/s}$. Elle traverse donc la zone de champ intense ($h \approx \pu{5 cm}$) en une durée $\Delta t_1 \approx \frac{h}{v_{z,1}} \approx \pu{0,04 s}$, pendant laquelle elle subit l'accélération transversale $a$&nbsp;:
 <ul style="margin-top:0.5em; margin-bottom:1em;">
@@ -548,17 +410,13 @@ Les mouvements horizontal et vertical étant indépendants, cette accélération
 
 La déviation latérale totale $\Delta x\_{\text{tot}}$ au bas du jet s'écrit donc exactement&nbsp;:
 
-<div id="grosseformule">
 $$
 \Delta x_{\text{tot}} = \underbrace{\frac{1}{2} a (\Delta t_1)^2}_{\Delta x_1 \text{ (interaction)}} + \underbrace{(a \, \Delta t_1)\Delta t_2}_{\Delta x_2 \text{ (vol libre)}} = a \, \Delta t_1 \left(\frac{1}{2}\Delta t_1 + \Delta t_2\right)
 $$
-</div>
 
 </div>
 
-<br>
-
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 340 395" role="img" aria-label="Le filet s'incurve dans la zone d'interaction de hauteur h, puis continue de s'écarter pendant la chute libre sur la hauteur D" style="width:100%;max-width:340px;height:auto;">
 <rect x="111" y="12" width="28" height="14" rx="3" fill="#cbd5e1"/>
 <rect x="40" y="85.0" width="260" height="50.0" fill="#f7ecf1"/>
@@ -586,18 +444,14 @@ $$
 <text x="184.3" y="265.0" text-anchor="start" font-size="12" fill="#64748b" font-family="Georgia,'Times New Roman',serif" >vitesse latérale</text>
 <text x="184.3" y="280.0" text-anchor="start" font-size="12" fill="#64748b" font-family="Georgia,'Times New Roman',serif" >constante</text>
 </svg>
+<p class="schema-cap">La déviation en deux temps (échelle horizontale très dilatée). Dans la zone d'interaction, le filet s'incurve de $\Delta x_1$ et acquiert une vitesse latérale. Pendant la chute libre qui suit, cette vitesse latérale reste constante et le filet s'écarte encore de $\Delta x_2$, bien plus grand.</p>
 </div>
-<p class="legende">La déviation en deux temps (échelle horizontale très dilatée). Dans la zone d'interaction, le filet s'incurve de $\Delta x_1$ et acquiert une vitesse latérale. Pendant la chute libre qui suit, cette vitesse latérale reste constante et le filet s'écarte encore de $\Delta x_2$, bien plus grand.</p>
 
 Avec l'accélération surestimée $a\_{\text{dip, naïf}} \approx \pu{0,35 m/s2}$, la déviation vaut à peine $\Delta x\_1 \approx \pu{0,28 mm}$ à la sortie de la zone d'interaction, et n'atteint au bas de la chute que&nbsp;:
-
-<div id="grosseformule">
 
 $$
 \Delta x_{\text{dip, naïf}} \approx \pu{0,35 m/s2} \times \pu{0,04 s} \times (\pu{0,02 s} + \pu{0,10 s}) \approx \pu{0,28 mm} + \pu{1,4 mm} \approx \pu{1,7 mm}
 $$
-
-</div>
 
 Mais la réalité est encore **quarante fois pire** pour l'hypothèse des dipôles&nbsp;!
 
@@ -607,11 +461,10 @@ Il est temps de lever l'hypothèse $\vec{E}\_{\text{int}} \approx \vec{E}$, dont
 
 Pour une lame placée en travers du champ, nous avons trouvé $\vec{E}\_{\text{dép}} = -\frac{\vec{P}}{\varepsilon\_0}$, et donc un champ intérieur divisé par $\varepsilon\_r = 80$. Mais notre filet n'est pas une lame&nbsp;: c'est un **cylindre**, que le champ de la règle attaque de côté. Les charges liées se répartissent alors sur ses deux flancs arrondis (négatives du côté de la règle si celle-ci est positive, positives du côté opposé), et non plus sur deux plans qui se font face. Des charges ainsi étalées sur une surface courbe écrantent moins bien que les deux armatures d'un condensateur&nbsp;: la riposte est exactement deux fois plus faible.
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Champ dépolarisant d'un cylindre</div>
 
 À l'intérieur d'un cylindre diélectrique polarisé uniformément selon une direction perpendiculaire à son axe, les charges de polarisation créent un **champ dépolarisant** uniforme&nbsp;:
-
-<div id="grosseformule">
 
 $$
 \vec{E}\_{\text{dép}} = -\frac{\vec{P}}{2\varepsilon\_0} \qquad \Longrightarrow \qquad \vec{E}\_{\text{int}} = \vec{E} + \vec{E}\_{\text{dép}} = \vec{E} - \frac{\vec{P}}{2\varepsilon\_0}
@@ -619,11 +472,7 @@ $$
 
 </div>
 
-</div>
-
-<br>
-
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 380 230" role="img" aria-label="Coupe du filet d'eau : la polarisation fait apparaître des charges sur ses flancs, qui créent à l'intérieur un champ opposé au champ extérieur" style="width:100%;max-width:380px;height:auto;">
 <defs><marker id="fp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#970E53" stroke-width="1.6"/></marker></defs>
 <defs><marker id="fpb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#004D80" stroke-width="1.6"/></marker></defs>
@@ -657,14 +506,13 @@ $$
 <text x="22.0" y="35.5" text-anchor="start" font-size="15" fill="#970E53" font-family="Georgia,'Times New Roman',serif" font-style="italic" >E</text>
 <text x="190.0" y="225.0" text-anchor="middle" font-size="12" fill="#64748b" font-family="Georgia,'Times New Roman',serif" >coupe horizontale du filet d'eau</text>
 </svg>
+<p class="schema-cap">Coupe du filet d'eau. La polarisation fait apparaître des charges liées sur ses flancs&nbsp;: négatives du côté d'où vient le champ, positives de l'autre. Elles créent à l'intérieur un champ dépolarisant opposé au champ extérieur, si bien que le champ intérieur n'en vaut plus que le quarantième.</p>
 </div>
-<p class="legende">Coupe du filet d'eau. La polarisation fait apparaître des charges liées sur ses flancs&nbsp;: négatives du côté d'où vient le champ, positives de l'autre. Elles créent à l'intérieur un champ dépolarisant opposé au champ extérieur, si bien que le champ intérieur n'en vaut plus que le quarantième.</p>
 
-<br>
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">D'où vient la formule $\vec{E}_{\text{dép}} = -\frac{\vec{P}}{2\varepsilon_0}$&nbsp;?</div>
 
-<div id="preuve">
-
-**D'où vient la formule $\vec{E}\_{\text{dép}} = -\frac{\vec{P}}{2\varepsilon\_0}$&nbsp;?** On la retrouve très simplement par **superposition**&nbsp;:
+On la retrouve très simplement par **superposition**&nbsp;:
 
 1. **Champ interne d'un cylindre uniformément chargé en volume**&nbsp;: considérons d'abord un cylindre infini d'axe $Oz$ et de rayon $a$ portant une densité volumique de charge uniforme $+\rho\_0$. Par symétrie, le champ électrostatique en un point intérieur $M$ situé à la distance $r < a$ de l'axe est radial&nbsp;: $\vec{E}\_+(M) = E\_+(r)\vec{u}\_r$. Le théorème de Gauss appliqué à un cylindre coaxial de rayon $r$ et de hauteur $h$ donne&nbsp;:<br>
    $\displaystyle 2\pi r h \\, E\_+(r) = \frac{Q\_{\text{int}}}{\varepsilon\_0} = \frac{\rho\_0 (\pi r^2 h)}{\varepsilon\_0} \quad \Longrightarrow \quad \vec{E}\_+(M) = \frac{\rho\_0}{2\varepsilon\_0}\overrightarrow{OM}$<br>
@@ -677,17 +525,14 @@ $$
 
 </div>
 
-<br>
-
 Le raisonnement est ensuite le même que dans l'encadré, au facteur $\frac{1}{2}$ près. En combinant $\vec{E}\_{\text{int}} = \vec{E} - \frac{\vec{P}}{2\varepsilon\_0}$ avec la loi constitutive du diélectrique $\vec{P} = \varepsilon\_0(\varepsilon\_r - 1)\vec{E}\_{\text{int}}$, on élimine $\vec{P}$ en une ligne&nbsp;:
 
 $$\vec{E}\_{\text{int}} + \frac{\varepsilon\_r - 1}{2}\vec{E}\_{\text{int}} = \vec{E} \quad \Longleftrightarrow \quad \frac{\varepsilon\_r + 1}{2}\vec{E}\_{\text{int}} = \vec{E}$$
 
 ce qui donne le champ électrique réellement ressenti par les molécules d'eau à l'intérieur du filet ainsi que le vecteur polarisation effectif&nbsp;:
 
-<div id="theo">
-
-<div id="grosseformule">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Champ intérieur et polarisation du filet</div>
 
 $$
 \vec{E}_{\text{int}} = \frac{2}{\varepsilon_r + 1}\vec{E} \approx \frac{\vec{E}}{40} \qquad \text{et} \qquad \vec{P} = 2\varepsilon_0 \frac{\varepsilon_r - 1}{\varepsilon_r + 1}\vec{E}
@@ -695,15 +540,12 @@ $$
 
 </div>
 
-</div>
-
-<br>
-
 À cause du champ dépolarisant, le champ électrique à l'intérieur du filet d'eau est **quarante fois plus faible** que le champ extérieur dans l'air&nbsp;! C'est moitié moins que pour la lame de l'encadré (quatre-vingts fois), mais cela reste considérable.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">La forme fixe le facteur</div>
 
-**La forme fixe le facteur&nbsp;:** lame, cylindre ou sphère, dans les trois cas le champ dépolarisant est uniforme et s'écrit $\vec{E}\_{\text{dép}} = -N\frac{\vec{P}}{\varepsilon\_0}$, où $N$ est un nombre purement géométrique. Le même calcul donne alors $E\_{\text{int}} = \frac{E}{1 + N(\varepsilon\_r - 1)}$.
+Lame, cylindre ou sphère, dans les trois cas le champ dépolarisant est uniforme et s'écrit $\vec{E}\_{\text{dép}} = -N\frac{\vec{P}}{\varepsilon\_0}$, où $N$ est un nombre purement géométrique. Le même calcul donne alors $E\_{\text{int}} = \frac{E}{1 + N(\varepsilon\_r - 1)}$.
 
 <ul>
 <li>Lame en travers du champ&nbsp;: $N = 1$, le champ est divisé par $\varepsilon_r = 80$.</li>
@@ -717,19 +559,17 @@ Plus la surface qui porte les charges liées est « refermée » autour du volum
 
 Il n'y a même pas besoin de refaire le calcul vectoriel de $(\vec{P}\cdot\vec{\nabla})\vec{E}$&nbsp;: en comparant $\vec{P} = 2\varepsilon\_0\frac{\varepsilon\_r - 1}{\varepsilon\_r + 1}\vec{E}$ à l'expression naïve $\vec{P}\_{\text{naïf}} = \varepsilon\_0(\varepsilon\_r - 1)\vec{E}$, on voit qu'il suffit de diviser la force et l'accélération naïves par $\frac{\varepsilon\_r + 1}{2} = \frac{81}{2} = 40,5$&nbsp;!
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Conséquence</div>
 
 On remarque au passage une conséquence physique frappante&nbsp;: puisque le facteur $\frac{\varepsilon\_r - 1}{\varepsilon\_r + 1} = \frac{79}{81} \approx 0,975 \approx 1$ sature dès que $\varepsilon\_r \gg 1$, la très forte permittivité diélectrique de l'eau ($\varepsilon\_r \approx 80$) est presque entièrement neutralisée par le champ dépolarisant&nbsp;! Un liquide très polaire comme l'eau subit ainsi à peine trois fois plus de force dipolaire qu'un alcane totalement apolaire comme l'hexane ($\varepsilon\_r \approx 1,9$, pour lequel $\frac{\varepsilon\_r - 1}{\varepsilon\_r + 1} \approx 0,31$).
 
 </div>
 
-<br>
-
 La véritable force volumique dipolaire $f\_{\text{dip}}$ et l'accélération transversale $a\_{\text{dip}} = \frac{f\_{\text{dip}}}{\rho}$ communiquée au filet d'eau par ses dipôles moléculaires plafonnent donc à&nbsp;:
 
-<div id="theo">
-
-<div id="grosseformule">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Force et accélération dipolaires corrigées</div>
 
 $$
 \begin{aligned}
@@ -740,27 +580,19 @@ $$
 
 </div>
 
-</div>
-
 En reprenant exactement la même cinématique de chute libre en deux temps ($\Delta t\_1 \approx \pu{0,04 s}$ sur la hauteur d'interaction $h = \pu{5 cm}$ face à la règle, suivis de $\Delta t\_2 \approx \pu{0,10 s}$ de vol libre sur $D = \pu{20 cm}$ jusqu'au bas du jet), la déviation latérale $\Delta x\_{\text{dip}}$ produite par la polarité des molécules d'eau vaut simplement $\frac{\Delta x\_{\text{dip, naïf}}}{40,5}$ et plafonne à&nbsp;:
-
-<div id="grosseformule">
 
 $$
 \Delta x_{\text{dip}} = a_{\text{dip}} \\, \Delta t_1 \left(\frac{1}{2}\Delta t_1 + \Delta t_2\right) = \frac{\Delta x_{\text{dip, naïf}}}{40,5} \approx \pu{0,04 mm} = \pu{40 \mu m}
 $$
 
-</div>
-
 Quarante micromètres au fond de l'évier (et à peine $\pu{7 \mu m}$ à la sortie de la zone d'interaction)&nbsp;: c'est totalement imperceptible à l'œil nu, et pourtant...
-
 
 <div style="text-align: center; margin: 24px auto;">
   <video src="/filetdeau_boomerang.mp4" autoplay loop muted playsinline style="width: 200px; max-width: 100%; border-radius: 8px; display: inline-block;"></video>
 </div>
 
 Or, comme le montre la vidéo ci-dessus, la déviation réellement observée atteint facilement le centimètre, soit des centaines de fois plus. D'où vient-elle&nbsp;?
-
 
 ## Le vrai coupable : la conduction ionique
 
@@ -776,8 +608,7 @@ Que se passe-t-il lorsqu'on approche la règle chargée (disons négativement, $
 <li>Au lieu de subir une minuscule force en gradient de champ sur des dipôles neutres, cette portion chargée du filet d'eau subit directement la <b>force de Coulomb</b> $\vec{F} = q\vec{E}$&nbsp;!</li>
 </ol>
 
-
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 480 470" role="img" aria-label="Influence : la règle chargée négativement attire des ions positifs sur le flanc du filet qui lui fait face et repousse les ions négatifs vers la terre ; le filet chargé est attiré et ses gouttes emportent leur charge" style="width:100%;max-width:480px;height:auto;">
 <defs><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#004D80" stroke-width="1.6"/></marker></defs>
 <path d="M76,58 L206,58 Q228,58 228,80 L228,140 L196,140 L196,90 L76,90 Z" fill="#e8edf3" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/>
@@ -820,10 +651,8 @@ Que se passe-t-il lorsqu'on approche la règle chargée (disons négativement, $
 <circle cx="366.0" cy="451.5" r="5.8" fill="#fff" stroke="#970E53" stroke-width="1.5"/><line x1="362.9" y1="451.5" x2="369.0" y2="451.5" stroke="#970E53" stroke-width="1.8" /><line x1="366.0" y1="448.5" x2="366.0" y2="454.5" stroke="#970E53" stroke-width="1.8" />
 <text x="325.0" y="427.5" text-anchor="end" font-size="13" fill="#970E53" font-family="Georgia,'Times New Roman',serif" >gouttes chargées</text>
 </svg>
+<p class="schema-cap">Électrisation par influence. La règle, chargée négativement, attire les ions positifs de l'eau sur le flanc du filet qui lui fait face, et repousse les ions négatifs dans la tuyauterie, jusqu'à la terre. Le filet, désormais chargé, est attiré par la règle, et ses gouttes emportent leur charge.</p>
 </div>
-<p class="legende">Électrisation par influence. La règle, chargée négativement, attire les ions positifs de l'eau sur le flanc du filet qui lui fait face, et repousse les ions négatifs dans la tuyauterie, jusqu'à la terre. Le filet, désormais chargé, est attiré par la règle, et ses gouttes emportent leur charge.</p>
-
-<br>
 
 Vérifions par le calcul que les ions ont le temps de migrer et évaluons l'accélération de Coulomb correspondante&nbsp;:
 
@@ -831,26 +660,22 @@ Vérifions par le calcul que les ions ont le temps de migrer et évaluons l'acc�
 
 Dans un milieu de conductivité $\sigma$ et de permittivité $\varepsilon = \varepsilon_r \varepsilon_0$, la combinaison de la loi d'Ohm locale ($\vec{j} = \sigma \vec{E}$), de la conservation de la charge ($\vec{\nabla}\cdot\vec{j} + \frac{\partial \rho_e}{\partial t} = 0$) et de l'équation de Maxwell-Gauss ($\vec{\nabla}\cdot\vec{E} = \frac{\rho_e}{\varepsilon}$) donne l'évolution temporelle de la densité de charge libre&nbsp;:
 
-<div id="theo">
-<div id="grosseformule">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Relaxation de la densité de charge</div>
 
 $$
 \frac{\partial \rho_e}{\partial t} + \frac{\sigma}{\varepsilon_r \varepsilon_0}\rho_e = 0 \quad \Longrightarrow \quad \rho_e(t) = \rho_e(0)\\,\mathrm{e}^{-t/\tau_e}
 $$
 
 </div>
-</div>
 
-<br>
-
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Temps de relaxation de Maxwell</div>
 
 Le temps caractéristique $\displaystyle \tau_e = \frac{\varepsilon_r \varepsilon_0}{\sigma}$ est appelé <b>temps de relaxation de Maxwell</b>.<br>
  Il mesure la durée nécessaire aux porteurs de charge pour migrer vers la surface et annuler le champ électrique à l'intérieur du conducteur.
 
 </div>
-
-<br>
 
 * Pour **l'eau du robinet** ($\sigma \approx \pu{5e-2 S/m}$)&nbsp;:
   $$\tau_e = \frac{80 \times \pu{8,85e-12}}{\pu{5e-2}} \approx \pu{1,4e-8 s} = \pu{14 ns}$$
@@ -859,16 +684,14 @@ Le temps caractéristique $\displaystyle \tau_e = \frac{\varepsilon_r \varepsilo
 
 Dans tous les cas, ce temps de relaxation $\tau\_e$ est **beaucoup plus court que le temps de passage dans la zone d'interaction** ($\Delta t\_1 \approx \pu{40 ms}$)&nbsp;! Même l'eau déminéralisée se comporte donc, à l'échelle de l'expérience, comme un **conducteur parfait équipotentiel** au potentiel de la terre ($V = 0$).
 
-
 ### Calcul de la force de Coulomb sur la charge induite
 
 Modélisons le filet d'eau continu, de rayon $a \approx \pu{1 mm}$, comme un cylindre conducteur relié à la terre ($V = 0$), placé à la distance $r \approx \pu{2 cm}$ ($r \gg a$) de la règle électrisée. Celle-ci est portée à un potentiel $V\_0$ de quelques kilovolts et crée, à la distance $r$, le champ électrique $E$.
 
 **Quelle charge le filet accumule-t-il&nbsp;?** Au départ, le filet est neutre. Les ions affluent depuis le robinet tant qu'il règne un champ électrique dans l'eau, et s'arrêtent dès que le filet est revenu au potentiel de la terre&nbsp;: la charge induite par unité de longueur, $\lambda\_q$, prend juste la valeur qu'il faut pour que son propre champ compense celui de la règle à l'intérieur de l'eau. Le filet et la règle se comportent donc comme les deux armatures d'un **condensateur**&nbsp;: la charge du filet est proportionnelle à la tension $|V\_0|$ entre eux, $|\lambda\_q| = C\_\ell |V\_0|$, où $C\_\ell$ est la capacité par unité de longueur d'un fin cylindre de rayon $a$ vu depuis la distance $r$&nbsp;:
 
-<div id="theo">
-
-<div id="grosseformule">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Capacité linéique et charge induite</div>
 
 $$
 C_\ell \approx \frac{2\pi\varepsilon_0}{\ln(r/a)}, \qquad E \sim \frac{|V_0|}{r \ln(r/a)} \qquad \text{et} \qquad |\lambda_q| \approx C_\ell |V_0| \approx 2\pi\varepsilon_0 E \\, r
@@ -876,13 +699,8 @@ $$
 
 </div>
 
-</div>
-
-<br>
-
-<div id="preuve">
-
-**Détail du raisonnement donnant $C\_\ell$, $E$ et $|\lambda\_q|$&nbsp;:**
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Détail du raisonnement donnant $C_\ell$, $E$ et $|\lambda_q|$</div>
 
 1. **Champ propre créé par le cylindre d'eau chargé (théorème de Gauss)**&nbsp;: une fois que la règle a induit la charge linéique $\lambda\_q$ sur le filet d'eau de rayon $a$, les lignes de champ au voisinage du fin filet ($\rho \ge a$) convergent vers ce cylindre conducteur. Le théorème de Gauss appliqué à un cylindre coaxial de rayon $\rho$ et de hauteur $h$ donne l'expression radiale du champ au voisinage du filet&nbsp;:<br>
    $\displaystyle 2\pi \rho h \\, E(\rho) = \frac{Q\_{\text{int}}}{\varepsilon\_0} = \frac{|\lambda\_q| h}{\varepsilon\_0} \quad \Longrightarrow \quad E(\rho) = \frac{|\lambda\_q|}{2\pi\varepsilon\_0 \rho}$
@@ -899,12 +717,10 @@ $$
 
 </div>
 
-<br>
-
 La force électrostatique de Coulomb par unité de longueur de filet vaut alors $F\_\ell = |\lambda\_q| E \approx 2\pi\varepsilon\_0 r E^2$. En divisant par la masse linéique du filet d'eau ($\mu = \rho \pi a^2$), on obtient l'accélération transversale $a\_{\text{ion}}$ due aux charges libres induites&nbsp;:
 
-<div id="theo">
-<div id="grosseformule">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Accélération due aux ions</div>
 
 $$
 \begin{aligned}
@@ -915,27 +731,19 @@ a_{\text{ion}} &= \frac{F_\ell}{\mu} = \frac{2\pi\varepsilon_0 r E^2}{\rho \pi a
 $$
 
 </div>
-</div>
 
-<br>
-
-<div id="preuve">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Ions et dipôles</div>
 
 On remarque d'ailleurs que le rapport entre l'accélération ionique $a\_{\text{ion}}$ et l'accélération dipolaire $a\_{\text{dip}}$ ne dépend ni de l'intensité du champ électrique $E$, ni de la masse volumique $\rho$&nbsp;:
-
-<div id="grosseformule">
 
 $$
 \frac{a_{\text{ion}}}{a_{\text{dip}}} = \frac{\varepsilon_r + 1}{\varepsilon_r - 1}\left(\frac{r}{a}\right)^2 \approx \left(\frac{r}{a}\right)^2 \approx \left(\frac{\pu{20 mm}}{\pu{1 mm}}\right)^2 = 400
 $$
 
-</div>
-
 Pour un filet d'eau millimétrique situé à $1$ ou $\pu{2 cm}$ de la règle, la force de Coulomb sur les ions libres induits l'emporte donc systématiquement d'un facteur $100$ à $1000$ (**deux à trois ordres de grandeur**) sur la force dipolaire&nbsp;!
 
 </div>
-
-<br>
 
 Appliquons maintenant notre cinématique de chute libre en deux temps (voir le schéma plus haut) avec cette accélération $a\_{\text{ion}} \approx \pu{3,5 m/s2}$ (pour la règle placée à $r = \pu{2 cm}$)&nbsp;:
 
@@ -944,25 +752,21 @@ Appliquons maintenant notre cinématique de chute libre en deux temps (voir le s
 
 Au bas du jet, la déviation latérale totale atteint alors&nbsp;:
 
-<div id="theo">
-<div id="grosseformule">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Déviation due aux ions</div>
 
 $$
 \Delta x\_{\text{ion}} = \underbrace{\frac{1}{2} a\_{\text{ion}} (\Delta t\_1)^2}\_{\approx \\, \pu{0,28 cm}} + \underbrace{(a\_{\text{ion}} \\, \Delta t\_1)\Delta t\_2}\_{\approx \\, \pu{1,4 cm}} = a\_{\text{ion}} \\, \Delta t\_1 \left(\frac{1}{2}\Delta t\_1 + \Delta t\_2\right) \approx \pu{1,7 cm} 
 $$
 
 </div>
-</div>
 
-<br>
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Et si l'on approche la règle à $r = \pu{1 cm}$ du filet&nbsp;?</div>
 
-<div id="preuve">
-
-**Et si l'on approche la règle à $r = \pu{1 cm}$ du filet&nbsp;?** À potentiel $|V\_0| \approx \pu{6 kV}$ fixé sur la règle, rapprocher celle-ci de $r = \pu{2 cm}$ à $r = \pu{1 cm}$ fait grimper le champ électrique à $E \approx \frac{|V\_0|}{r\ln(r/a)} \approx \frac{\pu{6000 V}}{\pu{0,01 m}\times \ln(10)} \approx \pu{2,6e5 V/m}$. Comme $a\_{\text{ion}} = \frac{2\varepsilon\_0 r E^2}{\rho a^2} \propto \frac{V\_0^2}{r[\ln(r/a)]^2}$, l'accélération ionique triple pour atteindre $a\_{\text{ion}} \approx \pu{12 m/s2}$ (supérieure à $g$&nbsp;!), ce qui produit en bas de la chute une déviation $\Delta x\_{\text{ion}} \approx \pu{5 à 6 cm}$, tandis que la déviation dipolaire reste de l'ordre du demi-millimètre ($\Delta x\_{\text{dip}} = \frac{\Delta x\_{\text{ion}}}{(r/a)^2} = \frac{\Delta x\_{\text{ion}}}{100} \approx \pu{0,5 mm}$).
+À potentiel $|V\_0| \approx \pu{6 kV}$ fixé sur la règle, rapprocher celle-ci de $r = \pu{2 cm}$ à $r = \pu{1 cm}$ fait grimper le champ électrique à $E \approx \frac{|V\_0|}{r\ln(r/a)} \approx \frac{\pu{6000 V}}{\pu{0,01 m}\times \ln(10)} \approx \pu{2,6e5 V/m}$. Comme $a\_{\text{ion}} = \frac{2\varepsilon\_0 r E^2}{\rho a^2} \propto \frac{V\_0^2}{r[\ln(r/a)]^2}$, l'accélération ionique triple pour atteindre $a\_{\text{ion}} \approx \pu{12 m/s2}$ (supérieure à $g$&nbsp;!), ce qui produit en bas de la chute une déviation $\Delta x\_{\text{ion}} \approx \pu{5 à 6 cm}$, tandis que la déviation dipolaire reste de l'ordre du demi-millimètre ($\Delta x\_{\text{dip}} = \frac{\Delta x\_{\text{ion}}}{(r/a)^2} = \frac{\Delta x\_{\text{ion}}}{100} \approx \pu{0,5 mm}$).
 
 </div>
-
-<br>
 
 **Bilan.** Pour la règle placée à $\pu{2 cm}$ du filet&nbsp;:
 
@@ -974,7 +778,6 @@ $$
 
 Seule la conduction ionique rend compte des déviations observées.
 
-
 ## Coup de grâce : la charge des gouttelettes
 
 Lorsqu'un fin filet d'eau s'écoule d'un robinet ou d'une burette, il ne reste pas cylindrique indéfiniment&nbsp;: au bout de quelques centimètres (typiquement $10$ à $\pu{15 cm}$), la tension superficielle amplifie les petites perturbations de surface et fragmente la colonne continue en un train de gouttelettes isolées. C'est l'**instabilité de Plateau-Rayleigh**.
@@ -984,7 +787,7 @@ Cette rupture du jet fournit le test expérimental ultime pour départager les d
 * **Si l'on place la règle en haut, face à la partie continue du jet**&nbsp;: les ions migrent depuis le robinet, chargent le bas de la colonne continue, et lorsque les gouttes se détachent à la hauteur de rupture, **chaque goutte emporte avec elle une charge électrique nette piégée** ($q\_{\text{goutte}} \neq 0$)&nbsp;! Si l'on recueille l'eau déviée dans un bécher relié à un électromètre (cylindre de Faraday), l'électromètre s'affole et mesure une charge électrique considérable (c'est d'ailleurs le principe exact du [générateur électrostatique à gouttes d'eau](https://fr.wikipedia.org/wiki/Générateur_électrostatique_de_Kelvin) de **Lord Kelvin**).
 * **Si l'on approche la règle uniquement en bas, face aux gouttes déjà formées**, en prenant soin de blinder la partie haute continue par un tube métallique relié à la terre&nbsp;: chaque gouttelette étant désormais isolée dans l'air, elle ne peut plus échanger d'ions avec le robinet et sa charge nette reste strictement nulle ($q\_{\text{goutte}} = 0$). Or ces gouttes sont toujours faites de molécules d'eau polaires&nbsp;: si c'était la polarité des molécules qui déviait le jet, elles devraient être déviées tout autant. En pratique, **on n'observe aucune déviation**.
 
-<div class="svg-container">
+<div class="schema">
 <svg viewBox="0 0 205 410" role="img" aria-label="Selon les manuels, le jet ne serait pratiquement pas dévié" style="width:100%;max-width:205px;height:auto;">
 <style>.gt0{offset-path:path('M0.03,0.00 L0.03,2.25 L0.03,4.50 L0.03,6.75 L0.03,9.00 L0.03,11.25 L0.03,13.50 L0.03,15.75 L0.03,18.00 L0.03,20.25 L0.04,22.50 L0.04,24.75 L0.04,27.00 L0.04,29.25 L0.04,31.50 L0.04,33.75 L0.04,36.00 L0.04,38.25 L0.04,40.50 L0.04,42.75 L0.04,45.00 L0.04,47.25 L0.04,49.50 L0.05,51.75 L0.05,54.00 L0.05,56.25 L0.05,58.50 L0.05,60.75 L0.05,63.00 L0.05,65.25 L0.05,67.50 L0.05,69.75 L0.05,72.00 L0.05,74.25 L0.05,76.50 L0.05,78.75 L0.06,81.00 L0.06,83.25 L0.06,85.50 L0.06,87.75 L0.06,90.00 L0.06,92.25 L0.06,94.50 L0.06,96.75 L0.06,99.00 L0.06,101.25 L0.06,103.50 L0.06,105.75 L0.06,108.00 L0.06,110.25 L0.07,112.50 L0.07,114.75 L0.07,117.00 L0.07,119.25 L0.07,121.50 L0.07,123.75 L0.07,126.00 L0.07,128.25 L0.07,130.50 L0.07,132.75 L0.07,135.00 L0.07,137.25 L0.07,139.50 L0.07,141.75 L0.07,144.00 L0.08,146.25 L0.08,148.50');offset-distance:40%;offset-rotate:0deg}@keyframes gt0-k{from{offset-distance:0%}to{offset-distance:100%}}@media (prefers-reduced-motion:no-preference){.gt0{animation:gt0-k 0.9s cubic-bezier(0.35,0,0.9,0.7) infinite}}</style>
 <text x="102.5" y="18.0" text-anchor="middle" font-size="13.5" fill="#334155" font-family="Georgia,'Times New Roman',serif" >Manuels : dipôles seuls</text>
@@ -1055,14 +858,12 @@ Cette rupture du jet fournit le test expérimental ultime pour départager les d
 <text x="70.0" y="376.5" text-anchor="middle" font-size="11.5" fill="#64748b" font-family="Georgia,'Times New Roman',serif" >charge recueillie : 0</text>
 <text x="102.5" y="396.5" text-anchor="middle" font-size="13.5" fill="#334155" font-family="Georgia,'Times New Roman',serif" font-style="italic" >Δx ≈ 0</text>
 </svg>
+<p class="schema-cap">Trois expériences (échelle horizontale doublée). Si seuls les dipôles agissaient (à gauche), la déviation serait invisible. Dans l'eau réelle (au centre), la règle attire des ions qui chargent le jet&nbsp;: il s'incurve, et ses gouttes emportent leur charge dans le bécher. Si le haut du jet est blindé et que la règle fait face aux gouttes (à droite), celles-ci restent neutres et ne sont pas déviées.</p>
 </div>
-<p class="legende">Trois expériences (échelle horizontale doublée). Si seuls les dipôles agissaient (à gauche), la déviation serait invisible. Dans l'eau réelle (au centre), la règle attire des ions qui chargent le jet&nbsp;: il s'incurve, et ses gouttes emportent leur charge dans le bécher. Si le haut du jet est blindé et que la règle fait face aux gouttes (à droite), celles-ci restent neutres et ne sont pas déviées.</p>
 
 La présence d'ions dans l'eau étant grandement favorisée par le caractère polaire et dissociant de l'eau (de permittivité $\varepsilon\_r \approx 80$), on peut en partie sauver la face de l'interprétation classique&nbsp;: l'expérience de la règle électrisée ne met pas directement en évidence l'attraction des dipôles $\text{H}\_2\text{O}$ par un gradient de champ, mais elle illustre bel et bien la **conduction électrolytique** de l'eau, qui est l'une des conséquences indirectes de sa polarité&nbsp;!
 
 La même erreur d'interprétation touche une autre expérience célèbre d'introduction à l'électrostatique&nbsp;: **l'attraction de petits bouts de papier par une règle frottée**&nbsp;! Là encore, ce n'est pas la polarisation diélectrique de la cellulose du papier qui permet de soulever les confettis contre la gravité, mais la légère conductivité électrique du papier (due à son humidité résiduelle au contact de la table) qui permet de les charger par influence avant qu'ils ne décollent.
-
-<br>
 
 > **Bruno Jech**, «&nbsp;Sur l'expérience de Desaguliers de la déviation d'un filet d'eau par une tige électrisée&nbsp;», *Le Bup*, vol. 106, n<sup>o</sup> 946, juillet-août-septembre 2012, p.&nbsp;737-760.[🌐](https://ampere-archives.fr/histoire-electricite/files/original/7a632593c24a1c1497117cc4b44a40e2.pdf)
 ><br><br>
