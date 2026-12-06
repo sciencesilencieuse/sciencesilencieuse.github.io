@@ -134,9 +134,9 @@ Trois choses se voient en déplaçant les fils.
 <li><b>Chaque tour de fil autour du solénoïde ajoute $\alpha$.</b> Avec le bouton «&nbsp;tour du fil rouge&nbsp;», on enroule le fil dans un sens ou dans l'autre&nbsp;: la lecture change de $\pm\alpha$ à chaque tour.</li>
 </ul>
 
-### La valeur dépend-elle de la topologie&nbsp;?
+### La valeur dépend de la topologie
 
-Oui. La lecture d'un voltmètre est la circulation de $\vec E$ le long de son chemin. Elle se décompose en deux termes. Appelons $\Gamma$ la maille formée par le chemin du voltmètre, de $A$ à $B$, puis par le retour de $B$ à $A$ à travers $R\_1$&nbsp;:
+La lecture d'un voltmètre est la circulation de $\vec E$ le long de son chemin. Elle se décompose en deux termes. Appelons $\Gamma$ la maille formée par le chemin du voltmètre, de $A$ à $B$, puis par le retour de $B$ à $A$ à travers $R\_1$&nbsp;:
 
 $$V = R\_1\\,I + e\_\Gamma, \qquad e\_\Gamma = -\frac{\mathrm d\Phi\_\Gamma}{\mathrm dt}.$$
 
@@ -187,22 +187,20 @@ Le même raisonnement explique le contraste avec un circuit où une pile remplac
 
 ### L'inductance
 
-La tension aux bornes d'une bobine, $V = L\,\mathrm dI/\mathrm dt$ au signe près, est un cas particulier du même problème. Le cœur d'une bobine est une région où $\partial \vec B/\partial t \neq 0$, donc où $\mathrm{rot}\,\vec E \neq 0$&nbsp;: on ne peut pas y définir un potentiel scalaire à une seule valeur. Romer le signale dans la dernière section de son article, en s'interrogeant sur ce que signifie alors « tension ».
+La tension aux bornes d'une bobine, $V = L\\,\mathrm dI/\mathrm dt$ au signe près, est un cas particulier du même problème. Le cœur d'une bobine est une région où $\partial \vec B/\partial t \neq 0$, donc où $\mathrm{rot}\\,\vec E \neq 0$&nbsp;: on ne peut pas y définir un potentiel scalaire à une seule valeur. Romer le signale dans la dernière section de son article, en s'interrogeant sur ce que signifie alors « tension ».
 
-Le calcul est analogue à celui du montage de Romer. Dans une bobine idéale, le fil n'a pas de résistance, donc le champ électrique total y est nul&nbsp;: la partie électrostatique compense la partie induite tout le long de l'enroulement. Fermons la boucle par un chemin extérieur, qui est celui du voltmètre. La circulation de $\vec E$ sur cette boucle est $-\mathrm d\Phi/\mathrm dt = -L\,\mathrm dI/\mathrm dt$, et la contribution de l'enroulement est nulle. La lecture vaut donc $\pm L\,\mathrm dI/\mathrm dt$ selon l'orientation, et, comme dans le montage de Romer, elle ne dépend pas du chemin extérieur tant que celui-ci ne traverse pas le cœur de la bobine. Un fil qui s'enroule autour de la bobine avant de rejoindre le voltmètre ajoute à la lecture $\mathrm d\Phi/\mathrm dt$ par tour, comme les boutons « tours du fil rouge » de la figure.
+Le calcul est analogue à celui du montage de Romer. Dans une bobine idéale, le fil n'a pas de résistance, donc le champ électrique total y est nul&nbsp;: la partie électrostatique compense la partie induite tout le long de l'enroulement. Fermons la boucle par un chemin extérieur, qui est celui du voltmètre. La circulation de $\vec E$ sur cette boucle est $-\mathrm d\Phi/\mathrm dt = -L\\,\mathrm dI/\mathrm dt$, et la contribution de l'enroulement est nulle. La lecture vaut donc $\pm L\\,\mathrm dI/\mathrm dt$ selon l'orientation, et, comme dans le montage de Romer, elle ne dépend pas du chemin extérieur tant que celui-ci ne traverse pas le cœur de la bobine. Un fil qui s'enroule autour de la bobine avant de rejoindre le voltmètre ajoute à la lecture $\mathrm d\Phi/\mathrm dt$ par tour, comme les boutons « tours du fil rouge » de la figure.
 
 ### L'énergie
 
-L'énergie permet de recouper le signe du courant et la valeur $V\_1 - V\_2 = \alpha$. Dans le montage, la puissance dissipée par effet Joule est $I^2(R\_1 + R\_2)$. Avec $I = \alpha/(R\_1 + R\_2)$, elle vaut $\alpha I = (V\_1 - V\_2)\,I$&nbsp;: c'est la puissance de la f.é.m. induite $e = \alpha$ dans la boucle. Les voltmètres, supposés idéaux, ne tirent aucun courant et ne dissipent rien, de sorte que leurs lectures différentes ne coûtent aucune énergie.
+L'énergie permet de recouper le signe du courant et la valeur $V\_1 - V\_2 = \alpha$. Dans le montage, la puissance dissipée par effet Joule est $I^2(R\_1 + R\_2)$. Avec $I = \alpha/(R\_1 + R\_2)$, elle vaut $\alpha I = (V\_1 - V\_2)\\,I$&nbsp;: c'est la puissance de la f.é.m. induite $e = \alpha$ dans la boucle. Les voltmètres, supposés idéaux, ne tirent aucun courant et ne dissipent rien, de sorte que leurs lectures différentes ne coûtent aucune énergie.
 
 Cette puissance vient du circuit qui alimente le solénoïde. D'après la loi de Lenz, le courant induit circule dans le sens trigonométrique, de façon à créer un champ opposé à la croissance de $\vec B$&nbsp;; le générateur doit fournir un travail supplémentaire contre ce champ. Si le courant circulait dans l'autre sens, la boucle renforcerait la croissance du champ qui l'a créé, et l'énergie ne serait pas conservée. Wood et coll. (2004) développent le lien entre loi de Faraday, loi de Lenz et conservation de l'énergie.
 
-Sur la lecture d'un voltmètre en présence d'induction, voir aussi Nicholson (2005), et Peters (1984) sur le rôle des f.é.m. induites dans des circuits simples.
 
 > Romer, R. H. «&nbsp;What do “voltmeters” measure?: Faraday's law in a multiply connected region&nbsp;», *American Journal of Physics* 50 (12), 1089-1093 (1982). [🌐](https://doi.org/10.1119/1.12923)<br>
  Nicholson, H. W. «&nbsp;What does the voltmeter read?&nbsp;», *American Journal of Physics* 73 (12), 1194-1196 (2005). [🌐](https://doi.org/10.1119/1.1997171)<br>
  McGuyer, B. H. «&nbsp;Symmetry and voltmeters&nbsp;», *American Journal of Physics* 80 (2), 101 (2012). [🌐](https://doi.org/10.1119/1.3660766)<br>
- Peters, P. C. «&nbsp;The role of induced emf's in simple circuits&nbsp;», *American Journal of Physics* 52 (3), 208-211 (1984). [🌐](https://doi.org/10.1119/1.13692)<br>
  Wood, L. T., Rottmann, R. M. et Barrera, R. «&nbsp;Faraday's law, Lenz's law, and conservation of energy&nbsp;», *American Journal of Physics* 72 (3), 376-380 (2004). [🌐](https://doi.org/10.1119/1.1646131)<br>
  Feynman, R. P., Leighton, R. B. et Sands, M. *The Feynman Lectures on Physics*, vol. II, chap. 22. [🌐](https://www.feynmanlectures.caltech.edu/II_22.html)
 
