@@ -106,7 +106,7 @@ $$V\_1 = \int\_{\mathcal{C}\_1} \vec E\cdot\mathrm d\vec\ell = \int\_{\mathcal{C
 où $I$ est le courant induit dans l'anneau, compté dans le sens trigonométrique. Il traverse $R\_1$ de $A$ vers $B$, et $R\_2$ de $B$ vers $A$, d'où de même $V\_2 = -R\_2\\,I$. Enfin, $\mathcal{C}\_1$ puis $\mathcal{C}\_2$ parcouru à l'envers forment une boucle qui fait un tour trigonométrique autour du solénoïde&nbsp;: $V\_1 - V\_2 = \alpha$. Les deux relations donnent le courant, $I = \alpha/(R\_1 + R\_2)$, puis les lectures.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">Lectures des deux voltmètres (Romer)</div>
+<div class="bloc-titre">Lectures des deux voltmètres</div>
 
 $$V\_1 = \frac{R\_1}{R\_1 + R\_2}\\,\alpha,\qquad V\_2 = -\frac{R\_2}{R\_1 + R\_2}\\,\alpha,\qquad V\_1 - V\_2 = \alpha.$$
 
