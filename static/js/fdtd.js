@@ -83,7 +83,7 @@
     var boite = el('div', 'fd-boite'); host.appendChild(boite);
     boite.style.display = 'none';
 
-    var A = stage(boite, function (w) { return M ? clamp(Math.round(w * M.h / M.w), 90, 420) : 100; });
+    var A = stage(boite, function (w) { return M ? clamp(Math.round(w * M.h / M.w), 90, 520) : 100; });
     A.cv.setAttribute('aria-label', 'Carte de la densité d\'énergie électromagnétique et du vecteur de Poynting dans le plan du circuit.');
     var rang = el('div', 'fd-rang'); boite.appendChild(rang);
     var gz = el('div', 'fd-col'), gf = el('div', 'fd-col'); rang.appendChild(gz); rang.appendChild(gf);
@@ -106,7 +106,7 @@
     BAR.forEach(function (c) { var s = el('span', '', '<i style="background:' + c[2] + '"></i>' + c[1] + ' : <b></b>'); lg2.appendChild(s); vals[c[0]] = s.querySelector('b'); });
     var ttl = el('p', 'fd-sous', ''); bil.appendChild(ttl); bil.appendChild(barre); bil.appendChild(lg2); boite.appendChild(bil);
 
-    var G = stage(boite, function (w) { return clamp(Math.round(w * 0.42), 190, 280); });
+    var G = stage(boite, function (w) { return clamp(Math.round(w * 0.5), 230, 300); });
     G.cv.setAttribute('aria-label', 'Courant dans l\'ampoule en fonction du temps.');
     var btns = el('p', 'dyn-btns jm-btns'); boite.appendChild(btns);
     var bJoue = D.bouton(btns, '', function () { joue = !joue; self.anime = joue; if (joue) { dernier = 0; if (M && pos >= M.nf - 1.01) pos = 0; D.lancer(); } maj(); dessiner(); });
@@ -155,24 +155,32 @@
       dessiner();
     };
 
-    function cartePlan(S, sx, sy, sw, sh, k) {
-      // dessine la fenêtre (sx, sy, sw, sh) en cellules de la carte, avec flèches de Poynting
-      var g = S.ctx, W = S.W, H = S.H, sc = W / sw;
-      g.imageSmoothingEnabled = true; g.drawImage(off, sx, sy, sw, sh, 0, 0, W, H);
+    function cartePlan(S, sx, sy, sw, sh, k, contenir) {
+      // dessine la fenêtre (sx, sy, sw, sh) de la carte (en cellules), centrée dans le canvas, à échelle isotrope :
+      // « contenir » montre toute la fenêtre, sinon elle remplit le canvas. Renvoie la transformation cellule -> pixel.
+      var g = S.ctx, W = S.W, H = S.H;
+      var sc = contenir ? Math.min(W / sw, H / sh) : Math.max(W / sw, H / sh);
+      var vx = sx + sw / 2 - W / (2 * sc), vy = sy + sh / 2 - H / (2 * sc);
+      var T = { sc: sc, vx: vx, vy: vy, X: function (x) { return (x - vx) * sc; }, Y: function (y) { return (y - vy) * sc; } };
+      g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+      var a0 = Math.max(vx, 0), a1 = Math.min(vx + W / sc, M.w), b0 = Math.max(vy, 0), b1 = Math.min(vy + H / sc, M.h);
+      g.imageSmoothingEnabled = true;
+      g.drawImage(off, a0, b0, a1 - a0, b1 - b0, T.X(a0), T.Y(b0), (a1 - a0) * sc, (b1 - b0) * sc);
       // conducteurs
       g.strokeStyle = COND; g.lineWidth = Math.max(1.6, sc * 0.5); g.lineJoin = 'round'; g.lineCap = 'round';
-      M.paths.forEach(function (p) { g.beginPath(); p.forEach(function (q, j) { var x = (q[0] - sx) * sc, y = (q[1] - sy) * sc; if (j) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); });
-      // flèches de Poynting
+      M.paths.forEach(function (p) { g.beginPath(); p.forEach(function (q, j) { var x = T.X(q[0]), y = T.Y(q[1]); if (j) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); });
+      // flèches de Poynting (échantillon tous les st cellules : la flèche (ix, iy) est au centre de la cellule d'indices ix*st, iy*st)
       var espace = clamp(S.W / 18, 18, 30), st = M.stride, nx = Math.max(1, Math.round(espace / (st * sc))), ix, iy;
-      var i0 = Math.max(0, Math.floor(sx / st)), i1 = Math.min(M.ws, Math.ceil((sx + sw) / st)), j0 = Math.max(0, Math.floor(sy / st)), j1 = Math.min(M.hs, Math.ceil((sy + sh) / st));
+      var i0 = Math.max(0, Math.floor(vx / st)), i1 = Math.min(M.ws, Math.ceil((vx + W / sc) / st)), j0 = Math.max(0, Math.floor(vy / st)), j1 = Math.min(M.hs, Math.ceil((vy + H / sc) / st));
       var base = k * M.hs * M.ws;
       for (iy = j0; iy < j1; iy += nx) for (ix = i0; ix < i1; ix += nx) {
         var q = M.MAG[base + iy * M.ws + ix]; if (q < 70) continue;
         var an = M.ANG[base + iy * M.ws + ix] / 255 * TAU - Math.PI, L = (0.3 + 0.7 * (q - 70) / 185) * espace * 0.95;
-        var cx = (ix * st + st / 2 - sx) * sc, cy = (iy * st + st / 2 - sy) * sc, dx = Math.cos(an) * L / 2, dy = -Math.sin(an) * L / 2;
+        var cx = T.X(ix * st + 0.5), cy = T.Y(iy * st + st - 0.5), dx = Math.cos(an) * L / 2, dy = -Math.sin(an) * L / 2;
         fleche(g, cx - dx, cy - dy, cx + dx, cy + dy, 'rgba(255,255,255,.9)', 3.6, 7.5);
         fleche(g, cx - dx, cy - dy, cx + dx, cy + dy, PK, 1.7, 7);
       }
+      return T;
     }
 
     function dessiner() {
@@ -184,26 +192,25 @@
       var lp = M.lamp, pl = M.pile, cxm = lp.o === 'x' ? (lp.x0 + lp.x1) / 2 : lp.x, cym = lp.o === 'x' ? (lp.y + (pl.o === 'x' ? pl.y : (pl.y0 + pl.y1) / 2)) / 2 : (lp.y0 + lp.y1) / 2;
       var If = 1 / M.R, I = interp(M.Il, t), x = I / If;
       // --- vue d'ensemble
-      A.mesurer(); cartePlan(A, 0, 0, M.w, M.h, k);
-      var sa = A.W / M.w;
+      A.mesurer(); var TA = cartePlan(A, 0, 0, M.w, M.h, k, true);
       // pile et ampoule sur la vue d'ensemble : repères
-      A.etq('pile', BL, (pl.o === 'x' ? (pl.x0 + pl.x1) / 2 : pl.x) * sa, ((pl.o === 'x' ? pl.y : pl.y0) - 3) * sa, 0.5, 1, 'pile');
-      A.etq('amp', PK, (lp.o === 'x' ? (lp.x0 + lp.x1) / 2 : lp.x) * sa, ((lp.o === 'x' ? lp.y : lp.y1) + 3) * sa, 0.5, 0, 'ampoule');
+      A.etq('pile', BL, TA.X(pl.o === 'x' ? (pl.x0 + pl.x1) / 2 : pl.x), TA.Y(pl.o === 'x' ? pl.y : pl.y0) - 3, 0.5, 1, 'pile');
+      A.etq('amp', PK, TA.X(lp.o === 'x' ? (lp.x0 + lp.x1) / 2 : lp.x), TA.Y(lp.o === 'x' ? lp.y : lp.y1) + 3, 0.5, 0, 'ampoule');
       // --- zoom au centre
-      Z.mesurer(); var half = 22, sx0 = clamp(Math.round(cxm - half), 0, M.w - 2 * half), sy0 = clamp(Math.round(cym - half), 0, Math.max(0, M.h - 2 * half)), sw = Math.min(2 * half, M.w), sh = Math.min(2 * half, M.h);
-      cartePlan(Z, sx0, sy0, sw, sh, k);
-      var sz = Z.W / sw;
-      function marqueLamp(S, s, ox, oy) {
-        var g = S.ctx;
-        if (lp.o === 'x') { var lx0 = (lp.x0 - ox) * s, lx1 = (lp.x1 - ox) * s, ly = (lp.y - oy) * s; g.fillStyle = 'rgba(251,191,36,' + (0.12 + 0.88 * Math.min(1, x * x)).toFixed(2) + ')'; g.fillRect(lx0, ly - 5, lx1 - lx0, 10); g.strokeStyle = OR; g.lineWidth = 1.6; g.strokeRect(lx0, ly - 5, lx1 - lx0, 10); }
-        else { var lx = (lp.x - ox) * s, ly0 = (lp.y0 - oy) * s, ly1 = (lp.y1 - oy) * s; g.fillStyle = 'rgba(251,191,36,' + (0.12 + 0.88 * Math.min(1, x * x)).toFixed(2) + ')'; g.fillRect(lx - 5, ly0, 10, ly1 - ly0); g.strokeStyle = OR; g.lineWidth = 1.6; g.strokeRect(lx - 5, ly0, 10, ly1 - ly0); }
+      Z.mesurer(); var half = 22;
+      var TZ = cartePlan(Z, cxm - half, cym - half, 2 * half, 2 * half, k, false), sz = TZ.sc;
+      function marqueLamp(S, T) {
+        var g = S.ctx, s = T.sc, a = 0.12 + 0.88 * Math.min(1, x * x);
+        g.fillStyle = 'rgba(251,191,36,' + a.toFixed(2) + ')'; g.strokeStyle = OR; g.lineWidth = 1.6;
+        if (lp.o === 'x') { var lx0 = T.X(lp.x0), lx1 = T.X(lp.x1), ly = T.Y(lp.y); g.fillRect(lx0, ly - 5, lx1 - lx0, 10); g.strokeRect(lx0, ly - 5, lx1 - lx0, 10); }
+        else { var lx = T.X(lp.x), ly0 = T.Y(lp.y0), ly1 = T.Y(lp.y1); g.fillRect(lx - 5, ly0, 10, ly1 - ly0); g.strokeRect(lx - 5, ly0, 10, ly1 - ly0); }
       }
-      marqueLamp(Z, sz, sx0, sy0);
+      marqueLamp(Z, TZ);
       var zg = Z.ctx; zg.strokeStyle = BL; zg.lineWidth = 2.2;
-      if (pl.o === 'x') { var px0 = (pl.x0 - sx0) * sz, px1 = (pl.x1 - sx0) * sz, py = (pl.y - sy0) * sz; zg.beginPath(); zg.moveTo(px0, py - 8); zg.lineTo(px0, py + 8); zg.moveTo(px1, py - 12); zg.lineTo(px1, py + 12); zg.stroke(); }
-      else { var qx = (pl.x - sx0) * sz, qy0 = (pl.y0 - sy0) * sz, qy1 = (pl.y1 - sy0) * sz, qm = (qy0 + qy1) / 2; zg.beginPath(); zg.moveTo(qx - 12, qm - 3); zg.lineTo(qx + 12, qm - 3); zg.moveTo(qx - 6, qm + 3); zg.lineTo(qx + 6, qm + 3); zg.stroke(); }
-      Z.etq('pile', BL, (pl.o === 'x' ? (pl.x0 + pl.x1) / 2 - sx0 : pl.x - sx0) * sz, ((pl.o === 'x' ? pl.y - sy0 - 3 : (pl.y0 + pl.y1) / 2 - sy0 - 4)) * sz, pl.o === 'x' ? 0.5 : -0.2, 1, 'pile');
-      Z.etq('amp', PK, (lp.o === 'x' ? (lp.x0 + lp.x1) / 2 - sx0 : lp.x - sx0) * sz, (lp.o === 'x' ? lp.y - sy0 + 3.5 : (lp.y0 + lp.y1) / 2 - sy0 + 5) * sz, lp.o === 'x' ? 0.5 : -0.2, 0, 'ampoule');
+      if (pl.o === 'x') { var px0 = TZ.X(pl.x0), px1 = TZ.X(pl.x1), py = TZ.Y(pl.y); zg.beginPath(); zg.moveTo(px0, py - 8); zg.lineTo(px0, py + 8); zg.moveTo(px1, py - 12); zg.lineTo(px1, py + 12); zg.stroke(); }
+      else { var qx = TZ.X(pl.x), qm = (TZ.Y(pl.y0) + TZ.Y(pl.y1)) / 2; zg.beginPath(); zg.moveTo(qx - 12, qm - 3); zg.lineTo(qx + 12, qm - 3); zg.moveTo(qx - 6, qm + 3); zg.lineTo(qx + 6, qm + 3); zg.stroke(); }
+      Z.etq('pile', BL, TZ.X(pl.o === 'x' ? (pl.x0 + pl.x1) / 2 : pl.x), pl.o === 'x' ? TZ.Y(pl.y) - 3 * sz : (TZ.Y(pl.y0) + TZ.Y(pl.y1)) / 2 - 4 * sz, pl.o === 'x' ? 0.5 : -0.2, 1, 'pile');
+      Z.etq('amp', PK, TZ.X(lp.o === 'x' ? (lp.x0 + lp.x1) / 2 : lp.x), lp.o === 'x' ? TZ.Y(lp.y) + 3.5 * sz : (TZ.Y(lp.y0) + TZ.Y(lp.y1)) / 2 + 5 * sz, lp.o === 'x' ? 0.5 : -0.2, 0, 'ampoule');
       // --- filament : électrons de conduction
       F.mesurer(); var g = F.ctx, W = F.W, H = F.H;
       g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
@@ -239,34 +246,60 @@
     }
 
     function dessinerCourbe(tc, xc) {
-      var q = G.ctx, w = G.W, h = G.H, ml = 46, mr = 12, mt = 14, mb = 40, ox = ml, oy = h - mb;
-      var t0 = 0.5, t1 = M.tend, lx0 = Math.log10(t0), lx1 = Math.log10(t1);
-      function X(t) { return ox + (Math.log10(Math.max(t, t0)) - lx0) / (lx1 - lx0) * (w - ml - mr); }
-      var ymax = 1.3;
-      function Y(v) { return mt + (1 - v / ymax) * (oy - mt); }
+      var q = G.ctx, w = G.W, h = G.H, ff = getComputedStyle(boite).fontFamily || 'sans-serif';
+      var ml = 40, mr = 12, mb = 38, ox = ml, oy = h - mb, If = 1 / M.R;
+      // en-tête : titre, puis légende des deux courbes (sur la même ligne si la place suffit)
+      var titreTxt = 'courant dans l\'ampoule (% du courant final)';
+      q.font = '13px ' + ff;
+      if (q.measureText(titreTxt).width > w - 8) titreTxt = 'courant (% du courant final)';
+      if (q.measureText(titreTxt).width > w - 8) titreTxt = 'courant (% du final)';
+      var items = [['simulation', BL, null]]; if (M.theorie) items.push(['modèle de ligne', GRIS, [5, 4]]);
+      var wt = q.measureText(titreTxt).width, wl = 0; items.forEach(function (it) { it.w = q.measureText(it[0]).width + 34; wl += it.w; });
+      var mt = (wt + wl + 24 <= w - 8) ? 28 : 46, ly = 10, lx = 4;
       q.fillStyle = '#fff'; q.fillRect(0, 0, w, h);
-      q.font = '13px sans-serif'; q.textBaseline = 'middle'; q.textAlign = 'right'; q.lineWidth = 1;
+      q.textAlign = 'left'; q.textBaseline = 'middle'; q.fillStyle = GRIS; q.fillText(titreTxt, 4, ly);
+      if (mt === 28) lx = w - 4 - wl; else ly = 30;
+      items.forEach(function (it) {
+        q.strokeStyle = it[1]; q.lineWidth = it[2] ? 1.8 : 2.6; q.setLineDash(it[2] || []); q.beginPath(); q.moveTo(lx, ly); q.lineTo(lx + 22, ly); q.stroke(); q.setLineDash([]);
+        q.fillStyle = it[1]; q.fillText(it[0], lx + 28, ly); lx += it.w;
+      });
+      var t0 = 0.5, t1 = M.tend, lx0 = Math.log10(t0), lx1 = Math.log10(t1), ymax = 1.2;
+      function X(t) { return ox + (Math.log10(Math.max(t, t0)) - lx0) / (lx1 - lx0) * (w - ml - mr); }
+      function Y(v) { return mt + (1 - v / ymax) * (oy - mt); }
+      // grille : horizontales tous les 25 %, verticales à chaque décade, graduations intermédiaires
+      q.font = '12px ' + ff; q.textBaseline = 'middle'; q.textAlign = 'right'; q.lineWidth = 1;
       var v;
-      for (v = 0; v <= 1.2; v += 0.25) { q.strokeStyle = v === 0 ? AXE : '#EEF2F6'; q.beginPath(); q.moveTo(ox, Y(v)); q.lineTo(w - mr, Y(v)); q.stroke(); q.fillStyle = GRIS; q.fillText(Math.round(v * 100) + '', ox - 6, Y(v)); }
-      q.textAlign = 'center'; q.textBaseline = 'top';
-      for (v = Math.ceil(lx0); v <= lx1 + 1e-9; v++) { var tt = Math.pow(10, v); q.strokeStyle = '#EEF2F6'; q.beginPath(); q.moveTo(X(tt), mt); q.lineTo(X(tt), oy); q.stroke(); q.fillStyle = GRIS; q.fillText(tt >= 1 ? String(tt) : nf(tt, 1), X(tt), oy + 5); }
-      q.strokeStyle = AXE; q.lineWidth = 1.4; q.beginPath(); q.moveTo(ox, mt); q.lineTo(ox, oy); q.stroke();
-      // repères de durée
-      (M.marques || []).forEach(function (m) { q.strokeStyle = GR; q.setLineDash([4, 4]); q.lineWidth = 1.2; q.beginPath(); q.moveTo(X(m.t), mt); q.lineTo(X(m.t), oy); q.stroke(); q.setLineDash([]); q.fillStyle = GR; q.textAlign = 'center'; q.textBaseline = 'bottom'; q.fillText(m.txt, X(m.t), mt + 11); });
+      for (v = 0; v <= 1.001; v += 0.25) { q.strokeStyle = v === 0 ? AXE : '#E6ECF2'; q.beginPath(); q.moveTo(ox, Y(v)); q.lineTo(w - mr, Y(v)); q.stroke(); q.fillStyle = GRIS; q.fillText(Math.round(v * 100) + '', ox - 6, Y(v)); }
+      var dec, m;
+      for (dec = Math.floor(lx0); dec <= Math.ceil(lx1); dec++) for (m = 1; m < 10; m++) {
+        var tt = m * Math.pow(10, dec); if (tt < t0 - 1e-9 || tt > t1 + 1e-9) continue;
+        if (m === 1) { q.strokeStyle = '#E6ECF2'; q.beginPath(); q.moveTo(X(tt), mt); q.lineTo(X(tt), oy); q.stroke(); q.textAlign = 'center'; q.textBaseline = 'top'; q.fillStyle = GRIS; q.fillText(tt >= 1 ? String(tt) : nf(tt, 1), X(tt), oy + 6); }
+        q.strokeStyle = AXE; q.beginPath(); q.moveTo(X(tt), oy); q.lineTo(X(tt), oy + (m === 1 ? 4 : 2.5)); q.stroke();
+      }
+      q.strokeStyle = AXE; q.lineWidth = 1.2; q.beginPath(); q.moveTo(ox, mt); q.lineTo(ox, oy); q.lineTo(w - mr, oy); q.stroke();
+      // niveau final
+      q.strokeStyle = GRIS; q.lineWidth = 1; q.setLineDash([2, 3]); q.beginPath(); q.moveTo(ox, Y(1)); q.lineTo(w - mr, Y(1)); q.stroke(); q.setLineDash([]);
+      // repères de durée : trait vertical, étiquette en haut à droite du trait
+      (M.marques || []).forEach(function (mq) {
+        var xm = X(mq.t); q.strokeStyle = GR; q.setLineDash([4, 3]); q.lineWidth = 1.2; q.beginPath(); q.moveTo(xm, mt); q.lineTo(xm, oy); q.stroke(); q.setLineDash([]);
+        q.font = 'italic 12.5px ' + ff; q.textAlign = 'left'; q.textBaseline = 'top'; q.lineJoin = 'round'; q.lineWidth = 3.5; q.strokeStyle = '#fff'; q.strokeText(mq.txt, xm + 4, mt + 3); q.fillStyle = GR; q.fillText(mq.txt, xm + 4, mt + 3);
+      });
       // modèle de ligne (pointillés)
       if (M.theorie) {
         q.strokeStyle = GRIS; q.lineWidth = 1.8; q.setLineDash([5, 4]); q.beginPath();
-        M.theorie.forEach(function (p, j) { var xx = X(p[0]), yy = Y(p[1]); if (j) q.lineTo(xx, yy); else q.moveTo(xx, yy); }); q.stroke(); q.setLineDash([]);
+        M.theorie.forEach(function (pt, j) { var xx = X(pt[0]), yy = Y(pt[1]); if (j) q.lineTo(xx, yy); else q.moveTo(xx, yy); }); q.stroke(); q.setLineDash([]);
       }
       // courant dans l'ampoule (simulation), jusqu'au temps courant
-      q.strokeStyle = BL; q.lineWidth = 2.6; q.beginPath(); var first = true, If = 1 / M.R;
-      for (var j = 0; j < M.t.length; j++) { if (M.t[j] > tc) break; var xx = X(M.t[j]), yy = Y(M.Il[j] / If); if (first) { q.moveTo(xx, yy); first = false; } else q.lineTo(xx, yy); }
-      q.stroke();
-      q.fillStyle = BL; q.beginPath(); q.arc(X(tc), Y(xc), 4, 0, TAU); q.fill();
-      var gy = Y(1); q.strokeStyle = AXE; q.setLineDash([2, 4]); q.beginPath(); q.moveTo(ox, gy); q.lineTo(w - mr, gy); q.stroke(); q.setLineDash([]);
-      G.etq('x', GRIS, (ox + w - mr) / 2, h - 2, 0.5, 1, 'temps (<i>d</i>/<i>c</i>, échelle log.)');
-      G.etq('y', GRIS, 3, 0, 0, 0, 'courant (% du courant final)');
-      G.etq('lt', GRIS, w - mr - 4, mt + 18, 1, 0, M.theorie ? '<span style="color:' + BL + '">— simulation</span><br><span style="color:' + GRIS + '">- - modèle de ligne</span>' : '');
+      var pts = [], j; for (j = 0; j < M.t.length && M.t[j] <= tc; j++) pts.push([X(M.t[j]), Y(M.Il[j] / If)]);
+      pts.push([X(tc), Y(xc)]);
+      q.beginPath(); pts.forEach(function (pt, i) { if (i) q.lineTo(pt[0], pt[1]); else q.moveTo(pt[0], pt[1]); });
+      q.lineTo(pts[pts.length - 1][0], Y(0)); q.lineTo(pts[0][0], Y(0)); q.closePath(); q.fillStyle = 'rgba(11,79,124,.09)'; q.fill();
+      q.strokeStyle = BL; q.lineWidth = 2.6; q.lineJoin = 'round'; q.beginPath(); pts.forEach(function (pt, i) { if (i) q.lineTo(pt[0], pt[1]); else q.moveTo(pt[0], pt[1]); }); q.stroke();
+      q.fillStyle = '#fff'; q.beginPath(); q.arc(X(tc), Y(xc), 5.5, 0, TAU); q.fill();
+      q.fillStyle = BL; q.beginPath(); q.arc(X(tc), Y(xc), 3.8, 0, TAU); q.fill();
+      G.etq('x', GRIS, (ox + w - mr) / 2, h - 1, 0.5, 1, (w < 400 ? 'temps (<i>d</i>/<i>c</i>, échelle log.)' : 'temps (<i>d</i>/<i>c</i>, échelle logarithmique)'));
+      G.etq('y', GRIS, 0, 0, 0, 0, '');
+      G.etq('lt', GRIS, 0, 0, 0, 0, '');
     }
 
     D.observer(boite, function () { if (!M) return; var a = A.mesurer(), b = Z.mesurer(), c = F.mesurer(), d = G.mesurer(); if (a || b || c || d) dessiner(); });
