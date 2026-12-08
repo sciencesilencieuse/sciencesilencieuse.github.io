@@ -78,17 +78,17 @@ C'est exactement la puissance dissipée par effet Joule. L'énergie thermique pr
 
 ## Dans un câble coaxial
 
-Entre un conducteur central de rayon $a$, porté au potentiel $V$ et parcouru par le courant $I$, et un conducteur extérieur de rayon $b$ au potentiel $0$ qui ramène le courant, on trouve en coordonnées cylindriques
+Entre un conducteur central de rayon $a$, parcouru par le courant $I$, et un conducteur extérieur de rayon $b$ qui ramène le courant, la **tension** $\Delta V$ est la différence de potentiel entre le conducteur central et le conducteur extérieur. On trouve en coordonnées cylindriques
 
-$$E\_r = \frac{V}{r\ln(b/a)},\qquad B\_\varphi = \frac{\mu\_0 I}{2\pi r}\qquad(a<r<b).$$
+$$E\_r = \frac{\Delta V}{r\ln(b/a)},\qquad B\_\varphi = \frac{\mu\_0 I}{2\pi r}\qquad(a<r<b).$$
 
 Le produit $\vec E\wedge\vec B$ est alors orienté le long de l'axe&nbsp;:
 
-$$\Pi\_z = \frac{E\_r B\_\varphi}{\mu\_0} = \frac{VI}{2\pi r^2\ln(b/a)}.$$
+$$\Pi\_z = \frac{E\_r B\_\varphi}{\mu\_0} = \frac{\Delta V\\,I}{2\pi r^2\ln(b/a)}.$$
 
 La puissance qui traverse une section du câble est
 
-$$\int\_a^b \Pi\_z\\,2\pi r\\,\mathrm dr = \frac{VI}{\ln(b/a)}\int\_a^b\frac{\mathrm dr}{r} = VI.$$
+$$\int\_a^b \Pi\_z\\,2\pi r\\,\mathrm dr = \frac{\Delta V\\,I}{\ln(b/a)}\int\_a^b\frac{\mathrm dr}{r} = \Delta V\\,I.$$
 
 On retrouve la puissance électrique usuelle, mais elle est transportée **dans l'espace entre les conducteurs**. Dans des conducteurs parfaits, le champ électrique est nul et le vecteur de Poynting aussi&nbsp;: rien ne passe dans le métal. Les conducteurs servent à guider les champs.
 
@@ -96,7 +96,7 @@ On retrouve la puissance électrique usuelle, mais elle est transportée **dans 
 
 ## Le long des fils&nbsp;: les charges de surface
 
-Les charges de surface d'un fil, celles qui entretiennent le champ $E = U/L$ dans le métal, créent aussi un champ électrique à l'extérieur, **radial** près du fil. Si le fil est au potentiel $V$ par rapport à un environnement situé à la distance $D$, on a pour $a<r\ll D$
+Les charges de surface d'un fil, celles qui entretiennent le champ $E = U/L$ dans le métal, créent aussi un champ électrique à l'extérieur, **radial** près du fil. Si le fil est au potentiel $V$, l'environnement situé à la distance $D$ servant de référence, on a pour $a<r\ll D$
 
 $$E\_r \simeq \frac{V}{r\ln(D/a)},$$
 
@@ -106,7 +106,7 @@ $$\Pi\_z = \frac{E\_r B\_\varphi}{\mu\_0} \simeq \frac{VI}{2\pi r^2\ln(D/a)}.$$
 
 C'est la même expression que dans le coaxial, l'environnement jouant le rôle du conducteur extérieur&nbsp;: **il y a un vecteur de Poynting parallèle au fil, dans l'espace qui l'entoure**, de même sens que le courant si $V>0$, et un flux $VI$ à travers un plan perpendiculaire au fil. Mais $V$ dépend de l'environnement, et un fil seul ne transporte rien de mesurable. Pour deux conducteurs, parcourus par $I$ et $-I$ et aux potentiels $V\_1$ et $V\_2$, les contributions $V\_1 I$ et $-V\_2 I$ s'ajoutent et le flux net à travers une section de la ligne vaut
 
-$$\Phi = (V\_1 - V\_2)\,I,$$
+$$\Phi = (V\_1 - V\_2)\\,I = \Delta V\\,I,$$
 
 indépendant de l'environnement. C'est le cas d'un circuit usuel&nbsp;: une pile de tension $U$ qui alimente une résistance par deux longs fils envoie la puissance $UI$ le long des fils, dans l'espace qui les entoure.
 
@@ -129,38 +129,38 @@ Chacune a sa part de vérité. Pour les départager, il faut regarder deux chose
 
 Deux longs fils parallèles, de rayon $a$, distants de $d\gg a$, dans le vide, suffisent. Deux résultats classiques les caractérisent, par unité de longueur.
 
-- **Capacité.** Si les fils portent les charges linéiques $+\lambda$ et $-\lambda$, chacun crée à la distance $r$ le champ $\lambda/(2\pi\varepsilon\_0 r)$ (théorème de Gauss), et la tension entre les fils est $V = \dfrac{\lambda}{\pi\varepsilon\_0}\ln\dfrac{d}{a}$. Donc $\lambda = C'V$, avec $C' = \dfrac{\pi\varepsilon\_0}{\ln(d/a)}$.
+- **Capacité.** Si les fils portent les charges linéiques $+\lambda$ et $-\lambda$, chacun crée à la distance $r$ de son axe le champ radial $\lambda/(2\pi\varepsilon\_0 r)$ (théorème de Gauss), de potentiel $-\dfrac{\lambda}{2\pi\varepsilon\_0}\ln r$ à une constante près. En superposant les deux fils, la **tension** entre eux, c'est-à-dire la différence de potentiel entre le fil $+$ et le fil $-$, est $\Delta V = V\_+ - V\_- = \dfrac{\lambda}{\pi\varepsilon\_0}\ln\dfrac{d-a}{a}\simeq\dfrac{\lambda}{\pi\varepsilon\_0}\ln\dfrac{d}{a}$. Donc $\lambda = C'\,\Delta V$, avec $C' = \dfrac{\pi\varepsilon\_0}{\ln(d/a)}$.
 - **Inductance.** Si le courant $I$ circule dans un fil et revient dans l'autre, chaque fil crée le champ $\mu\_0 I/(2\pi r)$ (théorème d'Ampère), et le flux qui traverse la bande comprise entre les fils vaut, par unité de longueur, $\Phi' = \dfrac{\mu\_0 I}{\pi}\ln\dfrac{d}{a} = L' I$, avec $L' = \dfrac{\mu\_0}{\pi}\ln\dfrac{d}{a}$.
 
 Ces deux grandeurs vérifient $L'C' = \mu\_0\varepsilon\_0 = 1/c^2$.
 
 Une pile est reliée aux deux fils par un interrupteur que l'on ferme. Un **front** part alors de la pile et avance le long de la ligne à une vitesse $v$ que l'on va déterminer. Devant lui, il n'y a ni charge ni courant. Derrière lui, en un point donné,
 
-- la **tension** $V$ est la différence de potentiel entre les deux fils, c'est-à-dire l'intégrale de $\vec E$ de l'un à l'autre&nbsp;;
+- la **tension** $\Delta V$ est la différence de potentiel $V\_+ - V\_-$ entre les deux fils, c'est-à-dire l'intégrale $\int\vec E\cdot\mathrm d\vec\ell$ du champ électrique de l'un à l'autre, le long d'un chemin du plan perpendiculaire à la ligne&nbsp;;
 - le **courant** $I$ est celui qui traverse une section d'un fil, l'autre fil portant $-I$.
 
 Ces deux grandeurs sont les mêmes en tout point derrière le front. Deux lois élémentaires les relient.
 
-1. **Conservation de la charge.** Pendant $\Delta t$, le front avance de $v\\,\Delta t$ et les fils se chargent sur cette longueur&nbsp;: la charge $C'V\\,v\\,\Delta t$ a été apportée par le courant, soit $I\\,\Delta t$. Donc $I = C'\\,v\\,V$.
-2. **Loi de Faraday.** Prenons le circuit formé d'un segment d'un fil à l'autre derrière le front (tension $V$), d'un segment devant le front (tension nulle) et des deux portions de fils qui les relient. Pendant $\Delta t$, la longueur $v\\,\Delta t$ de ligne que le champ magnétique vient d'envahir ajoute au flux la quantité $L' I\\,v\\,\Delta t$, d'où la force électromotrice $V = L'\\,v\\,I$.
+1. **Conservation de la charge.** Pendant $\Delta t$, le front avance de $v\\,\Delta t$ et les fils se chargent sur cette longueur&nbsp;: la charge $C'\Delta V\\,v\\,\Delta t$ a été apportée par le courant, soit $I\\,\Delta t$. Donc $I = C'\\,v\\,\Delta V$.
+2. **Loi de Faraday.** Prenons le circuit formé d'un segment d'un fil à l'autre derrière le front (tension $\Delta V$), d'un segment devant le front (tension nulle) et des deux portions de fils qui les relient. Pendant $\Delta t$, la longueur $v\\,\Delta t$ de ligne que le champ magnétique vient d'envahir ajoute au flux la quantité $L' I\\,v\\,\Delta t$, d'où la force électromotrice $\Delta V = L'\\,v\\,I$.
 
 Le produit des deux relations donne $1 = L'C'v^2$, donc
 
-$$v = \frac{1}{\sqrt{L'C'}} = c\qquad\text{et}\qquad Z \equiv \frac{V}{I} = L'c = \sqrt{\frac{L'}{C'}} = \frac{\eta\_0}{\pi}\ln\frac{d}{a},\qquad \eta\_0 = \mu\_0 c = 377\\,\Omega.$$
+$$v = \frac{1}{\sqrt{L'C'}} = c\qquad\text{et}\qquad Z \equiv \frac{\Delta V}{I} = L'c = \sqrt{\frac{L'}{C'}} = \frac{\eta\_0}{\pi}\ln\frac{d}{a},\qquad \eta\_0 = \mu\_0 c = 377\\,\Omega.$$
 
 Le front avance à la vitesse de la lumière, et **tension et courant y sont proportionnels**. Le rapport $Z$, appelé **impédance caractéristique**, est mesuré en ohms mais ne correspond à aucune dissipation&nbsp;: c'est le rapport entre la tension et le courant d'une onde qui se propage. Pour $d = 1\\,\mathrm m$ et $a = 1\\,\mathrm{mm}$, $Z\approx 830\\,\Omega$.
 
-Derrière le front, l'énergie par unité de longueur est $\tfrac12 C'V^2 + \tfrac12 L'I^2 = C'V^2$ (les deux termes sont égaux, car $L'I^2 = C'V^2$). Le front avance de $c$ par seconde, donc la puissance qu'il transporte est $c\\,C'V^2 = VI$&nbsp;: c'est le flux du vecteur de Poynting à travers une section de la ligne, calculé plus haut pour le coaxial. Le champ électrique est transverse (d'un fil à l'autre), le champ magnétique aussi, et $\vec E\wedge\vec B$ pointe dans le sens de propagation.
+Derrière le front, l'énergie par unité de longueur est $\tfrac12 C'\Delta V^2 + \tfrac12 L'I^2 = C'\Delta V^2$ (les deux termes sont égaux, car $L'I^2 = C'\Delta V^2$). Le front avance de $c$ par seconde, donc la puissance qu'il transporte est $c\\,C'\Delta V^2 = \Delta V\\,I$&nbsp;: c'est le flux du vecteur de Poynting à travers une section de la ligne, calculé plus haut pour le coaxial. Le champ électrique est transverse (d'un fil à l'autre), le champ magnétique aussi, et $\vec E\wedge\vec B$ pointe dans le sens de propagation.
 
-Pour un front qui avance dans l'autre sens, la symétrie donne $V = -ZI$. Les équations étant linéaires, deux ondes peuvent se superposer&nbsp;: avec une onde **aller** de tension $V\_a$ et une onde **retour** de tension $V\_r$,
+Pour un front qui avance dans l'autre sens, la symétrie donne $\Delta V = -ZI$. Les équations étant linéaires, deux ondes peuvent se superposer&nbsp;: avec une onde **aller** de tension $\Delta V\_a$ et une onde **retour** de tension $\Delta V\_r$,
 
-$$V = V\_a + V\_r,\qquad I = \frac{V\_a - V\_r}{Z}.$$
+$$\Delta V = \Delta V\_a + \Delta V\_r,\qquad I = \frac{\Delta V\_a - \Delta V\_r}{Z}.$$
 
-Quand une onde arrive à l'extrémité de la ligne, fermée sur une résistance $R\_c$, on a $V = R\_c I$ en ce point, d'où l'onde retour
+Quand une onde arrive à l'extrémité de la ligne, fermée sur une résistance $R\_c$, on a $\Delta V = R\_c I$ en ce point, d'où l'onde retour
 
-$$V\_r = \frac{R\_c - Z}{R\_c + Z}\\,V\_a.$$
+$$\Delta V\_r = \frac{R\_c - Z}{R\_c + Z}\\,\Delta V\_a.$$
 
-Un **court-circuit** ($R\_c = 0$) renvoie $V\_r = -V\_a$&nbsp;: la tension est nulle et le courant double. Une extrémité **ouverte** ($R\_c\to\infty$) renvoie $V\_r = V\_a$&nbsp;: la tension double et le courant s'annule. Une résistance $R\_c = Z$ n'envoie rien en retour&nbsp;: la ligne se comporte comme si elle était infinie, et l'onde est entièrement absorbée.
+Un **court-circuit** ($R\_c = 0$) renvoie $\Delta V\_r = -\Delta V\_a$&nbsp;: la tension est nulle et le courant double. Une extrémité **ouverte** ($R\_c\to\infty$) renvoie $\Delta V\_r = \Delta V\_a$&nbsp;: la tension double et le courant s'annule. Une résistance $R\_c = Z$ n'envoie rien en retour&nbsp;: la ligne se comporte comme si elle était infinie, et l'onde est entièrement absorbée.
 
 <div class="dyn-fig">
 <div class="fig-titre">Un front dans une ligne</div>
@@ -178,11 +178,11 @@ Ce courant s'établit au bout de $d/c$, avant que quoi que ce soit ait fait le t
 
 $$\frac{P\_0}{P\_\mathrm{nom}} = \left(\frac{R\\,I\_0}{U}\right)^2 = \left(\frac{R}{2Z+R}\right)^2.$$
 
-L'ampoule reçoit donc de l'énergie dès $d/c$, mais pas toute celle que fournit la pile. Le bilan est $UI\_0 = RI\_0^2 + 2ZI\_0^2$&nbsp;: les deux derniers termes sont la puissance $ZI\_0^2 = V I\_0$ qu'emporte chaque front dans sa ligne, au sens de la section précédente. Si $R\ll Z$, presque toute la puissance de la pile sert à créer les champs dans les lignes&nbsp;; si $R\gg Z$, elle va presque entièrement à l'ampoule.
+L'ampoule reçoit donc de l'énergie dès $d/c$, mais pas toute celle que fournit la pile. Le bilan est $UI\_0 = RI\_0^2 + 2ZI\_0^2$&nbsp;: les deux derniers termes sont la puissance $ZI\_0^2 = \Delta V\\,I\_0$ qu'emporte chaque front dans sa ligne, au sens de la section précédente. Si $R\ll Z$, presque toute la puissance de la pile sert à créer les champs dans les lignes&nbsp;; si $R\gg Z$, elle va presque entièrement à l'ampoule.
 
 ### Les allers-retours
 
-Chaque front parcourt sa ligne, se réfléchit sur le court-circuit de l'extrémité en changeant de signe ($V\_r = -V\_a$), et revient au centre au bout de $T = 2\ell/c$. En notant $v\_n$ la tension de l'onde aller partant du centre à l'instant $d/c + nT$, l'onde retour qui y arrive à cet instant vaut $-v\_{n-1}$. La tension d'entrée d'une ligne est donc $v\_n - v\_{n-1}$, le courant vaut $i\_n = (v\_n + v\_{n-1})/Z$, et la loi des mailles $U = 2(v\_n - v\_{n-1}) + R\\,i\_n$ donne
+Chaque front parcourt sa ligne, se réfléchit sur le court-circuit de l'extrémité en changeant de signe ($\Delta V\_r = -\Delta V\_a$), et revient au centre au bout de $T = 2\ell/c$. En notant $v\_n$ la tension de l'onde aller partant du centre à l'instant $d/c + nT$, l'onde retour qui y arrive à cet instant vaut $-v\_{n-1}$. La tension d'entrée d'une ligne est donc $v\_n - v\_{n-1}$, le courant vaut $i\_n = (v\_n + v\_{n-1})/Z$, et la loi des mailles $U = 2(v\_n - v\_{n-1}) + R\\,i\_n$ donne
 
 $$v\_0 = \frac{Z\\,U}{2Z+R},\qquad v\_n = v\_0 + \rho\\,v\_{n-1},\qquad \rho = \frac{2Z-R}{2Z+R}.$$
 

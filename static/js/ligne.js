@@ -178,12 +178,12 @@
     G.cv.parentNode.style.marginTop = '0.5em';
 
     var leg = el('div', 'jm-leg');
-    leg.innerHTML = '<span><i class="jm-tr jm-plein" style="border-color:' + BL + '"></i><span>tension <i>V</i></span></span>'
+    leg.innerHTML = '<span><i class="jm-tr jm-plein" style="border-color:' + BL + '"></i><span>tension Δ<i>V</i></span></span>'
       + '<span><i class="jm-tr jm-plein" style="border-color:' + OR + '"></i><span>courant, tracé en <i>Z·I</i></span></span>'
       + '<span><i class="jm-pt" style="background:' + PK + '"></i><span>vecteur de Poynting</span></span>';
     host.appendChild(leg);
 
-    var car = cartes(host, [['t', 'Temps écoulé'], ['v', 'Tension à l\'entrée <i>V</i>'], ['i', 'Courant à l\'entrée <i>Z·I</i>']]);
+    var car = cartes(host, [['t', 'Temps écoulé'], ['v', 'Tension à l\'entrée Δ<i>V</i>'], ['i', 'Courant à l\'entrée <i>Z·I</i>']]);
     var curs = curseurs(host), btns = el('p', 'dyn-btns jm-btns');
     host.appendChild(btns);
     function nomR(r) { return r === 0 ? 'court-circuit' : r === Infinity ? 'ouverte' : nf(r, r < 1 ? 2 : 1) + ' Z'; }
@@ -252,12 +252,12 @@
       courbe(function (j) { return R.I(j); }, OR, [6, 4]);
       courbe(function (j) { return R.V(j); }, BL);
       poser(etiquette(G, 'gx', GRIS), (ox + w2 - mr) / 2, h2 - 4, 0.5, 1, 'position le long de la ligne');
-      poser(etiquette(G, 'gy', GRIS), 4, 0, 0, 0, 'en unités de <i>V</i><sub>0</sub>');
+      poser(etiquette(G, 'gy', GRIS), 4, 0, 0, 0, 'en unités de Δ<i>V</i><sub>0</sub>');
 
       var T = 2 * N;
       car.t.textContent = nf(R.pas() / T, 2) + ' T';
-      car.v.innerHTML = nf(R.V(0) / ex, 2) + ' <i>V</i><sub>0</sub>';
-      car.i.innerHTML = nf(R.I(0) / ex, 2) + ' <i>V</i><sub>0</sub>';
+      car.v.innerHTML = nf(R.V(0) / ex, 2) + ' Δ<i>V</i><sub>0</sub>';
+      car.i.innerHTML = nf(R.I(0) / ex, 2) + ' Δ<i>V</i><sub>0</sub>';
     }
     D.observer(A.wrap, function () { var a = A.mesurer(), b = G.mesurer(); if (a || b) dessiner(); });
     dessiner(); D.enregistrer(self);
