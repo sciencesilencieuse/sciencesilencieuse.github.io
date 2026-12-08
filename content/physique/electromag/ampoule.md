@@ -33,7 +33,6 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
     line-height: 1;
     vertical-align: 0.18em;
 }
-#body-inner h2#pour-aller-plus-loin::before { content: none; }
 @media (max-width: 480px)
 {
     #body-inner .anchor { display: none; }
@@ -53,6 +52,7 @@ Deux réponses s'affrontent.
 <li><b>Le trajet des fils.</b> Les charges et l'énergie suivent le circuit, jusqu'au bout des lignes et en revenant&nbsp;: l'ampoule s'allume au bout d'un temps de l'ordre de $2\ell/c \approx 2\,\mathrm s$, et pas avant.</li>
 </ul>
 
+Le problème a été popularisé par la vidéo de Veritasium [«&nbsp;The Big Misconception About Electricity&nbsp;»](https://www.youtube.com/watch?v=bHIhgxav9LY), qui répond que l'ampoule s'allume au bout de $d/c$. Cette réponse demande à être nuancée&nbsp;: l'ampoule reçoit bien une tension dès $d/c$, mais le courant qui la traverse est alors une petite fraction de sa valeur finale, et elle ne brille normalement qu'au bout d'un temps de l'ordre de $2\ell/c$.
 
 Pour les départager, on procède pas à pas. La section 1 précise ce que signifie «&nbsp;s'allumer&nbsp;» pour les électrons du filament. Les sections 2 et 3 étudient comment une tension et un courant se propagent le long de deux fils, et définissent l'impédance. La section 4 applique ces résultats à un montage où la réponse ne fait pas de doute, la section 5 à celui de l'énoncé. La section 6 décrit une simulation numérique des équations de Maxwell, qui ne suppose rien sur la forme du circuit&nbsp;: elle donne la réponse complète et permet d'étudier d'autres géométries.
 
@@ -394,17 +394,7 @@ Une idée reçue est de dire que l'ampoule s'allume «&nbsp;en $d/c$&nbsp;». Ce
 
 ### Une expérience à l'échelle du laboratoire
 
-Le même escalier se mesure avec deux câbles coaxiaux de $50\\,\Omega$ de $10\\,\mathrm m$ chacun, court-circuités à leurs extrémités, et une résistance de $150\\,\Omega$ au centre, alimentée par $2{,}5\\,\mathrm V$&nbsp;: le modèle de ligne prévoit une tension de $\dfrac{R}{2Z\_c+R}U = 1{,}5\\,\mathrm V$ aux bornes de la résistance dès $d/c$, puis des paliers à $2{,}7\\,\mathrm V$, $2{,}46\\,\mathrm V$, $2{,}508\\,\mathrm V$… qui convergent vers $2{,}5\\,\mathrm V$, espacés de la durée $T$ d'un aller-retour dans les câbles. Les mesures de l'article arXiv:2501.03896 présentent le premier palier à $1{,}5\\,\mathrm V$ puis une valeur voisine de $2{,}5\\,\mathrm V$, avec des marches d'environ $90\\,\mathrm{ns}$, ce qui est cohérent avec le modèle idéal, aux pertes et aux imperfections du montage près.
-
-## Pour aller plus loin
-
-- Feynman, *Lectures on Physics*, vol. II, [chapitre 27](https://www.feynmanlectures.caltech.edu/II_27.html) (énergie du champ, flux de Poynting), et [chapitre 24](https://www.feynmanlectures.caltech.edu/II_24.html) (guides d'ondes).
-- [Équations des télégraphistes](https://en.wikipedia.org/wiki/Telegrapher%27s_equations), [impédance caractéristique](https://en.wikipedia.org/wiki/Characteristic_impedance) et [coefficient de réflexion](https://en.wikipedia.org/wiki/Reflection_coefficient), pour le modèle de ligne.
-- [Méthode FDTD](https://en.wikipedia.org/wiki/Finite-difference_time-domain_method), et Yee, «&nbsp;Numerical solution of initial boundary value problems involving Maxwell's equations in isotropic media&nbsp;», *IEEE Trans. Antennas Propag.* 14 (1966), l'article d'origine. Le logiciel libre [Meep](https://meep.readthedocs.io/) en fournit une implémentation générale.
-- Taflove et Hagness, *Computational Electrodynamics: The Finite-Difference Time-Domain Method*, pour le traitement des fils minces et des couches absorbantes.
-- [Mode commun et mode différentiel](https://en.wikipedia.org/wiki/Common-mode_signal) dans les lignes de transmission.
-- [Article arXiv:2501.03896](https://arxiv.org/abs/2501.03896)&nbsp;: analyse du montage et reproduction à l'échelle du laboratoire.
-- Veritasium, [« The Big Misconception About Electricity »](https://www.youtube.com/watch?v=bHIhgxav9LY) (la vidéo qui a popularisé la question).
+Le même escalier se mesure avec deux câbles coaxiaux de $50\\,\Omega$ de $10\\,\mathrm m$ chacun, court-circuités à leurs extrémités, et une résistance de $150\\,\Omega$ au centre, alimentée par $2{,}5\\,\mathrm V$&nbsp;: le modèle de ligne prévoit une tension de $\dfrac{R}{2Z\_c+R}U = 1{,}5\\,\mathrm V$ aux bornes de la résistance dès $d/c$, puis des paliers à $2{,}7\\,\mathrm V$, $2{,}46\\,\mathrm V$, $2{,}508\\,\mathrm V$… qui convergent vers $2{,}5\\,\mathrm V$, espacés de la durée $T$ d'un aller-retour dans les câbles. Les mesures de l'article [arXiv:2501.03896](https://arxiv.org/abs/2501.03896) (M. Lenz, «&nbsp;The Cable to the Moon&nbsp;») présentent le premier palier à $1{,}5\\,\mathrm V$ puis une valeur voisine de $2{,}5\\,\mathrm V$, avec des marches d'environ $90\\,\mathrm{ns}$, ce qui est cohérent avec le modèle idéal, aux pertes et aux imperfections du montage près.
 
 <script src="/js/dynsys.js"></script>
 <script src="/js/ligne.js"></script>
