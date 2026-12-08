@@ -23,7 +23,7 @@ csscommun = ["maths.css", "dyn.css"]
 
 On dit souvent que l'énergie « circule dans les fils » d'un circuit. Les équations de Maxwell décrivent autre chose&nbsp;: l'énergie est portée par les champs $\vec E$ et $\vec B$, et c'est le **vecteur de Poynting** qui dit par où elle passe. Dans un circuit en régime continu, la puissance dissipée dans une résistance **entre** par sa surface, et l'énergie transmise le long d'une paire de fils passe dans l'espace autour d'eux, pas dans le métal.
 
-Cette page définit le vecteur de Poynting, le calcule dans un fil résistif et dans un câble coaxial, puis s'en sert pour répondre à une question dont la réponse surprend&nbsp;: une pile et une ampoule sont placées à un mètre l'une de l'autre, mais reliées par des fils de plusieurs centaines de milliers de kilomètres. **Au bout de combien de temps l'ampoule s'allume-t-elle&nbsp;?**
+L'étude des transferts d'énergie dans un circuit va nous permettre de résoudre la situation suivante&nbsp;: supposons qu'une pile et une ampoule soient placées à un mètre l'une de l'autre, mais reliées par des fils de plusieurs centaines de milliers de kilomètres, **Au bout de combien de temps l'ampoule s'allume-t-elle&nbsp;?**
 
 ## Énergie électromagnétique et vecteur de Poynting
 
@@ -104,7 +104,7 @@ et, avec $B\_\varphi = \mu\_0 I/(2\pi r)$,
 
 $$S\_z = \frac{E\_r B\_\varphi}{\mu\_0} \simeq \frac{VI}{2\pi r^2\ln(D/a)}.$$
 
-C'est la même expression que dans le coaxial, l'environnement jouant le rôle du conducteur extérieur&nbsp;: **il y a bien un vecteur de Poynting parallèle au fil, dans l'espace qui l'entoure**, de même sens que le courant si $V>0$, et un flux $VI$ à travers un plan perpendiculaire au fil. Mais $V$ dépend de l'environnement, et un fil seul ne transporte rien de mesurable. Pour deux conducteurs, parcourus par $I$ et $-I$ et aux potentiels $V\_1$ et $V\_2$, les contributions $V\_1 I$ et $-V\_2 I$ s'ajoutent et le flux net à travers une section de la ligne vaut
+C'est la même expression que dans le coaxial, l'environnement jouant le rôle du conducteur extérieur&nbsp;: **il y a un vecteur de Poynting parallèle au fil, dans l'espace qui l'entoure**, de même sens que le courant si $V>0$, et un flux $VI$ à travers un plan perpendiculaire au fil. Mais $V$ dépend de l'environnement, et un fil seul ne transporte rien de mesurable. Pour deux conducteurs, parcourus par $I$ et $-I$ et aux potentiels $V\_1$ et $V\_2$, les contributions $V\_1 I$ et $-V\_2 I$ s'ajoutent et le flux net à travers une section de la ligne vaut
 
 $$\Phi = (V\_1 - V\_2)\,I,$$
 
