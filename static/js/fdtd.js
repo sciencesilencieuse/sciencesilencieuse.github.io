@@ -57,11 +57,16 @@
     };
     S.etq = function (id, col, left, top, ax, ay, html) {
       var e = S.labs[id];
-      if (!e) { e = el('span', 'sch-l dyn-etq', ''); e.style.background = 'rgba(255,255,255,.8)'; e.style.padding = '0 2px'; wrap.appendChild(e); S.labs[id] = e; }
+      if (!e) { e = el('span', 'sch-l dyn-etq', ''); e.style.textShadow = '0 0 2px #fff, 0 0 2px #fff, 0 0 4px #fff, 0 0 4px #fff, 0 0 6px #fff'; e.style.fontWeight = S.gras ? '600' : ''; wrap.appendChild(e); S.labs[id] = e; }
       e.style.color = col; e.style.left = left.toFixed(1) + 'px'; e.style.top = top.toFixed(1) + 'px'; e.style.right = 'auto'; e.style.bottom = 'auto';
       e.style.transform = 'translate(' + (-100 * ax) + '%,' + (-100 * ay) + '%)';
       if (e.innerHTML !== html) e.innerHTML = html;
       e.style.display = html ? '' : 'none';
+      if (html && S.W) {
+        var lw = e.offsetWidth, g = left - ax * lw, dx = 0;
+        if (g < 2) dx = 2 - g; else if (g + lw > S.W - 2) dx = S.W - 2 - g - lw;
+        if (dx) e.style.left = (left + dx).toFixed(1) + 'px';
+      }
     };
     S.mesurer();
     return S;
@@ -84,10 +89,12 @@
     boite.style.display = 'none';
 
     var A = stage(boite, function (w) { return M ? clamp(Math.round(w * M.h / M.w), 90, 520) : 100; });
+    A.gras = true;
     A.cv.setAttribute('aria-label', 'Carte de la densité d\'énergie électromagnétique et du vecteur de Poynting dans le plan du circuit.');
     var rang = el('div', 'fd-rang'); boite.appendChild(rang);
     var gz = el('div', 'fd-col'), gf = el('div', 'fd-col'); rang.appendChild(gz); rang.appendChild(gf);
     var Z = stage(gz, function (w) { return Math.round(w * 0.9); });
+    Z.gras = true;
     Z.cv.setAttribute('aria-label', 'Zoom sur la pile et l\'ampoule.');
     var F = stage(gf, function (w) { return Math.round(w * 0.9); });
     F.cv.setAttribute('aria-label', 'Électrons de conduction dans le filament de l\'ampoule.');
@@ -155,6 +162,35 @@
       dessiner();
     };
 
+    // Symbole d'un dipôle (pile ou ampoule) placé sur la carte : conducteur prolongé à travers l'élément, puis plaques ou lampe.
+    // Renvoie le centre et les ordonnées au-dessus et au-dessous du symbole, pour y poser l'étiquette.
+    function dipole(S, T, e, type, taille, x) {
+      var g = S.ctx, sc = T.sc, horiz = e.o === 'x', x0, y0, x1, y1, cx, cy, i;
+      if (horiz) { x0 = T.X(e.x0); x1 = T.X(e.x1); y0 = y1 = T.Y(e.y); } else { x0 = x1 = T.X(e.x); y0 = T.Y(e.y0); y1 = T.Y(e.y1); }
+      cx = (x0 + x1) / 2; cy = (y0 + y1) / 2;
+      var L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, nx = -uy, ny = ux;
+      g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = COND; g.lineWidth = Math.max(1.6, sc * 0.5);
+      function trait(a, b, wcol, lw, demi) { g.strokeStyle = wcol; g.lineWidth = lw; g.beginPath(); g.moveTo(a[0] - nx * demi, a[1] - ny * demi); g.lineTo(a[0] + nx * demi, a[1] + ny * demi); g.stroke(); }
+      var ext;
+      if (type === 'lampe') {
+        var r = clamp(L * 0.5, 6, taille), al = 0.12 + 0.88 * Math.min(1, x * x);
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+        g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fillStyle = '#fff'; g.fill(); g.fillStyle = 'rgba(251,191,36,' + al.toFixed(2) + ')'; g.fill();
+        g.strokeStyle = OR; g.lineWidth = 2; g.stroke();
+        var d = r * 0.68; g.lineWidth = 1.6; g.beginPath(); g.moveTo(cx - d, cy - d); g.lineTo(cx + d, cy + d); g.moveTo(cx - d, cy + d); g.lineTo(cx + d, cy - d); g.stroke();
+        ext = r;
+      } else {
+        var ec = clamp(L * 0.3, 3.5, taille * 0.45), pa = [cx - ux * ec, cy - uy * ec], pb = [cx + ux * ec, cy + uy * ec];
+        // borne + : plaque longue, du côté de x1 pour un élément horizontal, du côté du haut de la carte pour un élément vertical
+        var longA = !horiz, dA = longA ? taille : taille * 0.55, dB = longA ? taille * 0.55 : taille;
+        g.strokeStyle = COND; g.lineWidth = Math.max(1.6, sc * 0.5);
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(pa[0], pa[1]); g.moveTo(pb[0], pb[1]); g.lineTo(x1, y1); g.stroke();
+        trait(pa, null, BL, 2.6, dA); trait(pb, null, BL, 2.6, dB);
+        ext = taille;
+      }
+      return { cx: cx, haut: Math.min(y0, y1) - (horiz ? ext : 0) - 4, bas: Math.max(y0, y1) + (horiz ? ext : 0) + 4 };
+    }
+
     function cartePlan(S, sx, sy, sw, sh, k, contenir) {
       // dessine la fenêtre (sx, sy, sw, sh) de la carte (en cellules), centrée dans le canvas, à échelle isotrope :
       // « contenir » montre toute la fenêtre, sinon elle remplit le canvas. Renvoie la transformation cellule -> pixel.
@@ -191,26 +227,17 @@
       off.getContext('2d').putImageData(im, 0, 0);
       var lp = M.lamp, pl = M.pile, cxm = lp.o === 'x' ? (lp.x0 + lp.x1) / 2 : lp.x, cym = lp.o === 'x' ? (lp.y + (pl.o === 'x' ? pl.y : (pl.y0 + pl.y1) / 2)) / 2 : (lp.y0 + lp.y1) / 2;
       var If = 1 / M.R, I = interp(M.Il, t), x = I / If;
-      // --- vue d'ensemble
+      // --- vue d'ensemble : toute la carte, avec les symboles de la pile et de l'ampoule
       A.mesurer(); var TA = cartePlan(A, 0, 0, M.w, M.h, k, true);
-      // pile et ampoule sur la vue d'ensemble : repères
-      A.etq('pile', BL, TA.X(pl.o === 'x' ? (pl.x0 + pl.x1) / 2 : pl.x), TA.Y(pl.o === 'x' ? pl.y : pl.y0) - 3, 0.5, 1, 'pile');
-      A.etq('amp', PK, TA.X(lp.o === 'x' ? (lp.x0 + lp.x1) / 2 : lp.x), TA.Y(lp.o === 'x' ? lp.y : lp.y1) + 3, 0.5, 0, 'ampoule');
+      var dpA = dipole(A, TA, pl, 'pile', 9, x), dlA = dipole(A, TA, lp, 'lampe', 11, x);
+      A.etq('pile', BL, dpA.cx, dpA.haut, 0.5, 1, 'pile');
+      A.etq('amp', PK, dlA.cx, dlA.bas, 0.5, 0, 'ampoule');
       // --- zoom au centre
       Z.mesurer(); var half = 22;
-      var TZ = cartePlan(Z, cxm - half, cym - half, 2 * half, 2 * half, k, false), sz = TZ.sc;
-      function marqueLamp(S, T) {
-        var g = S.ctx, s = T.sc, a = 0.12 + 0.88 * Math.min(1, x * x);
-        g.fillStyle = 'rgba(251,191,36,' + a.toFixed(2) + ')'; g.strokeStyle = OR; g.lineWidth = 1.6;
-        if (lp.o === 'x') { var lx0 = T.X(lp.x0), lx1 = T.X(lp.x1), ly = T.Y(lp.y); g.fillRect(lx0, ly - 5, lx1 - lx0, 10); g.strokeRect(lx0, ly - 5, lx1 - lx0, 10); }
-        else { var lx = T.X(lp.x), ly0 = T.Y(lp.y0), ly1 = T.Y(lp.y1); g.fillRect(lx - 5, ly0, 10, ly1 - ly0); g.strokeRect(lx - 5, ly0, 10, ly1 - ly0); }
-      }
-      marqueLamp(Z, TZ);
-      var zg = Z.ctx; zg.strokeStyle = BL; zg.lineWidth = 2.2;
-      if (pl.o === 'x') { var px0 = TZ.X(pl.x0), px1 = TZ.X(pl.x1), py = TZ.Y(pl.y); zg.beginPath(); zg.moveTo(px0, py - 8); zg.lineTo(px0, py + 8); zg.moveTo(px1, py - 12); zg.lineTo(px1, py + 12); zg.stroke(); }
-      else { var qx = TZ.X(pl.x), qm = (TZ.Y(pl.y0) + TZ.Y(pl.y1)) / 2; zg.beginPath(); zg.moveTo(qx - 12, qm - 3); zg.lineTo(qx + 12, qm - 3); zg.moveTo(qx - 6, qm + 3); zg.lineTo(qx + 6, qm + 3); zg.stroke(); }
-      Z.etq('pile', BL, TZ.X(pl.o === 'x' ? (pl.x0 + pl.x1) / 2 : pl.x), pl.o === 'x' ? TZ.Y(pl.y) - 3 * sz : (TZ.Y(pl.y0) + TZ.Y(pl.y1)) / 2 - 4 * sz, pl.o === 'x' ? 0.5 : -0.2, 1, 'pile');
-      Z.etq('amp', PK, TZ.X(lp.o === 'x' ? (lp.x0 + lp.x1) / 2 : lp.x), lp.o === 'x' ? TZ.Y(lp.y) + 3.5 * sz : (TZ.Y(lp.y0) + TZ.Y(lp.y1)) / 2 + 5 * sz, lp.o === 'x' ? 0.5 : -0.2, 0, 'ampoule');
+      var TZ = cartePlan(Z, cxm - half, cym - half, 2 * half, 2 * half, k, false);
+      var dpZ = dipole(Z, TZ, pl, 'pile', 15, x), dlZ = dipole(Z, TZ, lp, 'lampe', 15, x);
+      Z.etq('pile', BL, dpZ.cx, dpZ.haut, 0.5, 1, 'pile');
+      Z.etq('amp', PK, dlZ.cx, dlZ.bas, 0.5, 0, 'ampoule');
       // --- filament : électrons de conduction
       F.mesurer(); var g = F.ctx, W = F.W, H = F.H;
       g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
@@ -263,13 +290,17 @@
         q.strokeStyle = it[1]; q.lineWidth = it[2] ? 1.8 : 2.6; q.setLineDash(it[2] || []); q.beginPath(); q.moveTo(lx, ly); q.lineTo(lx + 22, ly); q.stroke(); q.setLineDash([]);
         q.fillStyle = it[1]; q.fillText(it[0], lx + 28, ly); lx += it.w;
       });
-      var t0 = 0.5, t1 = M.tend, lx0 = Math.log10(t0), lx1 = Math.log10(t1), ymax = 1.2;
+      if (M.ymax === undefined) {          // le courant peut dépasser sa valeur finale (ampoule plus résistante que la ligne)
+        var pic = 1; M.Il.forEach(function (v) { pic = Math.max(pic, v / If); }); (M.theorie || []).forEach(function (pt) { pic = Math.max(pic, pt[1]); });
+        M.ymax = Math.max(1.2, pic * 1.08); M.pasY = M.ymax > 1.7 ? 0.5 : 0.25;
+      }
+      var t0 = 0.5, t1 = M.tend, lx0 = Math.log10(t0), lx1 = Math.log10(t1), ymax = M.ymax;
       function X(t) { return ox + (Math.log10(Math.max(t, t0)) - lx0) / (lx1 - lx0) * (w - ml - mr); }
       function Y(v) { return mt + (1 - v / ymax) * (oy - mt); }
       // grille : horizontales tous les 25 %, verticales à chaque décade, graduations intermédiaires
       q.font = '12px ' + ff; q.textBaseline = 'middle'; q.textAlign = 'right'; q.lineWidth = 1;
       var v;
-      for (v = 0; v <= 1.001; v += 0.25) { q.strokeStyle = v === 0 ? AXE : '#E6ECF2'; q.beginPath(); q.moveTo(ox, Y(v)); q.lineTo(w - mr, Y(v)); q.stroke(); q.fillStyle = GRIS; q.fillText(Math.round(v * 100) + '', ox - 6, Y(v)); }
+      for (v = 0; v <= ymax + 1e-6; v += M.pasY) { q.strokeStyle = v === 0 ? AXE : '#E6ECF2'; q.beginPath(); q.moveTo(ox, Y(v)); q.lineTo(w - mr, Y(v)); q.stroke(); q.fillStyle = GRIS; q.fillText(Math.round(v * 100) + '', ox - 6, Y(v)); }
       var dec, m;
       for (dec = Math.floor(lx0); dec <= Math.ceil(lx1); dec++) for (m = 1; m < 10; m++) {
         var tt = m * Math.pow(10, dec); if (tt < t0 - 1e-9 || tt > t1 + 1e-9) continue;
