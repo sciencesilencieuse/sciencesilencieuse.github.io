@@ -157,10 +157,40 @@
       if (!M) return;
       var t = performance.now(); if (!dernier) dernier = t;
       var dt = Math.min(0.05, (t - dernier) / 1000); dernier = t;
-      pos += dt * vit * 14;
+      pos = posDe(tempsDe(pos) + dt * vit * vitesseLecture(tempsDe(pos)));
       if (pos >= M.nf - 1) { pos = M.nf - 1; joue = false; self.anime = false; maj(); }
       dessiner();
     };
+
+    // Lecture à vitesse continue. Les images de la simulation sont enregistrées à intervalles de temps croissants
+    // (serrés au début, plus espacés quand le champ a atteint les bords du domaine) : avancer d'un nombre constant d'images
+    // par seconde accélérerait brutalement. On avance donc en temps physique, avec une vitesse qui croît de façon continue,
+    // et on mélange les deux images voisines (énergie et vecteur de Poynting).
+    function tempsDe(p) { var ft = M.frames_t, k = Math.min(Math.floor(p), M.nf - 2); if (k < 0) k = 0; return ft[k] + (p - k) * (ft[k + 1] - ft[k]); }
+    function posDe(t) {
+      var ft = M.frames_t, lo = 0, hi = M.nf - 1;
+      if (t >= ft[hi]) return hi;
+      while (hi - lo > 1) { var m = (lo + hi) >> 1; if (ft[m] <= t) lo = m; else hi = m; }
+      return lo + (t - ft[lo]) / (ft[hi] - ft[lo]);
+    }
+    function vitesseLecture(t) {      // en d/c par seconde
+      var ft = M.frames_t, d0 = ft[1] - ft[0], t1 = ft[M.nf - 1], k;
+      for (k = 1; k < M.nf - 1; k++) if (ft[k + 1] - ft[k] > 1.5 * d0) { t1 = ft[k]; break; }
+      return 14 * d0 * (1 + Math.max(0, t - t1) / 12);
+    }
+    var CM = null, CA = null;
+    function melange(k0, k1, f) {
+      var n = M.hs * M.ws, b0 = k0 * n, b1 = k1 * n, i;
+      if (!CM || CM.length !== n) { CM = new Uint8Array(n); CA = new Uint8Array(n); }
+      for (i = 0; i < n; i++) {
+        var m0 = M.MAG[b0 + i], m1 = M.MAG[b1 + i];
+        if (f < 1e-3 || k0 === k1) { CM[i] = m0; CA[i] = M.ANG[b0 + i]; continue; }
+        var a0 = M.ANG[b0 + i] / 255 * TAU - Math.PI, a1 = M.ANG[b1 + i] / 255 * TAU - Math.PI, w0 = (1 - f) * m0, w1 = f * m1;
+        var vx = w0 * Math.cos(a0) + w1 * Math.cos(a1), vy = w0 * Math.sin(a0) + w1 * Math.sin(a1);
+        CM[i] = Math.round(w0 + w1);
+        CA[i] = (w0 + w1 < 1e-6 || (vx === 0 && vy === 0)) ? M.ANG[b0 + i] : Math.round((Math.atan2(vy, vx) + Math.PI) / TAU * 255);
+      }
+    }
 
     // Symbole d'un dipôle (pile ou ampoule) placé sur la carte : conducteur prolongé à travers l'élément, puis plaques ou lampe.
     // Renvoie le centre et les ordonnées au-dessus et au-dessous du symbole, pour y poser l'étiquette.
@@ -212,10 +242,9 @@
       // flèches de Poynting (échantillon tous les st cellules : la flèche (ix, iy) est au centre de la cellule d'indices ix*st, iy*st)
       var espace = clamp(S.W / 18, 18, 30), st = M.stride, nx = Math.max(1, Math.round(espace / (st * sc))), ix, iy;
       var i0 = Math.max(0, Math.floor(vx / st)), i1 = Math.min(M.ws, Math.ceil((vx + W / sc) / st)), j0 = Math.max(0, Math.floor(vy / st)), j1 = Math.min(M.hs, Math.ceil((vy + H / sc) / st));
-      var base = k * M.hs * M.ws;
       for (iy = j0; iy < j1; iy += nx) for (ix = i0; ix < i1; ix += nx) {
-        var q = M.MAG[base + iy * M.ws + ix]; if (q < 70) continue;
-        var an = M.ANG[base + iy * M.ws + ix] / 255 * TAU - Math.PI, L = (0.3 + 0.7 * (q - 70) / 185) * espace * 0.95;
+        var q = CM[iy * M.ws + ix]; if (q < 70) continue;
+        var an = CA[iy * M.ws + ix] / 255 * TAU - Math.PI, L = (0.3 + 0.7 * (q - 70) / 185) * espace * 0.95;
         var cx = T.X(ix * st + 0.5), cy = T.Y(iy * st + st - 0.5), dx = Math.cos(an) * L / 2, dy = -Math.sin(an) * L / 2;
         fleche(g, cx - dx, cy - dy, cx + dx, cy + dy, 'rgba(255,255,255,.9)', 3.6, 7.5);
         fleche(g, cx - dx, cy - dy, cx + dx, cy + dy, PK, 1.7, 7);
@@ -225,9 +254,10 @@
 
     function dessiner() {
       if (!M) return;
-      var k = Math.round(clamp(pos, 0, M.nf - 1)), t = M.frames_t[k];
-      var u = M.U8, n = M.w * M.h, p = k * n, im = off.getContext('2d').createImageData(M.w, M.h), j;
-      for (j = 0; j < n; j++) { var c = u[p + j] * 4; im.data[4 * j] = LUT[c]; im.data[4 * j + 1] = LUT[c + 1]; im.data[4 * j + 2] = LUT[c + 2]; im.data[4 * j + 3] = 255; }
+      var ps = clamp(pos, 0, M.nf - 1), k = Math.min(Math.floor(ps), M.nf - 2), fr = ps - k, t = tempsDe(ps);
+      var u = M.U8, n = M.w * M.h, p = k * n, p1 = p + n, im = off.getContext('2d').createImageData(M.w, M.h), j;
+      for (j = 0; j < n; j++) { var c = Math.round(u[p + j] + fr * (u[p1 + j] - u[p + j])) * 4; im.data[4 * j] = LUT[c]; im.data[4 * j + 1] = LUT[c + 1]; im.data[4 * j + 2] = LUT[c + 2]; im.data[4 * j + 3] = 255; }
+      melange(k, k + 1, fr);
       off.getContext('2d').putImageData(im, 0, 0);
       var lp = M.lamp, pl = M.pile, cxm = lp.o === 'x' ? (lp.x0 + lp.x1) / 2 : lp.x, cym = lp.o === 'x' ? (lp.y + (pl.o === 'x' ? pl.y : (pl.y0 + pl.y1) / 2)) / 2 : (lp.y0 + lp.y1) / 2;
       var If = 1 / M.R, I = interp(M.Il, t), x = I / If;
