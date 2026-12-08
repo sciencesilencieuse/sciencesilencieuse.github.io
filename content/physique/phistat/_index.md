@@ -2,7 +2,7 @@
 title = "Thermo et φ stat"
 date = 2021-03-06T14:20:50+01:00
 weight = 4
-chapter = true
+chapter = false
 +++
 
 <h1 style="overflow-x: auto;">Thermodynamique et physique statistique</h1>

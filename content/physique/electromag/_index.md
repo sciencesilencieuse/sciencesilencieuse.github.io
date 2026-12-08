@@ -2,7 +2,7 @@
 title = "Électromagnétisme"
 date = 2021-03-06T14:20:50+01:00
 weight = 2
-chapter = true
+chapter = false
 +++
 
 <h1 style="overflow-x: auto; font-size: clamp(1.6rem, 4vw, 2.7rem);">Électromagnétisme</h1>
