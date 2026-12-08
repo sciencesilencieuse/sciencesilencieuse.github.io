@@ -14,6 +14,26 @@ csscommun = ["maths.css", "dyn.css"]
 .tableau-large { overflow-x: auto; }
 .tableau-large table { width: auto; min-width: 22rem; margin: 0 auto; }
 mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+#body-inner { counter-reset: sec; }
+#body-inner h2 { counter-increment: sec; }
+#body-inner h2::before
+{
+    content: counter(sec);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.55em;
+    height: 1.55em;
+    margin-right: 0.55em;
+    border-radius: 50%;
+    background: #970E53;
+    color: #fff;
+    font-size: 0.62em;
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: 0.18em;
+}
+#body-inner h2#pour-aller-plus-loin::before { content: none; }
 @media (max-width: 480px)
 {
     #body-inner .anchor { display: none; }
@@ -36,7 +56,7 @@ Deux réponses s'affrontent.
 
 Pour les départager, on procède pas à pas. La section 1 précise ce que signifie «&nbsp;s'allumer&nbsp;» pour les électrons du filament. Les sections 2 et 3 étudient comment une tension et un courant se propagent le long de deux fils, et définissent l'impédance. La section 4 applique ces résultats à un montage où la réponse ne fait pas de doute, la section 5 à celui de l'énoncé. La section 6 décrit une simulation numérique des équations de Maxwell, qui ne suppose rien sur la forme du circuit&nbsp;: elle donne la réponse complète et permet d'étudier d'autres géométries.
 
-## 1. Ce qu'il faut pour qu'une ampoule s'allume
+## Ce qu'il faut pour qu'une ampoule s'allume
 
 ### Les électrons du filament
 
@@ -62,7 +82,7 @@ Avant la fermeture de l'interrupteur, tout le circuit est à l'équilibre&nbsp;:
 
 La difficulté est que cette modification se propage. Une charge qui se déplace n'agit sur une autre charge, située à la distance $r$, qu'au bout du temps $r/c$. L'information peut donc suivre deux chemins&nbsp;: directement à travers l'espace (la pile est à $1\\,\mathrm m$ de l'ampoule&nbsp;: $3{,}3\\,\mathrm{ns}$), ou par le déplacement de charges le long des fils, dont la tension et le courant se propagent à une certaine vitesse. Il faut donc d'abord comprendre comment une tension et un courant se propagent le long d'une paire de fils.
 
-## 2. La tension et le courant le long de deux fils
+## La tension et le courant le long de deux fils
 
 ### Définitions
 
@@ -120,7 +140,7 @@ $$\Delta V = Z\_c\\,i \qquad\text{avec}\qquad Z\_c = \sqrt{\frac{\Lambda}{\Gamma
 où $Z\_0 = \sqrt{\mu\_0/\varepsilon\_0} \approx 377\\,\Omega$ est l'impédance du vide. Pour $d/a = 1000$, $Z\_c \approx 830\\,\Omega$.
 </div>
 
-## 3. L'impédance, pas à pas
+## L'impédance, pas à pas
 
 ### Impédance d'un dipôle
 
@@ -176,7 +196,7 @@ L'animation montre un front dans une ligne, avec la source (résistance $R\_s$) 
 <p class="dyn-cap">Le graphe du bas donne la tension $\Delta V$ (trait plein) et le courant, tracé en $Z\_c\\,i$ (tirets), le long de la ligne&nbsp;; au-dessus, les charges de surface, les flèches de courant, le champ électrique et le champ magnétique entre les fils, et le vecteur de Poynting (flèche rose). Après réflexion sur un court-circuit, la tension de l'onde réfléchie est opposée à celle de l'onde incidente&nbsp;: leurs courants ont le même sens.</p>
 </div>
 
-## 4. Pile et ampoule aux deux bouts d'une longue ligne
+## Pile et ampoule aux deux bouts d'une longue ligne
 
 Considérons d'abord un montage simple&nbsp;: une pile idéale ($R\_s = 0$) à l'entrée d'une ligne de longueur $\ell$, et une ampoule de résistance $R$ à l'autre extrémité. Ici, la pile et l'ampoule sont éloignées de $\ell$ et le vol d'oiseau n'a aucun avantage sur le trajet des fils. On peut suivre les événements pas à pas.
 
@@ -196,7 +216,7 @@ L'animation suivante est le résultat d'une simulation électromagnétique compl
 
 Dans les deux cas, l'accord entre la simulation et le modèle de ligne est meilleur que $4\\,\%$ sur le courant, et le front arrive à l'ampoule à l'instant $\ell/c$ à moins de $0{,}5\\,d/c$ près.
 
-## 5. Le montage de l'énoncé, dans le modèle de ligne
+## Le montage de l'énoncé, dans le modèle de ligne
 
 ### Ce que voit la pile aux premiers instants
 
@@ -248,7 +268,7 @@ La dernière ligne montre un dépassement&nbsp;: quand $R > 2Z\_c$, $\rho' < 0$ 
 
 Ce modèle suppose que les deux fils de chaque ligne portent des courants exactement opposés et des charges exactement opposées, et que la région centrale, de taille $d$, est ponctuelle. La section suivante vérifie ces hypothèses en résolvant les équations de Maxwell elles-mêmes.
 
-## 6. Simulation électromagnétique complète
+## Simulation électromagnétique complète
 
 ### Le principe
 
@@ -346,7 +366,7 @@ Un calcul statique du champ électrique créé par les charges de surface (obten
 
 Le reste traverse le plan médian loin du centre, au voisinage des conducteurs&nbsp;: autour d'un fil, $\Pi$ est en $1/r^2$ et la puissance qui longe le fil est la même dans tous les intervalles de distances de même rapport, de $r = a$ jusqu'à la distance à l'autre conducteur. Plus cette distance est grande, plus la part qui passe loin du centre est grande. La puissance totale reste $U\\,i$, que le calcul retrouve à $3\\,\%$ près.
 
-## 7. Conclusion
+## Conclusion
 
 1. **Ce qui allume l'ampoule** est un champ électrique dans son filament, donc une tension à ses bornes&nbsp;: les électrons du filament y sont déjà, et c'est ce champ qui les met en mouvement, instantanément à l'échelle de la nanoseconde (section 1).
 2. **Ce champ arrive de deux façons.** Une partie traverse l'espace entre la pile et l'ampoule à la vitesse $c$&nbsp;: l'ampoule reçoit un premier courant après $d/c$, qui est faible et dépend de la résistance $R$ et de la géométrie voisine de la pile et de l'ampoule (sections 5 et 6). L'autre partie suit les fils&nbsp;: la tension et le courant s'y propagent à la vitesse $c$ sous la forme d'un front, jusqu'aux extrémités, puis reviennent.
