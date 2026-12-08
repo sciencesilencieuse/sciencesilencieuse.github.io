@@ -199,7 +199,7 @@ L'animation montre un front dans une ligne, avec la source (résistance $R\_s$) 
 <div class="dyn-fig">
 <div class="fig-titre">Un front dans une ligne</div>
 <div class="lg-fig"></div>
-<p class="dyn-cap">Le graphe du bas donne la tension $u$ (trait plein) et le courant, tracé en $Z\_c\\,i$ (tirets), le long de la ligne, en unités de la tension $u\_+$ du premier front&nbsp;; au-dessus, les charges de surface, les flèches de courant, le champ électrique et le champ magnétique entre les fils, et le vecteur de Poynting (flèche rose). Après réflexion sur un court-circuit, la tension de l'onde réfléchie est opposée à celle de l'onde incidente&nbsp;: leurs courants ont le même sens. Le temps est exprimé en $T = 2\ell/c$, durée d'un aller-retour&nbsp;; l'animation s'arrête quand l'onde a achevé son rebond, à $\ell/c$ si la charge est adaptée et à $2\ell/c$ sinon (le bouton «&nbsp;Poursuivre&nbsp;» suit les réflexions suivantes).</p>
+<p class="dyn-cap">Le graphe du bas donne la tension $u$ (trait plein) et le courant, tracé en $Z_c\,i$ (tirets), le long de la ligne, en unités de la tension $u_+$ du premier front&nbsp;; au-dessus, les charges de surface, les flèches de courant, le champ électrique et le champ magnétique entre les fils, et le vecteur de Poynting (flèche rose). Après réflexion sur un court-circuit, la tension de l'onde réfléchie est opposée à celle de l'onde incidente&nbsp;: leurs courants ont le même sens. Le temps est exprimé en $T = 2\ell/c$, durée d'un aller-retour&nbsp;; l'animation s'arrête quand l'onde a achevé son rebond, à $\ell/c$ si la charge est adaptée et à $2\ell/c$ sinon (le bouton «&nbsp;Poursuivre&nbsp;» suit les réflexions suivantes).</p>
 </div>
 
 ## Pile et ampoule aux deux bouts d'une longue ligne
@@ -219,7 +219,7 @@ L'animation suivante est le résultat d'une simulation électromagnétique compl
 <div class="dyn-fig">
 <div class="fig-titre">Une pile et une ampoule aux deux bouts d'une ligne</div>
 <div class="fd-fig" data-cas="ligne_adaptee,ligne_R4"></div>
-<p class="dyn-cap">Longueur de la ligne&nbsp;: $\ell = 20\\,d$, de sorte que $\ell/c = 20\\,d/c$ (le temps est donné en unités de $d/c$, avec $d$ l'écart des fils). Pour l'ampoule adaptée, le courant de l'ampoule passe de $0$ à sa valeur finale à $t = \ell/c$, comme le prédit le modèle. Pour la grande résistance ($R_{ch} = 4\\,Z_0 \approx 3{,}4\\,Z_c$), le courant dépasse d'abord sa valeur finale (de $54\\,\%$), puis oscille en se rapprochant d'elle à chaque aller-retour. Pendant le trajet du front, l'énergie fournie par la pile est stockée dans les champs autour des fils (barre bleue)&nbsp;; elle arrive à l'ampoule à $t = \ell/c$.</p>
+<p class="dyn-cap">Longueur de la ligne&nbsp;: $\ell = 20\,d$, de sorte que $\ell/c = 20\,d/c$ (le temps est donné en unités de $d/c$, avec $d$ l'écart des fils). Pour l'ampoule adaptée, le courant de l'ampoule passe de $0$ à sa valeur finale à $t = \ell/c$, comme le prédit le modèle. Pour la grande résistance ($R_{ch} = 4\,Z_0 \approx 3{,}4\,Z_c$), le courant dépasse d'abord sa valeur finale (de $54\,\%$), puis oscille en se rapprochant d'elle à chaque aller-retour. Pendant le trajet du front, l'énergie fournie par la pile est stockée dans les champs autour des fils (barre bleue)&nbsp;; elle arrive à l'ampoule à $t = \ell/c$.</p>
 </div>
 
 Dans les deux cas, l'accord entre la simulation et le modèle de ligne est meilleur que $4\\,\%$ sur le courant, et le front arrive à l'ampoule à l'instant $\ell/c$ à moins de $0{,}5\\,d/c$ près.
@@ -306,7 +306,7 @@ L'animation donne le résultat pour les lignes en épingle du montage de l'énon
 <div class="dyn-fig">
 <div class="fig-titre">Le montage de l'énoncé, simulé</div>
 <div class="fd-fig" data-cas="epingle_R12,epingle_R03,epingle_R5"></div>
-<p class="dyn-cap">Le temps est donné en unités de $d/c$ (échelle logarithmique sur la courbe). La carte du haut est la densité d'énergie électromagnétique dans le plan du circuit, avec le vecteur de Poynting&nbsp;; le zoom montre la pile (au-dessus) et l'ampoule (en dessous, le rectangle jaune). Les pointillés gris donnent la prédiction du modèle de ligne de la section 5, en marches de durée $T = 24\\,d/c$&nbsp;; la courbe bleue est le courant de l'ampoule simulé.</p>
+<p class="dyn-cap">Le temps est donné en unités de $d/c$ (échelle logarithmique sur la courbe). La carte du haut est la densité d'énergie électromagnétique dans le plan du circuit, avec le vecteur de Poynting&nbsp;; le zoom montre la pile (au-dessus) et l'ampoule (en dessous, le rectangle jaune). Les pointillés gris donnent la prédiction du modèle de ligne de la section 5, en marches de durée $T = 24\,d/c$&nbsp;; la courbe bleue est le courant de l'ampoule simulé.</p>
 </div>
 
 On y lit les étapes suivantes.
@@ -347,7 +347,7 @@ La simulation traite sans autre effort un circuit où les fils s'éloignent fort
 <div class="dyn-fig">
 <div class="fig-titre">Deux boucles qui s'écartent</div>
 <div class="fd-fig" data-cas="ballons_R12"></div>
-<p class="dyn-cap">Ampoule de résistance $R = 1{,}2\\,Z\_0$. Le temps est en unités de $d/c$. Le parcours d'une boucle, de la pile à l'ampoule, est d'environ $44\\,d$.</p>
+<p class="dyn-cap">Ampoule de résistance $R = 1{,}2\,Z_0$. Le temps est en unités de $d/c$. Le parcours d'une boucle, de la pile à l'ampoule, est d'environ $44\,d$.</p>
 </div>
 
 Le courant de l'ampoule commence comme précédemment, avec une première bosse de $13\\,\%$ à $5\\,d/c$, puis retombe à une valeur voisine de zéro entre $8\\,d/c$ et $15\\,d/c$&nbsp;: les ondes qui arrivent aux coins, où l'écart entre les fils change brusquement, sont en partie réfléchies et reviennent au centre en s'opposant au courant initial. Le courant ne monte ensuite que lorsque les ondes ont fait le tour des boucles, après environ $40\\,d/c$&nbsp;: il vaut $20\\,\%$ de sa valeur finale à $40\\,d/c$, $64\\,\%$ à $50\\,d/c$ et $92\\,\%$ à $150\\,d/c$. Une partie de l'énergie de la pile, de l'ordre de $5\\,\%$, est rayonnée hors du domaine.

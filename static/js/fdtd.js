@@ -197,6 +197,10 @@
       var g = S.ctx, W = S.W, H = S.H;
       var sc = contenir ? Math.min(W / sw, H / sh) : Math.max(W / sw, H / sh);
       var vx = sx + sw / 2 - W / (2 * sc), vy = sy + sh / 2 - H / (2 * sc);
+      if (!contenir) {      // la fenêtre reste dans le domaine simulé : pas de bande blanche au bord de la carte
+        vx = clamp(vx, 0, Math.max(0, M.w - W / sc));
+        vy = clamp(vy, 0, Math.max(0, M.h - H / sc));
+      }
       var T = { sc: sc, vx: vx, vy: vy, X: function (x) { return (x - vx) * sc; }, Y: function (y) { return (y - vy) * sc; } };
       g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
       var a0 = Math.max(vx, 0), a1 = Math.min(vx + W / sc, M.w), b0 = Math.max(vy, 0), b1 = Math.min(vy + H / sc, M.h);
