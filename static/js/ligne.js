@@ -246,7 +246,17 @@
     var sL = curseur2('résistance de la charge <i>R</i><sub>ch</sub>', -1.5, 1.5, 0.01, -1.5, function (v) { return v <= -1.49 ? 'court-circuit' : v >= 1.49 ? 'ouverte' : nf(puiss10(v), 2) + ' <i>Z</i><sub>c</sub>'; }, function (v) { rl = v <= -1.49 ? 0 : v >= 1.49 ? Infinity : puiss10(v); relance(); });
     var sV = curseur2('vitesse', -1, 1.3, 0.01, 0, function (v) { return '× ' + nf(puiss10(v), puiss10(v) < 10 ? 1 : 0); }, function (v) { vit = puiss10(v); });
     function curseur2() { return curs.apply(null, arguments); }
-    function relance() { R.zero(); echelle = 1.2; acc = 0; libre = false; dessiner(); }
+    // Échelle d'affichage fixée une fois pour toutes : maximum de |u| et |i| atteint pendant tout le rebond (calculé d'avance),
+    // pour que les flèches ne changent pas de taille d'un seul coup quand l'onde réfléchie se superpose à l'onde incidente.
+    function echelleFixe() {
+      var Q = Reseau(N), n = 3 * N, k, j, pk = 0;
+      for (k = 0; k < n; k++) {
+        Q.avance(e0(), gam(rs), gam(rl));
+        for (j = 0; j <= N; j++) pk = Math.max(pk, Math.abs(Q.V(j)), Math.abs(Q.I(j)));
+      }
+      return Math.max(1.2, pk / e0() * 1.05);
+    }
+    function relance() { R.zero(); echelle = echelleFixe(); acc = 0; libre = false; dessiner(); }
     var bJoue = D.bouton(btns, '', function () {
       if (!joue && R.pas() >= fin() && !libre) libre = true;          // après la fin du rebond : poursuite à la demande
       joue = !joue; self.anime = joue; if (joue) { dernier = 0; D.lancer(); } maj(); dessiner();
@@ -257,7 +267,7 @@
     D.bouton(btns, 'Extrémité ouverte', function () { rl = Infinity; sL.set(1.5); relance(); });
     D.bouton(btns, 'Charge adaptée', function () { rl = 1; sL.set(0); relance(); });
     function maj() { bJoue.textContent = joue ? '⏸ Pause' : (R.pas() >= fin() && !libre ? '▶ Poursuivre' : '▶ Lecture'); }
-    maj();
+    maj(); echelle = echelleFixe();
 
     var self = { surveille: host, visible: true, anime: joue };
     self.pas = function () {
@@ -274,7 +284,7 @@
     function dessiner() {
       var g = A.ctx, W = A.W, H = A.H, ex = e0(), j, pk = 0;
       for (j = 0; j <= N; j++) pk = Math.max(pk, Math.abs(R.V(j)), Math.abs(R.I(j)));
-      echelle = Math.max(1.2, echelle * 0.995, pk / ex * 1.05);
+      echelle = Math.max(echelle, pk / ex * 1.05);
       var vn = echelle * ex, yt = 32, yb = H - 46, xa = 64, xb = W - 56, ym = (yt + yb) / 2, xp = xa - 30;
       g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
       tracerLigne2(g, R, { xa: xa, xb: xb, yt: yt, yb: yb, vn: vn, in: vn });

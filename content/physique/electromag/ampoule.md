@@ -212,6 +212,8 @@ Considérons d'abord un montage simple&nbsp;: une pile idéale ($R\_s = 0$) à l
 
 Si $a\_k$ désigne l'amplitude de l'onde progressive qui arrive à l'ampoule à $t = (2k+1)\ell/c$, on trouve $a\_0 = U$ et $a\_{k+1} = U - \rho\\,a\_k$, et le courant de l'ampoule vaut $a\_k(1-\rho)/Z\_c$ jusqu'à l'arrivée de l'onde suivante. Il converge vers $U/R$.
 
+Le courant de l'ampoule dépasse sa valeur finale quand $R > Z\_c$&nbsp;: au premier palier, il vaut $i\_1 = 2U/(Z\_c + R) = (1+\rho)\,U/R$, soit jusqu'à deux fois $U/R$ pour une ampoule très résistante. Une charge plus résistante que la ligne réfléchit l'onde avec le même signe ($\rho > 0$), si bien que la tension aux bornes de l'ampoule, somme de l'onde incidente et de l'onde réfléchie, dépasse $U$. Cette surtension retombe ensuite par paliers, de part et d'autre de $U/R$, à chaque aller-retour de l'onde.
+
 L'animation suivante est le résultat d'une simulation électromagnétique complète, décrite en section 6, du montage avec des fils de rayon $a = d/40$ ($Z\_c = 445\\,\Omega$). Elle montre la densité d'énergie électromagnétique (fond coloré), le vecteur de Poynting (flèches), un zoom autour de la pile et de l'ampoule, le filament dans lequel les électrons se mettent en mouvement, et la répartition de l'énergie fournie par la pile. La courbe donne le courant de l'ampoule&nbsp;; les pointillés sont la prédiction du modèle de ligne de cette section.
 
 <div class="dyn-fig">
