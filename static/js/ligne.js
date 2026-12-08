@@ -119,6 +119,54 @@
     }
   }
 
+  /* Tracé de la ligne seule (organisation en colonnes : champ électrique, puis intensité et Poynting, puis champ magnétique).
+     o.vn : échelle de tension ; o.in : échelle de courant (Z·I). */
+  function tracerLigne2(g, R, o) {
+    var N = R.N, xa = o.xa, xb = o.xb, L = xb - xa, gh = o.yb - o.yt, ym = (o.yt + o.yb) / 2, j, k;
+    function X(u) { return xa + L * u / N; }
+    function ech(fn, u) { var j0 = Math.min(N - 1, Math.max(0, Math.floor(u))), fr = clamp(u - j0, 0, 1); return fn(j0) * (1 - fr) + fn(j0 + 1) * fr; }
+    // fond : intensité du champ électrique entre les conducteurs
+    for (j = 0; j < N; j++) {
+      var v = Math.abs(R.V(j)) / o.vn; if (v < 0.02) continue;
+      var x0 = Math.round(X(j)), x1 = Math.round(X(j + 1));
+      g.fillStyle = 'rgba(11,79,124,' + (Math.min(1, v) * 0.2).toFixed(3) + ')'; g.fillRect(x0, o.yt, x1 - x0, gh);
+    }
+    // conducteurs
+    g.strokeStyle = '#475569'; g.lineWidth = 3.2; g.lineCap = 'butt';
+    g.beginPath(); g.moveTo(xa, o.yt); g.lineTo(xb, o.yt); g.moveTo(xa, o.yb); g.lineTo(xb, o.yb); g.stroke();
+    // charges de surface
+    var nS = Math.max(4, Math.floor(L / 26));
+    for (k = 0; k < nS; k++) {
+      var us = (k + 0.5) / nS * N, vl = ech(function (q) { return R.V(q); }, us) / o.vn, xs = X(us);
+      if (Math.abs(vl) < 0.03) continue;
+      var al = Math.min(1, Math.abs(vl) * 1.2);
+      signe(g, xs, o.yt - 11, vl > 0, '#DC2626', al); signe(g, xs, o.yb + 11, vl < 0, '#1D4ED8', al);
+    }
+    // une colonne par maille : E (à 15 %), intensité et Poynting (à 50 %), B (à 85 %)
+    var nA = Math.max(3, Math.floor(L / 58)), cw = L / nA;
+    for (k = 0; k < nA; k++) {
+      var uE = (k + 0.12) / nA * N, uP = (k + 0.5) / nA * N, uB = (k + 0.88) / nA * N;
+      var ve = ech(function (q) { return R.V(q); }, uE) / o.vn;
+      if (Math.abs(ve) > 0.04) {
+        var half = (gh / 2 - 9) * Math.min(1, Math.abs(ve)), xe = X(uE);
+        if (ve > 0) fleche(g, xe, ym - half, xe, ym + half, BL, 1.7, 7); else fleche(g, xe, ym + half, xe, ym - half, BL, 1.7, 7);
+      }
+      var il = ech(function (q) { return R.I(q); }, uP) / o.in, xp = X(uP), vp = ech(function (q) { return R.V(q); }, uP);
+      if (Math.abs(il) > 0.04) {
+        var s = il > 0 ? 1 : -1, l = 5 + 9 * Math.min(1, Math.abs(il));
+        fleche(g, xp - s * l, o.yt + 9, xp + s * l, o.yt + 9, OR, 2, 7);
+        fleche(g, xp + s * l, o.yb - 9, xp - s * l, o.yb - 9, OR, 2, 7);
+      }
+      var pi = vp * ech(function (q) { return R.I(q); }, uP) / (o.vn * o.in);
+      if (Math.abs(pi) > 0.004) {
+        var lp = Math.min(1, Math.abs(pi) * 1.4) * cw * 0.27, dd = pi > 0 ? 1 : -1;
+        fleche(g, xp - dd * lp, ym, xp + dd * lp, ym, PK, 3, 9);
+      }
+      var ib = ech(function (q) { return R.I(q); }, uB) / o.in;
+      if (Math.abs(ib) > 0.01 && X(uB) < xb - 14) champB(g, X(uB), ym, 2 + 6 * Math.sqrt(Math.min(1, Math.abs(ib))), ib > 0);
+    }
+  }
+
   function scene(parent, hauteur) {
     var S = D.scene(parent, 1, null, [0, 1, 0, 1]);
     S.labs = {};
@@ -166,39 +214,49 @@
 
   /* ================================================================ 1. une ligne seule */
   function Ligne(host) {
-    var N = 80, R = Reseau(N), rs = 1, rl = 0, joue = !reduit(), acc = 0, dernier = 0, vit = 1, echelle = 1.2;
+    var N = 80, R = Reseau(N), rs = 1, rl = 0, joue = !reduit(), acc = 0, dernier = 0, vit = 1, echelle = 1.2, libre = false;
     function gam(r) { return r === 0 ? -1 : r === Infinity ? 1 : (r - 1) / (r + 1); }      // r = résistance / Z
     function e0() { return 1 / (1 + rs); }                                                    // Vs = 1, Z = 1 : onde émise à l'entrée
     function pas() { R.avance(e0(), gam(rs), gam(rl)); }
+    // fin du rebond : l'onde a atteint la charge (N pas) puis, si elle y est réfléchie, est revenue à la source (2N pas)
+    function fin() { return Math.abs(gam(rl)) < 0.01 ? N : 2 * N; }
 
-    var A = scene(host, function (w) { return clamp(Math.round(w * 0.4), 150, 190); });
+    var A = scene(host, function (w) { return clamp(Math.round(w * 0.46), 190, 250); });
     A.cv.setAttribute('aria-label', 'Ligne à deux conducteurs : champ électrique, champ magnétique et vecteur de Poynting entre les conducteurs, pendant qu\'une impulsion de tension se propage.');
+    var leg1 = el('div', 'jm-leg');
+    leg1.innerHTML = '<span><i class="jm-pt" style="background:' + BL + '"></i><span>champ électrique <i>E</i></span></span>'
+      + '<span><i class="jm-pt" style="background:#fff;border:2px solid ' + OR + '"></i><span>champ magnétique <i>B</i> (entrant)</span></span>'
+      + '<span><i class="jm-tr jm-plein" style="border-color:' + OR + '"></i><span>courant <i>i</i></span></span>'
+      + '<span><i class="jm-pt" style="background:' + PK + '"></i><span>vecteur de Poynting</span></span>';
+    host.appendChild(leg1);
     var G = scene(host, function (w) { return clamp(Math.round(w * 0.42), 170, 230); });
     G.cv.setAttribute('aria-label', 'Tension et courant le long de la ligne');
     G.cv.parentNode.style.marginTop = '0.5em';
 
     var leg = el('div', 'jm-leg');
     leg.innerHTML = '<span><i class="jm-tr jm-plein" style="border-color:' + BL + '"></i><span>tension <i>u</i></span></span>'
-      + '<span><i class="jm-tr jm-plein" style="border-color:' + OR + '"></i><span>courant, tracé en <i>Z</i><sub>c</sub><i>i</i></span></span>'
-      + '<span><i class="jm-pt" style="background:' + PK + '"></i><span>vecteur de Poynting</span></span>';
+      + '<span><i class="jm-tr" style="border-color:' + OR + '"></i><span>courant, tracé en <i>Z</i><sub>c</sub><i>i</i></span></span>';
     host.appendChild(leg);
 
-    var car = cartes(host, [['t', 'Temps écoulé'], ['v', 'Tension <i>u</i> à l\'entrée de la ligne'], ['i', 'Courant à l\'entrée, en <i>Z</i><sub>c</sub><i>i</i>']]);
+    var car = cartes(host, [['t', 'Temps écoulé (<i>T</i> = 2<i>ℓ</i>/<i>c</i>)'], ['v', 'Tension <i>u</i> à l\'entrée de la ligne'], ['i', 'Courant à l\'entrée, en <i>Z</i><sub>c</sub><i>i</i>']]);
     var curs = curseurs(host), btns = el('p', 'dyn-btns jm-btns');
     host.appendChild(btns);
-    function nomR(r) { return r === 0 ? 'court-circuit' : r === Infinity ? 'ouverte' : nf(r, r < 1 ? 2 : 1) + ' <i>Z</i><sub>c</sub>'; }
-    var sS = curseur2('résistance de la source <i>R</i><sub>s</sub>', -0.7, 0.7, 0.01, Math.log10(rs), function (v) { return nf(puiss10(v), 2) + ' <i>Z</i><sub>c</sub>'; }, function (v) { rs = puiss10(v); relance(); });
-    var sL = curseur2('résistance de la charge <i>R</i><sub>ch</sub>', -1.5, 1.5, 0.01, -1.5, function (v) { return v <= -1.49 ? 'court-circuit' : v >= 1.49 ? 'ouverte' : nf(puiss10(v), 2) + ' <i>Z</i><sub>c</sub>'; }, function (v) { rl = v <= -1.49 ? 0 : v >= 1.49 ? Infinity : puiss10(v); relance(); });
-    var sV = curseur2('vitesse', -1, 1.3, 0.01, 0, function (v) { return '× ' + nf(puiss10(v), puiss10(v) < 10 ? 1 : 0); }, function (v) { vit = puiss10(v); });
+    function nomR(r) { return r === 0 ? 'court-circuit' : r === Infinity ? 'ouverte' : nf(r, r < 1 ? 2 : 1) + ' <i>Z</i><sub>c</sub>'; }
+    var sS = curseur2('résistance de la source <i>R</i><sub>s</sub>', -0.7, 0.7, 0.01, Math.log10(rs), function (v) { return nf(puiss10(v), 2) + ' <i>Z</i><sub>c</sub>'; }, function (v) { rs = puiss10(v); relance(); });
+    var sL = curseur2('résistance de la charge <i>R</i><sub>ch</sub>', -1.5, 1.5, 0.01, -1.5, function (v) { return v <= -1.49 ? 'court-circuit' : v >= 1.49 ? 'ouverte' : nf(puiss10(v), 2) + ' <i>Z</i><sub>c</sub>'; }, function (v) { rl = v <= -1.49 ? 0 : v >= 1.49 ? Infinity : puiss10(v); relance(); });
+    var sV = curseur2('vitesse', -1, 1.3, 0.01, 0, function (v) { return '× ' + nf(puiss10(v), puiss10(v) < 10 ? 1 : 0); }, function (v) { vit = puiss10(v); });
     function curseur2() { return curs.apply(null, arguments); }
-    function relance() { R.zero(); echelle = 1.2; acc = 0; dessiner(); }
-    var bJoue = D.bouton(btns, '', function () { joue = !joue; self.anime = joue; if (joue) { dernier = 0; D.lancer(); } maj(); dessiner(); });
+    function relance() { R.zero(); echelle = 1.2; acc = 0; libre = false; dessiner(); }
+    var bJoue = D.bouton(btns, '', function () {
+      if (!joue && R.pas() >= fin() && !libre) libre = true;          // après la fin du rebond : poursuite à la demande
+      joue = !joue; self.anime = joue; if (joue) { dernier = 0; D.lancer(); } maj(); dessiner();
+    });
     bJoue.className = 'jm-large';
     D.bouton(btns, '↺ Relancer', function () { relance(); joue = true; self.anime = true; dernier = 0; D.lancer(); maj(); });
     D.bouton(btns, 'Court-circuit', function () { rl = 0; sL.set(-1.5); relance(); });
     D.bouton(btns, 'Extrémité ouverte', function () { rl = Infinity; sL.set(1.5); relance(); });
     D.bouton(btns, 'Charge adaptée', function () { rl = 1; sL.set(0); relance(); });
-    function maj() { bJoue.textContent = joue ? '⏸ Pause' : '▶ Lecture'; }
+    function maj() { bJoue.textContent = joue ? '⏸ Pause' : (R.pas() >= fin() && !libre ? '▶ Poursuivre' : '▶ Lecture'); }
     maj();
 
     var self = { surveille: host, visible: true, anime: joue };
@@ -206,36 +264,41 @@
       var t = performance.now(); if (!dernier) dernier = t;
       var dt = Math.min(0.05, (t - dernier) / 1000); dernier = t;
       acc += dt * vit * N / 3;
-      while (acc >= 1) { pas(); acc -= 1; }
-      dessiner();
+      while (acc >= 1) {
+        pas(); acc -= 1;
+        if (!libre && R.pas() >= fin()) { joue = false; self.anime = false; acc = 0; break; }   // le rebond est terminé : le temps s'arrête
+      }
+      maj(); dessiner();
     };
 
     function dessiner() {
       var g = A.ctx, W = A.W, H = A.H, ex = e0(), j, pk = 0;
       for (j = 0; j <= N; j++) pk = Math.max(pk, Math.abs(R.V(j)), Math.abs(R.I(j)));
       echelle = Math.max(1.2, echelle * 0.995, pk / ex * 1.05);
-      var vn = echelle * ex, yt = 34, yb = H - 34, xa = 50, xb = W - 40;
+      var vn = echelle * ex, yt = 32, yb = H - 46, xa = 64, xb = W - 56, ym = (yt + yb) / 2, xp = xa - 30;
       g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-      tracerLigne(g, R, { xa: xa, xb: xb, yt: yt, yb: yb, vn: vn, in: vn / 1, flip: false });
-      // source (à gauche) : deux plaques reliées aux conducteurs ; charge (à droite)
-      var ym = (yt + yb) / 2, xp = xa - 24;
-      g.strokeStyle = COND; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
-      g.beginPath(); g.moveTo(xa, yt); g.lineTo(xp, yt); g.lineTo(xp, ym - 3.5); g.moveTo(xa, yb); g.lineTo(xp, yb); g.lineTo(xp, ym + 3.5); g.stroke();
-      g.lineWidth = 2.6; g.beginPath(); g.moveTo(xp - 9, ym - 3.5); g.lineTo(xp + 9, ym - 3.5); g.stroke();
-      g.beginPath(); g.moveTo(xp - 5, ym + 3.5); g.lineTo(xp + 5, ym + 3.5); g.stroke();
-      signe(g, xp - 17, ym - 3.5, true, '#DC2626', 1); signe(g, xp - 17, ym + 3.5, false, '#1D4ED8', 1);
-      g.lineWidth = 3; g.beginPath();
+      tracerLigne2(g, R, { xa: xa, xb: xb, yt: yt, yb: yb, vn: vn, in: vn });
+      // source : deux plaques (la plus longue est la borne +) reliées aux conducteurs
+      g.strokeStyle = '#475569'; g.lineWidth = 3.2; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(xa, yt); g.lineTo(xp, yt); g.lineTo(xp, ym - 4); g.moveTo(xa, yb); g.lineTo(xp, yb); g.lineTo(xp, ym + 4); g.stroke();
+      g.lineWidth = 2.8; g.beginPath(); g.moveTo(xp - 12, ym - 4); g.lineTo(xp + 12, ym - 4); g.stroke();
+      g.lineWidth = 3.6; g.beginPath(); g.moveTo(xp - 6, ym + 4); g.lineTo(xp + 6, ym + 4); g.stroke();
+      signe(g, xp - 20, ym - 4, true, '#DC2626', 1); signe(g, xp - 20, ym + 4, false, '#1D4ED8', 1);
+      // charge
+      g.strokeStyle = '#475569'; g.lineWidth = 3.2; g.beginPath();
       if (rl === 0) { g.moveTo(xb, yt); g.lineTo(xb, yb); g.stroke(); }
       else if (rl !== Infinity) {
-        g.moveTo(xb, yt); g.lineTo(xb, ym - 15); g.moveTo(xb, ym + 15); g.lineTo(xb, yb); g.stroke();
-        g.fillStyle = '#fff'; g.fillRect(xb - 6, ym - 15, 12, 30);
-        g.lineWidth = 2.4; g.lineJoin = 'miter'; g.strokeRect(xb - 6, ym - 15, 12, 30);
-      } else g.stroke();
-      poser(etiquette(A, 'src', GRIS), 2, yb + 12, 0, 0, 'source');
-      poser(etiquette(A, 'chg', GRIS), W - 2, yb + 12, 1, 0, nomR(rl) === 'ouverte' ? 'extrémité ouverte' : nomR(rl) === 'court-circuit' ? 'court-circuit' : 'résistance');
+        g.moveTo(xb, yt); g.lineTo(xb, ym - 16); g.moveTo(xb, ym + 16); g.lineTo(xb, yb); g.stroke();
+        g.fillStyle = '#fff'; g.fillRect(xb - 7, ym - 16, 14, 32);
+        g.lineWidth = 2.6; g.lineJoin = 'miter'; g.strokeRect(xb - 7, ym - 16, 14, 32);
+      } else {
+        [yt, yb].forEach(function (y) { g.beginPath(); g.arc(xb, y, 3.6, 0, TAU); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2.4; g.stroke(); });
+      }
+      poser(etiquette(A, 'src', GRIS), xp, yb + 28, 0.5, 0, 'source');
+      poser(etiquette(A, 'chg', GRIS), W - 4, yb + 28, 1, 0, rl === Infinity ? 'extrémité ouverte' : rl === 0 ? 'court-circuit' : 'ampoule, <i>R</i><sub>ch</sub>');
 
-      // graphe de V et Z·I
-      var q = G.ctx, w2 = G.W, h2 = G.H, ml = 40, mr = 14, mt = 28, mb = 34, ox = ml, oy = h2 - mb, ymax = echelle, X = function (u) { return ox + u / N * (w2 - ml - mr); }, Y = function (y) { return mt + (1 - (y / ymax + 1) / 2) * (oy - mt); };
+      // graphe de u et de Z·i
+      var q = G.ctx, w2 = G.W, h2 = G.H, ml = 40, mr = 14, mt = 28, mb = 38, ox = ml, oy = h2 - mb, ymax = echelle, X = function (u) { return ox + u / N * (w2 - ml - mr); }, Y = function (y) { return mt + (1 - (y / ymax + 1) / 2) * (oy - mt); };
       q.fillStyle = '#fff'; q.fillRect(0, 0, w2, h2);
       q.font = '13px sans-serif'; q.textBaseline = 'middle'; q.textAlign = 'right'; q.lineWidth = 1;
       var pasY = ymax > 3 ? 2 : 1, yy;
@@ -243,21 +306,23 @@
         q.strokeStyle = yy === 0 ? AXE : '#EEF2F6'; q.beginPath(); q.moveTo(ox, Y(yy)); q.lineTo(w2 - mr, Y(yy)); q.stroke();
         q.fillStyle = GRIS; q.fillText(nf(yy, 0), ox - 6, Y(yy));
       }
-      q.strokeStyle = AXE; q.lineWidth = 1.4; q.beginPath(); q.moveTo(ox, mt); q.lineTo(ox, oy); q.stroke();
+      q.strokeStyle = AXE; q.lineWidth = 1.4; q.beginPath(); q.moveTo(ox, mt); q.lineTo(ox, oy + 4); q.moveTo(w2 - mr, Y(0) - 4); q.lineTo(w2 - mr, Y(0) + 4); q.stroke();
       function courbe(fn, col, dash) {
-        q.strokeStyle = col; q.lineWidth = 2.4; q.setLineDash(dash || []); q.beginPath();
+        q.strokeStyle = col; q.lineWidth = 2.4; q.lineJoin = 'round'; q.setLineDash(dash || []); q.beginPath();
         for (j = 0; j <= N; j++) { var yv = fn(j) / ex; if (j) q.lineTo(X(j), Y(yv)); else q.moveTo(X(j), Y(yv)); }
         q.stroke(); q.setLineDash([]);
       }
       courbe(function (j) { return R.I(j); }, OR, [6, 4]);
       courbe(function (j) { return R.V(j); }, BL);
-      poser(etiquette(G, 'gx', GRIS), (ox + w2 - mr) / 2, h2 - 4, 0.5, 1, 'position le long de la ligne');
-      poser(etiquette(G, 'gy', GRIS), 4, 0, 0, 0, 'en unités de <i>U</i>');
+      q.fillStyle = GRIS; q.textBaseline = 'top'; q.textAlign = 'center';
+      q.font = 'italic 13px sans-serif'; q.textAlign = 'left'; q.fillText('x = 0', ox - 4, oy + 8); q.textAlign = 'right'; q.fillText('x = ℓ', w2 - mr + 4, oy + 8);
+      poser(etiquette(G, 'gx', GRIS), (ox + w2 - mr) / 2, h2 - 2, 0.5, 1, 'position le long de la ligne');
+      poser(etiquette(G, 'gy', GRIS), 4, 2, 0, 0, 'en unités de <i>u</i><sub>+</sub>');
 
       var T = 2 * N;
-      car.t.textContent = nf(R.pas() / T, 2) + ' T';
-      car.v.innerHTML = nf(R.V(0) / ex, 2) + ' <i>U</i>';
-      car.i.innerHTML = nf(R.I(0) / ex, 2) + ' <i>U</i>';
+      car.t.textContent = nf(R.pas() / T, 2) + ' T';
+      car.v.innerHTML = nf(R.V(0) / ex, 2) + ' <i>u</i><sub>+</sub>';
+      car.i.innerHTML = nf(R.I(0) / ex, 2) + ' <i>u</i><sub>+</sub>';
     }
     D.observer(A.wrap, function () { var a = A.mesurer(), b = G.mesurer(); if (a || b) dessiner(); });
     dessiner(); D.enregistrer(self);
