@@ -1,5 +1,5 @@
 +++
-title = "Quand l'ampoule s'allume-t-elle ?"
+title = "Allumer l'ampoule"
 date = 2026-12-08T11:00:00+01:00
 weight = 4
 csscommun = ["maths.css", "dyn.css"]
