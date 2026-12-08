@@ -123,6 +123,81 @@ Deux réponses s'affrontent.
 
 Chacune a sa part de vérité. Pour les départager, il faut regarder deux choses&nbsp;: où passe l'énergie quand tout est établi, puis ce qui se passe avant.
 
+### Une impulsion qui se propage dans une ligne à deux conducteurs
+
+Deux longs fils parallèles, de rayon $a$, distants de $d\gg a$, dans le vide, suffisent. Deux résultats classiques les caractérisent, par unité de longueur.
+
+- **Capacité.** Si les fils portent les charges linéiques $+\lambda$ et $-\lambda$, chacun crée à la distance $r$ le champ $\lambda/(2\pi\varepsilon\_0 r)$ (théorème de Gauss), et la tension entre les fils est $V = \dfrac{\lambda}{\pi\varepsilon\_0}\ln\dfrac{d}{a}$. Donc $\lambda = C'V$, avec $C' = \dfrac{\pi\varepsilon\_0}{\ln(d/a)}$.
+- **Inductance.** Si le courant $I$ circule dans un fil et revient dans l'autre, chaque fil crée le champ $\mu\_0 I/(2\pi r)$ (théorème d'Ampère), et le flux qui traverse la bande comprise entre les fils vaut, par unité de longueur, $\Phi' = \dfrac{\mu\_0 I}{\pi}\ln\dfrac{d}{a} = L' I$, avec $L' = \dfrac{\mu\_0}{\pi}\ln\dfrac{d}{a}$.
+
+Ces deux grandeurs vérifient $L'C' = \mu\_0\varepsilon\_0 = 1/c^2$.
+
+Une pile est reliée aux deux fils par un interrupteur que l'on ferme. Un **front** part alors de la pile et avance le long de la ligne à une vitesse $v$ que l'on va déterminer. Devant lui, il n'y a ni charge ni courant. Derrière lui, en un point donné,
+
+- la **tension** $V$ est la différence de potentiel entre les deux fils, c'est-à-dire l'intégrale de $\vec E$ de l'un à l'autre&nbsp;;
+- le **courant** $I$ est celui qui traverse une section d'un fil, l'autre fil portant $-I$.
+
+Ces deux grandeurs sont les mêmes en tout point derrière le front. Deux lois élémentaires les relient.
+
+1. **Conservation de la charge.** Pendant $\Delta t$, le front avance de $v\\,\Delta t$ et les fils se chargent sur cette longueur&nbsp;: la charge $C'V\\,v\\,\Delta t$ a été apportée par le courant, soit $I\\,\Delta t$. Donc $I = C'\\,v\\,V$.
+2. **Loi de Faraday.** Prenons le circuit formé d'un segment d'un fil à l'autre derrière le front (tension $V$), d'un segment devant le front (tension nulle) et des deux portions de fils qui les relient. Pendant $\Delta t$, la longueur $v\\,\Delta t$ de ligne que le champ magnétique vient d'envahir ajoute au flux la quantité $L' I\\,v\\,\Delta t$, d'où la force électromotrice $V = L'\\,v\\,I$.
+
+Le produit des deux relations donne $1 = L'C'v^2$, donc
+
+$$v = \frac{1}{\sqrt{L'C'}} = c\qquad\text{et}\qquad Z \equiv \frac{V}{I} = L'c = \sqrt{\frac{L'}{C'}} = \frac{\eta\_0}{\pi}\ln\frac{d}{a},\qquad \eta\_0 = \mu\_0 c = 377\\,\Omega.$$
+
+Le front avance à la vitesse de la lumière, et **tension et courant y sont proportionnels**. Le rapport $Z$, appelé **impédance caractéristique**, est mesuré en ohms mais ne correspond à aucune dissipation&nbsp;: c'est le rapport entre la tension et le courant d'une onde qui se propage. Pour $d = 1\\,\mathrm m$ et $a = 1\\,\mathrm{mm}$, $Z\approx 830\\,\Omega$.
+
+Derrière le front, l'énergie par unité de longueur est $\tfrac12 C'V^2 + \tfrac12 L'I^2 = C'V^2$ (les deux termes sont égaux, car $L'I^2 = C'V^2$). Le front avance de $c$ par seconde, donc la puissance qu'il transporte est $c\\,C'V^2 = VI$&nbsp;: c'est le flux du vecteur de Poynting à travers une section de la ligne, calculé plus haut pour le coaxial. Le champ électrique est transverse (d'un fil à l'autre), le champ magnétique aussi, et $\vec E\wedge\vec B$ pointe dans le sens de propagation.
+
+Pour un front qui avance dans l'autre sens, la symétrie donne $V = -ZI$. Les équations étant linéaires, deux ondes peuvent se superposer&nbsp;: avec une onde **aller** de tension $V\_a$ et une onde **retour** de tension $V\_r$,
+
+$$V = V\_a + V\_r,\qquad I = \frac{V\_a - V\_r}{Z}.$$
+
+Quand une onde arrive à l'extrémité de la ligne, fermée sur une résistance $R\_c$, on a $V = R\_c I$ en ce point, d'où l'onde retour
+
+$$V\_r = \frac{R\_c - Z}{R\_c + Z}\\,V\_a.$$
+
+Un **court-circuit** ($R\_c = 0$) renvoie $V\_r = -V\_a$&nbsp;: la tension est nulle et le courant double. Une extrémité **ouverte** ($R\_c\to\infty$) renvoie $V\_r = V\_a$&nbsp;: la tension double et le courant s'annule. Une résistance $R\_c = Z$ n'envoie rien en retour&nbsp;: la ligne se comporte comme si elle était infinie, et l'onde est entièrement absorbée.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un front dans une ligne</div>
+<div class="lg-fig"></div>
+<p class="dyn-cap">Le haut montre la ligne vue de côté&nbsp;: en bleu, le champ électrique entre les deux fils (le fond est d'autant plus bleu que la tension est grande)&nbsp;; ⊗, le champ magnétique entrant dans la page&nbsp;; en rose, le vecteur de Poynting, parallèle à la ligne&nbsp;; les signes $+$ et $-$ sont les charges de surface, et les flèches sur les fils le courant. Le bas trace la tension et le courant (multiplié par $Z$) le long de la ligne. Dans l'onde qui avance, les deux courbes sont confondues. Après la réflexion sur le court-circuit, la tension s'annule et le courant double.</p>
+</div>
+
+### Les premiers instants vus du centre
+
+Dans le montage, le même courant $I$ traverse la pile, l'ampoule et les entrées des deux lignes. Tant qu'aucune onde réfléchie n'est revenue, chaque ligne ne contient que l'onde aller qui vient de partir&nbsp;: sa tension d'entrée est $ZI$. Chaque ligne se comporte donc, vue du centre, comme une résistance $Z$, et la loi des mailles s'écrit
+
+$$U = ZI + ZI + RI\qquad\Longrightarrow\qquad I\_0 = \frac{U}{2Z+R}.$$
+
+Ce courant s'établit au bout de $d/c$, avant que quoi que ce soit ait fait le tour des fils. La puissance que reçoit alors l'ampoule, rapportée à la puissance $P\_\mathrm{nom} = U^2/R$ qu'elle aura en régime établi, vaut
+
+$$\frac{P\_0}{P\_\mathrm{nom}} = \left(\frac{R\\,I\_0}{U}\right)^2 = \left(\frac{R}{2Z+R}\right)^2.$$
+
+L'ampoule reçoit donc de l'énergie dès $d/c$, mais pas toute celle que fournit la pile. Le bilan est $UI\_0 = RI\_0^2 + 2ZI\_0^2$&nbsp;: les deux derniers termes sont la puissance $ZI\_0^2 = V I\_0$ qu'emporte chaque front dans sa ligne, au sens de la section précédente. Si $R\ll Z$, presque toute la puissance de la pile sert à créer les champs dans les lignes&nbsp;; si $R\gg Z$, elle va presque entièrement à l'ampoule.
+
+### Les allers-retours
+
+Chaque front parcourt sa ligne, se réfléchit sur le court-circuit de l'extrémité en changeant de signe ($V\_r = -V\_a$), et revient au centre au bout de $T = 2\ell/c$. En notant $v\_n$ la tension de l'onde aller partant du centre à l'instant $d/c + nT$, l'onde retour qui y arrive à cet instant vaut $-v\_{n-1}$. La tension d'entrée d'une ligne est donc $v\_n - v\_{n-1}$, le courant vaut $i\_n = (v\_n + v\_{n-1})/Z$, et la loi des mailles $U = 2(v\_n - v\_{n-1}) + R\\,i\_n$ donne
+
+$$v\_0 = \frac{Z\\,U}{2Z+R},\qquad v\_n = v\_0 + \rho\\,v\_{n-1},\qquad \rho = \frac{2Z-R}{2Z+R}.$$
+
+La puissance reçue par l'ampoule vaut $R\\,i\_n^2$ entre $d/c + nT$ et $d/c + (n+1)T$. Quand $n$ tend vers l'infini, $i\_n \to U/R$&nbsp;: c'est le régime établi. Si $R$ est petit devant $Z$, $\rho\simeq 1 - R/Z$ et la montée est lente&nbsp;: elle suit celle d'un circuit $RL$,
+
+$$i(t)\simeq\frac{U}{R}\left(1 - \mathrm e^{-t/\tau}\right),\qquad \tau = \frac{L}{R},\qquad L = \frac{2Z\ell}{c}.$$
+
+L'inductance $L$ est celle de la boucle formée par les deux longues lignes (chaque mètre de ligne a l'inductance linéique $L' = Z/c$), et l'énergie $\tfrac12 LI^2$ qu'elle emmagasine est celle du champ magnétique autour des fils. Elle est apportée **le long des lignes**, ce qui prend le temps $\sim\tau$.
+
+L'animation suivante montre le montage complet. Les lignes de gauche et de droite sont identiques, la tension de l'une étant l'opposée de celle de l'autre, et les vecteurs de Poynting s'éloignent du centre dans les deux. Les barres du bas donnent la répartition de la puissance de la pile entre l'ampoule et les lignes.
+
+<div class="dyn-fig">
+<div class="fig-titre">Les champs et le vecteur de Poynting dans le montage complet</div>
+<div class="bc-fig"></div>
+<p class="dyn-cap">Le rapport $\ell/d$ de l'animation est de l'ordre de quelques dizaines&nbsp;; dans le montage réel, il vaut $3\times10^{8}$, et le centre, de taille $d$, réagit instantanément à l'échelle de $T$. Au centre, la flèche rose est la puissance reçue par l'ampoule. Les barres sont rapportées à $U^2/R$&nbsp;; une barre négative signifie que les lignes rendent de l'énergie. Pour une petite résistance, le courant de la pile ne chauffe presque pas l'ampoule au début, et sert à remplir les lignes de champs&nbsp;; en régime établi, les lignes n'ont plus de champ électrique et plus de flux, et toute la puissance passe au centre.</p>
+</div>
+
 ### Quand le courant est établi
 
 Chaque conducteur est parfait, donc équipotentiel. Aux extrémités lointaines, les deux conducteurs d'une même ligne sont reliés&nbsp;: **les deux conducteurs d'une ligne sont au même potentiel sur toute leur longueur**, la tension de la ligne est nulle et le flux net d'énergie à travers une de ses sections, $(V\_1 - V\_2)\,I$, aussi.
@@ -134,30 +209,6 @@ Cela ne signifie pas que $\vec S$ est nul autour des fils. Ils portent des charg
 Les longues lignes ne transportent donc aucune énergie vers l'ampoule en régime établi.
 
 Les deux conducteurs de la ligne de droite sont au potentiel de la borne positive de la pile, ceux de la ligne de gauche à celui de la borne négative&nbsp;: la différence de potentiel $U$ n'existe que dans la région centrale, de taille $d$&nbsp;: le champ électrique y est horizontal, le champ magnétique créé par les deux conducteurs perpendiculaire au plan, et $\vec E\wedge\vec B$ dirigé **de la pile vers l'ampoule, à travers l'espace qui les sépare**. C'est là que passe toute la puissance $UI$.
-
-### Avant que le courant soit établi
-
-Aux premiers instants, la région centrale est la seule qui « sache » que l'interrupteur est fermé. Chaque ligne se comporte comme une résistance pure, son **impédance caractéristique** $Z$, c'est-à-dire le rapport entre la tension et le courant d'une onde qui s'y propage. Pour deux fils parallèles de rayon $a$ distants de $d$ (avec $d\gg a$),
-
-$$Z = \frac{\eta\_0}{\pi}\ln\frac{d}{a},\qquad \eta\_0 = \mu\_0 c = 377\\,\Omega,$$
-
-soit $Z\approx 830\\,\Omega$ pour $d = 1\\,\mathrm m$ et $a = 1\\,\mathrm{mm}$.
-
-Tant que les ondes parties du centre ne sont pas revenues, c'est-à-dire pour $t<2\ell/c$, le circuit équivalent est la pile $U$ en série avec les deux lignes ($Z+Z$) et l'ampoule $R$&nbsp;:
-
-$$I\_0 = \frac{U}{2Z+R},\qquad \frac{P\_0}{P\_\mathrm{nom}} = \left(\frac{R\\,I\_0}{U}\right)^2 = \left(\frac{R}{2Z+R}\right)^2,$$
-
-où $P\_\mathrm{nom} = U^2/R$ est la puissance qu'aura l'ampoule en régime établi. Ce courant s'établit au bout de $d/c$, avant que quoi que ce soit ait « fait le tour » des fils. L'ampoule reçoit donc de l'énergie dès $d/c$, avec la fraction $\bigl(R/(2Z+R)\bigr)^2$ de sa puissance nominale.
-
-L'onde parcourt chaque ligne, se réfléchit sur le court-circuit de son extrémité en changeant de signe, et revient au centre après la durée $T = 2\ell/c$. À chaque retour, le courant change&nbsp;: en notant $v\_n$ la tension de l'onde partant du centre à l'instant $d/c + nT$, la loi des mailles au centre, $U = 2v + Ri$, donne
-
-$$v\_0 = \frac{Z\\,U}{2Z+R},\qquad v\_n = v\_0 + \rho\\,v\_{n-1},\qquad \rho = \frac{2Z-R}{2Z+R},\qquad i\_n = \frac{v\_n + v\_{n-1}}{Z},$$
-
-et la puissance reçue par l'ampoule vaut $R\\,i\_n^2$ entre $d/c + nT$ et $d/c + (n+1)T$. Quand $n$ tend vers l'infini, $i\_n \to U/R$&nbsp;: c'est le régime établi. Si $R$ est petit devant $Z$, $\rho\simeq 1 - R/Z$ et la montée est lente&nbsp;: elle suit celle d'un circuit $RL$,
-
-$$i(t)\simeq\frac{U}{R}\left(1 - \mathrm e^{-t/\tau}\right),\qquad \tau = \frac{L}{R},\qquad L = \frac{2Z\ell}{c}.$$
-
-L'inductance $L$ est celle de la boucle formée par les deux longues lignes (chaque mètre de ligne a l'inductance linéique $Z/c$), et l'énergie $\tfrac12 LI^2$ qu'elle emmagasine est celle du champ magnétique autour des fils. Elle est apportée **le long des lignes**, ce qui prend le temps $\sim\tau$.
 
 ### Simulation
 
@@ -209,3 +260,4 @@ Le même escalier se mesure avec deux câbles coaxiaux de $50\\,\Omega$ de $10\\
 
 <script src="/js/dynsys.js"></script>
 <script src="/js/ampoule.js"></script>
+<script src="/js/ligne.js"></script>
