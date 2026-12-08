@@ -81,7 +81,7 @@
       g.fillRect(Math.min(X(j), X(j + 1)) - 0.3, o.yt, Math.abs(X(j + 1) - X(j)) + 0.6, gh);
     }
     // conducteurs
-    g.strokeStyle = COND; g.lineWidth = 3.6; g.lineCap = 'butt';
+    g.strokeStyle = COND; g.lineWidth = 3; g.lineCap = 'butt';
     g.beginPath(); g.moveTo(xa, o.yt); g.lineTo(xb, o.yt); g.moveTo(xa, o.yb); g.lineTo(xb, o.yb); g.stroke();
     nA = Math.max(3, Math.floor(L / 34));
     for (k = 0; k < nA; k++) {
@@ -214,23 +214,23 @@
       var g = A.ctx, W = A.W, H = A.H, ex = e0(), j, pk = 0;
       for (j = 0; j <= N; j++) pk = Math.max(pk, Math.abs(R.V(j)), Math.abs(R.I(j)));
       echelle = Math.max(1.2, echelle * 0.995, pk / ex * 1.05);
-      var vn = echelle * ex, yt = 34, yb = H - 34, xa = 40, xb = W - 40;
+      var vn = echelle * ex, yt = 34, yb = H - 34, xa = 50, xb = W - 40;
       g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
       tracerLigne(g, R, { xa: xa, xb: xb, yt: yt, yb: yb, vn: vn, in: vn / 1, flip: false });
-      // source (à gauche) et charge (à droite)
-      g.strokeStyle = COND; g.lineWidth = 3.6; g.lineCap = 'butt';
-      g.beginPath(); g.moveTo(xa, yt); g.lineTo(xa - 18, yt); g.moveTo(xa, yb); g.lineTo(xa - 18, yb); g.stroke();
-      g.lineWidth = 2.4; g.beginPath(); g.moveTo(xa - 18, yt); g.lineTo(xa - 18, yb); g.stroke();
-      g.fillStyle = '#fff'; g.fillRect(xa - 26, (yt + yb) / 2 - 11, 16, 22);
-      g.strokeStyle = COND; g.lineWidth = 2.4;
-      g.beginPath(); g.moveTo(xa - 30, (yt + yb) / 2 - 3); g.lineTo(xa - 6, (yt + yb) / 2 - 3); g.stroke();
-      g.beginPath(); g.moveTo(xa - 24, (yt + yb) / 2 + 5); g.lineTo(xa - 12, (yt + yb) / 2 + 5); g.stroke();
-      if (rl === 0) { g.lineWidth = 4; g.beginPath(); g.moveTo(xb, yt); g.lineTo(xb, yb); g.stroke(); }
+      // source (à gauche) : deux plaques reliées aux conducteurs ; charge (à droite)
+      var ym = (yt + yb) / 2, xp = xa - 24;
+      g.strokeStyle = COND; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(xa, yt); g.lineTo(xp, yt); g.lineTo(xp, ym - 3.5); g.moveTo(xa, yb); g.lineTo(xp, yb); g.lineTo(xp, ym + 3.5); g.stroke();
+      g.lineWidth = 2.6; g.beginPath(); g.moveTo(xp - 9, ym - 3.5); g.lineTo(xp + 9, ym - 3.5); g.stroke();
+      g.beginPath(); g.moveTo(xp - 5, ym + 3.5); g.lineTo(xp + 5, ym + 3.5); g.stroke();
+      signe(g, xp - 17, ym - 3.5, true, '#DC2626', 1); signe(g, xp - 17, ym + 3.5, false, '#1D4ED8', 1);
+      g.lineWidth = 3; g.beginPath();
+      if (rl === 0) { g.moveTo(xb, yt); g.lineTo(xb, yb); g.stroke(); }
       else if (rl !== Infinity) {
-        var ym = (yt + yb) / 2; g.fillStyle = '#fff'; g.fillRect(xb - 7, ym - 16, 14, 32);
-        g.lineWidth = 2.4; g.beginPath(); g.moveTo(xb, yt); g.lineTo(xb, ym - 16); g.moveTo(xb, ym + 16); g.lineTo(xb, yb); g.stroke();
-        g.strokeRect(xb - 6, ym - 16, 12, 32);
-      }
+        g.moveTo(xb, yt); g.lineTo(xb, ym - 15); g.moveTo(xb, ym + 15); g.lineTo(xb, yb); g.stroke();
+        g.fillStyle = '#fff'; g.fillRect(xb - 6, ym - 15, 12, 30);
+        g.lineWidth = 2.4; g.lineJoin = 'miter'; g.strokeRect(xb - 6, ym - 15, 12, 30);
+      } else g.stroke();
       poser(etiquette(A, 'src', GRIS), 2, yb + 12, 0, 0, 'source');
       poser(etiquette(A, 'chg', GRIS), W - 2, yb + 12, 1, 0, nomR(rl) === 'ouverte' ? 'extrémité ouverte' : nomR(rl) === 'court-circuit' ? 'court-circuit' : 'résistance');
 
