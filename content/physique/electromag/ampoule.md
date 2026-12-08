@@ -28,8 +28,11 @@ Une pile, un interrupteur et une ampoule sont placés à $d = 1\\,\mathrm m$ les
 
 Deux réponses s'affrontent.
 
-- **Le vol d'oiseau.** La pile et l'ampoule sont voisines et les champs électromagnétiques se propagent à la vitesse de la lumière $c$&nbsp;: l'ampoule s'allume au bout de $d/c \approx 3\\,\mathrm{ns}$.
-- **Le trajet des fils.** Les charges et l'énergie suivent le circuit, jusqu'au bout des lignes et en revenant&nbsp;: l'ampoule s'allume au bout d'un temps de l'ordre de $2\ell/c \approx 2\\,\mathrm s$, et pas avant.
+<ul style="margin-top:-0.5em; margin-bottom:1em;">
+<li><b>Le vol d'oiseau.</b> La pile et l'ampoule sont voisines et les champs électromagnétiques se propagent à la vitesse de la lumière $c$&nbsp;: l'ampoule s'allume au bout de $d/c \approx 3\,\mathrm{ns}$.</li>
+<li><b>Le trajet des fils.</b> Les charges et l'énergie suivent le circuit, jusqu'au bout des lignes et en revenant&nbsp;: l'ampoule s'allume au bout d'un temps de l'ordre de $2\ell/c \approx 2\,\mathrm s$, et pas avant.</li>
+</ul>
+
 
 Pour les départager, on procède pas à pas. La section 1 précise ce que signifie «&nbsp;s'allumer&nbsp;» pour les électrons du filament. Les sections 2 et 3 étudient comment une tension et un courant se propagent le long de deux fils, et définissent l'impédance. La section 4 applique ces résultats à un montage où la réponse ne fait pas de doute, la section 5 à celui de l'énoncé. La section 6 décrit une simulation numérique des équations de Maxwell, qui ne suppose rien sur la forme du circuit&nbsp;: elle donne la réponse complète et permet d'étudier d'autres géométries.
 
