@@ -147,7 +147,7 @@
     return function (nom, min, max, step, val, fmt, cb) {
       var lb = el('label', 'jm-cur'), n = el('span', 'jm-nom', nom), o = el('output', 'jm-val'), inp = el('input');
       inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = val;
-      function maj(v) { o.textContent = fmt(v); }
+      function maj(v) { o.innerHTML = fmt(v); }
       inp.addEventListener('input', function () { maj(+inp.value); cb(+inp.value); });
       lb.appendChild(n); lb.appendChild(o); lb.appendChild(inp); c.appendChild(lb); maj(val);
       return { set: function (v) { inp.value = v; maj(v); } };
@@ -179,16 +179,16 @@
 
     var leg = el('div', 'jm-leg');
     leg.innerHTML = '<span><i class="jm-tr jm-plein" style="border-color:' + BL + '"></i><span>tension Δ<i>V</i></span></span>'
-      + '<span><i class="jm-tr jm-plein" style="border-color:' + OR + '"></i><span>courant, tracé en <i>Z·I</i></span></span>'
+      + '<span><i class="jm-tr jm-plein" style="border-color:' + OR + '"></i><span>courant, tracé en <i>Z</i><sub>c</sub><i>i</i></span></span>'
       + '<span><i class="jm-pt" style="background:' + PK + '"></i><span>vecteur de Poynting</span></span>';
     host.appendChild(leg);
 
-    var car = cartes(host, [['t', 'Temps écoulé'], ['v', 'Tension à l\'entrée Δ<i>V</i>'], ['i', 'Courant à l\'entrée <i>Z·I</i>']]);
+    var car = cartes(host, [['t', 'Temps écoulé'], ['v', 'Tension Δ<i>V</i> à l\'entrée de la ligne'], ['i', 'Courant à l\'entrée, en <i>Z</i><sub>c</sub><i>i</i>']]);
     var curs = curseurs(host), btns = el('p', 'dyn-btns jm-btns');
     host.appendChild(btns);
-    function nomR(r) { return r === 0 ? 'court-circuit' : r === Infinity ? 'ouverte' : nf(r, r < 1 ? 2 : 1) + ' Z'; }
-    var sS = curseur2('source <i>R</i><sub>s</sub>', -0.7, 0.7, 0.01, Math.log10(rs), function (v) { return nf(puiss10(v), 2) + ' Z'; }, function (v) { rs = puiss10(v); relance(); });
-    var sL = curseur2('charge <i>R</i><sub>c</sub>', -1.5, 1.5, 0.01, -1.5, function (v) { return v <= -1.49 ? 'court-circuit' : v >= 1.49 ? 'ouverte' : nf(puiss10(v), 2) + ' Z'; }, function (v) { rl = v <= -1.49 ? 0 : v >= 1.49 ? Infinity : puiss10(v); relance(); });
+    function nomR(r) { return r === 0 ? 'court-circuit' : r === Infinity ? 'ouverte' : nf(r, r < 1 ? 2 : 1) + ' <i>Z</i><sub>c</sub>'; }
+    var sS = curseur2('résistance de la source <i>R</i><sub>s</sub>', -0.7, 0.7, 0.01, Math.log10(rs), function (v) { return nf(puiss10(v), 2) + ' <i>Z</i><sub>c</sub>'; }, function (v) { rs = puiss10(v); relance(); });
+    var sL = curseur2('résistance de la charge <i>R</i><sub>ch</sub>', -1.5, 1.5, 0.01, -1.5, function (v) { return v <= -1.49 ? 'court-circuit' : v >= 1.49 ? 'ouverte' : nf(puiss10(v), 2) + ' <i>Z</i><sub>c</sub>'; }, function (v) { rl = v <= -1.49 ? 0 : v >= 1.49 ? Infinity : puiss10(v); relance(); });
     var sV = curseur2('vitesse', -1, 1.3, 0.01, 0, function (v) { return '× ' + nf(puiss10(v), puiss10(v) < 10 ? 1 : 0); }, function (v) { vit = puiss10(v); });
     function curseur2() { return curs.apply(null, arguments); }
     function relance() { R.zero(); echelle = 1.2; acc = 0; dessiner(); }

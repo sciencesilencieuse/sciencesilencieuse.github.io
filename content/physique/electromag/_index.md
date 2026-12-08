@@ -37,7 +37,15 @@ Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la dév
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><rect x="6" y="20" width="36" height="8" rx="2" style="fill:#C9CFD7;stroke:#9AA3AE;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M14 4L14 15M14 15L11 11.5M14 15L17 11.5M24 4L24 15M24 15L21 11.5M24 15L27 11.5M34 4L34 15M34 15L31 11.5M34 15L37 11.5M14 44L14 33M14 33L11 36.5M14 33L17 36.5M24 44L24 33M24 33L21 36.5M24 33L27 36.5M34 44L34 33M34 33L31 36.5M34 33L37 36.5" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
 <h3><a href="./poynting/">Vecteur de Poynting</a></h3>
 </div>
-<div class="carte-texte">Où passe l'énergie dans un circuit&nbsp;? Dans un fil, un câble coaxial, et dans le cas d'une ampoule voisine de la pile mais reliée à elle par des fils de plusieurs centaines de milliers de kilomètres&nbsp;: au bout de combien de temps s'allume-t-elle&nbsp;?</div>
+<div class="carte-texte">Où passe l'énergie dans un circuit&nbsp;? Dans un fil résistif, dans un câble coaxial, et le long de deux fils parcourus par un courant.</div>
+</div>
+
+<div class="math-card c-vert">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M17 33C17 28 12 26 12 19A12 12 0 0 1 36 19C36 26 31 28 31 33Z" style="fill:none;stroke:#9AA3AE;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M18 38H30M20 43H28" style="fill:none;stroke:#9AA3AE;stroke-width:2.4;stroke-linecap:round"/><path d="M19 25L22 17L26 22L29 15" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./ampoule/">Quand l'ampoule s'allume-t-elle&nbsp;?</a></h3>
+</div>
+<div class="carte-texte">Une pile et une ampoule voisines, reliées par des fils de plusieurs centaines de milliers de kilomètres. Impédance, ondes dans une ligne, simulation électromagnétique 3D&nbsp;: comment le courant s'établit dans le filament.</div>
 </div>
 
 <div class="math-card c-rouge">

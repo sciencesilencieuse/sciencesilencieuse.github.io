@@ -404,3 +404,119 @@
         grid-column: 1;
     }
 }
+/* Simulation électromagnétique du montage pile, ampoule, fils (fdtd.js) */
+.fd-choix
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4em 0.6em;
+    margin: 0 0 0.6em;
+}
+.fd-choix button.fd-on
+{
+    background: #004D80;
+    color: #fff;
+}
+.fd-rang
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6em;
+    margin-top: 0.6em;
+}
+.fd-col
+{
+    min-width: 0;
+}
+.fd-degrade
+{
+    display: inline-block;
+    width: 3em;
+    min-width: 3em;
+    flex: none;
+    height: 0.75em;
+    margin-right: 0.5em;
+    border: 1px solid #CBD5E1;
+    background: linear-gradient(90deg, #F8FAFC, #D6E6F4 22%, #70A8D5 45%, #1864A0 65%, #8A3496 82%, #E86228);
+}
+.fd-leg-text
+{
+    white-space: normal;
+}
+.fd-bil
+{
+    margin: 0.6em 0 0.8em;
+}
+.fd-sous
+{
+    margin: 0 0 0.3em;
+    font-size: 0.92em;
+    color: #334155;
+    text-align: center;
+}
+.fd-pile
+{
+    display: flex;
+    height: 1.4em;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #EEF2F6;
+}
+.fd-pile i
+{
+    display: block;
+    height: 100%;
+    width: 0;
+}
+.fd-lg2
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 1.2em;
+    justify-content: center;
+    margin-top: 0.4em;
+    font-size: 0.88em;
+    color: #334155;
+}
+.fd-lg2 i
+{
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: 50%;
+    margin-right: 0.35em;
+}
+.fd-cur
+{
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    align-items: center;
+    gap: 0 0.8em;
+    margin: 0.3em 0;
+    color: #334155;
+}
+.fd-cur input[type="range"]
+{
+    width: 100%;
+    accent-color: #004D80;
+}
+@media (max-width: 36rem)
+{
+    .fd-rang
+    {
+        grid-template-columns: 1fr;
+    }
+}
+.fd-fig .jm-leg > span
+{
+    white-space: normal;
+    text-align: center;
+}
+@media (max-width: 36rem)
+{
+    .fd-fig .jm-lect
+    {
+        grid-template-columns: 1fr;
+    }
+}

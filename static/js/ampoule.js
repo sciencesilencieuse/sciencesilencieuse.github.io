@@ -108,7 +108,7 @@
       return { set: function (v) { inp.value = v; maj(v); } };
     }
     var sR = curseur('résistance de l\'ampoule <i>R</i>', 0, 4, 0.01, Math.log10(R), function (v) { return ohm(puiss10(v)); }, function (v) { R = puiss10(v); recalcul(); });
-    var sZ = curseur('impédance des lignes <i>Z</i>', 1.7, 3.3, 0.01, Math.log10(Z), function (v) { return ohm(puiss10(v)); }, function (v) { Z = puiss10(v); recalcul(); });
+    var sZ = curseur('impédance caractéristique <i>Z</i><sub>c</sub>', 1.7, 3.3, 0.01, Math.log10(Z), function (v) { return ohm(puiss10(v)); }, function (v) { Z = puiss10(v); recalcul(); });
     var sL = curseur('longueur de chaque fil <i>ℓ</i>', 0, 8.5, 0.01, Math.log10(ell), function (v) { return longueur(puiss10(v)); }, function (v) { ell = puiss10(v); recalcul(); });
     var sD = curseur('distance batterie–ampoule <i>d</i>', -1, 2, 0.01, Math.log10(d), function (v) { return longueur(puiss10(v)); }, function (v) { d = puiss10(v); recalcul(); });
     function regler(r, z, l, dd) {
