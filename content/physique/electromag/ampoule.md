@@ -40,7 +40,7 @@ Pour les départager, on procède pas à pas. La section 1 précise ce que signi
 
 ### Les électrons du filament
 
-Le filament est un fil métallique très fin, de longueur $\ell\_f$ et de section $S$. Il contient des électrons de conduction, en nombre $n \approx 10^{29}$ par mètre cube, libres de se déplacer dans le métal. Sans aucun champ électrique, ils s'agitent à grande vitesse (de l'ordre de $10^{6}\\,\mathrm{m\\,s^{-1}}$) en rebondissant sur les ions du réseau&nbsp;: ces mouvements sont désordonnés et ne transportent aucun courant en moyenne.
+Le filament est un fil métallique très fin, de longueur $\ell\_f$ et de section $S$. Il contient des électrons de conduction, en nombre $n \approx 10^{29}$ par mètre cube, libres de se déplacer dans le métal. Sans aucun champ électrique, ils s'agitent à grande vitesse (de l'ordre de $\pu{E6 m*s-1}$) en rebondissant sur les ions du réseau&nbsp;: ces mouvements sont désordonnés et ne transportent aucun courant en moyenne.
 
 Plaçons un champ électrique $\vec E$ dans le filament. Entre deux collisions, un électron de charge $-e$ est accéléré par la force $-e\vec E$&nbsp;; la collision suivante lui fait perdre la vitesse supplémentaire ainsi gagnée, qu'il cède au réseau. Si la durée moyenne entre deux collisions est $\tau$, la vitesse moyenne acquise en plus de l'agitation, appelée **vitesse de dérive**, vaut (modèle de Drude)
 
