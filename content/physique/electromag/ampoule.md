@@ -51,7 +51,7 @@ Mais dans la vidéo ( [«&nbsp;The Big Misconception About Electricity&nbsp;»](
 
 Nous allons voir que cette réponse demande à être nuancée&nbsp;: l'ampoule reçoit bien une tension dès $d/c$, mais le courant qui la traverse est alors une petite fraction de sa valeur finale, et elle ne brille normalement qu'au bout d'un temps de l'ordre de $2\ell/c$.
 
-Procèdons pas à pas. La section 1 précise ce que signifie «&nbsp;s'allumer&nbsp;» pour les électrons du filament. Les sections 2 et 3 étudient comment une tension et un courant se propagent le long de deux fils, et définissent l'impédance. La section 4 applique ces résultats à un montage où la réponse ne fait pas de doute, la section 5 à celui de l'énoncé. La section 6 décrit une simulation numérique des équations de Maxwell, qui ne suppose rien sur la forme du circuit&nbsp;: elle donne la réponse complète et permet d'étudier d'autres géométries.
+Procédons pas à pas. La section 1 précise ce que signifie «&nbsp;s'allumer&nbsp;» pour les électrons du filament. Les sections 2 et 3 étudient comment une tension et un courant se propagent le long de deux fils, et définissent l'impédance. La section 4 applique ces résultats à un montage où la réponse ne fait pas de doute, la section 5 à celui de l'énoncé. La section 6 décrit une simulation numérique des équations de Maxwell, qui ne suppose rien sur la forme du circuit&nbsp;: elle donne la réponse complète et permet d'étudier d'autres géométries.
 
 ## Ce qu'il faut pour qu'une ampoule s'allume
 
