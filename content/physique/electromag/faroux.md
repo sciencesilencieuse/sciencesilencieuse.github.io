@@ -1,7 +1,7 @@
 +++
 title = "L'expérience de Faroux"
 date = 2026-11-01T15:00:00+01:00
-weight = 5
+weight = 6
 csscommun = ["maths.css", "dyn.css"]
 +++
 

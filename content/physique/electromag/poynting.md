@@ -1,0 +1,189 @@
++++
+title = "Vecteur de Poynting et circuits"
+date = 2026-12-08T10:00:00+01:00
+weight = 3
+csscommun = ["maths.css", "dyn.css"]
++++
+
+<style>
+.bloc-def > .bloc-titre::before { content: "Définition ("; }
+.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
+.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
+.bloc-titre::after { content: ")"; }
+.bloc-sans-genre > .bloc-titre::before, .bloc-sans-genre > .bloc-titre::after { content: ""; }
+.tableau-large { overflow-x: auto; }
+.tableau-large table { width: auto; min-width: 22rem; margin: 0 auto; }
+@media (max-width: 480px)
+{
+    #body-inner .anchor { display: none; }
+}
+</style>
+
+# Vecteur de Poynting, dans et hors d'un circuit
+
+On dit souvent que l'énergie « circule dans les fils » d'un circuit. Les équations de Maxwell décrivent autre chose&nbsp;: l'énergie est portée par les champs $\vec E$ et $\vec B$, et c'est le **vecteur de Poynting** qui dit par où elle passe. Dans un circuit en régime continu, il pointe de l'espace environnant **vers** les conducteurs, et non le long d'eux.
+
+Cette page définit le vecteur de Poynting, le calcule dans un fil résistif et dans un câble coaxial, puis s'en sert pour répondre à une question dont la réponse surprend&nbsp;: une pile et une ampoule sont placées à un mètre l'une de l'autre, mais reliées par des fils de plusieurs centaines de milliers de kilomètres. **Au bout de combien de temps l'ampoule s'allume-t-elle&nbsp;?**
+
+## Énergie électromagnétique et vecteur de Poynting
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">Vecteur de Poynting</div>
+
+Le **vecteur de Poynting** est le champ de vecteurs
+
+$$\vec S = \frac{\vec E\times\vec B}{\mu\_0}\qquad(\mathrm{W\\,m^{-2}}).$$
+
+Son flux $\iint \vec S\cdot\mathrm d\vec A$ à travers une surface orientée est la puissance électromagnétique qui la traverse dans le sens de la normale. La **densité volumique d'énergie électromagnétique** est
+
+$$u = \frac{\varepsilon\_0 E^2}{2} + \frac{B^2}{2\mu\_0}\qquad(\mathrm{J\\,m^{-3}}).$$
+
+</div>
+
+Les deux grandeurs sont liées par la conservation locale de l'énergie, que l'on obtient à partir des équations de Maxwell.
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Poynting</div>
+
+En tout point,
+
+$$\frac{\partial u}{\partial t} + \mathrm{div}\\,\vec S = -\vec\jmath\cdot\vec E,$$
+
+où $\vec\jmath$ est la densité de courant. Pour un volume $\mathcal V$ limité par la surface fermée $\Sigma$ (normale sortante),
+
+$$\frac{\mathrm d}{\mathrm dt}\iiint\_{\mathcal V} u\\,\mathrm d\tau = -\oint\_{\Sigma}\vec S\cdot\mathrm d\vec A - \iiint\_{\mathcal V}\vec\jmath\cdot\vec E\\,\mathrm d\tau.$$
+
+</div>
+
+L'énergie contenue dans $\mathcal V$ varie parce que de l'énergie **traverse** $\Sigma$ (premier terme) ou parce que la matière en échange avec les champs (second terme). $\vec\jmath\cdot\vec E$ est la puissance volumique cédée aux charges&nbsp;: c'est l'effet Joule dans une résistance.
+
+Le théorème ne fixe $\vec S$ qu'à un rotationnel près&nbsp;: ajouter à $\vec S$ le rotationnel d'un champ quelconque ne change ni sa divergence ni le flux à travers une surface fermée. La définition $\vec E\times\vec B/\mu\_0$ est le choix standard, et c'est celui qu'on utilise partout ci-dessous.
+
+## Dans un fil résistif
+
+Un fil cylindrique de rayon $a$ et de longueur $L$, de résistance $R$, est parcouru par un courant continu $I$ et soumis à la tension $U = RI$.
+
+- À l'intérieur et à la surface, le champ électrique est dirigé le long du fil et vaut $E = U/L$ (sa composante tangentielle est continue à la traversée de la surface).
+- Le théorème d'Ampère donne, à la surface, un champ magnétique orthoradial $B = \dfrac{\mu\_0 I}{2\pi a}$.
+
+Le produit vectoriel $\vec E\times\vec B$ est donc radial et **dirigé vers l'axe**, de norme
+
+$$S = \frac{EB}{\mu\_0} = \frac{U}{L}\cdot\frac{I}{2\pi a} = \frac{UI}{2\pi a L}.$$
+
+Le flux entrant à travers la surface latérale, d'aire $2\pi a L$, vaut
+
+$$\Phi = S\times 2\pi a L = UI = RI^2.$$
+
+C'est exactement la puissance dissipée par effet Joule. L'énergie thermique produite dans le fil lui vient donc des champs qui l'entourent, par sa surface latérale, et ne circule pas à l'intérieur du fil.
+
+## Dans un câble coaxial
+
+Entre un conducteur central de rayon $a$, porté au potentiel $V$ et parcouru par le courant $I$, et un conducteur extérieur de rayon $b$ au potentiel $0$ qui ramène le courant, on trouve en coordonnées cylindriques
+
+$$E\_r = \frac{V}{r\ln(b/a)},\qquad B\_\varphi = \frac{\mu\_0 I}{2\pi r}\qquad(a<r<b).$$
+
+Le produit $\vec E\times\vec B$ est alors orienté le long de l'axe&nbsp;:
+
+$$S\_z = \frac{E\_r B\_\varphi}{\mu\_0} = \frac{VI}{2\pi r^2\ln(b/a)}.$$
+
+La puissance qui traverse une section du câble est
+
+$$\int\_a^b S\_z\\,2\pi r\\,\mathrm dr = \frac{VI}{\ln(b/a)}\int\_a^b\frac{\mathrm dr}{r} = VI.$$
+
+On retrouve la puissance électrique usuelle, mais elle est transportée **dans l'espace entre les conducteurs**. Dans des conducteurs parfaits, le champ électrique est nul et le vecteur de Poynting aussi&nbsp;: rien ne passe dans le métal. Les conducteurs servent à guider les champs.
+
+<div class="schema"><div class="sch-wrap"><div class="sch-card" style="--w:290px"><p class="sch-h">Fil résistif</p><div class="sch-fig" style="--w:290px"><svg viewBox="0 0 300 176" role="img" aria-label="Fil résistif : champ électrique le long du fil, champ magnétique autour, vecteur de Poynting dirigé vers l'axe"><rect x="30" y="62" width="240" height="52" rx="4" fill="#E8EDF3" stroke="#64748B" stroke-width="1.6"/><line x1="50" y1="80" x2="83" y2="80" stroke="#0B4F7C" stroke-width="2"/><polygon points="90,80 82,84.5 82,75.5" fill="#0B4F7C"/><line x1="130" y1="80" x2="163" y2="80" stroke="#0B4F7C" stroke-width="2"/><polygon points="170,80 162,84.5 162,75.5" fill="#0B4F7C"/><line x1="210" y1="80" x2="243" y2="80" stroke="#0B4F7C" stroke-width="2"/><polygon points="250,80 242,84.5 242,75.5" fill="#0B4F7C"/><line x1="272" y1="88" x2="288" y2="88" stroke="#64748B" stroke-width="2.4"/><polygon points="296,88 287,93 287,83" fill="#64748B"/><circle cx="80" cy="38" r="8" fill="#fff" stroke="#B8680A" stroke-width="1.6"/><circle cx="80" cy="38" r="2.4" fill="#B8680A"/><circle cx="80" cy="138" r="8" fill="#fff" stroke="#B8680A" stroke-width="1.6"/><line x1="75" y1="133" x2="85" y2="143" stroke="#B8680A" stroke-width="1.6"/><line x1="75" y1="143" x2="85" y2="133" stroke="#B8680A" stroke-width="1.6"/><circle cx="220" cy="38" r="8" fill="#fff" stroke="#B8680A" stroke-width="1.6"/><circle cx="220" cy="38" r="2.4" fill="#B8680A"/><circle cx="220" cy="138" r="8" fill="#fff" stroke="#B8680A" stroke-width="1.6"/><line x1="215" y1="133" x2="225" y2="143" stroke="#B8680A" stroke-width="1.6"/><line x1="215" y1="143" x2="225" y2="133" stroke="#B8680A" stroke-width="1.6"/><line x1="150" y1="12" x2="150" y2="46" stroke="#970E53" stroke-width="3.2"/><polygon points="150,56 144,45 156,45" fill="#970E53"/><line x1="150" y1="164" x2="150" y2="130" stroke="#970E53" stroke-width="3.2"/><polygon points="150,120 156,131 144,131" fill="#970E53"/></svg><span class="sch-l" style="left:36.67%;top:55.68%;color:#0B4F7C">$\vec E$</span><span class="sch-l" style="left:56.67%;top:19.32%;color:#970E53">$\vec S$</span><span class="sch-l" style="left:33.33%;top:21.59%;color:#B8680A">$\vec B$</span><span class="sch-l" style="left:94.33%;top:40.91%;color:#64748B">$I$</span></div><p class="sch-n">l'énergie entre par la surface latérale</p></div><div class="sch-card" style="--w:290px"><p class="sch-h">Câble coaxial</p><div class="sch-fig" style="--w:290px"><svg viewBox="0 0 300 176" role="img" aria-label="Câble coaxial : champ électrique radial, champ magnétique azimutal, vecteur de Poynting le long du câble"><rect x="20" y="14" width="260" height="20" rx="3" fill="#E8EDF3" stroke="#64748B" stroke-width="1.6"/><rect x="20" y="142" width="260" height="20" rx="3" fill="#E8EDF3" stroke="#64748B" stroke-width="1.6"/><rect x="20" y="78" width="260" height="20" rx="3" fill="#DCE8F4" stroke="#64748B" stroke-width="1.6"/><line x1="64" y1="76" x2="64" y2="49" stroke="#0B4F7C" stroke-width="2"/><polygon points="64,42 68.5,50 59.5,50" fill="#0B4F7C"/><line x1="64" y1="100" x2="64" y2="127" stroke="#0B4F7C" stroke-width="2"/><polygon points="64,134 59.5,126 68.5,126" fill="#0B4F7C"/><circle cx="118" cy="58" r="8" fill="#fff" stroke="#B8680A" stroke-width="1.6"/><circle cx="118" cy="58" r="2.4" fill="#B8680A"/><circle cx="118" cy="118" r="8" fill="#fff" stroke="#B8680A" stroke-width="1.6"/><line x1="113" y1="113" x2="123" y2="123" stroke="#B8680A" stroke-width="1.6"/><line x1="113" y1="123" x2="123" y2="113" stroke="#B8680A" stroke-width="1.6"/><line x1="160" y1="58" x2="226" y2="58" stroke="#970E53" stroke-width="3.2"/><polygon points="236,58 225,64 225,52" fill="#970E53"/><line x1="160" y1="118" x2="226" y2="118" stroke="#970E53" stroke-width="3.2"/><polygon points="236,118 225,124 225,112" fill="#970E53"/></svg><span class="sch-l" style="left:27.00%;top:32.95%;color:#0B4F7C">$\vec E$</span><span class="sch-l" style="left:46.00%;top:32.95%;color:#B8680A">$\vec B$</span><span class="sch-l" style="left:66.00%;top:25.57%;color:#970E53">$\vec S$</span><span class="sch-l" style="left:50.00%;top:50.00%;color:#0B4F7C;font-size:.85em">$+V,\ I\to$</span><span class="sch-l" style="left:50.00%;top:13.64%;color:#64748B;font-size:.85em">$0,\ I\leftarrow$</span></div><p class="sch-n">l'énergie voyage dans l'espace entre les conducteurs</p></div></div><p class="schema-cap">Le vecteur de Poynting $\vec S = \vec E\times\vec B/\mu_0$ dans un fil résistif et dans un câble coaxial (vues en coupe longitudinale, courant vers la droite, $\odot$ pour un champ sortant de la page et $\otimes$ pour un champ entrant).</p></div>
+
+## Une ampoule au bout de fils très longs
+
+Voici le montage. Deux lignes bifilaires, chacune de longueur $\ell$, sont placées bout à bout. Aux extrémités lointaines, les deux conducteurs de chaque ligne sont reliés. Au centre, une pile avec son interrupteur est insérée dans l'un des conducteurs, et une ampoule dans l'autre, juste en dessous&nbsp;: la distance $d$ entre les deux est de $1\\,\mathrm m$, alors que $\ell\approx 3\times10^{5}\\,\mathrm{km}$, soit une seconde de trajet pour la lumière. On ferme l'interrupteur à $t = 0$.
+
+<div class="schema"><div class="sch-wrap"><div class="sch-card" style="--w:420px"><p class="sch-h">Le montage</p><div class="sch-fig" style="--w:440px"><svg viewBox="0 0 420 164" role="img" aria-label="Deux très longues lignes bifilaires en série : la pile est sur un conducteur et l'ampoule sur l'autre, au milieu, à une distance d"><line x1="24" y1="46" x2="196" y2="46" stroke="#64748B" stroke-width="2.4"/><line x1="224" y1="46" x2="396" y2="46" stroke="#64748B" stroke-width="2.4"/><line x1="24" y1="104" x2="196" y2="104" stroke="#64748B" stroke-width="2.4"/><line x1="224" y1="104" x2="396" y2="104" stroke="#64748B" stroke-width="2.4"/><line x1="24" y1="46" x2="24" y2="104" stroke="#64748B" stroke-width="2.4"/><line x1="396" y1="46" x2="396" y2="104" stroke="#64748B" stroke-width="2.4"/><rect x="91" y="40" width="10" height="12" fill="#fff"/><line x1="90" y1="53" x2="95" y2="39" stroke="#64748B" stroke-width="1.6"/><line x1="97" y1="53" x2="102" y2="39" stroke="#64748B" stroke-width="1.6"/><rect x="91" y="98" width="10" height="12" fill="#fff"/><line x1="90" y1="111" x2="95" y2="97" stroke="#64748B" stroke-width="1.6"/><line x1="97" y1="111" x2="102" y2="97" stroke="#64748B" stroke-width="1.6"/><rect x="319" y="40" width="10" height="12" fill="#fff"/><line x1="318" y1="53" x2="323" y2="39" stroke="#64748B" stroke-width="1.6"/><line x1="325" y1="53" x2="330" y2="39" stroke="#64748B" stroke-width="1.6"/><rect x="319" y="98" width="10" height="12" fill="#fff"/><line x1="318" y1="111" x2="323" y2="97" stroke="#64748B" stroke-width="1.6"/><line x1="325" y1="111" x2="330" y2="97" stroke="#64748B" stroke-width="1.6"/><line x1="196" y1="46" x2="204" y2="46" stroke="#64748B" stroke-width="2.4"/><line x1="204" y1="40" x2="204" y2="52" stroke="#64748B" stroke-width="2.4"/><line x1="215" y1="34" x2="215" y2="58" stroke="#64748B" stroke-width="2.4"/><line x1="215" y1="46" x2="224" y2="46" stroke="#64748B" stroke-width="2.4"/><line x1="196" y1="104" x2="201" y2="104" stroke="#64748B" stroke-width="2.4"/><circle cx="210" cy="104" r="9" fill="#FBE9CB" stroke="#B8680A" stroke-width="2"/><line x1="203.6" y1="97.6" x2="216.4" y2="110.4" stroke="#B8680A" stroke-width="1.6"/><line x1="203.6" y1="110.4" x2="216.4" y2="97.6" stroke="#B8680A" stroke-width="1.6"/><line x1="219" y1="104" x2="224" y2="104" stroke="#64748B" stroke-width="2.4"/><line x1="24" y1="148" x2="196" y2="148" stroke="#970E53" stroke-width="1.5"/><line x1="24" y1="144" x2="24" y2="152" stroke="#970E53" stroke-width="1.5"/><line x1="196" y1="144" x2="196" y2="152" stroke="#970E53" stroke-width="1.5"/><line x1="224" y1="148" x2="396" y2="148" stroke="#970E53" stroke-width="1.5"/><line x1="224" y1="144" x2="224" y2="152" stroke="#970E53" stroke-width="1.5"/><line x1="396" y1="144" x2="396" y2="152" stroke="#970E53" stroke-width="1.5"/></svg><span class="sch-l" style="left:50.00%;top:15.85%;color:#64748B">pile et interrupteur</span><span class="sch-l" style="left:50.00%;top:78.05%;color:#B8680A">ampoule</span><span class="sch-l" style="left:26.19%;top:90.24%;color:#970E53"><span style="background:#fff;padding:0 .3em">$\ell$</span></span><span class="sch-l" style="left:73.81%;top:90.24%;color:#970E53"><span style="background:#fff;padding:0 .3em">$\ell$</span></span></div><p class="sch-n">deux lignes en épingle à cheveux, fermées à leurs extrémités lointaines</p></div><div class="sch-card" style="--w:290px"><p class="sch-h">Le centre, une fois le régime établi</p><div class="sch-fig" style="--w:290px"><svg viewBox="0 0 300 190" role="img" aria-label="Zoom sur le centre : champ électrique horizontal, champ magnétique entrant, vecteur de Poynting dirigé de la pile vers l'ampoule"><line x1="8" y1="30" x2="138" y2="30" stroke="#64748B" stroke-width="2.4"/><line x1="162" y1="30" x2="292" y2="30" stroke="#64748B" stroke-width="2.4"/><line x1="8" y1="160" x2="138" y2="160" stroke="#64748B" stroke-width="2.4"/><line x1="162" y1="160" x2="292" y2="160" stroke="#64748B" stroke-width="2.4"/><line x1="138" y1="30" x2="144" y2="30" stroke="#64748B" stroke-width="2.4"/><line x1="144" y1="24" x2="144" y2="36" stroke="#64748B" stroke-width="2.4"/><line x1="156" y1="18" x2="156" y2="42" stroke="#64748B" stroke-width="2.4"/><line x1="156" y1="30" x2="162" y2="30" stroke="#64748B" stroke-width="2.4"/><line x1="138" y1="160" x2="141" y2="160" stroke="#64748B" stroke-width="2.4"/><circle cx="150" cy="160" r="9" fill="#FBE9CB" stroke="#B8680A" stroke-width="2"/><line x1="143.6" y1="153.6" x2="156.4" y2="166.4" stroke="#B8680A" stroke-width="1.6"/><line x1="143.6" y1="166.4" x2="156.4" y2="153.6" stroke="#B8680A" stroke-width="1.6"/><line x1="159" y1="160" x2="162" y2="160" stroke="#64748B" stroke-width="2.4"/><line x1="24" y1="36" x2="24" y2="154" stroke="#64748B" stroke-width="1.4"/><line x1="18" y1="36" x2="30" y2="36" stroke="#64748B" stroke-width="1.4"/><line x1="18" y1="154" x2="30" y2="154" stroke="#64748B" stroke-width="1.4"/><line x1="232" y1="56" x2="77" y2="56" stroke="#0B4F7C" stroke-width="2"/><polygon points="70,56 78,51.5 78,60.5" fill="#0B4F7C"/><line x1="232" y1="138" x2="77" y2="138" stroke="#0B4F7C" stroke-width="2"/><polygon points="70,138 78,133.5 78,142.5" fill="#0B4F7C"/><circle cx="125" cy="106" r="8" fill="#fff" stroke="#B8680A" stroke-width="1.6"/><line x1="120" y1="101" x2="130" y2="111" stroke="#B8680A" stroke-width="1.6"/><line x1="120" y1="111" x2="130" y2="101" stroke="#B8680A" stroke-width="1.6"/><circle cx="175" cy="106" r="8" fill="#fff" stroke="#B8680A" stroke-width="1.6"/><line x1="170" y1="101" x2="180" y2="111" stroke="#B8680A" stroke-width="1.6"/><line x1="170" y1="111" x2="180" y2="101" stroke="#B8680A" stroke-width="1.6"/><line x1="100" y1="72" x2="100" y2="112" stroke="#970E53" stroke-width="3.2"/><polygon points="100,122 94,111 106,111" fill="#970E53"/><line x1="150" y1="72" x2="150" y2="112" stroke="#970E53" stroke-width="3.2"/><polygon points="150,122 144,111 156,111" fill="#970E53"/><line x1="200" y1="72" x2="200" y2="112" stroke="#970E53" stroke-width="3.2"/><polygon points="200,122 194,111 206,111" fill="#970E53"/></svg><span class="sch-l s" style="left:12.00%;top:50.00%;color:#64748B">$d$</span><span class="sch-l" style="left:83.33%;top:29.47%;color:#0B4F7C">$\vec E$</span><span class="sch-l" style="left:41.67%;top:43.16%;color:#B8680A">$\vec B$</span><span class="sch-l s" style="left:70.67%;top:51.05%;color:#970E53">$\vec S$</span><span class="sch-l" style="left:83.33%;top:6.32%;color:#64748B">$+$</span><span class="sch-l" style="left:16.67%;top:6.32%;color:#64748B">$-$</span></div><p class="sch-n">schéma qualitatif</p></div></div><p class="schema-cap">Un montage à deux longues lignes. À gauche, vue d'ensemble&nbsp;; à droite, le champ au centre quand le courant est établi.</p></div>
+
+Deux réponses s'affrontent.
+
+- **Le vol d'oiseau.** La pile et l'ampoule sont voisines, le champ électromagnétique les relie directement à la vitesse de la lumière&nbsp;: l'ampoule s'allume au bout de $d/c\approx 3\\,\mathrm{ns}$.
+- **Le trajet des fils.** L'énergie suit le circuit, elle doit parcourir les fils jusqu'au bout et revenir&nbsp;: l'ampoule s'allume au bout d'un temps de l'ordre de $2\ell/c\approx 2\\,\mathrm s$, et pas avant.
+
+Chacune a sa part de vérité. Pour les départager, il faut regarder deux choses&nbsp;: où passe l'énergie quand tout est établi, puis ce qui se passe avant.
+
+### Quand le courant est établi
+
+Chaque conducteur est parfait, donc équipotentiel. Aux extrémités lointaines, les deux conducteurs d'une même ligne sont reliés&nbsp;: **les deux conducteurs d'une ligne sont au même potentiel sur toute leur longueur**. Il n'y a donc aucun champ électrique entre eux, et le vecteur de Poynting y est nul, même si le courant les parcourt et crée un champ magnétique. Les longues lignes ne transportent aucune énergie vers l'ampoule en régime établi.
+
+Les deux conducteurs de la ligne de droite sont au potentiel de la borne positive de la pile, ceux de la ligne de gauche à celui de la borne négative&nbsp;: la différence de potentiel $U$ n'existe que dans la région centrale, de taille $d$&nbsp;: le champ électrique y est horizontal, le champ magnétique créé par les deux conducteurs perpendiculaire au plan, et $\vec E\times\vec B$ dirigé **de la pile vers l'ampoule, à travers l'espace qui les sépare**. C'est là que passe toute la puissance $UI$.
+
+### Avant que le courant soit établi
+
+Aux premiers instants, la région centrale est la seule qui « sache » que l'interrupteur est fermé. Chaque ligne se comporte comme une résistance pure, son **impédance caractéristique** $Z$, c'est-à-dire le rapport entre la tension et le courant d'une onde qui s'y propage. Pour deux fils parallèles de rayon $a$ distants de $d$ (avec $d\gg a$),
+
+$$Z = \frac{\eta\_0}{\pi}\ln\frac{d}{a},\qquad \eta\_0 = \mu\_0 c = 377\\,\Omega,$$
+
+soit $Z\approx 830\\,\Omega$ pour $d = 1\\,\mathrm m$ et $a = 1\\,\mathrm{mm}$.
+
+Tant que les ondes parties du centre ne sont pas revenues, c'est-à-dire pour $t<2\ell/c$, le circuit équivalent est la pile $U$ en série avec les deux lignes ($Z+Z$) et l'ampoule $R$&nbsp;:
+
+$$I\_0 = \frac{U}{2Z+R},\qquad \frac{P\_0}{P\_\mathrm{nom}} = \left(\frac{R\\,I\_0}{U}\right)^2 = \left(\frac{R}{2Z+R}\right)^2,$$
+
+où $P\_\mathrm{nom} = U^2/R$ est la puissance qu'aura l'ampoule en régime établi. Ce courant s'établit au bout de $d/c$, avant que quoi que ce soit ait « fait le tour » des fils. L'ampoule reçoit donc de l'énergie dès $d/c$, avec la fraction $\bigl(R/(2Z+R)\bigr)^2$ de sa puissance nominale.
+
+L'onde parcourt chaque ligne, se réfléchit sur le court-circuit de son extrémité en changeant de signe, et revient au centre après la durée $T = 2\ell/c$. À chaque retour, le courant change&nbsp;: en notant $v\_n$ la tension de l'onde partant du centre à l'instant $d/c + nT$, la loi des mailles au centre, $U = 2v + Ri$, donne
+
+$$v\_0 = \frac{Z\\,U}{2Z+R},\qquad v\_n = v\_0 + \rho\\,v\_{n-1},\qquad \rho = \frac{2Z-R}{2Z+R},\qquad i\_n = \frac{v\_n + v\_{n-1}}{Z},$$
+
+et la puissance reçue par l'ampoule vaut $R\\,i\_n^2$ entre $d/c + nT$ et $d/c + (n+1)T$. Quand $n$ tend vers l'infini, $i\_n \to U/R$&nbsp;: c'est le régime établi. Si $R$ est petit devant $Z$, $\rho\simeq 1 - R/Z$ et la montée est lente&nbsp;: elle suit celle d'un circuit $RL$,
+
+$$i(t)\simeq\frac{U}{R}\left(1 - \mathrm e^{-t/\tau}\right),\qquad \tau = \frac{L}{R},\qquad L = \frac{2Z\ell}{c}.$$
+
+L'inductance $L$ est celle de la boucle formée par les deux longues lignes (chaque mètre de ligne a l'inductance linéique $Z/c$), et l'énergie $\tfrac12 LI^2$ qu'elle emmagasine est celle du champ magnétique autour des fils. Elle est apportée **le long des lignes**, ce qui prend le temps $\sim\tau$.
+
+### Simulation
+
+La figure représente la puissance reçue par l'ampoule en fonction du temps, en échelle logarithmique. Les marches sont les paliers de l'escalier ci-dessus, la courbe en tirets le circuit $RL$ équivalent (tracé tant que $R\le 2Z$, où cette approximation a un sens).
+
+<div class="dyn-fig">
+<div class="fig-titre">Puissance reçue par l'ampoule après la fermeture de l'interrupteur</div>
+<div class="am-fig"></div>
+<p class="dyn-cap">La puissance est rapportée à la puissance finale <i>U</i>²/<i>R</i>. La première marche commence en <i>d</i>/<i>c</i>&nbsp;; ensuite la puissance ne change qu'à chaque aller-retour de durée <i>T</i> dans les fils. Les boutons règlent <i>R</i> pour une ampoule de 230&nbsp;V et 60&nbsp;W (880&nbsp;Ω) ou de 6&nbsp;V et 1&nbsp;W (36&nbsp;Ω), avec des lignes de 830&nbsp;Ω.</p>
+</div>
+
+Avec $Z = 830\\,\Omega$, $\ell = 3\times10^{5}\\,\mathrm{km}$ ($T = 2\\,\mathrm s$) et $d/c = 3{,}3\\,\mathrm{ns}$, la puissance $P$ reçue par l'ampoule vaut&nbsp;:
+
+<div class="tableau-large">
+
+| Ampoule | $R$ | $P$ à $d/c$ | $P$ à $T$ | $0{,}5\\,P\_\mathrm{nom}$ à | $0{,}9\\,P\_\mathrm{nom}$ à |
+|---|---|---|---|---|---|
+| 230 V, 60 W | $880\\,\Omega$ | 12 % | 64 % | $2\\,\mathrm s$ | $6\\,\mathrm s$ |
+| 6 V, 1 W | $36\\,\Omega$ | 0,045 % | 0,4 % | $56\\,\mathrm s$ | $2{,}3\\,\mathrm{min}$ |
+| $10\\,\mathrm{k}\Omega$ | $10\\,\mathrm{k}\Omega$ | 74 % | 121 % | $3{,}3\\,\mathrm{ns}$ | $2\\,\mathrm s$ |
+
+La dernière ligne montre un dépassement&nbsp;: quand $R>2Z$, $\rho<0$ et les paliers oscillent autour de la valeur finale.
+
+## Verdict
+
+1. **L'énergie ne fait pas le tour des fils pour arriver à l'ampoule.** En régime établi, elle passe directement de la pile à l'ampoule, à travers l'espace qui les sépare&nbsp;; les longues lignes, équipotentielles dans leur section droite, ne la transportent pas. C'est le vol d'oiseau.
+2. **L'ampoule reçoit de l'énergie dès $d/c$,** mais seulement la fraction $\bigl(R/(2Z+R)\bigr)^2$ de sa puissance nominale. Elle est négligeable si $R\ll 2Z$ (l'ampoule de 6&nbsp;V ne reçoit que $0{,}045\\,\%$ de sa puissance à $d/c$) et considérable si $R\gtrsim 2Z$ (l'ampoule de 230&nbsp;V en reçoit 12&nbsp;%, soit environ 7&nbsp;W).
+3. **La suite du régime transitoire dépend de la longueur des fils.** La puissance monte par paliers espacés de $2\ell/c$, avec la constante de temps $L/R$ de la boucle formée par les deux lignes. C'est ce qui rend plausible l'idée que l'énergie est « astreinte » aux fils&nbsp;: celle qui s'accumule dans le champ magnétique autour des lignes, $\tfrac12LI^2$, vient bien de la pile en suivant les lignes. Mais elle n'est pas dissipée dans l'ampoule&nbsp;: elle ne règle que la vitesse à laquelle la puissance de l'ampoule atteint sa valeur finale.
+
+Dire que « l'ampoule s'allume en $d/c$ » est donc vrai pour un début d'éclairement, faible et fonction de $R/Z$, et faux pour l'éclairement complet, qui demande un temps de l'ordre de la longueur des fils divisée par $c$ (fois $Z/R$ si $R\ll Z$). Un filament réel, de plus, a une inertie thermique de l'ordre de la milliseconde qui rend invisible un échauffement de quelques nanosecondes.
+
+### Une expérience à l'échelle du laboratoire
+
+Le même escalier se mesure avec deux câbles coaxiaux de $50\\,\Omega$ de $10\\,\mathrm m$ chacun, court-circuités à leurs extrémités, et une résistance de $150\\,\Omega$ au centre, alimentée par $2{,}5\\,\mathrm V$&nbsp;: le modèle prévoit une tension de $\dfrac{R}{2Z+R}U = 1{,}5\\,\mathrm V$ aux bornes de la résistance dès $d/c$, puis des paliers à $2{,}7\\,\mathrm V$, $2{,}46\\,\mathrm V$, $2{,}508\\,\mathrm V$… qui convergent vers $2{,}5\\,\mathrm V$, espacés de la durée $T$ d'un aller-retour dans les câbles. Les mesures de l'article arXiv:2501.03896 présentent le premier palier à $1{,}5\\,\mathrm V$ puis une valeur voisine de $2{,}5\\,\mathrm V$, avec des marches d'environ $90\\,\mathrm{ns}$, ce qui est cohérent avec le modèle idéal, aux pertes et aux imperfections du montage près.
+
+### Limites du modèle
+
+- Les lignes sont sans pertes, de section et de géométrie uniformes, et $\ell\gg d$.
+- L'interrupteur est instantané, la pile idéale, l'ampoule purement résistive.
+- Le modèle de ligne de transmission ne vaut qu'aux ordres de grandeur dans les premières nanosecondes&nbsp;: autour de la pile et de l'ampoule, sur une distance de l'ordre de $d$, le champ est tridimensionnel et rayonne&nbsp;; le circuit équivalent $2Z + R$ est exact pour des lignes idéales et approché pour un montage réel.
+- Les fils réels ont une résistance, qui s'ajoute à $R$ et ralentit ou amortit les marches.
+
+## Pour aller plus loin
+
+- Griffiths, *Introduction to Electrodynamics*, §8.1 (énergie et vecteur de Poynting, avec l'exemple du fil résistif).
+- Feynman, *Lectures on Physics*, vol. II, [chapitre 27](https://www.feynmanlectures.caltech.edu/II_27.html) (flux d'énergie du champ, exemples du fil résistif et du condensateur).
+- [Vecteur de Poynting](https://en.wikipedia.org/wiki/Poynting_vector) et [équations des télégraphistes](https://en.wikipedia.org/wiki/Telegrapher%27s_equations), pour le modèle de ligne de transmission.
+- [Article arXiv:2501.03896](https://arxiv.org/abs/2501.03896)&nbsp;: analyse du montage et reproduction à l'échelle du laboratoire.
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/ampoule.js"></script>

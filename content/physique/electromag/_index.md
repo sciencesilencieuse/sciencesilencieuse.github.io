@@ -8,7 +8,7 @@ chapter = false
 <h1 style="overflow-x: auto; font-size: clamp(1.6rem, 4vw, 2.7rem);">Électromagnétisme</h1>
 
 <p style="text-align:left;">
-Où l'on tente de retrouver l'explication de phénomènes à partir de raisonnements simples&nbsp;:  le rayonnement d'une charge qui accélère, l'origine relativiste du champ magnétique, l'ordre de grandeur du champ qui fait claquer un arc.<br>
+Où l'on tente de retrouver l'explication de phénomènes à partir de raisonnements simples&nbsp;:  le rayonnement d'une charge qui accélère, l'origine relativiste du champ magnétique, le trajet de l'énergie dans un circuit, l'ordre de grandeur du champ qui fait claquer un arc.<br>
 Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la déviation d'un filet d'eau, le lieu où se loge l'énergie magnétique, et ce que la loi des mailles devient quand le flux varie.
 </p>
 
@@ -30,6 +30,14 @@ Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la dév
 <h3><a href="./champmagnetique/">Champ magnétique</a></h3>
 </div>
 <div class="carte-texte">D'où vient la force magnétique d'un fil sur une charge&nbsp;? De la contraction des longueurs, vue depuis le référentiel de la charge. Une vidéo et le fil du raisonnement.</div>
+</div>
+
+<div class="math-card c-ambre">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><rect x="6" y="20" width="36" height="8" rx="2" style="fill:#C9CFD7;stroke:#9AA3AE;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M14 4L14 15M14 15L11 11.5M14 15L17 11.5M24 4L24 15M24 15L21 11.5M24 15L27 11.5M34 4L34 15M34 15L31 11.5M34 15L37 11.5M14 44L14 33M14 33L11 36.5M14 33L17 36.5M24 44L24 33M24 33L21 36.5M24 33L27 36.5M34 44L34 33M34 33L31 36.5M34 33L37 36.5" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./poynting/">Vecteur de Poynting</a></h3>
+</div>
+<div class="carte-texte">Où passe l'énergie dans un circuit&nbsp;? Dans un fil, un câble coaxial, et dans le cas d'une ampoule voisine de la pile mais reliée à elle par des fils de plusieurs centaines de milliers de kilomètres&nbsp;: au bout de combien de temps s'allume-t-elle&nbsp;?</div>
 </div>
 
 <div class="math-card c-rouge">

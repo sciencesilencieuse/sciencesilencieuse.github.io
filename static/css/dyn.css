@@ -333,3 +333,8 @@
 {
     min-width: 8.2em;
 }
+/* Ampoule au bout de fils très longs (ampoule.js) */
+.am-fig .jm-curs
+{
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}

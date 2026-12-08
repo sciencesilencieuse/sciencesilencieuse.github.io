@@ -36,11 +36,12 @@ chapter = true
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M6 10c8 6 8 22 0 28M42 10c-8 6-8 22 0 28" style="fill:none;stroke:#C9CFD7;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M28 3L12 26h10l-3 19 17-25H26z" style="fill:var(--acc)"/></svg></span>
 <h3><a href="./electromag/">Électromagnétisme</a></h3>
 </div>
-<div class="carte-texte">Le rayonnement d'une charge accélérée, des arcs électriques, un filet d'eau dévié, l'expérience de Faroux et la loi des mailles en présence d'induction.</div>
+<div class="carte-texte">Le rayonnement d'une charge accélérée, le vecteur de Poynting, des arcs électriques, un filet d'eau dévié, l'expérience de Faroux et la loi des mailles en présence d'induction.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./electromag/rayonnement/" class="math-btn">Rayonnement</a>
   <a href="./electromag/champmagnetique/" class="math-btn">Champ magnétique</a>
+  <a href="./electromag/poynting/" class="math-btn">Vecteur de Poynting</a>
   <a href="./electromag/arcs/" class="math-btn">Arcs électriques</a>
   <a href="./electromag/filetdeau/" class="math-btn">Filet d'eau</a>
   <a href="./electromag/faroux/" class="math-btn">Expérience de Faroux</a>
