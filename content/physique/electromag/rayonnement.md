@@ -1,5 +1,5 @@
 +++
-title = "Rayonnement d'une charge accélérée"
+title = "Rayonnement"
 date = 2026-12-06T12:00:00+01:00
 weight = 1
 csscommun = ["maths.css"]
