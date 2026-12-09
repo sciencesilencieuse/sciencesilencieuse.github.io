@@ -43,7 +43,11 @@ $$u\_{\mathrm{em}} = \frac{\varepsilon\_0 E^2}{2} + \frac{B^2}{2\mu\_0}\qquad(\m
 
 </div>
 
-Les deux grandeurs sont liées par la conservation locale de l'énergie, que l'on obtient à partir des équations de Maxwell.
+Pourquoi ces deux expressions&nbsp;? Partons de la puissance que les champs cèdent aux charges, $\vec\jmath\cdot\vec E$ par unité de volume (c'est la puissance de la force $q\vec E$ sur des charges de vitesse $\vec v$, sommée sur les charges d'un volume unité&nbsp;; la force magnétique, perpendiculaire à $\vec v$, ne travaille pas). L'équation de Maxwell-Ampère permet d'exprimer $\vec\jmath$ avec les champs&nbsp;: $\vec\jmath = \overrightarrow{\mathrm{rot}}\\,\vec B/\mu\_0 - \varepsilon\_0\\,\partial\vec E/\partial t$. L'identité $\mathrm{div}(\vec E\wedge\vec B) = \vec B\cdot\overrightarrow{\mathrm{rot}}\\,\vec E - \vec E\cdot\overrightarrow{\mathrm{rot}}\\,\vec B$ et l'équation de Maxwell-Faraday $\overrightarrow{\mathrm{rot}}\\,\vec E = -\partial\vec B/\partial t$ donnent alors
+
+$$\vec\jmath\cdot\vec E = -\frac{\partial}{\partial t}\Big(\frac{\varepsilon\_0E^2}{2} + \frac{B^2}{2\mu\_0}\Big) - \mathrm{div}\\,\frac{\vec E\wedge\vec B}{\mu\_0}.$$
+
+La puissance cédée aux charges est prélevée sur une grandeur stockée, $u\_{\mathrm{em}}$, et sur une grandeur qui circule, $\vec\Pi$. C'est la conservation locale de l'énergie.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Théorème de Poynting</div>
@@ -66,7 +70,7 @@ Le théorème ne fixe $\vec\Pi$ qu'à un rotationnel près&nbsp;: ajouter à $\v
 
 ### Dans un câble coaxial
 
-Entre un conducteur central de rayon $a$, parcouru par le courant $I$, et un conducteur extérieur de rayon $b$ qui ramène le courant, la **tension** $\Delta V$ est la différence de potentiel entre le conducteur central et le conducteur extérieur. On trouve en coordonnées cylindriques
+Entre un conducteur central de rayon $a$, parcouru par le courant $I$, et un conducteur extérieur de rayon $b$ qui ramène le courant, la **tension** $\Delta V$ est la différence de potentiel entre le conducteur central et le conducteur extérieur. Le conducteur central porte la charge $\lambda$ par unité de longueur. Par symétrie, le champ électrique entre les conducteurs est radial, et le théorème de Gauss appliqué à un cylindre de rayon $r$ donne $E\_r = \lambda/(2\pi\varepsilon\_0 r)$&nbsp;; en intégrant de $a$ à $b$, $\Delta V = \lambda\ln(b/a)/(2\pi\varepsilon\_0)$. Le champ magnétique est orthoradial, et le théorème d'Ampère appliqué à un cercle de rayon $r$ donne $B\_\varphi$. En coordonnées cylindriques,
 
 $$E\_r = \frac{\Delta V}{r\ln(b/a)},\qquad B\_\varphi = \frac{\mu\_0 I}{2\pi r}\qquad(a<r<b).$$
 
@@ -84,7 +88,7 @@ On retrouve la puissance électrique usuelle, mais elle est transportée **dans 
 
 ### Le long d'une paire de fils&nbsp;: les charges de surface
 
-Un fil parcouru par un courant porte des charges de surface, qui entretiennent le champ électrique dans le métal là où il est résistif et créent aussi un champ électrique à l'extérieur, **radial** près du fil. Si le fil est au potentiel $V$, l'environnement situé à la distance $D$ servant de référence, on a pour $a<r\ll D$
+Un fil parcouru par un courant porte des charges de surface, qui entretiennent le champ électrique dans le métal là où il est résistif et créent aussi un champ électrique à l'extérieur, **radial** près du fil. Si le fil est au potentiel $V$, l'environnement situé à la distance $D$ servant de référence, le calcul du coaxial s'applique avec $b = D$&nbsp;: pour $a<r\ll D$,
 
 $$E\_r \simeq \frac{V}{r\ln(D/a)},$$
 

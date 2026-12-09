@@ -226,7 +226,7 @@
 
   /* ================================================================ 1. une ligne seule */
   function Ligne(host) {
-    var N = 80, R = Reseau(N), rs = 0, rl = 3, joue = !reduit(), acc = 0, dernier = 0, vit = 1;
+    var N = 80, R = Reseau(N), rs = 0, rl = 2, joue = !reduit(), acc = 0, dernier = 0, vit = 1;
     var nmax = 0, hu = null, hi = null, pk = 1, lo = 0, hau = 1, uFin = null, debit = N / 3;
     function gam(r) { return r === 0 ? -1 : r === Infinity ? 1 : (r - 1) / (r + 1); }      // r = résistance / Z
     function e0() { return 1 / (1 + rs); }                                                    // Vs = 1, Z = 1 : onde émise à l'entrée
