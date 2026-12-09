@@ -24,7 +24,7 @@ Comprendre un système qui évolue, c'est rarement en écrire la solution. C'est
 
 ## Un état, c'est un point
 
-Un ressort oscille en étant freiné par un frottement. Pour prévoir la suite, savoir où est la masse ne suffit pas&nbsp;: il faut aussi savoir à quelle vitesse elle va. L'**état** du système est le couple (position $x$, vitesse $v$), et un état est un point du plan $(x, v)$, l'**espace des phases**. À gauche, la position en fonction du temps&nbsp;; à droite, le même mouvement dans l'espace des phases. Le temps a disparu du dessin, il reste une courbe.
+Une masse accrochée à un ressort oscille en étant freinée par un frottement. Pour prévoir la suite, savoir où est la masse ne suffit pas&nbsp;: une masse qui passe en $x = 0$ peut être immobile ou lancée à toute vitesse, et les deux suites n'ont rien à voir. Le principe fondamental de la dynamique donne l'accélération à partir de la position et de la vitesse&nbsp;; ces deux nombres suffisent donc à prévoir tout le mouvement. L'**état** du système est le couple (position $x$, vitesse $v$), et un état est un point du plan $(x, v)$, l'**espace des phases**. Dans la figure, à gauche, la position en fonction du temps&nbsp;; à droite, le même mouvement dans l'espace des phases. Le temps a disparu du dessin, il reste une courbe, parcourue dans un sens donné.
 
 <div class="dyn-fig">
 <div class="fig-titre">Du mouvement au portrait</div>
@@ -32,9 +32,11 @@ Un ressort oscille en étant freiné par un frottement. Pour prévoir la suite, 
 <p class="dyn-cap">Un mouvement est une courbe de l'espace des phases. Cliquez dans le plan de droite pour choisir un autre état de départ. Le curseur règle le frottement <i>γ</i>&nbsp;: sans frottement, la courbe se referme&nbsp;; avec un frottement faible, elle s'enroule vers l'origine&nbsp;; avec un frottement fort, elle y arrive sans tourner.</p>
 </div>
 
-Les trois régimes de l'oscillateur amorti (oscillations entretenues, oscillations qui s'éteignent, retour sans oscillation) sont donc trois formes de courbes. En posant $v = \dot x$, l'équation du ressort $\ddot x + \gamma\dot x + x = 0$ devient un système de deux équations du premier ordre&nbsp;:
+Les trois régimes de l'oscillateur (oscillations sans fin, oscillations qui s'éteignent, retour sans oscillation) sont donc trois formes de courbes. Avec une unité de temps choisie pour que la pulsation propre vaille $1$, l'équation du mouvement s'écrit $\ddot x + \gamma\dot x + x = 0$, où $\gamma$ mesure le frottement. En prenant la vitesse $v = \dot x$ comme seconde inconnue, elle devient un système de deux équations du premier ordre, qui donne la vitesse de variation de l'état à partir de l'état lui-même&nbsp;:
 
 $$\dot x = v,\qquad \dot v = -x - \gamma v.$$
+
+L'état présent donne sa vitesse de variation, donc l'état un instant plus tard, et ainsi de suite&nbsp;: il détermine tout l'avenir. Ce schéma est général.
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">Système dynamique</div>
@@ -43,13 +45,15 @@ Un **système dynamique** (en temps continu) est la donnée d'un espace des phas
 
 $$\dot X = F(X),$$
 
-où $F$ est un **champ de vecteurs** sur $E$. Quand $F$ est de classe $\mathcal C^1$, il passe par chaque état $X\_0$ une unique trajectoire, et l'application $\varphi\_t$ qui envoie $X\_0$ sur l'état atteint au bout du temps $t$ est le **flot** du système.
+où $F$ est un **champ de vecteurs** sur $E$ qui ne dépend pas du temps (le système est dit **autonome**). Quand $F$ est de classe $\mathcal C^1$, le théorème de Cauchy-Lipschitz assure qu'il passe par chaque état $X\_0$ une unique trajectoire. L'application $\varphi\_t$ qui envoie $X\_0$ sur l'état atteint au bout du temps $t$ est le **flot** du système.
 
 </div>
 
+Comme $F$ ne dépend pas du temps, la vitesse en un point de l'espace des phases est la même à chaque passage, et deux trajectoires distinctes ne se croisent jamais&nbsp;: le dessin des trajectoires a un sens, quel que soit l'instant de départ. Un système soumis à une action qui dépend du temps, comme un oscillateur forcé, se ramène à cette forme en ajoutant la phase du forçage aux coordonnées de l'état.
+
 ## Le champ de vecteurs, ou la loi du mouvement dessinée
 
-L'équation $\dot X = F(X)$ attache à chaque point de l'espace des phases un vecteur, la vitesse que prend l'état en ce point. Dessiner ces vecteurs, c'est dessiner la loi du mouvement. Une trajectoire est alors une courbe qui, en chacun de ses points, est tangente au vecteur qui s'y trouve&nbsp;: **résoudre l'équation, c'est suivre les flèches.** Le pendule en donne une image complète. Son angle $\theta$ et sa vitesse angulaire $\omega$ vérifient, dans des unités où la pulsation des petites oscillations vaut $1$,
+L'équation $\dot X = F(X)$ attache à chaque point de l'espace des phases un vecteur, la vitesse que prend l'état en ce point. Dessiner ces vecteurs, c'est dessiner la loi du mouvement. Une trajectoire est alors une courbe qui, en chacun de ses points, est tangente au vecteur qui s'y trouve&nbsp;: **résoudre l'équation, c'est suivre les flèches.** Le pendule en donne une image complète. Son angle $\theta$ et sa vitesse angulaire $\omega$ vérifient, avec une unité de temps choisie pour que la pulsation des petites oscillations vaille $1$,
 
 $$\dot\theta = \omega,\qquad \dot\omega = -\sin\theta - \gamma\\,\omega,$$
 
@@ -61,13 +65,19 @@ où $\gamma$ mesure le frottement.
 <p class="dyn-cap">Cliquez pour lâcher une bille dans le champ de vecteurs. Abscisse&nbsp;: l'angle <i>θ</i> du pendule&nbsp;; ordonnée&nbsp;: sa vitesse angulaire <i>ω</i>. Le plan est périodique de période 2π en <i>θ</i>. Le curseur règle le frottement. ● puits &nbsp; ◆ col</p>
 </div>
 
-Deux sortes de points se repèrent d'emblée, ceux où les flèches s'annulent. Ce sont les **points d'équilibre**. Le premier est le pendule pendant en bas ($\theta = 0$)&nbsp;: toutes les trajectoires voisines s'enroulent vers lui, c'est un **puits**. Le second est le pendule dressé à l'envers ($\theta = \pm\pi$)&nbsp;: une bille lâchée tout près tombe d'un côté ou de l'autre, c'est un **col**. Les trajectoires s'en approchent le long d'une direction et s'en éloignent le long d'une autre.
+Les points où les flèches s'annulent, c'est-à-dire où $F(X^\*) = 0$, sont les **points d'équilibre**&nbsp;: un état qui s'y trouve y reste. Le pendule en a de deux sortes. Le premier est le pendule pendant en bas ($\theta = 0$)&nbsp;: toutes les trajectoires voisines s'enroulent vers lui, c'est un **puits**. Le second est le pendule dressé à l'envers ($\theta = \pm\pi$)&nbsp;: une bille lâchée tout près tombe d'un côté ou de l'autre, c'est un **col**. Seules deux trajectoires arrivent au col, une de chaque côté&nbsp;: avec le col, elles forment sa **courbe stable**. Deux autres en partent et forment sa **courbe instable**. Toutes les autres trajectoires voisines passent près du col, puis s'en éloignent. L'inverse d'un puits, un équilibre dont s'éloignent toutes les trajectoires voisines, est une **source**.
 
-Ramenez le frottement à zéro&nbsp;: les spirales se referment en courbes fermées autour des puits (le pendule oscille sans fin), et les trajectoires qui passent près des cols dessinent la frontière entre les oscillations et les tours complets. Sans frottement, l'énergie $\tfrac12\omega^2 - \cos\theta$ se conserve et chaque trajectoire est une ligne de niveau de l'énergie (voir [Un mouvement, c'est un écoulement](../../meca/hamilton/#un-mouvement-cest-un-écoulement)). Avec frottement, l'énergie décroît et les trajectoires descendent vers les puits.
+Ramenez le frottement à zéro&nbsp;: les spirales se referment en courbes fermées autour des positions basses (le pendule oscille sans fin), et les trajectoires qui passent près des cols dessinent la frontière entre les oscillations et les tours complets. Sans frottement, l'énergie $\tfrac12\omega^2 - \cos\theta$ se conserve et chaque trajectoire est une ligne de niveau de l'énergie (voir [Un mouvement, c'est un écoulement](../../meca/hamilton/#un-mouvement-cest-un-écoulement)). Avec frottement, l'énergie décroît et les trajectoires descendent vers les puits.
 
 ## Près d'un équilibre&nbsp;: le zoo linéaire
 
-Au voisinage d'un équilibre $X^\*$, le champ de vecteurs est presque linéaire&nbsp;: on peut le remplacer par sa dérivée. En dimension $2$, les portraits de phase qui en résultent se rangent en quelques espèces.
+Les équilibres du pendule ont deux allures très différentes. Pour classer les équilibres en général, on regarde le champ de vecteurs de très près autour d'un équilibre $X^\*$. Comme $F(X^\*) = 0$, le développement de Taylor à l'ordre $1$ donne, pour un petit écart $\xi = X - X^\*$,
+
+$$F(X^\* + \xi) = A\\,\xi + o(\xi),$$
+
+où $A = \mathrm{D}F(X^\*)$ est la **matrice jacobienne** de $F$ en $X^\*$, la matrice des dérivées partielles $\partial F\_i/\partial x\_j$. Près de l'équilibre, l'écart suit donc à peu près le **système linéarisé** $\dot\xi = A\xi$, que l'on sait résoudre.
+
+Si $V$ est un vecteur propre de $A$, de valeur propre $\lambda$, la fonction $\xi(t) = \mathrm e^{\lambda t}\\,V$ est solution&nbsp;: un écart dirigé selon $V$ garde sa direction et est multiplié par $\mathrm e^{\lambda t}$. Il diminue si $\lambda < 0$ et grandit si $\lambda > 0$. Quand $A$ a deux valeurs propres réelles distinctes, tout écart est la somme de deux tels mouvements. Quand ses valeurs propres sont complexes conjuguées, $\lambda = a \pm \mathrm i\\,b$, les solutions réelles combinent $\mathrm e^{at}\cos bt$ et $\mathrm e^{at}\sin bt$&nbsp;: l'écart tourne à la pulsation $b$, et son amplitude est multipliée par $\mathrm e^{at}$. Les valeurs propres de $A$ déterminent ainsi l'allure du portrait près de l'équilibre. En dimension $2$, les cas possibles sont peu nombreux.
 
 <div class="dyn-gal">
 <figure><div class="dyn-portrait" data-sys="lineaire" data-mini data-tau="-3" data-det="2"></div><figcaption><b>nœud stable</b><br>valeurs propres réelles négatives</figcaption></figure>
@@ -78,7 +88,13 @@ Au voisinage d'un équilibre $X^\*$, le champ de vecteurs est presque linéaire&
 <figure><div class="dyn-portrait" data-sys="lineaire" data-mini data-tau="0" data-det="2"></div><figcaption><b>centre</b><br>imaginaires pures</figcaption></figure>
 </div>
 
-Le système linéarisé s'écrit $\dot\xi = A\xi$, où $\xi = X - X^\*$ et où $A = \mathrm{D}F(X^\*)$ est la matrice jacobienne de $F$ en $X^\*$. Ses valeurs propres $\lambda$ commandent tout. En dimension $2$, elles sont les racines de $\lambda^2 - \tau\lambda + \Delta = 0$, où $\tau = \operatorname{tr}A$ est la trace et $\Delta = \det A$ le déterminant. Le signe de $\Delta$ distingue les cols des autres équilibres, le signe de $\tau$ distingue les puits des sources, et le signe de $\tau^2 - 4\Delta$ distingue les nœuds des foyers. La figure suivante réunit ces trois critères dans le plan $(\tau, \Delta)$&nbsp;: déplacez le point, le portrait suit.
+En dimension $2$, les valeurs propres $\lambda\_1$ et $\lambda\_2$ sont les racines du polynôme caractéristique $\lambda^2 - \tau\lambda + \Delta$, où $\tau = \operatorname{tr}A = \lambda\_1 + \lambda\_2$ est la trace et $\Delta = \det A = \lambda\_1\lambda\_2$ le déterminant. Ces deux nombres suffisent au classement&nbsp;:
+
+- si $\Delta < 0$, les valeurs propres sont réelles et de signes opposés&nbsp;: l'équilibre est un col&nbsp;;
+- si $\Delta > 0$, leurs parties réelles ont le même signe, celui de $\tau$&nbsp;: l'équilibre est un puits si $\tau < 0$, une source si $\tau > 0$&nbsp;;
+- le discriminant $\tau^2 - 4\Delta$ dit si elles sont réelles (nœud&nbsp;: les trajectoires arrivent ou partent sans tourner) ou complexes (foyer&nbsp;: elles tournent en spirale).
+
+La figure suivante réunit ces critères dans le plan $(\tau, \Delta)$&nbsp;: déplacez le point, le portrait suit.
 
 <div class="dyn-fig">
 <div class="fig-titre">Le plan trace-déterminant</div>
@@ -93,7 +109,9 @@ Si aucune valeur propre de $A = \mathrm{D}F(X^\*)$ n'a une partie réelle nulle 
 
 </div>
 
-Pour le pendule, la matrice jacobienne en un équilibre $(\theta\_0, 0)$ est $\begin{pmatrix}0 & 1\\\\ -\cos\theta\_0 & -\gamma\end{pmatrix}$, de trace $\tau = -\gamma$ et de déterminant $\Delta = \cos\theta\_0$. En $\theta = 0$, $\Delta = 1$ et $\tau < 0$&nbsp;: c'est un puits, et plus précisément un foyer si $\gamma < 2$ (le pendule oscille en s'arrêtant). En $\theta = \pi$, $\Delta = -1 < 0$&nbsp;: c'est un col. Sans frottement, l'équilibre bas a une trace nulle&nbsp;: c'est le cas où le théorème ne s'applique pas, et c'est la conservation de l'énergie qui montre qu'il s'agit bien d'un centre.
+Le théorème justifie la linéarisation&nbsp;: près de l'équilibre, les termes négligés sont plus petits que $A\xi$, et tant qu'aucune valeur propre n'a une partie réelle nulle, ils ne changent pas l'allure du portrait. Quand une partie réelle est nulle, le linéarisé est à la frontière entre deux comportements (un centre est à la frontière entre foyers stables et instables), et ce sont les termes négligés qui tranchent.
+
+Pour le pendule, la matrice jacobienne en un équilibre $(\theta\_0, 0)$ est $\begin{pmatrix}0 & 1\\\\ -\cos\theta\_0 & -\gamma\end{pmatrix}$, de trace $\tau = -\gamma$ et de déterminant $\Delta = \cos\theta\_0$. En $\theta = 0$, $\Delta = 1$ et $\tau < 0$&nbsp;: c'est un puits, et plus précisément un foyer si $\tau^2 - 4\Delta = \gamma^2 - 4 < 0$, c'est-à-dire si $\gamma < 2$ (le pendule oscille en s'arrêtant). En $\theta = \pi$, $\Delta = -1 < 0$&nbsp;: c'est un col. Sans frottement, l'équilibre bas a une trace nulle&nbsp;: le théorème ne s'applique pas, et c'est la conservation de l'énergie qui montre qu'il s'agit bien d'un centre.
 
 ## Séparatrices et bassins d'attraction
 
@@ -105,15 +123,17 @@ Un puits attire les états voisins. L'ensemble de tous les états qui finissent 
 <p class="dyn-cap">Chaque couleur est le bassin d'un puits. En pointillés bleus&nbsp;: les courbes stables des cols (trajectoires qui y arrivent)&nbsp;; en trait plein magenta&nbsp;: leurs courbes instables (trajectoires qui en partent). Diminuez le frottement&nbsp;: les bassins s'enroulent de plus en plus finement.</p>
 </div>
 
-Les frontières entre bassins sont les **séparatrices**. Ce sont les courbes stables des cols, c'est-à-dire les seules trajectoires qui arrivent au col sans le quitter. Un état situé sur l'une d'elles ne tombe dans aucun puits&nbsp;: il tend vers le col, où il finirait en équilibre instable. Un état situé de part et d'autre, aussi proche soit-il, finit dans deux puits différents. Quand le frottement est faible, les bassins forment des bandes très étroites qui s'enroulent l'une dans l'autre&nbsp;: prévoir dans quel puits le pendule s'arrêtera exige de connaître l'état de départ avec une grande précision. C'est un avant-goût de la sensibilité aux conditions initiales que le chaos poussera à l'extrême.
+Les frontières entre bassins sont les **séparatrices**. Ce sont les courbes stables des cols&nbsp;: un état situé sur l'une d'elles ne tombe dans aucun puits, il tend vers le col, où il finirait en équilibre instable. Deux états situés de part et d'autre, aussi proches soient-ils, finissent dans deux puits différents. Quand le frottement est faible, le pendule perd peu d'énergie à chaque tour&nbsp;: il fait de nombreux tours avant d'être capturé, et ce nombre dépend de son énergie de départ. Les bassins forment alors des bandes très étroites qui s'enroulent l'une dans l'autre&nbsp;: prévoir dans quel puits le pendule s'arrêtera exige de connaître l'état de départ avec une grande précision. C'est un avant-goût de la sensibilité aux conditions initiales que le chaos poussera à l'extrême.
 
 ## Le cycle limite et la section de Poincaré
 
-Certains systèmes ne s'arrêtent jamais&nbsp;: un battement de cœur, une horloge, une corde de violon. L'oscillation est entretenue, et son amplitude ne dépend pas de l'état de départ, ce qui est le contraire de l'oscillateur sans frottement. L'exemple type est l'oscillateur de van der Pol,
+Certains systèmes ne s'arrêtent jamais&nbsp;: un battement de cœur, une horloge, une corde de violon. L'oscillation est entretenue, et son amplitude ne dépend pas de l'état de départ, ce qui est le contraire de l'oscillateur sans frottement. L'exemple type est l'oscillateur de van der Pol, proposé dans les années 1920 par Balthasar van der Pol pour un circuit électrique entretenu par une triode&nbsp;:
 
 $$\ddot x - \mu(1 - x^2)\dot x + x = 0.$$
 
-Comparé à l'oscillateur amorti $\ddot x + \gamma\dot x + x = 0$, tout se passe comme si le coefficient de frottement valait $\gamma = -\mu(1-x^2)$, avec $\mu > 0$&nbsp;: il est négatif quand $|x| < 1$ (le mouvement est amplifié) et positif quand $|x| > 1$ (le mouvement est freiné). L'oscillation grandit quand elle est petite et se calme quand elle est grande&nbsp;: toutes les trajectoires convergent vers la même courbe fermée, le **cycle limite**.
+Comparé à l'oscillateur amorti $\ddot x + \gamma\dot x + x = 0$, tout se passe comme si le coefficient de frottement valait $\gamma = -\mu(1-x^2)$, avec $\mu > 0$&nbsp;: il est négatif quand $|x| < 1$ (le mouvement est amplifié) et positif quand $|x| > 1$ (le mouvement est freiné). L'oscillation grandit quand elle est petite et se calme quand elle est grande&nbsp;: toutes les trajectoires convergent vers la même courbe fermée, le **cycle limite**. Pourquoi une courbe fermée&nbsp;? Les trajectoires restent bornées, l'origine est le seul équilibre et elle les repousse, et dans le plan elles ne peuvent pas se croiser&nbsp;: il ne leur reste qu'à s'enrouler vers une courbe fermée (c'est le théorème de Poincaré-Bendixson, énoncé plus bas).
+
+Le puits et le cycle limite sont deux exemples d'**attracteurs**&nbsp;: des ensembles invariants par le flot (une trajectoire qui part de l'ensemble y reste) vers lesquels convergent toutes les trajectoires issues d'un voisinage. L'ensemble des états dont la trajectoire converge vers un attracteur est son **bassin d'attraction**, comme pour un puits.
 
 Pour étudier ce cycle sans suivre toute la courbe, on le regarde une fois par tour, au moment où la trajectoire traverse une demi-droite transversale, la **section de Poincaré**. Les points $x\_0, x\_1, x\_2, \dots$ de traversée successifs sont reliés par une fonction, l'**application de premier retour** $P$&nbsp;: $x\_{n+1} = P(x\_n)$.
 
@@ -126,15 +146,15 @@ Pour étudier ce cycle sans suivre toute la courbe, on le regarde une fois par t
 <div class="bloc bloc-def">
 <div class="bloc-titre">Application de premier retour</div>
 
-Soit $\Sigma$ une section transverse à l'écoulement. L'**application de premier retour** $P$ associe à un point de $\Sigma$ le point où la trajectoire qui en part recoupe $\Sigma$ pour la première fois. Les cycles correspondent aux points fixes de $P$, et un cycle est attractif si $|P'(x^\*)| < 1$.
+Soit $\Sigma$ une section transverse au flot. L'**application de premier retour** $P$ associe à un point de $\Sigma$ le point où la trajectoire qui en part recoupe $\Sigma$ pour la première fois. Les cycles correspondent aux points fixes de $P$. Près d'un point fixe $x^\*$, $P(x) \approx x^\* + P'(x^\*)\\,(x - x^\*)$&nbsp;: l'écart au point fixe est multiplié par $P'(x^\*)$ à chaque tour. Le cycle est donc attractif si $|P'(x^\*)| < 1$ et répulsif si $|P'(x^\*)| > 1$.
 
 </div>
 
-Le gain est dimensionnel&nbsp;: un écoulement continu du plan est devenu une suite en dimension $1$. La pente de $P$ au point fixe, le **multiplicateur** du cycle, mesure la vitesse à laquelle un écart se résorbe à chaque tour. Plus $\mu$ est grand, plus il est proche de zéro&nbsp;: le cycle est très vite rejoint.
+La dimension a baissé d'une unité&nbsp;: un flot du plan est devenu une suite de nombres. La pente de $P$ au point fixe, le **multiplicateur** du cycle, mesure la vitesse à laquelle un écart se résorbe à chaque tour. Plus $\mu$ est grand, plus il est proche de zéro&nbsp;: le cycle est très vite rejoint.
 
 ## Quand un paramètre bouge&nbsp;: les bifurcations
 
-Faisons varier un paramètre. Le portrait de phase se déforme, et à certaines valeurs il change de nature&nbsp;: des équilibres naissent, disparaissent ou échangent leur stabilité. Ce sont des **bifurcations**. En dimension $1$, la loi du mouvement $\dot x = f(x, r)$ se dessine sur une droite&nbsp;; la figure la montre à gauche (la courbe est $\dot x$ en fonction de $x$, avec $x$ en ordonnée), et à droite le **diagramme de bifurcation**, où chaque équilibre est tracé en fonction de $r$.
+Faisons varier un paramètre du système. Le portrait de phase se déforme, et à certaines valeurs il change de nature&nbsp;: des équilibres naissent, disparaissent ou échangent leur stabilité. Ce sont des **bifurcations**. Le cas le plus simple est celui de la dimension $1$, $\dot x = f(x, r)$, où l'espace des phases est une droite et $r$ le paramètre. Le signe de $f$ suffit à tout lire&nbsp;: là où $f > 0$, $x$ augmente&nbsp;; là où $f < 0$, il diminue. Les équilibres sont les zéros de $f$. Un équilibre $x^\*$ est stable quand $f$ passe du positif au négatif en le traversant, car des deux côtés le mouvement ramène vers lui&nbsp;; il est instable dans le cas contraire. Le critère est le signe de $\partial\_x f(x^\*, r)$, qui est la matrice jacobienne $1\times 1$, donc la valeur propre, du linéarisé. La figure montre à gauche la courbe de $\dot x$ en fonction de $x$ (avec $x$ en ordonnée) et à droite le **diagramme de bifurcation**, où chaque équilibre est tracé en fonction de $r$, en bleu s'il est stable, en magenta s'il est instable.
 
 <div class="dyn-fig">
 <div class="fig-titre">Quatre bifurcations en dimension 1</div>
@@ -143,10 +163,10 @@ Faisons varier un paramètre. Le portrait de phase se déforme, et à certaines 
 </div>
 
 <ul>
-<li><b>Nœud-col</b>&nbsp;: deux équilibres, l'un stable et l'autre instable, naissent ensemble (ou se rencontrent et s'annihilent). Quand ils disparaissent, le système n'a plus d'équilibre et s'échappe.</li>
-<li><b>Transcritique</b>&nbsp;: deux équilibres se croisent et échangent leur stabilité.</li>
-<li><b>Fourche supercritique</b>&nbsp;: un équilibre stable perd sa stabilité et laisse place à deux équilibres stables symétriques. C'est la brisure de symétrie.</li>
-<li><b>Fourche sous-critique</b>&nbsp;: l'équilibre central devient instable en absorbant deux équilibres instables, et l'état saute vers une branche éloignée. Les valeurs de $r$ où il saute à l'aller et au retour sont différentes&nbsp;: c'est l'hystérésis.</li>
+<li><b>Nœud-col</b> ($\dot x = r - x^2$)&nbsp;: pour $r < 0$, il n'y a pas d'équilibre&nbsp;; en $r = 0$, deux équilibres naissent ensemble, puis s'écartent en $\pm\sqrt r$, l'un stable et l'autre instable. Parcourue dans l'autre sens, la bifurcation les fait se rencontrer et s'annihiler&nbsp;: le système n'a plus d'équilibre et s'échappe.</li>
+<li><b>Transcritique</b> ($\dot x = rx - x^2$)&nbsp;: les deux équilibres $0$ et $r$ se croisent en $r = 0$ et échangent leur stabilité.</li>
+<li><b>Fourche supercritique</b> ($\dot x = rx - x^3$)&nbsp;: l'équation ne change pas quand on remplace $x$ par $-x$. Pour $r < 0$, le seul équilibre, $0$, est stable. Pour $r > 0$, il devient instable et deux équilibres stables $\pm\sqrt r$ apparaissent. Le système doit choisir l'un d'eux alors que l'équation ne privilégie aucun côté&nbsp;: c'est une <b>brisure de symétrie</b>.</li>
+<li><b>Fourche sous-critique</b> ($\dot x = rx + x^3 - x^5$)&nbsp;: l'équilibre central devient instable en absorbant deux équilibres instables, et l'état saute vers une branche éloignée. Les valeurs de $r$ où il saute à l'aller et au retour sont différentes&nbsp;: c'est l'hystérésis.</li>
 </ul>
 
 Dans tous les cas, l'équilibre $x^\*$ change de nature quand la valeur propre $\partial\_x f(x^\*, r)$ passe par zéro. En dimension $2$, une seconde manière de perdre la stabilité apparaît, quand deux valeurs propres complexes conjuguées traversent l'axe imaginaire&nbsp;: c'est la **bifurcation de Hopf**.
@@ -157,15 +177,15 @@ Dans tous les cas, l'équilibre $x^\*$ change de nature quand la valeur propre $
 <p class="dyn-cap">Faites passer <i>μ</i> de valeurs négatives à des valeurs positives. L'équilibre est d'abord un puits (foyer stable). Quand <i>μ</i> devient positif, il devient une source, et une orbite fermée stable de rayon √<i>μ</i> apparaît autour de lui.</p>
 </div>
 
-Sous forme polaire, $\dot r = \mu r - r^3$ et $\dot\theta = 1$&nbsp;: pour $\mu < 0$, $r$ décroît vers $0$&nbsp;; pour $\mu > 0$, l'origine est instable et $r$ tend vers $\sqrt\mu$. Un équilibre a laissé place à un mouvement périodique, que l'on étudie ensuite par sa section de Poincaré.
+Le système de la figure s'écrit $\dot x = \mu x - y - x(x^2 + y^2)$, $\dot y = x + \mu y - y(x^2 + y^2)$. Sa matrice jacobienne à l'origine, $\begin{pmatrix}\mu & -1\\\\ 1 & \mu\end{pmatrix}$, a pour valeurs propres $\mu \pm \mathrm i$, dont la partie réelle change de signe en $\mu = 0$. En coordonnées polaires, $\dot r = \mu r - r^3$ et $\dot\theta = 1$&nbsp;: pour $\mu < 0$, $r$ décroît vers $0$&nbsp;; pour $\mu > 0$, l'origine est instable et $r$ tend vers $\sqrt\mu$. Un équilibre a laissé place à un mouvement périodique, que l'on étudie ensuite par sa section de Poincaré. L'oscillateur de van der Pol passe par la même bifurcation en $\mu = 0$&nbsp;: sa matrice jacobienne à l'origine, $\begin{pmatrix}0 & 1\\\\ -1 & \mu\end{pmatrix}$, a pour trace $\mu$ et pour déterminant $1$.
 
 ## Du cycle au chaos&nbsp;: les doublements de période
 
-Continuons à faire varier le paramètre. Le plus simple pour le voir est de travailler directement sur une application, qui joue le rôle d'une application de premier retour&nbsp;: l'**application logistique**
+Un cycle peut à son tour perdre sa stabilité quand un paramètre varie&nbsp;: son multiplicateur $P'(x^\*)$ sort de l'intervalle $]-1, 1[$. S'il franchit $-1$, l'écart au point fixe change de signe à chaque tour en grandissant. La trajectoire passe alternativement d'un côté et de l'autre de l'ancien cycle et ne se referme plus qu'au bout de deux tours&nbsp;: la période a doublé. Pour voir ce qui suit, le plus simple est de travailler directement sur une application d'un intervalle dans lui-même, qui joue le rôle d'une application de premier retour&nbsp;: l'**application logistique**
 
-$$x\_{n+1} = r\\,x\_n(1 - x\_n),$$
+$$x\_{n+1} = f(x\_n) = r\\,x\_n(1 - x\_n).$$
 
-qui décrit, sous une forme très simplifiée, l'évolution d'une population. La figure montre à gauche son escalier et à droite l'ensemble des valeurs que prend $x\_n$ (une fois le régime établi) en fonction de $r$.
+Elle décrit, sous une forme très simplifiée, une population d'une génération à la suivante&nbsp;: $x\_n$ est la population rapportée au maximum que le milieu peut porter. Faible, elle est multipliée par $r$ à chaque génération&nbsp;; près du maximum, le facteur $1 - x\_n$ la freine. Pour $0 \le r \le 4$, $x\_n$ reste dans $[0, 1]$. La figure montre à gauche son escalier et à droite l'ensemble des valeurs que prend $x\_n$ (une fois le régime établi) en fonction de $r$.
 
 <div class="dyn-fig">
 <div class="fig-titre">L'application logistique et sa cascade</div>
@@ -173,19 +193,21 @@ qui décrit, sous une forme très simplifiée, l'évolution d'une population. La
 <p class="dyn-cap">À droite, chaque colonne est l'ensemble des valeurs visitées pour un <i>r</i> donné (le trait orange marque le <i>r</i> du curseur). À gauche, l'escalier correspondant. Appuyez sur «&nbsp;Faire croître r&nbsp;» pour parcourir la cascade.</p>
 </div>
 
-Pour $1 < r < 3$, l'état converge vers le point fixe $x^\* = 1 - 1/r$, où la pente de l'application vaut $2 - r$. En $r = 3$, cette pente atteint $-1$&nbsp;: le point fixe devient instable et un cycle de période $2$ apparaît&nbsp;: c'est une bifurcation par doublement de période (ou «&nbsp;flip&nbsp;»). Puis la période devient $4$, $8$, $16$&nbsp;: les doublements se succèdent de plus en plus vite et s'accumulent en $r\_\infty \approx 3{,}5699$. Au-delà règne le chaos, entrecoupé de fenêtres de stabilité, dont la plus large (de période $3$) commence en $r = 1 + \sqrt 8 \approx 3{,}828$. Le rapport des écarts entre deux doublements successifs converge vers la **constante de Feigenbaum** $\delta \approx 4{,}6692$. Elle ne dépend pas de la forme de l'application, seulement de la présence d'un maximum quadratique, et se retrouve dans des systèmes très différents.
+Pour $1 < r < 3$, la suite converge vers le point fixe $x^\* = 1 - 1/r$, solution de $f(x) = x$. La pente de l'application y vaut $f'(x^\*) = r(1 - 2x^\*) = 2 - r$, comprise entre $-1$ et $1$. En $r = 3$, cette pente atteint $-1$&nbsp;: le point fixe devient instable et un **cycle de période $2$** apparaît, formé de deux valeurs entre lesquelles la suite alterne (ce sont des points fixes de $f\circ f$ qui ne sont pas des points fixes de $f$). C'est une bifurcation par doublement de période (ou «&nbsp;flip&nbsp;»). Le même mécanisme se répète&nbsp;: le cycle de période $2$ devient instable à son tour au profit d'un cycle de période $4$, puis $8$, $16$, etc. Les valeurs de ces doublements, $r\_1 = 3$, $r\_2 = 1 + \sqrt 6 \approx 3{,}449$, $r\_3 \approx 3{,}544$, etc., se rapprochent de plus en plus vite et s'accumulent en $r\_\infty \approx 3{,}5699$. Le rapport $(r\_n - r\_{n-1})/(r\_{n+1} - r\_n)$ des écarts successifs converge vers la **constante de Feigenbaum** $\delta \approx 4{,}6692$. Elle ne dépend pas de la forme de l'application, seulement de la présence d'un maximum quadratique, et se retrouve dans des systèmes très différents, jusque dans des expériences de convection.
+
+Au-delà de $r\_\infty$, pour la plupart des valeurs de $r$, la suite ne se stabilise sur aucun cycle, et deux valeurs de départ très proches donnent rapidement des suites sans rapport&nbsp;: c'est le **chaos**, dont la section suivante dégage le mécanisme. Ce régime est entrecoupé de fenêtres où un cycle stable réapparaît, dont la plus large (de période $3$) commence en $r = 1 + \sqrt 8 \approx 3{,}828$.
 
 ## Étirer et replier&nbsp;: l'attracteur étrange
 
-Dans le plan, deux trajectoires ne peuvent pas se croiser (l'unicité l'interdit), ce qui limite fortement les comportements possibles. Le théorème de Poincaré-Bendixson le précise&nbsp;: une trajectoire bornée d'un écoulement du plan tend vers un équilibre, vers un cycle, ou vers une courbe fermée formée d'équilibres et des trajectoires qui les relient. Pour un écoulement continu, le chaos exige donc au moins trois dimensions (une application, elle, peut être chaotique dès la dimension $1$, comme l'application logistique). Il naît d'un mécanisme que l'on peut mimer avec de la pâte&nbsp;: **étirer**, pour que deux états voisins s'écartent rapidement, puis **replier**, pour que l'ensemble reste dans une région bornée.
+Dans le plan, deux trajectoires ne peuvent pas se croiser, ce qui limite fortement les comportements possibles. Le théorème de Poincaré-Bendixson le précise&nbsp;: une trajectoire bornée d'un flot du plan tend vers un équilibre, vers un cycle, ou vers une courbe fermée formée d'équilibres et des trajectoires qui les relient. Pour un flot, le chaos exige donc au moins trois dimensions (une application, elle, peut être chaotique dès la dimension $1$, comme l'application logistique). Il naît d'un mécanisme que l'on peut mimer avec de la pâte&nbsp;: **étirer**, pour que deux états voisins s'écartent rapidement, puis **replier**, pour que l'ensemble reste dans une région bornée.
 
 <div class="schema"><div class="sch-wrap" style="align-items:flex-start"><div class="sch-card" style="--w:200px"><p class="sch-h">1. un carré</p><div class="sch-fig" style="--w:200px"><svg viewBox="0 0 200 150" role="img" aria-label="Étape 1 du fer à cheval"><defs><marker id="rp0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><rect x="70" y="40" width="60" height="60" rx="4" fill="#DCE8F4" stroke="#0B4F7C" stroke-width="2"/><circle cx="92" cy="70" r="4.5" fill="#970E53" stroke="#fff" stroke-width="1.4"/><circle cx="108" cy="70" r="4.5" fill="#B8680A" stroke="#fff" stroke-width="1.4"/></svg><span class="sch-l" style="left:50.00%;top:13.33%;color:#64748B;font-size:.85em">deux états voisins</span></div></div><div class="sch-card" style="--w:200px"><p class="sch-h">2. on étire</p><div class="sch-fig" style="--w:200px"><svg viewBox="0 0 200 150" role="img" aria-label="Étape 2 du fer à cheval"><defs><marker id="rp1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><rect x="20" y="56" width="160" height="28" rx="4" fill="#DCE8F4" stroke="#0B4F7C" stroke-width="2"/><circle cx="58" cy="70" r="4.5" fill="#970E53" stroke="#fff" stroke-width="1.4"/><circle cx="142" cy="70" r="4.5" fill="#B8680A" stroke="#fff" stroke-width="1.4"/></svg><span class="sch-l" style="left:50.00%;top:13.33%;color:#64748B;font-size:.85em">ils s'écartent</span></div></div><div class="sch-card" style="--w:200px"><p class="sch-h">3. on replie</p><div class="sch-fig" style="--w:200px"><svg viewBox="0 0 200 150" role="img" aria-label="Étape 3 du fer à cheval"><defs><marker id="rp2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><path d="M22 52 H128 A24 24 0 0 1 128 100 H22" fill="none" stroke="#0B4F7C" stroke-width="24" stroke-linecap="butt"/><path d="M22 52 H128 A24 24 0 0 1 128 100 H22" fill="none" stroke="#DCE8F4" stroke-width="20" stroke-linecap="butt"/><circle cx="100" cy="52" r="4.5" fill="#970E53" stroke="#fff" stroke-width="1.4"/><circle cx="100" cy="100" r="4.5" fill="#B8680A" stroke="#fff" stroke-width="1.4"/></svg><span class="sch-l" style="left:50.00%;top:13.33%;color:#64748B;font-size:.85em">le ruban se replie</span></div></div><div class="sch-card" style="--w:200px"><p class="sch-h">4. on ramène</p><div class="sch-fig" style="--w:200px"><svg viewBox="0 0 200 150" role="img" aria-label="Étape 4 du fer à cheval"><defs><marker id="rp3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><rect x="60" y="40" width="80" height="70" rx="4" fill="#F4F8FC" stroke="#CBD5E1" stroke-width="1.4"/><path d="M68 60 H114 A12 12 0 0 1 114 84 H68" fill="none" stroke="#0B4F7C" stroke-width="16" stroke-linecap="butt"/><path d="M68 60 H114 A12 12 0 0 1 114 84 H68" fill="none" stroke="#DCE8F4" stroke-width="12" stroke-linecap="butt"/><circle cx="96" cy="60" r="4" fill="#970E53" stroke="#fff" stroke-width="1.2"/><circle cx="96" cy="84" r="4" fill="#B8680A" stroke="#fff" stroke-width="1.2"/></svg><span class="sch-l" style="left:50.00%;top:13.33%;color:#64748B;font-size:.85em">et on le remet dans le carré</span></div></div></div><p class="schema-cap">Étirer puis replier&nbsp;: deux états voisins sont écartés par l'étirement, et le repliement ramène l'ensemble dans la même région.</p></div>
 
-L'étirement est la sensibilité aux conditions initiales, le repliement est ce qui garde la trajectoire dans un domaine borné. L'attracteur de Lorenz en est l'exemple le plus célèbre&nbsp;:
+L'étirement est la sensibilité aux conditions initiales, le repliement est ce qui garde la trajectoire dans un domaine borné. L'attracteur de Lorenz en est l'exemple le plus célèbre. En 1963, le météorologue Edward Lorenz réduit la convection d'une couche de fluide chauffée par le dessous à trois variables&nbsp;: $x$ mesure la vitesse de rotation des rouleaux de convection, $y$ et $z$ des écarts de température&nbsp;:
 
 $$\begin{aligned}\dot x &= \sigma(y - x),\\\\ \dot y &= x(\rho - z) - y,\\\\ \dot z &= xy - \beta z,\end{aligned}$$
 
-avec les valeurs choisies par Lorenz, $\sigma = 10$, $\rho = 28$ et $\beta = 8/3$. Dans la figure suivante, deux trajectoires partent presque du même point, et le curseur règle leur écart initial.
+où $\sigma$ dépend du fluide, $\rho$ est proportionnel à l'écart de température imposé et $\beta$ dépend de la géométrie. Lorenz a choisi $\sigma = 10$, $\rho = 28$ et $\beta = 8/3$. Dans la figure suivante, deux trajectoires partent presque du même point, et le curseur règle leur écart initial.
 
 <div class="dyn-fig">
 <div class="fig-titre">Deux trajectoires de l'attracteur de Lorenz</div>
@@ -195,9 +217,9 @@ avec les valeurs choisies par Lorenz, $\sigma = 10$, $\rho = 28$ et $\beta = 8/3
 
 La distance entre les deux trajectoires croît comme $d\_0\\,\mathrm e^{\lambda t}$, avec $\lambda \approx 0{,}906$ l'**exposant de Lyapunov**, jusqu'à saturer à la taille de l'attracteur. Il en résulte un horizon de prévision $t \approx \frac{1}{\lambda}\ln\frac{\ell}{d\_0}$, où $\ell$ est la taille de l'attracteur. Améliorer de dix fois la précision de départ n'allonge la prévision que de $\frac{\ln 10}{\lambda}\approx 2{,}5$ unités de temps, quelle que soit la précision. Pourtant la trajectoire n'est pas n'importe quoi&nbsp;: elle reste dans une forme parfaitement organisée.
 
-Cette forme tient à la **dissipation**. La divergence du champ de Lorenz vaut $-(\sigma + 1 + \beta) \approx -13{,}7$, donc un volume de l'espace des phases est multiplié par $\mathrm e^{-13{,}7\\,t}$&nbsp;: les trajectoires se rassemblent sur un ensemble de volume nul, de dimension fractale d'environ $2{,}06$. À l'inverse, les systèmes hamiltoniens conservent les volumes (voir [le théorème de Liouville](../../meca/hamilton/#aires-et-volumes-le-théorème-de-liouville)) et n'ont pas d'attracteurs.
+Cette forme tient à la **dissipation**. Un petit volume $\mathcal V$ de l'espace des phases, transporté par le flot, varie selon $\dot{\mathcal V} = (\operatorname{div}F)\\,\mathcal V$. La divergence du champ de Lorenz, $\partial\_x\dot x + \partial\_y\dot y + \partial\_z\dot z = -(\sigma + 1 + \beta) \approx -13{,}7$, est constante, donc tout volume est multiplié par $\mathrm e^{-13{,}7\\,t}$&nbsp;: les trajectoires se rassemblent sur un ensemble de volume nul. C'est un feuilletage infini de nappes, un peu plus épais qu'une surface&nbsp;: sa dimension fractale vaut environ $2{,}06$. Un système dont le flot contracte les volumes est dit **dissipatif**. À l'inverse, les systèmes hamiltoniens conservent les volumes (voir [le théorème de Liouville](../../meca/hamilton/#aires-et-volumes-le-théorème-de-liouville)) et n'ont pas d'attracteurs.
 
-L'application de la dernière figure, qui relie les maxima successifs de $z$, a l'allure d'une tente&nbsp;: une montée puis une descente, comme l'application logistique, avec un sommet pointu. Sa pente est partout supérieure à $1$ en valeur absolue&nbsp;: chaque tour étire les écarts. Le chaos de Lorenz se laisse ainsi décrire, en bonne approximation, par une application unidimensionnelle qui étire et replie.
+L'application tracée en bas à droite de la figure, qui relie les maxima successifs de $z$, a l'allure d'une tente&nbsp;: une montée puis une descente, comme l'application logistique, avec un sommet pointu. Sa pente est partout supérieure à $1$ en valeur absolue&nbsp;: chaque tour étire les écarts. Et deux valeurs situées de part et d'autre du sommet ont des images voisines&nbsp;: l'application replie. Le chaos de Lorenz se laisse ainsi décrire, en bonne approximation, par une application d'une seule variable qui étire et replie.
 
 ## Les quatre sortes d'attracteurs
 
@@ -208,7 +230,7 @@ Le comportement à long terme d'un système dissipatif se range, pour l'essentie
 <ul>
 <li>le <b>point fixe</b>&nbsp;: le mouvement s'éteint (le pendule amorti)&nbsp;;</li>
 <li>le <b>cycle limite</b>&nbsp;: oscillation périodique, indépendante de l'état de départ (van der Pol)&nbsp;;</li>
-<li>le <b>tore</b>&nbsp;: oscillation à deux fréquences incommensurables, qui ne se referme jamais mais remplit un tore (cas des mouvements quasi périodiques)&nbsp;;</li>
+<li>le <b>tore</b>&nbsp;: oscillation à deux fréquences dont le rapport est irrationnel&nbsp;; la trajectoire ne se referme jamais mais remplit peu à peu la surface d'un tore (mouvement quasi périodique)&nbsp;;</li>
 <li>l'<b>attracteur étrange</b>&nbsp;: mouvement apériodique, sensible aux conditions initiales, sur un ensemble fractal (Lorenz).</li>
 </ul>
 
