@@ -103,7 +103,7 @@ Le groupe est **abélien** (ou commutatif) si $a \cdot b = b \cdot a$ pour tous 
 
 L'exemple le plus petit est $\mathrm{C}\_2 = \\{1, -1\\}$ avec la multiplication ordinaire. La permutation de deux objets (qui ne change rien ou qui les échange) forme un groupe de même structure, tout comme l'inversion spatiale $x \mapsto -x$ (l'identité et la parité). Un même groupe abstrait peut donc décrire des situations physiques très différentes.
 
-Dire que deux groupes ont la même structure, c'est dire qu'il existe entre eux un **isomorphisme**&nbsp;: une bijection $f$ qui respecte la loi, $f(a \cdot b) = f(a) \cdot f(b)$. On écrit alors $G \simeq G'$. Pour les permutations de deux objets, $f(1)$ est «&nbsp;ne rien faire&nbsp;» et $f(-1)$ est «&nbsp;échanger&nbsp;»&nbsp;: échanger deux fois revient à ne rien faire, comme $(-1)^2 = 1$. Une application qui respecte la loi sans être bijective est un **homomorphisme**.
+Dire que deux groupes ont la même structure, c'est dire qu'il existe entre eux un **isomorphisme**&nbsp;: une bijection $f$ qui respecte la loi, $f(a \cdot b) = f(a) \cdot f(b)$. On écrit alors $G \simeq G^{\prime}$. Pour les permutations de deux objets, $f(1)$ est «&nbsp;ne rien faire&nbsp;» et $f(-1)$ est «&nbsp;échanger&nbsp;»&nbsp;: échanger deux fois revient à ne rien faire, comme $(-1)^2 = 1$. Une application qui respecte la loi sans être bijective est un **homomorphisme**.
 
 **Les opérations de symétrie d'un système forment toujours un groupe.** L'enchaînement de deux symétries est une symétrie, l'inaction est l'élément neutre, chaque symétrie s'annule par la transformation inverse, et l'associativité est celle de l'enchaînement d'opérations. Les groupes sont donc le langage des symétries.
 
@@ -197,7 +197,7 @@ Tout groupe $G$ d'ordre $n$ est isomorphe à un sous-groupe de $\mathfrak{S}\_n$
 
 </div>
 
-L'idée est qu'un élément $a$ agit sur le groupe lui-même par $g \mapsto a g$. Comme $a g = a g'$ entraîne $g = g'$, cette action échange les éléments de $G$, c'est-à-dire qu'elle les permute, et la composition des $a$ devient la composition des permutations. Les permutations sont donc le modèle de tout groupe fini.
+L'idée est qu'un élément $a$ agit sur le groupe lui-même par $g \mapsto a g$. Comme $a g = a g^{\prime}$ entraîne $g = g^{\prime}$, cette action échange les éléments de $G$, c'est-à-dire qu'elle les permute, et la composition des $a$ devient la composition des permutations. Les permutations sont donc le modèle de tout groupe fini.
 
 <p>Pour $\mathrm{C}_3 = \{e, a, a^2\}$, multiplier par $a$ envoie $e$ sur $a$, $a$ sur $a^2$ et $a^2$ sur $e$&nbsp;: c'est la permutation circulaire des trois éléments, un $3$-cycle de $\mathfrak{S}_3$.</p>
 
@@ -227,7 +227,7 @@ L'ordre d'un sous-groupe $H$ d'un groupe fini $G$ divise l'ordre de $G$.
 <div class="bloc bloc-preuve">
 <div class="bloc-titre">Démonstration</div>
 
-Pour $p \in G$, la **classe à gauche** $pH = \\{ph \mid h \in H\\}$ a autant d'éléments que $H$ (multiplier par $p$ est injectif). Deux classes à gauche $pH$ et $qH$ sont soit égales, soit disjointes&nbsp;: si $ph = qh'$, alors $q^{-1}p = h' h^{-1} \in H$ et donc $pH = qH$. Les classes à gauche partitionnent $G$ en paquets de $|H|$ éléments, d'où $|G| = |H| \times (\text{nombre de classes})$. $\square$
+Pour $p \in G$, la **classe à gauche** $pH = \\{ph \mid h \in H\\}$ a autant d'éléments que $H$ (multiplier par $p$ est injectif). Deux classes à gauche $pH$ et $qH$ sont soit égales, soit disjointes&nbsp;: si $ph = qh^{\prime}$, alors $q^{-1}p = h^{\prime} h^{-1} \in H$ et donc $pH = qH$. Les classes à gauche partitionnent $G$ en paquets de $|H|$ éléments, d'où $|G| = |H| \times (\text{nombre de classes})$. $\square$
 
 </div>
 
@@ -253,10 +253,10 @@ Peut-on multiplier les paquets entre eux&nbsp;? La règle naturelle est $(pH)(qH
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">La trace ne dépend pas de la base</div>
-<p>Si $M$ et $R'$ sont les matrices d'un même opérateur dans deux bases, alors il existe une matrice inversible $P$ (la matrice de passage) telle que $M = P^{-1} R' P$, et $\operatorname{tr} M = \operatorname{tr} R'$.</p>
+<p>Si $M$ et $R^{\prime}$ sont les matrices d'un même opérateur dans deux bases, alors il existe une matrice inversible $P$ (la matrice de passage) telle que $M = P^{-1} R^{\prime} P$, et $\operatorname{tr} M = \operatorname{tr} R^{\prime}$.</p>
 </div>
 
-<p>En effet, $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ pour deux matrices carrées (les deux sommes valent $\sum_{i,j} A_{ij} B_{ji}$), donc $\operatorname{tr}\big(P^{-1}(R'P)\big) = \operatorname{tr}\big((R'P)P^{-1}\big) = \operatorname{tr} R'$. Les deux calculs de la trace donnent donc le même nombre, et $2\cos\theta$ est un entier.</p>
+<p>En effet, $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ pour deux matrices carrées (les deux sommes valent $\sum_{i,j} A_{ij} B_{ji}$), donc $\operatorname{tr}\big(P^{-1}(R^{\prime}P)\big) = \operatorname{tr}\big((R^{\prime}P)P^{-1}\big) = \operatorname{tr} R^{\prime}$. Les deux calculs de la trace donnent donc le même nombre, et $2\cos\theta$ est un entier.</p>
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Restriction cristallographique</div>
@@ -322,7 +322,7 @@ Toute représentation unitaire d'un groupe fini est somme directe de représenta
 
 </div>
 
-La preuve tient en une ligne&nbsp;: si $V\_1$ est stable, son orthogonal $V\_2$ l'est aussi, car pour $x \in V\_1$ et $y \in V\_2$, $\langle x, U(g) y\rangle = \langle U(g^{-1}) x, y\rangle = 0$ puisque $U(g^{-1})x \in V\_1$ (on a utilisé $U(g)^\dagger = U(g)^{-1} = U(g^{-1})$, qui traduit l'unitarité). On recommence avec $V\_1$ et $V\_2$ jusqu'à n'avoir que des irréductibles. L'unitarité n'est pas une restriction pour un groupe fini&nbsp;: la moyenne $\langle x, y\rangle' = \frac{1}{|G|}\sum\_g \langle U(g)x, U(g)y\rangle$ d'un produit scalaire quelconque en donne un que toutes les $U(g)$ conservent.
+La preuve tient en une ligne&nbsp;: si $V\_1$ est stable, son orthogonal $V\_2$ l'est aussi, car pour $x \in V\_1$ et $y \in V\_2$, $\langle x, U(g) y\rangle = \langle U(g^{-1}) x, y\rangle = 0$ puisque $U(g^{-1})x \in V\_1$ (on a utilisé $U(g)^\dagger = U(g)^{-1} = U(g^{-1})$, qui traduit l'unitarité). On recommence avec $V\_1$ et $V\_2$ jusqu'à n'avoir que des irréductibles. L'unitarité n'est pas une restriction pour un groupe fini&nbsp;: la moyenne $\langle x, y\rangle^{\prime} = \frac{1}{|G|}\sum\_g \langle U(g)x, U(g)y\rangle$ d'un produit scalaire quelconque en donne un que toutes les $U(g)$ conservent.
 
 <p>Concrètement, la décomposition revient à choisir une base où toutes les matrices $D(g)$ ont en même temps la même forme par blocs. Pour les orbitales de la molécule d'ammoniac, on passe d'une matrice pleine de taille $4$ à des blocs de tailles $1$, $1$ et $2$.</p>
 
@@ -794,20 +794,20 @@ Les deux spins $\frac{1}{2}$ d'un électron et d'un proton dans l'atome d'hydrog
 
 ### Opérateurs tensoriels et théorème de Wigner-Eckart
 
-Les opérateurs, comme les états, se classent selon les représentations. Un ensemble d'opérateurs $T^k\_q$ ($q = -k, \dots, k$) est un **opérateur tensoriel irréductible d'ordre $k$** s'il se transforme sous rotation comme les états $|k, q\rangle$. Un scalaire est d'ordre $0$, un vecteur (la position, l'impulsion, le moment dipolaire) d'ordre $1$, un tenseur symétrique de trace nulle (le moment quadrupolaire) d'ordre $2$. L'état $T^k\_q|j, m\rangle$ se transforme alors comme le produit $|k, q\rangle \otimes |j, m\rangle$&nbsp;: il ne contient que des moments $j'$ permis par la règle de Clebsch-Gordan, et des projections $m' = m + q$. Les éléments de matrice de $T^k\_q$ sont ainsi presque entièrement fixés par la géométrie.
+Les opérateurs, comme les états, se classent selon les représentations. Un ensemble d'opérateurs $T^k\_q$ ($q = -k, \dots, k$) est un **opérateur tensoriel irréductible d'ordre $k$** s'il se transforme sous rotation comme les états $|k, q\rangle$. Un scalaire est d'ordre $0$, un vecteur (la position, l'impulsion, le moment dipolaire) d'ordre $1$, un tenseur symétrique de trace nulle (le moment quadrupolaire) d'ordre $2$. L'état $T^k\_q|j, m\rangle$ se transforme alors comme le produit $|k, q\rangle \otimes |j, m\rangle$&nbsp;: il ne contient que des moments $j^{\prime}$ permis par la règle de Clebsch-Gordan, et des projections $m^{\prime} = m + q$. Les éléments de matrice de $T^k\_q$ sont ainsi presque entièrement fixés par la géométrie.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Théorème de Wigner-Eckart</div>
 
-Il existe un nombre $\langle j' \\| T^k \\| j \rangle$, indépendant de $m$, $q$ et $m'$ (l'**élément de matrice réduit**), tel que
+Il existe un nombre $\langle j^{\prime} \\| T^k \\| j \rangle$, indépendant de $m$, $q$ et $m^{\prime}$ (l'**élément de matrice réduit**), tel que
 
-<p style="text-align:center">$\langle j', m' \mid T^k_q \mid j, m \rangle = \langle j, m; k, q \mid j', m' \rangle\ \langle j' \| T^k \| j \rangle$</p>
+<p style="text-align:center">$\langle j^{\prime}, m^{\prime} \mid T^k_q \mid j, m \rangle = \langle j, m; k, q \mid j^{\prime}, m^{\prime} \rangle\ \langle j^{\prime} \| T^k \| j \rangle$</p>
 
 (à un facteur de normalisation près selon les conventions).
 
 </div>
 
-Le coefficient de Clebsch-Gordan contient toute la dépendance angulaire et ne dépend que de la géométrie, le nombre réduit contient la physique du système. Les conséquences sont de deux sortes. Les **règles de sélection** tout d'abord&nbsp;: l'élément de matrice est nul sauf si $m' = m + q$ et $|j - k| \leq j' \leq j + k$. Pour une transition dipolaire électrique, $k = 1$, donc $j' = j$ ou $j \pm 1$ (le cas $j = 0 \to j' = 0$ étant en outre exclu). Les **rapports d'intensité** ensuite&nbsp;: les transitions entre les sous-niveaux Zeeman $m \to m'$ d'une raie ont des intensités proportionnelles au carré des coefficients de Clebsch-Gordan, qu'il suffit de lire dans une table, ou dans la figure d'addition des moments cinétiques. Un seul nombre, l'élément de matrice réduit, fixe tout le spectre d'une raie.
+Le coefficient de Clebsch-Gordan contient toute la dépendance angulaire et ne dépend que de la géométrie, le nombre réduit contient la physique du système. Les conséquences sont de deux sortes. Les **règles de sélection** tout d'abord&nbsp;: l'élément de matrice est nul sauf si $m^{\prime} = m + q$ et $|j - k| \leq j^{\prime} \leq j + k$. Pour une transition dipolaire électrique, $k = 1$, donc $j^{\prime} = j$ ou $j \pm 1$ (le cas $j = 0 \to j^{\prime} = 0$ étant en outre exclu). Les **rapports d'intensité** ensuite&nbsp;: les transitions entre les sous-niveaux Zeeman $m \to m^{\prime}$ d'une raie ont des intensités proportionnelles au carré des coefficients de Clebsch-Gordan, qu'il suffit de lire dans une table, ou dans la figure d'addition des moments cinétiques. Un seul nombre, l'élément de matrice réduit, fixe tout le spectre d'une raie.
 
 ### La physique, c'est les symétries
 
