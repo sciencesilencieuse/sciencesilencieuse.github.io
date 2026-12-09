@@ -161,6 +161,26 @@ chapter = true
 </div>
 </div>
 
+<div class="math-card c-bleu">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M2 13h8M2 35h8M2 19c3 0 5-0.4 6-0.8M2 29c3 0 5 0.4 6 0.8" style="fill:none;stroke:#C9CFD7;stroke-width:1.6;stroke-linecap:round"/><circle cx="13" cy="24" r="6" style="fill:#4B5563"/><path d="M22.5 18.5a4.2 4.2 0 1 1 1.4 3.2M35 30a4.6 4.6 0 1 0-1.5-3.4M41.5 18a4.8 4.8 0 1 1 1.6 3.6" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round"/><path d="M20 24c4 2.5 7 5 11 5.5s7-4 11-6" style="fill:none;stroke:var(--acc2);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:2 2.5"/></svg></span>
+<h3><a href="./fluides/">Mécanique des fluides</a></h3>
+</div>
+<div class="carte-texte">Reynolds, Froude, Mach, Weber, Bond, Péclet, Rayleigh&nbsp;: ce que comparent les nombres sans dimension, et les régimes qu'ils séparent, en simulations.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./fluides/adimensionnes/" class="math-btn">Nombres sans dimension</a>
+  <a href="./fluides/adimensionnes/#reynolds-inertie-contre-viscosité" class="math-btn">Reynolds</a>
+  <a href="./fluides/adimensionnes/#froude-inertie-contre-pesanteur" class="math-btn">Froude</a>
+  <a href="./fluides/adimensionnes/#mach-inertie-contre-compressibilité" class="math-btn">Mach</a>
+  <a href="./fluides/adimensionnes/#weber-inertie-contre-tension-superficielle" class="math-btn">Weber</a>
+  <a href="./fluides/adimensionnes/#bond-pesanteur-contre-tension-superficielle" class="math-btn">Bond</a>
+  <a href="./fluides/adimensionnes/#péclet-transport-contre-diffusion" class="math-btn">Péclet</a>
+  <a href="./fluides/adimensionnes/#rayleigh-poussée-darchimède-contre-dissipation" class="math-btn">Rayleigh</a>
+</div>
+</div>
+</div>
+
 <div class="math-card c-canard">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><ellipse cx="24" cy="44" rx="10" ry="2" style="fill:#E3E7EC"/><path d="M24 42L10 21a14 6.5 0 0 1 28 0z" style="fill:var(--acc2)"/><path d="M11.5 23.5c4 3.5 21 3.5 25 0l-2.4 3.6c-4 2.6-16 2.6-20.2 0z" style="fill:var(--acc)"/><rect x="22.5" y="3" width="3" height="13" rx="1.5" style="fill:#4B5563"/></svg></span>
