@@ -16,7 +16,7 @@ Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la dév
 
 <div class="math-grid">
 
-<div class="math-card c-bleu">
+<div class="math-card c-magenta">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><circle cx="11" cy="24" r="5" style="fill:var(--acc)"/><path d="M19.0 15.1A12 12 0 0 1 19.0 32.9" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M24.4 9.1A20 20 0 0 1 24.4 38.9" style="fill:none;stroke:#9AA3AE;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M29.7 3.2A28 28 0 0 1 29.7 44.8" style="fill:none;stroke:#C9CFD7;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
 <h3><a href="./rayonnement/">Rayonnement</a></h3>
@@ -24,7 +24,7 @@ Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la dév
 <div class="carte-texte">Pourquoi une charge qui accélère rayonne, du champ de Coulomb déformé à la formule de Larmor et au bleu du ciel. Une vidéo, trois animations et le fil du raisonnement.</div>
 </div>
 
-<div class="math-card c-vert">
+<div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" style="fill:none;stroke:#9AA3AE;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24" cy="24" r="21" style="fill:none;stroke:#C9CFD7;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24" cy="24" r="7" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M21.5 21.5L26.5 26.5M26.5 21.5L21.5 26.5" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
 <h3><a href="./champmagnetique/">Champ magnétique</a></h3>
@@ -32,7 +32,7 @@ Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la dév
 <div class="carte-texte">D'où vient la force magnétique d'un fil sur une charge&nbsp;? De la contraction des longueurs, vue depuis le référentiel de la charge. Une vidéo et le fil du raisonnement.</div>
 </div>
 
-<div class="math-card c-ambre">
+<div class="math-card c-vert">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><rect x="6" y="20" width="36" height="8" rx="2" style="fill:#C9CFD7;stroke:#9AA3AE;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M14 4L14 15M14 15L11 11.5M14 15L17 11.5M24 4L24 15M24 15L21 11.5M24 15L27 11.5M34 4L34 15M34 15L31 11.5M34 15L37 11.5M14 44L14 33M14 33L11 36.5M14 33L17 36.5M24 44L24 33M24 33L21 36.5M24 33L27 36.5M34 44L34 33M34 33L31 36.5M34 33L37 36.5" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
 <h3><a href="./poynting/">Vecteur de Poynting</a></h3>
@@ -40,7 +40,7 @@ Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la dév
 <div class="carte-texte">Où passe l'énergie dans un circuit&nbsp;? Dans un fil résistif, dans un câble coaxial, et le long de deux fils parcourus par un courant.</div>
 </div>
 
-<div class="math-card c-vert">
+<div class="math-card c-ambre">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M17 33C17 28 12 26 12 19A12 12 0 0 1 36 19C36 26 31 28 31 33Z" style="fill:none;stroke:#9AA3AE;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M18 38H30M20 43H28" style="fill:none;stroke:#9AA3AE;stroke-width:2.4;stroke-linecap:round"/><path d="M19 25L22 17L26 22L29 15" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
 <h3><a href="./ampoule/">Quand l'ampoule s'allume-t-elle&nbsp;?</a></h3>
@@ -64,7 +64,7 @@ Et des questions où l'intuition courante est mise à l'épreuve&nbsp;:  la dév
 <div class="carte-texte">Retour sur un classique des salles de classe&nbsp;: la déviation d'un filet d'eau par une règle ou un ballon frottés. L'expérience est souvent annoncée comme démontrant le caractère polaire de l'eau, alors que la polarité des molécules n'y est pas pour grand-chose.</div>
 </div>
 
-<div class="math-card c-orange">
+<div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M38 19.5V9H11V39H38V28.5" style="fill:none;stroke:#C9CFD7;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-linecap:butt"/><path d="M4.5 15 H17.5" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M4.5 21 H17.5" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M4.5 27 H17.5" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M4.5 33 H17.5" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><rect x="34" y="21" width="9" height="6" rx="1.4" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
 <h3><a href="./faroux/">L'expérience de Faroux</a></h3>
