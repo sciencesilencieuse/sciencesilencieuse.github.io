@@ -865,6 +865,8 @@ La présence d'ions dans l'eau étant grandement favorisée par le caractère po
 
 La même erreur d'interprétation touche une autre expérience célèbre d'introduction à l'électrostatique&nbsp;: **l'attraction de petits bouts de papier par une règle frottée**&nbsp;! Là encore, ce n'est pas la polarisation diélectrique de la cellulose du papier qui permet de soulever les confettis contre la gravité, mais la légère conductivité électrique du papier (due à son humidité résiduelle au contact de la table) qui permet de les charger par influence avant qu'ils ne décollent.
 
+<br>
+
 > **Bruno Jech**, «&nbsp;Sur l'expérience de Desaguliers de la déviation d'un filet d'eau par une tige électrisée&nbsp;», *Le Bup*, vol. 106, n<sup>o</sup> 946, juillet-août-septembre 2012, p.&nbsp;737-760.[🌐](https://ampere-archives.fr/histoire-electricite/files/original/7a632593c24a1c1497117cc4b44a40e2.pdf)
-><br><br>
+><br>
 > **M. Ziaei-Moayyed, E. Goodman & P. Williams**, «&nbsp;Electrical Deflection of Polar Liquid Streams: A Misunderstood Demonstration&nbsp;», *Journal of Chemical Education*, vol. 77, n<sup>o</sup> 11, 2000, p.&nbsp;1520. [🌐](https://instructional-resources.physics.uiowa.edu/sites/instructional-resources.physics.uiowa.edu/files/field/demos/documents/Electrical%20Deflection%20of%20Polar%20Liquid%20Streams.pdf)
