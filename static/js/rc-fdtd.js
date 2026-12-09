@@ -189,6 +189,7 @@
       return { cx: xc, droite: x1 + 6, haut: yu, bas: yl };
     }
 
+    var Q0 = 40, Q1 = 210;
     function cartePlan(S, sx, sy, sw, sh, contenir) {
       var g = S.ctx, W = S.W, H = S.H;
       var sc = contenir ? Math.min(W / sw, H / sh) : Math.max(W / sw, H / sh);
@@ -201,14 +202,22 @@
       g.drawImage(off, a0, b0, a1 - a0, b1 - b0, T.X(a0), T.Y(b0), (a1 - a0) * sc, (b1 - b0) * sc);
       g.strokeStyle = COND; g.lineWidth = Math.max(1.6, sc * 0.5); g.lineJoin = 'round'; g.lineCap = 'round';
       M.paths.forEach(function (p) { g.beginPath(); p.forEach(function (q, j) { var x = T.X(q[0]), y = T.Y(q[1]); if (j) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); });
-      var espace = clamp(S.W / 18, 18, 30), st = M.stride, nx = Math.max(1, Math.round(espace / (st * sc))), ix, iy;
+      var espace = contenir ? clamp(S.W / 18, 18, 30) : clamp(S.W / 13, 20, 32), st = M.stride, nx = Math.max(1, Math.round(espace / (st * sc))), ix, iy;
       var i0 = Math.max(0, Math.floor(vx / st)), i1 = Math.min(M.ws, Math.ceil((vx + W / sc) / st)), j0 = Math.max(0, Math.floor(vy / st)), j1 = Math.min(M.hs, Math.ceil((vy + H / sc) / st));
+      // grille calée pour qu'une rangée de flèches passe entre les armatures du condensateur
+      var ry = Math.round((M.cap.yu + M.cap.yl) / 2 / st) - 1, rx = Math.floor(M.cap.xc / st);
+      j0 += ((ry - j0) % nx + nx) % nx; i0 += ((rx - i0) % nx + nx) % nx;
       for (iy = j0; iy < j1; iy += nx) for (ix = i0; ix < i1; ix += nx) {
-        var q = CM[iy * M.ws + ix]; if (q < 105) continue;
-        var an = CA[iy * M.ws + ix] / 255 * TAU - Math.PI, L = (0.3 + 0.7 * (q - 105) / 150) * espace * 0.95;
+        // échelle logarithmique fixe, commune à toutes les vues et à tous les instants :
+        // de Q0 (Π environ 10 000 fois plus faible qu'au plus fort de la charge) à Q1
+        var q = CM[iy * M.ws + ix]; if (q < Q0) continue;
+        var f = Math.min(1, (q - Q0) / (Q1 - Q0));
+        var an = CA[iy * M.ws + ix] / 255 * TAU - Math.PI, L = (0.22 + 0.78 * f) * espace * 0.95;
         var cx = T.X(ix * st + 0.5), cy = T.Y(iy * st + st - 0.5), dx = Math.cos(an) * L / 2, dy = -Math.sin(an) * L / 2;
-        fleche(g, cx - dx, cy - dy, cx + dx, cy + dy, 'rgba(255,255,255,.9)', 3.6, 7.5);
-        fleche(g, cx - dx, cy - dy, cx + dx, cy + dy, PK, 1.7, 7);
+        g.globalAlpha = 0.35 + 0.65 * f;
+        fleche(g, cx - dx, cy - dy, cx + dx, cy + dy, 'rgba(255,255,255,.9)', 3.2, 4 + 3.5 * f);
+        fleche(g, cx - dx, cy - dy, cx + dx, cy + dy, PK, 1.1 + 0.6 * f, 3.5 + 3.5 * f);
+        g.globalAlpha = 1;
       }
       return T;
     }
