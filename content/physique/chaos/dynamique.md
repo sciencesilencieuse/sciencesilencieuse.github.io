@@ -10,6 +10,7 @@ csscommun = ["maths.css", "dyn.css"]
 .bloc-prop > .bloc-titre::before { content: "Propriété ("; }
 .bloc-theo > .bloc-titre::before { content: "Théorème ("; }
 .bloc-titre::after { content: ")"; }
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 @media (max-width: 480px)
 {
     #body-inner .anchor { display: none; }
@@ -48,7 +49,11 @@ où $F$ est un **champ de vecteurs** sur $E$. Quand $F$ est de classe $\mathcal 
 
 ## Le champ de vecteurs, ou la loi du mouvement dessinée
 
-L'équation $\dot X = F(X)$ attache à chaque point de l'espace des phases un vecteur, la vitesse que prend l'état en ce point. Dessiner ces vecteurs, c'est dessiner la loi du mouvement. Une trajectoire est alors une courbe qui, en chacun de ses points, est tangente au vecteur qui s'y trouve&nbsp;: **résoudre l'équation, c'est suivre les flèches.** Le pendule en donne une image complète.
+L'équation $\dot X = F(X)$ attache à chaque point de l'espace des phases un vecteur, la vitesse que prend l'état en ce point. Dessiner ces vecteurs, c'est dessiner la loi du mouvement. Une trajectoire est alors une courbe qui, en chacun de ses points, est tangente au vecteur qui s'y trouve&nbsp;: **résoudre l'équation, c'est suivre les flèches.** Le pendule en donne une image complète. Son angle $\theta$ et sa vitesse angulaire $\omega$ vérifient, dans des unités où la pulsation des petites oscillations vaut $1$,
+
+$$\dot\theta = \omega,\qquad \dot\omega = -\sin\theta - \gamma\\,\omega,$$
+
+où $\gamma$ mesure le frottement.
 
 <div class="dyn-fig">
 <div class="fig-titre">Le pendule amorti</div>
@@ -84,11 +89,11 @@ Le système linéarisé s'écrit $\dot\xi = A\xi$, où $\xi = X - X^\*$ et où $
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Hartman-Grobman</div>
 
-Si aucune valeur propre de $A = \mathrm{D}F(X^\*)$ n'a une partie réelle nulle (l'équilibre est dit **hyperbolique**), le portrait de phase de $\dot X = F(X)$ au voisinage de $X^\*$ se déduit de celui du linéarisé $\dot\xi = A\xi$ par une déformation continue.
+Si aucune valeur propre de $A = \mathrm{D}F(X^\*)$ n'a une partie réelle nulle (l'équilibre est dit **hyperbolique**), le portrait de phase de $\dot X = F(X)$ au voisinage de $X^\*$ se déduit de celui du linéarisé $\dot\xi = A\xi$ par un homéomorphisme (une déformation continue et réversible) qui envoie trajectoires sur trajectoires.
 
 </div>
 
-Les cols, les puits, les sources et les foyers du pendule se lisent donc sur ses équilibres&nbsp;: en $\theta = 0$, $\tau = -\gamma < 0$ et $\Delta = 1$, c'est un puits (un foyer si $\gamma < 2$)&nbsp;; en $\theta = \pi$, $\Delta = -1 < 0$, c'est un col. Le cas des centres, où la partie réelle est nulle, est le seul où le linéarisé ne suffit pas.
+Pour le pendule, la matrice jacobienne en un équilibre $(\theta\_0, 0)$ est $\begin{pmatrix}0 & 1\\\\ -\cos\theta\_0 & -\gamma\end{pmatrix}$, de trace $\tau = -\gamma$ et de déterminant $\Delta = \cos\theta\_0$. En $\theta = 0$, $\Delta = 1$ et $\tau < 0$&nbsp;: c'est un puits, et plus précisément un foyer si $\gamma < 2$ (le pendule oscille en s'arrêtant). En $\theta = \pi$, $\Delta = -1 < 0$&nbsp;: c'est un col. Sans frottement, l'équilibre bas a une trace nulle&nbsp;: c'est le cas où le théorème ne s'applique pas, et c'est la conservation de l'énergie qui montre qu'il s'agit bien d'un centre.
 
 ## Séparatrices et bassins d'attraction
 
@@ -100,7 +105,7 @@ Un puits attire les états voisins. L'ensemble de tous les états qui finissent 
 <p class="dyn-cap">Chaque couleur est le bassin d'un puits. En pointillés bleus&nbsp;: les courbes stables des cols (trajectoires qui y arrivent)&nbsp;; en trait plein magenta&nbsp;: leurs courbes instables (trajectoires qui en partent). Diminuez le frottement&nbsp;: les bassins s'enroulent de plus en plus finement.</p>
 </div>
 
-Les frontières entre bassins sont les **séparatrices**. Ce sont les courbes stables des cols, c'est-à-dire les seules trajectoires qui arrivent au col sans le quitter. Un état situé sur l'une d'elles n'a pas de destin, il reste en équilibre instable. Un état situé de part et d'autre, aussi proche soit-il, finit dans deux puits différents. Quand le frottement est faible, les bassins forment des bandes très étroites qui s'enroulent l'une dans l'autre&nbsp;: prévoir dans quel puits le pendule s'arrêtera exige de connaître l'état de départ avec une grande précision. C'est un avant-goût de la sensibilité aux conditions initiales que le chaos poussera à l'extrême.
+Les frontières entre bassins sont les **séparatrices**. Ce sont les courbes stables des cols, c'est-à-dire les seules trajectoires qui arrivent au col sans le quitter. Un état situé sur l'une d'elles ne tombe dans aucun puits&nbsp;: il tend vers le col, où il finirait en équilibre instable. Un état situé de part et d'autre, aussi proche soit-il, finit dans deux puits différents. Quand le frottement est faible, les bassins forment des bandes très étroites qui s'enroulent l'une dans l'autre&nbsp;: prévoir dans quel puits le pendule s'arrêtera exige de connaître l'état de départ avec une grande précision. C'est un avant-goût de la sensibilité aux conditions initiales que le chaos poussera à l'extrême.
 
 ## Le cycle limite et la section de Poincaré
 
@@ -108,7 +113,7 @@ Certains systèmes ne s'arrêtent jamais&nbsp;: un battement de cœur, une horlo
 
 $$\ddot x - \mu(1 - x^2)\dot x + x = 0.$$
 
-Le terme de frottement $-\mu(1-x^2)\dot x$ est négatif quand $|x| < 1$ (le mouvement est amplifié) et positif quand $|x| > 1$ (le mouvement est freiné). L'oscillation grandit quand elle est petite et se calme quand elle est grande&nbsp;: toutes les trajectoires convergent vers la même courbe fermée, le **cycle limite**.
+Comparé à l'oscillateur amorti $\ddot x + \gamma\dot x + x = 0$, tout se passe comme si le coefficient de frottement valait $\gamma = -\mu(1-x^2)$, avec $\mu > 0$&nbsp;: il est négatif quand $|x| < 1$ (le mouvement est amplifié) et positif quand $|x| > 1$ (le mouvement est freiné). L'oscillation grandit quand elle est petite et se calme quand elle est grande&nbsp;: toutes les trajectoires convergent vers la même courbe fermée, le **cycle limite**.
 
 Pour étudier ce cycle sans suivre toute la courbe, on le regarde une fois par tour, au moment où la trajectoire traverse une demi-droite transversale, la **section de Poincaré**. Les points $x\_0, x\_1, x\_2, \dots$ de traversée successifs sont reliés par une fonction, l'**application de premier retour** $P$&nbsp;: $x\_{n+1} = P(x\_n)$.
 
@@ -149,14 +154,14 @@ Dans tous les cas, l'équilibre $x^\*$ change de nature quand la valeur propre $
 <div class="dyn-fig">
 <div class="fig-titre">Bifurcation de Hopf&nbsp;: naissance d'un cycle</div>
 <div class="dyn-portrait" data-sys="hopf"></div>
-<p class="dyn-cap">Faites passer <i>μ</i> de valeurs négatives à des valeurs positives. L'équilibre est d'abord un puits (foyer stable). À <i>μ</i> = 0, il devient une source, et une orbite fermée stable de rayon √<i>μ</i> apparaît autour de lui.</p>
+<p class="dyn-cap">Faites passer <i>μ</i> de valeurs négatives à des valeurs positives. L'équilibre est d'abord un puits (foyer stable). Quand <i>μ</i> devient positif, il devient une source, et une orbite fermée stable de rayon √<i>μ</i> apparaît autour de lui.</p>
 </div>
 
 Sous forme polaire, $\dot r = \mu r - r^3$ et $\dot\theta = 1$&nbsp;: pour $\mu < 0$, $r$ décroît vers $0$&nbsp;; pour $\mu > 0$, l'origine est instable et $r$ tend vers $\sqrt\mu$. Un équilibre a laissé place à un mouvement périodique, que l'on étudie ensuite par sa section de Poincaré.
 
 ## Du cycle au chaos&nbsp;: les doublements de période
 
-Continuons à faire varier le paramètre. Le plus simple pour le voir est de travailler directement sur une application, comme celle que l'on obtiendrait en prenant la section de Poincaré d'un système continu&nbsp;: l'**application logistique**
+Continuons à faire varier le paramètre. Le plus simple pour le voir est de travailler directement sur une application, qui joue le rôle d'une application de premier retour&nbsp;: l'**application logistique**
 
 $$x\_{n+1} = r\\,x\_n(1 - x\_n),$$
 
@@ -168,15 +173,19 @@ qui décrit, sous une forme très simplifiée, l'évolution d'une population. La
 <p class="dyn-cap">À droite, chaque colonne est l'ensemble des valeurs visitées pour un <i>r</i> donné (le trait orange marque le <i>r</i> du curseur). À gauche, l'escalier correspondant. Appuyez sur «&nbsp;Faire croître r&nbsp;» pour parcourir la cascade.</p>
 </div>
 
-Pour $r < 3$, l'état converge vers un point fixe. En $r = 3$, il devient instable et un cycle de période $2$ apparaît&nbsp;: c'est une bifurcation par doublement de période (ou «&nbsp;flip&nbsp;»). Puis la période devient $4$, $8$, $16$&nbsp;: les doublements se succèdent de plus en plus vite et s'accumulent en $r\_\infty \approx 3{,}5699$. Au-delà règne le chaos, entrecoupé de fenêtres de stabilité, dont la plus large (de période $3$) commence en $r = 1 + \sqrt 8 \approx 3{,}828$. Le rapport des écarts entre deux doublements successifs converge vers la **constante de Feigenbaum** $\delta \approx 4{,}6692$. Elle ne dépend pas de la forme de l'application, seulement de la présence d'un maximum quadratique, et se retrouve dans des systèmes très différents.
+Pour $1 < r < 3$, l'état converge vers le point fixe $x^\* = 1 - 1/r$, où la pente de l'application vaut $2 - r$. En $r = 3$, cette pente atteint $-1$&nbsp;: le point fixe devient instable et un cycle de période $2$ apparaît&nbsp;: c'est une bifurcation par doublement de période (ou «&nbsp;flip&nbsp;»). Puis la période devient $4$, $8$, $16$&nbsp;: les doublements se succèdent de plus en plus vite et s'accumulent en $r\_\infty \approx 3{,}5699$. Au-delà règne le chaos, entrecoupé de fenêtres de stabilité, dont la plus large (de période $3$) commence en $r = 1 + \sqrt 8 \approx 3{,}828$. Le rapport des écarts entre deux doublements successifs converge vers la **constante de Feigenbaum** $\delta \approx 4{,}6692$. Elle ne dépend pas de la forme de l'application, seulement de la présence d'un maximum quadratique, et se retrouve dans des systèmes très différents.
 
 ## Étirer et replier&nbsp;: l'attracteur étrange
 
-Dans le plan, une trajectoire ne peut pas se couper elle-même (l'unicité l'interdit), ce qui limite fortement les comportements possibles&nbsp;: c'est le théorème de Poincaré-Bendixson. Le chaos exige trois dimensions. Il naît d'un mécanisme que l'on peut mimer avec de la pâte&nbsp;: **étirer**, pour que deux états voisins s'écartent rapidement, puis **replier**, pour que l'ensemble reste dans une région bornée.
+Dans le plan, deux trajectoires ne peuvent pas se croiser (l'unicité l'interdit), ce qui limite fortement les comportements possibles. Le théorème de Poincaré-Bendixson le précise&nbsp;: une trajectoire bornée d'un écoulement du plan tend vers un équilibre, vers un cycle, ou vers une courbe fermée formée d'équilibres et des trajectoires qui les relient. Pour un écoulement continu, le chaos exige donc au moins trois dimensions (une application, elle, peut être chaotique dès la dimension $1$, comme l'application logistique). Il naît d'un mécanisme que l'on peut mimer avec de la pâte&nbsp;: **étirer**, pour que deux états voisins s'écartent rapidement, puis **replier**, pour que l'ensemble reste dans une région bornée.
 
 <div class="schema"><div class="sch-wrap" style="align-items:flex-start"><div class="sch-card" style="--w:200px"><p class="sch-h">1. un carré</p><div class="sch-fig" style="--w:200px"><svg viewBox="0 0 200 150" role="img" aria-label="Étape 1 du fer à cheval"><defs><marker id="rp0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><rect x="70" y="40" width="60" height="60" rx="4" fill="#DCE8F4" stroke="#0B4F7C" stroke-width="2"/><circle cx="92" cy="70" r="4.5" fill="#970E53" stroke="#fff" stroke-width="1.4"/><circle cx="108" cy="70" r="4.5" fill="#B8680A" stroke="#fff" stroke-width="1.4"/></svg><span class="sch-l" style="left:50.00%;top:13.33%;color:#64748B;font-size:.85em">deux états voisins</span></div></div><div class="sch-card" style="--w:200px"><p class="sch-h">2. on étire</p><div class="sch-fig" style="--w:200px"><svg viewBox="0 0 200 150" role="img" aria-label="Étape 2 du fer à cheval"><defs><marker id="rp1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><rect x="20" y="56" width="160" height="28" rx="4" fill="#DCE8F4" stroke="#0B4F7C" stroke-width="2"/><circle cx="58" cy="70" r="4.5" fill="#970E53" stroke="#fff" stroke-width="1.4"/><circle cx="142" cy="70" r="4.5" fill="#B8680A" stroke="#fff" stroke-width="1.4"/></svg><span class="sch-l" style="left:50.00%;top:13.33%;color:#64748B;font-size:.85em">ils s'écartent</span></div></div><div class="sch-card" style="--w:200px"><p class="sch-h">3. on replie</p><div class="sch-fig" style="--w:200px"><svg viewBox="0 0 200 150" role="img" aria-label="Étape 3 du fer à cheval"><defs><marker id="rp2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><path d="M22 52 H128 A24 24 0 0 1 128 100 H22" fill="none" stroke="#0B4F7C" stroke-width="24" stroke-linecap="butt"/><path d="M22 52 H128 A24 24 0 0 1 128 100 H22" fill="none" stroke="#DCE8F4" stroke-width="20" stroke-linecap="butt"/><circle cx="100" cy="52" r="4.5" fill="#970E53" stroke="#fff" stroke-width="1.4"/><circle cx="100" cy="100" r="4.5" fill="#B8680A" stroke="#fff" stroke-width="1.4"/></svg><span class="sch-l" style="left:50.00%;top:13.33%;color:#64748B;font-size:.85em">le ruban se replie</span></div></div><div class="sch-card" style="--w:200px"><p class="sch-h">4. on ramène</p><div class="sch-fig" style="--w:200px"><svg viewBox="0 0 200 150" role="img" aria-label="Étape 4 du fer à cheval"><defs><marker id="rp3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><rect x="60" y="40" width="80" height="70" rx="4" fill="#F4F8FC" stroke="#CBD5E1" stroke-width="1.4"/><path d="M68 60 H114 A12 12 0 0 1 114 84 H68" fill="none" stroke="#0B4F7C" stroke-width="16" stroke-linecap="butt"/><path d="M68 60 H114 A12 12 0 0 1 114 84 H68" fill="none" stroke="#DCE8F4" stroke-width="12" stroke-linecap="butt"/><circle cx="96" cy="60" r="4" fill="#970E53" stroke="#fff" stroke-width="1.2"/><circle cx="96" cy="84" r="4" fill="#B8680A" stroke="#fff" stroke-width="1.2"/></svg><span class="sch-l" style="left:50.00%;top:13.33%;color:#64748B;font-size:.85em">et on le remet dans le carré</span></div></div></div><p class="schema-cap">Étirer puis replier&nbsp;: deux états voisins sont écartés par l'étirement, et le repliement ramène l'ensemble dans la même région.</p></div>
 
-L'étirement est la sensibilité aux conditions initiales, le repliement est ce qui garde la trajectoire dans un domaine borné. L'attracteur de Lorenz en est l'exemple le plus célèbre, avec $\dot x = 10(y - x)$, $\dot y = x(28 - z) - y$, $\dot z = xy - \tfrac83 z$. Dans la figure suivante, deux trajectoires partent presque du même point, et le curseur règle leur écart initial.
+L'étirement est la sensibilité aux conditions initiales, le repliement est ce qui garde la trajectoire dans un domaine borné. L'attracteur de Lorenz en est l'exemple le plus célèbre&nbsp;:
+
+$$\begin{aligned}\dot x &= \sigma(y - x),\\\\ \dot y &= x(\rho - z) - y,\\\\ \dot z &= xy - \beta z,\end{aligned}$$
+
+avec les valeurs choisies par Lorenz, $\sigma = 10$, $\rho = 28$ et $\beta = 8/3$. Dans la figure suivante, deux trajectoires partent presque du même point, et le curseur règle leur écart initial.
 
 <div class="dyn-fig">
 <div class="fig-titre">Deux trajectoires de l'attracteur de Lorenz</div>
@@ -186,9 +195,9 @@ L'étirement est la sensibilité aux conditions initiales, le repliement est ce 
 
 La distance entre les deux trajectoires croît comme $d\_0\\,\mathrm e^{\lambda t}$, avec $\lambda \approx 0{,}906$ l'**exposant de Lyapunov**, jusqu'à saturer à la taille de l'attracteur. Il en résulte un horizon de prévision $t \approx \frac{1}{\lambda}\ln\frac{\ell}{d\_0}$, où $\ell$ est la taille de l'attracteur. Améliorer de dix fois la précision de départ n'allonge la prévision que de $\frac{\ln 10}{\lambda}\approx 2{,}5$ unités de temps, quelle que soit la précision. Pourtant la trajectoire n'est pas n'importe quoi&nbsp;: elle reste dans une forme parfaitement organisée.
 
-Cette forme tient à la **dissipation**. La divergence du champ de Lorenz vaut $-(\sigma + 1 + \beta) \approx -13{,}7$, donc un volume de l'espace des phases est divisé par $\mathrm e^{13{,}7\\,t}$&nbsp;: les trajectoires se rassemblent sur un ensemble de volume nul, de dimension fractale d'environ $2{,}06$. À l'inverse, les systèmes hamiltoniens conservent les volumes (voir [le théorème de Liouville](../../meca/hamilton/#aires-et-volumes-le-théorème-de-liouville)) et n'ont pas d'attracteurs.
+Cette forme tient à la **dissipation**. La divergence du champ de Lorenz vaut $-(\sigma + 1 + \beta) \approx -13{,}7$, donc un volume de l'espace des phases est multiplié par $\mathrm e^{-13{,}7\\,t}$&nbsp;: les trajectoires se rassemblent sur un ensemble de volume nul, de dimension fractale d'environ $2{,}06$. À l'inverse, les systèmes hamiltoniens conservent les volumes (voir [le théorème de Liouville](../../meca/hamilton/#aires-et-volumes-le-théorème-de-liouville)) et n'ont pas d'attracteurs.
 
-L'application de la dernière figure, qui relie les maxima successifs de $z$, a l'allure d'une tente&nbsp;: un maximum suivi d'une décroissance, comme l'application logistique, avec un sommet plus pointu. Le chaos de Lorenz se laisse ainsi décrire, en bonne approximation, par une application unidimensionnelle qui étire et replie.
+L'application de la dernière figure, qui relie les maxima successifs de $z$, a l'allure d'une tente&nbsp;: une montée puis une descente, comme l'application logistique, avec un sommet pointu. Sa pente est partout supérieure à $1$ en valeur absolue&nbsp;: chaque tour étire les écarts. Le chaos de Lorenz se laisse ainsi décrire, en bonne approximation, par une application unidimensionnelle qui étire et replie.
 
 ## Les quatre sortes d'attracteurs
 

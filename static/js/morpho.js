@@ -90,7 +90,7 @@
       // source
       g.fillStyle = '#B8680A'; g.fillRect(0, cy(1) - 3, 5, 6);
       var x1 = pos(TH[0]), x2 = pos(TH[1]);
-      info.innerHTML = 't = <b>' + dureeTxt(t) + '</b> &nbsp;·&nbsp; longueur de décroissance <i>λ</i> = √(<i>D</i>/<i>k</i>) = <b>' + nf(l, 0) + '</b> µm<br>' +
+      info.innerHTML = 't = <b>' + dureeTxt(t) + '</b> &nbsp;·&nbsp; longueur de décroissance <i>λ</i> = √(<i>Dτ</i>) = <b>' + nf(l, 0) + '</b> µm<br>' +
         'état stationnaire&nbsp;: <span style="color:#2B5FA8"><b>bleu</b></span> ' + nf(100 * x1 / L, 0) + ' % de l\'embryon, blanc ' + nf(100 * (x2 - x1) / L, 0) + ' %, <span style="color:#C8372D"><b>rouge</b></span> ' + nf(100 * (L - x2) / L, 0) + ' %';
     }
     self.pas = function () {
@@ -109,7 +109,7 @@
     var ctl = el('div', 'dyn-ctl'); host.appendChild(ctl);
     var grid = el('div', 'ctl-grid2'); ctl.appendChild(grid);
     D.slider(grid, 'diffusion <i>D</i> (µm²/s)', 1, 60, 1, Dd, function (v) { return nf(v, 0); }, function (v) { Dd = v; init(); });
-    D.slider(grid, 'durée de vie 1/<i>k</i> (min)', 5, 120, 5, tau, function (v) { return nf(v, 0); }, function (v) { tau = v; init(); });
+    D.slider(grid, 'durée de vie <i>τ</i> (min)', 5, 120, 5, tau, function (v) { return nf(v, 0); }, function (v) { tau = v; init(); });
     D.slider(grid, 'taille de l\'embryon <i>L</i> (µm)', 200, 800, 50, L, function (v) { return nf(v, 0); }, function (v) { L = v; init(); });
     var btns = el('p', 'dyn-btns'); ctl.appendChild(btns);
     D.bouton(btns, '↺ Rallumer la source', init);

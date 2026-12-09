@@ -20,6 +20,7 @@ csscommun = ["maths.css", "dyn.css"]
     min-width: 22rem;
     margin: 0 auto;
 }
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 @media (max-width: 480px)
 {
     #body-inner .anchor { display: none; }
@@ -90,7 +91,7 @@ La diffusion convient donc à des tissus minuscules et pas à des organismes ent
 
 ## Une source et une destruction&nbsp;: le gradient
 
-Si une source produit des molécules en un point et que rien ne les détruit, la diffusion finit par tout égaliser&nbsp;: le profil devient plat. Pour qu'un gradient subsiste, il faut que les molécules disparaissent. On suppose qu'elles sont dégradées (détruites ou capturées) avec une probabilité $k$ par seconde, ce qui leur donne une durée de vie moyenne $1/k$. Le profil résulte alors d'un équilibre&nbsp;: la diffusion étale, la dégradation efface.
+Si une source produit des molécules en un point et que rien ne les détruit, la diffusion finit par tout égaliser&nbsp;: le profil devient plat. Pour qu'un gradient subsiste, il faut que les molécules disparaissent. On suppose qu'elles sont dégradées (détruites ou capturées) au hasard, avec une probabilité $\mathrm dt/\tau$ pendant chaque petite durée $\mathrm dt$&nbsp;: $\tau$ est leur **durée de vie** moyenne. Le profil résulte alors d'un équilibre&nbsp;: la diffusion étale, la dégradation efface.
 
 <div class="dyn-fig">
 <div class="fig-titre">Un gradient de morphogène et le drapeau français</div>
@@ -103,21 +104,21 @@ Si une source produit des molécules en un point et que rien ne les détruit, la
 
 Avec une source qui impose $c = c\_0$ en $x = 0$, la concentration vérifie
 
-$$\frac{\partial c}{\partial t} = D\\,\frac{\partial^2 c}{\partial x^2} - k\\,c.$$
+$$\frac{\partial c}{\partial t} = D\\,\frac{\partial^2 c}{\partial x^2} - \frac{c}{\tau}.$$
 
-Quand $t$ est grand, le profil ne change plus. L'équation $D\\,c'' = k\\,c$ donne alors une exponentielle décroissante,
+Quand $t$ est grand, le profil ne change plus. Dans un tissu long devant $\lambda$, l'équation $D\\,c'' = c/\tau$ donne alors une exponentielle décroissante,
 
-$$c(x) = c\_0\\,\mathrm e^{-x/\lambda},\qquad \lambda = \sqrt{\frac Dk}.$$
+$$c(x) = c\_0\\,\mathrm e^{-x/\lambda},\qquad \lambda = \sqrt{D\tau}.$$
 
 </div>
 
-La **longueur de décroissance** $\lambda$ a une lecture simple&nbsp;: c'est, à un facteur près, la distance que parcourt une molécule par diffusion pendant sa durée de vie, puisque $\lambda = \sqrt{D \times (1/k)}$. Une substance qui diffuse bien et qui vit longtemps porte loin&nbsp;; une substance qui diffuse mal ou qui est détruite vite ne porte pas.
+La **longueur de décroissance** $\lambda$ a une lecture simple&nbsp;: c'est, à un facteur près, la distance que parcourt une molécule par diffusion pendant sa durée de vie, puisque $\lambda = \sqrt{D\tau}$ et que la largeur d'une gaussienne au bout du temps $\tau$ est $\sqrt{2D\tau}$. Dans la figure, le tissu a une longueur finie et son extrémité droite ne laisse rien sortir&nbsp;: le profil d'équilibre est alors $c\_0\cosh\big((L - x)/\lambda\big)/\cosh(L/\lambda)$, qui se confond avec l'exponentielle tant que $L$ est grand devant $\lambda$. Une substance qui diffuse bien et qui vit longtemps porte loin&nbsp;; une substance qui diffuse mal ou qui est détruite vite ne porte pas.
 
 Reste la lecture par les cellules. Chacune compare la concentration locale à des **seuils** et réagit en conséquence. Avec deux seuils, un embryon se divise en trois zones, comme les trois bandes d'un drapeau. C'est le **modèle du drapeau français** de Wolpert&nbsp;: la zone bleue est celle où la concentration dépasse le premier seuil, la zone blanche celle où elle est comprise entre les deux, la zone rouge celle où elle est inférieure au second.
 
-Le modèle décrit des embryons réels. Chez la drosophile, la protéine Bicoid est produite à l'avant de l'œuf et forme un gradient sur environ la moitié de sa longueur, de l'ordre de $0{,}5\ \mathrm{mm}$, avec une longueur de décroissance de l'ordre de $100\ \mu\mathrm{m}$. Les cellules y lisent leur position et mettent en route des gènes différents selon la concentration.
+Le modèle décrit des embryons réels. Chez la drosophile, la protéine Bicoid est produite à l'avant de l'œuf, long d'environ $0{,}5\ \mathrm{mm}$, et forme un gradient de longueur de décroissance voisine de $100\ \mu\mathrm{m}$&nbsp;: sa concentration devient faible au-delà de la moitié de l'œuf. Les cellules y lisent leur position et mettent en route des gènes différents selon la concentration.
 
-Le modèle a aussi une limite, que la figure met en évidence. Faites varier la taille de l'embryon&nbsp;: les largeurs absolues des zones ne changent pas, puisqu'elles ne dépendent que de $D$ et de $k$, mais leurs proportions changent. Or les embryons réels, même quand leur taille varie un peu, gardent des proportions presque identiques. Le gradient seul n'explique pas cette adaptation à l'échelle.
+Le modèle a aussi une limite, que la figure met en évidence. Faites varier la taille de l'embryon&nbsp;: les largeurs absolues des zones ne changent presque pas, puisqu'elles ne dépendent que de $D$ et de $\tau$ tant que l'embryon est long devant $\lambda$, mais leurs proportions changent. Or les embryons réels, même quand leur taille varie un peu, gardent des proportions presque identiques. Le gradient seul n'explique pas cette adaptation à l'échelle.
 
 Enfin, ce mécanisme a besoin d'une source déjà placée au bon endroit. L'asymétrie est déjà là&nbsp;; la question de son origine reste entière.
 
@@ -129,7 +130,7 @@ Une image aide. Imaginons un feu de prairie. Le feu se propage (c'est un **activ
 
 <div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:360px"><svg viewBox="0 0 360 230" role="img" aria-label="Schéma d'un système activateur-inhibiteur : l'activateur s'auto-active et active l'inhibiteur, qui l'inhibe ; l'inhibiteur diffuse plus loin"><defs><marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#64748B"/></marker></defs><circle cx="100" cy="112" r="30" fill="#F6DCE8" stroke="#970E53" stroke-width="2.4"/><circle cx="260" cy="112" r="30" fill="#DCE8F4" stroke="#0B4F7C" stroke-width="2.4"/><defs><marker id="moa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#006C65"/></marker></defs><path d="M88 86 C64 30 136 30 109 81" fill="none" stroke="#006C65" stroke-width="2.4" marker-end="url(#moa)"/><defs><marker id="mob" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#006C65"/></marker></defs><line x1="133" y1="100" x2="220.3" y2="100" stroke="#006C65" stroke-width="2.4" marker-end="url(#mob)"/><line x1="227" y1="126" x2="136" y2="126" stroke="#B3261E" stroke-width="2.4"/><line x1="136" y1="117" x2="136" y2="135" stroke="#B3261E" stroke-width="2.8"/><defs><marker id="moc" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker></defs><line x1="82" y1="188" x2="112.4" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#moc)"/><defs><marker id="moc2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker></defs><line x1="118" y1="188" x2="87.6" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#moc2)"/><defs><marker id="mod" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker></defs><line x1="204" y1="188" x2="310.4" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#mod)"/><defs><marker id="mod2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker></defs><line x1="316" y1="188" x2="209.6" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#mod2)"/></svg><span class="sch-l" style="left:27.78%;top:48.70%;color:#970E53">$u$</span><span class="sch-l" style="left:72.22%;top:48.70%;color:#0B4F7C">$v$</span><span class="sch-l" style="left:27.78%;top:10.43%;color:#006C65;font-size:.85em">active sa propre production</span><span class="sch-l" style="left:50.00%;top:35.65%;color:#006C65;font-size:.85em">active</span><span class="sch-l" style="left:50.00%;top:64.35%;color:#B3261E;font-size:.85em">inhibe</span><span class="sch-l" style="left:27.78%;top:68.26%;color:#970E53">activateur</span><span class="sch-l" style="left:72.22%;top:68.26%;color:#0B4F7C">inhibiteur</span><span class="sch-l" style="left:27.78%;top:90.43%;color:#64748B;font-size:.85em">diffuse peu</span><span class="sch-l" style="left:72.22%;top:90.43%;color:#64748B;font-size:.85em">diffuse beaucoup</span></div></div><p class="schema-cap">Le principe de l'activateur-inhibiteur : activation locale, inhibition à longue portée.</p></div>
 
-Dans le schéma, l'activateur $u$ s'auto-entretient et provoque la production de l'inhibiteur $v$, qui le freine. Le point essentiel est que l'inhibiteur diffuse plus loin que l'activateur. Un excès local d'activateur s'amplifie sur place, et l'inhibiteur qu'il fabrique va freiner les régions voisines&nbsp;: les pics se forment, et ils s'écartent les uns des autres.
+Dans le schéma, l'activateur $u$ s'auto-entretient et provoque la production de l'inhibiteur $v$, qui le freine. Il faut de plus que l'inhibiteur diffuse plus loin que l'activateur. Un excès local d'activateur s'amplifie sur place, et l'inhibiteur qu'il fabrique va freiner les régions voisines&nbsp;: les pics se forment, et ils s'écartent les uns des autres.
 
 ## Réaction et diffusion&nbsp;: le calcul
 
@@ -152,7 +153,7 @@ $$d\\,f\_u + g\_v > 0\qquad\text{et}\qquad (d\\,f\_u + g\_v)^2 > 4d\\,(f\_u g\_v
 
 </div>
 
-Avec un activateur ($f\_u > 0$) et un inhibiteur ($g\_v < 0$), la première condition demande $d > 1$&nbsp;: l'inhibiteur doit diffuser plus vite que l'activateur. La seconde impose un rapport nettement plus grand, de l'ordre de la dizaine. La figure ci-dessous applique ce calcul à un modèle d'activateur-inhibiteur classique, celui de Gierer et Meinhardt&nbsp;:
+Avec un activateur ($f\_u > 0$) et un inhibiteur ($g\_v < 0$), la première condition demande $d > 1$&nbsp;: l'inhibiteur doit diffuser plus vite que l'activateur. La seconde demande en général un rapport nettement plus grand&nbsp;: environ $8$ pour le modèle ci-dessous. La figure ci-dessous applique ce calcul à un modèle d'activateur-inhibiteur classique, celui de Gierer et Meinhardt&nbsp;:
 
 $$\begin{aligned}\frac{\partial u}{\partial t} &= \frac{\partial^2 u}{\partial x^2} + \gamma\Big(a - u + \frac{u^2}{v}\Big),\\\\ \frac{\partial v}{\partial t} &= d\\,\frac{\partial^2 v}{\partial x^2} + \gamma\\,(u^2 - v),\end{aligned}$$
 
@@ -199,7 +200,7 @@ Gradient de morphogène et instabilité de Turing répondent à la même questio
 | | gradient de morphogène | instabilité de Turing |
 |:--|:--|:--|
 | point de départ | une source déjà placée (asymétrie préexistante) | un tissu uniforme, avec un peu de bruit |
-| échelle des motifs | longueur de décroissance $\lambda = \sqrt{D/k}$ | longueur d'onde propre $2\pi/k^\*$ |
+| échelle des motifs | longueur de décroissance $\lambda = \sqrt{D\tau}$ | longueur d'onde propre $2\pi/k^\*$ |
 | position des motifs | fixée par la source | non imposée, dépend du bruit |
 | si le domaine grandit | les proportions changent | le nombre de motifs augmente |
 
