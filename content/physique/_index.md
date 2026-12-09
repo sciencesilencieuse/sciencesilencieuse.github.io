@@ -166,11 +166,13 @@ chapter = true
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M2 13h8M2 35h8M2 19c3 0 5-0.4 6-0.8M2 29c3 0 5 0.4 6 0.8" style="fill:none;stroke:#C9CFD7;stroke-width:1.6;stroke-linecap:round"/><circle cx="13" cy="24" r="6" style="fill:#4B5563"/><path d="M22.5 18.5a4.2 4.2 0 1 1 1.4 3.2M35 30a4.6 4.6 0 1 0-1.5-3.4M41.5 18a4.8 4.8 0 1 1 1.6 3.6" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round"/><path d="M20 24c4 2.5 7 5 11 5.5s7-4 11-6" style="fill:none;stroke:var(--acc2);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:2 2.5"/></svg></span>
 <h3><a href="./fluides/">Mécanique des fluides</a></h3>
 </div>
-<div class="carte-texte">Reynolds, Froude, Mach, Weber, Bond, Péclet, Rayleigh&nbsp;: ce que comparent les nombres sans dimension, et les régimes qu'ils séparent, en simulations.</div>
+<div class="carte-texte">Reynolds, Strouhal, Froude, Mach, Weber, Bond, Péclet, Rayleigh&nbsp;: les termes des équations que comparent les nombres sans dimension, et les régimes qu'ils séparent, en simulations.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./fluides/adimensionnes/" class="math-btn">Nombres sans dimension</a>
+  <a href="./fluides/adimensionnes/#les-équations-et-la-concurrence-de-leurs-termes" class="math-btn">Concurrence des termes</a>
   <a href="./fluides/adimensionnes/#reynolds-inertie-contre-viscosité" class="math-btn">Reynolds</a>
+  <a href="./fluides/adimensionnes/#strouhal-instationnarité-contre-transport" class="math-btn">Strouhal</a>
   <a href="./fluides/adimensionnes/#froude-inertie-contre-pesanteur" class="math-btn">Froude</a>
   <a href="./fluides/adimensionnes/#mach-inertie-contre-compressibilité" class="math-btn">Mach</a>
   <a href="./fluides/adimensionnes/#weber-inertie-contre-tension-superficielle" class="math-btn">Weber</a>

@@ -33,9 +33,29 @@ Aux confins des maths et de la physique, une des plus belles choses qui soient&n
 {{< youtube-plus id="wkYMWw_NKoQ" ratio="16x9" width="800" shadow=true rounded=true >}}
 
 
-- La page [Systèmes dynamiques](./dynamique/) explore ce monde à l'aide de dessins et de figures manipulables, du ressort amorti à l'attracteur de Lorenz.
+<div class="math-container">
 
-- La page [Morphogenèse](./morphogenese/) montre comment les mêmes outils (diffusion, réaction, instabilité) expliquent l'apparition de formes dans un tissu vivant.
+<div class="math-grid">
+
+<div class="math-card c-magenta">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M4 26h40M24 46V6" style="fill:none;stroke:#C9CFD7;stroke-width:1.4;stroke-linecap:round"/><path d="M24 8A17 17 0 0 1 41 25A14 14 0 0 1 27 39A11 11 0 0 1 16 28A8 8 0 0 1 24 20A5 5 0 0 1 29 25A3 3 0 0 1 26 28" style="fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round"/><path d="M38.2 14.6l2.6 4.6-5.2-0.6z" style="fill:var(--acc)"/><circle cx="25" cy="26" r="2.4" style="fill:var(--acc2)"/></svg></span>
+<h3><a href="./dynamique/">Systèmes dynamiques</a></h3>
+</div>
+<div class="carte-texte">Portraits de phase, points fixes, cycles limites, bifurcations, doublements de période et attracteurs étranges&nbsp;: du ressort amorti à l'attracteur de Lorenz, avec des dessins et des figures manipulables.</div>
+</div>
+
+<div class="math-card c-vert">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" style="fill:#E3E7EC;stroke:#9AA3AE;stroke-width:1.6"/><circle cx="14" cy="16" r="4" style="fill:var(--acc)"/><circle cx="26" cy="12" r="3.4" style="fill:var(--acc2)"/><circle cx="36" cy="19" r="4" style="fill:var(--acc)"/><circle cx="20" cy="27" r="4.2" style="fill:var(--acc2)"/><circle cx="32" cy="31" r="3.6" style="fill:var(--acc)"/><circle cx="11" cy="31" r="3" style="fill:var(--acc)"/><circle cx="23" cy="39" r="3.2" style="fill:var(--acc)"/><circle cx="38" cy="29" r="1.8" style="fill:var(--acc2)"/></svg></span>
+<h3><a href="./morphogenese/">Morphogenèse</a></h3>
+</div>
+<div class="carte-texte">Comment des taches, des rayures ou des doigts apparaissent-ils dans un tissu au départ uniforme&nbsp;? Les mêmes outils (diffusion, réaction, instabilité) expliquent l'apparition de formes dans le vivant.</div>
+</div>
+
+</div>
+
+</div>
 
 
 L'intégration du système d'équations différentielles suivant donne le fameux attracteur de Lorenz avec sa forme caractéristique de papillon&nbsp;:

@@ -1,6 +1,7 @@
 /* Nombres sans dimension en mécanique des fluides : une animation par nombre, avec un curseur.
    Conteneurs (remplis par ce script) :
      <div class="ad-re"></div>   Reynolds : écoulement autour d'un cylindre (Boltzmann sur réseau D2Q9)
+     <div class="ad-st"></div>   Strouhal : aile qui bat dans un courant (Boltzmann sur réseau, référentiel de l'aile)
      <div class="ad-fr"></div>   Froude : rivière au-dessus d'un seuil (Saint-Venant 1D, volumes finis)
      <div class="ad-ma"></div>   Mach : fronts d'onde émis par un avion, signal reçu au sol
      <div class="ad-we"></div>   Weber : robinet qui goutte ou jet qui se fragmente (Rayleigh-Plateau)
@@ -918,8 +919,155 @@
     initT(); regler(Ra); texte(); dessiner(); D.enregistrer(self);
   }
 
+  /* ================================================================ STROUHAL
+     Aile mince qui bat de haut en bas (pilonnement y = A sin ωt) dans un courant U. Calcul dans le référentiel de l'aile :
+     l'aile est fixe, le fluide lointain a la vitesse (U, −ẏ) et subit la force d'inertie uniforme −ÿ (Boltzmann sur réseau
+     D2Q9, force par décalage de vitesse). Affichage dans le référentiel du courant (l'aile monte et descend).
+     St = f·(2A)/U, Re = U·corde/ν = 150. */
+  function Strouhal(host) {
+    var NX = 240, NY = 104, N = NX * NY, U = 0.05, CORDE = 24, EP = 2.2, X0 = 50, AMP = 6, RE = 150, PAS = 8, Y0 = NY / 2;
+    var St = 0.3, w = 1, t = 0, tReglage = 0;
+    var S = cadre(host, NY / NX, 'Une aile mince vue en coupe, qui bat de haut en bas dans un courant venant de la gauche. Des traceurs dessinent le sillage ; à droite, le profil de la vitesse moyenne derrière l\'aile.');
+    var F = [], G = [], k;
+    for (k = 0; k < 9; k++) { F.push(new Float32Array(N)); G.push(new Float32Array(N)); }
+    var solide = new Uint8Array(N), ux = new Float32Array(N), uy = new Float32Array(N), om = 1 / (3 * U * CORDE / RE + 0.5);
+    var EX = [0, 1, 0, -1, 0, 1, -1, -1, 1], EY = [0, 0, 1, 0, -1, 1, 1, -1, -1], WK = [4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36];
+    for (var y = 0; y < NY; y++) for (var x = 0; x < NX; x++) { var ddx = (x + 0.5 - X0) / (CORDE / 2), ddy = (y + 0.5 - Y0) / EP; if (ddx * ddx + ddy * ddy < 1) solide[y * NX + x] = 1; }
+    function eq(T, i, u, v) { var uu = 1.5 * (u * u + v * v); for (var q = 0; q < 9; q++) { var e = EX[q] * u + EY[q] * v; T[q][i] = WK[q] * (1 + 3 * e + 4.5 * e * e - uu); } }
+    for (var i0 = 0; i0 < N; i0++) { eq(F, i0, solide[i0] ? 0 : U, 0); ux[i0] = solide[i0] ? 0 : U; }
+    var xs = X0 + 3 * CORDE, moy = new Float64Array(NY).fill(U);
+    function regler(s) { var ph = w * t; St = s; w = TAU * St * U / (2 * AMP); t = ph / w; tReglage = t; }
+    regler(St);
+    function pas() {
+      var vy = -AMP * w * Math.cos(w * t), ay = AMP * w * w * Math.sin(w * t);
+      var f0 = F[0], f1 = F[1], f2 = F[2], f3 = F[3], f4 = F[4], f5 = F[5], f6 = F[6], f7 = F[7], f8 = F[8];
+      var g0 = G[0], g1 = G[1], g2 = G[2], g3 = G[3], g4 = G[4], g5 = G[5], g6 = G[6], g7 = G[7], g8 = G[8], o1 = 1 - om, sh = ay / om - 0.5 * ay;
+      for (var y = 0; y < NY; y++) {
+        var r0 = y * NX, rn = (y === NY - 1 ? 0 : y + 1) * NX, rs = (y === 0 ? NY - 1 : y - 1) * NX;
+        for (var x = 1; x < NX - 1; x++) {
+          var i = r0 + x;
+          if (solide[i]) continue;
+          var iw = i - 1, ie = i + 1, is = rs + x, inn = rn + x, isw = is - 1, ise = is + 1, inw = inn - 1, ine = inn + 1;
+          var a0 = f0[i];
+          var a1 = solide[iw] ? f3[i] : f1[iw], a3 = solide[ie] ? f1[i] : f3[ie];
+          var a2 = solide[is] ? f4[i] : f2[is], a4 = solide[inn] ? f2[i] : f4[inn];
+          var a5 = solide[isw] ? f7[i] : f5[isw], a7 = solide[ine] ? f5[i] : f7[ine];
+          var a6 = solide[ise] ? f8[i] : f6[ise], a8 = solide[inw] ? f6[i] : f8[inw];
+          var r = a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8;
+          var u = (a1 + a5 + a8 - a3 - a6 - a7) / r, v = (a2 + a5 + a6 - a4 - a7 - a8) / r + 0.5 * ay;
+          ux[i] = u; uy[i] = v;
+          var ve = v + sh, uu = 1.5 * (u * u + ve * ve), w0 = r * 4 / 9 * om, w1 = r / 9 * om, w2 = r / 36 * om, e;
+          g0[i] = o1 * a0 + w0 * (1 - uu);
+          g1[i] = o1 * a1 + w1 * (1 + 3 * u + 4.5 * u * u - uu);
+          g3[i] = o1 * a3 + w1 * (1 - 3 * u + 4.5 * u * u - uu);
+          g2[i] = o1 * a2 + w1 * (1 + 3 * ve + 4.5 * ve * ve - uu);
+          g4[i] = o1 * a4 + w1 * (1 - 3 * ve + 4.5 * ve * ve - uu);
+          e = u + ve;
+          g5[i] = o1 * a5 + w2 * (1 + 3 * e + 4.5 * e * e - uu);
+          g7[i] = o1 * a7 + w2 * (1 - 3 * e + 4.5 * e * e - uu);
+          e = ve - u;
+          g6[i] = o1 * a6 + w2 * (1 + 3 * e + 4.5 * e * e - uu);
+          g8[i] = o1 * a8 + w2 * (1 - 3 * e + 4.5 * e * e - uu);
+        }
+        var il = r0, ir = r0 + NX - 1;
+        eq(G, il, U, vy); ux[il] = U; uy[il] = vy;
+        for (var q = 0; q < 9; q++) G[q][ir] = G[q][ir - 1];
+        ux[ir] = ux[ir - 1]; uy[ir] = uy[ir - 1];
+      }
+      var tmp = F; F = G; G = tmp;
+      t++;
+      var al = Math.min(0.02, 1 / (1.5 * TAU / w));
+      for (var yy = 0; yy < NY; yy++) moy[yy] += al * (ux[yy * NX + xs] - moy[yy]);
+    }
+    function yc() { return AMP * Math.sin(w * t); }
+
+    // traceurs (dans le référentiel de l'aile), injectés par un peigne immobile dans le référentiel du courant
+    var MAXP = 5000, px = new Float32Array(MAXP), py = new Float32Array(MAXP), pc = new Uint8Array(MAXP), np = 0, horl = 0;
+    function traceurs(n) {
+      var j, s;
+      for (s = 0; s < 2; s++) for (j = 0; j < np; j++) {
+        var x0 = Math.floor(px[j]), y0 = Math.floor(py[j]), fx = px[j] - x0, fy = py[j] - y0;
+        if (x0 < 0) { x0 = 0; fx = 0; } if (x0 > NX - 2) { x0 = NX - 2; fx = 1; }
+        var ya = ((y0 % NY) + NY) % NY, yb = (ya + 1) % NY, a = ya * NX + x0, b = a + 1, c = yb * NX + x0, d = c + 1;
+        px[j] += ((ux[a] * (1 - fx) + ux[b] * fx) * (1 - fy) + (ux[c] * (1 - fx) + ux[d] * fx) * fy) * n / 2;
+        py[j] += ((uy[a] * (1 - fx) + uy[b] * fx) * (1 - fy) + (uy[c] * (1 - fx) + uy[d] * fx) * fy) * n / 2;
+        if (py[j] < 0) py[j] += NY; else if (py[j] >= NY) py[j] -= NY;
+      }
+      for (j = 0; j < np; j++) if (px[j] > NX - 2) { np--; px[j] = px[np]; py[j] = py[np]; pc[j] = pc[np]; j--; }
+      horl += n;
+      while (horl >= 8) {
+        horl -= 8;
+        for (s = -5; s <= 5; s++) if (np < MAXP) { px[np] = 2; py[np] = ((Y0 + (s + 0.5) * 2.4 - yc()) % NY + NY) % NY; pc[np] = (s + 5) % 2; np++; }
+      }
+    }
+
+    var img = document.createElement('canvas'); img.width = NX; img.height = NY;
+    var ictx = img.getContext('2d'), idata = ictx.createImageData(NX, NY), pix = idata.data;
+    function dessiner() {
+      var g = S.ctx, W = S.W, H = S.H, x, y, i, sx = W / NX, sy = H / NY, oy = yc();
+      for (y = 0; y < NY; y++) {
+        var yn = (y + 1) % NY, ys = (y + NY - 1) % NY;
+        for (x = 0; x < NX; x++) {
+          i = y * NX + x; var o = 4 * i;
+          if (solide[i]) { pix[o] = pix[o + 1] = pix[o + 2] = 255; pix[o + 3] = 255; continue; }
+          var xe = x < NX - 1 ? i + 1 : i, xw = x > 0 ? i - 1 : i;
+          var wv = (uy[xe] - uy[xw]) / 2 - (ux[yn * NX + x] - ux[ys * NX + x]) / 2;
+          var s = clamp(wv / 0.012, -1, 1), a = Math.abs(s) * 0.8;
+          if (s > 0) { pix[o] = 255 - a * 40; pix[o + 1] = 255 - a * 150; pix[o + 2] = 255 - a * 130; }
+          else { pix[o] = 255 - a * 160; pix[o + 1] = 255 - a * 110; pix[o + 2] = 255 - a * 40; }
+          pix[o + 3] = 255;
+        }
+      }
+      ictx.putImageData(idata, 0, 0);
+      g.clearRect(0, 0, W, H);
+      g.imageSmoothingEnabled = true;
+      var dy = oy * sy;
+      g.drawImage(img, 0, dy, W, H); g.drawImage(img, 0, dy - H, W, H); g.drawImage(img, 0, dy + H, W, H);
+      var rp = Math.max(1.1, W / 420);
+      [['rgba(15,23,42,.7)', 0], ['rgba(151,14,83,.75)', 1]].forEach(function (cc) {
+        g.fillStyle = cc[0];
+        for (i = 0; i < np; i++) if (pc[i] === cc[1]) { var yy = ((py[i] + oy) % NY + NY) % NY; g.fillRect(px[i] * sx - rp / 2, yy * sy - rp / 2, rp, rp); }
+      });
+      // aile et sa course
+      g.strokeStyle = 'rgba(71,85,105,.45)'; g.lineWidth = 1; g.setLineDash([3, 3]);
+      g.beginPath(); g.moveTo(X0 * sx, (Y0 - AMP) * sy); g.lineTo(X0 * sx, (Y0 + AMP) * sy); g.stroke(); g.setLineDash([]);
+      g.fillStyle = '#475569'; g.beginPath(); g.ellipse(X0 * sx, (Y0 + oy) * sy, CORDE / 2 * sx, Math.max(2, EP * sy), 0, 0, TAU); g.fill();
+      // profil de vitesse moyenne derrière l'aile
+      var xb = xs * sx, kk = 0.09 * W / U;
+      g.strokeStyle = 'rgba(30,41,59,.6)'; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(xb, 0); g.lineTo(xb, H); g.stroke(); g.setLineDash([]);
+      g.beginPath(); g.moveTo(xb, 0);
+      for (y = 0; y < NY; y++) g.lineTo(xb + (moy[y] - U) * kk, (y + 0.5) * sy);
+      g.lineTo(xb, H); g.closePath();
+      var c = centre(); g.fillStyle = c < 0 ? 'rgba(179,38,30,.25)' : 'rgba(0,108,101,.25)'; g.fill();
+      g.strokeStyle = c < 0 ? '#B3261E' : '#006C65'; g.lineWidth = 1.6; g.beginPath();
+      for (y = 0; y < NY; y++) { var X = xb + (moy[y] - U) * kk, Y = (y + 0.5) * sy; if (y) g.lineTo(X, Y); else g.moveTo(X, Y); }
+      g.stroke();
+    }
+    function centre() { var s = 0, n = 0; for (var y = 0; y < NY; y++) if (Math.abs(y + 0.5 - Y0) < CORDE / 2) { s += moy[y] - U; n++; } return s / n / U; }
+    var etP = etiquette(S, 'vitesse moyenne', '#334155'); etP.e.style.fontSize = '0.85em'; etP.pose(xs / NX + 0.015, 0.07, 's');
+
+    var ctl = commandes(host), info = infos(host);
+    D.slider(ctl, 'nombre de Strouhal St', 0.03, 0.5, 0.01, St, function (v) { return nf(v, 2); }, function (v) { regler(v); texte(); });
+    function texte() {
+      var c = centre(), etab = (t - tReglage) * w / TAU < 2.5, h;
+      if (St < 0.2) h = '<b>Battement lent</b>&nbsp;: le sillage ondule au rythme du battement, mais il reste disposé comme derrière un obstacle&nbsp;: tourbillons rouges (sens horaire) en haut, bleus en bas. En moyenne, le fluide est <b>ralenti</b> derrière l\'aile&nbsp;: elle freine.';
+      else if (St <= 0.4) h = '<b>Battement efficace</b>&nbsp;: les tourbillons ont changé de rangée, bleus en haut et rouges en bas (allée inversée), et entraînent entre eux un <b>jet</b> dirigé vers l\'arrière&nbsp;: l\'aile <b>propulse</b>. C\'est la plage de St où nagent et volent les animaux.';
+      else h = '<b>Battement rapide</b>&nbsp;: le jet est plus fort, mais l\'aile dépense beaucoup d\'énergie à agiter le fluide sur les côtés&nbsp;: le rendement de la propulsion baisse.';
+      var mes = etab ? 'Bilan moyen en cours d\'établissement…' : 'Vitesse moyenne derrière l\'aile&nbsp;: ' + (c >= 0 ? '+' : '−') + Math.round(Math.abs(c) * 100) + '&nbsp;% par rapport au courant (' + (c < -0.02 ? 'sillage&nbsp;: traînée' : c > 0.02 ? 'jet&nbsp;: poussée' : 'presque rien&nbsp;: poussée et traînée se compensent') + ').';
+      info.innerHTML = h + '<br>' + mes;
+    }
+    var self = { surveille: host, visible: true, anime: true, n: 0 };
+    self.pas = function () {
+      for (var s = 0; s < PAS; s++) pas();
+      traceurs(PAS); dessiner();
+      if (++self.n % 20 === 0) texte();
+    };
+    D.observer(S.wrap, function () { if (S.mesurer()) dessiner(); });
+    texte(); dessiner(); D.enregistrer(self);
+  }
+
   /* ---------------------------------------------------------------- initialisation */
-  var TYPES = { 'ad-re': Reynolds, 'ad-fr': Froude, 'ad-ma': Mach, 'ad-we': Weber, 'ad-bo': Bond, 'ad-pe': Peclet, 'ad-ra': Rayleigh };
+  var TYPES = { 'ad-re': Reynolds, 'ad-st': Strouhal, 'ad-fr': Froude, 'ad-ma': Mach, 'ad-we': Weber, 'ad-bo': Bond, 'ad-pe': Peclet, 'ad-ra': Rayleigh };
   function init() {
     Object.keys(TYPES).forEach(function (c) {
       [].forEach.call(document.querySelectorAll('.' + c), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); TYPES[c](h); } });

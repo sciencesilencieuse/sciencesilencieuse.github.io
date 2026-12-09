@@ -41,7 +41,7 @@ mjx-container[display="true"]
 
 Une goutte de pluie, une rivière, le sillage d'un pétrolier et la fumée qui monte d'une bougie obéissent aux mêmes équations, celles de Navier et Stokes. Ce qui fait la différence entre ces écoulements est le **poids relatif** des termes de ces équations&nbsp;: inertie, viscosité, pesanteur, tension superficielle, compressibilité, diffusion... Chacun de ces rapports est mesuré par un nombre sans dimension. Quand ce nombre franchit un certain seuil, l'écoulement change de nature&nbsp;: il passe d'un **régime** à un autre.
 
-Cette page présente sept de ces nombres. Pour chacun, elle précise ce qu'il compare, les régimes qu'il sépare, avec des exemples de la vie courante, et propose une simulation dans laquelle un curseur fait varier le nombre et passer d'un régime à l'autre.
+Cette page commence par écrire ces équations et par montrer comment la concurrence entre leurs termes fait apparaître les nombres sans dimension. Elle présente ensuite huit de ces nombres. Pour chacun, elle précise ce qu'il compare, quels termes des équations deviennent négligeables quand il est petit ou grand, les régimes qu'il sépare, avec des exemples de la vie courante, et propose une simulation dans laquelle un curseur fait varier le nombre et passer d'un régime à l'autre.
 
 ## Pourquoi des nombres sans dimension
 
@@ -79,7 +79,91 @@ Chaque nombre sans dimension se lit de deux façons&nbsp;:
 
 Lorsque le nombre est très grand ou très petit devant 1, l'un des deux effets est négligeable, les équations se simplifient et l'écoulement prend un comportement typique. La transition entre les deux régimes se produit pour une valeur qui dépend de la géométrie&nbsp;: 1, 47, 1&nbsp;708 ou 2&nbsp;000 selon les cas. Ces valeurs sont des ordres de grandeur&nbsp;: les nombres eux-mêmes ne sont définis qu'au choix près de la longueur et de la vitesse caractéristiques.
 
-Les sept nombres de cette page opposent l'inertie du fluide à la viscosité (Reynolds), à la pesanteur (Froude), à la compressibilité (Mach) et à la tension superficielle (Weber), puis la pesanteur à la tension superficielle (Bond), le transport par l'écoulement à la diffusion (Péclet), et la poussée d'Archimède aux effets qui la freinent (Rayleigh).
+Les huit nombres de cette page opposent l'inertie du fluide à la viscosité (Reynolds), aux variations de l'écoulement dans le temps (Strouhal), à la pesanteur (Froude), à la compressibilité (Mach) et à la tension superficielle (Weber), puis la pesanteur à la tension superficielle (Bond), le transport par l'écoulement à la diffusion (Péclet), et la poussée d'Archimède aux effets qui la freinent (Rayleigh).
+
+## Les équations et la concurrence de leurs termes
+
+### Les équations du mouvement
+
+Un fluide est décrit par son champ de vitesse $\vec v(\vec r, t)$, son champ de pression $p(\vec r, t)$ et sa masse volumique $\rho$. Pour un fluide «&nbsp;newtonien&nbsp;» comme l'eau, l'air ou une huile, trois lois de conservation les relient.
+
+**La conservation de la masse** s'écrit
+
+$$\frac{\partial \rho}{\partial t} + \mathrm{div}(\rho\\,\vec v) = 0.$$
+
+Pour un fluide incompressible ($\rho$ constante), elle se réduit à $\mathrm{div}\\,\vec v = 0$&nbsp;: autant de fluide entre qu'il en sort de tout petit volume.
+
+**L'équation de Navier-Stokes** est la deuxième loi de Newton appliquée à une particule de fluide, c'est-à-dire à un petit volume que l'on suit dans son mouvement. Par unité de volume&nbsp;:
+
+$$\begin{aligned}&\rho\left(\frac{\partial \vec v}{\partial t} + (\vec v\cdot\vec\nabla)\\,\vec v\right)\\\\ &\qquad= -\vec\nabla p + \eta\\,\Delta \vec v + \rho\\,\vec g.\end{aligned}$$
+
+On y distingue cinq termes.
+
+1. Le **terme instationnaire** $\rho\\,\partial\vec v/\partial t$&nbsp;: la vitesse change au cours du temps en un point fixe.
+2. Le **terme convectif** $\rho\\,(\vec v\cdot\vec\nabla)\\,\vec v$&nbsp;: la particule change de vitesse parce qu'elle se déplace vers une région où la vitesse est différente, comme l'eau qui accélère en entrant dans un rétrécissement. En coordonnées cartésiennes, sa composante selon $x$ est $\rho\left(v\_x\\,\partial v\_x/\partial x + v\_y\\,\partial v\_x/\partial y + v\_z\\,\partial v\_x/\partial z\right)$. La somme des termes 1 et 2 est la masse volumique multipliée par l'accélération de la particule&nbsp;: c'est l'**inertie**.
+3. Les **forces de pression** $-\vec\nabla p$, qui poussent le fluide des hautes vers les basses pressions.
+4. Les **forces de viscosité** $\eta\\,\Delta\vec v$, où $\Delta$ est le laplacien ($\Delta\vec v = \partial^2\vec v/\partial x^2 + \partial^2\vec v/\partial y^2 + \partial^2\vec v/\partial z^2$ en cartésiennes). Elles freinent une couche de fluide plus rapide que ses voisines et accélèrent une couche plus lente.
+5. Le **poids** $\rho\\,\vec g$.
+
+**Le transport d'une grandeur** comme la température ou la concentration $c$ d'une substance dissoute s'écrit
+
+$$\frac{\partial c}{\partial t} + \vec v\cdot\vec\nabla c = D\\,\Delta c.$$
+
+Le membre de gauche est la variation de $c$ en suivant le fluide&nbsp;: c'est l'**advection**, le transport par l'écoulement. Le membre de droite est la **diffusion** par l'agitation moléculaire (loi de Fick pour la matière, de Fourier pour la chaleur), de coefficient $D$.
+
+**Les conditions aux limites** complètent ces équations. Le long d'une paroi solide, le fluide adhère&nbsp;: il a la vitesse de la paroi. À la surface d'un liquide, la tension superficielle $\gamma$ crée un saut de pression entre l'intérieur et l'extérieur (loi de Laplace)&nbsp;:
+
+$$p\_{\text{int}} - p\_{\text{ext}} = \gamma\left(\frac{1}{R\_1} + \frac{1}{R\_2}\right),$$
+
+où $R\_1$ et $R\_2$ sont les rayons de courbure principaux de la surface en ce point (pour une sphère de rayon $R$, $R\_1 = R\_2 = R$).
+
+Enfin, un fluide compressible voit sa masse volumique varier avec la pression, selon $\mathrm dp = c^2\\,\mathrm d\rho$, où $c$ est la vitesse du son.
+
+### Comparer les termes
+
+Supposons que la vitesse soit de l'ordre de $U$, qu'elle varie sur des distances de l'ordre de $L$ et, si l'écoulement est périodique, avec une fréquence $f$. Chaque dérivée par rapport à l'espace divise alors par $L$, chaque dérivée par rapport au temps multiplie par $f$. Les termes de l'équation de Navier-Stokes, divisés par $\rho$, ont pour ordres de grandeur&nbsp;:
+
+<div class="tableau-large">
+
+| Terme | Ordre de grandeur |
+|:--|:-:|
+| instationnaire $\partial\vec v/\partial t$ | $f\\,U$ |
+| convectif $(\vec v\cdot\vec\nabla)\\,\vec v$ | $U^2/L$ |
+| visqueux $\nu\\,\Delta\vec v$ | $\nu\\,U/L^2$ |
+| poids $\vec g$ | $g$ |
+
+</div>
+
+Le rapport de deux de ces termes est un nombre sans dimension&nbsp;:
+
+- convectif / visqueux&nbsp;: $\dfrac{U^2/L}{\nu U/L^2} = \dfrac{U L}{\nu} = \mathrm{Re}$, le nombre de **Reynolds**&nbsp;;
+- instationnaire / convectif&nbsp;: $\dfrac{f U}{U^2/L} = \dfrac{f L}{U} = \mathrm{St}$, le nombre de **Strouhal**&nbsp;;
+- convectif / poids&nbsp;: $\dfrac{U^2}{g L} = \mathrm{Fr}^2$, le carré du nombre de **Froude**.
+
+Les autres équations en donnent d'autres&nbsp;: le rapport de l'advection à la diffusion dans l'équation de transport est le nombre de **Péclet** $\mathrm{Pe} = U L/D$&nbsp;; le saut de pression de Laplace, $\gamma/L$, comparé aux pressions dues à l'inertie, $\rho U^2$, donne le nombre de **Weber**, et comparé aux pressions dues au poids, $\rho g L$, le nombre de **Bond**&nbsp;; les variations relatives de masse volumique font apparaître le nombre de **Mach**. Le nombre de **Rayleigh** combine plusieurs de ces rapports (voir sa section).
+
+### Adimensionner les équations
+
+On peut rendre cette comparaison systématique. Écrivons chaque grandeur comme le produit de son échelle et d'une grandeur sans dimension, notée avec une étoile, qui reste de l'ordre de 1&nbsp;:
+
+$$\begin{gathered}\vec r = L\\,\vec r^{\\,\star}, \qquad \vec v = U\\,\vec v^{\\,\star},\\\\ t = \frac{t^\star}{f}, \qquad p = \rho\\,U^2 p^\star.\end{gathered}$$
+
+En reportant dans l'équation de Navier-Stokes (fluide incompressible) et en divisant par $\rho U^2/L$, on obtient
+
+$$\begin{aligned}&\mathrm{St}\\,\frac{\partial \vec v^{\\,\star}}{\partial t^\star} + (\vec v^{\\,\star}\cdot\vec\nabla^\star)\\,\vec v^{\\,\star}\\\\ &\qquad= -\vec\nabla^\star p^\star + \frac{1}{\mathrm{Re}}\\,\Delta^\star \vec v^{\\,\star}\\\\ &\qquad\quad + \frac{1}{\mathrm{Fr}^2}\\,\vec e\_g,\end{aligned}$$
+
+où $\vec e\_g$ est le vecteur unitaire dirigé vers le bas et où $\vec\nabla^\star$ et $\Delta^\star$ dérivent par rapport à $\vec r^{\\,\star}$. De même, l'équation de transport et la loi de Laplace deviennent
+
+$$\mathrm{St}\\,\frac{\partial c}{\partial t^\star} + \vec v^{\\,\star}\cdot\vec\nabla^\star c = \frac{1}{\mathrm{Pe}}\\,\Delta^\star c,$$
+
+$$p^\star\_{\text{int}} - p^\star\_{\text{ext}} = \frac{1}{\mathrm{We}}\left(\frac{1}{R\_1^\star} + \frac{1}{R\_2^\star}\right).$$
+
+Toutes les grandeurs étoilées et leurs dérivées sont de l'ordre de 1&nbsp;: le poids de chaque terme est donc porté par le nombre sans dimension qui le précède. Si ce nombre est très petit, le terme est négligeable et l'équation se simplifie&nbsp;; s'il est très grand, ce sont les autres termes qui deviennent négligeables devant lui. Les sections suivantes détaillent, pour chaque nombre, l'équation simplifiée de chaque régime.
+
+Deux précautions accompagnent ce raisonnement.
+
+- Les échelles doivent être adaptées au régime étudié. Quand la viscosité domine, par exemple, les pressions ne sont pas de l'ordre de $\rho U^2$ mais de $\eta U/L$, et c'est avec cette échelle qu'il faut adimensionner.
+- Négliger un terme est légitime presque partout, mais peut échouer localement. Si le terme négligé est celui qui contient les dérivées d'ordre le plus élevé, comme la viscosité à grand Reynolds ou la diffusion à grand Péclet, l'équation simplifiée ne permet plus de satisfaire toutes les conditions aux limites. Il apparaît alors des **couches minces** où les gradients deviennent assez forts pour que le terme négligé reprenne sa place. On parle de perturbation singulière.
 
 ## Reynolds&nbsp;: inertie contre viscosité
 
@@ -95,6 +179,19 @@ où $U$ est une vitesse caractéristique de l'écoulement, $L$ une longueur cara
 **Ce qu'il compare.** L'inertie est la tendance du fluide à poursuivre son mouvement. Dans un écoulement de vitesse $U$ qui change sur une distance $L$, elle correspond à une force par unité de volume de l'ordre de $\rho U^2/L$. Le frottement visqueux entre couches de fluide de vitesses différentes est de l'ordre de $\eta U/L^2$. Leur rapport est $\mathrm{Re}$.
 
 On peut aussi comparer deux temps. La viscosité diffuse la quantité de mouvement&nbsp;: une différence de vitesse s'étale par frottement sur une distance $L$ en un temps de l'ordre de $L^2/\nu$. Pendant ce temps, l'écoulement parcourt la distance $L$ en $L/U$. Le rapport de ces deux temps est encore $\mathrm{Re}$. À grand Reynolds, la viscosité n'a pas le temps d'amortir les perturbations, qui sont emportées et amplifiées&nbsp;: tourbillons, sillages, turbulence. À petit Reynolds, toute perturbation est amortie sur place, et l'écoulement est lisse, régulier, réversible.
+
+**Dans les équations.** $\mathrm{Re}$ est le rapport du terme convectif au terme visqueux de l'équation de Navier-Stokes.
+
+- Si $\mathrm{Re} \ll 1$, on néglige l'inertie (termes instationnaire et convectif). Les forces de pression équilibrent alors les forces de viscosité, et l'on obtient l'**équation de Stokes**&nbsp;:
+
+$$\vec 0 = -\vec\nabla p + \eta\\,\Delta\vec v, \qquad \mathrm{div}\\,\vec v = 0.$$
+
+  Elle est linéaire et ne contient pas le temps&nbsp;: l'écoulement à chaque instant est fixé par la position et la vitesse des parois à cet instant, et si l'on renverse le mouvement des parois, $\vec v$ change simplement de signe. C'est cette réversibilité qui rend l'écoulement rampant symétrique entre l'avant et l'arrière d'un cylindre, et qui empêche un nageur microscopique d'avancer par un mouvement de va-et-vient.
+- Si $\mathrm{Re} \gg 1$, on néglige la viscosité et l'on obtient l'**équation d'Euler**, celle d'un fluide parfait&nbsp;:
+
+$$\rho\left(\frac{\partial \vec v}{\partial t} + (\vec v\cdot\vec\nabla)\\,\vec v\right) = -\vec\nabla p + \rho\\,\vec g.$$
+
+  Le terme négligé est celui qui contient les dérivées secondes, et l'équation d'Euler ne permet plus d'imposer que le fluide adhère à la paroi. La viscosité garde donc un rôle dans une **couche limite** collée à la paroi, où la vitesse passe de 0 à $U$. Son épaisseur $\delta$ est celle pour laquelle les deux termes redeviennent comparables&nbsp;: $U^2/L \sim \nu U/\delta^2$, soit $\delta \sim L/\sqrt{\mathrm{Re}}$. C'est dans cette couche que naissent les tourbillons, et c'est son décollement qui forme le sillage.
 
 <div class="tableau-large">
 
@@ -118,13 +215,46 @@ On peut aussi comparer deux temps. La viscosité diffuse la quantité de mouveme
 
 - Pour $\mathrm{Re} \lesssim 5$, l'écoulement contourne le cylindre et se referme derrière lui.
 - Entre 5 et 47 environ, il **décolle** de la paroi&nbsp;: deux tourbillons immobiles se forment derrière le cylindre.
-- Au-delà de 47, ces tourbillons se détachent alternativement de chaque côté et forment une **allée de von Kármán**. Leur fréquence $f$ est donnée par le nombre de Strouhal $\mathrm{St} = f D / U \approx 0{,}2$. C'est l'origine du sifflement des fils électriques dans le vent&nbsp;: pour un fil de 5&nbsp;mm dans un vent de 10&nbsp;m/s, $f \approx 0{,}2 \times 10 / 0{,}005 = 400\ \mathrm{Hz}$. Si cette fréquence coïncide avec une fréquence propre de la structure, celle-ci entre en résonance&nbsp;; c'est pourquoi on enroule des ailettes hélicoïdales autour des grandes cheminées métalliques, pour désorganiser le détachement.
+- Au-delà de 47, ces tourbillons se détachent alternativement de chaque côté et forment une **allée de von Kármán**. Leur fréquence $f$ est donnée par le nombre de Strouhal (section suivante)&nbsp;: $\mathrm{St} = f D / U \approx 0{,}2$. C'est l'origine du sifflement des fils électriques dans le vent&nbsp;: pour un fil de 5&nbsp;mm dans un vent de 10&nbsp;m/s, $f \approx 0{,}2 \times 10 / 0{,}005 = 400\ \mathrm{Hz}$. Si cette fréquence coïncide avec une fréquence propre de la structure, celle-ci entre en résonance&nbsp;; c'est pourquoi on enroule des ailettes hélicoïdales autour des grandes cheminées métalliques, pour désorganiser le détachement.
 - Vers $\mathrm{Re} \approx 190$, le sillage devient tridimensionnel, puis turbulent. Vers $\mathrm{Re} \approx 3\times 10^5$, la couche de fluide qui longe la paroi devient elle-même turbulente, décolle plus tard, et la traînée chute brutalement (la «&nbsp;crise de traînée&nbsp;»). Les alvéoles d'une balle de golf déclenchent cette transition à plus faible vitesse, ce qui lui permet d'aller plus loin.
 
 <div class="dyn-fig">
 <div class="fig-titre">Écoulement autour d'un cylindre</div>
 <div class="ad-re"></div>
 <p class="dyn-cap">Le fluide arrive par la gauche. Les points sont des traceurs injectés en continu par un peigne à gauche, comme de la fumée dans une soufflerie&nbsp;; la couleur de fond indique le sens de rotation local du fluide (rouge&nbsp;: rotation dans le sens des aiguilles d'une montre, bleu&nbsp;: dans l'autre sens). Après un changement de Re, l'écoulement met quelques secondes à s'adapter. Simulation par la méthode de Boltzmann sur réseau.</p>
+</div>
+
+## Strouhal&nbsp;: instationnarité contre transport
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">nombre de Strouhal</div>
+
+$$\mathrm{St} = \frac{f L}{U},$$
+
+où $f$ est la fréquence d'un phénomène périodique, imposée de l'extérieur (battement d'une aile, d'un cœur, vibration d'une membrane) ou produite par l'écoulement lui-même (détachement de tourbillons). Pour une aile ou une nageoire qui bat, on prend pour $L$ l'amplitude crête à crête $A$ du bord de fuite&nbsp;: $\mathrm{St} = f A/U$.
+
+</div>
+
+**Ce qu'il compare.** Pendant une période $1/f$, le fluide parcourt la distance $U/f$. Le nombre de Strouhal compare la taille $L$ de l'objet à cette distance&nbsp;; c'est aussi le rapport du temps de passage du fluide, $L/U$, à la période. Derrière un cylindre qui lâche des tourbillons à $\mathrm{St} \approx 0{,}2$, deux tourbillons de la même rangée sont ainsi séparés d'environ cinq diamètres.
+
+**Dans les équations.** $\mathrm{St}$ est le rapport du terme instationnaire $\partial\vec v/\partial t$, de l'ordre de $f U$, au terme convectif $(\vec v\cdot\vec\nabla)\\,\vec v$, de l'ordre de $U^2/L$.
+
+- Si $\mathrm{St} \ll 1$, l'écoulement est **quasi stationnaire**&nbsp;: on néglige $\partial\vec v/\partial t$, et l'écoulement est à chaque instant celui, stationnaire, qui correspond aux conditions de cet instant. Une rivière dont le débit varie au fil de la journée ($L = 100$&nbsp;m, $U = 1$&nbsp;m/s, $f = 1/\text{jour}$, soit $\mathrm{St} \approx 10^{-3}$) passe ainsi par une suite d'états stationnaires.
+- Si $\mathrm{St} \gg 1$, le fluide oscille sur place sans avoir le temps d'être transporté&nbsp;: on néglige le terme convectif, et l'équation de Navier-Stokes devient **linéaire**,
+
+$$\rho\\,\frac{\partial \vec v}{\partial t} = -\vec\nabla p + \eta\\,\Delta\vec v.$$
+
+  C'est le cas de l'air devant la membrane d'un haut-parleur ($f = 1$&nbsp;kHz, $L = 10$&nbsp;cm, vitesse d'oscillation de l'ordre du centimètre par seconde, soit $\mathrm{St} \sim 10^4$), et plus généralement de l'acoustique. La viscosité n'agit alors que dans une couche d'épaisseur $\sqrt{\nu/(\pi f)}$ le long des parois.
+- Si $\mathrm{St}$ est de l'ordre de 1, oscillation et transport interagissent&nbsp;: c'est le domaine des sillages tourbillonnaires et du vol battu.
+
+**Fréquence subie ou fréquence choisie.** Quand la fréquence est imposée, $\mathrm{St}$ est un paramètre de l'expérience. Quand elle est produite par l'écoulement, $\mathrm{St}$ est un résultat&nbsp;: derrière un cylindre, il reste voisin de 0,2 pour des Reynolds allant de quelques centaines à $2\times 10^5$. Cette constance a des usages pratiques. Les **débitmètres à vortex** placent un obstacle dans une conduite et mesurent la fréquence des tourbillons qu'il lâche&nbsp;: la vitesse s'en déduit par $U = f D/\mathrm{St}$. Les fils qui sifflent dans le vent, et les structures qui entrent en résonance avec leur sillage, relèvent du même calcul (voir la section sur le nombre de Reynolds).
+
+**Le vol et la nage.** Une aile ou une nageoire qui bat dans un courant laisse derrière elle une rangée de tourbillons. À faible $\mathrm{St}$, ils sont disposés comme derrière un cylindre et le fluide est ralenti en moyenne&nbsp;: l'aile freine. Au-delà de $\mathrm{St} \approx 0{,}2$, les tourbillons changent de rangée, entraînent entre eux un jet dirigé vers l'arrière, et l'aile propulse. Le rendement de la propulsion est maximal pour $\mathrm{St}$ entre 0,2 et 0,4 environ. Une étude portant sur des dizaines d'espèces (oiseaux, chauves-souris, insectes, dauphins, requins, poissons) a montré que les animaux volent et nagent en croisière précisément dans cette plage (Taylor, Nudds et Thomas, 2003).
+
+<div class="dyn-fig">
+<div class="fig-titre">Une aile qui bat dans un courant</div>
+<div class="ad-st"></div>
+<p class="dyn-cap">Coupe d'une aile mince, ou d'une nageoire, qui monte et descend sans tourner dans un courant venant de la gauche&nbsp;; l'amplitude crête à crête vaut une demi-corde, et le curseur règle la fréquence du battement. Couleurs et traceurs comme pour le cylindre. La courbe à droite est le profil de la vitesse horizontale moyenne, trois cordes derrière l'aile&nbsp;: à gauche du pointillé, le fluide est ralenti (sillage&nbsp;: l'aile freine)&nbsp;; à droite, il est accéléré (jet&nbsp;: l'aile propulse). Re&nbsp;=&nbsp;150, simulation par la méthode de Boltzmann sur réseau dans le référentiel de l'aile.</p>
 </div>
 
 ## Froude&nbsp;: inertie contre pesanteur
@@ -144,6 +274,19 @@ où $g$ est l'accélération de la pesanteur. Pour un écoulement à surface lib
 - Si $\mathrm{Fr} > 1$, l'écoulement est **torrentiel**&nbsp;: toutes les vagues sont emportées vers l'aval, et l'eau en amont d'un obstacle ignore sa présence.
 
 C'est la même situation que pour le son et le nombre de Mach, la vitesse des vagues jouant le rôle de celle du son.
+
+**Dans les équations.** $\mathrm{Fr}^2$ est le rapport du terme convectif au poids. Pour une rivière peu profonde devant la longueur des vagues qui la parcourent, la pression est hydrostatique sur chaque verticale, et l'on peut moyenner l'équation de Navier-Stokes sur la profondeur. En négligeant les frottements, on obtient les **équations de Saint-Venant**, que résout la simulation plus bas. Pour un écoulement à une dimension, de profondeur $h(x,t)$ et de vitesse $u(x,t)$, au-dessus d'un fond de hauteur $z\_b(x)$&nbsp;:
+
+$$\begin{aligned}\frac{\partial h}{\partial t} + \frac{\partial (h u)}{\partial x} &= 0,\\\\ \frac{\partial u}{\partial t} + u\\,\frac{\partial u}{\partial x} + g\\,\frac{\partial (h + z\_b)}{\partial x} &= 0.\end{aligned}$$
+
+La première exprime la conservation de l'eau, la seconde la deuxième loi de Newton&nbsp;: une particule d'eau accélère vers les endroits où la surface $h + z\_b$ est plus basse. Adimensionnée avec la profondeur $h\_0$ et la vitesse $U$, la seconde équation devient
+
+$$\begin{aligned}&\frac{\partial u^\star}{\partial t^\star} + u^\star\\,\frac{\partial u^\star}{\partial x^\star}\\\\ &\qquad + \frac{1}{\mathrm{Fr}^2}\\,\frac{\partial (h^\star + z\_b^\star)}{\partial x^\star} = 0.\end{aligned}$$
+
+- Si $\mathrm{Fr} \ll 1$, le terme de pesanteur domine&nbsp;: $\partial(h + z\_b)/\partial x \approx 0$, la surface reste presque plane et horizontale, comme si un couvercle rigide la maintenait. C'est pourquoi la surface d'une rivière lente ne «&nbsp;voit&nbsp;» presque pas les bosses du fond.
+- Si $\mathrm{Fr} \gg 1$, la pesanteur ne modifie presque pas la vitesse au passage d'un obstacle&nbsp;: la vitesse reste à peu près constante, donc la profondeur aussi, et la surface suit les reliefs du fond.
+
+On montre que de petites perturbations se propagent le long de la rivière aux vitesses $u + \sqrt{g h}$ et $u - \sqrt{g h}$. En régime fluvial, la seconde est négative&nbsp;: une partie de l'information remonte le courant. En régime torrentiel, les deux sont positives.
 
 **Au-dessus d'une bosse.** Considérons une rivière de débit $q = U h$ par unité de largeur, qui passe au-dessus d'une bosse du lit de hauteur $a$. En négligeant les frottements, la charge spécifique $E = h + U^2/(2g)$, c'est-à-dire l'énergie mécanique par unité de poids mesurée depuis le fond, diminue de $a$ au-dessus de la bosse (le théorème de Bernoulli conserve $E + a$ le long de la surface). Or, à débit fixé,
 
@@ -193,6 +336,19 @@ $$\frac{\Delta \rho}{\rho} \sim \frac{U^2}{2c^2} = \frac{\mathrm{Ma}^2}{2}.$$
 
 Pour $\mathrm{Ma} < 0{,}3$, la masse volumique varie de moins de 5&nbsp;%, et l'on traite l'air comme un fluide **incompressible**&nbsp;: c'est le cas de presque tous les écoulements de la vie courante, y compris le vent autour d'une voiture.
 
+**Dans les équations.** Le nombre de Mach intervient dans la conservation de la masse. Divisons-la par $\rho$ en suivant le fluide&nbsp;:
+
+$$\frac{1}{\rho}\left(\frac{\partial \rho}{\partial t} + \vec v\cdot\vec\nabla\rho\right) + \mathrm{div}\\,\vec v = 0.$$
+
+Le premier terme est de l'ordre de $(\Delta\rho/\rho)\\,U/L \sim \mathrm{Ma}^2\\,U/L$, le second de l'ordre de $U/L$.
+
+- Si $\mathrm{Ma} \ll 1$, on néglige le premier&nbsp;: $\mathrm{div}\\,\vec v = 0$, l'écoulement est **incompressible**. La pression n'est plus alors qu'une inconnue qui s'ajuste instantanément dans tout le fluide pour maintenir cette condition&nbsp;: tout se passe comme si le son allait infiniment vite.
+- Sinon, la masse volumique et la pression varient ensemble. Pour de petites perturbations d'un écoulement uniforme de vitesse $U$ selon $x$, écrites $\vec v = U\\,\vec e\_x + \vec\nabla\varphi$, on obtient à deux dimensions l'équation linéarisée
+
+$$\left(1 - \mathrm{Ma}^2\right)\frac{\partial^2 \varphi}{\partial x^2} + \frac{\partial^2 \varphi}{\partial y^2} = 0.$$
+
+  Pour $\mathrm{Ma} < 1$, c'est, à un étirement de $x$ près, l'équation de Laplace&nbsp;: une perturbation se fait sentir dans toutes les directions, y compris vers l'amont. Pour $\mathrm{Ma} > 1$, le coefficient de $\partial^2\varphi/\partial x^2$ change de signe et l'équation devient une équation d'ondes, où $x$ joue le rôle du temps. Ses solutions sont de la forme $F\left(x - \sqrt{\mathrm{Ma}^2 - 1}\\;y\right)$&nbsp;: la perturbation reste confinée le long de droites dont l'angle $\mu$ avec l'écoulement vérifie $\tan\mu = 1/\sqrt{\mathrm{Ma}^2 - 1}$, c'est-à-dire $\sin\mu = 1/\mathrm{Ma}$. Ce sont les lignes de Mach, et l'on retrouve le cône calculé plus bas. Le passage de $\mathrm{Ma} = 1$ change la nature même de l'équation.
+
 - **Subsonique** ($\mathrm{Ma} < 0{,}8$ environ)&nbsp;: les perturbations de pression précèdent l'objet, et l'air s'écarte avant son arrivée.
 - **Transsonique** ($0{,}8 < \mathrm{Ma} < 1{,}2$)&nbsp;: une partie de l'écoulement autour de l'objet devient supersonique, des ondes de choc apparaissent, la traînée augmente fortement (le «&nbsp;mur du son&nbsp;»).
 - **Supersonique** ($\mathrm{Ma} > 1$)&nbsp;: l'air ne peut plus être prévenu&nbsp;; il subit des ondes de choc qui le compriment brusquement. Au-delà de $\mathrm{Ma} \approx 5$ (**hypersonique**), l'échauffement de l'air comprimé domine.
@@ -238,10 +394,23 @@ où $\gamma$ est la tension superficielle du liquide (en $\mathrm{N\cdot m^{-1}}
 
 **Ce qu'il compare.** La tension superficielle est l'énergie qu'il faut fournir pour créer une unité d'aire de surface liquide. Elle tend à minimiser la surface, donc à donner des gouttes sphériques et à refermer les déchirures. Elle crée, dans une goutte de taille $L$, une surpression de l'ordre de $\gamma/L$ (la pression de Laplace). L'inertie d'un liquide qui arrive à la vitesse $U$ crée des pressions de l'ordre de $\rho U^2$. Leur rapport est $\mathrm{We}$. De façon équivalente, c'est le rapport entre l'énergie cinétique d'une goutte, de l'ordre de $\rho L^3 U^2$, et son énergie de surface, de l'ordre de $\gamma L^2$.
 
+**Dans les équations.** La tension superficielle n'apparaît pas dans l'équation de Navier-Stokes, mais dans la condition aux limites à la surface du liquide. Adimensionnée avec $\rho U^2$, la loi de Laplace s'écrit
+
+$$p^\star\_{\text{int}} - p^\star\_{\text{ext}} = \frac{1}{\mathrm{We}}\left(\frac{1}{R\_1^\star} + \frac{1}{R\_2^\star}\right).$$
+
+- Si $\mathrm{We} \gg 1$, le saut de pression est négligeable&nbsp;: la surface se déforme au gré de l'écoulement, comme une frontière libre sans tension.
+- Si $\mathrm{We} \ll 1$, les pressions dues à l'écoulement ne peuvent pas compenser une courbure inégale&nbsp;: la surface doit avoir presque la même courbure partout, et une goutte libre est une sphère.
+
 - **À petit Weber**, la tension superficielle tient le liquide&nbsp;: les gouttes restent rondes, rebondissent les unes sur les autres, un robinet goutte.
 - **À grand Weber**, l'inertie déforme et déchire le liquide&nbsp;: jets, éclaboussures, pulvérisation.
 
 **Pourquoi un jet se coupe en gouttes.** Un cylindre de liquide de rayon $a$ n'a pas la plus petite surface possible pour son volume. Si son rayon se met à onduler avec une longueur d'onde supérieure à son périmètre $2\pi a$, sa surface diminue à volume constant&nbsp;: la tension superficielle amplifie l'ondulation au lieu de la corriger. C'est l'**instabilité de Rayleigh-Plateau**. L'ondulation qui croît le plus vite a une longueur d'onde d'environ $9a$, et elle coupe le jet en gouttes de rayon voisin de $1{,}9\\,a$. Le temps de croissance, de l'ordre de $\sqrt{\rho a^3/\gamma}$, ne dépend pas de la vitesse du jet&nbsp;: plus le jet va vite, plus il parcourt de distance avant de se rompre. Le nombre de Weber fixe ainsi la longueur intacte du jet, qui croît comme $\sqrt{\mathrm{We}}$ en diamètres.
+
+La loi de Laplace permet de comprendre ce mécanisme. Pour un jet dont le rayon ondule selon $r(z) = a\left(1 + \varepsilon\cos kz\right)$, avec $\varepsilon \ll 1$, la courbure du cercle de section vaut environ $1/r$, et celle du profil, vue de côté, environ $-\\,\mathrm d^2 r/\mathrm dz^2$. Au premier ordre en $\varepsilon$,
+
+$$\begin{aligned}&\frac{1}{R\_1} + \frac{1}{R\_2}\\\\ &\qquad\approx \frac{1}{a}\Big[1 + \varepsilon\left(k^2 a^2 - 1\right)\cos kz\Big].\end{aligned}$$
+
+Si $k a < 1$, c'est-à-dire si la longueur d'onde $2\pi/k$ dépasse le périmètre $2\pi a$, le crochet est plus petit dans les renflements ($\cos kz = 1$) que dans les étranglements&nbsp;: la pression y est plus faible, le liquide est chassé des étranglements vers les renflements, et l'ondulation s'amplifie.
 
 Les imprimantes à jet d'encre continu exploitent cette instabilité&nbsp;: une vibration imposée à la buse choisit la longueur d'onde, et le jet se fragmente en gouttes toutes identiques, plusieurs dizaines de milliers par seconde.
 
@@ -265,6 +434,19 @@ La **longueur capillaire** $\ell\_c$ vaut 2,7&nbsp;mm pour l'eau, 1,9&nbsp;mm po
 </div>
 
 **Ce qu'il compare.** Dans une goutte de taille $L$, la pression hydrostatique varie de $\rho g L$ entre le haut et le bas, tandis que la tension superficielle crée une pression de l'ordre de $\gamma/L$. Leur rapport est $\mathrm{Bo}$. La pesanteur l'emporte pour les objets plus grands que $\ell\_c$, la tension superficielle pour les plus petits. Le nombre de Bond ne fait pas intervenir de vitesse&nbsp;: il décrit des liquides au repos. On remarque que $\mathrm{Bo} = \mathrm{We}/\mathrm{Fr}^2$.
+
+**Dans les équations.** Pour un liquide au repos, l'équation de Navier-Stokes se réduit à $\vec\nabla p = \rho\\,\vec g$&nbsp;: la pression croît avec la profondeur $z$ comptée depuis le sommet de la goutte, $p = p\_0 + \rho g z$. À la surface, la loi de Laplace impose donc
+
+$$\gamma\left(\frac{1}{R\_1} + \frac{1}{R\_2}\right) = \frac{2\gamma}{b} + \rho\\,g\\,z,$$
+
+où $b$ est le rayon de courbure au sommet. Avec les longueurs mesurées en unités de $L$&nbsp;:
+
+$$\frac{1}{R\_1^\star} + \frac{1}{R\_2^\star} = \frac{2}{b^\star} + \mathrm{Bo}\\;z^\star.$$
+
+C'est l'équation de Young-Laplace, que résout la simulation plus bas.
+
+- Si $\mathrm{Bo} \ll 1$, le dernier terme est négligeable&nbsp;: la courbure est la même partout, et la goutte est une calotte de sphère.
+- Si $\mathrm{Bo} \gg 1$, le dernier terme impose une courbure faible presque partout&nbsp;: le dessus de la goutte est plat. La courbure ne redevient importante que sur une bande, au bord, de largeur $L/\sqrt{\mathrm{Bo}} = \ell\_c$&nbsp;: c'est encore une couche mince.
 
 - **$\mathrm{Bo} \ll 1$**&nbsp;: les gouttes sont des calottes sphériques (rosée, gouttelettes sur une vitre)&nbsp;; un insecte peut marcher sur l'eau&nbsp;; l'eau monte dans un tube fin (loi de Jurin, hauteur $2\ell\_c^2\cos\theta/r$ pour un tube de rayon $r$&nbsp;: 1,5&nbsp;cm pour un tube de 1&nbsp;mm de rayon en verre propre).
 - **$\mathrm{Bo} \gg 1$**&nbsp;: les gouttes s'aplatissent en **flaques**, dont l'épaisseur ne dépend plus du volume.
@@ -296,6 +478,13 @@ où $D$ est le coefficient de diffusion (en $\mathrm{m^2\cdot s^{-1}}$) de la gr
 
 **Ce qu'il compare.** Une substance dissoute (sucre, colorant, polluant) ou la chaleur sont transportées de deux façons&nbsp;: emportées par l'écoulement (advection), ou étalées par l'agitation moléculaire (diffusion). La diffusion étale une tache sur une distance $L$ en un temps $L^2/D$&nbsp;; l'écoulement la déplace de $L$ en un temps $L/U$. Le rapport de ces deux temps est $\mathrm{Pe}$. Le nombre de Reynolds est le nombre de Péclet de la quantité de mouvement, dont la viscosité $\nu$ est le coefficient de diffusion.
 
+**Dans les équations.** Adimensionnée avec $L$, $U$ et le temps de transport $L/U$, l'équation de transport s'écrit
+
+$$\frac{\partial c}{\partial t^\star} + \vec v^{\\,\star}\cdot\vec\nabla^\star c = \frac{1}{\mathrm{Pe}}\\,\Delta^\star c.$$
+
+- Si $\mathrm{Pe} \ll 1$, l'advection est négligeable devant la diffusion, et l'on obtient l'**équation de la diffusion** $\partial c/\partial t = D\\,\Delta c$ (avec pour échelle de temps $L^2/D$), ou, en régime permanent, l'équation de Laplace $\Delta c = 0$.
+- Si $\mathrm{Pe} \gg 1$, on néglige la diffusion&nbsp;: $\partial c/\partial t + \vec v\cdot\vec\nabla c = 0$. La concentration de chaque particule de fluide se conserve le long de sa trajectoire. L'écoulement déforme une tache sans jamais la diluer, et, pour un fluide incompressible, sans changer son aire. Mais c'est une perturbation singulière&nbsp;: en étirant la tache, l'écoulement crée des gradients de plus en plus forts, et la diffusion reprend son rôle à une échelle d'autant plus fine que $\mathrm{Pe}$ est grand.
+
 - **$\mathrm{Pe} \ll 1$**&nbsp;: la diffusion efface les détails plus vite que l'écoulement ne les crée.
 - **$\mathrm{Pe} \gg 1$**&nbsp;: la substance suit l'écoulement, qui l'étire en filaments. La diffusion n'agit qu'à l'échelle de ces filaments.
 
@@ -324,6 +513,16 @@ pour une couche de fluide d'épaisseur $H$ chauffée par le bas, avec un écart 
 
 **Ce qu'il compare.** Une couche de fluide chauffée par le bas a son fluide chaud, plus léger, sous le fluide froid, plus lourd. Une bulle de fluide chaud de taille $H$ subit une poussée d'Archimède et tend à monter. Deux effets s'y opposent&nbsp;: la viscosité freine son mouvement, et la diffusion thermique lui fait perdre son excès de chaleur, donc sa poussée. Freinée par la viscosité, la bulle monte à une vitesse de l'ordre de $U \sim g\beta\Delta T H^2/\nu$ et traverse la couche en un temps $H/U$. La chaleur diffuse sur la distance $H$ en un temps $H^2/\kappa$. Le rapport de ces deux temps est $\mathrm{Ra}$&nbsp;: si la bulle a perdu sa chaleur avant d'avoir pu monter, rien ne se passe.
 
+**Dans les équations.** Dans l'approximation de Boussinesq, on ne tient compte de la variation de la masse volumique avec la température, $\rho = \rho\_0\left[1 - \beta\\,(T - T\_0)\right]$, que dans le poids, où elle crée la poussée d'Archimède. En incluant la partie constante du poids dans la pression, les équations de Navier-Stokes et de la chaleur s'écrivent
+
+$$\begin{aligned}&\rho\_0\left(\frac{\partial \vec v}{\partial t} + (\vec v\cdot\vec\nabla)\\,\vec v\right)\\\\ &\qquad= -\vec\nabla p + \eta\\,\Delta\vec v\\\\ &\qquad\quad - \rho\_0\\,\beta\\,(T - T\_0)\\,\vec g,\\\\[6pt] &\frac{\partial T}{\partial t} + \vec v\cdot\vec\nabla T = \kappa\\,\Delta T.\end{aligned}$$
+
+Mesurons les longueurs en unités de $H$, les temps en unités du temps de diffusion de la chaleur $H^2/\kappa$, les vitesses en unités de $\kappa/H$, et l'écart de température par $\theta = (T - T\_0)/\Delta T$. Il vient
+
+$$\begin{aligned}&\frac{1}{\mathrm{Pr}}\left(\frac{\partial \vec v^{\\,\star}}{\partial t^\star} + (\vec v^{\\,\star}\cdot\vec\nabla^\star)\\,\vec v^{\\,\star}\right)\\\\ &\qquad= -\vec\nabla^\star p^\star + \Delta^\star\vec v^{\\,\star} + \mathrm{Ra}\\;\theta\\,\vec e\_z,\\\\[6pt] &\frac{\partial \theta}{\partial t^\star} + \vec v^{\\,\star}\cdot\vec\nabla^\star\theta = \Delta^\star\theta,\end{aligned}$$
+
+où $\vec e\_z$ est dirigé vers le haut et $\mathrm{Pr} = \nu/\kappa$ est le nombre de Prandtl. Deux nombres suffisent donc à décrire le problème. Le fluide immobile, avec une température qui décroît linéairement de bas en haut, est une solution quel que soit $\mathrm{Ra}$&nbsp;; $\mathrm{Ra}$ mesure l'intensité de la poussée qui tend à le déstabiliser, face à la viscosité et à la diffusion thermique. Une analyse de stabilité de cette solution donne le seuil 1&nbsp;708. Quand $\mathrm{Pr} \gg 1$ (huiles, manteau terrestre), le membre de gauche de la première équation est négligeable&nbsp;: l'inertie ne joue aucun rôle, et la convection est un écoulement de Stokes entraîné par la poussée d'Archimède.
+
 - **$\mathrm{Ra} < 1\\,708$** (entre deux plaques rigides)&nbsp;: le fluide reste immobile et la chaleur traverse la couche par **conduction**.
 - **Au-delà**, le repos est instable et la **convection** s'installe en rouleaux réguliers, à peu près aussi larges que la couche est épaisse.
 - **À grand Rayleigh**, les rouleaux se déforment, deviennent instationnaires et lâchent des panaches, puis la convection devient turbulente. Les seuils de ces transitions dépendent du fluide (par son nombre de Prandtl, défini ci-dessous) et de la géométrie. La simulation, plane, retarde ces transitions&nbsp;: dans une vraie couche d'air, en trois dimensions, les rouleaux se mettent à osciller bien plus tôt.
@@ -346,7 +545,6 @@ Henri Bénard a observé en 1900 de très belles cellules hexagonales dans une f
 
 | Nombre | Définition | Il compare | Exemple |
 |:--|:-:|:--|:--|
-| Strouhal | $f L / U$ | une fréquence au temps de passage de l'écoulement | allée de von Kármán&nbsp;: 0,2 |
 | Prandtl | $\nu / \kappa$ | diffusion de la quantité de mouvement et de la chaleur | air&nbsp;: 0,7&nbsp;; eau&nbsp;: 7 |
 | Schmidt | $\nu / D$ | diffusion de la quantité de mouvement et de la matière | sel dans l'eau&nbsp;: 700 |
 | capillaire | $\eta U / \gamma$ | viscosité et tension superficielle | étalement d'une goutte, enduction d'un film |
@@ -358,7 +556,7 @@ Henri Bénard a observé en 1900 de très belles cellules hexagonales dans une f
 
 </div>
 
-Dans ce tableau, $f$ désigne selon la ligne une fréquence ou le paramètre de Coriolis $2\Omega\sin\varphi$ (environ $10^{-4}\ \mathrm{s^{-1}}$ sous nos latitudes), $\lambda$ le libre parcours moyen des molécules, $N$ la fréquence de flottabilité d'un fluide stratifié et $\omega$ la pulsation. Le nombre de Rossby explique que la force de Coriolis organise les cyclones mais ne choisit pas le sens de rotation de l'eau qui s'écoule d'un lavabo&nbsp;: voir la page [Coriolis](/physique/meca/coriolis/).
+Dans ce tableau, $f$ désigne le paramètre de Coriolis $2\Omega\sin\varphi$ (environ $10^{-4}\ \mathrm{s^{-1}}$ sous nos latitudes), $\lambda$ le libre parcours moyen des molécules, $N$ la fréquence de flottabilité d'un fluide stratifié et $\omega$ la pulsation. Le nombre de Rossby explique que la force de Coriolis organise les cyclones mais ne choisit pas le sens de rotation de l'eau qui s'écoule d'un lavabo&nbsp;: voir la page [Coriolis](/physique/meca/coriolis/).
 
 ## Sources
 
@@ -366,6 +564,7 @@ Dans ce tableau, $f$ désigne selon la ligne une fréquence ou le paramètre de 
  de Gennes, P.-G., Brochard-Wyart, F. et Quéré, D. *Gouttes, bulles, perles et ondes*, Belin (2002).<br>
  Purcell, E. M. «&nbsp;Life at low Reynolds number&nbsp;», *American Journal of Physics* 45 (1), 3-11 (1977). [🌐](https://doi.org/10.1119/1.10903)<br>
  Williamson, C. H. K. «&nbsp;Vortex dynamics in the cylinder wake&nbsp;», *Annual Review of Fluid Mechanics* 28, 477-539 (1996). [🌐](https://doi.org/10.1146/annurev.fl.28.010196.002401)<br>
+ Taylor, G. K., Nudds, R. L. et Thomas, A. L. R. «&nbsp;Flying and swimming animals cruise at a Strouhal number tuned for high power efficiency&nbsp;», *Nature* 425, 707-711 (2003). [🌐](https://doi.org/10.1038/nature02000)<br>
  Eggers, J. et Villermaux, E. «&nbsp;Physics of liquid jets&nbsp;», *Reports on Progress in Physics* 71, 036601 (2008). [🌐](https://doi.org/10.1088/0034-4885/71/3/036601)<br>
  Alexander, R. McN. «&nbsp;Walking and running&nbsp;», *American Scientist* 72, 348-354 (1984).<br>
  Van Dyke, M. *An Album of Fluid Motion*, Parabolic Press (1982).
