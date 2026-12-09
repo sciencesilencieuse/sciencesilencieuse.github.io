@@ -530,12 +530,7 @@ La plupart des physiciens pensent aujourd'hui que l'information ressort, subtile
 ## Sources
 
 > Lutz, E. et Ciliberto, S. « Information: From Maxwell's demon to Landauer's eraser », *Physics Today* 68 (9), 30 (2015). [🌐](https://physicstoday.aip.org/features/information-from-maxwells-demon-to-landauers-eraser)<br>
-Szilard, L. « Über die Entropieverminderung in einem thermodynamischen System bei Eingriffen intelligenter Wesen », *Zeitschrift für Physik* 53, 840 (1929).<br>
-Landauer, R. « Irreversibility and heat generation in the computing process », *IBM Journal of Research and Development* 5, 183 (1961).<br>
 Bennett, C. H. « The thermodynamics of computation, a review », *International Journal of Theoretical Physics* 21, 905 (1982).<br>
-Toyabe, S. *et al.* « Experimental demonstration of information-to-energy conversion and validation of the generalized Jarzynski equality », *Nature Physics* 6, 988 (2010).<br>
-Bérut, A. *et al.* « Experimental verification of Landauer's principle linking information and thermodynamics », *Nature* 483, 187 (2012).<br>
-Sagawa, T. et Ueda, M. « Second law of thermodynamics with discrete quantum feedback control », *Physical Review Letters* 100, 080403 (2008).<br>
 Jaynes, E. T. « The Gibbs Paradox », dans *Maximum Entropy and Bayesian Methods*, Kluwer (1992). [🌐](https://bayes.wustl.edu/etj/articles/gibbs.paradox.pdf)<br>
 Bekenstein, J. D. « Black Holes and Entropy », *Physical Review D* 7, 2333 (1973).<br>
 Egan, C. A. et Lineweaver, C. H. « A Larger Estimate of the Entropy of the Universe », *The Astrophysical Journal* 710, 1825 (2010). [🌐](https://arxiv.org/abs/0909.3983)

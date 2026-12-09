@@ -41,7 +41,6 @@ mjx-container[display="true"]
 
 Une goutte de pluie, une rivière, le sillage d'un pétrolier et la fumée qui monte d'une bougie obéissent aux mêmes équations, celles de Navier et Stokes. Ce qui fait la différence entre ces écoulements est le **poids relatif** des termes de ces équations&nbsp;: inertie, viscosité, pesanteur, tension superficielle, compressibilité, diffusion... Chacun de ces rapports est mesuré par un nombre sans dimension. Quand ce nombre franchit un certain seuil, l'écoulement change de nature&nbsp;: il passe d'un **régime** à un autre.
 
-Cette page commence par écrire ces équations et par montrer comment la concurrence entre leurs termes fait apparaître les nombres sans dimension. Elle présente ensuite huit de ces nombres. Pour chacun, elle précise ce qu'il compare, quels termes des équations deviennent négligeables quand il est petit ou grand, les régimes qu'il sépare, avec des exemples de la vie courante, et propose une simulation dans laquelle un curseur fait varier le nombre et passer d'un régime à l'autre.
 
 ## Pourquoi des nombres sans dimension
 
@@ -563,9 +562,6 @@ Dans ce tableau, $f$ désigne le paramètre de Coriolis $2\Omega\sin\varphi$ (en
 > Guyon, É., Hulin, J.-P. et Petit, L. *Hydrodynamique physique*, 3<sup>e</sup> édition, EDP Sciences / CNRS Éditions (2012).<br>
  de Gennes, P.-G., Brochard-Wyart, F. et Quéré, D. *Gouttes, bulles, perles et ondes*, Belin (2002).<br>
  Purcell, E. M. «&nbsp;Life at low Reynolds number&nbsp;», *American Journal of Physics* 45 (1), 3-11 (1977). [🌐](https://doi.org/10.1119/1.10903)<br>
- Williamson, C. H. K. «&nbsp;Vortex dynamics in the cylinder wake&nbsp;», *Annual Review of Fluid Mechanics* 28, 477-539 (1996). [🌐](https://doi.org/10.1146/annurev.fl.28.010196.002401)<br>
- Taylor, G. K., Nudds, R. L. et Thomas, A. L. R. «&nbsp;Flying and swimming animals cruise at a Strouhal number tuned for high power efficiency&nbsp;», *Nature* 425, 707-711 (2003). [🌐](https://doi.org/10.1038/nature02000)<br>
- Eggers, J. et Villermaux, E. «&nbsp;Physics of liquid jets&nbsp;», *Reports on Progress in Physics* 71, 036601 (2008). [🌐](https://doi.org/10.1088/0034-4885/71/3/036601)<br>
  Alexander, R. McN. «&nbsp;Walking and running&nbsp;», *American Scientist* 72, 348-354 (1984).<br>
  Van Dyke, M. *An Album of Fluid Motion*, Parabolic Press (1982).
 
