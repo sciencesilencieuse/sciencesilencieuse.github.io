@@ -25,6 +25,8 @@ Les **probabilités** sont des calculs a priori, visant à prédire les issues d
   <a href="./lois/#densité-de-probabilités" class="math-btn">Densité de probabilité</a>
   <a href="./lois/#loi-normale" class="math-btn">Normale</a>
   <a href="./lois/#loi-de-poisson" class="math-btn">Poisson</a>
+  <a href="./lois/#autobus" class="math-btn">Paradoxe de l'autobus</a>
+  <a href="./lois/#files-attente" class="math-btn">Files d'attente</a>
   <a href="./lois/#autres-lois" class="math-btn">Autres lois</a>
 </div>
 </div>
