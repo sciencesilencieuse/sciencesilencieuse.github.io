@@ -277,19 +277,19 @@ La première règle se lit sur la règle graduée&nbsp;: décaler toutes les mas
 
 <div class="fig">
 <svg viewBox="0 0 460 215" role="img" aria-label="Les écarts à la moyenne vus comme des vecteurs : pour des variables indépendantes, ils sont perpendiculaires et les écarts-types se composent comme les côtés d'un triangle rectangle ; pour des variables corrélées, l'angle est aigu et la somme est plus dispersée.">
-<defs><marker id="py-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
+<defs><marker id="py-b" viewBox="0 0 12 7" refX="3" refY="3.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="7" orient="auto"><path d="M0,0 L12,3.5 L0,7 L3,3.5 z" fill="#004D80"/></marker><marker id="py-v" viewBox="0 0 12 7" refX="3" refY="3.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="7" orient="auto"><path d="M0,0 L12,3.5 L0,7 L3,3.5 z" fill="#006C65"/></marker><marker id="py-r" viewBox="0 0 12 7" refX="3" refY="3.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="7" orient="auto"><path d="M0,0 L12,3.5 L0,7 L3,3.5 z" fill="#970E53"/></marker></defs>
 <g font-family="Georgia,serif" font-size="13" fill="#334155" text-anchor="middle">
 <text x="110" y="18">indépendantes</text>
 <text x="345" y="18">corrélées positivement</text>
 </g>
 <path d="M150,175 h-12 v-12 h12" fill="none" stroke="#64748B" stroke-width="1"/>
-<g stroke-width="2.6" fill="none" marker-end="url(#py-fl)">
-<line x1="30" y1="175" x2="148" y2="175" stroke="#004D80"/>
-<line x1="150" y1="175" x2="150" y2="87" stroke="#006C65"/>
-<line x1="30" y1="175" x2="148" y2="87" stroke="#970E53"/>
-<line x1="250" y1="175" x2="368" y2="175" stroke="#004D80"/>
-<line x1="370" y1="175" x2="426" y2="108" stroke="#006C65"/>
-<line x1="250" y1="175" x2="425" y2="107" stroke="#970E53"/>
+<g stroke-width="2.2" fill="none">
+<line x1="30" y1="175" x2="139" y2="175" stroke="#004D80" marker-end="url(#py-b)"/>
+<line x1="150" y1="175" x2="150" y2="96" stroke="#006C65" marker-end="url(#py-v)"/>
+<line x1="30" y1="175" x2="140.8" y2="92.4" stroke="#970E53" marker-end="url(#py-r)"/>
+<line x1="250" y1="175" x2="359" y2="175" stroke="#004D80" marker-end="url(#py-b)"/>
+<line x1="370" y1="175" x2="420.2" y2="114.9" stroke="#006C65" marker-end="url(#py-v)"/>
+<line x1="250" y1="175" x2="416.6" y2="110.3" stroke="#970E53" marker-end="url(#py-r)"/>
 </g>
 <line x1="370" y1="175" x2="370" y2="85" stroke="#006C65" stroke-width="1.2" stroke-dasharray="4 4"/>
 <path d="M370,150 A25,25 0 0 1 386,156" fill="none" stroke="#64748B" stroke-width="1.2"/>
