@@ -6,7 +6,7 @@ weight = 6
 
 # Mécanique des fluides
 
-Le miel qui coule d'une cuillère, la fumée d'une cigarette, une rivière, le vent autour d'un avion obéissent aux mêmes équations. Ce qui les distingue tient en quelques nombres sans dimension, qui disent quels effets l'emportent.
+Le miel qui coule d'une cuillère, la fumée d'une cigarette, une rivière, le vent autour d'un avion obéissent aux mêmes équations. Ce qui les distingue tient en quelques nombres sans dimension, qui disent quels effets l'emportent. L'un d'eux, le nombre de Mach, sépare deux mondes où un gaz réagit à l'inverse à un rétrécissement.
 
 <div class="math-container">
 
@@ -18,6 +18,14 @@ Le miel qui coule d'une cuillère, la fumée d'une cigarette, une rivière, le v
 <h3><a href="./adimensionnes/">Nombres sans dimension</a></h3>
 </div>
 <div class="carte-texte">Les termes des équations de la mécanique des fluides se font concurrence, et le rapport de deux d'entre eux est un nombre sans dimension&nbsp;: Reynolds, Strouhal, Froude, Mach, Weber, Bond, Péclet, Rayleigh. Pour chacun, les termes que l'on peut négliger, les régimes qu'il sépare, des exemples, et une simulation où un curseur fait passer d'un régime à l'autre.</div>
+</div>
+
+<div class="math-card c-orange">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M17 17.5C21 17.5 22 22 25 22S33 17 41 13.5V34.5C33 31 28 26 25 26S21 30.5 17 30.5z" style="fill:var(--acc);opacity:0.35"/><rect x="3" y="14" width="14" height="20" rx="2.5" style="fill:#4B5563"/><path d="M17 16.5C21 16.5 22 21.5 25 21.5S33 16 41 12.5M17 31.5C21 31.5 22 26.5 25 26.5S33 32 41 35.5" style="fill:none;stroke:#4B5563;stroke-width:2.2;stroke-linecap:round"/><path d="M41 14L46 24L41 34" style="fill:none;stroke:var(--acc2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M28.5 24h8" style="fill:none;stroke:var(--acc2);stroke-width:2;stroke-linecap:round"/><path d="M34 21.5L37 24L34 26.5" style="fill:none;stroke:var(--acc2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./tuyeres/">Tuyères</a></h3>
+</div>
+<div class="carte-texte">Pourquoi un moteur-fusée rétrécit puis évase le tube par lequel sortent ses gaz. Trois principes, la masse, la loi de Newton et la compression sans échange de chaleur, suffisent à expliquer le rôle du col, le blocage du débit à la vitesse du son, le rapport critique 0,528 de l'air, les ondes de choc et l'adaptation de la tuyère. Avec des simulations de tuyère convergente et de tuyère de Laval.</div>
 </div>
 
 </div>
