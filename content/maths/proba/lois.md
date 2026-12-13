@@ -275,12 +275,12 @@ Pour des réels $a$ et $b$ et des variables aléatoires $X$ et $Y$&nbsp;:
 
 La première règle se lit sur la règle graduée&nbsp;: décaler toutes les masses de $b$ décale le pivot de $b$ sans changer la dispersion, et dilater la règle d'un facteur $a$ multiplie les distances au pivot par $|a|$, donc leurs carrés par $a^2$. La deuxième, la **linéarité de l'espérance**, est d'une efficacité redoutable, justement parce qu'elle ne demande aucune indépendance (voir l'exercice des chapeaux ci-dessous). La troisième est la plus surprenante&nbsp;: les variances s'additionnent, pas les écarts-types. Une image géométrique l'explique.
 
-<div class="fig">
+<div class="fig" style="margin-top:-1em;">
 <svg viewBox="0 0 460 215" role="img" aria-label="Les écarts à la moyenne vus comme des vecteurs : pour des variables indépendantes, ils sont perpendiculaires et les écarts-types se composent comme les côtés d'un triangle rectangle ; pour des variables corrélées, l'angle est aigu et la somme est plus dispersée.">
 <defs><marker id="py-b" viewBox="0 0 12 7" refX="3" refY="3.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="7" orient="auto"><path d="M0,0 L12,3.5 L0,7 L3,3.5 z" fill="#004D80"/></marker><marker id="py-v" viewBox="0 0 12 7" refX="3" refY="3.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="7" orient="auto"><path d="M0,0 L12,3.5 L0,7 L3,3.5 z" fill="#006C65"/></marker><marker id="py-r" viewBox="0 0 12 7" refX="3" refY="3.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="7" orient="auto"><path d="M0,0 L12,3.5 L0,7 L3,3.5 z" fill="#970E53"/></marker></defs>
 <g font-family="Georgia,serif" font-size="13" fill="#334155" text-anchor="middle">
-<text x="110" y="18">indépendantes</text>
-<text x="345" y="18">corrélées positivement</text>
+<text x="110" y="50">indépendantes</text>
+<text x="345" y="50">corrélées positivement</text>
 </g>
 <path d="M150,175 h-12 v-12 h12" fill="none" stroke="#64748B" stroke-width="1"/>
 <g stroke-width="2.2" fill="none">
@@ -311,7 +311,7 @@ La première règle se lit sur la règle graduée&nbsp;: décaler toutes les mas
 Représentons l'écart d'une variable à sa moyenne, $X - E(X)$, par un vecteur dont la longueur est l'écart-type. Le produit scalaire de deux tels vecteurs est la **covariance**
 $$\mathrm{Cov}(X, Y) = E\Big(\big(X - E(X)\big)\big(Y - E(Y)\big)\Big),$$
 et la longueur au carré d'un vecteur est sa variance, puisque $\mathrm{Cov}(X, X) = V(X)$. En développant le carré dans la définition de $V(X + Y)$, on obtient
-$$V(X + Y) = V(X) + V(Y) + 2\,\mathrm{Cov}(X, Y),$$
+$$V(X + Y) = V(X) + V(Y) + 2\\,\mathrm{Cov}(X, Y),$$
 qui est le théorème d'Al-Kashi pour le triangle de la figure. Deux variables indépendantes ont une covariance nulle&nbsp;: leurs vecteurs sont perpendiculaires, et la formule devient celle de Pythagore. Quand $X$ et $Y$ ont tendance à s'écarter de leur moyenne dans le même sens, l'angle est aigu et la somme est plus dispersée. Le cosinus de l'angle est le **coefficient de corrélation** $\frac{\mathrm{Cov}(X, Y)}{\sigma(X)\sigma(Y)}$, compris entre $-1$ et $1$ comme tout cosinus.
 
 Avec $n$ variables indépendantes de même écart-type $\sigma$, les $n$ vecteurs sont deux à deux perpendiculaires, comme les arêtes d'un cube en dimension $n$&nbsp;: la somme est la grande diagonale, de longueur $\sigma\sqrt{n}$. La dispersion d'une somme de $n$ termes indépendants croît comme $\sqrt{n}$, et non comme $n$, et celle de leur moyenne décroît comme $\frac{\sigma}{\sqrt{n}}$. C'est la raison profonde pour laquelle répéter une mesure améliore sa précision, et pour laquelle un casino gagne à coup sûr.
@@ -326,7 +326,7 @@ Avec $n$ variables indépendantes de même écart-type $\sigma$, les $n$ vecteur
 </details>
 </details>
 
-La figure suivante montre cinq joueurs qui jouent ${10\,000}$ parties chacun. La bande colorée est la zone $-\frac{n}{37} \pm 2\sqrt{n}$&nbsp;: elle s'évase comme $\sqrt{n}$ mais plonge comme $n$.
+La figure suivante montre cinq joueurs qui jouent ${10\\,000}$ parties chacun. La bande colorée est la zone $-\frac{n}{37} \pm 2\sqrt{n}$&nbsp;: elle s'évase comme $\sqrt{n}$ mais plonge comme $n$.
 
 <div class="fig">
 <p class="fig-ctl"><button type="button" id="ru-b">Cinq nouveaux joueurs</button></p>

@@ -27,9 +27,9 @@ body {
     display: block !important;
     box-sizing: border-box;
     width: 100%;
-    padding: 0.62em 1em;
+    padding: 2em 1em;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
+    border-radius: 5px;
     background: #161616 !important;
     color: rgba(255, 255, 255, 0.9) !important;
     font-size: 1.05em;
@@ -79,7 +79,6 @@ body {
 
 
 
-<br>
 
 <nav class="accueil-nav" aria-label="Rubriques">
   <a class="accueil-btn" href="./logique/">Logique</a>
@@ -89,7 +88,7 @@ body {
 </nav>
 
 
-<br><br>
+<br>
 
 <p style="color:#929292">Pour toute question : 
     <a id="email-link" href="mailto:" style="font-size:1em";></a>
