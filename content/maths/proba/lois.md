@@ -611,9 +611,55 @@ Dans la figure suivante, on fait varier $n$ et $p$. La hauteur de chaque barre e
 <div class="bloc bloc-def">
 <div class="bloc-titre">Intervalle de fluctuation</div>
 
-Soit $X$ une variable de loi $\mathcal{B}(n, p)$ et $\alpha \in ]0, 1[$ un seuil de risque. Un **intervalle de fluctuation** au seuil $\alpha$ est un intervalle $[a; b]$ tel que $P(a \le X \le b) \ge 1 - \alpha$. On prend en général le plus petit, avec $a$ le plus petit entier tel que $P(X \le a) > \frac{\alpha}{2}$ et $b$ le plus petit entier tel que $P(X \le b) \ge 1 - \frac{\alpha}{2}$.
+Soit $X$ une variable de loi $\mathcal{B}(n, p)$ et $\alpha \in ]0, 1[$ un seuil de risque. L'**intervalle de fluctuation** de $X$ au seuil $\alpha$ est l'intervalle $[a\\,; b]$ où
+
+- $a$ est le plus petit entier tel que $P(X \le a) > \frac{\alpha}{2}$,
+- $b$ est le plus petit entier tel que $P(X \le b) \ge 1 - \frac{\alpha}{2}$.
+
+On a alors $P(a \le X \le b) \ge 1 - \alpha$.
 
 </div>
+
+L'idée est d'écarter les valeurs de $X$ trop petites et trop grandes pour être plausibles, en s'autorisant à retirer **au plus $\frac{\alpha}{2}$ de probabilité de chaque côté**. Prenons $40$ lancers d'un dé équilibré, le nombre $X$ de 6 obtenus et $\alpha = 5\ \\%$&nbsp;: on peut retirer au plus $2{,}5\ \\%$ à gauche et $2{,}5\ \\%$ à droite.
+
+<div class="fig">
+<svg viewBox="0 0 460 215" role="img" aria-label="Diagramme en bâtons de la loi binomiale de paramètres 40 et un sixième : les valeurs 0 et 1 à gauche et les valeurs 13 et plus à droite sont retirées, chaque côté pesant moins de 2,5 pour cent ; l'intervalle de fluctuation va de 2 à 12.">
+<g id="if-g"></g>
+</svg>
+</div>
+<script>
+(function () {
+  var n = 40, p = 1 / 6, K = 18, P = [], k, h = '', X0 = 22, w = 23, Yb = 150, sc = 520;
+  for (k = 0; k <= K; k++) { var c = 1; for (var i = 1; i <= k; i++) { c = c * (n - k + i) / i; } P.push(c * Math.pow(p, k) * Math.pow(1 - p, n - k)); }
+  function px(k) { return X0 + k * w; }
+  h += '<rect x="' + (px(2) - 3) + '" y="8" width="' + (px(13) - px(2)) + '" height="' + (Yb - 2) + '" fill="#006C65" fill-opacity="0.07" stroke="#006C65" stroke-width="1" stroke-dasharray="4 3" rx="4"/>';
+  for (k = 0; k <= K; k++) {
+    var inn = k >= 2 && k <= 12, hh = sc * P[k];
+    h += '<rect x="' + px(k) + '" y="' + (Yb - hh).toFixed(1) + '" width="' + (w - 6) + '" height="' + hh.toFixed(1) + '" fill="' + (inn ? '#006C65' : '#B0BEC5') + '" fill-opacity="' + (inn ? 0.75 : 1) + '"/>';
+    h += '<text x="' + (px(k) + (w - 6) / 2) + '" y="' + (Yb + 15) + '" font-size="11" text-anchor="middle" fill="' + (k === 2 || k === 12 ? '#006C65' : '#334155') + '" font-weight="' + (k === 2 || k === 12 ? 'bold' : 'normal') + '" font-family="Georgia,serif">' + k + '</text>';
+  }
+  h += '<line x1="' + (X0 - 4) + '" y1="' + Yb + '" x2="' + (px(K) + w) + '" y2="' + Yb + '" stroke="#64748B" stroke-width="1.2"/>';
+  h += '<g font-family="Georgia,serif" font-size="12">';
+  h += '<text x="' + (px(0) - 2) + '" y="' + (Yb + 36) + '" fill="#64748B">retiré à gauche :</text><text x="' + (px(0) - 2) + '" y="' + (Yb + 51) + '" fill="#64748B">P(X ≤ 1) ≈ 0,6 %</text>';
+  h += '<text x="' + (px(K) + w - 4) + '" y="' + (Yb + 36) + '" fill="#64748B" text-anchor="end">retiré à droite :</text><text x="' + (px(K) + w - 4) + '" y="' + (Yb + 51) + '" fill="#64748B" text-anchor="end">P(X ≥ 13) ≈ 1,1 %</text>';
+  h += '<text x="' + ((px(2) + px(13)) / 2 + 40) + '" y="24" fill="#006C65" text-anchor="middle">intervalle de fluctuation [2 ; 12]</text>';
+  h += '<text x="' + ((px(2) + px(13)) / 2 + 40) + '" y="40" fill="#006C65" text-anchor="middle">P(2 ≤ X ≤ 12) ≈ 98,3 %</text>';
+  h += '</g>';
+  document.getElementById('if-g').innerHTML = h;
+})();
+</script>
+
+On retire les valeurs une à une, en partant des bords, tant que le total retiré ne dépasse pas $2{,}5\ \\%$. Tout se lit sur la fonction de répartition $F(k) = P(X \le k)$&nbsp;:
+
+<table class="tbl">
+<tr><th>$k$</th><td>0</td><td>1</td><td><b>2</b></td><td>…</td><td>11</td><td><b>12</b></td></tr>
+<tr><th>$F(k)$</th><td>0,001</td><td>0,006</td><td><b>0,027</b></td><td>…</td><td>0,974</td><td><b>0,989</b></td></tr>
+</table>
+
+- **À gauche**, retirer les valeurs $0$ et $1$ retire $F(1) \approx 0{,}6\ \\%$&nbsp;: c'est permis. Retirer aussi la valeur $2$ retirerait $F(2) \approx 2{,}7\ \\%$, plus que $2{,}5\ \\%$&nbsp;: c'est interdit. La valeur $2$ est la première qu'on garde&nbsp;: $a = 2$. C'est bien le premier entier pour lequel $F(a)$ dépasse strictement $\frac{\alpha}{2}$.
+- **À droite**, retirer les valeurs de $13$ à $40$ retire $P(X \ge 13) = 1 - F(12) \approx 1{,}1\ \\%$&nbsp;: c'est permis. Retirer aussi la valeur $12$ retirerait $1 - F(11) \approx 2{,}6\ \\%$&nbsp;: c'est interdit. Donc $b = 12$, le premier entier pour lequel $1 - F(b) \le \frac{\alpha}{2}$, c'est-à-dire $F(b) \ge 1 - \frac{\alpha}{2}$.
+
+Les deux conditions de la définition disent donc la même chose, «&nbsp;on a retiré au plus $\frac{\alpha}{2}$&nbsp;», l'une pour la queue de gauche, l'autre pour la queue de droite&nbsp;; l'une est stricte et l'autre large seulement parce qu'on les écrit toutes deux avec $F$. Au total, on a retiré au plus $\alpha$, d'où $P(a \le X \le b) \ge 1 - \alpha$. Comme la loi est discrète, on ne peut pas retirer exactement $2{,}5\ \\%$ de chaque côté, et la probabilité de l'intervalle dépasse un peu $95\ \\%$ (ici $98{,}3\ \\%$). Cet intervalle partage le risque à égalité entre les deux côtés&nbsp;; ce n'est pas toujours le plus court des intervalles de probabilité au moins $1 - \alpha$, mais il en est proche quand la loi est à peu près symétrique.
 
 Si l'on observe un nombre de succès en dehors de cet intervalle, il y avait au plus une probabilité $\alpha$ d'obtenir un résultat aussi écarté si $p$ était la vraie probabilité de succès. On rejette alors l'hypothèse sur $p$, avec un risque $\alpha$ de se tromper. C'est le principe des tests d'hypothèse.
 
@@ -1274,7 +1320,7 @@ Découpons la durée d'observation en un très grand nombre $n$ de petites tranc
 
 Une variable qui ne vaut que $0$ ou $1$ est égale à son carré&nbsp;: $0^2 = 0$ et $1^2 = 1$. Donc $E(X\_i^2) = E(X\_i) = p$, et
 $$V(X\_i) = E(X\_i^2) - E(X\_i)^2 = p - p^2.$$
-Pour un événement rare, $p^2$ est négligeable devant $p$&nbsp;: si $p = 0{,}001$, alors $p^2 = 0{,}000\,001$. **Chaque tranche apporte la même contribution $p$ à la moyenne et à la variance.** Comme les tranches sont indépendantes, les espérances s'additionnent et les variances aussi&nbsp;: $E(X) = np = \lambda$ et $V(X) = n(p - p^2) \approx np = \lambda$. L'égalité devient exacte à la limite des tranches infiniment fines. La moyenne et la variance sont deux sommes des mêmes petits termes.
+Pour un événement rare, $p^2$ est négligeable devant $p$&nbsp;: si $p = 0{,}001$, alors $p^2 = 0{,}000\\,001$. **Chaque tranche apporte la même contribution $p$ à la moyenne et à la variance.** Comme les tranches sont indépendantes, les espérances s'additionnent et les variances aussi&nbsp;: $E(X) = np = \lambda$ et $V(X) = n(p - p^2) \approx np = \lambda$. L'égalité devient exacte à la limite des tranches infiniment fines. La moyenne et la variance sont deux sommes des mêmes petits termes.
 
 L'argument montre aussi ce que l'égalité suppose&nbsp;: des événements **indépendants**, qui arrivent **un par un**. Si l'on compte des objets qui arrivent par paires, par exemple des photons émis deux par deux par une cascade nucléaire, le nombre de photons est $Y = 2X$, d'espérance $2\lambda$ mais de variance $4\lambda$, deux fois plus grande que la moyenne. Plus généralement, si chaque événement apporte une quantité $q$, la quantité totale $Q = qX$ vérifie
 $$E(Q) = q\lambda, \qquad V(Q) = q^2\lambda, \qquad \frac{V(Q)}{E(Q)} = q.$$
@@ -1292,7 +1338,7 @@ Le rapport de la variance à la moyenne mesure la taille du «&nbsp;grain&nbsp;�
 
 Un échantillon contient $N$ noyaux identiques, dont chacun a une probabilité $p = \frac{\Delta t}{\tau}$, très petite, de se désintégrer pendant un intervalle $\Delta t$ très court devant la durée de vie moyenne $\tau$, indépendamment des autres. Le nombre de désintégrations observées pendant $\Delta t$ suit donc la loi binomiale $\mathcal{B}(N, p)$ avec $N$ immense et $p$ minuscule, c'est-à-dire, d'après la loi des événements rares, une loi de Poisson de paramètre $\lambda = Np = \frac{N\Delta t}{\tau}$, le produit du taux moyen de désintégrations par la durée de comptage. Trois conséquences pour qui compte des événements&nbsp;:
 
-- **L'incertitude d'un comptage.** Si l'on a compté $N\_c$ événements, la fluctuation typique est $\sqrt{N\_c}$, soit une incertitude relative de $\frac{1}{\sqrt{N\_c}}$. Pour mesurer un taux à 1&nbsp;% près, il faut compter ${10\,000}$ événements&nbsp;; pour le mesurer deux fois plus précisément, il faut compter quatre fois plus longtemps.
+- **L'incertitude d'un comptage.** Si l'on a compté $N\_c$ événements, la fluctuation typique est $\sqrt{N\_c}$, soit une incertitude relative de $\frac{1}{\sqrt{N\_c}}$. Pour mesurer un taux à 1&nbsp;% près, il faut compter ${10\\,000}$ événements&nbsp;; pour le mesurer deux fois plus précisément, il faut compter quatre fois plus longtemps.
 - **Le bruit de comptage** (ou bruit de grenaille, *shot noise*). Les photons reçus par un capteur, les électrons qui franchissent une jonction arrivent de façon indépendante et suivent la même loi&nbsp;: le rapport signal sur bruit d'une image plafonne à $\sqrt{N\_c}$, quelle que soit la qualité de l'électronique.
 - **Une vérification expérimentale.** Rutherford et Geiger ont compté en 1910 les scintillations produites par les particules $\alpha$ d'une source de polonium sur plus de $2600$ intervalles de $7{,}5$ s, avec une moyenne d'environ $3{,}9$ particules par intervalle. La fréquence observée de chaque valeur $k$ suivait la loi de Poisson, ce que le mathématicien Harry Bateman a établi dans un appendice du même article.
 
@@ -1307,7 +1353,7 @@ Des événements forment un **processus de Poisson** d'intensité $\Gamma > 0$ (
 
 1. **stationnarité**&nbsp;: le nombre d'événements dans un intervalle de temps ne dépend que de sa durée, pas de sa position&nbsp;;
 2. **indépendance**&nbsp;: les nombres d'événements dans des intervalles disjoints sont indépendants&nbsp;;
-3. **événements isolés**&nbsp;: dans un intervalle de durée $\mathrm{d}t$ très courte, la probabilité d'un événement vaut $\Gamma\,\mathrm{d}t$, et celle d'en avoir deux ou plus est négligeable devant $\mathrm{d}t$.
+3. **événements isolés**&nbsp;: dans un intervalle de durée $\mathrm{d}t$ très courte, la probabilité d'un événement vaut $\Gamma\\,\mathrm{d}t$, et celle d'en avoir deux ou plus est négligeable devant $\mathrm{d}t$.
 
 </div>
 
@@ -1364,11 +1410,11 @@ Dans la figure suivante, des événements sont tirés au hasard sur une durée $
 })();
 </script>
 
-**Second argument&nbsp;: suivre les probabilités au cours du temps.** Notons $P\_k(t) = P(N\_t = k)$ et regardons ce qui se passe entre les instants $t$ et $t + \mathrm{d}t$. Pour qu'il n'y ait encore aucun événement à l'instant $t + \mathrm{d}t$, il faut qu'il n'y en ait eu aucun avant $t$, puis aucun pendant $\mathrm{d}t$, ce qui arrive avec la probabilité $1 - \Gamma\,\mathrm{d}t$, indépendamment du passé&nbsp;:
-$$P\_0(t + \mathrm{d}t) = P\_0(t)\,(1 - \Gamma\,\mathrm{d}t), \qquad \text{soit} \qquad \frac{\mathrm{d}P\_0}{\mathrm{d}t} = -\Gamma P\_0.$$
+**Second argument&nbsp;: suivre les probabilités au cours du temps.** Notons $P\_k(t) = P(N\_t = k)$ et regardons ce qui se passe entre les instants $t$ et $t + \mathrm{d}t$. Pour qu'il n'y ait encore aucun événement à l'instant $t + \mathrm{d}t$, il faut qu'il n'y en ait eu aucun avant $t$, puis aucun pendant $\mathrm{d}t$, ce qui arrive avec la probabilité $1 - \Gamma\\,\mathrm{d}t$, indépendamment du passé&nbsp;:
+$$P\_0(t + \mathrm{d}t) = P\_0(t)\\,(1 - \Gamma\\,\mathrm{d}t), \qquad \text{soit} \qquad \frac{\mathrm{d}P\_0}{\mathrm{d}t} = -\Gamma P\_0.$$
 C'est l'équation de la décroissance radioactive. Avec $P\_0(0) = 1$, elle donne $P\_0(t) = \mathrm{e}^{-\Gamma t}$. Pour avoir $k \ge 1$ événements à l'instant $t + \mathrm{d}t$, il faut en avoir eu $k$ et n'en voir aucun arriver, ou en avoir eu $k - 1$ et en voir arriver un&nbsp;:
-$$P\_k(t + \mathrm{d}t) = P\_k(t)\,(1 - \Gamma\,\mathrm{d}t) + P\_{k-1}(t)\,\Gamma\,\mathrm{d}t, \qquad \text{soit} \qquad \frac{\mathrm{d}P\_k}{\mathrm{d}t} = \Gamma P\_{k-1} - \Gamma P\_k.$$
-La probabilité s'écoule de case en case comme un liquide d'un réservoir dans le suivant&nbsp;: la case $k$ se remplit à partir de la case $k - 1$ et se vide dans la case $k + 1$, au même taux $\Gamma$. On résout ces équations l'une après l'autre&nbsp;: $P\_1(t) = \Gamma t\,\mathrm{e}^{-\Gamma t}$, puis $P\_2(t) = \frac{(\Gamma t)^2}{2}\mathrm{e}^{-\Gamma t}$, et l'on vérifie en dérivant que $P\_k(t) = \mathrm{e}^{-\Gamma t}\frac{(\Gamma t)^k}{k!}$ convient pour tout $k$. Ce sont exactement les équations d'une chaîne de filiations radioactives dont tous les maillons auraient la même constante radioactive, celles qu'Harry Bateman a résolues en 1910.
+$$P\_k(t + \mathrm{d}t) = P\_k(t)\\,(1 - \Gamma\\,\mathrm{d}t) + P\_{k-1}(t)\\,\Gamma\\,\mathrm{d}t, \qquad \text{soit} \qquad \frac{\mathrm{d}P\_k}{\mathrm{d}t} = \Gamma P\_{k-1} - \Gamma P\_k.$$
+La probabilité s'écoule de case en case comme un liquide d'un réservoir dans le suivant&nbsp;: la case $k$ se remplit à partir de la case $k - 1$ et se vide dans la case $k + 1$, au même taux $\Gamma$. On résout ces équations l'une après l'autre&nbsp;: $P\_1(t) = \Gamma t\\,\mathrm{e}^{-\Gamma t}$, puis $P\_2(t) = \frac{(\Gamma t)^2}{2}\mathrm{e}^{-\Gamma t}$, et l'on vérifie en dérivant que $P\_k(t) = \mathrm{e}^{-\Gamma t}\frac{(\Gamma t)^k}{k!}$ convient pour tout $k$. Ce sont exactement les équations d'une chaîne de filiations radioactives dont tous les maillons auraient la même constante radioactive, celles qu'Harry Bateman a résolues en 1910.
 
 <div class="fig">
 <p class="fig-ctl"><label for="fl-t">Durée écoulée, en nombre moyen d'événements $\Gamma t$&nbsp;: <span id="fl-tv"></span></label><input type="range" id="fl-t" min="0" max="10" step="0.05" value="0"></p>
@@ -1850,7 +1896,7 @@ le rapport du nombre moyen de clients qui arrivent par unité de temps au nombre
 
 </div>
 
-Si $\rho \ge 1$, il arrive en moyenne plus de clients que le guichet n'en peut servir, et la file s'allonge indéfiniment. Si $\rho < 1$, la file se vide de temps en temps et atteint un régime permanent. Un guichet occupé à $90\ \%$ du temps semble bien dimensionné&nbsp;: on va voir qu'il fait attendre longtemps.
+Si $\rho \ge 1$, il arrive en moyenne plus de clients que le guichet n'en peut servir, et la file s'allonge indéfiniment. Si $\rho < 1$, la file se vide de temps en temps et atteint un régime permanent. Un guichet occupé à $90\ \\%$ du temps semble bien dimensionné&nbsp;: on va voir qu'il fait attendre longtemps.
 
 ### Le nombre de clients, par un bilan de flux
 
@@ -1886,7 +1932,7 @@ Le nombre $N$ de clients présents (en attente ou en service) monte de $1$ à ch
 </script>
 
 Notons $p\_n$ la proportion du temps pendant laquelle $N = n$, en régime permanent. Coupons la chaîne entre les états $n$ et $n + 1$. On ne peut franchir cette coupure que d'un pas à la fois, et le nombre de clients ne dérive pas&nbsp;: sur une longue durée, la coupure est franchie autant de fois vers la droite que vers la gauche. Elle est franchie vers la droite au rythme $\lambda p\_n$ (il faut être en $n$ et voir arriver un client) et vers la gauche au rythme $\mu p\_{n+1}$. Donc
-$$\lambda p\_n = \mu p\_{n+1}, \qquad \text{soit} \qquad p\_{n+1} = \rho\, p\_n, \qquad \text{d'où} \qquad p\_n = \rho^n p\_0.$$
+$$\lambda p\_n = \mu p\_{n+1}, \qquad \text{soit} \qquad p\_{n+1} = \rho\\, p\_n, \qquad \text{d'où} \qquad p\_n = \rho^n p\_0.$$
 La somme des $p\_n$ vaut $1$, et $\sum\_{n \ge 0}\rho^n = \frac{1}{1 - \rho}$ pour $\rho < 1$&nbsp;: donc $p\_0 = 1 - \rho$, ce qui confirme que le guichet est libre une fraction $1 - \rho$ du temps.
 
 <div class="bloc bloc-prop">
@@ -1906,7 +1952,7 @@ La formule explose quand $\rho$ s'approche de $1$&nbsp;:
 <tr><th>clients présents en moyenne</th><td>1</td><td>4</td><td>9</td><td>19</td><td>99</td></tr>
 </table>
 
-Passer de $80\ \%$ à $90\ \%$ d'occupation double la file, passer à $95\ \%$ la double encore. Pourquoi cette sensibilité&nbsp;? La file est une marche au hasard qui fait des pas de $+1$ au taux $\lambda$ et de $-1$ au taux $\mu$&nbsp;: elle dérive vers $0$ à la vitesse moyenne $\mu - \lambda$, et le hasard l'en écarte d'une quantité de l'ordre de $\sqrt{(\lambda + \mu)t}$ pendant une durée $t$. Une rafale d'arrivées n'est résorbée que par la petite marge $\mu - \lambda$, et près de la saturation cette marge est presque nulle&nbsp;: la file reste longtemps loin de $0$. La dérive l'emporte sur les fluctuations quand $(\mu - \lambda)t \approx \sqrt{(\lambda + \mu)t}$, soit au bout d'une durée de l'ordre de $\frac{\lambda + \mu}{(\mu - \lambda)^2}$, pendant laquelle la file a pu monter de l'ordre de $\frac{\lambda + \mu}{\mu - \lambda} \approx \frac{2}{1 - \rho}$&nbsp;: on retrouve, à un facteur près, la divergence en $\frac{1}{1 - \rho}$. C'est pourquoi on dimensionne les serveurs informatiques, les services d'urgence ou les caisses pour un taux d'occupation nettement inférieur à $1$, et pourquoi un bouchon se forme brutalement sur une route quand le trafic approche de sa capacité.
+Passer de $80\ \\%$ à $90\ \\%$ d'occupation double la file, passer à $95\ \\%$ la double encore. Pourquoi cette sensibilité&nbsp;? La file est une marche au hasard qui fait des pas de $+1$ au taux $\lambda$ et de $-1$ au taux $\mu$&nbsp;: elle dérive vers $0$ à la vitesse moyenne $\mu - \lambda$, et le hasard l'en écarte d'une quantité de l'ordre de $\sqrt{(\lambda + \mu)t}$ pendant une durée $t$. Une rafale d'arrivées n'est résorbée que par la petite marge $\mu - \lambda$, et près de la saturation cette marge est presque nulle&nbsp;: la file reste longtemps loin de $0$. La dérive l'emporte sur les fluctuations quand $(\mu - \lambda)t \approx \sqrt{(\lambda + \mu)t}$, soit au bout d'une durée de l'ordre de $\frac{\lambda + \mu}{(\mu - \lambda)^2}$, pendant laquelle la file a pu monter de l'ordre de $\frac{\lambda + \mu}{\mu - \lambda} \approx \frac{2}{1 - \rho}$&nbsp;: on retrouve, à un facteur près, la divergence en $\frac{1}{1 - \rho}$. C'est pourquoi on dimensionne les serveurs informatiques, les services d'urgence ou les caisses pour un taux d'occupation nettement inférieur à $1$, et pourquoi un bouchon se forme brutalement sur une route quand le trafic approche de sa capacité.
 
 <div class="fig">
 <p class="fig-ctl"><label for="fa-r">Taux d'occupation $\rho$&nbsp;: <span id="fa-rv"></span></label><input type="range" id="fa-r" min="0.3" max="0.98" step="0.01" value="0.8"></p>
@@ -2039,9 +2085,9 @@ La démonstration est un calcul d'aire. Représentons chaque client par une barr
 })();
 </script>
 
-L'aire sous la courbe du nombre de clients présents se calcule de deux façons. **Par tranches verticales**&nbsp;: sur une longue durée $\mathcal{T}$, c'est l'intégrale $\int_0^{\mathcal{T}} N(t)\,\mathrm{d}t$, qui vaut à peu près $L\mathcal{T}$ puisque $L$ est la moyenne de $N$ dans le temps. **Par lignes horizontales**&nbsp;: chaque barre apporte sa longueur, le temps passé par son client, et il est arrivé environ $\lambda\mathcal{T}$ clients&nbsp;: l'aire vaut à peu près $\lambda\mathcal{T} \times W$. En égalant, $L\mathcal{T} = \lambda\mathcal{T}W$, d'où la loi de Little. Sur la figure, $10$ clients arrivent en $20$ minutes ($\lambda = 0{,}5$ par minute), les barres mesurent en tout $32$ minutes ($W = 3{,}2$ minutes), et la courbe a une hauteur moyenne de $\frac{32}{20} = 1{,}6 = 0{,}5 \times 3{,}2$.
+L'aire sous la courbe du nombre de clients présents se calcule de deux façons. **Par tranches verticales**&nbsp;: sur une longue durée $\mathcal{T}$, c'est l'intégrale $\int_0^{\mathcal{T}} N(t)\\,\mathrm{d}t$, qui vaut à peu près $L\mathcal{T}$ puisque $L$ est la moyenne de $N$ dans le temps. **Par lignes horizontales**&nbsp;: chaque barre apporte sa longueur, le temps passé par son client, et il est arrivé environ $\lambda\mathcal{T}$ clients&nbsp;: l'aire vaut à peu près $\lambda\mathcal{T} \times W$. En égalant, $L\mathcal{T} = \lambda\mathcal{T}W$, d'où la loi de Little. Sur la figure, $10$ clients arrivent en $20$ minutes ($\lambda = 0{,}5$ par minute), les barres mesurent en tout $32$ minutes ($W = 3{,}2$ minutes), et la courbe a une hauteur moyenne de $\frac{32}{20} = 1{,}6 = 0{,}5 \times 3{,}2$.
 
-L'argument n'utilise ni la loi des arrivées, ni celle des services, ni l'ordre de passage&nbsp;: la loi de Little vaut pour n'importe quel système où des «&nbsp;clients&nbsp;» entrent et sortent. Une cave contient $600$ bouteilles et l'on en boit $100$ par an&nbsp;: une bouteille y reste en moyenne $6$ ans. Une université accueille ${30\,000}$ étudiants et ${7\,500}$ nouveaux inscrits par an&nbsp;: un étudiant y reste en moyenne $4$ ans. Pour la file M/M/1, elle donne le temps moyen passé par un client&nbsp;:
+L'argument n'utilise ni la loi des arrivées, ni celle des services, ni l'ordre de passage&nbsp;: la loi de Little vaut pour n'importe quel système où des «&nbsp;clients&nbsp;» entrent et sortent. Une cave contient $600$ bouteilles et l'on en boit $100$ par an&nbsp;: une bouteille y reste en moyenne $6$ ans. Une université accueille ${30\\,000}$ étudiants et ${7\\,500}$ nouveaux inscrits par an&nbsp;: un étudiant y reste en moyenne $4$ ans. Pour la file M/M/1, elle donne le temps moyen passé par un client&nbsp;:
 $$W = \frac{L}{\lambda} = \frac{\rho}{\lambda(1 - \rho)} = \frac{1}{\mu - \lambda}.$$
 Le temps passé est celui qu'il faudrait pour servir un client à la vitesse de la seule marge $\mu - \lambda$&nbsp;: quand la marge s'annule, l'attente diverge.
 
