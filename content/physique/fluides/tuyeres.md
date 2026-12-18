@@ -6,10 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
 .tableau-large
 {
     overflow-x: auto;
@@ -78,7 +74,7 @@ Le problème est alors le suivant&nbsp;: le gaz part d'un réservoir où il est 
 En régime permanent, il ne s'accumule de gaz nulle part&nbsp;: la masse qui traverse une section par seconde est la même pour toutes les sections. Pendant une durée $\mathrm dt$, le gaz qui franchit la section $A$ occupe un cylindre de longueur $v\\,\mathrm dt$, donc de masse $\rho\\,A\\,v\\,\mathrm dt$.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">conservation du débit</div>
+<div class="bloc-titre">Conservation du débit</div>
 
 Le débit massique est le même à toutes les abscisses&nbsp;:
 
@@ -92,7 +88,7 @@ En différentiant son logarithme, $\ln\rho + \ln v + \ln A = \text{constante}$, 
 
 Cette forme se lit en variations relatives&nbsp;: si la section diminue de 1&nbsp;%, la somme des augmentations relatives de $\rho$ et de $v$ vaut 1&nbsp;%. Pour un liquide, $\rho$ ne varie pas et toute la compensation se fait sur la vitesse&nbsp;: $v$ est inversement proportionnelle à $A$, c'est le tuyau d'arrosage pincé. Pour un gaz, la question est de savoir comment l'effort se partage entre $\rho$ et $v$.
 
-### Deuxième principe&nbsp;: la loi de Newton pour une tranche de gaz
+### Deuxième principe&nbsp;: la deuxième loi de Newton pour une tranche de gaz
 
 Isolons par la pensée la tranche de gaz comprise entre les abscisses $x$ et $x + \mathrm dx$.
 
@@ -107,7 +103,7 @@ Elle subit trois forces de pression, dont on ne garde que les composantes selon 
 La somme vaut, au premier ordre, $P\\,A - (P + \mathrm dP)(A + \mathrm dA) + P\\,\mathrm dA = -A\\,\mathrm dP$. La masse de la tranche est $\rho\\,A\\,\mathrm dx$, et son accélération est $v\\,\mathrm dv/\mathrm dx$, puisque pendant la durée $\mathrm dt = \mathrm dx/v$ qu'elle met à avancer de $\mathrm dx$, sa vitesse varie de $\mathrm dv$. La loi de Newton donne $\rho\\,A\\,\mathrm dx\cdot v\\,\mathrm dv/\mathrm dx = -A\\,\mathrm dP$.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">équation d'Euler le long du tube</div>
+<div class="bloc-titre">Équation d'Euler le long du tube</div>
 
 <p>$$\rho\,v\,\mathrm dv = -\mathrm dP.$$</p>
 
@@ -122,7 +118,7 @@ Si $\rho$ est constante, cette relation s'intègre en $P + \tfrac12\rho v^2 = \t
 Lorsque la pression d'un gaz change, sa masse volumique change aussi, mais d'une manière qui dépend de ce qu'il advient de la chaleur. Ici, le gaz n'échange pas de chaleur, et il n'y a pas de frottement&nbsp;: la transformation est **adiabatique** et **réversible**. On note $c\_v$ et $c\_p$ les capacités thermiques massiques à volume et à pression constants, et $\gamma = c\_p/c\_v$ leur rapport&nbsp;: $\gamma = 7/5 = 1{,}4$ pour l'air, $5/3$ pour un gaz monoatomique, environ $1{,}2$ pour des gaz de combustion très chauds.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">loi de Laplace</div>
+<div class="bloc-titre">Loi de Laplace</div>
 
 Au cours d'une transformation adiabatique et réversible d'un gaz parfait de $\gamma$ constant,
 
@@ -144,7 +140,7 @@ On suit un kilogramme de gaz, de volume $w = 1/\rho$. Son énergie interne est $
 La quantité qui intervient dans la suite est la sensibilité de la pression à la masse volumique, $\mathrm dP/\mathrm d\rho = \gamma P/\rho = \gamma r T$. Elle a la dimension du carré d'une vitesse, et cette vitesse est celle du son.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">vitesse du son</div>
+<div class="bloc-titre">Vitesse du son</div>
 
 <p>$$c^2 = \frac{\mathrm dP}{\mathrm d\rho},$$</p>
 
@@ -175,7 +171,7 @@ Newton avait fait le calcul en supposant la température constante, et trouvait 
 En combinant les deux relations&nbsp;:
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">compressibilité d'un gaz qui s'écoule</div>
+<div class="bloc-titre">Compressibilité d'un gaz qui s'écoule</div>
 
 Le long de l'écoulement, $\mathrm dP = c^2\\,\mathrm d\rho$.
 
@@ -186,7 +182,7 @@ Le long de l'écoulement, $\mathrm dP = c^2\\,\mathrm d\rho$.
 On peut maintenant intégrer l'équation d'Euler. Avec $P = K\rho^\gamma$, on a $\mathrm dP/\rho = K\gamma\rho^{\gamma-2}\\,\mathrm d\rho = \mathrm d\\!\left(\dfrac{\gamma}{\gamma - 1}\dfrac{P}{\rho}\right)$, et $\dfrac{\gamma}{\gamma - 1}\dfrac{P}{\rho} = \dfrac{\gamma r T}{\gamma - 1} = c\_p T$. L'équation $v\\,\mathrm dv = -\mathrm dP/\rho$ s'intègre donc.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">conservation de l'énergie</div>
+<div class="bloc-titre">Conservation de l'énergie</div>
 
 Le long de l'écoulement,
 
@@ -216,7 +212,7 @@ La pression et la masse volumique suivent la température, par la loi de Laplace
 Combinons les deux derniers principes&nbsp;: $\mathrm d\rho = \mathrm dP/c^2 = -\rho\\,v\\,\mathrm dv/c^2$, c'est-à-dire
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">détente et accélération</div>
+<div class="bloc-titre">Détente et accélération</div>
 
 <p>$$\frac{\mathrm d\rho}{\rho} = -M^2\,\frac{\mathrm dv}{v}.$$</p>
 
@@ -269,7 +265,7 @@ Dans la première ligne, on retrouve l'effet Venturi&nbsp;: un rétrécissement 
 Pour amener un gaz du repos à une vitesse supersonique, il faut donc un tube qui se rétrécit tant que $M < 1$ et s'élargit dès que $M > 1$. Le passage par $M = 1$ ne peut se produire qu'à l'endroit où la section cesse de diminuer pour se mettre à augmenter.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">le col est le seul passage possible</div>
+<div class="bloc-titre">Le col est le seul passage possible</div>
 
 Si un gaz qui accélère continûment passe de $M < 1$ à $M > 1$, il atteint $M = 1$ en un point où $\mathrm dA = 0$, à une section minimale&nbsp;: le **col**. Réciproquement, au col, soit $M = 1$, soit $\mathrm dv = 0$&nbsp;: la vitesse y est maximale si l'écoulement est subsonique, minimale s'il est supersonique.
 
@@ -285,7 +281,7 @@ Dans un tube qui ne fait que se rétrécir, un gaz subsonique accélère sans ja
 Lorsque $M = 1$ au col, la relation $T\_0/T = 1 + \frac{\gamma - 1}{2}M^2$ donne directement l'état du gaz en ce point, repéré par un astérisque&nbsp;:
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">conditions critiques</div>
+<div class="bloc-titre">Conditions critiques</div>
 
 <p>$$\begin{gathered}\frac{T^\ast}{T_0} = \frac{2}{\gamma + 1},\\ \frac{P^\ast}{P_0} = \left(\frac{2}{\gamma + 1}\right)^{\frac{\gamma}{\gamma - 1}}.\end{gathered}$$</p>
 
@@ -311,7 +307,7 @@ qui redonne $2/(\gamma + 1)$ quand $v\_e$ est petite devant la vitesse du son.
 Branchons une tuyère convergente de section de sortie $A\_s$ sur un réservoir, et faisons varier la pression $P\_\mathrm{ext}$ du milieu où elle débouche. Tant que l'écoulement est subsonique, le gaz sort à la pression extérieure&nbsp;: un jet subsonique ne peut pas maintenir d'écart de pression avec le milieu qui l'entoure. Posons $x = P\_\mathrm{ext}/P\_0$. La conservation de l'énergie et la loi de Laplace donnent la vitesse et la masse volumique en sortie, $v\_s^2 = 2c\_pT\_0\left(1 - x^{(\gamma-1)/\gamma}\right)$ et $\rho\_s = \rho\_0\\,x^{1/\gamma}$, d'où le débit.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">formule de Saint-Venant et Wantzel</div>
+<div class="bloc-titre">Formule de Saint-Venant et Wantzel</div>
 
 <p>$$\begin{gathered}q_m = A_s\,\rho_0\sqrt{2\,c_p T_0}\;\psi(x),\\ \text{où}\quad \psi(x) = x^{1/\gamma}\sqrt{1 - x^{(\gamma-1)/\gamma}}.\end{gathered}$$</p>
 
@@ -343,7 +339,7 @@ Le gaz du réservoir «&nbsp;apprend&nbsp;» la valeur de la pression extérieur
 Pour aller au-delà de la vitesse du son, on ajoute après le col une partie qui s'élargit, le **divergent**&nbsp;: c'est la tuyère de Laval. Si le col est sonique et que le gaz poursuit son accélération, le débit $q\_m = j\\,A = j^\ast A^\ast$ (où $A^\ast$ est la section du col et $j^\ast$ la densité de flux qui y règne) fixe le nombre de Mach en chaque point.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">relation entre section et nombre de Mach</div>
+<div class="bloc-titre">Relation entre section et nombre de Mach</div>
 
 <p>$$\frac{A}{A^\ast} = \frac{j^\ast}{j} = \frac{1}{M}\left(\frac{T^\ast}{T}\right)^{\frac{\gamma + 1}{2(\gamma - 1)}},$$</p>
 
@@ -402,7 +398,7 @@ Dans les trois derniers régimes, l'écoulement dans la tuyère ne dépend plus 
 Un écoulement supersonique ne peut pas être «&nbsp;prévenu&nbsp;» progressivement qu'il doit finir à une pression plus élevée&nbsp;: les ondes de pression qui remontent de l'aval s'y accumulent en un front de quelques libres parcours moyens d'épaisseur, à travers lequel vitesse, pression et température sautent. Ce front est une onde de choc. On ne peut plus y négliger le frottement ni la conduction thermique, et le saut ne relève donc pas de la loi de Laplace. Mais la masse, la quantité de mouvement et l'énergie se conservent toujours d'un côté à l'autre, et cela suffit à trouver le saut.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">relation de Prandtl</div>
+<div class="bloc-titre">Relation de Prandtl</div>
 
 Les vitesses $v\_1$ et $v\_2$ du gaz de part et d'autre d'un choc droit vérifient
 
