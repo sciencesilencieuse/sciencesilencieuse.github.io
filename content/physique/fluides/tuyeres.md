@@ -46,7 +46,7 @@ mjx-container[display="true"]
 
 Pour faire jaillir l'eau d'un tuyau d'arrosage plus vite, on pince son extrémité. Un moteur de fusée fait l'inverse&nbsp;: ses gaz brûlés traversent d'abord un rétrécissement, le **col**, puis une longue cloche qui **s'évase**, et c'est dans cette partie évasée qu'ils atteignent plusieurs fois la vitesse du son. Le rétrécissement accélère le gaz, l'évasement aussi.
 
-Les deux comportements découlent des mêmes lois, et la frontière entre eux est la vitesse du son. Cette page les déduit de trois principes&nbsp;: la masse se conserve, la loi de Newton s'applique à chaque tranche de gaz, et un gaz que l'on comprime vite n'a pas le temps d'échanger de la chaleur. On en tirera le rôle du col, le blocage du débit, le rapport critique 0,528 de l'air, les ondes de choc et la forme des tuyères de fusée.
+Les deux comportements découlent des mêmes lois, et la frontière entre eux est la vitesse du son. Ces comportements se déduisent de trois principes&nbsp;: la masse se conserve, la loi de Newton s'applique à chaque tranche de gaz, et un gaz que l'on comprime vite n'a pas le temps d'échanger de la chaleur. On en tire le rôle du col, le blocage du débit, le rapport critique 0,528 de l'air, les ondes de choc et la forme des tuyères de fusée.
 
 
 ## À quoi sert une tuyère
@@ -57,7 +57,7 @@ Une fusée avance en éjectant de la matière vers l'arrière. Si elle éjecte u
 
 Pour un débit donné, la poussée est d'autant plus grande que le gaz sort vite. Dans la chambre de combustion, le gaz est très chaud (environ 3&nbsp;500&nbsp;K) mais presque immobile&nbsp;: ses molécules s'agitent à plusieurs kilomètres par seconde, dans toutes les directions, si bien que sa quantité de mouvement totale est nulle. Le rôle de la tuyère est de **convertir cette agitation désordonnée en un mouvement d'ensemble**, dirigé vers l'arrière. On verra qu'un gaz qui accélère se refroidit, et que c'est précisément son énergie thermique qui devient énergie cinétique.
 
-La même pièce sert ailleurs&nbsp;: dans les turbines à vapeur, pour lesquelles elle a été inventée, dans les souffleries supersoniques, dans les réacteurs d'avions de chasse, ou dans les débitmètres à col sonique.
+Une tuyère sert aussi dans les turbines à vapeur (et c'est d'ailleurs pour ces turbines que la tuyère a été inventée), dans les souffleries supersoniques, dans les réacteurs d'avions de chasse, ou dans les débitmètres à col sonique.
 
 
 ## Le modèle
