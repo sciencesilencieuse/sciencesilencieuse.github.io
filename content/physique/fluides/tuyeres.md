@@ -168,6 +168,12 @@ En divisant la seconde relation par la première, $\mathrm dP/\mathrm d\rho = c^
 
 Newton avait fait le calcul en supposant la température constante, et trouvait 15&nbsp;% de moins que la vitesse mesurée. Laplace a compris en 1816 que les compressions et détentes d'une onde sonore sont trop rapides pour que la chaleur ait le temps de passer d'une zone à l'autre&nbsp;: il faut prendre $\mathrm dP/\mathrm d\rho$ sans échange de chaleur, ce qui ajoute le facteur $\gamma$.
 
+<div class="dyn-fig">
+<div class="fig-titre">Un piston pousse l'air d'un tube</div>
+<div class="tu-piston"></div>
+<p class="dyn-cap">En haut, un tube de 1&nbsp;m rempli d'air&nbsp;: les traits verticaux suivent des tranches de gaz, la teinte indique la surpression (rose) ou la dépression (bleu). En bas, la surpression le long du tube. Le temps est ralenti 1&nbsp;000&nbsp;fois, et le piston va bien plus vite que l'air d'une onde sonore ordinaire pour que la compression se voie. L'animation applique la démonstration, qui suppose $u$ petit devant $c$&nbsp;: une poussée aussi forte enverrait en réalité un front un peu plus rapide (de 5&nbsp;% pour $u = 30$&nbsp;m/s dans l'air à 20&nbsp;°C). Le bouton «&nbsp;Calcul de Newton&nbsp;» ajoute le front qu'on obtiendrait si la compression se faisait à température constante, à la vitesse $c/\sqrt\gamma$.</p>
+</div>
+
 En combinant les deux relations&nbsp;:
 
 <div class="bloc bloc-prop">
@@ -179,7 +185,37 @@ Le long de l'écoulement, $\mathrm dP = c^2\\,\mathrm d\rho$.
 
 ### Une conséquence&nbsp;: le bilan d'énergie
 
-On peut maintenant intégrer l'équation d'Euler. Avec $P = K\rho^\gamma$, on a $\mathrm dP/\rho = K\gamma\rho^{\gamma-2}\\,\mathrm d\rho = \mathrm d\\!\left(\dfrac{\gamma}{\gamma - 1}\dfrac{P}{\rho}\right)$, et $\dfrac{\gamma}{\gamma - 1}\dfrac{P}{\rho} = \dfrac{\gamma r T}{\gamma - 1} = c\_p T$. L'équation $v\\,\mathrm dv = -\mathrm dP/\rho$ s'intègre donc.
+On peut maintenant intégrer l'équation d'Euler, $v\\,\mathrm dv = -\mathrm dP/\rho$. Son membre de gauche est la variation de $v^2/2$. Celui de droite n'est la variation d'aucune grandeur connue tant que l'on ignore comment $\rho$ dépend de $P$&nbsp;; la loi de Laplace le dit. Le long de l'écoulement, $P/\rho^\gamma$ garde la valeur $K = P\_0/\rho\_0^\gamma$ qu'il a dans le réservoir&nbsp;: $P = K\rho^\gamma$, et en différentiant
+
+<p>$$\begin{aligned}\mathrm dP &amp;= K\gamma\rho^{\gamma-1}\,\mathrm d\rho,\\ \frac{\mathrm dP}{\rho} &amp;= K\gamma\rho^{\gamma-2}\,\mathrm d\rho.\end{aligned}$$</p>
+
+Il reste à trouver une fonction de $\rho$ dont la dérivée est $K\gamma\rho^{\gamma-2}$. Une primitive de $\rho^{\gamma-2}$ est $\rho^{\gamma-1}/(\gamma-1)$, puisque $\gamma \neq 1$&nbsp;: en dérivant, l'exposant $\gamma - 1$ descend devant et compense le dénominateur. Donc
+
+<p>$$K\gamma\rho^{\gamma-2}\,\mathrm d\rho = \mathrm d\!\left(\frac{\gamma}{\gamma-1}\,K\rho^{\gamma-1}\right).$$</p>
+
+Enfin, $K\rho^{\gamma-1} = K\rho^\gamma/\rho = P/\rho$, d'où
+
+<p>$$\frac{\mathrm dP}{\rho} = \mathrm d\!\left(\frac{\gamma}{\gamma-1}\,\frac{P}{\rho}\right).$$</p>
+
+On peut retrouver ce résultat sans passer par $K$. La différentielle d'un quotient donne $\mathrm d(P/\rho) = \mathrm dP/\rho - P\\,\mathrm d\rho/\rho^2$, et la loi de Laplace sous forme différentielle, $\mathrm dP/P = \gamma\\,\mathrm d\rho/\rho$, transforme le second terme en $\mathrm dP/(\gamma\rho)$. Il reste
+
+<p>$$\mathrm d\!\left(\frac{P}{\rho}\right) = \frac{\gamma - 1}{\gamma}\,\frac{\mathrm dP}{\rho}\,;$$</p>
+
+quand le gaz se détend, $P/\rho$ diminue d'une fraction $(\gamma-1)/\gamma$ de $\mathrm dP/\rho$, soit 2/7 pour l'air.
+
+La grandeur entre parenthèses s'exprime avec la température. La loi des gaz parfaits donne $P/\rho = rT$, et la relation de Mayer, $c\_p - c\_v = r$, donne $\gamma - 1 = (c\_p - c\_v)/c\_v = r/c\_v$, donc
+
+<p>$$\frac{\gamma}{\gamma-1}\,\frac{P}{\rho} = \frac{\gamma\,r\,T}{r/c_v} = \gamma\,c_v\,T = c_p T.$$</p>
+
+L'équation d'Euler $v\\,\mathrm dv = -\mathrm dP/\rho$ s'écrit ainsi
+
+<p>$$\mathrm d\!\left(\frac{v^2}{2}\right) = -\mathrm d(c_p T),$$</p>
+
+c'est-à-dire
+
+<p>$$\mathrm d\!\left(\frac{v^2}{2} + c_p T\right) = 0\,:$$</p>
+
+la somme $v^2/2 + c\_pT$ ne varie pas le long du tube. Dans le réservoir, le gaz est au repos, à la température $T\_0$&nbsp;; la somme vaut donc $c\_p T\_0$ partout.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Conservation de l'énergie</div>
@@ -188,7 +224,7 @@ Le long de l'écoulement,
 
 <p>$$\frac{v^2}{2} + c_p T = c_p T_0,$$</p>
 
-où $T\_0$ est la température du gaz au repos dans le réservoir. En introduisant le **nombre de Mach** $M = v/c$, et puisque $c\_p T = c^2/(\gamma - 1)$, cela s'écrit aussi
+où $T\_0$ est la température du gaz au repos dans le réservoir. En divisant par $c\_p T$, on obtient $T\_0/T = 1 + v^2/(2c\_pT)$. Or $c\_p T = \gamma rT/(\gamma-1) = c^2/(\gamma - 1)$, si bien que $v^2/(2c\_pT) = \dfrac{\gamma-1}{2}\\,\dfrac{v^2}{c^2}$. Avec le **nombre de Mach** $M = v/c$, la relation s'écrit
 
 <p>$$\frac{T_0}{T} = 1 + \frac{\gamma - 1}{2}\,M^2.$$</p>
 

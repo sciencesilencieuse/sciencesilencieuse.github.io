@@ -1,5 +1,6 @@
 /* Tuyères : les figures animées de la page physique/fluides/tuyeres.
    Conteneurs (remplis par ce script) :
+     <div class="tu-piston"></div>  piston qui pousse ou fait vibrer l'air d'un tube : le front de compression avance à la vitesse du son
      <div class="tu-flux"></div>    masse volumique, vitesse et flux ρv en fonction du nombre de Mach, et le canal qui s'en déduit
      <div class="tu-conv"></div>    tuyère convergente branchée sur un réservoir : réglage de la pression extérieure, blocage
      <div class="tu-laval"></div>   tuyère de Laval : régimes selon la pression extérieure, choc droit, jet
@@ -375,7 +376,111 @@
     dessinerS(); D.enregistrer(self);
   }
 
+  /* ================================================================ PISTON
+     Un piston pousse (ou fait vibrer) l'air d'un tube de 1 m. Calcul au premier ordre en u/c :
+     la tranche de gaz d'abscisse initiale x0 est déplacée de ξ = F(t − x0/c), où F est le déplacement du piston ;
+     elle reste immobile tant que le front ne l'a pas atteinte. Surpression ΔP = ρ c u_loc = γ P0 u_loc / c. */
+  function Piston(host) {
+    var R = 287, LENT = 1000, FREQ = 500, W = 2 * Math.PI * FREQ;
+    var u = 30, TC = 20, vibre = false, newton = false, t = 0, clk = horloge();
+    var X0 = -0.12, X1 = 1.03, HW = 0.78, NL = 40;
+    var S = cadre(host, 0.34, 'Tube rempli d\'air poussé par un piston : une zone comprimée se forme devant lui, et sa frontière avance bien plus vite que le piston.', 640, [X0, X1, -1.32, 1.32]);
+    var Pg = cadre(host, 0.34, 'Surpression le long du tube : un palier qui s\'étend à la vitesse du son.', 640, [X0, X1, -0.4, 0.4]);
+    var eFront = etiquette(S, 'front', MAG, '0.85em'), eNewton = etiquette(S, 'Newton', '#64748B', '0.85em');
+    etiquette(S, 'piston', '#64748B', '0.8em').pose(fx(S, -0.06), fy(S, -1.08));
+    etiquette(Pg, '<i>ΔP</i>/<i>P</i><sub>0</sub>', ENCRE, '0.85em').pose(fx(Pg, 0) + 0.015, fy(Pg, 0.31), 's');
+    etiquette(Pg, '0', '#64748B', '0.75em').pose(fx(Pg, 0), fy(Pg, -0.31));
+    etiquette(Pg, '1 m', '#64748B', '0.75em').pose(fx(Pg, 1) - 0.01, fy(Pg, -0.31), 'e');
+    etiquette(Pg, '+10 %', '#64748B', '0.75em').pose(fx(Pg, 0) - 0.015, fy(Pg, 0.1), 'e');
+    var gaz = [];
+    for (var k = 0; k < 380; k++) gaz.push({ x0: 0.004 + Math.random() * 1.04, y: (Math.random() * 2 - 1) * (HW - 0.07) });
+
+    var ctl = el('div', 'dyn-ctl'); host.appendChild(ctl);
+    D.slider(ctl, 'vitesse du piston <i>u</i>', 5, 60, 1, u, function (v) { return v + ' m/s'; }, function (v) { u = v; t = 0; texte(); });
+    D.slider(ctl, 'température de l\'air', -50, 300, 5, TC, function (v) { return v + ' °C'; }, function (v) { TC = v; t = 0; texte(); });
+    var bt = el('p', 'dyn-btns'); ctl.appendChild(bt);
+    var self = { surveille: host, visible: true, anime: true };
+    boutonPause(bt, self);
+    var bV = D.bouton(bt, 'Piston qui vibre', function () { vibre = !vibre; bV.textContent = vibre ? 'Piston qui pousse' : 'Piston qui vibre'; t = 0; texte(); dessiner(); });
+    var bN = D.bouton(bt, 'Calcul de Newton', function () { newton = !newton; bN.setAttribute('aria-pressed', newton); texte(); dessiner(); });
+    bN.setAttribute('aria-pressed', 'false');
+    D.bouton(bt, 'Relancer', function () { t = 0; dessiner(); });
+    var info = el('p', 'fig-val dyn-info'); host.appendChild(info);
+
+    function cs() { return Math.sqrt(G * R * (TC + 273.15)); }
+    function F(s) { return s <= 0 ? 0 : vibre ? u / W * Math.sin(W * s) : u * s; }       // déplacement (m)
+    function Fp(s) { return s <= 0 ? 0 : vibre ? u * Math.cos(W * s) : u; }              // vitesse (m/s)
+    function n0(x, d) { return nf(x, d).replace(/^(\d)(\d{3}),/, '$1&nbsp;$2,'); }
+
+    function texte() {
+      var c = cs(), h;
+      if (!vibre) {
+        h = 'Le front avance à <span style="white-space:nowrap"><i>c</i>&nbsp;=&nbsp;√(<i>γrT</i>)</span>&nbsp;=&nbsp;' + Math.round(c) + '&nbsp;m/s, quelle que soit la vitesse du piston&nbsp;: il parcourt le tube de 1&nbsp;m en ' + nf(1000 / c, 1) + '&nbsp;ms (ici ralenti 1&nbsp;000&nbsp;fois), pendant que le piston avance de ' + Math.round(100 * u / c) + '&nbsp;cm. Dans la zone comprimée, <i>Δρ</i>/<i>ρ</i>&nbsp;=&nbsp;<i>u</i>/<i>c</i>&nbsp;=&nbsp;' + nf(100 * u / c, 1) + '&nbsp;% et <i>ΔP</i>&nbsp;=&nbsp;<i>ρcu</i>&nbsp;=&nbsp;' + Math.round(G * 100 * u / c) + '&nbsp;kPa.';
+      } else {
+        h = 'Le piston vibre à 500&nbsp;Hz (ici ralenti 1&nbsp;000&nbsp;fois), avec une vitesse maximale de ' + u + '&nbsp;m/s. Chaque compression et chaque détente avance à <i>c</i>&nbsp;=&nbsp;' + Math.round(c) + '&nbsp;m/s&nbsp;: c\'est une onde sonore, de longueur d\'onde <i>λ</i>&nbsp;=&nbsp;<i>c</i>/<i>f</i>&nbsp;=&nbsp;' + Math.round(100 * c / FREQ) + '&nbsp;cm. Une conversation fait osciller l\'air à moins d\'un dixième de millimètre par seconde, et le son va à la même vitesse.';
+      }
+      if (newton) h += ' Avec une compression à température constante, Newton trouvait <span style="white-space:nowrap"><i>c</i>/√<i>γ</i>&nbsp;=&nbsp;' + Math.round(c / Math.sqrt(G)) + '&nbsp;m/s</span>.';
+      info.innerHTML = h;
+    }
+    function dessiner() {
+      var g = S.ctx, c = cs(), i, N = 220, xp = F(t), gain = 2.2;
+      g.clearRect(0, 0, S.W, S.H);
+      // teinte : surpression (rose) ou dépression (bleu)
+      var gr = g.createLinearGradient(S.px(X0), 0, S.px(X1), 0), last = 0;
+      for (i = 0; i <= N; i++) {
+        var x0 = i / N * (X1 + 0.02), s = t - x0 / c, pos = x0 + F(s), dp = G * Fp(s) / c, o = clamp((S.px(pos) - S.px(X0)) / S.W, last, 1);
+        last = o;
+        gr.addColorStop(o, dp >= 0 ? 'rgba(151,14,83,' + Math.min(0.5, dp * gain).toFixed(3) + ')' : 'rgba(11,79,124,' + Math.min(0.5, -dp * gain).toFixed(3) + ')');
+      }
+      g.fillStyle = gr; g.fillRect(S.px(xp), S.py(HW), S.px(X1) - S.px(xp), S.py(-HW) - S.py(HW));
+      // tranches de gaz et molécules
+      g.strokeStyle = 'rgba(11,79,124,0.28)'; g.lineWidth = 1;
+      for (i = 1; i <= NL; i++) { var xl = i / NL * 1.0, pl = xl + F(t - xl / c); if (pl > X1) continue; g.beginPath(); g.moveTo(S.px(pl), S.py(HW)); g.lineTo(S.px(pl), S.py(-HW)); g.stroke(); }
+      g.fillStyle = BLEU;
+      gaz.forEach(function (p) { var X = p.x0 + F(t - p.x0 / c); if (X < X1) { g.beginPath(); g.arc(S.px(X), S.py(p.y), 1.5, 0, D.TAU); g.fill(); } });
+      // piston et tige
+      g.fillStyle = '#4B5563';
+      g.fillRect(S.px(xp - 0.03), S.py(HW - 0.03), S.px(xp) - S.px(xp - 0.03), S.py(-HW + 0.03) - S.py(HW - 0.03));
+      g.fillRect(S.px(X0), S.py(0.07), S.px(xp - 0.03) - S.px(X0), S.py(-0.07) - S.py(0.07));
+      // parois
+      g.strokeStyle = ENCRE; g.lineWidth = 2.4;
+      [HW, -HW].forEach(function (y) { g.beginPath(); g.moveTo(S.px(X0), S.py(y)); g.lineTo(S.px(X1), S.py(y)); g.stroke(); });
+      // front (c) et front de Newton (c/√γ)
+      var xf = c * t, xn = c / Math.sqrt(G) * t;
+      g.setLineDash([5, 4]); g.lineWidth = 1.8;
+      if (xf < X1 - 0.005) { g.strokeStyle = MAG; g.beginPath(); g.moveTo(S.px(xf), S.py(HW + 0.12)); g.lineTo(S.px(xf), S.py(-HW)); g.stroke(); eFront.voir(true); eFront.pose(fx(S, xf) + (xf > 0.88 ? 0.008 : 0), fy(S, 1.1), xf > 0.88 ? 'e' : 'c'); } else eFront.voir(false);
+      if (newton && xn < X1 - 0.005) { g.strokeStyle = '#334155'; g.lineWidth = 2; g.beginPath(); g.moveTo(S.px(xn), S.py(HW)); g.lineTo(S.px(xn), S.py(-HW - 0.12)); g.stroke(); eNewton.voir(true); eNewton.pose(fx(S, xn) + (xn > 0.88 ? 0.008 : 0), fy(S, -1.1), xn > 0.88 ? 'e' : 'c'); } else eNewton.voir(false);
+      g.setLineDash([]);
+      // surpression le long du tube
+      var h = Pg.ctx; h.clearRect(0, 0, Pg.W, Pg.H);
+      h.strokeStyle = '#E2E8F0'; h.lineWidth = 1; h.setLineDash([3, 4]);
+      [0.1, -0.1].forEach(function (y) { h.beginPath(); h.moveTo(Pg.px(0), Pg.py(y)); h.lineTo(Pg.px(1), Pg.py(y)); h.stroke(); });
+      h.setLineDash([]); h.strokeStyle = GRIS;
+      h.beginPath(); h.moveTo(Pg.px(X0), Pg.py(0)); h.lineTo(Pg.px(X1), Pg.py(0)); h.stroke();
+      h.beginPath(); h.moveTo(Pg.px(0), Pg.py(-0.22)); h.lineTo(Pg.px(0), Pg.py(0.36)); h.stroke();
+      var xs = [], ys = [];
+      for (i = 0; i <= 500; i++) { x0 = i / 500 * X1; s = t - x0 / c; pos = x0 + F(s); if (pos > X1) break; xs.push(pos); ys.push(G * Fp(s) / c); }
+      [[0, 'rgba(151,14,83,0.14)'], [Pg.py(0), 'rgba(11,79,124,0.14)']].forEach(function (z) {
+        h.save(); h.beginPath(); h.rect(0, z[0], Pg.W, z[0] ? Pg.H - z[0] : Pg.py(0)); h.clip();
+        h.fillStyle = z[1]; h.beginPath(); h.moveTo(Pg.px(xs[0]), Pg.py(0));
+        for (i = 0; i < xs.length; i++) h.lineTo(Pg.px(xs[i]), Pg.py(ys[i]));
+        h.lineTo(Pg.px(xs[xs.length - 1]), Pg.py(0)); h.closePath(); h.fill(); h.restore();
+      });
+      courbe(h, Pg, xs, ys, MAG, 2.4);
+    }
+    self.pas = function () {
+      var dt = clk(), c = cs();
+      t += dt / LENT;
+      if (!vibre && c / (newton ? Math.sqrt(G) : 1) * t > X1 + 0.45) t = 0;
+      dessiner();
+    };
+    t = 0.55 / cs();
+    D.observer(host, function () { var a = S.mesurer(), b = Pg.mesurer(); if (a || b) dessiner(); });
+    texte(); dessiner(); D.enregistrer(self);
+  }
+
   function init() {
+    [].forEach.call(document.querySelectorAll('.tu-piston'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); Piston(h); } });
     [].forEach.call(document.querySelectorAll('.tu-flux'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); Flux(h); } });
     [].forEach.call(document.querySelectorAll('.tu-conv'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); Tuyere(h, false); } });
     [].forEach.call(document.querySelectorAll('.tu-laval'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); Tuyere(h, true); } });
