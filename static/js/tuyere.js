@@ -1,6 +1,7 @@
 /* Tuyères : les figures animées de la page physique/fluides/tuyeres.
    Conteneurs (remplis par ce script) :
      <div class="tu-piston"></div>  piston qui pousse ou fait vibrer l'air d'un tube : le front de compression avance à la vitesse du son
+     <div class="tu-etat"></div>    température, masse volumique et pression en fonction du nombre de Mach, fenêtres de gaz, partage de l'énergie
      <div class="tu-flux"></div>    masse volumique, vitesse et flux ρv en fonction du nombre de Mach, et le canal qui s'en déduit
      <div class="tu-conv"></div>    tuyère convergente branchée sur un réservoir : réglage de la pression extérieure, blocage
      <div class="tu-laval"></div>   tuyère de Laval : régimes selon la pression extérieure, choc droit, jet
@@ -486,8 +487,87 @@
     texte(); dessiner(); D.enregistrer(self);
   }
 
+  /* ================================================================ ÉTAT DU GAZ
+     T/T0, ρ/ρ0 et P/P0 en fonction de M ; deux fenêtres de même volume (réservoir, gaz à Mach M) où le nombre de
+     molécules est proportionnel à ρ et leur vitesse d'agitation à √T ; partage de l'énergie c_p T0 = c_p T + v²/2. */
+  function Etat(host) {
+    var MMAX = 3, NM = 170, M = 1, clk = horloge();
+    var GAZ = [{ nom: 'Air', g: 1.4, r: 287, T0: 293, txt: 'air, réservoir à 20&nbsp;°C' }, { nom: 'Gaz de combustion', g: 1.2, r: 616, T0: 3500, txt: 'gaz de combustion, chambre à 3&nbsp;500&nbsp;K' }, { nom: 'Hélium', g: 5 / 3, r: 2077, T0: 293, txt: 'hélium, réservoir à 20&nbsp;°C' }], z = GAZ[0];
+    function fT(m) { return 1 / (1 + (z.g - 1) / 2 * m * m); }
+    function fR(m) { return Math.pow(fT(m), 1 / (z.g - 1)); }
+    function fP(m) { return Math.pow(fT(m), z.g / (z.g - 1)); }
+    var S = cadre(host, 0.52, 'Température, masse volumique et pression du gaz, rapportées à celles du réservoir, en fonction du nombre de Mach : toutes trois diminuent, la pression le plus vite.', 620, [-0.06, 3.15, -0.17, 1.12]);
+    var B = cadre(host, 0.36, 'Deux fenêtres de même volume : à gauche le gaz du réservoir, à droite le gaz au nombre de Mach choisi, moins dense et moins agité.', 620, [0, 1, 0, 0.36]);
+    var eT = etiquette(S, '<i>T</i>/<i>T</i><sub>0</sub>', ORANGE, '0.9em'), eR = etiquette(S, '<i>ρ</i>/<i>ρ</i><sub>0</sub>', BLEU, '0.9em'), eP = etiquette(S, '<i>P</i>/<i>P</i><sub>0</sub>', MAG, '0.9em');
+    etiquette(S, '<i>M</i>', ENCRE, '0.9em').pose(fx(S, 3.12), fy(S, 0) + 0.065, 'e');
+    [0, 1, 2].forEach(function (k) { etiquette(S, String(k), '#64748B', '0.8em').pose(fx(S, k), fy(S, 0) + 0.07); });
+    etiquette(B, 'réservoir', '#64748B', '0.85em').pose(0.245, 0.91);
+    var eM = etiquette(B, '', '#64748B', '0.85em'); eM.pose(0.755, 0.91);
+    var BX = [0.02, 0.53], BW = 0.45, BY = 0.065, BH = 0.28, mol = [];
+    for (var k = 0; k < 2 * NM; k++) { var a = Math.random() * D.TAU, q = 0.09 * (0.5 + Math.random()); mol.push({ x: Math.random() * BW, y: Math.random() * BH, vx: q * Math.cos(a), vy: q * Math.sin(a) }); }
+
+    var leg = el('p', 'dyn-cap'), barre = el('div'), bT = el('div'), bV = el('div');
+    leg.style.margin = '0.6em auto 0.3em'; leg.style.textAlign = 'center'; host.appendChild(leg);
+    barre.style.cssText = 'display:flex;height:16px;max-width:620px;margin:0 auto 0.8em;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden';
+    bT.style.background = 'rgb(' + CHAUD.join(',') + ')'; bV.style.background = BLEU; bV.style.flex = '1';
+    barre.setAttribute('aria-hidden', 'true'); barre.appendChild(bT); barre.appendChild(bV); host.appendChild(barre);
+
+    var ctl = el('div', 'dyn-ctl'); host.appendChild(ctl);
+    D.slider(ctl, 'nombre de Mach <i>M</i>', 0, MMAX, 0.01, M, function (v) { return nf(v, 2); }, function (v) { M = v; maj(); });
+    var bg = el('p', 'dyn-btns'), bt = el('p', 'dyn-btns'); ctl.appendChild(bg); ctl.appendChild(bt);
+    var bG = GAZ.map(function (h) { return D.bouton(bg, h.nom, function () { z = h; maj(); }); });
+    var self = { surveille: host, visible: true, anime: true };
+    boutonPause(bt, self);
+    var info = el('p', 'fig-val dyn-info'); host.appendChild(info);
+
+    function sig(x) { return nf(x, x < 0.0995 ? 3 : 2); }
+    function mille(x) { return String(Math.round(x)).replace(/(\d)(\d{3})$/, '$1&nbsp;$2'); }
+    function maj() {
+      var T = fT(M), pc = Math.round(100 * T), c = Math.sqrt(z.g * z.r * z.T0 * T), nw = '<span style="white-space:nowrap">';
+      bG.forEach(function (b, i) { b.setAttribute('aria-pressed', GAZ[i] === z); });
+      eT.pose(fx(S, 1.9), fy(S, fT(1.9)) - 0.075, 's'); eR.pose(fx(S, 1.45), fy(S, fR(1.45)) - 0.085, 's'); eP.pose(fx(S, 0.86), fy(S, fP(0.86)) + 0.04, 'e');
+      eM.texte('gaz à <i>M</i>&nbsp;=&nbsp;' + nf(M, 2));
+      bT.style.width = (100 * T).toFixed(1) + '%';
+      leg.innerHTML = 'Énergie d\'un kilogramme de gaz&nbsp;: ' + nw + '<b style="color:' + ORANGE + '">' + pc + '&nbsp;% thermique</b> (<i>c<sub>p</sub>T</i>)</span>, ' + nw + '<b style="color:' + BLEU + '">' + (100 - pc) + '&nbsp;% cinétique</b> (<i>v</i>²/2)</span>';
+      info.innerHTML = nw + '<i>T</i>/<i>T</i><sub>0</sub>&nbsp;=&nbsp;' + sig(T) + '</span>, ' + nw + '<i>ρ</i>/<i>ρ</i><sub>0</sub>&nbsp;=&nbsp;' + sig(fR(M)) + '</span>, ' + nw + '<i>P</i>/<i>P</i><sub>0</sub>&nbsp;=&nbsp;' + sig(fP(M)) + '</span>.<br>Exemple (' + z.txt + ')&nbsp;: ' + nw + '<i>T</i>&nbsp;=&nbsp;' + mille(z.T0 * T) + '&nbsp;K</span>, ' + nw + '<i>c</i>&nbsp;=&nbsp;' + mille(c) + '&nbsp;m/s</span>, ' + nw + '<i>v</i>&nbsp;=&nbsp;<i>Mc</i>&nbsp;=&nbsp;' + mille(M * c) + '&nbsp;m/s</span>.';
+      dessinerS(); dessinerB();
+    }
+    function dessinerS() {
+      var g = S.ctx, xs = [], t = [], r = [], p = [], i; g.clearRect(0, 0, S.W, S.H);
+      axes(g, S, 0, 3.05);
+      g.strokeStyle = '#CBD5E1'; g.lineWidth = 1; g.setLineDash([4, 4]);
+      g.beginPath(); g.moveTo(S.px(1), S.py(0)); g.lineTo(S.px(1), S.py(1.03)); g.moveTo(S.px(0), S.py(1)); g.lineTo(S.px(3.05), S.py(1)); g.stroke(); g.setLineDash([]);
+      for (i = 0; i <= 200; i++) { var m = i / 200 * MMAX; xs.push(m); t.push(fT(m)); r.push(fR(m)); p.push(fP(m)); }
+      courbe(g, S, xs, t, ORANGE, 2.4); courbe(g, S, xs, r, BLEU, 2.4); courbe(g, S, xs, p, MAG, 2.4);
+      g.strokeStyle = ENCRE; g.lineWidth = 1; g.beginPath(); g.moveTo(S.px(M), S.py(0)); g.lineTo(S.px(M), S.py(1.03)); g.stroke();
+      [[fT(M), ORANGE], [fR(M), BLEU], [fP(M), MAG]].forEach(function (q) { g.fillStyle = q[1]; g.beginPath(); g.arc(S.px(M), S.py(q[0]), 4.5, 0, D.TAU); g.fill(); });
+    }
+    function dessinerB() {
+      var g = B.ctx; g.clearRect(0, 0, B.W, B.H);
+      [0, 1].forEach(function (j) {
+        var T = j ? fT(M) : 1, n = Math.round(NM * (j ? fR(M) : 1)), x = B.px(BX[j]), y = B.py(BY + BH), w = B.px(BW), h = B.py(BY) - y;
+        g.fillStyle = melange(FROID, CHAUD, (T - 0.3) / 0.7); g.fillRect(x, y, w, h);
+        g.strokeStyle = ENCRE; g.lineWidth = 1.2; g.setLineDash([5, 4]); g.strokeRect(x, y, w, h); g.setLineDash([]);
+        g.fillStyle = '#1E293B';
+        for (var i = 0; i < n; i++) { var p = mol[j * NM + i]; g.beginPath(); g.arc(B.px(BX[j] + 0.008 + p.x * (1 - 0.016 / BW)), B.py(BY + 0.008 + p.y * (1 - 0.016 / BH)), 1.8, 0, D.TAU); g.fill(); }
+      });
+    }
+    self.pas = function () {
+      var dt = clk(), s = Math.sqrt(fT(M));
+      mol.forEach(function (p, i) {
+        var f = (i < NM ? 1 : s) * dt; p.x += p.vx * f; p.y += p.vy * f;
+        if (p.x < 0 || p.x > BW) { p.vx = -p.vx; p.x = clamp(p.x, 0, BW); }
+        if (p.y < 0 || p.y > BH) { p.vy = -p.vy; p.y = clamp(p.y, 0, BH); }
+      });
+      dessinerB();
+    };
+    D.observer(host, function () { var a = S.mesurer(), b = B.mesurer(); if (a) dessinerS(); if (b) dessinerB(); });
+    maj(); D.enregistrer(self);
+  }
+
   function init() {
     [].forEach.call(document.querySelectorAll('.tu-piston'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); Piston(h); } });
+    [].forEach.call(document.querySelectorAll('.tu-etat'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); Etat(h); } });
     [].forEach.call(document.querySelectorAll('.tu-flux'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); Flux(h); } });
     [].forEach.call(document.querySelectorAll('.tu-conv'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); Tuyere(h, false); } });
     [].forEach.call(document.querySelectorAll('.tu-laval'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); Tuyere(h, true); } });

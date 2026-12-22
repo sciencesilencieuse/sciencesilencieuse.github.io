@@ -232,7 +232,7 @@ Pour un réservoir d'air à 20&nbsp;°C, $v\_\mathrm{max} \approx 767$&nbsp;m/s&
 
 ### Le nombre de Mach suffit à décrire l'état du gaz
 
-On compare la vitesse du gaz à celle du son au même endroit&nbsp;: leur rapport $M = v/c$ est le **nombre de Mach**. L'écoulement est **subsonique** si $M < 1$, **supersonique** si $M > 1$. Comme $c^2 = \gamma r T = (\gamma - 1)\\,c\_p T$, on obtient en divisant la conservation de l'énergie par $c\_p T$&nbsp;:
+On compare la vitesse du gaz à celle du son au même endroit&nbsp;: leur rapport $M = v/c$ est le **nombre de Mach**. L'écoulement est **subsonique** si $M < 1$, **supersonique** si $M > 1$. Ce nombre compare aussi deux énergies&nbsp;: $v^2$ mesure l'énergie cinétique du mouvement d'ensemble, et $c^2$, proportionnel à $T$, l'énergie thermique. Leur somme étant fixée par le réservoir, connaître leur rapport suffit à trouver chacune d'elles, puis tout l'état du gaz.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">État du gaz en fonction du nombre de Mach</div>
@@ -245,7 +245,38 @@ et la pression et la masse volumique suivent la température&nbsp;:
 
 </div>
 
-Les deux dernières relations viennent de la loi de Laplace&nbsp;: $P$ est proportionnelle à $\rho^\gamma$, donc $T$, proportionnelle à $P/\rho$, l'est à $\rho^{\gamma-1}$. Plus le nombre de Mach est grand, plus le gaz est froid, détendu et peu dense.
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Démonstration</div>
+
+**Température.** On divise la conservation de l'énergie, $c\_p T\_0 = c\_p T + v^2/2$, par $c\_p T$&nbsp;:
+
+<p>$$\frac{T_0}{T} = 1 + \frac{v^2}{2\,c_p T}.$$</p>
+
+Il reste à exprimer $c\_p T$ avec la vitesse du son. Comme $r = c\_p - c\_v$ et $c\_v = c\_p/\gamma$, on a $\gamma\\,r = (\gamma - 1)\\,c\_p$, donc $c^2 = \gamma\\,r\\,T = (\gamma - 1)\\,c\_p T$. On remplace $c\_p T$ par $c^2/(\gamma - 1)$, et $v^2/c^2$ par $M^2$.
+
+**Masse volumique.** La loi de Laplace, entre le réservoir et le point considéré, s'écrit $P/P\_0 = (\rho/\rho\_0)^\gamma$. Or la température d'un gaz parfait est proportionnelle à $P/\rho$, donc
+
+<p>$$\frac{T}{T_0} = \frac{P/P_0}{\rho/\rho_0} = \left(\frac{\rho}{\rho_0}\right)^{\gamma - 1}.$$</p>
+
+On élève les deux membres à la puissance $1/(\gamma - 1)$.
+
+**Pression.** On reporte ce résultat dans $P/P\_0 = (\rho/\rho\_0)^\gamma$&nbsp;: l'exposant est multiplié par $\gamma$.
+
+</div>
+
+Pour l'air, les exposants valent $1/(\gamma-1) = 2{,}5$ et $\gamma/(\gamma-1) = 3{,}5$. Quand la température baisse de 1&nbsp;%, la masse volumique baisse de 2,5&nbsp;% et la pression de 3,5&nbsp;%&nbsp;: la pression, proportionnelle au produit $\rho\\,T$, cumule les deux baisses.
+
+<div class="dyn-fig">
+<div class="fig-titre">L'état du gaz à chaque nombre de Mach</div>
+<div class="tu-etat"></div>
+<p class="dyn-cap">En haut, la température, la masse volumique et la pression, rapportées à celles du réservoir. Au milieu, deux fenêtres de même volume&nbsp;: le gaz du réservoir, et le gaz au nombre de Mach choisi, vu par un observateur qui se déplace avec lui. Le nombre de molécules est proportionnel à $\rho$, leur vitesse d'agitation à $\sqrt T$, et la teinte suit la température. La barre montre le partage de l'énergie, dont le total $c_p T_0$ ne change pas.</p>
+</div>
+
+Trois zones se lisent sur les courbes.
+
+- **À faible vitesse**, presque rien ne change&nbsp;: à $M = 0{,}3$, la masse volumique de l'air n'a baissé que de 4&nbsp;%. C'est pourquoi on traite souvent l'air comme incompressible en dessous de cette valeur.
+- **Autour de $M = 1$**, la détente devient importante&nbsp;: l'air sonique a perdu 17&nbsp;% de sa température, 37&nbsp;% de sa masse volumique et 47&nbsp;% de sa pression.
+- **À grand nombre de Mach**, presque toute l'énergie est devenue cinétique et la vitesse approche de $v\_\mathrm{max}$. Le nombre de Mach peut pourtant croître sans limite, parce que le gaz se refroidit et que la vitesse du son $c$, au dénominateur, tend vers zéro.
 
 
 ## Le flux de masse est maximal à la vitesse du son
