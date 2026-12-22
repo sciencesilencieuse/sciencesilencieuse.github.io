@@ -34,6 +34,8 @@ mjx-container[display="true"]
 @media (max-width: 480px)
 {
     #body-inner .anchor { display: none; }
+    .tableau-large table { font-size: 0.88em; }
+    .tableau-large td, .tableau-large th { padding: 0.25em 0.3em; }
     .bloc, .encadre { padding-left: 0.8em; padding-right: 0.8em; }
 }
 </style>
@@ -47,11 +49,13 @@ Les deux comportements découlent des mêmes lois, et la frontière entre eux es
 
 ## À quoi sert une tuyère
 
-Une fusée avance en éjectant de la matière vers l'arrière. Si elle éjecte un débit massique $q\_m$ (en kilogrammes par seconde) à la vitesse $v\_e$, elle communique chaque seconde au gaz une quantité de mouvement $q\_m v\_e$&nbsp;; d'après le principe des actions réciproques, le gaz la pousse en retour avec une force
+Une fusée avance en éjectant de la matière vers l'arrière. Si elle éjecte un débit massique $q\_m$ (en kilogrammes par seconde) à la vitesse $v\_s$, elle communique chaque seconde au gaz une quantité de mouvement $q\_m v\_s$&nbsp;; d'après le principe des actions réciproques, le gaz la pousse en retour avec une force
 
-<p>$$F = q_m\,v_e.$$</p>
+<p>$$F = q_m\,v_s.$$</p>
 
 Pour un débit donné, la poussée est d'autant plus grande que le gaz sort vite. Dans la chambre de combustion, le gaz est très chaud (environ 3&nbsp;500&nbsp;K) mais presque immobile&nbsp;: ses molécules s'agitent à plusieurs kilomètres par seconde, dans toutes les directions, si bien que sa quantité de mouvement totale est nulle. Le rôle de la tuyère est de **convertir cette agitation désordonnée en un mouvement d'ensemble**, dirigé vers l'arrière. On verra qu'un gaz qui accélère se refroidit, et que c'est précisément son énergie thermique qui devient énergie cinétique.
+
+<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:320px"><svg viewBox="0 0 320 155" role="img" aria-label="Coupe d'une tuyère de fusée : la chambre, le convergent qui se rétrécit, le col, puis le divergent qui s'évase."><defs><marker id="tu-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker><linearGradient id="tu-c2" x1="0" x2="1" y1="0" y2="0"><stop offset="0.2" stop-color="#F4AA84"/><stop offset="1" stop-color="#C4DEF2"/></linearGradient></defs><path d="M10 25L75 25C102 25 108 56 130 56C160 56 215 24 300 18L300 122C215 116 160 84 130 84C108 84 102 115 75 115L10 115Z" fill="url(#tu-c2)"/><path d="M10 25L75 25C102 25 108 56 130 56C160 56 215 24 300 18" fill="none" stroke="#334155" stroke-width="2.4"/><path d="M10 115L75 115C102 115 108 84 130 84C160 84 215 116 300 122" fill="none" stroke="#334155" stroke-width="2.4"/><line x1="10" y1="25" x2="10" y2="115" stroke="#334155" stroke-width="2.4"/><line x1="130" y1="50" x2="130" y2="90" stroke="#970E53" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="38" y1="70" x2="52" y2="70" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-c1)"/><line x1="114" y1="70" x2="146" y2="70" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-c1)"/><line x1="222" y1="70" x2="290" y2="70" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-c1)"/></svg><span class="sch-l" style="left:40.6%;top:22%;color:#970E53">col</span><span class="sch-l" style="left:12.5%;top:88%;color:#334155;font-size:0.9em">chambre</span><span class="sch-l" style="left:38%;top:88%;color:#334155;font-size:0.9em">convergent</span><span class="sch-l" style="left:72%;top:88%;color:#334155;font-size:0.9em">divergent</span></div></div><p class="schema-cap">Une tuyère de fusée en coupe. Le gaz accélère dans le <b>convergent</b>, passe le <b>col</b>, puis accélère encore dans le <b>divergent</b>. La teinte va du plus chaud (orangé) au plus froid (bleu), et la longueur des flèches augmente avec la vitesse.</p></div>
 
 Une tuyère sert aussi dans les turbines à vapeur (et c'est d'ailleurs pour ces turbines que la tuyère a été inventée), dans les souffleries supersoniques, dans les réacteurs d'avions de chasse, ou dans les débitmètres à col sonique.
 
@@ -92,7 +96,7 @@ Cette forme se lit en variations relatives&nbsp;: si la section diminue de 1&nbs
 
 Isolons par la pensée la tranche de gaz comprise entre les abscisses $x$ et $x + \mathrm dx$.
 
-<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:320px"><svg viewBox="0 0 320 190" role="img" aria-label="Une tranche de gaz dans un tube qui se rétrécit, poussée vers l'aval par la pression sur sa face amont, retenue par la pression sur sa face aval et par les parois."><defs><marker id="tu-a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker><marker id="tu-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#970E53"/></marker><marker id="tu-a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#64748B"/></marker></defs><polygon points="130,37 190,43 190,147 130,153" fill="#DCEAF6"/><line x1="130" y1="37" x2="130" y2="153" stroke="#0B4F7C" stroke-width="1.2"/><line x1="190" y1="43" x2="190" y2="147" stroke="#0B4F7C" stroke-width="1.2"/><line x1="10" y1="25" x2="310" y2="55" stroke="#334155" stroke-width="2.4"/><line x1="10" y1="165" x2="310" y2="135" stroke="#334155" stroke-width="2.4"/><line x1="16" y1="95" x2="58" y2="95" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#tu-a3)"/><line x1="82" y1="95" x2="126" y2="95" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-a1)"/><line x1="240" y1="95" x2="194" y2="95" stroke="#970E53" stroke-width="2.2" marker-end="url(#tu-a2)"/><line x1="160.5" y1="41" x2="157.8" y2="68" stroke="#64748B" stroke-width="1.6" marker-end="url(#tu-a3)"/><line x1="160.5" y1="149" x2="157.8" y2="122" stroke="#64748B" stroke-width="1.6" marker-end="url(#tu-a3)"/></svg><span class="sch-l" style="left:11.5%;top:42%;color:#64748B">$v$</span><span class="sch-l" style="left:32.5%;top:42%;color:#0B4F7C">$P$</span><span class="sch-l" style="left:67.8%;top:42%;color:#970E53">$P+\mathrm dP$</span><span class="sch-l" style="left:40.6%;top:92.5%;color:#334155">$A$</span><span class="sch-l" style="left:61%;top:92.5%;color:#334155">$A+\mathrm dA$</span><span class="sch-l" style="left:56%;top:11%;color:#64748B;font-size:0.85em">paroi</span></div></div><p class="schema-cap">La tranche de gaz (en bleu clair) est poussée vers l'aval par la pression $P$ sur sa face amont, et vers l'amont par la pression $P+\mathrm dP$ sur sa face aval. Les parois, qui se rapprochent, la poussent aussi, en partie vers l'amont.</p></div>
+<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:320px"><svg viewBox="0 0 320 190" role="img" aria-label="Une tranche de gaz dans un tube qui se rétrécit, poussée vers l'aval par la pression sur sa face amont, retenue par la pression sur sa face aval et par les parois."><defs><marker id="tu-a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker><marker id="tu-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#970E53"/></marker><marker id="tu-a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#64748B"/></marker></defs><polygon points="130,37 190,43 190,147 130,153" fill="#DCEAF6"/><line x1="130" y1="37" x2="130" y2="153" stroke="#0B4F7C" stroke-width="1.2"/><line x1="190" y1="43" x2="190" y2="147" stroke="#0B4F7C" stroke-width="1.2"/><line x1="10" y1="25" x2="310" y2="55" stroke="#334155" stroke-width="2.4"/><line x1="10" y1="165" x2="310" y2="135" stroke="#334155" stroke-width="2.4"/><line x1="16" y1="95" x2="58" y2="95" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#tu-a3)"/><line x1="82" y1="95" x2="126" y2="95" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-a1)"/><line x1="248" y1="95" x2="194" y2="95" stroke="#970E53" stroke-width="2.2" marker-end="url(#tu-a2)"/><line x1="160.5" y1="41" x2="157.8" y2="68" stroke="#64748B" stroke-width="1.6" marker-end="url(#tu-a3)"/><line x1="160.5" y1="149" x2="157.8" y2="122" stroke="#64748B" stroke-width="1.6" marker-end="url(#tu-a3)"/></svg><span class="sch-l" style="left:11.5%;top:42%;color:#64748B">$v$</span><span class="sch-l" style="left:32.5%;top:42%;color:#0B4F7C">$P$</span><span class="sch-l" style="left:73.5%;top:42%;color:#970E53">$P+\mathrm dP$</span><span class="sch-l" style="left:40.6%;top:92.5%;color:#334155">$A$</span><span class="sch-l" style="left:61%;top:92.5%;color:#334155">$A+\mathrm dA$</span><span class="sch-l" style="left:56%;top:11%;color:#64748B;font-size:0.85em">paroi</span></div></div><p class="schema-cap">La tranche de gaz (en bleu clair) est poussée vers l'aval par la pression $P$ sur sa face amont, et vers l'amont par la pression $P+\mathrm dP$ sur sa face aval. Les parois, qui se rapprochent, la poussent aussi, en partie vers l'amont.</p></div>
 
 Elle subit trois forces de pression, dont on ne garde que les composantes selon l'axe du tube&nbsp;:
 
@@ -115,7 +119,9 @@ Si $\rho$ est constante, cette relation s'intègre en $P + \tfrac12\rho v^2 = \t
 
 ### Troisième principe&nbsp;: le gaz se comprime sans échanger de chaleur
 
-Lorsque la pression d'un gaz change, sa masse volumique change aussi, mais d'une manière qui dépend de ce qu'il advient de la chaleur. Ici, le gaz n'échange pas de chaleur, et il n'y a pas de frottement&nbsp;: la transformation est **adiabatique** et **réversible**. On note $c\_v$ et $c\_p$ les capacités thermiques massiques à volume et à pression constants, et $\gamma = c\_p/c\_v$ leur rapport&nbsp;: $\gamma = 7/5 = 1{,}4$ pour l'air, $5/3$ pour un gaz monoatomique, environ $1{,}2$ pour des gaz de combustion très chauds.
+Quand on comprime un gaz, on lui fournit du travail. S'il n'a pas le temps de céder de la chaleur, il s'échauffe, et sa pression augmente pour deux raisons à la fois&nbsp;: il est plus dense et il est plus chaud. La pression croît donc plus vite que la masse volumique. Une telle transformation, sans échange de chaleur ni frottement, est dite **adiabatique** et **réversible**.
+
+Pour chiffrer cet effet, on note $c\_v$ l'énergie qu'il faut fournir à un kilogramme de gaz pour élever sa température d'un kelvin à volume constant, et $c\_p$ la même quantité à pression constante. La seconde est plus grande, car le gaz chauffé à pression constante se dilate et doit repousser ce qui l'entoure&nbsp;: pour un gaz parfait, $c\_p = c\_v + r$ (relation de Mayer). Leur rapport $\gamma = c\_p/c\_v$ vaut $7/5 = 1{,}4$ pour l'air, $5/3$ pour un gaz monoatomique, environ $1{,}2$ pour des gaz de combustion très chauds.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Loi de Laplace</div>
@@ -133,40 +139,50 @@ soit, en différentiant le logarithme,
 <div class="bloc bloc-preuve">
 <div class="bloc-titre">Démonstration</div>
 
-On suit un kilogramme de gaz, de volume $w = 1/\rho$. Son énergie interne est $c\_v T$. Sans échange de chaleur, elle ne varie que du travail des forces de pression&nbsp;: $c\_v\\,\mathrm dT = -P\\,\mathrm dw$. D'autre part, la loi des gaz parfaits s'écrit $P w = r T$, d'où $P\\,\mathrm dw + w\\,\mathrm dP = r\\,\mathrm dT = -\dfrac{r}{c\_v}\\,P\\,\mathrm dw$. Comme $c\_p - c\_v = r$ pour un gaz parfait (relation de Mayer), $1 + r/c\_v = \gamma$, et il reste $w\\,\mathrm dP = -\gamma\\,P\\,\mathrm dw$, c'est-à-dire $\mathrm dP/P = -\gamma\\,\mathrm dw/w = \gamma\\,\mathrm d\rho/\rho$. On intègre&nbsp;: $\ln P - \gamma\ln\rho$ est constant.
+On suit un kilogramme de gaz, de volume $w = 1/\rho$ et d'énergie interne $c\_v T$. Sans échange de chaleur, son énergie ne varie que du travail des forces de pression&nbsp;:
+
+<p>$$c_v\,\mathrm dT = -P\,\mathrm dw.$$</p>
+
+La loi des gaz parfaits s'écrit $Pw = rT$, donc $r\\,\mathrm dT = P\\,\mathrm dw + w\\,\mathrm dP$. En ajoutant les deux relations, les termes $P\\,\mathrm dw$ se compensent, et comme $c\_v + r = c\_p$,
+
+<p>$$c_p\,\mathrm dT = w\,\mathrm dP.$$</p>
+
+Le quotient de la seconde relation par la première donne $\gamma = -\dfrac{w\\,\mathrm dP}{P\\,\mathrm dw}$, soit $\mathrm dP/P = -\gamma\\,\mathrm dw/w$. Comme $w = 1/\rho$, on a $\mathrm dw/w = -\mathrm d\rho/\rho$, d'où $\mathrm dP/P = \gamma\\,\mathrm d\rho/\rho$. On intègre&nbsp;: $\ln P - \gamma\ln\rho$ est constant.
 
 </div>
 
-La quantité qui intervient dans la suite est la sensibilité de la pression à la masse volumique, $\mathrm dP/\mathrm d\rho = \gamma P/\rho = \gamma r T$. Elle a la dimension du carré d'une vitesse, et cette vitesse est celle du son.
+### La vitesse du son
 
-<div class="bloc bloc-def">
+Un piston, au repos dans un tube rempli de gaz, se met à avancer à une petite vitesse $u$. Le gaz qui le touche avance avec lui et se comprime&nbsp;; il pousse à son tour le gaz situé devant, et ainsi de suite. À tout instant, une zone comprimée, en mouvement, est séparée du gaz encore au repos par un front qui avance à une vitesse $c$. Un son n'est rien d'autre qu'une succession de petites compressions et détentes de ce genre&nbsp;: $c$ est la **vitesse du son**.
+
+<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:320px"><svg viewBox="0 0 320 150" role="img" aria-label="Un piston avance dans un tube rempli de gaz ; devant lui, une zone comprimée dont la frontière avance plus vite que le piston."><defs><marker id="tu-b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker><marker id="tu-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#970E53"/></marker></defs><rect x="52" y="36" width="138" height="68" fill="#F4D9E5"/><line x1="190" y1="36" x2="190" y2="104" stroke="#970E53" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="8" y1="35" x2="312" y2="35" stroke="#334155" stroke-width="2.4"/><line x1="8" y1="105" x2="312" y2="105" stroke="#334155" stroke-width="2.4"/><line x1="8" y1="70" x2="42" y2="70" stroke="#4B5563" stroke-width="4"/><rect x="40" y="37" width="12" height="66" fill="#4B5563"/><line x1="96" y1="90" x2="146" y2="90" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-b1)"/><line x1="190" y1="124" x2="232" y2="124" stroke="#970E53" stroke-width="2.2" marker-end="url(#tu-b2)"/></svg><span class="sch-l" style="left:38%;top:33%;color:#334155">$P+\mathrm dP$</span><span class="sch-l" style="left:38%;top:50%;color:#0B4F7C">$u$</span><span class="sch-l s" style="left:75%;top:82.7%;color:#970E53">$c$</span><span class="sch-l" style="left:78%;top:46.7%;color:#334155">$P$, au repos</span></div></div><p class="schema-cap">Le piston avance à la vitesse $u$&nbsp;; le gaz comprimé (en rose) avance avec lui, et la frontière de la zone comprimée progresse à la vitesse $c$.</p></div>
+
+Le front avance d'autant plus vite que la pression réagit fortement à une compression, et d'autant plus lentement que le gaz à mettre en mouvement est dense. La sensibilité de la pression à la masse volumique, $\mathrm dP/\mathrm d\rho$, résume les deux effets.
+
+<div class="bloc bloc-prop">
 <div class="bloc-titre">Vitesse du son</div>
 
 <p>$$c^2 = \frac{\mathrm dP}{\mathrm d\rho},$$</p>
 
-la dérivée étant prise sans échange de chaleur. Pour un gaz parfait,
+la dérivée étant prise sans échange de chaleur. Pour un gaz parfait, la loi de Laplace donne $\mathrm dP/\mathrm d\rho = \gamma P/\rho = \gamma r T$, donc
 
-<p>$$c = \sqrt{\gamma\,r\,T} = \sqrt{\frac{\gamma R T}{\mathcal M}}.$$</p>
+<p>$$c = \sqrt{\gamma\,r\,T}.$$</p>
 
 </div>
-
-Pour l'air à 20&nbsp;°C, $c \approx 343$&nbsp;m/s&nbsp;; pour des gaz de combustion d'hydrogène et d'oxygène à 3&nbsp;500&nbsp;K ($\mathcal M \approx 13{,}5$&nbsp;g/mol, $\gamma \approx 1{,}2$), $c \approx 1\\,600$&nbsp;m/s. Le son est une onde de compression, et le raisonnement suivant montre que $\mathrm dP/\mathrm d\rho$ est bien le carré de sa vitesse.
-
-<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:320px"><svg viewBox="0 0 320 150" role="img" aria-label="Un piston avance dans un tube rempli de gaz ; devant lui, une zone comprimée dont la frontière avance plus vite que le piston."><defs><marker id="tu-b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker><marker id="tu-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#970E53"/></marker></defs><rect x="52" y="36" width="138" height="68" fill="#F4D9E5"/><line x1="190" y1="36" x2="190" y2="104" stroke="#970E53" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="8" y1="35" x2="312" y2="35" stroke="#334155" stroke-width="2.4"/><line x1="8" y1="105" x2="312" y2="105" stroke="#334155" stroke-width="2.4"/><line x1="8" y1="70" x2="42" y2="70" stroke="#4B5563" stroke-width="4"/><rect x="40" y="37" width="12" height="66" fill="#4B5563"/><line x1="96" y1="90" x2="146" y2="90" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-b1)"/><line x1="190" y1="124" x2="232" y2="124" stroke="#970E53" stroke-width="2.2" marker-end="url(#tu-b2)"/></svg><span class="sch-l" style="left:38%;top:33%;color:#334155">$P+\mathrm dP$</span><span class="sch-l" style="left:38%;top:50%;color:#0B4F7C">$u$</span><span class="sch-l s" style="left:75%;top:82.7%;color:#970E53">$c$</span><span class="sch-l" style="left:78%;top:46.7%;color:#334155">$P$, au repos</span></div></div><p class="schema-cap">Le piston avance à la vitesse $u$&nbsp;; le gaz comprimé (en rose) avance avec lui, et la frontière de la zone comprimée progresse à la vitesse $c$.</p></div>
 
 <div class="bloc bloc-preuve">
 <div class="bloc-titre">Démonstration</div>
 
-Un piston, au repos dans un tube de section $A$ rempli de gaz, se met à avancer à une petite vitesse $u$. Le gaz qui le touche avance avec lui, comprimé à la masse volumique $\rho + \mathrm d\rho$ et à la pression $P + \mathrm dP$. La frontière de cette zone comprimée avance à une vitesse $c$ que l'on cherche. Au bout d'une durée $t$&nbsp;:
+Soit $A$ la section du tube. Dans la zone comprimée, la masse volumique est $\rho + \mathrm d\rho$ et la pression $P + \mathrm dP$. Au bout d'une durée $t$&nbsp;:
 
 - **masse**&nbsp;: le gaz initialement compris entre le piston et l'abscisse $c\\,t$, de masse $\rho\\,A\\,c\\,t$, occupe maintenant la longueur $(c - u)\\,t$&nbsp;; donc $(\rho + \mathrm d\rho)(c - u) = \rho\\,c$, soit au premier ordre $\rho\\,u = c\\,\mathrm d\rho$&nbsp;;
 - **quantité de mouvement**&nbsp;: cette masse a acquis la vitesse $u$ sous l'effet de la force $A\\,\mathrm dP$ pendant la durée $t$&nbsp;; donc $\rho\\,A\\,c\\,t\\,u = A\\,\mathrm dP\\,t$, soit $\mathrm dP = \rho\\,c\\,u$.
 
-En divisant la seconde relation par la première, $\mathrm dP/\mathrm d\rho = c^2$.
+En remplaçant $\rho\\,u$ par $c\\,\mathrm d\rho$ dans la seconde relation, $\mathrm dP = c^2\\,\mathrm d\rho$.
 
 </div>
 
-Newton avait fait le calcul en supposant la température constante, et trouvait 15&nbsp;% de moins que la vitesse mesurée. Laplace a compris en 1816 que les compressions et détentes d'une onde sonore sont trop rapides pour que la chaleur ait le temps de passer d'une zone à l'autre&nbsp;: il faut prendre $\mathrm dP/\mathrm d\rho$ sans échange de chaleur, ce qui ajoute le facteur $\gamma$.
+La vitesse $u$ du piston a disparu du résultat&nbsp;: fort ou faible, le son va à la même vitesse, qui ne dépend que du gaz et de sa température. Pour l'air à 20&nbsp;°C, $c \approx 343$&nbsp;m/s&nbsp;; pour les gaz de combustion d'hydrogène et d'oxygène à 3&nbsp;500&nbsp;K ($\mathcal M \approx 13{,}5$&nbsp;g/mol, $\gamma \approx 1{,}2$), $c \approx 1\\,600$&nbsp;m/s.
 
 <div class="dyn-fig">
 <div class="fig-titre">Un piston pousse l'air d'un tube</div>
@@ -174,48 +190,11 @@ Newton avait fait le calcul en supposant la température constante, et trouvait 
 <p class="dyn-cap">En haut, un tube de 1&nbsp;m rempli d'air&nbsp;: les traits verticaux suivent des tranches de gaz, la teinte indique la surpression (rose) ou la dépression (bleu). En bas, la surpression le long du tube. Le temps est ralenti 1&nbsp;000&nbsp;fois, et le piston va bien plus vite que l'air d'une onde sonore ordinaire pour que la compression se voie. L'animation applique la démonstration, qui suppose $u$ petit devant $c$&nbsp;: une poussée aussi forte enverrait en réalité un front un peu plus rapide (de 5&nbsp;% pour $u = 30$&nbsp;m/s dans l'air à 20&nbsp;°C). Le bouton «&nbsp;Calcul de Newton&nbsp;» ajoute le front qu'on obtiendrait si la compression se faisait à température constante, à la vitesse $c/\sqrt\gamma$.</p>
 </div>
 
-En combinant les deux relations&nbsp;:
-
-<div class="bloc bloc-prop">
-<div class="bloc-titre">Compressibilité d'un gaz qui s'écoule</div>
-
-Le long de l'écoulement, $\mathrm dP = c^2\\,\mathrm d\rho$.
-
-</div>
+Newton avait fait le calcul en supposant la température constante, et trouvait 15&nbsp;% de moins que la vitesse mesurée. Laplace a compris en 1816 que les compressions et détentes d'une onde sonore sont trop rapides pour que la chaleur ait le temps de passer d'une zone à l'autre&nbsp;: il faut prendre $\mathrm dP/\mathrm d\rho$ sans échange de chaleur, ce qui ajoute le facteur $\gamma$.
 
 ### Une conséquence&nbsp;: le bilan d'énergie
 
-On peut maintenant intégrer l'équation d'Euler, $v\\,\mathrm dv = -\mathrm dP/\rho$. Son membre de gauche est la variation de $v^2/2$. Celui de droite n'est la variation d'aucune grandeur connue tant que l'on ignore comment $\rho$ dépend de $P$&nbsp;; la loi de Laplace le dit. Le long de l'écoulement, $P/\rho^\gamma$ garde la valeur $K = P\_0/\rho\_0^\gamma$ qu'il a dans le réservoir&nbsp;: $P = K\rho^\gamma$, et en différentiant
-
-<p>$$\begin{aligned}\mathrm dP &amp;= K\gamma\rho^{\gamma-1}\,\mathrm d\rho,\\ \frac{\mathrm dP}{\rho} &amp;= K\gamma\rho^{\gamma-2}\,\mathrm d\rho.\end{aligned}$$</p>
-
-Il reste à trouver une fonction de $\rho$ dont la dérivée est $K\gamma\rho^{\gamma-2}$. Une primitive de $\rho^{\gamma-2}$ est $\rho^{\gamma-1}/(\gamma-1)$, puisque $\gamma \neq 1$&nbsp;: en dérivant, l'exposant $\gamma - 1$ descend devant et compense le dénominateur. Donc
-
-<p>$$K\gamma\rho^{\gamma-2}\,\mathrm d\rho = \mathrm d\!\left(\frac{\gamma}{\gamma-1}\,K\rho^{\gamma-1}\right).$$</p>
-
-Enfin, $K\rho^{\gamma-1} = K\rho^\gamma/\rho = P/\rho$, d'où
-
-<p>$$\frac{\mathrm dP}{\rho} = \mathrm d\!\left(\frac{\gamma}{\gamma-1}\,\frac{P}{\rho}\right).$$</p>
-
-On peut retrouver ce résultat sans passer par $K$. La différentielle d'un quotient donne $\mathrm d(P/\rho) = \mathrm dP/\rho - P\\,\mathrm d\rho/\rho^2$, et la loi de Laplace sous forme différentielle, $\mathrm dP/P = \gamma\\,\mathrm d\rho/\rho$, transforme le second terme en $\mathrm dP/(\gamma\rho)$. Il reste
-
-<p>$$\mathrm d\!\left(\frac{P}{\rho}\right) = \frac{\gamma - 1}{\gamma}\,\frac{\mathrm dP}{\rho}\,;$$</p>
-
-quand le gaz se détend, $P/\rho$ diminue d'une fraction $(\gamma-1)/\gamma$ de $\mathrm dP/\rho$, soit 2/7 pour l'air.
-
-La grandeur entre parenthèses s'exprime avec la température. La loi des gaz parfaits donne $P/\rho = rT$, et la relation de Mayer, $c\_p - c\_v = r$, donne $\gamma - 1 = (c\_p - c\_v)/c\_v = r/c\_v$, donc
-
-<p>$$\frac{\gamma}{\gamma-1}\,\frac{P}{\rho} = \frac{\gamma\,r\,T}{r/c_v} = \gamma\,c_v\,T = c_p T.$$</p>
-
-L'équation d'Euler $v\\,\mathrm dv = -\mathrm dP/\rho$ s'écrit ainsi
-
-<p>$$\mathrm d\!\left(\frac{v^2}{2}\right) = -\mathrm d(c_p T),$$</p>
-
-c'est-à-dire
-
-<p>$$\mathrm d\!\left(\frac{v^2}{2} + c_p T\right) = 0\,:$$</p>
-
-la somme $v^2/2 + c\_pT$ ne varie pas le long du tube. Dans le réservoir, le gaz est au repos, à la température $T\_0$&nbsp;; la somme vaut donc $c\_p T\_0$ partout.
+Un gaz qui accélère gagne de l'énergie cinétique. Comme il ne reçoit pas de chaleur, il ne peut la prendre que sur son énergie thermique&nbsp;: **il se refroidit en accélérant**. Les deux derniers principes donnent la relation exacte entre sa vitesse et sa température.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Conservation de l'énergie</div>
@@ -224,28 +203,56 @@ Le long de l'écoulement,
 
 <p>$$\frac{v^2}{2} + c_p T = c_p T_0,$$</p>
 
-où $T\_0$ est la température du gaz au repos dans le réservoir. En divisant par $c\_p T$, on obtient $T\_0/T = 1 + v^2/(2c\_pT)$. Or $c\_p T = \gamma rT/(\gamma-1) = c^2/(\gamma - 1)$, si bien que $v^2/(2c\_pT) = \dfrac{\gamma-1}{2}\\,\dfrac{v^2}{c^2}$. Avec le **nombre de Mach** $M = v/c$, la relation s'écrit
-
-<p>$$\frac{T_0}{T} = 1 + \frac{\gamma - 1}{2}\,M^2.$$</p>
+où $T\_0$ est la température du gaz au repos dans le réservoir.
 
 </div>
 
-La grandeur $c\_p T$ est l'enthalpie massique du gaz&nbsp;: son énergie interne $c\_v T$, augmentée du travail $P/\rho = rT$ que le gaz qui suit fournit pour pousser chaque kilogramme dans le tube. La relation dit que **l'énergie cinétique gagnée est prise sur l'énergie thermique**&nbsp;: le gaz se refroidit en accélérant. Sa vitesse ne peut donc pas dépasser la valeur atteinte quand toute l'enthalpie est convertie, pour $T = 0$&nbsp;:
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Démonstration</div>
 
-<p>$$v_\mathrm{max} = \sqrt{2\,c_p T_0} = c_0\sqrt{\frac{2}{\gamma - 1}},$$</p>
+La démonstration de la loi de Laplace a établi que $c\_p\\,\mathrm dT = w\\,\mathrm dP$, avec $w = 1/\rho$&nbsp;; c'est-à-dire $\mathrm dP/\rho = c\_p\\,\mathrm dT$. L'équation d'Euler, $v\\,\mathrm dv = -\mathrm dP/\rho$, devient donc
 
-où $c\_0$ est la vitesse du son dans le réservoir. Pour de l'air à 20&nbsp;°C, $v\_\mathrm{max} \approx 767$&nbsp;m/s, soit 2,24 fois la vitesse du son&nbsp;; pour les gaz brûlés d'un moteur à hydrogène et oxygène, environ 5&nbsp;km/s. C'est pour cela que les moteurs-fusées brûlent leurs ergols à la plus haute température possible et préfèrent des gaz légers&nbsp;: $v\_\mathrm{max}$ est proportionnelle à $\sqrt{T\_0/\mathcal M}$.
+<p>$$v\,\mathrm dv = -c_p\,\mathrm dT.$$</p>
 
-La pression et la masse volumique suivent la température, par la loi de Laplace&nbsp;:
+Le membre de gauche est la variation de $v^2/2$, celui de droite l'opposé de la variation de $c\_p T$&nbsp;:
+
+<p>$$\mathrm d\!\left(\frac{v^2}{2} + c_p T\right) = 0.$$</p>
+
+La somme ne varie pas le long du tube, et elle vaut $c\_p T\_0$ dans le réservoir, où $v = 0$.
+
+</div>
+
+La grandeur $c\_p T$ est l'enthalpie massique du gaz. Elle dépasse son énergie interne $c\_v T$ de $rT = P/\rho$, le travail que fournit le gaz qui suit pour pousser chaque kilogramme dans le tube.
+
+La vitesse du gaz ne peut pas dépasser la valeur atteinte quand toute l'enthalpie est convertie, pour $T = 0$&nbsp;:
+
+<p>$$v_\mathrm{max} = \sqrt{2\,c_p T_0}.$$</p>
+
+Pour un réservoir d'air à 20&nbsp;°C, $v\_\mathrm{max} \approx 767$&nbsp;m/s&nbsp;; pour les gaz brûlés d'un moteur à hydrogène et oxygène, environ 5&nbsp;km/s. Comme $c\_p = \dfrac{\gamma}{\gamma - 1}\\,\dfrac{R}{\mathcal M}$, cette vitesse est proportionnelle à $\sqrt{T\_0/\mathcal M}$&nbsp;: les moteurs-fusées ont intérêt à brûler leurs ergols à haute température et à éjecter des gaz légers.
+
+### Le nombre de Mach suffit à décrire l'état du gaz
+
+On compare la vitesse du gaz à celle du son au même endroit&nbsp;: leur rapport $M = v/c$ est le **nombre de Mach**. L'écoulement est **subsonique** si $M < 1$, **supersonique** si $M > 1$. Comme $c^2 = \gamma r T = (\gamma - 1)\\,c\_p T$, on obtient en divisant la conservation de l'énergie par $c\_p T$&nbsp;:
+
+<div class="bloc bloc-prop">
+<div class="bloc-titre">État du gaz en fonction du nombre de Mach</div>
+
+<p>$$\frac{T_0}{T} = 1 + \frac{\gamma - 1}{2}\,M^2,$$</p>
+
+et la pression et la masse volumique suivent la température&nbsp;:
 
 <p>$$\begin{gathered}\frac{P}{P_0} = \left(\frac{T}{T_0}\right)^{\frac{\gamma}{\gamma-1}},\\ \frac{\rho}{\rho_0} = \left(\frac{T}{T_0}\right)^{\frac{1}{\gamma-1}}.\end{gathered}$$</p>
+
+</div>
+
+Les deux dernières relations viennent de la loi de Laplace&nbsp;: $P$ est proportionnelle à $\rho^\gamma$, donc $T$, proportionnelle à $P/\rho$, l'est à $\rho^{\gamma-1}$. Plus le nombre de Mach est grand, plus le gaz est froid, détendu et peu dense.
 
 
 ## Le flux de masse est maximal à la vitesse du son
 
 ### Qui de $\rho$ ou de $v$ varie le plus&nbsp;?
 
-Combinons les deux derniers principes&nbsp;: $\mathrm d\rho = \mathrm dP/c^2 = -\rho\\,v\\,\mathrm dv/c^2$, c'est-à-dire
+Le long de l'écoulement, une baisse de pression $\mathrm dP$ s'accompagne d'une baisse de masse volumique $\mathrm d\rho = \mathrm dP/c^2$. Avec l'équation d'Euler, $\mathrm dP = -\rho\\,v\\,\mathrm dv$, on obtient $\mathrm d\rho = -\rho\\,v\\,\mathrm dv/c^2$, c'est-à-dire
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Détente et accélération</div>
@@ -272,14 +279,12 @@ Quand le gaz accélère, $j$ augmente tant que l'écoulement est subsonique, att
 <p class="dyn-cap">En haut, la masse volumique (rapportée à celle du réservoir), la vitesse (rapportée à sa valeur maximale) et leur produit $\rho v$ (rapporté à son maximum), en fonction du nombre de Mach, pour l'air ($\gamma = 1{,}4$). En bas, un canal plan dont la hauteur est proportionnelle à $1/(\rho v)$&nbsp;: c'est la section qu'il faut pour faire passer le même débit à chaque nombre de Mach, celui-ci croissant de gauche à droite. Les particules sont lâchées à cadence régulière et avancent à la vitesse locale&nbsp;; leur densité apparente est proportionnelle à $\rho$, comme la teinte du fond.</p>
 </div>
 
-La circulation routière offre une image de ce maximum. Le flux de voitures, en véhicules par heure, est le produit de leur densité par leur vitesse&nbsp;; sur une route encombrée, il augmente quand le trafic s'accélère, jusqu'à un maximum au-delà duquel les voitures, plus espacées, sont trop rares pour que leur vitesse compense. Pour le gaz, la position du maximum n'a rien d'empirique&nbsp;: elle se trouve exactement à la vitesse du son.
-
 ### La relation d'Hugoniot
 
-Avec $\mathrm dA/A = -\mathrm dj/j$, on obtient la relation suivante.
+Le débit $q\_m = j\\,A$ étant constant, $\mathrm dA/A = -\mathrm dj/j$, d'où la forme que doit prendre le tube.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">relation d'Hugoniot</div>
+<div class="bloc-titre">Relation d'Hugoniot</div>
 
 <p>$$\frac{\mathrm dA}{A} = \left(M^2 - 1\right)\frac{\mathrm dv}{v}.$$</p>
 
@@ -287,10 +292,10 @@ Avec $\mathrm dA/A = -\mathrm dj/j$, on obtient la relation suivante.
 
 <div class="tableau-large">
 
-| | section qui diminue | section qui augmente |
+| | <svg viewBox="0 0 60 30" width="60" height="30" aria-hidden="true"><path d="M4 2L56 9L56 21L4 28Z" fill="#DCEAF6"/><path d="M4 2L56 9M4 28L56 21" stroke="#334155" stroke-width="2" fill="none"/><path d="M20 15H38M33 11L39 15L33 19" stroke="#0B4F7C" stroke-width="1.8" fill="none"/></svg><br>section qui diminue | <svg viewBox="0 0 60 30" width="60" height="30" aria-hidden="true"><path d="M4 9L56 2L56 28L4 21Z" fill="#DCEAF6"/><path d="M4 9L56 2M4 21L56 28" stroke="#334155" stroke-width="2" fill="none"/><path d="M20 15H38M33 11L39 15L33 19" stroke="#0B4F7C" stroke-width="1.8" fill="none"/></svg><br>section qui augmente |
 |:--|:-:|:-:|
-| **subsonique** ($M < 1$) | le gaz accélère, $P$ et $T$ baissent | le gaz ralentit, $P$ et $T$ montent |
-| **supersonique** ($M > 1$) | le gaz ralentit, $P$ et $T$ montent | le gaz accélère, $P$ et $T$ baissent |
+| **subsonique**<br>$M < 1$ | le gaz accélère, $P$ et $T$ baissent | le gaz ralentit, $P$ et $T$ montent |
+| **supersonique**<br>$M > 1$ | le gaz ralentit, $P$ et $T$ montent | le gaz accélère, $P$ et $T$ baissent |
 
 </div>
 
@@ -400,7 +405,7 @@ Le quotient de $j^\ast$ (valeur pour $M = 1$, où $T = T^\ast$) par $j$ donne la
 
 <div class="tableau-large">
 
-| $A/A^\ast$ | $M$ subsonique | $M$ supersonique | $P/P\_0$ supersonique |
+| $A/A^\ast$ | solution<br>$M < 1$ | solution<br>$M > 1$ | $P/P\_0$<br>si $M > 1$ |
 |:-:|:-:|:-:|:-:|
 | 2 | 0,31 | 2,20 | 0,094 |
 | 2,5 | 0,24 | 2,44 | 0,064 |
@@ -413,21 +418,21 @@ La forme de la tuyère ne choisit pas entre les deux branches&nbsp;: c'est la pr
 
 ### Les régimes de fonctionnement
 
-Prenons une tuyère de rapport de sections $A\_s/A^\ast = 2{,}5$, et abaissons progressivement la pression extérieure.
-
-1. **Venturi.** Pour une faible dépression ($P\_\mathrm{ext} > 0{,}961\\,P\_0$), l'écoulement reste subsonique partout&nbsp;: le gaz accélère jusqu'au col puis ralentit dans le divergent, qui fonctionne en diffuseur. Le débit croît quand $P\_\mathrm{ext}$ baisse.
-2. **Col sonique, choc dans le divergent.** À $P\_\mathrm{ext} = 0{,}961\\,P\_0$, le col devient sonique et le débit atteint son maximum. En dessous, le gaz devient supersonique après le col, mais la pression extérieure est encore trop haute pour qu'il sorte ainsi. Il est ramené brutalement en subsonique par une **onde de choc droite**, puis ralentit jusqu'à la sortie. Quand $P\_\mathrm{ext}$ baisse, le choc recule vers la sortie, qu'il atteint pour $P\_\mathrm{ext} = 0{,}435\\,P\_0$.
-3. **Jet surdétendu.** Pour $0{,}064\\,P\_0 < P\_\mathrm{ext} < 0{,}435\\,P\_0$, l'écoulement est supersonique dans tout le divergent et le gaz sort à $M = 2{,}44$ et à la pression $0{,}064\\,P\_0$, plus basse que la pression extérieure. Des chocs obliques, à l'extérieur, le recompriment&nbsp;: le jet se pince.
-4. **Tuyère adaptée.** À $P\_\mathrm{ext} = 0{,}064\\,P\_0$, le gaz sort exactement à la pression extérieure&nbsp;: le jet reste parallèle.
-5. **Jet sous-détendu.** En dessous, le gaz sort à une pression plus haute que celle du milieu, et termine sa détente à l'extérieur en s'évasant.
-
-Dans les trois derniers régimes, l'écoulement dans la tuyère ne dépend plus du tout de la pression extérieure&nbsp;: supersonique, il ne reçoit aucune information de l'aval.
+Prenons une tuyère de rapport de sections $A\_s/A^\ast = 2{,}5$, et abaissons progressivement la pression extérieure. Cinq régimes se succèdent&nbsp;; les boutons de la figure mènent à chacun d'eux.
 
 <div class="dyn-fig">
 <div class="fig-titre">Une tuyère de Laval</div>
 <div class="tu-laval"></div>
 <p class="dyn-cap">Tuyère de rapport de sections 2,5, alimentée en air. Mêmes conventions que pour la tuyère convergente&nbsp;: teinte selon la température, densité des particules selon la masse volumique, arcs bleus pour les ondes de pression venues de la sortie. Le curseur est logarithmique. Sur le graphique de pression, les tiretés gris sont les deux branches isentropiques à col sonique, l'une subsonique, l'autre supersonique&nbsp;; le trait vertical magenta, dans la tuyère, est l'onde de choc. Les cellules du jet sont schématiques.</p>
 </div>
+
+1. **Venturi.** Pour une faible dépression ($P\_\mathrm{ext} > 0{,}961\\,P\_0$), l'écoulement reste subsonique partout&nbsp;: le gaz accélère jusqu'au col puis ralentit dans le divergent, qui fonctionne en diffuseur. Le débit croît quand $P\_\mathrm{ext}$ baisse.
+2. **Choc dans le divergent.** À $P\_\mathrm{ext} = 0{,}961\\,P\_0$, le col devient sonique et le débit atteint son maximum. En dessous, le gaz devient supersonique après le col, mais la pression extérieure est encore trop haute pour qu'il sorte ainsi. Il est ramené brutalement en subsonique par une **onde de choc droite**, puis ralentit jusqu'à la sortie. Quand $P\_\mathrm{ext}$ baisse, le choc recule vers la sortie, qu'il atteint pour $P\_\mathrm{ext} = 0{,}435\\,P\_0$.
+3. **Jet surdétendu.** Pour $0{,}064\\,P\_0 < P\_\mathrm{ext} < 0{,}435\\,P\_0$, l'écoulement est supersonique dans tout le divergent et le gaz sort à $M = 2{,}44$ et à la pression $0{,}064\\,P\_0$, plus basse que la pression extérieure. Des chocs obliques, à l'extérieur, le recompriment&nbsp;: le jet se pince.
+4. **Tuyère adaptée.** À $P\_\mathrm{ext} = 0{,}064\\,P\_0$, le gaz sort exactement à la pression extérieure&nbsp;: le jet reste parallèle.
+5. **Jet sous-détendu.** En dessous, le gaz sort à une pression plus haute que celle du milieu, et termine sa détente à l'extérieur en s'évasant.
+
+Dans les trois derniers régimes, l'écoulement dans la tuyère ne dépend plus du tout de la pression extérieure&nbsp;: supersonique, il ne reçoit aucune information de l'aval.
 
 ### L'onde de choc droite
 
@@ -472,29 +477,45 @@ Dans le cas général, le gaz sort de la tuyère de section de sortie $A\_s$ à 
 
 Le premier terme est celui du début de la page. Le second vient de ce que, sur la section de sortie, le gaz qui s'échappe appuie avec la pression $P\_s$, alors que l'atmosphère appuie avec $P\_\mathrm{ext}$ sur tout le reste de la fusée.
 
-Faut-il alors laisser le gaz sortir à haute pression pour profiter du second terme&nbsp;? Allongeons légèrement le divergent, de sorte que la section de sortie augmente de $\mathrm dA\_s$. Le débit, fixé au col, ne change pas&nbsp;; la vitesse et la pression de sortie varient de $\mathrm dv\_s$ et $\mathrm dP\_s$, et
+Faut-il alors laisser le gaz sortir à haute pression pour profiter du second terme, ou le détendre davantage pour gagner en vitesse&nbsp;? Allongeons légèrement le divergent, de sorte que la section de sortie augmente de $\mathrm dA\_s$. L'anneau de paroi ajouté est poussé vers l'avant par le gaz, à la pression $P\_s$, et vers l'arrière par l'atmosphère, à la pression $P\_\mathrm{ext}$.
 
-<p>$$\begin{aligned}\mathrm dF = {}&amp;q_m\,\mathrm dv_s + A_s\,\mathrm dP_s\\ &amp;+ \left(P_s - P_\mathrm{ext}\right)\mathrm dA_s.\end{aligned}$$</p>
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Tuyère adaptée</div>
 
-L'équation d'Euler en sortie s'écrit $\rho\_s v\_s\\,\mathrm dv\_s = -\mathrm dP\_s$&nbsp;; en la multipliant par $A\_s$, $q\_m\\,\mathrm dv\_s = -A\_s\\,\mathrm dP\_s$. Les deux premiers termes se compensent, et il reste
+Quand on allonge le divergent, la poussée varie de
 
 <p>$$\mathrm dF = \left(P_s - P_\mathrm{ext}\right)\mathrm dA_s.$$</p>
 
-Tant que le gaz sort à une pression supérieure à la pression ambiante, allonger le divergent augmente la poussée&nbsp;; au-delà, cela la diminue. La poussée est maximale pour la **tuyère adaptée**, $P\_s = P\_\mathrm{ext}$.
+Elle est maximale quand le gaz sort à la pression ambiante, $P\_s = P\_\mathrm{ext}$&nbsp;: la tuyère est dite **adaptée**.
+
+</div>
+
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Démonstration</div>
+
+On retrouve ce résultat à partir de l'expression de $F$. Le débit, fixé au col, ne change pas&nbsp;; la vitesse et la pression de sortie varient de $\mathrm dv\_s$ et $\mathrm dP\_s$, et
+
+<p>$$\begin{aligned}\mathrm dF = {}&amp;q_m\,\mathrm dv_s + A_s\,\mathrm dP_s\\ &amp;+ \left(P_s - P_\mathrm{ext}\right)\mathrm dA_s.\end{aligned}$$</p>
+
+L'équation d'Euler en sortie s'écrit $\rho\_s v\_s\\,\mathrm dv\_s = -\mathrm dP\_s$&nbsp;; en la multipliant par $A\_s$, $q\_m\\,\mathrm dv\_s = -A\_s\\,\mathrm dP\_s$. Les deux premiers termes se compensent.
+
+Dans le divergent, $P\_s$ diminue quand $A\_s$ augmente. Tant que $P\_s > P\_\mathrm{ext}$, allonger augmente donc la poussée&nbsp;; au-delà, cela la diminue.
+
+</div>
 
 Or la pression ambiante varie pendant le vol, de 1&nbsp;bar au sol à presque rien dans le vide. Une tuyère de premier étage est un compromis&nbsp;: adaptée vers quelques kilomètres d'altitude, elle est surdétendue au décollage, ce qui produit les **disques de Mach** visibles dans le jet, et sous-détendue plus haut, où le jet s'évase largement. Une tuyère d'étage supérieur, qui ne fonctionne que dans le vide, est aussi longue que le permet la masse qu'on accepte d'y consacrer. Une tuyère trop surdétendue au sol est même dangereuse&nbsp;: le jet peut se décoller de la paroi de façon dissymétrique et soumettre la tuyère à des efforts latéraux.
 
 <div class="encadre">
 <div class="encadre-titre">Un ordre de grandeur</div>
 
-Le moteur principal de la navette spatiale américaine brûlait de l'hydrogène et de l'oxygène, sous une pression de chambre d'environ 200&nbsp;bar, et sa tuyère avait un rapport de sections de 69. Prenons $T\_0 \approx 3\\,500$&nbsp;K, $\mathcal M \approx 13{,}5$&nbsp;g/mol et $\gamma \approx 1{,}2$&nbsp;: $v\_\mathrm{max} \approx 5{,}1$&nbsp;km/s. La relation entre section et nombre de Mach donne en sortie $M \approx 4{,}6$ et $P\_s/P\_0 \approx 10^{-3}$, d'où, par la conservation de l'énergie, $v\_s = v\_\mathrm{max}\sqrt{1 - (P\_s/P\_0)^{(\gamma - 1)/\gamma}} \approx 0{,}83\\,v\_\mathrm{max} \approx 4{,}2$&nbsp;km/s. La vitesse d'éjection mesurée dans le vide était d'environ 4,4&nbsp;km/s. L'écart tient aux approximations du modèle&nbsp;: les valeurs de $\gamma$ et de $\mathcal M$ sont approchées, et surtout, en se refroidissant dans la tuyère, une partie des molécules dissociées par la chaleur de la chambre se recombinent et libèrent de l'énergie, ce que le modèle à $\gamma$ constant ignore. Le modèle donne une pression de sortie d'environ 0,2&nbsp;bar, est plus basse que la pression atmosphérique au sol&nbsp;: au décollage, le jet est surdétendu.
+Le moteur principal de la navette spatiale américaine brûlait de l'hydrogène et de l'oxygène, sous une pression de chambre d'environ 200&nbsp;bar, et sa tuyère avait un rapport de sections de 69. Prenons $T\_0 \approx 3\\,500$&nbsp;K, $\mathcal M \approx 13{,}5$&nbsp;g/mol et $\gamma \approx 1{,}2$&nbsp;: $v\_\mathrm{max} \approx 5{,}1$&nbsp;km/s. La relation entre section et nombre de Mach donne en sortie $M \approx 4{,}6$ et $P\_s/P\_0 \approx 10^{-3}$, d'où, par la conservation de l'énergie, $v\_s = v\_\mathrm{max}\sqrt{1 - (P\_s/P\_0)^{(\gamma - 1)/\gamma}} \approx 0{,}83\\,v\_\mathrm{max} \approx 4{,}2$&nbsp;km/s. La vitesse d'éjection mesurée dans le vide était d'environ 4,4&nbsp;km/s. L'écart tient aux approximations du modèle&nbsp;: les valeurs de $\gamma$ et de $\mathcal M$ sont approchées, et surtout, en se refroidissant dans la tuyère, une partie des molécules dissociées par la chaleur de la chambre se recombinent et libèrent de l'énergie, ce que le modèle à $\gamma$ constant ignore. La pression de sortie donnée par le modèle, environ 0,2&nbsp;bar, est plus basse que la pression atmosphérique au sol&nbsp;: au décollage, le jet est surdétendu.
 
 </div>
 
 
 ## Un peu d'histoire
 
-En 1839, Barré de Saint-Venant et Wantzel mesurent l'écoulement de l'air à travers un orifice et constatent que le débit cesse d'augmenter lorsque la pression aval descend en dessous d'environ la moitié de la pression amont. Le phénomène paraît d'abord indiquer une limite infranchissable&nbsp;: on ne saurait dépasser la vitesse du son dans un écoulement. Dans les années 1880, Hugoniot étudie l'écoulement des gaz dans les tubes et énonce la relation qui porte son nom, et l'ingénieur suédois Gustaf de Laval, cherchant à faire tourner plus vite ses turbines à vapeur, munit leurs injecteurs d'un divergent qui permet à la vapeur de dépasser la vitesse du son. Au début du XX<sup>e</sup> siècle, Aurel Stodola mesure la pression le long de tuyères de Laval et y observe des sauts brusques&nbsp;: les chocs. En 1915, Robert Goddard monte une tuyère de Laval sur ses fusées à poudre et voit la part de l'énergie chimique convertie en énergie cinétique du jet passer de 2&nbsp;% à plus de 60&nbsp;%. Toutes les fusées en sont équipées depuis.
+En 1839, Barré de Saint-Venant et Wantzel mesurent l'écoulement de l'air à travers un orifice et constatent que le débit cesse d'augmenter lorsque la pression aval descend en dessous d'environ la moitié de la pression amont. Le phénomène paraît d'abord indiquer une limite infranchissable&nbsp;: on ne saurait dépasser la vitesse du son dans un écoulement. Dans les années 1880, Hugoniot étudie l'écoulement des gaz dans les tubes et énonce la relation qui porte son nom, et l'ingénieur suédois Gustaf de Laval, cherchant à faire tourner plus vite ses turbines à vapeur, munit leurs injecteurs d'un divergent qui permet à la vapeur de dépasser la vitesse du son. Au début du XX<sup>e</sup> siècle, Aurel Stodola mesure la pression le long de tuyères de Laval et y observe des sauts brusques&nbsp;: les chocs. En 1915, Robert Goddard monte une tuyère de Laval sur ses fusées à poudre et voit la part de l'énergie chimique convertie en énergie cinétique du jet passer de 2&nbsp;% à plus de 60&nbsp;%. Les moteurs-fusées en sont presque tous équipés depuis.
 
 
 ## Sources

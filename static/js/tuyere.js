@@ -195,7 +195,14 @@
     boutonPause(bt, self);
     var bO = D.bouton(bt, 'Ondes de pression', function () { montrerOndes = !montrerOndes; bO.setAttribute('aria-pressed', montrerOndes); if (!montrerOndes) ondes = []; dessinerS(); });
     bO.setAttribute('aria-pressed', 'true');
-    if (laval) D.bouton(bt, 'Tuyère adaptée', function () { xs = x3; sl.set(Math.log10(x3)); calculer(); });
+    var bR = [];
+    if (laval) {
+      var btR = el('p', 'dyn-btns'); ctl.insertBefore(btR, bt);
+      [['Venturi', 0.98, 'sub'], ['Choc', 0.6, 'choc'], ['Surdétendu', 0.2, 'surdetendu'], ['Adaptée', x3, 'adapte'], ['Sous-détendu', 0.025, 'sousdetendu']].forEach(function (r) {
+        var b = D.bouton(btR, r[0], function () { xs = r[1]; sl.set(Math.log10(xs)); calculer(); });
+        b.setAttribute('aria-pressed', 'false'); bR.push([b, r[2]]);
+      });
+    }
     else D.bouton(bt, 'Pression critique', function () { xs = XS; sl.set(XS); calculer(); });
     var info = el('p', 'fig-val dyn-info'); host.appendChild(info);
 
@@ -227,7 +234,7 @@
       }
       for (i = 0; i <= N; i++) { e.T[i] = tT(e.M[i]); e.c[i] = Math.sqrt(e.T[i]); e.v[i] = e.M[i] * e.c[i]; }
       e.ve = e.v[N]; e.Te = e.T[N];
-      etat = e; texte(); dessinerP(); if (Q) dessinerQ(); dessinerS();
+      etat = e; bR.forEach(function (r) { r[0].setAttribute('aria-pressed', r[1] === e.regime); }); texte(); dessinerP(); if (Q) dessinerQ(); dessinerS();
     }
     function interp(arr, x) { var u = clamp(x, 0, 1) * N, i = Math.min(N - 1, Math.floor(u)), t = u - i; return arr[i] * (1 - t) + arr[i + 1] * t; }
     function vitesse(x) {                                    // v/c0 en x (réservoir : raccord progressif ; extérieur : vitesse de sortie)
@@ -334,7 +341,7 @@
       // pression extérieure
       g.strokeStyle = MAG; g.lineWidth = 2; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(P.px(1), P.py(xs)); g.lineTo(P.px(X1 - 0.01), P.py(xs)); g.stroke(); g.setLineDash([]);
       if (Math.abs(e.pe - xs) > 1e-3 && e.regime !== 'repos') { g.strokeStyle = 'rgba(151,14,83,0.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(P.px(1), P.py(e.pe)); g.lineTo(P.px(1), P.py(xs)); g.stroke(); }
-      eExt.pose(fx(P, 1.03), fy(P, xs) + (xs > 0.85 ? 0.09 : -0.09), 's');
+      eExt.pose(fx(P, 1.03), fy(P, xs) + (xs > 0.85 ? 0.09 : -0.12), 's');
     }
     function dessinerQ() {
       var g = Q.ctx, i, a = [], b = [], c = [], d = [];
@@ -415,7 +422,7 @@
     function texte() {
       var c = cs(), h;
       if (!vibre) {
-        h = 'Le front avance à <span style="white-space:nowrap"><i>c</i>&nbsp;=&nbsp;√(<i>γrT</i>)</span>&nbsp;=&nbsp;' + Math.round(c) + '&nbsp;m/s, quelle que soit la vitesse du piston&nbsp;: il parcourt le tube de 1&nbsp;m en ' + nf(1000 / c, 1) + '&nbsp;ms (ici ralenti 1&nbsp;000&nbsp;fois), pendant que le piston avance de ' + Math.round(100 * u / c) + '&nbsp;cm. Dans la zone comprimée, <i>Δρ</i>/<i>ρ</i>&nbsp;=&nbsp;<i>u</i>/<i>c</i>&nbsp;=&nbsp;' + nf(100 * u / c, 1) + '&nbsp;% et <i>ΔP</i>&nbsp;=&nbsp;<i>ρcu</i>&nbsp;=&nbsp;' + Math.round(G * 100 * u / c) + '&nbsp;kPa.';
+        h = 'Le front avance à <span style="white-space:nowrap"><i>c</i>&nbsp;=&nbsp;√(<i>γrT</i>)</span>&nbsp;=&nbsp;' + Math.round(c) + '&nbsp;m/s, quelle que soit la vitesse du piston&nbsp;: il parcourt le tube de 1&nbsp;m en ' + nf(1000 / c, 1) + '&nbsp;ms (ici ralenti 1&nbsp;000&nbsp;fois), pendant que le piston avance de ' + Math.round(100 * u / c) + '&nbsp;cm. Dans la zone comprimée, <span style="white-space:nowrap"><i>Δρ</i>/<i>ρ</i>&nbsp;=&nbsp;<i>u</i>/<i>c</i></span>&nbsp;=&nbsp;' + nf(100 * u / c, 1) + '&nbsp;% et <i>ΔP</i>&nbsp;=&nbsp;<i>ρcu</i>&nbsp;=&nbsp;' + Math.round(G * 100 * u / c) + '&nbsp;kPa.';
       } else {
         h = 'Le piston vibre à 500&nbsp;Hz (ici ralenti 1&nbsp;000&nbsp;fois), avec une vitesse maximale de ' + u + '&nbsp;m/s. Chaque compression et chaque détente avance à <i>c</i>&nbsp;=&nbsp;' + Math.round(c) + '&nbsp;m/s&nbsp;: c\'est une onde sonore, de longueur d\'onde <i>λ</i>&nbsp;=&nbsp;<i>c</i>/<i>f</i>&nbsp;=&nbsp;' + Math.round(100 * c / FREQ) + '&nbsp;cm. Une conversation fait osciller l\'air à moins d\'un dixième de millimètre par seconde, et le son va à la même vitesse.';
       }
