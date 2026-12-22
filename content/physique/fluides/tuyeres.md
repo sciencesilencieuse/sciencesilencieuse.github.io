@@ -46,6 +46,8 @@ Pour faire jaillir l'eau d'un tuyau d'arrosage plus vite, on pince son extrémit
 
 Les deux comportements découlent des mêmes lois, et la frontière entre eux est la vitesse du son. Ces comportements se déduisent de trois principes&nbsp;: la masse se conserve, la loi de Newton s'applique à chaque tranche de gaz, et un gaz que l'on comprime vite n'a pas le temps d'échanger de la chaleur. On en tire le rôle du col, le blocage du débit, le rapport critique 0,528 de l'air, les ondes de choc et la forme des tuyères de fusée.
 
+Derrière ces lois, il n'y a que des molécules qui volent en ligne droite et se heurtent. À chaque étape, on regardera ce que font ces petites billes.
+
 
 ## À quoi sert une tuyère
 
@@ -57,10 +59,29 @@ Pour un débit donné, la poussée est d'autant plus grande que le gaz sort vite
 
 <div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:320px"><svg viewBox="0 0 320 155" role="img" aria-label="Coupe d'une tuyère de fusée : la chambre, le convergent qui se rétrécit, le col, puis le divergent qui s'évase."><defs><marker id="tu-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker><linearGradient id="tu-c2" x1="0" x2="1" y1="0" y2="0"><stop offset="0.2" stop-color="#F4AA84"/><stop offset="1" stop-color="#C4DEF2"/></linearGradient></defs><path d="M10 25L75 25C102 25 108 56 130 56C160 56 215 24 300 18L300 122C215 116 160 84 130 84C108 84 102 115 75 115L10 115Z" fill="url(#tu-c2)"/><path d="M10 25L75 25C102 25 108 56 130 56C160 56 215 24 300 18" fill="none" stroke="#334155" stroke-width="2.4"/><path d="M10 115L75 115C102 115 108 84 130 84C160 84 215 116 300 122" fill="none" stroke="#334155" stroke-width="2.4"/><line x1="10" y1="25" x2="10" y2="115" stroke="#334155" stroke-width="2.4"/><line x1="130" y1="50" x2="130" y2="90" stroke="#970E53" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="38" y1="70" x2="52" y2="70" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-c1)"/><line x1="114" y1="70" x2="146" y2="70" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-c1)"/><line x1="222" y1="70" x2="290" y2="70" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-c1)"/></svg><span class="sch-l" style="left:40.6%;top:22%;color:#970E53">col</span><span class="sch-l" style="left:12.5%;top:88%;color:#334155;font-size:0.9em">chambre</span><span class="sch-l" style="left:38%;top:88%;color:#334155;font-size:0.9em">convergent</span><span class="sch-l" style="left:72%;top:88%;color:#334155;font-size:0.9em">divergent</span></div></div><p class="schema-cap">Une tuyère de fusée en coupe. Le gaz accélère dans le <b>convergent</b>, passe le <b>col</b>, puis accélère encore dans le <b>divergent</b>. La teinte va du plus chaud (orangé) au plus froid (bleu), et la longueur des flèches augmente avec la vitesse.</p></div>
 
+Ce sont les chocs des molécules qui poussent la fusée. Dans une chambre fermée, ceux que reçoit la paroi avant sont compensés par ceux que reçoit la paroi arrière. Si l'on perce la paroi arrière, une partie des chocs reçus à l'avant n'a plus de contrepartie. Les parois évasées du divergent en reçoivent d'autres, eux aussi dirigés en partie vers l'avant.
+
 Une tuyère sert aussi dans les turbines à vapeur (et c'est d'ailleurs pour ces turbines que la tuyère a été inventée), dans les souffleries supersoniques, dans les réacteurs d'avions de chasse, ou dans les débitmètres à col sonique.
 
 
 ## Le modèle
+
+### Un gaz, des billes qui se cognent
+
+Dans l'air qui nous entoure, une molécule vole à environ 500&nbsp;m/s, en heurte une autre au bout de 70&nbsp;nanomètres en moyenne et repart dans une autre direction, plusieurs milliards de fois par seconde. Les grandeurs qui décrivent le gaz résument ces mouvements.
+
+<div class="schema"><div class="sch-wrap"><div class="sch-card"><div class="sch-fig" style="--w:170px"><svg viewBox="0 0 170 140" role="img" aria-label="Dix vitesses de molécules, dans toutes les directions, qui se compensent."><defs><marker id="tu-e1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker><marker id="tu-f1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#970E53"/></marker></defs><line x1="75" y1="70" x2="125.4" y2="57.1" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e1)"/><line x1="75" y1="70" x2="95.9" y2="40.7" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e1)"/><line x1="75" y1="70" x2="70.4" y2="12.2" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e1)"/><line x1="75" y1="70" x2="46.9" y2="41.5" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e1)"/><line x1="75" y1="70" x2="25.9" y2="60.5" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e1)"/><line x1="75" y1="70" x2="24.6" y2="82.9" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e1)"/><line x1="75" y1="70" x2="54.1" y2="99.3" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e1)"/><line x1="75" y1="70" x2="79.6" y2="127.8" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e1)"/><line x1="75" y1="70" x2="103.1" y2="98.5" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e1)"/><line x1="75" y1="70" x2="124.1" y2="79.5" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e1)"/><circle cx="75" cy="70" r="3" fill="#334155"/></svg></div><div style="text-align:center">gaz au repos</div></div><div class="sch-card"><div class="sch-fig" style="--w:170px"><svg viewBox="0 0 170 140" role="img" aria-label="Les mêmes vitesses, toutes décalées vers la droite d'une même quantité."><defs><marker id="tu-e2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker><marker id="tu-f2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#970E53"/></marker></defs><line x1="75" y1="70" x2="151.4" y2="57.1" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e2)"/><line x1="75" y1="70" x2="121.9" y2="40.7" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e2)"/><line x1="75" y1="70" x2="96.4" y2="12.2" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e2)"/><line x1="75" y1="70" x2="72.9" y2="41.5" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e2)"/><line x1="75" y1="70" x2="51.9" y2="60.5" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e2)"/><line x1="75" y1="70" x2="50.6" y2="82.9" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e2)"/><line x1="75" y1="70" x2="80.1" y2="99.3" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e2)"/><line x1="75" y1="70" x2="105.6" y2="127.8" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e2)"/><line x1="75" y1="70" x2="129.1" y2="98.5" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e2)"/><line x1="75" y1="70" x2="150.1" y2="79.5" stroke="#0B4F7C" stroke-width="1.4" marker-end="url(#tu-e2)"/><line x1="75" y1="70" x2="101" y2="70" stroke="#970E53" stroke-width="4" marker-end="url(#tu-f2)"/><circle cx="75" cy="70" r="3" fill="#334155"/></svg><span class="sch-l" style="left:95%;top:50%;color:#970E53">$v$</span></div><div style="text-align:center">gaz qui s'écoule</div></div></div><p class="schema-cap">Les vitesses de dix molécules, dessinées à partir d'un même point. Au repos, elles se compensent. Quand le gaz s'écoule, elles sont toutes décalées de la même vitesse d'ensemble $v$ (en magenta), et certaines molécules vont encore vers l'arrière.</p></div>
+
+- **La masse volumique** $\rho$ dit combien il y a de billes par unité de volume.
+- **La vitesse du gaz** $v$ est la moyenne des vitesses des billes. C'est leur vitesse d'ensemble, nulle quand autant de billes vont dans un sens que dans l'autre.
+- **La température** $T$ mesure ce qui reste quand on retire la vitesse d'ensemble&nbsp;: l'agitation. Notons $a$ la vitesse d'agitation typique le long d'une direction donnée (sa moyenne quadratique). Alors $a^2 = r\\,T$, où $r = R/\mathcal M$ est la constante des gaz parfaits divisée par la masse molaire $\mathcal M$&nbsp;; pour l'air à 20&nbsp;°C, $a \approx 290$&nbsp;m/s.
+- **La pression** $P$ est l'effet des chocs, sur une paroi ou entre deux tranches de gaz voisines.
+
+La pression se calcule en comptant les chocs. Simplifions&nbsp;: toutes les billes vont à la vitesse $a$, la moitié vers la paroi, l'autre moitié en sens inverse. En une seconde, un mètre carré de paroi est heurté par les billes qui s'en approchent et qui en sont à moins de la distance $a$&nbsp;: leur masse est $\tfrac12\rho\\,a$. Chacune repart en sens inverse, et sa vitesse change de $2a$. La quantité de mouvement reçue par la paroi en une seconde, qui est la force, vaut donc $\tfrac12\rho\\,a \times 2a$&nbsp;:
+
+<p>$$P = \rho\,a^2 = \rho\,r\,T.$$</p>
+
+C'est la loi des gaz parfaits. **La pression est forte quand les billes sont nombreuses, ou quand elles sont agitées.**
 
 ### Hypothèses
 
@@ -69,13 +90,13 @@ On considère un gaz qui s'écoule dans un tube de section $A(x)$ variable, de l
 - **L'écoulement est permanent**&nbsp;: une fois le moteur allumé, rien ne dépend plus du temps en un point donné.
 - **Il est quasi unidimensionnel**&nbsp;: la section varie lentement le long du tube, et l'on admet qu'à chaque abscisse la vitesse $v$, la pression $P$, la masse volumique $\rho$ et la température $T$ ont la même valeur sur toute la section.
 - **Il n'y a ni frottement ni échange de chaleur**&nbsp;: le gaz traverse une tuyère de fusée en une milliseconde environ, trop vite pour que la chaleur ait le temps de diffuser vers les parois, et la viscosité n'agit que dans une mince couche le long de celles-ci.
-- **Le gaz est parfait**&nbsp;: $P = \rho\\,r\\,T$, où $r = R/\mathcal M$ est la constante des gaz parfaits divisée par la masse molaire $\mathcal M$ du gaz.
+- **Le gaz est parfait**&nbsp;: entre deux chocs, les molécules ne s'influencent pas, et $P = \rho\\,r\\,T$.
 
 Le problème est alors le suivant&nbsp;: le gaz part d'un réservoir où il est au repos, à la pression $P\_0$ et à la température $T\_0$&nbsp;; connaissant la forme $A(x)$ du tube et la pression $P\_\mathrm{ext}$ du milieu dans lequel il débouche, que valent $v$, $P$, $\rho$ et $T$ en chaque point&nbsp;?
 
 ### Premier principe&nbsp;: la masse se conserve
 
-En régime permanent, il ne s'accumule de gaz nulle part&nbsp;: la masse qui traverse une section par seconde est la même pour toutes les sections. Pendant une durée $\mathrm dt$, le gaz qui franchit la section $A$ occupe un cylindre de longueur $v\\,\mathrm dt$, donc de masse $\rho\\,A\\,v\\,\mathrm dt$.
+Les billes ne disparaissent pas, et en régime permanent elles ne s'accumulent nulle part&nbsp;: la masse qui traverse une section par seconde est la même pour toutes les sections. Pendant une durée $\mathrm dt$, le gaz qui franchit la section $A$ occupe un cylindre de longueur $v\\,\mathrm dt$, donc de masse $\rho\\,A\\,v\\,\mathrm dt$.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Conservation du débit</div>
@@ -100,9 +121,9 @@ Isolons par la pensée la tranche de gaz comprise entre les abscisses $x$ et $x 
 
 Elle subit trois forces de pression, dont on ne garde que les composantes selon l'axe du tube&nbsp;:
 
-- sur sa face amont, le gaz qui la précède la pousse vers l'aval avec la force $P\\,A$&nbsp;;
-- sur sa face aval, le gaz qui la suit la repousse vers l'amont avec la force $(P + \mathrm dP)(A + \mathrm dA)$&nbsp;;
-- les parois exercent une force perpendiculaire à elles-mêmes, dont la composante axiale vaut, au premier ordre, $P\\,\mathrm dA$ (la paroi est vue de face, le long de l'axe, sur l'anneau d'aire $\mathrm dA$ compris entre les deux sections).
+- sur sa face amont, les billes de derrière la heurtent et la poussent vers l'aval avec la force $P\\,A$&nbsp;;
+- sur sa face aval, les billes de devant la repoussent vers l'amont avec la force $(P + \mathrm dP)(A + \mathrm dA)$&nbsp;;
+- les parois, sur lesquelles les billes rebondissent, exercent une force perpendiculaire à elles-mêmes, dont la composante axiale vaut, au premier ordre, $P\\,\mathrm dA$ (la paroi est vue de face, le long de l'axe, sur l'anneau d'aire $\mathrm dA$ compris entre les deux sections).
 
 La somme vaut, au premier ordre, $P\\,A - (P + \mathrm dP)(A + \mathrm dA) + P\\,\mathrm dA = -A\\,\mathrm dP$. La masse de la tranche est $\rho\\,A\\,\mathrm dx$, et son accélération est $v\\,\mathrm dv/\mathrm dx$, puisque pendant la durée $\mathrm dt = \mathrm dx/v$ qu'elle met à avancer de $\mathrm dx$, sa vitesse varie de $\mathrm dv$. La loi de Newton donne $\rho\\,A\\,\mathrm dx\cdot v\\,\mathrm dv/\mathrm dx = -A\\,\mathrm dP$.
 
@@ -113,20 +134,33 @@ La somme vaut, au premier ordre, $P\\,A - (P + \mathrm dP)(A + \mathrm dA) + P\\
 
 </div>
 
-Le gaz accélère là où la pression diminue, et seulement là. Dans un convergent où le gaz accélère, la pression baisse donc de l'amont vers l'aval&nbsp;: c'est la différence entre la poussée de l'amont et celle de l'aval qui fait avancer chaque tranche plus vite.
+Le gaz accélère là où la pression diminue, et seulement là&nbsp;: chaque tranche y est bombardée plus fort par-derrière que par-devant.
 
-### Bernoulli&nbsp;: la pression joue le rôle d'une altitude
+### Bernoulli&nbsp;: comment un rétrécissement accélère le gaz
 
-Voyons d'abord ce que cela donne pour un fluide dont la masse volumique ne varie pas, comme l'eau. Elle coule dans un tube qui se resserre puis s'élargit. Le même débit doit passer partout, donc l'eau va plus vite dans la partie étroite. Or rien n'accélère sans être poussé&nbsp;: pour qu'une tranche d'eau prenne de la vitesse en entrant dans le resserrement, l'eau située derrière elle doit pousser plus fort que l'eau située devant. **La pression est donc plus basse là où l'eau va plus vite.** À la sortie, l'eau ralentit&nbsp;: c'est maintenant l'eau de devant qui pousse le plus fort, et la pression remonte.
+Pinçons un tube dans lequel coule un gaz. Le même débit doit passer par une section plus petite, donc le gaz va plus vite dans le col. Ce calcul dit que le gaz accélère, mais pas comment. Chaque bille filait déjà à 500&nbsp;m/s, dans une direction quelconque. La paroi est immobile&nbsp;: une bille qui rebondit dessus repart aussi vite qu'elle est arrivée, et là où le tube se resserre, elle repart plutôt vers l'arrière. Qui pousse donc les billes en avant&nbsp;? Les autres billes.
 
-<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:320px"><svg viewBox="0 0 320 236" role="img" aria-label="Un tube qui se resserre puis s'élargit ; en dessous, la pression le long du tube dessine un creux au niveau du resserrement, dans lequel une bille prend de la vitesse avant de remonter."><defs><marker id="tu-d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker><marker id="tu-d2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#970E53"/></marker></defs><polygon points="8,12.0 12,12.0 16,12.0 20,12.0 24,12.0 28,12.0 32,12.0 36,12.0 40,12.0 44,12.0 48,12.0 52,12.0 56,12.0 60,12.2 64,12.6 68,13.2 72,14.1 76,15.1 80,16.3 84,17.6 88,19.0 92,20.4 96,21.9 100,23.4 104,24.7 108,26.0 112,27.2 116,28.1 120,28.9 124,29.5 128,29.9 132,30.0 136,30.0 140,30.0 144,30.0 148,30.0 152,30.0 156,30.0 160,30.0 164,30.0 168,30.0 172,30.0 176,30.0 180,30.0 184,30.0 188,30.0 192,29.9 196,29.5 200,28.9 204,28.1 208,27.2 212,26.0 216,24.7 220,23.4 224,21.9 228,20.4 232,19.0 236,17.6 240,16.3 244,15.1 248,14.1 252,13.2 256,12.6 260,12.2 264,12.0 268,12.0 272,12.0 276,12.0 280,12.0 284,12.0 288,12.0 292,12.0 296,12.0 300,12.0 304,12.0 308,12.0 312,12.0 312,76.0 308,76.0 304,76.0 300,76.0 296,76.0 292,76.0 288,76.0 284,76.0 280,76.0 276,76.0 272,76.0 268,76.0 264,76.0 260,75.8 256,75.4 252,74.8 248,73.9 244,72.9 240,71.7 236,70.4 232,69.0 228,67.6 224,66.1 220,64.6 216,63.3 212,62.0 208,60.8 204,59.9 200,59.1 196,58.5 192,58.1 188,58.0 184,58.0 180,58.0 176,58.0 172,58.0 168,58.0 164,58.0 160,58.0 156,58.0 152,58.0 148,58.0 144,58.0 140,58.0 136,58.0 132,58.0 128,58.1 124,58.5 120,59.1 116,59.9 112,60.8 108,62.0 104,63.3 100,64.6 96,66.1 92,67.6 88,69.0 84,70.4 80,71.7 76,72.9 72,73.9 68,74.8 64,75.4 60,75.8 56,76.0 52,76.0 48,76.0 44,76.0 40,76.0 36,76.0 32,76.0 28,76.0 24,76.0 20,76.0 16,76.0 12,76.0 8,76.0" fill="#DCEAF6"/><polyline points="8,12.0 12,12.0 16,12.0 20,12.0 24,12.0 28,12.0 32,12.0 36,12.0 40,12.0 44,12.0 48,12.0 52,12.0 56,12.0 60,12.2 64,12.6 68,13.2 72,14.1 76,15.1 80,16.3 84,17.6 88,19.0 92,20.4 96,21.9 100,23.4 104,24.7 108,26.0 112,27.2 116,28.1 120,28.9 124,29.5 128,29.9 132,30.0 136,30.0 140,30.0 144,30.0 148,30.0 152,30.0 156,30.0 160,30.0 164,30.0 168,30.0 172,30.0 176,30.0 180,30.0 184,30.0 188,30.0 192,29.9 196,29.5 200,28.9 204,28.1 208,27.2 212,26.0 216,24.7 220,23.4 224,21.9 228,20.4 232,19.0 236,17.6 240,16.3 244,15.1 248,14.1 252,13.2 256,12.6 260,12.2 264,12.0 268,12.0 272,12.0 276,12.0 280,12.0 284,12.0 288,12.0 292,12.0 296,12.0 300,12.0 304,12.0 308,12.0 312,12.0" fill="none" stroke="#334155" stroke-width="2.4"/><polyline points="8,76.0 12,76.0 16,76.0 20,76.0 24,76.0 28,76.0 32,76.0 36,76.0 40,76.0 44,76.0 48,76.0 52,76.0 56,76.0 60,75.8 64,75.4 68,74.8 72,73.9 76,72.9 80,71.7 84,70.4 88,69.0 92,67.6 96,66.1 100,64.6 104,63.3 108,62.0 112,60.8 116,59.9 120,59.1 124,58.5 128,58.1 132,58.0 136,58.0 140,58.0 144,58.0 148,58.0 152,58.0 156,58.0 160,58.0 164,58.0 168,58.0 172,58.0 176,58.0 180,58.0 184,58.0 188,58.0 192,58.1 196,58.5 200,59.1 204,59.9 208,60.8 212,62.0 216,63.3 220,64.6 224,66.1 228,67.6 232,69.0 236,70.4 240,71.7 244,72.9 248,73.9 252,74.8 256,75.4 260,75.8 264,76.0 268,76.0 272,76.0 276,76.0 280,76.0 284,76.0 288,76.0 292,76.0 296,76.0 300,76.0 304,76.0 308,76.0 312,76.0" fill="none" stroke="#334155" stroke-width="2.4"/><line x1="32.0" y1="44.0" x2="48.0" y2="44.0" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-d1)"/><line x1="137.0" y1="44.0" x2="183.0" y2="44.0" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-d1)"/><line x1="272.0" y1="44.0" x2="288.0" y2="44.0" stroke="#0B4F7C" stroke-width="2.2" marker-end="url(#tu-d1)"/><polygon points="8,232 8,134.0 12,134.0 16,134.0 20,134.0 24,134.0 28,134.0 32,134.0 36,134.0 40,134.0 44,134.0 48,134.0 52,134.0 56,134.0 60,134.2 64,134.6 68,135.2 72,136.1 76,137.3 80,138.9 84,140.9 88,143.4 92,146.4 96,150.1 100,154.6 104,159.8 108,165.8 112,172.4 116,179.1 120,185.6 124,191.0 128,194.7 132,196.0 136,196.0 140,196.0 144,196.0 148,196.0 152,196.0 156,196.0 160,196.0 164,196.0 168,196.0 172,196.0 176,196.0 180,196.0 184,196.0 188,196.0 192,194.7 196,191.0 200,185.6 204,179.1 208,172.4 212,165.8 216,159.8 220,154.6 224,150.1 228,146.4 232,143.4 236,140.9 240,138.9 244,137.3 248,136.1 252,135.2 256,134.6 260,134.2 264,134.0 268,134.0 272,134.0 276,134.0 280,134.0 284,134.0 288,134.0 292,134.0 296,134.0 300,134.0 304,134.0 308,134.0 312,134.0 312,232" fill="#F1F5F9"/><polyline points="8,134.0 12,134.0 16,134.0 20,134.0 24,134.0 28,134.0 32,134.0 36,134.0 40,134.0 44,134.0 48,134.0 52,134.0 56,134.0 60,134.2 64,134.6 68,135.2 72,136.1 76,137.3 80,138.9 84,140.9 88,143.4 92,146.4 96,150.1 100,154.6 104,159.8 108,165.8 112,172.4 116,179.1 120,185.6 124,191.0 128,194.7 132,196.0 136,196.0 140,196.0 144,196.0 148,196.0 152,196.0 156,196.0 160,196.0 164,196.0 168,196.0 172,196.0 176,196.0 180,196.0 184,196.0 188,196.0 192,194.7 196,191.0 200,185.6 204,179.1 208,172.4 212,165.8 216,159.8 220,154.6 224,150.1 228,146.4 232,143.4 236,140.9 240,138.9 244,137.3 248,136.1 252,135.2 256,134.6 260,134.2 264,134.0 268,134.0 272,134.0 276,134.0 280,134.0 284,134.0 288,134.0 292,134.0 296,134.0 300,134.0 304,134.0 308,134.0 312,134.0" fill="none" stroke="#64748B" stroke-width="2.4"/><circle cx="20" cy="126.0" r="6.5" fill="#970E53"/><line x1="29" y1="126.0" x2="41" y2="126.0" stroke="#970E53" stroke-width="2.2" marker-end="url(#tu-d2)"/><circle cx="144" cy="188.0" r="6.5" fill="#970E53"/><line x1="153" y1="188.0" x2="185" y2="188.0" stroke="#970E53" stroke-width="2.2" marker-end="url(#tu-d2)"/><circle cx="280" cy="126.0" r="6.5" fill="#970E53"/><line x1="289" y1="126.0" x2="301" y2="126.0" stroke="#970E53" stroke-width="2.2" marker-end="url(#tu-d2)"/></svg><span class="sch-l" style="left:19.4%;top:90.7%;color:#334155">pression $P$</span></div></div><p class="schema-cap">En haut, un tube resserré en son milieu&nbsp;: l'eau y va plus vite. En bas, la pression le long du tube, dessinée comme un relief. L'eau gagne de la vitesse comme une bille qui descend dans le creux, et la perd comme une bille qui remonte.</p></div>
+1. **Ça bouchonne.** Au moment où l'on pince le tube, il arrive toujours autant de billes, mais il en passe moins. Elles s'accumulent avant le col, et la pression y monte.
+2. **Les chocs ne s'équilibrent plus.** À l'entrée du col, une bille a derrière elle une foule dense, et devant elle un espace plus dégagé. Elle reçoit plus de chocs par-derrière que par-devant. En quelques chocs, elle et ses voisines gagnent une vitesse d'ensemble vers l'avant.
+3. **Le bouchon se stabilise.** Tant que le col laisse passer moins de billes qu'il n'en arrive, la foule grossit et pousse plus fort. Elle cesse de grossir quand les billes passent assez vite pour que le débit soit le même partout.
+4. **Après le col, c'est l'inverse.** Les billes rapides rattrapent celles de la partie large, qui avancent moins vite. Elles reçoivent plus de chocs par-devant que par-derrière&nbsp;: leur vitesse d'ensemble diminue, elles se tassent et la pression remonte.
 
-Une bille qui roule sans frottement échange de la même façon altitude et vitesse, et la somme $mgz + \tfrac12 mv^2$ ne change pas. Pour un fluide, la pression prend la place de l'altitude.
+Il reste à comprendre pourquoi les billes frappent moins fort les parois du col. Dans un gaz qui accélère, chaque bille voit ses voisines de devant s'éloigner. Or une balle qui rebondit sur une raquette qui recule repart moins vite. En poussant celles de devant, les billes perdent donc de l'agitation&nbsp;: **la vitesse d'ensemble est prise sur l'agitation**. De plus, celles de devant prennent de l'avance, et le gaz s'étire. Dans le col, les billes sont moins nombreuses et moins agitées, et la pression $P = \rho\\,a^2$ y est plus basse.
+
+<div class="dyn-fig">
+<div class="fig-titre">Des billes dans un tube que l'on pince</div>
+<div class="bi-venturi"></div>
+<p class="dyn-cap">Plusieurs milliers de billes, sans aucune loi d'écoulement programmée&nbsp;: elles volent en ligne droite, rebondissent sur les parois et se heurtent deux à deux. En bleu, celles qui vont vers l'avant&nbsp;; en orange, celles qui vont vers l'arrière&nbsp;; en noir, quelques trajectoires. En bas, ce que l'on mesure le long du tube&nbsp;: la moyenne des vitesses, et la pression obtenue en additionnant les chocs sur les parois. Les tiretés horizontaux donnent les valeurs du gaz qu'on injecte aux extrémités. Les courbes tremblent parce que les billes sont peu nombreuses.</p>
+</div>
+
+En pinçant davantage le tube, on voit la pression monter avant le col et baisser dedans. Même dans le col, des billes continuent de reculer&nbsp;: l'écoulement n'est qu'un déséquilibre entre celles qui avancent et celles qui reculent.
+
+Pour chiffrer l'échange, il suffit de compter le travail de ces poussées.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Relation de Bernoulli</div>
 
-Le long d'un écoulement sans frottement, à altitude et à masse volumique constantes,
+Le long d'un écoulement sans frottement, à altitude constante et tant que la masse volumique varie peu,
 
 <p>$$P + \tfrac12\,\rho\,v^2 = \text{constante}.$$</p>
 
@@ -135,7 +169,7 @@ Le long d'un écoulement sans frottement, à altitude et à masse volumique cons
 <div class="bloc bloc-preuve">
 <div class="bloc-titre">Démonstration</div>
 
-Suivons un petit volume $V$ de fluide. Quand il avance d'un endroit où la pression est $P\_1$ à un endroit où elle est $P\_2$, le fluide de derrière lui fournit le travail $P\_1 V$ et il cède le travail $P\_2 V$ au fluide de devant. La différence devient de l'énergie cinétique&nbsp;:
+Suivons un petit volume $V$ de fluide. Quand il avance d'un endroit où la pression est $P\_1$ à un endroit où elle est $P\_2$, les chocs de derrière lui fournissent le travail $P\_1 V$, et il cède le travail $P\_2 V$ en repoussant le fluide de devant. La différence devient de l'énergie cinétique&nbsp;:
 
 <p>$$(P_1 - P_2)\,V = \tfrac12\,\rho V\,(v_2^2 - v_1^2).$$</p>
 
@@ -143,13 +177,23 @@ On divise par $V$. L'équation d'Euler dit la même chose pour un déplacement t
 
 </div>
 
-La pression apparaît ainsi comme une réserve d'énergie par unité de volume&nbsp;: 1&nbsp;bar, c'est 100&nbsp;000&nbsp;joules par mètre cube. Une chute de pression d'un bar suffit à lancer de l'eau à $\sqrt{2\\,\Delta P/\rho} \approx 14$&nbsp;m/s. Le même calcul pour de l'air, 800 fois plus léger, donne environ 400&nbsp;m/s. Mais un gaz qui perd autant de pression se dilate beaucoup, et sa masse volumique ne peut plus être tenue pour constante&nbsp;: il faut savoir comment elle varie.
+La réserve est immense. Pour un vent de 50&nbsp;m/s, qui déracine des arbres, $\tfrac12\rho v^2$ vaut 1&nbsp;500&nbsp;Pa, soit 1,5&nbsp;% de la pression atmosphérique&nbsp;: les billes n'ont cédé qu'une part infime de leur agitation, et leur nombre par unité de volume n'a baissé que de 1&nbsp;%.
+
+Dans un liquide, les molécules se touchent, et se repoussent comme des ressorts qu'on écrase. L'enchaînement est le même&nbsp;: l'eau est plus comprimée avant le col que dedans. Comme il suffit de la tasser très peu pour que la pression monte beaucoup, sa masse volumique ne change presque pas, et la relation de Bernoulli s'applique très bien. Une chute de pression d'un bar lance de l'eau à $\sqrt{2\\,\Delta P/\rho} \approx 14$&nbsp;m/s.
+
+Le même calcul pour de l'air, 800 fois plus léger, donne environ 400&nbsp;m/s. À une telle vitesse, comparable à l'agitation, les billes ont dû en céder une grande partie et se sont beaucoup espacées. La masse volumique ne peut plus être tenue pour constante&nbsp;: il faut savoir comment elle varie avec la pression.
 
 ### Troisième principe&nbsp;: le gaz se comprime sans échanger de chaleur
 
-Quand on comprime un gaz, on lui fournit du travail. S'il n'a pas le temps de céder de la chaleur, il s'échauffe, et sa pression augmente pour deux raisons à la fois&nbsp;: il est plus dense et il est plus chaud. La pression croît donc plus vite que la masse volumique. Une telle transformation, sans échange de chaleur ni frottement, est dite **adiabatique** et **réversible**.
+Enfonçons un piston dans un cylindre fermé. Une bille qui rebondit sur le piston qui avance repart plus vite, comme une balle frappée par une raquette, et les chocs partagent aussitôt ce surplus entre toutes les billes. Le gaz comprimé contient donc des billes plus serrées **et** plus agitées. Si la chaleur n'a pas le temps de s'échapper, $P = \rho\\,a^2$ augmente pour ces deux raisons à la fois, plus vite que la masse volumique. À l'inverse, un gaz qui se détend en repoussant ce qui l'entoure se refroidit. Une telle transformation, sans échange de chaleur ni frottement, est dite **adiabatique** et **réversible**.
 
-Pour chiffrer cet effet, on note $c\_v$ l'énergie qu'il faut fournir à un kilogramme de gaz pour élever sa température d'un kelvin à volume constant, et $c\_p$ la même quantité à pression constante. La seconde est plus grande, car le gaz chauffé à pression constante se dilate et doit repousser ce qui l'entoure&nbsp;: pour un gaz parfait, $c\_p = c\_v + r$ (relation de Mayer). Leur rapport $\gamma = c\_p/c\_v$ vaut $7/5 = 1{,}4$ pour l'air, $5/3$ pour un gaz monoatomique, environ $1{,}2$ pour des gaz de combustion très chauds.
+De combien le gaz s'échauffe-t-il&nbsp;? Cela dépend du nombre de façons qu'ont les molécules de ranger l'énergie reçue. Une molécule d'un seul atome peut se déplacer dans trois directions. Une molécule d'air, faite de deux atomes, peut aussi tourner autour de deux axes, ce qui fait $f = 5$. Les chocs répartissent l'énergie également, à raison de $\tfrac12 a^2 = \tfrac12 r\\,T$ par kilogramme et par façon. L'énergie interne d'un kilogramme de gaz est donc $c\_v T$, avec $c\_v = \tfrac f2\\,r$.
+
+Pour chauffer le gaz en le laissant se dilater à pression constante, il faut fournir en plus le travail qui repousse l'extérieur, soit $r$ par kelvin&nbsp;: $c\_p = c\_v + r$ (relation de Mayer). Le rapport de ces deux capacités thermiques est
+
+<p>$$\gamma = \frac{c_p}{c_v} = 1 + \frac 2f.$$</p>
+
+Il vaut $5/3$ pour un gaz monoatomique et $7/5 = 1{,}4$ pour l'air. Dans des gaz de combustion très chauds, les molécules vibrent aussi, et $\gamma \approx 1{,}2$. Plus les molécules ont de façons de ranger l'énergie, moins la compression accélère leur vol, et plus $\gamma$ est proche de 1.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Loi de Laplace</div>
@@ -181,21 +225,16 @@ Le quotient de la seconde relation par la première donne $\gamma = -\dfrac{w\\,
 
 ### La vitesse du son
 
-Un piston, au repos dans un tube rempli de gaz, se met à avancer à une petite vitesse $u$. Le gaz qui le touche avance avec lui et se comprime&nbsp;; il pousse à son tour le gaz situé devant, et ainsi de suite. L'information «&nbsp;le piston avance&nbsp;» se transmet ainsi de proche en proche, à une vitesse $c$ bien plus grande que $u$. Un son est une succession de petites poussées de ce genre&nbsp;: $c$ est la **vitesse du son**.
+Un piston, au repos dans un tube rempli de gaz, se met à avancer à une petite vitesse $u$. Les billes qui rebondissent dessus repartent avec un léger surplus de vitesse vers l'avant. Elles le transmettent aux suivantes dès le premier choc, et ainsi de suite&nbsp;: la nouvelle «&nbsp;le piston avance&nbsp;» se propage dans le gaz à une vitesse $c$. Un son est une succession de petites poussées de ce genre&nbsp;: $c$ est la **vitesse du son**.
 
-De quoi dépend-elle&nbsp;? Imaginons une file de chariots reliés par des ressorts, dont on pousse le premier. La poussée arrive vite au bout si les ressorts sont raides, lentement si les chariots sont lourds. Dans un gaz&nbsp;:
-
-- **la raideur** vient de la pression&nbsp;: d'après la loi de Laplace, un gaz comprimé de 1&nbsp;% voit sa pression augmenter de $\gamma$&nbsp;%, c'est-à-dire de 1&nbsp;% de $\gamma P$. Plus $\gamma P$ est grand, plus le gaz résiste&nbsp;;
-- **l'inertie** est la masse volumique $\rho$.
-
-Le carré de la vitesse du son est le quotient des deux.
+À quelle vitesse va cette nouvelle&nbsp;? Ce sont les billes qui la portent, donc elle ne peut pas aller beaucoup plus vite qu'elles. Leurs trajets en zigzag ne la ralentissent pas non plus, car aucune bille n'a besoin de parcourir tout le tube. C'est une course de relais&nbsp;: chacune passe son surplus à la suivante, et les chocs, qui conservent la quantité de mouvement, ne le perdent pas. La vitesse du son est donc voisine de la vitesse d'agitation dans la direction du tube, $a = \sqrt{rT}$. Elle est un peu plus grande, parce que le gaz comprimé par le piston s'échauffe&nbsp;: ses billes frappent plus fort.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Vitesse du son</div>
 
 Dans un gaz parfait,
 
-<p>$$c^2 = \frac{\gamma P}{\rho} = \gamma\,r\,T.$$</p>
+<p>$$c^2 = \gamma\,a^2 = \gamma\,r\,T = \frac{\gamma P}{\rho}.$$</p>
 
 Plus généralement, dans un fluide quelconque, $c^2 = \mathrm dP/\mathrm d\rho$, la dérivée étant prise sans échange de chaleur.
 
@@ -219,20 +258,13 @@ Pour un gaz parfait, la loi de Laplace donne $\mathrm dP = \gamma P\\,\mathrm d\
 
 </div>
 
-La vitesse du son ne dépend donc pas de la force de la poussée, tant que celle-ci reste faible. Elle ne dépend pas non plus de la pression&nbsp;: à température donnée, un gaz deux fois plus comprimé est deux fois plus raide, mais aussi deux fois plus lourd. Seules comptent la nature du gaz et sa température. Pour l'air à 20&nbsp;°C, $c \approx 343$&nbsp;m/s&nbsp;; pour les gaz de combustion d'hydrogène et d'oxygène à 3&nbsp;500&nbsp;K ($\mathcal M \approx 13{,}5$&nbsp;g/mol, $\gamma \approx 1{,}2$), $c \approx 1\\,600$&nbsp;m/s.
+La vitesse du son ne dépend donc pas de la force de la poussée, tant que celle-ci reste faible. Elle ne dépend pas non plus de la pression&nbsp;: deux fois plus de billes, cela fait deux fois plus de messagers, pas des messagers plus rapides. Seules comptent la nature du gaz et sa température. Pour l'air à 20&nbsp;°C, $a \approx 290$&nbsp;m/s et $c \approx 343$&nbsp;m/s&nbsp;; pour les gaz de combustion d'hydrogène et d'oxygène à 3&nbsp;500&nbsp;K ($\mathcal M \approx 13{,}5$&nbsp;g/mol, $\gamma \approx 1{,}2$), $c \approx 1\\,600$&nbsp;m/s.
 
-<div class="encadre">
-<div class="encadre-titre">Le son va à peu près à la vitesse des molécules</div>
-
-Dans un gaz, ce sont les molécules qui portent la nouvelle&nbsp;: poussées par le piston, elles vont heurter les suivantes. Le son ne peut donc pas aller beaucoup plus vite qu'elles. Or leur vitesse d'agitation (quadratique moyenne) vaut $\sqrt{3\\,rT}$, soit environ 500&nbsp;m/s dans l'air à 20&nbsp;°C, et selon une seule direction, celle du tube, $\sqrt{rT} \approx 290$&nbsp;m/s. La vitesse du son, 343&nbsp;m/s, est du même ordre. Voilà pourquoi elle augmente avec la température, et pourquoi elle est plus grande dans les gaz légers.
-
-La valeur $\sqrt{rT}$ est celle que donnait le calcul de Newton, qui supposait la température constante&nbsp;: 15&nbsp;% de moins que la vitesse mesurée. Laplace a compris en 1816 qu'une compression aussi rapide échauffe le gaz, qui n'a pas le temps de céder de la chaleur. Le gaz en est plus raide d'un facteur $\gamma$, et le son plus rapide d'un facteur $\sqrt\gamma$.
-
-</div>
+Newton, qui supposait la température constante, trouvait $c = a$, soit 15&nbsp;% de moins que la vitesse mesurée. Laplace a compris en 1816 qu'une compression aussi rapide échauffe le gaz, ce qui ajoute le facteur $\sqrt\gamma$.
 
 ### Une conséquence&nbsp;: le bilan d'énergie
 
-Un gaz qui accélère gagne de l'énergie cinétique. Comme il ne reçoit pas de chaleur, il ne peut la prendre que sur son énergie thermique&nbsp;: **il se refroidit en accélérant**. Les deux derniers principes donnent la relation exacte entre sa vitesse et sa température.
+Quand le gaz accélère, ses billes prennent leur vitesse d'ensemble sur leur agitation, puisque les parois immobiles ne leur donnent rien et que le gaz ne reçoit pas de chaleur&nbsp;: **il se refroidit en accélérant**. Les deux derniers principes donnent la relation exacte entre sa vitesse et sa température.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Conservation de l'énergie</div>
@@ -260,17 +292,17 @@ La somme ne varie pas le long du tube, et elle vaut $c\_p T\_0$ dans le réservo
 
 </div>
 
-La grandeur $c\_p T$ est l'enthalpie massique du gaz. Elle dépasse son énergie interne $c\_v T$ de $rT = P/\rho$, le travail que fournit le gaz qui suit pour pousser chaque kilogramme dans le tube. On reconnaît la relation de Bernoulli, qui s'écrit $v^2/2 + P/\rho = \text{constante}$ quand on la divise par $\rho$&nbsp;; pour un gaz, l'énergie interne $c\_v T$ s'ajoute à $P/\rho$ dans la réserve où puise la vitesse.
+La grandeur $c\_p T$, l'**enthalpie** d'un kilogramme de gaz, réunit les deux réserves où puise la vitesse&nbsp;: l'agitation des billes elles-mêmes, $c\_v T$, et le travail que leur fournissent les chocs de celles qui les suivent, $rT = P/\rho$. On reconnaît la relation de Bernoulli, qui s'écrit $v^2/2 + P/\rho = \text{constante}$ quand on la divise par $\rho$&nbsp;; pour un gaz, l'énergie $c\_v T$ s'ajoute à $P/\rho$.
 
-La vitesse du gaz ne peut pas dépasser la valeur atteinte quand toute l'enthalpie est convertie, pour $T = 0$&nbsp;:
+La vitesse du gaz a donc une limite, atteinte quand il ne reste plus d'agitation à convertir, pour $T = 0$&nbsp;: toutes les billes voleraient côte à côte, en lignes parallèles.
 
 <p>$$v_\mathrm{max} = \sqrt{2\,c_p T_0}.$$</p>
 
-Pour un réservoir d'air à 20&nbsp;°C, $v\_\mathrm{max} \approx 767$&nbsp;m/s&nbsp;; pour les gaz brûlés d'un moteur à hydrogène et oxygène, environ 5&nbsp;km/s. Comme $c\_p = \dfrac{\gamma}{\gamma - 1}\\,\dfrac{R}{\mathcal M}$, cette vitesse est proportionnelle à $\sqrt{T\_0/\mathcal M}$&nbsp;: les moteurs-fusées ont intérêt à brûler leurs ergols à haute température et à éjecter des gaz légers.
+Pour un réservoir d'air à 20&nbsp;°C, $v\_\mathrm{max} \approx 767$&nbsp;m/s, plus que les 500&nbsp;m/s du vol des molécules dans le réservoir, parce que leur énergie de rotation et la poussée de celles qui les suivent s'y ajoutent. Pour les gaz brûlés d'un moteur à hydrogène et oxygène, on trouve environ 5&nbsp;km/s. Comme $c\_p = \dfrac{\gamma}{\gamma - 1}\\,\dfrac{R}{\mathcal M}$, cette vitesse est proportionnelle à $\sqrt{T\_0/\mathcal M}$&nbsp;: les moteurs-fusées ont intérêt à brûler leurs ergols à haute température et à éjecter des gaz légers.
 
 ### Le nombre de Mach suffit à décrire l'état du gaz
 
-On compare la vitesse du gaz à celle du son au même endroit&nbsp;: leur rapport $M = v/c$ est le **nombre de Mach**. L'écoulement est **subsonique** si $M < 1$, **supersonique** si $M > 1$. Ce nombre compare aussi deux énergies&nbsp;: $v^2$ mesure l'énergie cinétique du mouvement d'ensemble, et $c^2$, proportionnel à $T$, l'énergie thermique. Leur somme étant fixée par le réservoir, connaître leur rapport suffit à trouver chacune d'elles, puis tout l'état du gaz.
+On compare la vitesse du gaz à celle du son au même endroit&nbsp;: leur rapport $M = v/c$ est le **nombre de Mach**. L'écoulement est **subsonique** si $M < 1$, **supersonique** si $M > 1$. Comme $c$ est voisine de la vitesse d'agitation, ce nombre compare le mouvement d'ensemble au mouvement désordonné. Pour $M \ll 1$, les billes vont dans tous les sens, avec un léger excès vers l'avant. Vers $M = 1$, peu de billes reculent encore. Pour $M \gg 1$, elles volent presque toutes dans la même direction, à la même vitesse. L'énergie totale étant fixée par le réservoir, connaître ce partage suffit à trouver tout l'état du gaz.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">État du gaz en fonction du nombre de Mach</div>
@@ -332,7 +364,7 @@ Le long de l'écoulement, une baisse de pression $\mathrm dP$ s'accompagne d'une
 
 Quand la vitesse augmente de 1&nbsp;%, la masse volumique diminue de $M^2$&nbsp;%. À faible nombre de Mach, la variation de $\rho$ est négligeable&nbsp;: le gaz se comporte comme un liquide. À grand nombre de Mach, elle l'emporte sur celle de la vitesse.
 
-La raison tient à l'équation d'Euler. Pour accroître la vitesse de $\mathrm dv$, il faut une chute de pression $\rho\\,v\\,\mathrm dv$, proportionnelle à la vitesse déjà acquise&nbsp;: l'énergie cinétique $v^2/2$ augmente de $v\\,\mathrm dv$, et un gaz rapide coûte plus cher à accélérer encore. Le gaz se détend en proportion de cette chute de pression. Au-delà de la vitesse du son, il se dilate plus vite qu'il n'accélère.
+Du côté des billes, c'est une question de réserve. Pour augmenter la vitesse d'ensemble de $\mathrm dv$, l'équation d'Euler demande une chute de pression $\rho\\,v\\,\mathrm dv$. Rapportée à la pression disponible $P = \rho\\,a^2$, c'est une fraction $v\\,\mathrm dv/a^2$. Quand $v$ est petite devant $a$, un infime déséquilibre des chocs suffit, et les billes s'espacent à peine. Quand $v$ dépasse $a$, il faut sacrifier une grande part de la pression pour gagner un peu de vitesse, et les billes s'espacent plus qu'elles n'accélèrent.
 
 ### La densité de flux $\rho v$
 
@@ -368,7 +400,12 @@ Le débit $q\_m = j\\,A$ étant constant, $\mathrm dA/A = -\mathrm dj/j$, d'où 
 
 </div>
 
-Dans la première ligne, on retrouve l'effet Venturi&nbsp;: un rétrécissement accélère le gaz et fait baisser sa pression, un élargissement (un **diffuseur**) le ralentit et convertit son énergie cinétique en enthalpie. Dans la seconde, c'est l'inverse&nbsp;: un gaz supersonique qui entre dans une section plus large se détend tellement que, malgré l'élargissement, il doit accélérer pour faire passer le débit.
+La première ligne est l'effet Venturi&nbsp;; un élargissement qui ralentit un gaz subsonique s'appelle un **diffuseur**. La seconde ligne est l'inverse de la première. La différence vient de ce que les billes peuvent, ou non, se prévenir.
+
+<div class="schema"><div class="sch-wrap"><div class="sch-card"><div class="sch-fig" style="--w:150px"><svg viewBox="0 0 150 130" role="img" aria-label="Dans un tube qui se resserre, une bille qui rebondit sur la paroi repart vers l'amont."><defs><marker id="tu-g1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker></defs><polygon points="5,9.0 145,51.0 145,79.0 5,121.0" fill="#DCEAF6"/><line x1="5" y1="9.0" x2="145" y2="51.0" stroke="#334155" stroke-width="2.4"/><line x1="5" y1="121.0" x2="145" y2="79.0" stroke="#334155" stroke-width="2.4"/><line x1="75" y1="82" x2="75" y2="33" stroke="#0B4F7C" stroke-width="2" marker-end="url(#tu-g1)"/><line x1="75" y1="32" x2="49.7" y2="70.4" stroke="#0B4F7C" stroke-width="2" marker-end="url(#tu-g1)"/><circle cx="75" cy="82" r="4.5" fill="#0B4F7C"/></svg></div><div style="text-align:center">paroi qui se resserre</div></div><div class="sch-card"><div class="sch-fig" style="--w:150px"><svg viewBox="0 0 150 130" role="img" aria-label="Dans un tube qui s'évase, une bille qui rebondit sur la paroi repart vers l'aval."><defs><marker id="tu-g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0B4F7C"/></marker></defs><polygon points="5,51.0 145,9.0 145,121.0 5,79.0" fill="#DCEAF6"/><line x1="5" y1="51.0" x2="145" y2="9.0" stroke="#334155" stroke-width="2.4"/><line x1="5" y1="79.0" x2="145" y2="121.0" stroke="#334155" stroke-width="2.4"/><line x1="75" y1="82" x2="75" y2="33" stroke="#0B4F7C" stroke-width="2" marker-end="url(#tu-g2)"/><line x1="75" y1="32" x2="100.3" y2="70.4" stroke="#0B4F7C" stroke-width="2" marker-end="url(#tu-g2)"/><circle cx="75" cy="82" r="4.5" fill="#0B4F7C"/></svg></div><div style="text-align:center">paroi qui s'évase</div></div></div><p class="schema-cap">Une bille lancée droit sur la paroi, dans un gaz qui coule de gauche à droite. Si le tube se resserre, le rebond la renvoie vers l'amont&nbsp;; s'il s'évase, vers l'aval.</p></div>
+
+- **Gaz supersonique.** Les billes arrivent plus vite que toute nouvelle venue de l'aval, et les parois agissent seules. Un tube qui se resserre renvoie des billes vers l'arrière&nbsp;: elles heurtent les suivantes, le gaz ralentit, se tasse et s'échauffe. Un tube qui s'évase leur laisse de la place, et chaque rebond tourne vers l'avant ce qui leur restait d'agitation de côté&nbsp;: le gaz accélère et se refroidit.
+- **Gaz subsonique.** Les parois agissent dans le même sens, mais les billes ont le temps de se prévenir. Devant un rétrécissement, la foule qui s'accumule pousse vers l'avant plus fort que les parois ne retiennent. Dans un élargissement, le gaz lent qui se trouve en aval freine plus que les parois ne poussent.
 
 ### Le col
 
@@ -379,6 +416,14 @@ Pour amener un gaz du repos à une vitesse supersonique, il faut donc un tube qu
 
 Si un gaz qui accélère continûment passe de $M < 1$ à $M > 1$, il atteint $M = 1$ en un point où $\mathrm dA = 0$, à une section minimale&nbsp;: le **col**. Réciproquement, au col, soit $M = 1$, soit $\mathrm dv = 0$&nbsp;: la vitesse y est maximale si l'écoulement est subsonique, minimale s'il est supersonique.
 
+</div>
+
+Les billes trouvent ce passage sans qu'on le leur indique. Plaçons un tube de cette forme entre un réservoir et le vide.
+
+<div class="dyn-fig">
+<div class="fig-titre">Des billes entre un réservoir et le vide</div>
+<div class="bi-laval"></div>
+<p class="dyn-cap">Même simulation que pour le tube pincé, avec les mêmes couleurs (bleu vers l'avant, orange vers l'arrière), entre un réservoir à gauche et le vide à droite. En bas, la vitesse d'ensemble et la vitesse du son mesurées&nbsp;: elles se croisent, et $M = 1$, juste après le col. Le léger retard vient de ce que le gaz simulé est très clairsemé&nbsp;: une bille y parcourt entre deux chocs une distance qui n'est pas négligeable devant la largeur du col. L'orange disparaît ensuite presque complètement&nbsp;: les billes volent presque toutes dans la même direction. Ces billes se déplacent dans un plan et ne tournent pas, donc $f = 2$ et $\gamma = 2$.</p>
 </div>
 
 Dans un tube qui ne fait que se rétrécir, un gaz subsonique accélère sans jamais dépasser $M = 1$, atteint au mieux à la sortie, qui joue alors le rôle de col. C'est le cas de la tuyère convergente.
@@ -434,6 +479,8 @@ La tuyère est dite **bloquée** (en anglais *choked*). Le gaz achève sa déten
 ### Pourquoi la pression extérieure n'a plus d'effet
 
 Le gaz du réservoir «&nbsp;apprend&nbsp;» la valeur de la pression extérieure par des ondes de pression qui remontent la tuyère. Ces ondes se propagent à la vitesse $c$ **par rapport au gaz**&nbsp;; comme le gaz descend à la vitesse $v$, elles remontent à la vitesse $c - v$ par rapport à la tuyère. Au col sonique, $c - v = 0$&nbsp;: les ondes y font du surplace. Ce qui se passe en aval du col ne peut plus influencer l'amont&nbsp;; le débit, fixé par l'amont, ne change plus.
+
+On croit parfois que le vide aspire. Les molécules ne sont pourtant jamais tirées&nbsp;: vider l'extérieur supprime seulement les chocs qui les repoussaient. Une fois que plus aucune nouvelle de l'extérieur ne remonte jusqu'au col, vider davantage ne supprime plus rien. Le débit n'est alors limité que par la vitesse à laquelle les billes du réservoir se présentent au col, c'est-à-dire par leur agitation&nbsp;: pour l'air, la formule du débit maximal s'écrit $q\_{m,\mathrm{max}} \approx 0{,}68\\,\rho\_0\\,a\_0\\,A\_s$, avec $a\_0 = \sqrt{r\\,T\_0}$.
 
 <div class="dyn-fig">
 <div class="fig-titre">Une tuyère convergente sur un réservoir</div>
@@ -505,7 +552,7 @@ Dans les trois derniers régimes, l'écoulement dans la tuyère ne dépend plus 
 
 ### L'onde de choc droite
 
-Un écoulement supersonique ne peut pas être «&nbsp;prévenu&nbsp;» progressivement qu'il doit finir à une pression plus élevée&nbsp;: les ondes de pression qui remontent de l'aval s'y accumulent en un front de quelques libres parcours moyens d'épaisseur, à travers lequel vitesse, pression et température sautent. Ce front est une onde de choc. On ne peut plus y négliger le frottement ni la conduction thermique, et le saut ne relève donc pas de la loi de Laplace. Mais la masse, la quantité de mouvement et l'énergie se conservent toujours d'un côté à l'autre, et cela suffit à trouver le saut.
+Un écoulement supersonique ne peut pas être «&nbsp;prévenu&nbsp;» progressivement qu'il doit finir à une pression plus élevée&nbsp;: les ondes de pression qui remontent de l'aval s'y accumulent en un front de quelques libres parcours moyens d'épaisseur, à travers lequel vitesse, pression et température sautent. Ce front est une onde de choc. Des billes rapides, volant presque en parallèle, y percutent une foule plus lente, et quelques chocs suffisent à transformer leur mouvement ordonné en agitation. On ne peut plus y négliger le frottement ni la conduction thermique, et le saut ne relève donc pas de la loi de Laplace. Mais la masse, la quantité de mouvement et l'énergie se conservent toujours d'un côté à l'autre, et cela suffit à trouver le saut.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Relation de Prandtl</div>
@@ -546,7 +593,7 @@ Dans le cas général, le gaz sort de la tuyère de section de sortie $A\_s$ à 
 
 Le premier terme est celui du début de la page. Le second vient de ce que, sur la section de sortie, le gaz qui s'échappe appuie avec la pression $P\_s$, alors que l'atmosphère appuie avec $P\_\mathrm{ext}$ sur tout le reste de la fusée.
 
-Faut-il alors laisser le gaz sortir à haute pression pour profiter du second terme, ou le détendre davantage pour gagner en vitesse&nbsp;? Allongeons légèrement le divergent, de sorte que la section de sortie augmente de $\mathrm dA\_s$. L'anneau de paroi ajouté est poussé vers l'avant par le gaz, à la pression $P\_s$, et vers l'arrière par l'atmosphère, à la pression $P\_\mathrm{ext}$.
+Faut-il alors laisser le gaz sortir à haute pression pour profiter du second terme, ou le détendre davantage pour gagner en vitesse&nbsp;? Allongeons légèrement le divergent, de sorte que la section de sortie augmente de $\mathrm dA\_s$. L'anneau de paroi ajouté reçoit à l'intérieur les chocs du gaz, qui le poussent vers l'avant (pression $P\_s$), et à l'extérieur ceux de l'air ambiant, qui le poussent vers l'arrière (pression $P\_\mathrm{ext}$).
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Tuyère adaptée</div>
@@ -597,3 +644,4 @@ En 1839, Barré de Saint-Venant et Wantzel mesurent l'écoulement de l'air à tr
 
 <script src="/js/dynsys.js"></script>
 <script src="/js/tuyere.js"></script>
+<script src="/js/billes.js"></script>
