@@ -9,7 +9,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../tqc0/">‹ Partie 0</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc2/">Partie 2 ›</a>
+<a class="tqc-suiv" href="../espace-temps/">Intermède ›</a>
 </nav>
 
 # Des ressorts aux particules
@@ -525,12 +525,12 @@ Relisons ce résultat, car il est extraordinaire. Nulle part nous n'avons mis de
 
 </div>
 
-**Et maintenant&nbsp;?** Notre cristal a un réseau, des atomes, un pas $a$. Le vide n'en a pas. Pour y faire vibrer quelque chose, il faut apprendre à décrire des champs continus qui respectent la relativité&nbsp;: c'est l'objet de la [partie&nbsp;2](../tqc2/), où une équation toute simple va produire un scandale, des énergies négatives.
+**Et maintenant&nbsp;?** Notre cristal a un réseau, des atomes, un pas $a$. Le vide n'en a pas. Pour y faire vibrer quelque chose, il faut apprendre à décrire des champs continus qui respectent la relativité. Si l'espace-temps vous est familier, allez droit à la [partie&nbsp;2](../tqc2/), où une équation toute simple va produire un scandale, des énergies négatives. Sinon, un [intermède](../espace-temps/) construit d'abord cette géométrie, avec une lampe et deux montres.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../tqc0/">‹ Partie 0</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc2/">Partie 2 ›</a>
+<a class="tqc-suiv" href="../espace-temps/">Intermède ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>

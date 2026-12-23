@@ -7,7 +7,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc1/">‹ Partie 1</a>
+<a class="tqc-prec" href="../espace-temps/">‹ Intermède</a>
 <a class="tqc-som" href="../">Sommaire</a>
 <a class="tqc-suiv" href="../tqc3/">Partie 3 ›</a>
 </nav>
@@ -108,7 +108,7 @@ En septembre 1925, le jeune Paul Dirac lit les épreuves de l'article de Heisenb
 
 ### En relativité restreinte
 
-Quelle est l'action d'une particule libre, si l'on prend la relativité au sérieux&nbsp;? L'action est un nombre attaché à une histoire. Tous les observateurs doivent s'accorder sur lui. Or, entre deux évènements, il existe une seule quantité sur laquelle tous s'accordent&nbsp;: la durée $\tau$ mesurée par une montre portée par la particule, son **temps propre**. L'action ne peut être que proportionnelle à cette durée.
+Quelle est l'action d'une particule libre, si l'on prend la relativité au sérieux&nbsp;? L'action est un nombre attaché à une histoire. Tous les observateurs doivent s'accorder sur lui. Or, entre deux évènements, il existe une seule quantité sur laquelle tous s'accordent&nbsp;: la durée $\tau$ mesurée par une montre portée par la particule, son **temps propre** (l'[intermède](../espace-temps/#le-signe-moins) l'a construit avec un écho radar). L'action ne peut être que proportionnelle à cette durée.
 
 Reste à trouver le coefficient. Une montre en mouvement retarde&nbsp;: ${\mathrm{d}}\tau = \sqrt{1-v^2/c^2}\\;{\mathrm{d}} t\approx\left(1-\frac{v^2}{2c^2}\right){\mathrm{d}} t$. Pour retrouver l'énergie cinétique $\frac12mv^2$ aux petites vitesses, il faut multiplier par $-mc^2$.
 
@@ -457,7 +457,7 @@ Un champ complexe $\psi$ (particules et antiparticules de masse $m$) et un champ
 **Et maintenant&nbsp;?** Nous avons remarqué au passage que certains lagrangiens ne changent pas quand on fait tourner les champs, ou quand on déplace l'origine du temps. La [partie&nbsp;3](../tqc3/) prend ces observations au sérieux et en tire le plus beau théorème de la physique&nbsp;: à chaque symétrie, une quantité qui se conserve.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc1/">‹ Partie 1</a>
+<a class="tqc-prec" href="../espace-temps/">‹ Intermède</a>
 <a class="tqc-som" href="../">Sommaire</a>
 <a class="tqc-suiv" href="../tqc3/">Partie 3 ›</a>
 </nav>

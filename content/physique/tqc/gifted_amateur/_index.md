@@ -68,6 +68,24 @@ csscommun = ["maths.css", "tqc.css"]
 
 <div class="math-card c-bleu">
 <div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">1½</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M5 43h38" style="fill:none;stroke:#E3E7EC;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M12 45V4" style="fill:none;stroke:#4B5563;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M12 43L36 5" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M12 34L23 25.6L12 12" style="fill:none;stroke:var(--acc2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="23" cy="25.6" r="3" style="fill:var(--acc)"/><circle cx="12" cy="34" r="2.4" style="fill:#4B5563"/><circle cx="12" cy="12" r="2.4" style="fill:#4B5563"/></svg></span>
+<h3><a href="./espace-temps/">Une géométrie avec un signe moins</a></h3>
+</div>
+<div class="carte-texte">Intermède, pour qui débute en relativité. Une lampe et deux montres suffisent à construire l'espace-temps.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./espace-temps/#un-radar-et-deux-montres" class="math-btn">Un écho radar</a>
+  <a href="./espace-temps/#changer-dobservateur-cest-écraser-la-carte" class="math-btn">Écraser la carte</a>
+  <a href="./espace-temps/#le-plus-long-chemin" class="math-btn">Le plus long chemin</a>
+  <a href="./espace-temps/#la-masse-est-une-longueur" class="math-btn">La masse</a>
+  <a href="./espace-temps/#les-indices-sans-peur" class="math-btn">Les indices</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-bleu">
+<div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">2</span>
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M8 6L24 24L8 42" style="fill:none"/><path d="M8 43L24 24L40 43z" style="fill:#E3E7EC"/><ellipse cx="24" cy="43" rx="16" ry="3.2" style="fill:#C9CFD7;stroke:#9AA3AE;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"/><path d="M8 5L24 24L40 5z" style="fill:var(--acc2);opacity:0.55"/><ellipse cx="24" cy="5" rx="16" ry="3.2" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M19 44C20 34 28 14 29 5" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24.2" cy="24" r="2.4" style="fill:#4B5563"/></svg></span>
 <h3><a href="./tqc2/">Des champs, la relativité et un scandale</a></h3>
@@ -542,7 +560,7 @@ csscommun = ["maths.css", "tqc.css"]
 <dt>$\eta_{\mu\nu}$</dt>
 <dd>Le temps compte positivement et l'espace négativement&nbsp;: $x\cdot y=\eta_{\mu\nu}x^\mu y^\nu=x^0y^0-\boldsymbol x\cdot\boldsymbol y$.</dd>
 <dt>$\mathbb R^{1,3}$</dt>
-<dd>L'espace-temps muni de ce produit, ou <b>espace de Minkowski</b>. Les chiffres rappellent la signature $(+,-,-,-)$.</dd>
+<dd>L'espace-temps muni de ce produit, ou <b>espace de Minkowski</b>. Les chiffres rappellent la signature $(+,-,-,-)$. D'où vient ce signe moins&nbsp;? D'un écho radar, dans l'<a href="./espace-temps/">intermède</a>.</dd>
 <dt>$\hbar=c=1$</dt>
 <dd>Sauf mention contraire, masse, énergie et inverse d'une longueur se mesurent dans la même unité.</dd>
 </dl>
