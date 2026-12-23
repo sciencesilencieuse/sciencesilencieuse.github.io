@@ -137,18 +137,12 @@ La probabilité d'ajouter un paquet à un oscillateur qui en contient déjà $n$
 
 Une lecture géométrique de ${\hat{a}}$ et ${\hat{a}^\dagger}$, où $n$ devient un nombre de tours, est proposée sur la page [Oscillateur harmonique](/physique/tqc/oh/).
 
-Et pour revoir ces idées sous une autre forme, une vidéo vieille comme tout, mais très claire&nbsp;:
-
-<div class="tqc-video"><iframe src="https://www.youtube-nocookie.com/embed/so6-2mVI3qE?si=VQEg-hkLMpsyNf9s" title="L'oscillateur harmonique quantique (vidéo)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-
 </div>
 
 <details class="encadre calcul">
 <summary class="encadre-titre">Une vieille vidéo qui raconte tout cela</summary>
 
-<div style="position:relative;width:640px;max-width:100%;aspect-ratio:4/3;margin:0 auto 0.8em">
-<iframe src="https://www.youtube-nocookie.com/embed/so6-2mVI3qE" title="L'oscillateur harmonique quantique" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-</div>
+{{< youtube-plus id="so6-2mVI3qE" ratio="4x3" width="600" shadow="false" rounded="true" >}}
 
 </details>
 

@@ -98,7 +98,7 @@ Près d'une charge négative, le positron fugitif est attiré, l'électron repou
 Pour en tirer un nombre, on additionne tous les colliers possibles&nbsp;: le photon nu, le photon avec une perle, avec deux perles…
 
 <div class="schema">
-<div class="tqc-fig" style="max-width:440px"><img src="/dysonphoton.png" alt="Somme géométrique des insertions dans une ligne de photon"></div>
+<div class="tqc-fig" style="max-width:340px"><img src="/dysonphoton.png" alt="Somme géométrique des insertions dans une ligne de photon"></div>
 <p class="schema-cap">Une série géométrique, comme à la partie&nbsp;11.</p>
 </div>
 
@@ -268,7 +268,7 @@ avec $\sigma^{\mu\nu}=\frac{\mathrm{i}}2(\gamma^\mu\gamma^\nu-\gamma^\nu\gamma^\
 </div>
 
 <div class="schema">
-<div class="tqc-fig" style="max-width:260px"><img src="/vertelphot.png" alt="Le vertex habillé avec ses impulsions"></div>
+<div class="tqc-fig" style="max-width:200px"><img src="/vertelphot.png" alt="Le vertex habillé avec ses impulsions"></div>
 </div>
 
 $F\_1$ dit comment la charge est répartie. $F\_1(0)=1$ par définition&nbsp;: c'est ainsi qu'on a choisi de mesurer la charge. $F\_2$ est un aimant **supplémentaire**, qui n'existe pas dans le lagrangien. Rien ne le fixe&nbsp;: c'est une prédiction.

@@ -53,7 +53,7 @@ C'est une transformée de Fourier. **Un projectile dévié de $\boldsymbol{q}$ n
 Reste à relier $\boldsymbol{q}$ à l'angle. Un seul dessin suffit.
 
 <div class="schema">
-<div class="tqc-fig" style="max-width:420px"><img src="/rutherfordangle.png" alt="Triangle isocèle formé par l&#x27;impulsion initiale, l&#x27;impulsion finale et leur différence"></div>
+<div class="tqc-fig" style="max-width:250px"><img src="/rutherfordangle.png" alt="Triangle isocèle formé par l&#x27;impulsion initiale, l&#x27;impulsion finale et leur différence"></div>
 <p class="schema-cap">Le triangle est isocèle, puisque $\boldsymbol{p}$ et $\boldsymbol{p}'$ ont la même longueur.</p>
 </div>
 
@@ -220,7 +220,7 @@ La ligne intérieure porte $p\_1+p\_2$ dans le premier, $p\_1-p\_4$ dans le seco
 <p>$$s = (p_1+p_2)^2\qquad t = (p_1-p_3)^2\qquad u = (p_1-p_4)^2$$</p>
 
 <div class="schema">
-<div class="tqc-fig" style="max-width:440px"><img src="/compton2.png" alt="Les trois canaux d&#x27;une collision à quatre particules : s, t et u"></div>
+<div class="tqc-fig" style="max-width:650px"><img src="/compton2.png" alt="Les trois canaux d&#x27;une collision à quatre particules : s, t et u"></div>
 <p class="schema-cap">Un canal porte le nom de l'impulsion que transporte la ligne intérieure.</p>
 </div>
 

@@ -150,7 +150,7 @@ Nous retrouvons l'électron de la partie&nbsp;13, qui clignote entre gauche et d
 ### Les règles pour les fermions
 
 <div class="schema">
-<div class="tqc-fig" style="max-width:420px"><img src="/reglesfeynmanfermions.png" alt="Règles de Feynman pour les fermions : ligne interne et quatre sortes de pattes externes"></div>
+<div class="tqc-fig" style="max-width:320px"><img src="/reglesfeynmanfermions.png" alt="Règles de Feynman pour les fermions : ligne interne et quatre sortes de pattes externes"></div>
 <p class="schema-cap">La flèche suit la charge&nbsp;: elle va vers le haut (le futur) pour une particule, vers le bas pour une antiparticule.</p>
 </div>
 
@@ -416,7 +416,7 @@ Trois façons de dire la même chose&nbsp;: on peut choisir la jauge librement, 
 Prenez-le aussi à l'envers. Supposons qu'une source émette un photon, et que la charge ne soit pas conservée.
 
 <div class="schema">
-<div class="tqc-fig" style="max-width:90px"><img src="/demihaltere.png" alt="Une source émet un boson vectoriel"></div>
+<div class="tqc-fig" style="max-width:70px"><img src="/demihaltere.png" alt="Une source émet un boson vectoriel"></div>
 </div>
 
 La probabilité contiendrait $|k\_\mu J^\mu|^2/m^2$, infinie quand la masse tend vers zéro. **Un messager sans masse ne peut s'accrocher qu'à quelque chose de conservé.** La lumière ne tolérerait pas que la charge disparaisse.

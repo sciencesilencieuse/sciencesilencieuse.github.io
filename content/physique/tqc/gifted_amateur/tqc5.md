@@ -324,7 +324,6 @@ Un objet relié au reste du monde distingue un tour de deux tours. Voyez aussi l
 
 </div>
 
-<div style="max-width:560px;margin:1em auto;aspect-ratio:16/9;"><iframe style="width:100%;height:100%;border:0;border-radius:8px;" src="https://www.youtube-nocookie.com/embed/JaIR-cWk_-o" title="Vidéo : rotations et double tour" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 
 Le spineur est l'objet mathématique qui se souvient de ce nombre de tours. Il tourne avec des matrices $2\times2$ du groupe $SU(2)$&nbsp;:
 

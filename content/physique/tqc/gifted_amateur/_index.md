@@ -10,10 +10,10 @@ csscommun = ["maths.css", "tqc.css"]
 # Théorie quantique des champs
 
 <div class="tqc-livre">
-<img src="/lancaster.jpg" alt="Couverture du livre Quantum Field Theory for the Gifted Amateur" width="170">
+<img src="/lancaster.jpg" alt="Couverture du livre Quantum Field Theory for the Gifted Amateur" width="140">
 <div>
 <p class="tqc-accroche">Le monde n'est pas fait de petites billes. Il est fait de champs, et les particules sont leur façon de vibrer.</p>
-<p>Dix-neuf étapes pour comprendre cette phrase, d'une balle que l'on lance à l'origine de la masse. Ce sont mes notes de lecture du livre de Thomas Lancaster et Stephen Blundell, <i>Quantum Field Theory for the Gifted Amateur</i>, qui tient fermement son lecteur par la main dans une forêt peu accueillante. Au bout, il y a une clairière, et une vue immense sur toute la physique.</p>
+<p>Dix-neuf étapes pour comprendre cette phrase, d'une balle que l'on lance à l'origine de la masse. Ces pages étaient originellement des notes de lecture du livre de Thomas Lancaster et Stephen Blundell, <i>Quantum Field Theory for the Gifted Amateur</i>.</p>
 </div>
 </div>
 
@@ -25,13 +25,6 @@ csscommun = ["maths.css", "tqc.css"]
 <div class="tqc-etape c-vert"><a class="tqc-jalon" href="#aux-deux-bouts-du-monde" tabindex="-1" aria-hidden="true">5</a><a class="tqc-etape-nom" href="#aux-deux-bouts-du-monde">Aux deux bouts du monde</a><small>parties&nbsp;17&nbsp;à&nbsp;18</small></div>
 </nav>
 
-<div class="encadre">
-<div class="encadre-titre">Mode d'emploi</div>
-
-- Il faut avoir déjà croisé une fonction d'onde et la relativité restreinte. Le reste se construit en chemin.
-- Le texte se lit d'une traite. Les calculs plus longs attendent dans des blocs repliés.
-- Les figures animées se manipulent. Devinez ce qui va se passer **avant** de toucher au réglage&nbsp;: c'est là que l'on apprend.
-</div>
 
 ## Des champs et des particules
 
