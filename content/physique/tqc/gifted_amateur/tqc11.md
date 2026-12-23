@@ -1,1633 +1,613 @@
 +++
-title = "TQC-11"
+title = "TQC-11 : renormalisation"
 date = 2026-07-28T14:00:00+01:00
-weight = 1
+weight = 12
 hidden = true
+csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-  #grosseformule 
-{
-    overflow-x: auto; 
-}
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-ul
-{
-margin-top:0em;
-margin-bottom:0.5em;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l'accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
+<nav class="tqc-nav" aria-label="Navigation entre les parties">
+<a class="tqc-prec" href="../tqc10/">‹ Partie 10</a>
+<a class="tqc-som" href="../">Sommaire</a>
+<a class="tqc-suiv" href="../tqc12/">Partie 12 ›</a>
+</nav>
 
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-</style>
+# L'art de changer d'échelle
 
+<p class="tqc-source">Partie 11 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
 
-# Théorie quantique des champs -- Partie 11
+Enfoncez une balle de ping-pong dans une piscine et lâchez-la. Elle ne contient que de l'air, sa masse est ridicule&nbsp;: 2,7&nbsp;grammes. La poussée d'Archimède devrait la projeter vers le haut à plus de onze fois l'accélération de la pesanteur. Elle n'en fait rien. Elle monte vite, mais raisonnablement, comme si elle était sept fois plus lourde.
 
-{{%notice type="note" round="true"%}}
-Notes de lecture du livre *Quantum field theory for the gifted amateur* de Thomas Lancaster et Stephen Blundell.
-{{%/notice%}}
+C'est qu'elle ne peut pas avancer sans déplacer l'eau devant elle. L'objet qui accélère n'est pas «&nbsp;la balle&nbsp;», c'est «&nbsp;la balle et l'eau qu'elle entraîne&nbsp;». Un poisson physicien, qui n'aurait jamais vu de balle hors de l'eau, mesurerait la masse de l'ensemble et l'appellerait **la** masse de la balle.
 
-<div style="overflow-x: auto;text-align:center;">
-<table>
-  <tr>
-    <th style="text-align:center;"><a href="../">Retour sommaire</a></th></td>
-    </tr>
-</table>
-</div>
-<br>
+Nous sommes ce poisson. Personne n'a jamais sorti un électron du vide quantique.
 
+De cette remarque découle toute la partie. Elle résout un problème qui a failli tuer la théorie quantique des champs (toutes les boucles donnent des résultats **infinis**), et elle débouche sur une idée plus vaste que la physique des particules&nbsp;: les «&nbsp;constantes&nbsp;» de la nature dépendent de la distance à laquelle on regarde.
 
-Heure des comptes. Depuis le début, un cadavre traîne dans le placard&nbsp;: presque toutes les intégrales de boucles que nous avons écrites <b>divergent</b>, et nous nous sommes soigneusement abstenus de les calculer jusqu'au bout. Cette partie affronte le problème, et la résolution est l'une des plus belles histoires de la physique du vingtième siècle&nbsp;: les infinis ne sont pas une maladie de la théorie, ils sont le symptôme d'une erreur de variables. Nous faisions de la théorie des perturbations autour des <i>mauvais</i> paramètres.
+Le chemin&nbsp;:
 
-<ul style="margin-top:1em;">
-<li><b><a href="./#quasiparticules-et-surface-de-fermi">Le vrai sujet</a></b>&nbsp;: avant même de parler d'infinis, les interactions changent ce qu'est une particule. Une particule en interaction s'habille d'un nuage de fluctuations et devient une <b>quasiparticule</b>, de masse et de charge modifiées. Ce phénomène s'appelle la renormalisation, et il existerait même si aucune intégrale ne divergeait.</li>
-<li><b><a href="./#le-problème-divergences-et-sa-solution-contretermes">Le problème et sa solution</a></b>&nbsp;: les boucles divergent, on coupe les intégrales à une impulsion $\Lambda$, et on ajoute des <b>contretermes</b> qui effacent toute dépendance en $\Lambda$. On découvre alors que ces contretermes ne sont rien d'autre que le changement de variables des paramètres nus vers les paramètres physiques.</li>
-<li><b><a href="./#la-renormalisation-en-action-self-énergie-et-vertex">La machinerie en action</a></b>&nbsp;: deux fonctions de Green concentrent tout l'habillage, la <b>self-énergie</b> $\tilde\Sigma$ (qui déplace la masse) et la <b>fonction de vertex</b> $\tilde\Gamma$ (qui écrante le couplage), reliées au propagateur exact par une resommation géométrique.</li>
-<li><b><a href="./#le-groupe-de-renormalisation">Le changement de regard</a></b>&nbsp;: Wilson propose de ne plus cacher $\Lambda$ mais de vivre avec, et de regarder comment les «&nbsp;constantes&nbsp;» de couplage <b>varient</b> quand on change l'échelle d'observation. C'est le <b>groupe de renormalisation</b>, avec trois applications spectaculaires&nbsp;: la liberté asymptotique, la localisation d'Anderson, et la transition de Kosterlitz–Thouless (où l'on retrouve nos vortex de la partie précédente).</li>
-</ul>
-
-La machine sera alors complète, mais nous ne l'aurons encore fait tourner sur aucun cas réel. C'est l'objet de la <b><a href="../tqc12">partie suivante</a></b>, entièrement consacrée à un seul exemple mené jusqu'aux nombres&nbsp;: la transition ferromagnétique, le point fixe de Wilson–Fisher, et le miracle de l'<b>universalité</b>.
-<br>
-
+1. les interactions **habillent** les particules&nbsp;;
+2. d'où viennent les infinis, et pourquoi ils ne sont pas graves&nbsp;;
+3. comment un habit se calcule&nbsp;: les diagrammes qu'on ne peut pas couper&nbsp;;
+4. regarder de plus loin&nbsp;: le **groupe de renormalisation**, et trois surprises.
 
 ## Quasiparticules et surface de Fermi
 
-### L'habillage, une idée d'abord classique
+### L'habillage, une idée classique
 
-Avant tout formalisme, une image. Poussons une balle de ping-pong immergée dans l'eau&nbsp;: pour l'accélérer, il faut aussi accélérer l'eau qu'elle déplace, et tout se passe comme si la balle avait une masse effective $m^* = m + \tfrac12\rho V$, où $\rho V$ est la masse d'eau déplacée (le résultat est exact en fluide parfait). La balle ne peut pas se déplacer sans traîner son environnement avec elle&nbsp;: l'objet qui se propage n'est plus «&nbsp;la balle&nbsp;», c'est «&nbsp;la balle plus sa déformation du fluide&nbsp;», et ses paramètres sont modifiés. Voilà exactement ce que les interactions font aux particules d'une théorie quantique des champs.
+La mécanique des fluides donne le résultat exact&nbsp;: une sphère qui accélère entraîne avec elle la moitié de la masse d'eau qu'elle déplace.
 
-Deux exemples de matière condensée dans le même esprit&nbsp;: une charge positive plongée dans un métal s'entoure d'un nuage électronique qui <b>écrante</b> sa charge apparente, et un électron dans un cristal acquiert une masse effective $m^*$ différente de sa masse dans le vide. La différence avec une théorie «&nbsp;fondamentale&nbsp;» comme l'électrodynamique quantique est seulement épistémique&nbsp;: en matière condensée, on peut sortir l'électron du cristal et comparer, tandis qu'on ne peut pas sortir l'électron du vide quantique. Le cadre conceptuel, lui, est identique.
+<p>$$m^* = m + \tfrac12\rho V$$</p>
 
-<div id="def">
+Une balle de ping-pong déplace 33&nbsp;g d'eau. Sa masse effective est donc de $2{,}7+16{,}7\approx19$&nbsp;g.
 
-Une <b>quasiparticule</b> (ou particule habillée, ou particule renormalisée, selon le contexte) est l'excitation d'un système en interaction. Elle ressemble à une particule libre mais possède une masse et des couplages modifiés.
+<div class="encadre anecdote">
+<div class="encadre-titre">Une bulle n'accélère pas à l'infini</div>
 
-<p style="text-align:center;">
-$\displaystyle
-(\text{quasiparticule}) = (\text{particule nue}) + (\text{interactions})
-$
-</p>
-
-
-Le processus d'habillage s'appelle la <b>renormalisation</b>.
+Poussez le raisonnement jusqu'à une bulle. Sa masse propre est à peu près nulle, et la poussée d'Archimède ne l'est pas. Le quotient des deux donne une accélération énorme. La vraie réponse est $\rho Vg/(\frac12\rho V)=2g$. Presque toute la masse d'une bulle est dans l'eau **autour** d'elle.
 
 </div>
 
-<br>
+Autre exemple&nbsp;: plongez une charge positive dans un métal. Les électrons accourent, l'entourent, et de loin sa charge paraît plus petite. Son habit la masque.
 
-### L'allumage adiabatique et le poids de quasiparticule
+<div class="bloc bloc-def">
+<div class="bloc-titre">quasiparticule</div>
 
-Reprenons la théorie libre&nbsp;: un vide $|0\rangle$, des opérateurs $\hat a^\dagger_{\mathbf p}$ qui créent des particules une par une, et un propagateur $\tilde G_0(p) = \mathrm i/(p^2 - m^2 + \mathrm i\epsilon)$ dont le pôle donne la masse. Branchons maintenant, très lentement, une interaction&nbsp;: $\hat H = \hat H_0 + \lambda(T)\\,\hat H'$, avec $\lambda$ qui monte de 0 à 1. Le fondamental devient $|\Omega\rangle$, les états propres deviennent $|{\mathbf p}_\lambda\rangle$, et le système est un chaudron bouillonnant de paires virtuelles. Une question angoissante se pose&nbsp;: dans ce chaos, <b>existe-t-il encore des excitations à une particule</b>&nbsp;? Toute notre théorie des champs repose sur la création et l'annihilation de particules individuelles&nbsp;; si la réponse est non, tout s'effondre.
+Une particule et le nuage de perturbations qu'elle entraîne. Elle se comporte comme une particule libre, mais avec une autre masse et une autre charge&nbsp;:
 
-Le nœud du problème est que nous n'avons pas les bons outils. Pour créer une excitation propre du système en interaction, il faudrait un opérateur $\hat q^\dagger_{\mathbf p}$ tel que $|{\mathbf p}\_\lambda\rangle = \hat q^\dagger_{\mathbf p}|\Omega\rangle$, mais nous ne le connaissons pas. Tout ce que nous possédons, ce sont les opérateurs <i>libres</i> $\hat a^\dagger_{\mathbf p}$. Et un opérateur libre appliqué au vide en interaction se comporte comme un éléphant dans un magasin de porcelaine&nbsp;: rien ne l'empêche de créer plusieurs excitations à la fois. Le résultat est une superposition&nbsp;:
+<p>$$\text{quasiparticule} = \text{particule nue} + \text{interactions}$$</p>
 
-<p style="text-align:center;">
-$\displaystyle
-\hat a^\dagger_{\mathbf p}|\Omega\rangle
-= |{\mathbf p}_\lambda\rangle\,\langle{\mathbf p}_\lambda|\hat a^\dagger_{\mathbf p}|\Omega\rangle
-+ \sum(\text{états multiparticules d'impulsion totale } \mathbf p)
-$
-</p>
-
-$\hat a^\dagger_{\mathbf p}|\Omega\rangle$ peut par exemple contenir un état avec deux particules et une antiparticule comme $\hat{q}\_{\boldsymbol{p}_1}^{\dagger} \hat{q}\_{\boldsymbol{p}_2}^{\dagger} \hat{q}\_{\boldsymbol{p}_1+\boldsymbol{p}_2-\boldsymbol{p}}|\Omega\rangle$[^1].
-
-[^1]: Dans un métal, ces multiparticules peuvent être décrites comme des émissions de paires électrons-trous.
-
-<div id="def">
-
-L'amplitude de la composante à une seule particule s'appelle le <b>poids de quasiparticule</b>&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-Z_{\mathbf p}^{1/2} = \langle{\mathbf p}_\lambda|\,\hat a^\dagger_{\mathbf p}\,|\Omega\rangle
-$
-</p>
-
-On dit qu'une quasiparticule existe si $Z_{\mathbf p} \neq 0$. 
-
-Deux complications s'ajoutent&nbsp;:
-
-<ul>
-<li>la masse de l'état $|{\mathbf p}_\lambda\rangle$ n'est plus la masse nue $m$ mais la <b>masse physique</b> $m_{\mathrm P}$ (celle que mesurent les expériences),</li> 
-<li>et l'état créé n'est en général qu'un paquet d'ondes étroit, une <b>résonance</b>, d'énergie complexe $E_{\mathbf p} + \mathrm i\Gamma_{\mathbf p}$&nbsp;: la quasiparticule est instable, de durée de vie $(2\Gamma_{\mathbf p})^{-1}$.</li>
-</ul>
-
- Pour mériter le nom de quasiparticule, il faut $E_{\mathbf p} > \Gamma_{\mathbf p}$&nbsp;: vivre plus longtemps qu'on n'oscille.
+Passer des paramètres nus aux paramètres habillés s'appelle la **renormalisation**.
 
 </div>
 
-Le tableau de correspondance&nbsp;:
+Remarquez qu'il n'a pas été question d'infini. On doit renormaliser dès qu'il y a des interactions, même si toutes les intégrales convergent.
 
-| | État | Amplitude de création | Masse |
-|---|---|---|---|
-| Théorie libre | $\|{\mathbf p}\rangle = \hat a^\dagger_{\mathbf p}\|0\rangle$ | $\langle{\mathbf p}\|\hat\phi(x)\|0\rangle = e^{\mathrm i p\cdot x}$ | $m$ |
-| Théorie en interaction | $\|{\mathbf p}\_\lambda\rangle = \hat q^\dagger_{\mathbf p}\|\Omega\rangle$ | $\langle{\mathbf p}\_\lambda\|\hat\phi(x)\|\Omega\rangle = Z_{\mathbf p}^{1/2}\\, e^{\mathrm i p\cdot x}\\, e^{-\Gamma_{\mathbf p} t}$ | $m_{\mathrm P}$ |
+### Combien reste-t-il de la particule nue&nbsp;?
 
-<br>
+Notre théorie est faite d'opérateurs ${\hat{a}^\dagger}\_{\boldsymbol{p}}$ qui créent des particules **nues**. Appliquons-en un au vide habité $\vert \Omega\rangle$. Il ne sait rien des nuages. Il jette une particule toute nue dans le bain, et le bain réagit&nbsp;: parfois elle s'habille proprement, parfois cela éclabousse et l'on obtient trois particules.
 
-### Le propagateur habillé
+<p>$${\hat{a}^\dagger}_{\boldsymbol{p}}\vert \Omega\rangle = \sqrt{Z}\,\vert \boldsymbol{p}\rangle_{\text{habillée}} + \text{éclaboussures}$$</p>
 
-<div id="theo">
+<div class="bloc bloc-def">
+<div class="bloc-titre">poids de quasiparticule</div>
 
-Sans aucune théorie des perturbations, le propagateur en interaction prend la forme générale
-
-<p style="text-align:center;">
-$\displaystyle
-\tilde G(p) = \frac{\mathrm i\, Z_{\mathbf p}}{p^2 - m_{\mathrm P}^2 + \mathrm i\Gamma_{\mathbf p}}
-+ \begin{pmatrix}\text{parties}\\ \text{multiparticules}\end{pmatrix}
-$
-</p>
-
-Tout s'y lit&nbsp;: la <b>position du pôle</b> donne la masse physique $m_{\mathrm P}$, le <b>résidu</b> au pôle donne $\mathrm i Z_{\mathbf p}$, et la largeur $\Gamma_{\mathbf p}$ donne l'inverse de la durée de vie, en lieu et place de l'infinitésimal $\epsilon$ habituel.
+$Z$ est la probabilité d'obtenir une seule particule habillée. Sans interaction, $Z=1$. Si $Z=0$, la notion de particule n'a plus de sens.
 
 </div>
 
-<br>
+Cela se voit sur le propagateur. Il répond à la question «&nbsp;quelle est l'amplitude pour qu'une particule créée ici soit retrouvée là-bas&nbsp;?&nbsp;». Pour cela, il faut réussir la création (amplitude $\sqrt Z$) **et** la destruction (encore $\sqrt Z$). Entre les deux, l'objet voyage avec sa vraie masse.
 
-<div id="preuve">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">propagateur habillé</div>
 
-<details>
-<summary>Pourquoi cette forme est exacte, et non perturbative&nbsp;?</summary>
+<p>$$\tilde G(p) = \frac{{\mathrm{i}} Z}{p^2-m_P^2+{\mathrm{i}}\Gamma} + \text{éclaboussures}$$</p>
 
-L'argument tient en deux ingrédients, et aucun des deux ne suppose que le couplage soit petit.
+</div>
 
-<b>Premier ingrédient, la complétude.</b> Les états propres exacts du système en interaction forment une base&nbsp;: le fondamental $|\Omega\rangle$, les états à une quasiparticule $|\mathbf p_\lambda\rangle$, et tous les états multiparticules. On insère donc cette décomposition de l'identité entre les deux champs de $G = \langle\Omega|T\hat\phi(x)\hat\phi^\dagger(y)|\Omega\rangle$. Chaque état intermédiaire apporte un terme, pondéré par le module carré de l'élément de matrice qui le relie au vide par un champ.
+Tout se lit d'un coup d'œil. **La position du pôle est la masse physique, son poids est $Z$, sa largeur $\Gamma$ dit à quelle vitesse la particule meurt.** Ce résultat ne suppose pas que l'interaction soit faible.
 
-<b>Second ingrédient, l'invariance de Lorentz.</b> Chaque famille d'états intermédiaires possède une masse invariante bien définie, et se propage exactement comme une particule libre de cette masse. La somme est donc une <b>superposition de propagateurs libres</b>, ce qui est précisément la représentation en fonction spectrale évoquée ci-dessous.
+<div class="schema">
+<div class="tqc-fig" style="max-width:420px"><img src="/fonctionspectrale.png" alt="Distribution des masses : un pic fin et un continuum pour une particule stable, un pic élargi pour une quasiparticule"></div>
+<p class="schema-cap">Ce que l'on trouve quand on agite le vide, classé par masse. Une particule stable donne un pic infiniment fin. Les éclaboussures commencent à $4m_P^2$, puisqu'il faut de quoi fabriquer au moins deux particules. Si la particule peut mourir, le pic s'élargit.</p>
+</div>
 
-L'état à une quasiparticule, isolé en masse, donne un pôle unique dont le poids est par définition $Z_{\mathbf p}$&nbsp;: c'est le même $Z$ que celui du paragraphe précédent, ce qui n'est pas une coïncidence mais la même quantité vue deux fois. Les états multiparticules, eux, forment un continuum de masses invariantes et ne peuvent produire aucun pôle isolé&nbsp;: ils donnent une contribution régulière.
+<details class="encadre calcul">
+<summary class="encadre-titre">Pourquoi cette forme est exacte</summary>
 
-Le prix de cette généralité est qu'on ne sait rien de $Z_{\mathbf p}$, $m_{\mathrm P}$ ni $\Gamma_{\mathbf p}$&nbsp;: la forme est garantie, les valeurs restent à calculer. Ce sera l'affaire du chapitre "[la renormalisation en action](./#la-renormalisation-en-action-self-énergie-et-vertex)".
+On insère entre les deux champs de $G=\langle \Omega\vert  T\hat{\phi}(x)\hat{\phi}^\dagger(y)\vert \Omega\rangle$ la somme de tous les états possibles du système réel. Chacun a une masse invariante $M$ bien définie, et l'invariance de Lorentz l'oblige à se propager comme une particule libre de cette masse. Le propagateur est donc une superposition de propagateurs libres&nbsp;:
+
+<p>$$G(x,y) = \int_0^\infty\frac{{\mathrm{d}} M^2}{2\pi}\,\rho(M^2)\,\Delta(x,y;M^2)$$</p>
+
+$\rho(M^2)$ s'appelle la **fonction spectrale**. L'état à une particule a une masse précise, et donne un pic. Les états à plusieurs particules ont des masses quelconques au-dessus du seuil, et donnent un fond continu, sans pôle.
+
+Pour mériter le nom de particule, il faut vivre plus longtemps qu'on ne vibre&nbsp;: $E\gt \Gamma$. La durée de vie est $1/2\Gamma$, le facteur 2 venant du passage de l'amplitude à la probabilité.
 
 </details>
 
+### Un métal&nbsp;: dix puissance vingt-trois particules, et presque rien
+
+Dans un métal, chaque électron en repousse $10^{23}$ autres. C'est effrayant. Et pourtant on calcule les propriétés du cuivre comme si les électrons s'ignoraient. Pourquoi&nbsp;?
+
+Commençons sans interactions. Le principe de Pauli interdit de mettre deux électrons dans le même état&nbsp;: ils s'empilent, jusqu'à l'impulsion de Fermi $p\_F$. En dessous, tout est plein. Au-dessus, tout est vide. La surface de la **mer de Fermi** est parfaitement lisse.
+
+Allumons les interactions. Des électrons sont projetés au-dessus de la surface, des trous s'ouvrent en dessous. La marche va-t-elle fondre&nbsp;? Non&nbsp;:
+
+<div class="schema">
+<div class="tqc-fig" style="max-width:400px"><img src="/distributionimpulsion.png" alt="Nombre d&#x27;occupation en fonction de l&#x27;impulsion : une marche parfaite pour le gaz, une marche rabotée mais toujours verticale avec interactions"></div>
+<p class="schema-cap">La marche est rabotée, mais elle reste <b>verticale</b>.</p>
 </div>
 
-Une reformulation fait le pont avec l'expérience&nbsp;:<br>
-On écrit le propagateur comme une superposition de propagateurs libres de masses variables, pondérés par la <b>fonction spectrale</b> $\rho(M^2)$&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">le saut de la surface de Fermi</div>
 
-<p style="text-align:center;">
-$\displaystyle
-G(x,y) = \int_0^{\infty}\frac{\mathrm dM^2}{2\pi}\,\rho(M^2)\,\Delta(x,y,M^2)
-$
-</p>
-
-Pour une particule stable, $\rho$ contient un pic de Dirac de poids $Z$ en $M^2 = m_{\mathrm P}^2$, puis un continuum multiparticule qui démarre vers $4m_{\mathrm P}^2$ (le seuil de création de deux particules réelles). 
-
-Pour une quasiparticule de durée de vie finie, le pic de Dirac s'élargit en une bosse de largeur $2\Gamma_{\mathbf p}$. La condition $E_{\mathbf p} > \Gamma_{\mathbf p}$ se lit alors à l'œil&nbsp;: le pic doit être étroit devant sa distance à l'origine. Les parties multiparticules subissent en général des interférences destructives et s'éteignent bien avant $\Gamma_{\mathbf p}^{-1}$, laissant la quasiparticule seule au milieu des ruines.
-
-<!-- Figure à redessiner (L&B fig. 31.2) : deux panneaux montrant ρ(M²) en fonction de M². (a) un pic de Dirac (flèche verticale) en M² = m_P², puis un continuum multiparticule qui démarre vers 4m_P² ; (b) même chose mais le pic est élargi en une lorentzienne étroite de largeur 2Γ. Légende : particule stable contre quasiparticule de durée de vie finie -->
-<div style="position:relative;margin-left:auto;margin-right:auto;width:420px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/fonctionspectrale.png" style="box-shadow:none;background:none;">
-</div>
-
-<br>
-
-### Les quasiparticules d'un métal, et une prédiction mesurable
-
-En matière condensée, le renversement de point de vue est spectaculaire&nbsp;: un métal réel contient $N \approx 10^{23}$ électrons en interaction forte, et la renormalisation consiste à le décrire comme un <i>vide</i> (le fondamental, sans excitation) peuplé d'un <i>petit nombre</i> d'excitations élémentaires faiblement couplées. 
-
-Deux familles d'excitations élémentaires existent&nbsp;: 
-
-<ul style="margin-top:-0.5em; margin-bottom:1em;">
-<li>les <b>excitations collectives</b> (phonons, plasmons), qui mobilisent tous les constituants et disparaissent si l'on coupe les interactions,</li>
-<li>et les <b>quasiparticules</b>, qui sont des excitations à une particule habillées.</li>
-</ul>
-
-<div id="preuve">
-
-Le gaz de Fermi sans interaction à $T = 0$&nbsp;: 
-
-$N$ électrons (que l'on prend sans spin pour simplifier) empilés dans les états $|\mathbf p\rangle$ jusqu'au niveau de Fermi $p_{\mathrm F}$. Près de la surface de Fermi, la dispersion se linéarise&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-E^{(0)}_{\mathbf p} = v_{\mathrm F}\,(|\mathbf p| - p_{\mathrm F})\;$
-avec 
-$\; \displaystyle v_{\mathrm F} = \frac{p_{\mathrm F}}{m_e}$
-</p>
-
-On allume les interactions&nbsp;: la forme de la dispersion survit mais la pente change, $v_{\mathrm F} = p_{\mathrm F}/m^\*$, où $m^*$ est la <b>masse effective</b>. 
+La hauteur de la marche est exactement le poids de quasiparticule $Z$.
 
 </div>
 
-<br>
+L'idée est simple. Juste sous $p\_F$, la quasiparticule est présente, et elle ressemble à un électron nu avec la probabilité $Z$. Juste au-dessus, elle est absente. Tout le reste, les éclaboussures, varie en douceur. En passant $p\_F$, on perd donc $Z$ d'un coup. Et cela se mesure&nbsp;: en faisant rebondir des rayons X sur les électrons, on trouve la marche, et sa hauteur.
 
-#### Le propagateur d'un métal, construit pas à pas
+<details class="encadre calcul">
+<summary class="encadre-titre">Le propagateur d'un métal</summary>
 
-Nous allons extraire de ce propagateur une prédiction mesurable, mais l'objet lui-même n'est plus celui des chapitres précédents. Trois écarts sont à poser noir sur blanc avant tout calcul.
+Dans un métal, le «&nbsp;vide&nbsp;» $\vert \Omega\rangle$ est une mer pleine. On peut donc y faire deux choses&nbsp;: ajouter un électron au-dessus de $p\_F$, ou creuser un **trou** en dessous. Avec $E$ compté depuis la surface,
 
-<b>Premier écart&nbsp;: le fondamental n'est plus vide.</b> Dans le vide relativiste, $\hat a_{\mathbf p}|0\rangle = 0$ pour <i>toute</i> impulsion&nbsp;: il n'y a rien à détruire. Dans un métal à $T = 0$, le fondamental $|\Omega\rangle$ est la mer de Fermi remplie jusqu'à $p_{\mathrm F}$, et le comportement dépend maintenant de l'impulsion considérée&nbsp;:
+<p>$$\tilde G_0(\boldsymbol{p},\omega) = \frac{{\mathrm{i}}\,\theta(|\boldsymbol{p}|-p_F)}{\omega-E_{\boldsymbol{p}}+{\mathrm{i}}\epsilon} + \frac{{\mathrm{i}}\,\theta(p_F-|\boldsymbol{p}|)}{\omega-E_{\boldsymbol{p}}-{\mathrm{i}}\epsilon}$$</p>
 
-<ul style="margin-top:0.5em;">
-<li>si $|\mathbf p| > p_{\mathrm F}$, l'état est libre&nbsp;: $\hat a_{\mathbf p}|\Omega\rangle = 0$, et seul $\hat a^\dagger_{\mathbf p}$ fait quelque chose (il ajoute un électron au-dessus de la mer)&nbsp;;</li>
-<li>si $|\mathbf p| < p_{\mathrm F}$, l'état est occupé&nbsp;: c'est $\hat a^\dagger_{\mathbf p}|\Omega\rangle = 0$ qui s'annule, par le principe de Pauli, et seul $\hat a_{\mathbf p}$ fait quelque chose (il creuse un <b>trou</b> dans la mer).</li>
-</ul>
+Les signes opposés de ${\mathrm{i}}\epsilon$ disent que les deux histoires se lisent dans des sens opposés du temps&nbsp;: l'électron est ajouté puis retiré, le trou est retiré puis rebouché.
 
-<b>Deuxième écart&nbsp;: ce sont des fermions.</b> Le produit ordonné dans le temps change de signe quand on échange deux opérateurs fermioniques. Ce signe, purement mécanique, sera l'origine du signe moins qui nous attend plus bas.
+Le nombre d'électrons $n\_{\boldsymbol{p}}=\langle{\hat{a}^\dagger}\_{\boldsymbol{p}}{\hat{a}}\_{\boldsymbol{p}}\rangle$ est la limite de $-G(\boldsymbol{p},t)$ quand $t\to0$ par valeurs **négatives**&nbsp;: c'est ce qui place ${\hat{a}^\dagger}$ à gauche de ${\hat{a}}$. (Par valeurs positives, on compterait les places libres, $1-n\_{\boldsymbol{p}}$. Le signe moins vient de l'échange de deux fermions.) Avec le propagateur habillé, on obtient
 
-<b>Troisième écart&nbsp;: on travaille en temps, à impulsion fixée.</b> L'objet est $G(\mathbf p, t)$ et non $\tilde G(p)$&nbsp;: on suit une impulsion donnée au cours du temps, ce qui est le langage naturel de la matière condensée.
-
-<div id="def">
-
-Le <b>propagateur à une particule</b> du métal, dans la convention sans facteur $-\mathrm i$ devant la moyenne&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-G(\mathbf p, t) = \langle\Omega|\,T\,\hat a_{\mathbf p}(t)\,\hat a^\dagger_{\mathbf p}(0)\,|\Omega\rangle
-= \begin{cases}
-\;\;\;\langle \hat a_{\mathbf p}(t)\,\hat a^\dagger_{\mathbf p}(0)\rangle & \text{si } t>0\\[2mm]
--\langle \hat a^\dagger_{\mathbf p}(0)\,\hat a_{\mathbf p}(t)\rangle & \text{si } t<0
-\end{cases}
-$
-</p>
-
-</div>
-
-Les deux lignes ne sont pas deux écritures d'une même chose&nbsp;: ce sont <b>deux histoires physiques différentes</b>, et c'est là que tout se joue.
-
-<ul style="margin-top:0.5em;">
-<li>Pour $t>0$, on lit de droite à gauche&nbsp;: on ajoute un électron à l'instant 0, on le retire à l'instant $t$. Cela n'a de sens que si la place était libre, donc si $|\mathbf p| > p_{\mathrm F}$. C'est la <b>propagation d'un électron</b>.</li>
-<li>Pour $t<0$, l'opérateur le plus ancien est celui de gauche dans la moyenne, $\hat a_{\mathbf p}(t)$&nbsp;: on retire un électron à l'instant $t$, on le remet à l'instant 0. Cela n'a de sens que si la place était occupée, donc si $|\mathbf p| < p_{\mathrm F}$. C'est la <b>propagation d'un trou</b>.</li>
-</ul>
-
-Voilà l'origine des «&nbsp;deux termes&nbsp;» du propagateur d'un métal&nbsp;: chacun n'existe que d'un côté de la surface de Fermi, et les deux histoires se déroulent dans des sens du temps opposés. Cette opposition se traduit, après transformation de Fourier, par des prescriptions de contour opposées.
-
-<div id="preuve">
-
-<details>
-<summary>Transformation de Fourier des deux morceaux&nbsp;:</summary>
-
-En représentation de Heisenberg avec les énergies comptées depuis le potentiel chimique, $\hat a_{\mathbf p}(t) = \mathrm  e^{-\mathrm iE^{(0)}\_{\mathbf p}t}\\,\hat a_{\mathbf p}$.
-
-Au-dessus de la surface, l'état est vide, donc $\langle \hat a_{\mathbf p}\hat a^\dagger_{\mathbf p}\rangle = 1$ et $G(\mathbf p,t) = \mathrm e^{- \mathrm iE^{(0)}_{\mathbf p}t}\\,\theta(t)$. La transformée de Fourier d'une exponentielle tronquée par un échelon ne converge qu'en donnant à $\omega$ une petite partie imaginaire, ici positive&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\int_0^{\infty}\!\mathrm dt\ \mathrm e^{\mathrm i\omega t}\,\mathrm e^{-\mathrm iE^{(0)}_{\mathbf p}t}
-= \frac{\mathrm i}{\omega - E^{(0)}_{\mathbf p} + \mathrm i\epsilon}
-$
-</p>
-
-En dessous de la surface, l'état est plein, donc $\langle \hat a^\dagger_{\mathbf p}\hat a_{\mathbf p}\rangle = 1$ et $G(\mathbf p,t) = -\mathrm e^{-\mathrm iE^{(0)}_{\mathbf p}t}\\,\theta(-t)$&nbsp;; l'intégrale porte cette fois sur les temps négatifs et exige une partie imaginaire de signe opposé&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
--\int_{-\infty}^{0}\!\mathrm dt\ \mathrm e^{\mathrm i\omega t}\,\mathrm e^{-\mathrm iE^{(0)}_{\mathbf p}t}
-= \frac{\mathrm i}{\omega - E^{(0)}_{\mathbf p} - \mathrm i\epsilon}
-$
-</p>
-
-Le $\pm\mathrm i\epsilon$ n'est donc pas un ornement&nbsp;: c'est la trace du sens du temps dans lequel chaque histoire se déroule. Le pôle de l'électron est sous l'axe réel, celui du trou est au-dessus.
+<p>$$n_{\boldsymbol{p}} = Z\,\theta(p_F-|\boldsymbol{p}|) + \text{fond continu}$$</p>
 
 </details>
-
-</div>
-
-<br>
-
-<div id="theo">
-
-<p style="text-align:center;">
-$\displaystyle
-\tilde G_0(\mathbf p, \omega) =
-\frac{\mathrm i\;\theta(|\mathbf p| - p_{\mathrm F})}{\omega - E^{(0)}_{\mathbf p} + \mathrm i\epsilon}
-+ \frac{\mathrm i\;\theta(p_{\mathrm F} - |\mathbf p|)}{\omega - E^{(0)}_{\mathbf p} - \mathrm i\epsilon}
-$
-</p>
-
-La version <b>habillée</b> s'obtient par la substitution désormais familière&nbsp;: un facteur $Z_{\mathbf p}$ au numérateur, l'énergie renormalisée $E_{\mathbf p}$ au dénominateur, et $\Gamma_{\mathbf p}$ à la place de $\epsilon$&nbsp;; s'ajoute la partie multiparticule, qui est un continuum sans pôle isolé.
-
-</div>
-
-<br>
-
-#### Lire l'occupation sur le propagateur
-
-La quantité que nous voulons prédire est la <b>distribution d'impulsion</b> du fondamental, $n_{\mathbf p} = \langle\hat a^\dagger_{\mathbf p}\hat a_{\mathbf p}\rangle$&nbsp;: le nombre moyen d'électrons d'impulsion $\mathbf p$.
-
-Or regardons la deuxième ligne de la définition du propagateur, celle qui vaut pour $t<0$&nbsp;: elle contient déjà $\langle\hat a^\dagger_{\mathbf p}(0)\\,\hat a_{\mathbf p}(t)\rangle$, c'est-à-dire presque exactement $n_{\mathbf p}$. Il ne manque qu'à ramener les deux opérateurs au même instant, ce qui s'obtient en faisant tendre $t$ vers zéro <i>par valeurs négatives</i>&nbsp;:
-
-<div id="theo">
-
-<p style="text-align:center;">
-$\displaystyle
-n_{\mathbf p} = -\lim_{t\to0^-} G(\mathbf p, t)
-$
-</p>
-
-</div>
-
-Trois remarques&nbsp;:
-
-<ul style="margin-top:0.5em;">
-<li>Le signe moins&nbsp;: c'est le signe fermionique du produit ordonné, celui que nous avons pris soin d'écrire dans la définition. Pour des bosons, il n'y serait pas.</li>
-<li>La limite par la gauche&nbsp;: à $t = 0$ exactement, l'ordre des deux opérateurs est ambigu, et les deux ordres ne donnent pas la même chose puisque $\hat a\hat a^\dagger + \hat a^\dagger\hat a = 1$. Approcher par les temps négatifs est le seul moyen de sélectionner l'ordre $\hat a^\dagger\hat a$, celui qui compte les <i>électrons présents</i>. En approchant par $t\to0^+$, on obtiendrait $1 - n_{\mathbf p}$, c'est-à-dire le nombre de <i>places libres</i>. La limite est un choix d'ordre déguisé en question de continuité.</li>
-<li>Le facteur global dépend de la convention. Si le propagateur est défini  avec un $-\mathrm i$ devant la moyenne, cela donne $n_{\mathbf p} = -\mathrm i\lim_{t\to0^-}G$.</li>
-</ul>
-
-<br>
-
-#### Le calcul du saut
-
-Il ne reste qu'à mettre le propagateur habillé dans cette formule. Repassons en fréquence&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-n_{\mathbf p} = -\lim_{t\to0^-}\int\frac{\mathrm d\omega}{2\pi}\,\mathrm e^{-\mathrm i\omega t}\,\tilde G(\mathbf p,\omega)
-$
-</p>
-
-Pour $t < 0$, le facteur $\mathrm e^{-\mathrm i\omega t} = \mathrm e^{\mathrm i\omega|t|}$ décroît quand $\omega$ a une partie imaginaire <i>positive</i>&nbsp;: on referme donc le contour d'intégration par le haut, et le théorème des résidus ne ramasse que les pôles du demi-plan supérieur.
-
-Et quels sont-ils&nbsp;? Ceux qui portent $-\mathrm i\epsilon$, c'est-à-dire, d'après ce que nous venons d'établir, exactement les pôles de <b>trous</b>, ceux qui n'existent que pour $|\mathbf p| < p_{\mathrm F}$. Le calcul se referme donc tout seul&nbsp;:
-
-<div id="preuve">
-
-<details>
-<summary>Le résidu&nbsp;:</summary>
-
-Pour $|\mathbf p| < p_{\mathrm F}$, le terme de quasiparticule du propagateur habillé est $\mathrm iZ_{\mathbf p}/(\omega - E_{\mathbf p} - \mathrm i\Gamma_{\mathbf p})$, de pôle $\omega = E_{\mathbf p} + \mathrm i\Gamma_{\mathbf p}$, situé dans le demi-plan supérieur. En fermant par le haut (donc dans le sens direct)&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\int\frac{\mathrm d\omega}{2\pi}\,\mathrm e^{-\mathrm i\omega t}\,\frac{\mathrm iZ_{\mathbf p}}{\omega - E_{\mathbf p}-\mathrm i\Gamma_{\mathbf p}}
-= \frac{1}{2\pi}\,(2\pi\mathrm i)\,(\mathrm iZ_{\mathbf p})\,\mathrm e^{-\mathrm i(E_{\mathbf p}+\mathrm i\Gamma_{\mathbf p}) t}
-\;\xrightarrow[t\to0^-]{}\; -Z_{\mathbf p}
-$
-</p>
-
-Le moins de la formule de lecture remet le résultat à l'endroit, et il reste $Z_{\mathbf p}$. Pour $|\mathbf p| > p_{\mathrm F}$, le pôle est dans l'autre demi-plan, le contour ne l'attrape pas, et la contribution de quasiparticule est nulle.
-
-</details>
-
-</div>
-
-<p style="text-align:center;">
-$\displaystyle
-n_{\mathbf p} = Z_{\mathbf p}\,\theta(p_{\mathrm F} - |\mathbf p|) + \big(\text{fond multiparticule, régulier}\big)
-$
-</p>
-
-Dernière étape, la lecture. Le fond multiparticule est une fonction <b>continue</b> de $|\mathbf p|$&nbsp;: c'est un continuum, sans pôle isolé, donc sans saut. Toute la discontinuité de $n_{\mathbf p}$ est portée par le premier terme, et l'échelon $\theta$ en fixe la position, la surface de Fermi, tandis que $Z_{\mathbf p}$ en fixe la hauteur.
-
-<br>
-
-<div id="theo">
-
-<b>Prédiction</b>&nbsp;: la distribution d'impulsion d'un métal en interaction conserve une <b>discontinuité à la surface de Fermi</b>, mais sa hauteur n'est plus 1&nbsp;: elle vaut $Z_{p_{\mathrm F}}$, le poids de quasiparticule. La marche du gaz de Fermi survit aux interactions, simplement rabotée.
-
-Cette prédiction se teste par diffusion Compton sur les métaux, et l'accord est bon. Le poids de quasiparticule n'est pas une fiction de théoricien&nbsp;: c'est un nombre qu'on mesure.
-
-</div>
-
-<!-- Figure à redessiner (L&B fig. 31.4) : deux panneaux montrant n_p en fonction de |p|. (a) gaz de Fermi : marche parfaite, n_p = 1 jusqu'à p_F puis 0 ; (b) système en interaction : la courbe est arrondie de part et d'autre mais conserve un saut vertical de hauteur Z_{p_F} exactement en p_F. Légende : la discontinuité survit, rabotée à la hauteur Z -->
-<div style="position:relative;margin-left:auto;margin-right:auto;width:420px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/distributionimpulsion.png" style="box-shadow:none;background:none;">
-</div>
-
-<br>
 
 ### Le liquide de Fermi de Landau
 
-Landau propose une autre façon, phénoménologique, de penser les métaux&nbsp;: décrire un métal <i>fortement</i> en interaction comme presque identique au gaz de Fermi libre. L'idée paraît saugrenue&nbsp;: comment des électrons interagissant fortement au sein du métal, comme dans un liquide, pourraient-ils être modélisés par un gaz&nbsp;? Mais c'est pourtant devenu le modèle standard du métal.<br>
-Attention&nbsp;: les quasiparticules de Landau ne sont pas celles de la théorie des champs vues plus haut. Nous verrons la différence dans un instant.
+Lev Landau a compris pourquoi les électrons d'un métal semblent s'ignorer. Il imagine que l'on tourne très lentement le bouton des interactions. Chaque niveau d'énergie se déforme. Mais **deux niveaux ne se croisent jamais**&nbsp;: ils se repoussent dès qu'ils sont couplés.
 
-L'idée maîtresse est la <b>continuité adiabatique</b>. On allume l'interaction très lentement, et on postule que chaque état propre à une particule du gaz évolue continûment vers un état propre à une particule du liquide. Chaque électron du gaz, y compris ceux enfouis au fond de la mer de Fermi, devient une quasiparticule de Landau&nbsp;: la correspondance est <b>un pour un</b>, et la distribution d'impulsion du fondamental est inchangée. Chaque électron finit habillé par son nuage d'interaction.
-
-<div id="preuve">
-
-Pourquoi la correspondance un pour un tient-elle&nbsp;? Parce que les niveaux d'énergie ne se croisent pas pendant l'allumage. L'argument est le théorème de non-croisement de la mécanique quantique ordinaire&nbsp;: si deux niveaux dégénérés d'énergie $E$ sont couplés par un élément de matrice $\delta$, le hamiltonien $2\times2$
-
-<p style="text-align:center;">
-$\displaystyle
-H = \begin{pmatrix} E & \delta\\ \delta & E\end{pmatrix}
-$
-</p>    
-
-a des valeurs propres $E \pm \delta$&nbsp;: les niveaux se <i>repoussent</i> dès qu'un élément de matrice existe entre eux, et ne se croisent jamais. 
-
-La seule exception se produit quand l'élément de matrice est nul par symétrie, et c'est précisément ce qui arrive à une transition de phase (le système trouve un fondamental de symétrie plus basse). 
-
-Donc, <b>en l'absence de transition de phase</b>, l'identité de chaque état est préservée tout au long de l'allumage.
-
+<div class="schema">
+<div class="tqc-fig" style="max-width:360px"><img src="/repulsionniveaux.png" alt="Niveaux d&#x27;énergie qui se déforment sans se croiser quand on allume l&#x27;interaction"></div>
+<p class="schema-cap">Chaque niveau garde son rang, donc son identité.</p>
 </div>
 
-<!-- Figure à redessiner (L&B fig. 31.7) : niveaux d'énergie en fonction du paramètre d'allumage λ (de 0 à 1). Cinq ou six courbes horizontales qui se déforment ; deux d'entre elles se rapprochent au milieu puis se repoussent visiblement sans se croiser. Annoter « sans interaction » à gauche, « en interaction » à droite. Légende : les niveaux se repoussent et ne se croisent jamais, chaque état garde son identité -->
-<div style="position:relative;margin-left:auto;margin-right:auto;width:320px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/repulsionniveaux.png" style="box-shadow:none;background:none;">
-</div>
+<details class="encadre calcul">
+<summary class="encadre-titre">La répulsion des niveaux</summary>
 
-Mesurons l'écart avec les quasiparticules de la théorie des champs.<br>
-En théorie des champs, le fondamental $|\Omega\rangle$ ne contient <i>aucune</i> quasiparticule, et l'existence d'une quasiparticule est suspendue à $Z_{\mathbf p} \neq 0$. Chez Landau, le fondamental contient autant de quasiparticules qu'il y avait d'électrons, elles portent la même charge que l'électron (ce qui garantit la conservation de la charge), et leur existence ne doit rien à $Z$.
+Deux niveaux de même énergie $E$, reliés par un petit couplage $\delta$&nbsp;:
 
-Où les deux images se rejoignent-elles&nbsp;?<br>
-Sur les états faiblement excités. Ajoutons un électron d'impulsion $|\mathbf p'| > p_{\mathrm F}$ et allumons&nbsp;: contrairement aux électrons de la mer, cet électron excité a de l'espace de phase pour diffuser, et il acquiert une durée de vie finie.
+<p>$$H = \begin{pmatrix}E&amp;\delta\\\delta&amp;E\end{pmatrix}\quad\text{a pour énergies}\quad E\pm\delta$$</p>
 
-Encore cet espace de phase est-il sévèrement restreint par le principe de Pauli&nbsp;: il faut deux états finals au-dessus de $p_{\mathrm F}$ et un partenaire pris juste sous $p_{\mathrm F}$, et la fenêtre d'énergie disponible se referme quadratiquement quand on s'approche de la surface. Le taux de désintégration en découle&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\Gamma_{\mathbf p} \propto (|\mathbf p| - p_{\mathrm F})^2
-$
-</p>
-<div id="preuve">
-
-<details>
-<summary>Détails</summary>
-
-Pour diffuser, l'électron de départ (particule 1, d'énergie $E_1>0$ en plaçant le niveau zéro à l'énergie de Fermi) doit cogner un électron du liquide (particule 2, d'énergie $E_2 < 0$) pour donner naissance à deux électrons déviés (particules 3 et 4). Le principe de Pauli interdit à un électron d'aller sur une place déjà occupée. Or, toute la mer de Fermi (sous le niveau zéro) est complètement pleine&nbsp;! Les particules 3 et 4 sont donc obligées de finir leur course au-dessus de la mer de Fermi&nbsp;: leurs énergies finales doivent être $E_3 > 0$ et $E_4 > 0$.
-
-Et par conservation de l'énergie, $E_1+E_2=E_3+E_4$.<br>
-Puisque $E_3$ et $E_4$ sont strictement positifs, leur somme est positive. Cela implique obligatoirement que $(E_1 + E_2) > 0$, et donc que $E_2 > -E_1$.<br>
-
-C'est une grosse contrainte&nbsp;!
-
-<ul style="margin-top:-0em; margin-bottom:-0em;">
-<li>Le partenaire de collision (particule 2) ne peut pas être pris n'importe où au fond du liquide&nbsp;: il doit être pris dans une minuscule tranche juste sous la surface de Fermi, d'une épaisseur maximale $E_1$. (C'est le premier facteur limitant, proportionnel à $E_1$).</li>
-<li>Une fois la particule 2 choisie, les particules 3 et 4 doivent se partager la petite énergie restante ($E_1 + E_2$). Le nombre de configurations finales possibles est lui aussi proportionnel à cette petite énergie $E_1$. (C'est le second facteur limitant, proportionnel à $E_1$).</li>
-</ul>
-
-En multipliant ces deux probabilités (choix du partenaire $\times$ choix de l'état final), on trouve que la probabilité totale de faire une collision (le taux de désintégration $\Gamma$) est proportionnelle à $(E_1)^2$.
-Puisque l'énergie $E_1$ est proportionnelle à la distance à la surface $(\vert \mathbf p\vert  - p_{\mathrm F})$, on obtient&nbsp;:
-<p style="text-align:center;">
-$\displaystyle
-\Gamma_{\mathbf p} \propto (\vert{}\mathbf p\vert{} - p_{\mathrm F})^2
-$
-</p>
+Au moment où ils allaient se toucher, ils s'écartent. La seule exception est $\delta=0$ exactement, ce qui demande une raison de symétrie. C'est ce qui arrive lors d'une transition de phase.
 
 </details>
 
-</div>
+Tant qu'aucune transition n'a lieu, il y a donc une correspondance un pour un entre les états du gaz sans interactions et ceux du vrai métal. À chaque électron, une quasiparticule, de même charge et d'autre masse.
 
-L'énergie, elle, vaut $E_{\mathbf p} \approx v_{\mathrm F}(|\mathbf p| - p_{\mathrm F})$, linéaire. Près de la surface de Fermi, le linéaire bat toujours le quadratique&nbsp;: $E_{\mathbf p} > \Gamma_{\mathbf p}$, et la quasiparticule est bien définie. Loin de la surface, elle ne l'est plus. <b>La notion de quasiparticule dans un métal n'a de sens qu'au voisinage de la surface de Fermi</b>, et c'est exactement là que vit la physique de basse température.
+Encore faut-il qu'elle vive assez longtemps. Un électron d'énergie $E$ au-dessus de la surface peut en heurter un autre. Mais les deux doivent finir dans des places **libres**, donc au-dessus de la surface. Le partenaire doit alors être pris dans une mince tranche d'épaisseur $E$ juste sous la surface&nbsp;: premier facteur $E$. Et l'énergie à se partager est elle aussi au plus $E$&nbsp;: second facteur $E$.
 
-Le dernier étage de la construction de Landau est un développement de l'énergie d'un état faiblement excité en puissances des écarts d'occupation $\delta n_{\mathbf p} = n_{\mathbf p} - n^{(0)}_{\mathbf p}$&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">durée de vie près de la surface</div>
 
-<p style="text-align:center;">
-$\displaystyle
-E = E_g + \sum_{\mathbf p}\,(E^{(0)}_{\mathbf p} - \mu)\,\delta n_{\mathbf p}
-+ \frac12\sum_{\mathbf p\mathbf p'} f_{\mathbf p\mathbf p'}\,\delta n_{\mathbf p}\,\delta n_{\mathbf p'} + \cdots
-$
-</p>
-
-On développe ainsi en une quantité que l'on <i>connaît</i> ($\delta n_{\mathbf p}$, le nombre d'excitations) plutôt qu'en des quantités inaccessibles. Le terme quadratique $f_{\mathbf p\mathbf p'}$ encode toutes les interactions entre quasiparticules&nbsp;; décomposé en polynômes de Legendre (après restauration du spin), il livre les <b>paramètres de Landau</b> $F^{\mathrm s}\_\ell, F^{\mathrm a}_\ell$, un petit jeu de nombres qui fixe les observables&nbsp;: par exemple $m^* = m\\,(1 + F^{\mathrm s}_1)$ pour la masse effective, et la susceptibilité de spin en $1/(1+F^{\mathrm a}_0)$. Une théorie complète du métal tient dans une poignée de constantes phénoménologiques, et les traitements diagrammatiques lourds confirment ses prédictions.
-
-<br>
-
-### Bilan
-
-<div id="grosseformule">
-
-<p style="text-align:center;">
-$\displaystyle
-|0\rangle,\ \hat a^\dagger_{\mathbf p},\ m
-\;\xrightarrow{\ \text{allumage adiabatique}\ }\;
-\hat a^\dagger_{\mathbf p}|\Omega\rangle = Z_{\mathbf p}^{1/2}|{\mathbf p}_\lambda\rangle + \text{multip.}
-\;\xrightarrow{\ \tilde G\ }\;
-\text{pôle } m_{\mathrm P},\ \text{résidu } \mathrm iZ,\ \text{largeur } \Gamma
-\;\xrightarrow{\ \text{métal}\ }\;
-\text{saut } Z_{p_{\mathrm F}}\ \text{à la surface de Fermi}
-\;\xrightarrow{\ \text{Landau}\ }\;
-\Gamma \propto (|\mathbf p|-p_{\mathrm F})^2,\ m^* = m(1+F^{\mathrm s}_1)
-$
-</p>
+<p>$$\Gamma\propto E^2$$</p>
 
 </div>
 
-### Pièges
+Un carré est bien plus petit que $E$ quand $E$ est petit. **Près de la surface, les électrons ne se heurtent presque plus, non parce que l'interaction est faible, mais parce qu'ils n'ont nulle part où aller.** C'est l'argument d'un métro bondé&nbsp;: personne ne peut se bousculer s'il n'y a pas de place où tomber.
 
-<ul>
-<li><b>Deux notions de quasiparticule cohabitent</b> dans ce chapitre et il ne faut pas les confondre&nbsp;: celle de la théorie des champs (le fondamental est vide, l'existence exige $Z_{\mathbf p} \neq 0$) et celle de Landau (le fondamental est plein, correspondance un pour un, aucun besoin de $Z$). Elles ne coïncident que pour les états faiblement excités près de $p_{\mathrm F}$.</li>
-<li>La durée de vie est $(2\Gamma_{\mathbf p})^{-1}$ et non $\Gamma_{\mathbf p}^{-1}$&nbsp;: le facteur 2 vient du module carré de la fonction d'onde ($e^{-\Gamma t}$ en amplitude, $e^{-2\Gamma t}$ en probabilité).</li>
-<li>Dans le propagateur habillé, $\Gamma_{\mathbf p}$ occupe la place de l'infinitésimal $\epsilon$&nbsp;: la prescription de contour devient une physique (durée de vie finie), ce n'est plus un artifice de calcul.</li>
-<li>Une quasiparticule n'a de sens que si $E_{\mathbf p} > \Gamma_{\mathbf p}$&nbsp;: dans un métal, cela restreint la notion au voisinage de la surface de Fermi, puisque $E$ est linéaire et $\Gamma$ quadratique en $(|\mathbf p| - p_{\mathrm F})$.</li>
-<li>Le renversement de vocabulaire de la matière condensée&nbsp;: le «&nbsp;vide&nbsp;» d'un métal contient $10^{23}$ particules. Vide signifie «&nbsp;sans excitation&nbsp;», pas «&nbsp;sans rien&nbsp;».</li>
-<li>$Z^{1/2}$ est une amplitude, $Z$ un poids (une probabilité)&nbsp;: le saut de $n_{\mathbf p}$ vaut $Z$, l'élément de matrice vaut $Z^{1/2}$.</li>
-<li>Dans $n_{\mathbf p} = -\lim_{t\to0^-}G(\mathbf p,t)$, <b>le sens de la limite est le contenu de la formule</b>, pas une précaution&nbsp;: par la gauche on compte les électrons présents, par la droite on compterait les places libres, $1 - n_{\mathbf p}$. Et le signe moins est le signe fermionique du produit ordonné, pas une convention.</li>
-<li>Le propagateur d'un métal a <b>deux termes</b> parce que le fondamental est plein&nbsp;: électrons au-dessus de $p_{\mathrm F}$, trous en dessous, avec des prescriptions $\pm\mathrm i\epsilon$ opposées puisque les deux histoires se déroulent dans des sens du temps opposés. Rien de tel dans le vide relativiste, où le même opérateur agit pour toutes les impulsions.</li>
-<li>Le facteur global des relations propagateur-observable dépend de la convention adoptée pour le $\mathrm i$&nbsp;: les textes qui posent $G = -\mathrm i\langle T\cdots\rangle$ écrivent $n_{\mathbf p} = -\mathrm i\lim_{t\to0^-}G$. Vérifier la convention avant de comparer deux formules.</li>
-<li><b>La renormalisation n'est pas une machine à effacer les infinis</b>. Elle est nécessaire pour toute théorie en interaction, avec ou sans divergences (le gaz d'électrons en a peu, l'électrodynamique quantique en a beaucoup, la physique de l'habillage est la même).</li>
-</ul>
+<div class="encadre anecdote">
+<div class="encadre-titre">Des électrons mille fois trop lourds</div>
 
-<br>
+En 1975, on mesure la masse des électrons de conduction d'un alliage de cérium et d'aluminium refroidi près du zéro absolu. On trouve plus de cent fois la masse habituelle, et dans d'autres composés, jusqu'à mille fois&nbsp;: presque la masse d'un proton. Ce sont bien des électrons, avec la bonne charge. Mais ils portent un très gros manteau.
+
+</div>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Pour aller plus loin&nbsp;: les paramètres de Landau</summary>
+
+Landau développe l'énergie en fonction des petits écarts d'occupation $\delta n\_{\boldsymbol{p}}$&nbsp;:
+
+<p>$$E = E_g+\sum_{\boldsymbol{p}}(E_{\boldsymbol{p}}-\mu)\,\delta n_{\boldsymbol{p}}+\frac12\sum_{\boldsymbol{p}\boldsymbol{p}'}f_{\boldsymbol{p}\boldsymbol{p}'}\,\delta n_{\boldsymbol{p}}\,\delta n_{\boldsymbol{p}'}+\dots$$</p>
+
+Toute la complexité du métal tient dans la fonction $f$, qui se résume elle-même à quelques nombres. L'un d'eux donne la masse effective, $m^\*=m(1+F\_1^s)$, un autre la réponse magnétique, en $1/(1+F\_0^a)$.
+
+Attention, ce ne sont pas tout à fait les quasiparticules du début&nbsp;: ici, le fondamental en est **rempli**. Les deux notions se rejoignent pour les quelques excitations proches de la surface.
+
+</details>
 
 ## Le problème (divergences) et sa solution (contretermes)
 
 ### Le problème
 
-Le diagnostic tient en trois intégrales, avec $a$ fini et positif&nbsp;:
+Il est temps d'ouvrir le tiroir. Reprenons la théorie $\phi^4$ et la rencontre de deux particules. Au deuxième ordre, il y a quatre diagrammes.
 
-<p style="text-align:center;">
-$\displaystyle
-\int_a^{\infty}\mathrm dx\, x^n \ \text{diverge pour } n \geq 0
-$
-</p>
-
-<p style="text-align:center;">
-$\displaystyle
-\int_a^{\infty}\frac{\mathrm dx}{x} = [\ln x]_a^{\infty} \ \text{diverge}
-$
-</p>
-
-<p style="text-align:center;">
-$\displaystyle
-\int_a^{\infty}\frac{\mathrm dx}{x^m} = \frac{a^{-m+1}}{m-1} \ \text{converge pour } m>1
-$
-</p>
-
-Le deuxième cas, où numérateur et dénominateur portent autant de puissances, s'appelle une divergence <b>logarithmique</b>. 
-
-Reprenons la théorie $\phi^4$&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\mathcal L = \frac12(\partial_\mu\phi)^2 - \frac{m^2}{2}\phi^2 - \frac{\lambda}{4!}\phi^4
-$
-</p>
-
-Et calculons enfin, jusqu'au bout, l'amplitude de diffusion à deux particules au deuxième ordre. Quatre diagrammes contribuent&nbsp;: le vertex nu, et trois boucles (une par canal $s$, $t$, $u$).
-
-<!-- Figure à redessiner (L&B fig. 32.1) : quatre diagrammes de Feynman à quatre pattes externes p1, p2 entrantes et p3, p4 sortantes. (a) le vertex ponctuel -iλ ; (b) la boucle du canal s : deux vertex reliés par deux propagateurs internes q et p1+p2-q ; (c) la boucle du canal t ; (d) la boucle du canal u. Légende : au deuxième ordre, chaque canal apporte une boucle logarithmiquement divergente -->
-<div style="position:relative;margin-left:auto;margin-right:auto;width:480px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/quatrepattes.png" style="box-shadow:none;background:none;">
+<div class="schema">
+<div class="tqc-fig" style="max-width:460px"><img src="/quatrepattes.png" alt="Le vertex ponctuel et les trois diagrammes à une boucle"></div>
+<p class="schema-cap">Le contact direct, et trois façons d'échanger une paire. On note $s$, $t$, $u$ les carrés d'impulsion transférée dans chaque cas.</p>
 </div>
 
-<div id="preuve">
+Dans la boucle, l'impulsion $q$ est libre&nbsp;: il faut sommer sur toutes ses valeurs. À grande impulsion, la somme contient quatre puissances de $q$ en haut (le volume ${\mathrm{d}}^4q$) et quatre en bas (deux propagateurs)&nbsp;:
 
-Le vertex nu donne $\mathrm i\mathcal M_a = -\mathrm i\lambda$. 
+<p>$$\int\frac{{\mathrm{d}}^4q}{q^4}\sim\int\frac{{\mathrm{d}} q}{q}$$</p>
 
-Chaque boucle demande l'intégrale
+**Chaque octave d'impulsion apporte la même contribution, et il y a une infinité d'octaves.** Le total est infini.
 
-<p style="text-align:center;">
-$\displaystyle
-\int_0^{\Lambda}\frac{\mathrm d^4q}{(2\pi)^4}\,
-\frac{\mathrm i}{q^2 - m^2 + \mathrm i\epsilon}\,
-\frac{\mathrm i}{(p-q)^2 - m^2 + \mathrm i\epsilon}
-= -4\mathrm i a \ln\!\Big(\frac{\Lambda}{p}\Big)
-$
-</p>
+Arrêtons la somme à une grande impulsion $\Lambda$, le **cutoff**. Ce n'est pas absurde&nbsp;: cela revient à avouer que nous ignorons tout des distances plus petites que $1/\Lambda$. On trouve, avec une constante $a=1/32\pi^2$,
 
-où $a$ est une constante numérique dont la valeur exacte ne nous servira pas, et où l'on a coupé l'intégrale à une grande impulsion $\Lambda$. 
+<p>$${\mathcal{M}} = -\lambda+a\lambda^2\left(\ln\frac{\Lambda^2}{s}+\ln\frac{\Lambda^2}{t}+\ln\frac{\Lambda^2}{u}\right)$$</p>
 
-Le comptage des puissances annonce le résultat&nbsp;: quatre puissances d'impulsion en haut, quatre en bas, l'intégrale se comporte comme $\int\mathrm d^4q/q^4$, logarithmiquement divergente quand $\Lambda \to \infty$. 
+Le résultat dépend de $\Lambda$, que personne ne connaît. Et si $\Lambda\to\infty$, il explose. Que faire&nbsp;?
 
-Pour les diagrammes (b) à (d), on obtient ainsi&nbsp;:
+### Deux mesures valent mieux qu'une
 
-<ul style="margin-top:-0em; margin-bottom:-0em;">
-<li>$\mathrm{i} \mathcal{M}_{\mathrm{b}}=\mathrm{i} a \lambda^2\left\{\ln \Lambda^2-\ln \left[\left(p_1+p_2\right)^2\right]\right\}=\mathrm{i} a \lambda^2\left\{\ln \Lambda^2-\ln s\right\}$</li>
-<li>$\mathrm{i} \mathcal{M}_{\mathrm{c}}=\mathrm{i} a \lambda^2\left\{\ln \Lambda^2-\ln \left[\left(p_1-p_3\right)^2\right]\right\}=\mathrm{i} a \lambda^2\left\{\ln \Lambda^2-\ln t\right\}$</li>
-<li>$\mathrm{i} \mathcal{M}_{\mathrm{d}}=\mathrm{i} a \lambda^2\left\{\ln \Lambda^2-\ln \left[\left(p_1-p_4\right)^2\right]\right\}=\mathrm{i} a \lambda^2\left\{\ln \Lambda^2-\ln u\right\}$</li>
-</ul>
+Posons la question naïve&nbsp;: qu'est-ce que $\lambda$&nbsp;? Le nombre écrit dans le lagrangien. L'a-t-on mesuré&nbsp;? **Jamais.** Ce que l'on mesure, c'est le taux de collisions, donc ${\mathcal{M}}$, avec ses boucles et leurs infinis. Il n'y a pas d'expérience «&nbsp;sans les boucles&nbsp;».
 
-En sommant les quatre diagrammes&nbsp;:
+Alors mesurons. Faisons une expérience, à une énergie choisie une fois pour toutes, repérée par $s\_0$, $t\_0$, $u\_0$. Appelons $-\lambda\_P$ le résultat&nbsp;: le couplage **physique**.
 
-<p style="text-align:center;">
-$\displaystyle
-\mathrm i\mathcal M = -\mathrm i\lambda + \mathrm i a\lambda^2\,\big(3\ln\Lambda^2 - \ln s - \ln t - \ln u\big)
-$
-</p>
+<p>$$-\lambda_P = -\lambda+a\lambda^2\left(\ln\frac{\Lambda^2}{s_0}+\ln\frac{\Lambda^2}{t_0}+\ln\frac{\Lambda^2}{u_0}\right)$$</p>
 
-Le terme $3\mathrm i a\lambda^2\ln\Lambda^2 \propto \ln\Lambda$ explose quand $\Lambda\to\infty$. Une prédiction infinie n'est pas une prédiction&nbsp;: c'est un désastre.
+Et maintenant, prédisons une **autre** expérience, à une autre énergie. Soustrayons les deux lignes&nbsp;:
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">prédiction finie</div>
+
+<p>$${\mathcal{M}} = -\lambda_P-a\lambda_P^2\left(\ln\frac s{s_0}+\ln\frac t{t_0}+\ln\frac u{u_0}\right)$$</p>
 
 </div>
 
-Couper l'intégrale à $\Lambda$ fini est un geste pragmatique parfaitement honorable&nbsp;: cela revient à renoncer délibérément aux détails du champ plus fins que $1/\Lambda$. En matière condensée c'est même la routine (on ignore ce qui est plus petit que l'atome). Pour les particules fondamentales, la justification est moins claire, mais vivons avec, inconfortablement. Le vrai problème est ailleurs&nbsp;: les amplitudes calculées <b>dépendent de $\Lambda$</b>, une constante arbitraire. Il faut l'évacuer.
+$\Lambda$ a disparu. Tranquillement, par une soustraction. (On a remplacé $\lambda^2$ par $\lambda\_P^2$ dans la correction, ce qui ne change rien à cet ordre.)
 
-<br>
+Pourquoi cela marche-t-il&nbsp;? Parce que le terme infini est **le même dans toutes les expériences**. Une ignorance qui affecte tout le monde de la même façon s'élimine en comparant. C'est ainsi que l'on mesure l'altitude d'un col sans connaître la distance au centre de la Terre.
 
-### La solution
+<div class="encadre">
+<div class="encadre-titre">Le bon énoncé</div>
 
-<div id="def">
-
-Un <b>contreterme</b> est un terme ajouté au lagrangien, choisi pour annuler la dépendance en $\Lambda$ des amplitudes à un ordre donné de la théorie des perturbations. Pour tuer le $3\mathrm ia\lambda^2\ln\Lambda^2 = 6\mathrm ia\lambda^2\ln\Lambda$ ci-dessus, on ajoute
-
-<p style="text-align:center;">
-$\displaystyle
-\mathcal L \;\to\; \mathcal L + \frac{C^{(2)}}{4!}\phi^4\;
-$
-avec
-$\displaystyle
-C^{(2)} = -6a\lambda^2\ln\Lambda
-$
-</p>
-
-L'exposant $(2)$ rappelle que ce coefficient nettoie le deuxième ordre. Comme le contreterme est en $\phi^4$, il se comporte comme le terme d'interaction et fournit un nouveau vertex de règle de Feynman $\mathrm iC^{(2)}$.
+La théorie ne sait pas prédire le résultat de la première mesure. Elle sait prédire **toutes les autres** à partir d'elle. Demander «&nbsp;combien vaut le couplage nu&nbsp;?&nbsp;» était une question sans expérience derrière elle. On a posé une question absurde, on a obtenu une réponse infinie.
 
 </div>
 
-On recommence alors tout le programme (quantification canonique, développement de Dyson, diagrammes) avec le lagrangien complété, et au deuxième ordre il suffit d'ajouter un diagramme de contreterme&nbsp;:
+### Un précédent sans aucune mécanique quantique
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:180px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/diagcontreterme.png" style="box-shadow:none;background:none;">
+Croyez-vous que ce tour soit propre aux particules&nbsp;? Prenons un simple oscillateur, avec un ressort un peu trop raide&nbsp;:
+
+<p>$$\ddot x+\omega_0^2x+\varepsilon x^3 = 0$$</p>
+
+$\varepsilon$ est petit. Cherchons la solution comme une correction à $x\_0=\cos\omega\_0t$. Le terme $x\_0^3$ contient un morceau en $\cos\omega\_0t$, qui pousse l'oscillateur **exactement à sa résonance**. La correction grandit donc sans fin, comme $t\sin\omega\_0t$. Or le vrai mouvement est parfaitement sage et périodique&nbsp;!
+
+L'erreur n'est pas dans $\varepsilon$. Elle est dans $\omega\_0$. Le ressort plus raide change la fréquence&nbsp;: la vraie est $\omega\approx\omega\_0+\frac{3\varepsilon}{8\omega\_0}$. En s'obstinant à décrire une horloge avec la fréquence d'une autre, on accumule un retard sans fin. Le remède consiste à tout écrire avec la fréquence **mesurée**.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un infini fabriqué à la main</div>
+<div class="tq-seculaire"></div>
+<p class="dyn-cap">En gris, le vrai mouvement. En rose, la correction calculée avec la fréquence nue $\omega_0$&nbsp;: elle explose. En bleu, la même correction, au même ordre, calculée avec la fréquence physique $\omega$. Rien d'autre n'a changé.</p>
 </div>
 
-<p style="text-align:center;">
-$\displaystyle
-\mathrm i\mathcal M^{(2)} = -\mathrm i\lambda + \mathrm ia\lambda^2\big(3\ln\Lambda^2 - \ln s - \ln t - \ln u\big) + \mathrm iC^{(2)}
-= -\mathrm i\lambda - \mathrm ia\lambda^2\,\big(\ln s + \ln t + \ln u\big)
-$
-</p>
+### Les contretermes
 
-L'amplitude dépend des impulsions (c'est normal, c'est de la physique) mais plus du tout de $\Lambda$. Mission accomplie, au deuxième ordre.
+Il est commode d'organiser ce changement de paramètres une fois pour toutes. Notons avec un indice 0 ce qui est nu, et passons aux grandeurs mesurées. Trois choses changent&nbsp;: l'échelle du champ (puisque le champ nu ne crée une vraie particule qu'avec l'amplitude $\sqrt Z$, on pose $\phi\_0=\sqrt Z\\,\phi$), la masse et le couplage. On écrit chaque coefficient du lagrangien comme sa valeur physique plus un écart&nbsp;:
 
-<br>
+<p>$$Z = 1+\delta Z\qquad Zm_0^2 = m_P^2+\delta m^2\qquad Z^2\lambda_0 = \lambda_P+\delta\lambda$$</p>
 
-### Apprivoiser une intégrale quelconque
+<div class="bloc bloc-theo">
+<div class="bloc-titre">lagrangien renormalisé</div>
 
-On pourrait craindre une fuite en avant&nbsp;: et si le troisième ordre exigeait un contreterme en $\phi^6$, puis le vingt-septième ordre 513 contretermes inédits&nbsp;? Une théorie pourrait ne jamais cesser d'absorber de nouveaux types de contretermes. Le miracle de la renormalisation est que, pour une large classe de théories, <b>un petit nombre fixe de types de contretermes suffit à tous les ordres</b> (trois pour l'électrodynamique quantique). Seuls les coefficients $C^{(n)}$ changent d'ordre en ordre, et ils se calculent. Ces théories sont dites <b>renormalisables</b>.
+<p>$$\begin{aligned}{\mathcal{L}} =\;&amp;\tfrac12(\partial\phi)^2-\tfrac12m_P^2\phi^2-\tfrac{\lambda_P}{4!}\phi^4\\&amp;+\tfrac12\delta Z(\partial\phi)^2-\tfrac12\delta m^2\phi^2-\tfrac{\delta\lambda}{4!}\phi^4\end{aligned}$$</p>
 
-<div id="preuve">
-
-La méthode systématique s'illustre sur le diagramme sunset (une self-énergie à deux boucles).
-
-<!-- Figure à redessiner (L&B fig. 32.3) : le diagramme sunset : une ligne horizontale portant l'impulsion p entre et sort, interrompue par deux vertex reliés par trois propagateurs internes q, k et p-q-k formant un anneau double autour de la ligne. Légende : deux boucles, huit puissances d'impulsion en haut, six en bas, divergence quadratique -->
-<div style="position:relative;margin-left:auto;margin-right:auto;width:220px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/diagsaturne.png" style="box-shadow:none;background:none;">
-</div>
-
-L'amplitude correspondante est&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathrm{i} \mathcal{M}=\frac{(-\mathrm{i} \lambda)^2}{6} \int_0^{\Lambda} \frac{\mathrm{d}^4 q}{(2 \pi)^4} \frac{\mathrm{~d}^4 k}{(2 \pi)^4} \frac{\mathrm{i}}{q^2-m^2+\mathrm{i} \epsilon} \frac{\mathrm{i}}{k^2-m^2+\mathrm{i} \epsilon} \frac{\mathrm{i}}{(p-q-k)^2-m^2+\mathrm{i} \epsilon}
-$
-</p>
-
-Appelons $I$ cette intégrale.
-
-L'idée clé, qui rend tout systématique&nbsp;: <b>un diagramme de Feynman se développe en série de Taylor de l'impulsion externe</b>. 
-
-Pour le sunset, la symétrie $\phi \to -\phi$ du lagrangien interdit les puissances impaires, donc
-
-<p style="text-align:center;">
-$\displaystyle
-I = \alpha + \beta\,p^2 + \gamma\,p^4 + \cdots
-$
-</p>
-
-
-Toute la divergence est concentrée dans les <i>coefficients</i> de ce polynôme, et on la localise en dérivant&nbsp;:
-
-<ul style="margin-top:0.5em;">
-<li>À $p = 0$, $I = \alpha$. Le comptage de puissances (huit en haut, six en bas) dit que $\alpha$ diverge <b>quadratiquement</b> en $\Lambda$.</li>
-<li>Deux dérivations en $p$ retirent deux puissances au numérateur&nbsp;: $I'' = 2\beta$ diverge <b>logarithmiquement</b>.</li>
-<li>Deux dérivations de plus rendent l'intégrale convergente&nbsp;: $\gamma$ et la suite sont finis, on s'arrête là.</li>
-</ul>
-
-La série de Taylor permet donc d'isoler toute la « maladie » de l'infini dans les tout premiers termes de la série (qui sont de simples constantes), tandis que la queue infinie de la série est totalement saine.
-
-Il faut donc deux contretermes&nbsp;: un coefficient $A$ (quadratique en $\Lambda$) sans facteur cinématique, et un coefficient $B$ (logarithmique) accompagné d'un facteur $p^2$. 
-
-Comment obtenir un facteur $p^2$ depuis le lagrangien&nbsp;? Par un terme de gradient, puisqu'en espace des impulsions $(\partial_\mu\phi)^2 \to p^2$. D'où les contretermes
-
-<p style="text-align:center;">
-$\displaystyle
-\mathcal L_{\text{ct}} = \frac{A}{2}\phi^2 + \frac{B}{2}(\partial_\mu\phi)^2
-$
-</p>
-
-Leur règle de Feynman combinée est $\mathrm i\\,(B^{(n)}p^2 + A^{(n)})$ sur une ligne de propagateur.
+La seconde ligne contient les **contretermes**.
 
 </div>
 
-<br>
+**Rien n'a été ajouté.** Les deux lignes ensemble sont le lagrangien de départ, à la virgule près. On a seulement rangé d'un côté ce que l'on mesure, de l'autre ce que l'on ignore. Les contretermes donnent de nouveaux vertex, dont on ajuste la valeur, ordre par ordre, pour que la masse mesurée soit $m\_P$ et le couplage mesuré $\lambda\_P$.
 
-<div id="theo">
+<div class="schema">
+<div class="tqc-fig" style="max-width:200px"><img src="/diagcontreterme.png" alt="Vertex de contreterme, un croisement entouré d&#x27;un cercle"></div>
+<p class="schema-cap">Le contreterme du couplage. Il vaut ${\mathrm{i}} C^{(2)}=-6{\mathrm{i}} a\lambda^2\ln\Lambda$, juste ce qu'il faut pour effacer le $\ln\Lambda$ des trois boucles.</p>
+</div>
 
-Le lagrangien complet de la théorie $\phi^4$ <b>renormalisée</b> s'écrit
+### Trois suffisent-ils&nbsp;?
 
-<p style="text-align:center;">
-$\displaystyle
-\mathcal L = \frac12(\partial_\mu\phi)^2 - \frac{m^2}{2}\phi^2 - \frac{\lambda}{4!}\phi^4
-+ \frac{A}{2}\phi^2 + \frac{B}{2}(\partial_\mu\phi)^2 + \frac{C}{4!}\phi^4
-$
-</p>    
+Et si l'ordre suivant réclamait un quatrième contreterme, puis un cinquième, sans fin&nbsp;? Il faudrait alors une infinité de mesures avant de prédire quoi que ce soit. Comptons.
 
-Observation capitale&nbsp;: <b>chaque contreterme a exactement la même forme qu'un terme déjà présent</b>. Seuls les coefficients diffèrent. Cette coïncidence n'en est pas une, et le paragraphe suivant en révèle le sens.
+Regardons d'abord un exemple, avec deux boucles&nbsp;:
+
+<div class="schema">
+<div class="tqc-fig" style="max-width:220px"><img src="/diagsaturne.png" alt="Diagramme en forme de Saturne : trois propagateurs entre deux vertex"></div>
+</div>
+
+Il y a huit puissances d'impulsion en haut, six en bas&nbsp;: il explose comme $\Lambda^2$. Développons-le en puissances de l'impulsion extérieure $p$&nbsp;:
+
+<p>$$I(p) = \alpha+\beta p^2+\gamma p^4+\dots$$</p>
+
+Chaque dérivée par rapport à $p$ ajoute une puissance de $q$ au **dénominateur**. Donc $\alpha$ diverge comme $\Lambda^2$, $\beta$ comme $\ln\Lambda$ seulement, et $\gamma$, comme tous les suivants, est fini. **L'infini ne contamine que les premiers coefficients.** Or $\alpha$ se comporte comme un terme de masse, et $\beta p^2$ comme un terme $(\partial\phi)^2$. Ils sont déjà dans la liste&nbsp;!
+
+Pour un diagramme quelconque, le degré de divergence est $D=4L-2I$, avec $L$ boucles et $I$ lignes internes. Un peu de géométrie élimine tout ce qui est intérieur&nbsp;:
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">comptage des divergences</div>
+
+Pour $\phi^4$ dans l'espace-temps à quatre dimensions, un diagramme à $B$ pattes externes a
+
+<p>$$D = 4-B$$</p>
 
 </div>
 
-<br>
+<details class="encadre calcul">
+<summary class="encadre-titre">La preuve, en comptant des bouts de ligne</summary>
 
-### Ce que les contretermes veulent dire
+Il y a $V$ vertex. Chaque vertex émet quatre bouts de ligne, chaque patte externe en utilise un, chaque ligne interne deux&nbsp;: $4V=B+2I$.
 
-Nous avons ajouté trois termes au lagrangien&nbsp;: n'avons-nous pas changé la physique&nbsp;? La réponse est le cœur conceptuel du chapitre.
+Il y a $I$ impulsions internes. Chaque vertex impose une condition de conservation, sauf qu'une de ces conditions ne concerne que l'extérieur&nbsp;: $L=I-(V-1)$.
 
-#### Un précédent entièrement classique
+On remplace dans $D=4L-2I$&nbsp;: $D=2I-4V+4=(4V-B)-4V+4=4-B$.
 
-Avant toute théorie des champs, un détour par l'oscillateur anharmonique classique&nbsp;:
+</details>
 
-<p style="text-align:center;">
-$\displaystyle
-\ddot x + \omega_0^2\,x + \varepsilon\,x^3 = 0
-$
-</p>
+Ni le nombre de boucles ni le nombre de vertex n'apparaît. Un diagramme à mille boucles n'est pas pire qu'un autre. Seuls divergent ceux qui ont deux pattes (masse et champ) ou quatre (couplage)&nbsp;: trois contretermes, à tous les ordres, pour toujours. **Trois mesures, et tout le reste est prédit.** On dit que la théorie est **renormalisable**.
 
-Cherchons sa solution en perturbation, en développant $x = x_0 + \varepsilon x_1 + \cdots$ autour de la solution libre $x_0 = A\cos\omega_0 t$. 
+### Quand cela échoue
 
-À l'ordre $\varepsilon$, l'équation pour $x_1$ est celle d'un oscillateur de fréquence $\omega_0$ <b>forcé à sa propre fréquence de résonance</b>, puisque $x_0^3$ contient un terme en $\cos\omega_0 t$. La réponse résonnante croît linéairement en temps&nbsp;: on obtient un terme dit <b>séculaire</b>, proportionnel à $t\sin\omega_0 t$, qui diverge quand $t\to\infty$. Le développement perturbatif s'effondre aux grands temps, alors que le mouvement réel est parfaitement borné et périodique.
+Tout dépend de la dimension du couplage. Sans dimension, comme $\lambda$&nbsp;: renormalisable. Mais prenons la théorie de Fermi de la radioactivité, dont le couplage $G$ est l'inverse d'une masse au carré. Chaque puissance de $G$ doit être compensée par deux puissances d'impulsion&nbsp;:
 
-Le diagnostic n'est pas que la perturbation serait trop forte. C'est que <b>l'anharmonicité change la période de l'oscillateur</b>, et qu'en insistant pour tout écrire en fonction de $\omega_0$, on demande à la série de reproduire un décalage de fréquence en empilant des termes qui divergent. Le remède, dû à Lindstedt et Poincaré, consiste à introduire la vraie fréquence $\omega$ et à écrire l'ancienne en fonction d'elle&nbsp;:
+<p>$${\mathcal{M}}\sim G+G^2\Lambda^2+G^3\Lambda^4+\dots$$</p>
 
-<p style="text-align:center;">
-$\displaystyle
-\omega_0^2 = \omega^2 - \varepsilon\,\delta\omega^2 + O(\varepsilon^2)
-\;\Longrightarrow\;
-\ddot x + \omega^2 x + \varepsilon\big(x^3 - \delta\omega^2\,x\big) = 0
-$
-</p>
+Chaque ordre est pire que le précédent.
 
-Un terme supplémentaire est apparu, $-\varepsilon\\,\delta\omega^2 x$, dont le coefficient est ensuite ajusté ordre par ordre pour annuler les termes séculaires. Et ce terme a la <i>même forme</i> que le terme $\omega^2 x$ déjà présent&nbsp;: c'est un contreterme, au sens plein.
+Longtemps, on a jeté de telles théories. Aujourd'hui, on y lit un message. Les corrections sont minuscules tant que l'énergie est bien inférieure à $G^{-1/2}$. La théorie est donc excellente, et elle annonce elle-même l'énergie où elle cessera de l'être. Pour la constante de Fermi, $G^{-1/2}\approx290$&nbsp;GeV. C'est bien vers là que l'on a découvert les particules qui manquaient, le W, le Z et le Higgs.
 
-Tout y est déjà, sans une once de théorie quantique des champs&nbsp;: les divergences viennent d'un mauvais choix de paramètre de développement, le remède est un changement de variables vers le paramètre physique, ce changement engendre <i>mécaniquement</i> un terme supplémentaire de forme déjà connue, et son coefficient se fixe ordre par ordre en exigeant un comportement correct. La renormalisation en théorie des champs est le même geste, dans un décor plus intimidant.
+<div class="encadre">
+<div class="encadre-titre">Des théories effectives</div>
 
-#### Le changement de variables, déroulé
-
-Reprenons donc au commencement. Notons désormais $\phi_0$, $m_0$ et $\lambda_0$ les ingrédients du lagrangien de départ, l'indice zéro rappelant qu'aucun des trois n'est mesurable&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\mathcal L = \frac12(\partial_\mu\phi_0)^2 - \frac{m_0^2}{2}\phi_0^2 - \frac{\lambda_0}{4!}\phi_0^4
-$
-</p>
-
-<b>Premier changement de variables&nbsp;: le champ.</b> Le chapitre précédent nous a appris que le propagateur exact a pour résidu $Z$ au pôle, et non 1&nbsp;: le champ nu ne crée une quasiparticule qu'avec l'amplitude $Z^{1/2}$. Or toutes nos règles de lecture des diagrammes supposent un champ qui crée une particule avec l'amplitude 1. Définissons donc un champ <b>renormalisé</b> $\phi_r$ qui possède cette propriété&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\phi_0 = \sqrt Z\,\phi_r
-$
-</p>
-
-Ce n'est pas une approximation, c'est un choix d'unité pour le champ, aussi anodin que de mesurer une longueur en mètres plutôt qu'en pieds. Substituons, en notant que le facteur $\sqrt Z$ sort de chaque champ&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\mathcal L = \frac{Z}{2}(\partial_\mu\phi_r)^2 - \frac{Z\,m_0^2}{2}\phi_r^2 - \frac{Z^2\lambda_0}{4!}\phi_r^4
-$
-</p>
-
-<b>Deuxième changement de variables&nbsp;: les paramètres.</b> Les trois coefficients obtenus, $Z$, $Zm_0^2$ et $Z^2\lambda_0$, restent des inconnues non mesurables. Introduisons alors les quantités que l'on mesure vraiment, la masse physique $m_{\mathrm P}$ et le couplage physique $\lambda_{\mathrm P}$, et écrivons chaque coefficient sous la forme «&nbsp;valeur physique, plus un écart&nbsp;»&nbsp;:
-
-<div id="def">
-
-<p style="text-align:center;">
-$\displaystyle
-Z = 1 + \delta Z,
-\quad
-Z\,m_0^2 = m_{\mathrm P}^2 + \delta m^2,
-\quad
-Z^2\lambda_0 = \lambda_{\mathrm P} + \delta\lambda
-$
-</p>
+Et si toutes nos théories étaient ainsi&nbsp;? Une théorie plus profonde produirait, à basse énergie, tous les termes imaginables. Mais ceux dont le couplage a une dimension négative seraient écrasés par les puissances de l'énergie. Il ne resterait à nos yeux que les termes renormalisables. La nature n'a pas choisi des théories renormalisables par élégance&nbsp;: ce sont les seules que l'on **voit** de loin.
 
 </div>
 
-Insistons sur le statut de ces trois lignes&nbsp;: ce sont des <b>définitions</b> de $\delta Z$, $\delta m^2$ et $\delta\lambda$, et non des hypothèses. Quelles que soient les valeurs des quantités nues, les écarts existent et valent, par construction, ce qu'il faut pour que les égalités soient vraies. Aucune information n'a encore été introduite.
+<div class="encadre anecdote">
+<div class="encadre-titre">Dirac contre tous</div>
 
-<b>Substituons une dernière fois</b>, et regroupons les termes selon qu'ils portent une quantité physique ou un écart&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;">
-$\displaystyle
-\mathcal L =
-\underbrace{\frac12(\partial_\mu\phi_r)^2 - \frac{m_{\mathrm P}^2}{2}\phi_r^2 - \frac{\lambda_{\mathrm P}}{4!}\phi_r^4}_{\text{lagrangien de départ, en variables physiques}}
-\;+\;
-\underbrace{\frac{\delta Z}{2}(\partial_\mu\phi_r)^2 - \frac{\delta m^2}{2}\phi_r^2 - \frac{\delta\lambda}{4!}\phi_r^4}_{\text{les trois contretermes}}
-$
-</p>
-</div>
-
-Il n'y a rien de plus, et c'est tout le propos. La comparaison terme à terme avec le lagrangien renormalisé écrit plus haut donne l'identification&nbsp;: $B = \delta Z$, $A = -\delta m^2$ et $C = -\delta\lambda$, ou de façon équivalente, en résolvant pour les quantités nues,
-
-<div id="theo">
-<p style="text-align:center;">
-$\displaystyle
-m_0^2 = \frac{m_{\mathrm P}^2 + \delta m^2}{Z},
-\qquad
-\lambda_0 = \frac{\lambda_{\mathrm P} + \delta\lambda}{Z^2}
-$
-</p>
-</div>
-
-#### Trois moralités
-
-<b>Rien n'a été ajouté.</b> Les deux accolades, réunies, <i>sont</i> le lagrangien nu du départ, identiquement. Nous n'avons pas modifié la théorie&nbsp;: nous avons réécrit la même chose dans d'autres variables, puis rangé les morceaux en deux tas. Le premier tas ressemble à la théorie familière et sera traité comme tel&nbsp;; le second fournit les nouveaux vertex qui annulent les divergences. Ajouter des contretermes et changer de variables sont deux descriptions du même geste.
-
-<b>La forme des contretermes n'est pas une coïncidence.</b> La question était posée à la fin du bloc précédent&nbsp;: pourquoi chaque contreterme a-t-il exactement la forme d'un terme déjà présent&nbsp;? Parce que le changement de variables est <i>linéaire</i> sur le champ et <i>affine</i> sur les coefficients. Une telle opération ne peut que multiplier chaque monôme existant par un facteur&nbsp;: elle est structurellement incapable de fabriquer un monôme d'une forme nouvelle. C'est aussi pourquoi l'apparition d'un contreterme en $\phi^6$ serait un événement grave&nbsp;: elle signifierait que le problème n'est <i>pas</i> réductible à un changement de variables, c'est-à-dire que la théorie n'est pas renormalisable.
-
-<b>Où est passée la physique&nbsp;?</b> Nulle part dans ce qui précède, et c'est normal&nbsp;: un changement de variables ne contient aucune information. La physique entre à l'étape suivante, quand on <i>fixe numériquement</i> les trois écarts en imposant des <b>conditions de renormalisation</b>&nbsp;: que le pôle du propagateur soit bien en $m_{\mathrm P}^2$, que son résidu vaille bien 1, que l'amplitude de diffusion vaille bien $\lambda_{\mathrm P}$ au point de mesure choisi. C'est en résolvant ces conditions, ordre par ordre, que les $\delta$ acquièrent des valeurs, et ces valeurs contiennent précisément les $\ln\Lambda$ qu'il faut pour annuler ceux des boucles. Le chapitre suivant met ce programme en œuvre.
-
-Un mot sur ce «&nbsp;ordre par ordre&nbsp;». Les trois écarts s'annulent quand l'interaction est éteinte&nbsp;: sans interaction, le champ nu crée déjà une particule avec l'amplitude 1 et la masse nue est la masse physique. Ils commencent donc à l'ordre $\lambda$ au moins, ce qui autorise à les traiter comme des quantités perturbatives et explique les exposants des coefficients $C^{(2)}$, $C^{(3)}$, etc. rencontrés plus haut&nbsp;: le <i>type</i> de contreterme est fixé une fois pour toutes par le changement de variables, seule sa valeur numérique se recalcule à chaque ordre.
-
-<b>La renormalisation n'est pas un exercice de dissimulation d'infinis, c'est un exercice de mise en correspondance de la théorie avec le monde réel.</b> Depuis le début, nous développions la théorie des perturbations en puissances de la masse nue $m_0$ et du couplage nu $\lambda_0$, qui ne sont les paramètres d'aucune particule observable. La question posée était absurde, la réponse était infinie&nbsp;: tout est cohérent. En développant autour de $m_{\mathrm P}$ et $\lambda_{\mathrm P}$, les réponses deviennent finies.
-
-Et quelles valeurs prendre pour $m_{\mathrm P}$ et $\lambda_{\mathrm P}$&nbsp;? Celles que la Nature nous donne&nbsp;: on les mesure. Le prix à payer est que les paramètres nus, eux, divergent quand $\Lambda\to\infty$&nbsp;: la charge nue de l'électron est infinie, écrantée par les paires électron-positron virtuelles jusqu'à la valeur finie que nous mesurons. Cela ne dérange personne, car les paramètres nus ne sont pas observables.
-
-<br>
-
-### Le détecteur de divergences, et la question de la renormalisabilité
-
-Reste à savoir, une fois pour toutes, quels diagrammes divergent. La réponse tient dans une analyse dimensionnelle.
-
-<div id="def">
-
-Le <b>degré superficiel de divergence</b> d'un diagramme est
-
-<p style="text-align:center;">
-$\displaystyle
-D = \big(\text{puissances d'impulsion au numérateur}\big) - \big(\text{puissances au dénominateur}\big)
-$
-</p>
-
-Si $D > 0$ le diagramme diverge, si $D = 0$ il diverge logarithmiquement, si $D < 0$ il converge (superficiellement&nbsp;: le mot est là parce que des sous-diagrammes peuvent encore faire des misères, notamment dans les théories de jauge).
+Paul Dirac n'a jamais accepté la renormalisation. Négliger une quantité parce qu'elle est petite, disait-il, c'est de la mathématique raisonnable. La négliger parce qu'elle est infinie et qu'on n'en veut pas, non. Feynman, qui reçut le prix Nobel pour l'avoir mise au point, n'était guère plus tendre et parlait de tour de passe-passe. L'explication qui suit, celle de Wilson, a réconcilié presque tout le monde.
 
 </div>
-
-<br>
-
-<div id="preuve">
-
-Pour $\phi^4$ en dimension 4, comptons avec $L$ boucles, $B_I$ lignes internes, $B_E$ pattes externes et $V$ vertex. Chaque boucle apporte $\mathrm d^4q$, soit $+4$&nbsp;; chaque propagateur interne apporte $-2$&nbsp;:
-
-$$
-D = 4L - 2B_I
-$$
-
-Le nombre de boucles est le nombre d'impulsions libres&nbsp;: $B_I$ impulsions internes, moins $V$ fonctions delta de conservation, dont une seule sert à la conservation globale et ne mange pas d'intégrale, d'où $L = B_I - (V - 1)$. Enfin chaque vertex émet quatre lignes, chaque ligne externe touche un vertex et chaque interne en touche deux&nbsp;: $4V = B_E + 2B_I$. En combinant les trois relations, $V$ et $B_I$ s'éliminent et il reste
-
-$$
-D = 4 - B_E
-$$
-
-</div>
-
-Le résultat est spectaculaire par ce qu'il ne contient <b>pas</b>&nbsp;: ni $V$, ni le nombre de boucles. La divergence d'un diagramme de $\phi^4$ ne dépend que de son nombre de pattes externes. Seuls les diagrammes à $B_E \leq 4$ pattes divergent, les pattes impaires sont interdites par la symétrie $\phi\to-\phi$, et les cas $B_E = 2$ (nos $A$, $B$) et $B_E = 4$ (notre $C$) sont déjà traités&nbsp;: <b>les trois contretermes identifiés sont les seuls qui apparaîtront jamais</b>. La théorie $\phi^4$ est renormalisable, et c'est démontré.
-
-La généralisation tient dans la dimension du couplage. Dans nos unités, l'action est sans dimension, donc $\mathcal L$ a la dimension $[\text{masse}]^4$, d'où $[\phi] = [\text{masse}]$ et $[\lambda] = [\text{masse}]^0$. La règle générale&nbsp;:
-
-<div id="theo">
-
-<ul style="margin-top:1em;">
-<li>Couplage de dimension de masse <b>positive</b>&nbsp;: théorie <b>super-renormalisable</b> (un nombre fini de diagrammes divergents en tout).</li>
-<li>Couplage <b>sans dimension</b>&nbsp;: théorie <b>renormalisable</b> (divergences à tous les ordres, mais un nombre fini de <i>types</i> de contretermes).</li>
-<li>Couplage de dimension <b>négative</b>&nbsp;: théorie <b>non renormalisable</b> (à un ordre assez élevé, tout diverge, et il faut sans cesse de nouveaux contretermes).</li>
-</ul>
-
-Exemple emblématique&nbsp;: la théorie de Fermi de l'interaction faible, $\mathcal L = \bar\psi(\mathrm i\gamma^\mu\partial_\mu - m)\psi + G(\bar\psi\psi)^2$. Le terme de masse impose $[\psi] = [\text{masse}]^{3/2}$, donc $[G] = [\text{masse}]^{-2}$&nbsp;: non renormalisable. Son degré superficiel, $D = 4 - \tfrac32 F_E + 2V$, dépend de $V$ ($F_E$ sont les pattes externes de fermions)&nbsp;: chaque ordre de perturbation est plus divergent que le précédent.
-
-</div>
-
-Le mécanisme se comprend par cohérence dimensionnelle&nbsp;: si $\mathcal M_1 \sim G$, le terme suivant $\mathcal M_2 \sim G^2$ doit être compensé par deux puissances d'impulsion, $\mathcal M_2 \sim G^2\Lambda^2$, et ainsi de suite en pire. Mais retournons l'argument&nbsp;: la correction relative $\mathcal M_2 / \mathcal M_1$ est d'ordre $G\Lambda^2$, donc la théorie de Fermi ne pose problème que pour $\Lambda \gtrsim G^{-1/2}$ (petit contrôle dimensionnel au passage&nbsp;: $[G] = [\text{masse}]^{-2}$, l'échelle d'énergie naturelle est bien $G^{-1/2}$, et pour la vraie constante de Fermi cela donne quelques centaines de GeV, précisément l'échelle électrofaible où la théorie de Fermi cède la place à la théorie complète). En dessous de cette échelle, un terme non renormalisable est inoffensif, ses effets sont simplement petits. D'où une lecture moderne vertigineuse&nbsp;: nos théories «&nbsp;renormalisables&nbsp;» de la Nature contiennent peut-être toutes des termes non renormalisables aux coefficients minuscules, invisibles à nos énergies. Nos théories seraient des <b>théories effectives</b> de basse énergie, vouées à céder à haute énergie, et la théorie ultime pourrait ne pas être une théorie des champs du tout.
-
-<br>
-
-### Bilan
-
-<div id="grosseformule">
-
-<p style="text-align:center;">
-$\displaystyle
-\text{boucles}
-\;\xrightarrow{\ \int^{\Lambda}\ }\;
-\ln\Lambda,\ \Lambda^2
-\;\xrightarrow{\ +\frac A2\phi^2 + \frac B2(\partial\phi)^2 + \frac C{4!}\phi^4\ }\;
-\text{amplitudes indépendantes de }\Lambda
-\;\xrightarrow{\ \text{lecture}\ }\;
-(m,\lambda)\to(m_{\mathrm P},\lambda_{\mathrm P}),\ \phi = \sqrt Z\phi_r
-\;\xrightarrow{\ D = 4 - B_E\ }\;
-3\ \text{contretermes suffisent}
-\;\xrightarrow{\ [g]<0\ }\;
-\text{théories effectives}
-$
-</p>
-
-</div>
-
-### Pièges
-
-<ul>
-<li>Que les contretermes aient <b>la même forme</b> que les termes du lagrangien de départ est la condition de tout l'édifice&nbsp;: c'est ce qui permet de les lire comme un simple décalage des paramètres. Un contreterme d'une forme nouvelle (un $\phi^6$) signerait la non-renormalisabilité.</li>
-<li>Les coefficients dépendent de l'ordre&nbsp;: $C^{(2)}$, $C^{(3)}$, ... Le <i>type</i> de contreterme est fixe, sa valeur se recalcule ordre par ordre.</li>
-<li>«&nbsp;Superficiel&nbsp;» n'est pas un mot décoratif&nbsp;: $D < 0$ ne garantit la convergence qu'en l'absence de sous-diagrammes divergents, et les théories de jauge offrent des contre-exemples.</li>
-<li>Le développement de Taylor en l'impulsion externe est le geste qui rend tout fini-dimensionnel&nbsp;: la divergence, objet infini, se range dans un nombre <i>fini</i> de coefficients ($\alpha$, $\beta$), et la symétrie $\phi\to-\phi$ élimine les puissances impaires.</li>
-<li>Des paramètres nus infinis ne sont pas un scandale&nbsp;: ils ne sont pas observables. Le scandale serait une <i>prédiction</i> infinie.</li>
-<li>Contrôle dimensionnel sur la théorie de Fermi&nbsp;: $[G] = [\text{masse}]^{-2}$, donc l'échelle de rupture est $G^{-1/2}$ (et non $G^{-1}$, qui n'a pas la dimension d'une énergie).</li>
-<li>Ne pas oublier la leçon du chapitre précédent&nbsp;: même sans divergences, il faudrait renormaliser. Les infinis rendent le changement de variables obligatoire, ils ne le motivent pas seuls.</li>
-</ul>
-
-<br>
 
 ## La renormalisation en action&nbsp;: self-énergie et vertex
 
-### La self-énergie et la resommation de Dyson
+### Les diagrammes qu'on ne peut pas couper
 
-Le premier chapitre de la partie a donné la forme <i>exacte</i> du propagateur habillé (pôle en $m_{\mathrm P}^2$, résidu $\mathrm iZ$). Et le deuxième chapitre a donné des contretermes. Ce chapitre relie les deux à travers les diagrammes de Feynman, et le mécanisme central est une resommation.
+Il faut maintenant calculer l'habit. Une particule traverse le bain, avec tout ce qui peut lui arriver en chemin&nbsp;: une infinité de diagrammes à deux pattes. Comment s'y retrouver&nbsp;? Avec des ciseaux.
 
-En théorie des perturbations, le propagateur est la somme de tous les diagrammes connexes à deux pattes externes. Pour organiser cette somme, on isole la brique élémentaire&nbsp;:
+<div class="bloc bloc-def">
+<div class="bloc-titre">diagramme 1PI</div>
 
-<div id="def">
-
-Un diagramme est <b>une-particule-irréductible</b> (1PI) s'il reste connexe quand on coupe n'importe laquelle de ses lignes internes, une seule à la fois. Un diagramme non 1PI possède au contraire une «&nbsp;ligne de coupe&nbsp;»&nbsp;: un coup de ciseaux au bon endroit le sépare en deux morceaux. Les diagrammes 1PI sont les plus petits diagrammes non triviaux, les tripes de l'habillage.
-
-</div>
-
-Exemples de diagrammes 1PI dans la théorie $\phi^4$&nbsp;:
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:440px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/diag1pi.png" style="box-shadow:none;background:none;">
-</div>
-
-Et voilà des diagrammes non 1PI&nbsp;:
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:440px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/diagnon1pi.png" style="box-shadow:none;background:none;">
-</div>
-
-Tous les diagrammes non 1PI peuvent être transformés en des 1PI légitimes avec des coupures aux bons endroits.
-
-<div id="def">
-
-La <b>self-énergie 1PI</b> est la somme de tous les diagrammes 1PI à deux pattes, <i>amputés</i> (on ne compte pas les propagateurs des pattes externes) et sans delta global&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
--\mathrm i\tilde\Sigma(p) = \sum\begin{pmatrix}\text{diagrammes 1PI amputés}\\ \text{à deux pattes externes}\end{pmatrix}
-$
-</p>
+Un diagramme est **une-particule-irréductible** (1PI) si aucun coup de ciseaux sur une seule ligne interne ne le sépare en deux.
 
 </div>
 
-Quelques contributions à la self-énergie 1PI dans $\phi^4$&nbsp;:
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:440px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/1piself.png" style="box-shadow:none;background:none;">
+<div class="schema">
+<div class="tqc-fig" style="max-width:440px"><img src="/diag1pi.png" alt="Quatre diagrammes d&#x27;un seul tenant"></div>
+<p class="schema-cap">Irréductibles&nbsp;: on ne peut pas les séparer d'un seul coup de ciseaux.</p>
 </div>
 
-Rq&nbsp;: on a représenté des pattes externes sur le 1PI (et sur les diagrammes qui le composent) mais elles sont bien amputées (c'est juste pour rappeler qu'on doit le connecter). On distingue ces moignons en rose.
-
-<div id="preuve">
-
-Voici l'un des plus jolis tours de passe-passe de la théorie des perturbations. Tout diagramme à deux pattes se décompose de façon <i>unique</i> en une chaîne&nbsp;: propagateur libre, puis un bloc 1PI, puis un propagateur libre, puis un autre bloc 1PI, et ainsi de suite (c'est précisément la définition du 1PI qui garantit l'unicité du découpage&nbsp;: on coupe sur toutes les lignes de coupe). Sommer <i>tous</i> les diagrammes revient donc à sommer sur le nombre de blocs&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\tilde G(p) = \frac{\mathrm i}{p^2-m^2}
-+ \frac{\mathrm i}{p^2-m^2}\big[-\mathrm i\tilde\Sigma\big]\frac{\mathrm i}{p^2-m^2}
-+ \frac{\mathrm i}{p^2-m^2}\big[-\mathrm i\tilde\Sigma\big]\frac{\mathrm i}{p^2-m^2}\big[-\mathrm i\tilde\Sigma\big]\frac{\mathrm i}{p^2-m^2}
-+ \cdots
-$
-</p>
-
-C'est une série géométrique de raison $\tilde\Sigma/(p^2-m^2)$, et elle se somme en bloc&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\tilde G(p) = \frac{\mathrm i}{p^2-m^2}\cdot\frac{1}{1 - \dfrac{\tilde\Sigma(p)}{p^2-m^2}}
-= \frac{\mathrm i}{p^2 - m^2 - \tilde\Sigma(p) + \mathrm i\epsilon}
-$
-</p>
-
-On a réinséré à la fin le $\mathrm i\epsilon$ du propagateur libre.
-
-Version graphique&nbsp;:
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:340px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/demdyson1pi.png" style="box-shadow:none;background:none;">
+<div class="schema">
+<div class="tqc-fig" style="max-width:440px"><img src="/diagnon1pi.png" alt="Quatre diagrammes séparables"></div>
+<p class="schema-cap">Réductibles&nbsp;: cherchez où couper.</p>
 </div>
 
+Les 1PI sont les perles. Un diagramme quelconque est un collier. Appelons $-{\mathrm{i}}\tilde\Sigma$ la somme de toutes les perles, sans leurs pattes&nbsp;: c'est la **self-énergie**.
 
-C'est une nouvelle incarnation de l'équation de Dyson. Le propagateur habillé ressemble au propagateur libre, avec la self-énergie logée au dénominateur.
+<div class="schema">
+<div class="tqc-fig" style="max-width:380px"><img src="/1piself.png" alt="La self-énergie, somme de tous les diagrammes 1PI"></div>
+<p class="schema-cap">Les moignons roses rappellent où la perle s'attache. Ils ne comptent pas dans le calcul.</p>
+</div>
 
-La sommation d'une série géométrique suppose sa convergence, que rien ne garantit ici&nbsp;; on somme formellement, et le résultat se justifie a posteriori par sa cohérence avec la forme exacte du premier chapitre. Et il vaut la peine de savourer le gain&nbsp;: <b>déplacer un pôle est un effet invisible à tout ordre fini</b> (chaque terme de la série a son pôle obstinément en $p^2 = m^2$), mais la resommation de la série entière le produit. La resommation est la porte par laquelle la théorie des perturbations accède à de l'information non perturbative, le pendant constructif du $E \propto 1/\lambda$ des kinks de la partie précédente.
+La particule peut rencontrer zéro perle, ou une, ou deux... Et tout collier se découpe d'une seule façon. La somme est donc une série géométrique, celle que nous avons déjà rencontrée dans la [partie&nbsp;6](../tqc6/)&nbsp;:
+
+<div class="schema">
+<div class="tqc-fig" style="max-width:330px"><img src="/demdyson1pi.png" alt="Somme de zéro, un, deux blocs 1PI, écrite comme une fraction"></div>
+</div>
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">propagateur complet</div>
+
+<p>$$\tilde G(p) = \frac{{\mathrm{i}}}{p^2-m^2-\tilde\Sigma(p)+{\mathrm{i}}\epsilon}$$</p>
 
 </div>
 
-<br>
+La self-énergie s'est glissée au dénominateur, à côté de la masse. Comparons avec la forme exacte du début, et tout s'identifie. La **valeur** de $\tilde\Sigma$ déplace le pôle, donc la masse. Sa **pente** change le poids $Z$. Sa partie imaginaire donne la durée de vie.
 
-### Les conditions de renormalisation
+<p>$$m_P^2 = m^2+\mathrm{Re}\,\tilde\Sigma(m_P^2)\qquad\qquad Z = \frac1{1-\dfrac{{\mathrm{d}}\tilde\Sigma}{{\mathrm{d}} p^2}}$$</p>
 
-La règle d'or établie au premier chapitre s'applique maintenant au résultat de la resommation&nbsp;: <b>la masse physique est la position du pôle, le poids de quasiparticule est le résidu</b>. 
+<details class="encadre calcul">
+<summary class="encadre-titre">D'où vient Z</summary>
 
-La position du pôle de $\tilde G$ résout&nbsp;:
+Près du pôle, $\tilde\Sigma(p^2)\simeq\tilde\Sigma(m\_P^2)+(p^2-m\_P^2)\\,\tilde\Sigma\'$. Le dénominateur devient
 
-<p style="text-align:center;">
-$\displaystyle
-p^2 - m^2 - \operatorname{Re}\tilde\Sigma(p) = 0
-\;\Longrightarrow\;
-m_{\mathrm P}^2 = m^2 + \operatorname{Re}\tilde\Sigma(p^2 = m_{\mathrm P}^2)
-$
-</p>
+<p>$$p^2-\underbrace{\big(m^2+\tilde\Sigma(m_P^2)\big)}_{m_P^2}-(p^2-m_P^2)\,\tilde\Sigma' = (p^2-m_P^2)(1-\tilde\Sigma')$$</p>
 
-La partie réelle de la self-énergie est le déplacement de masse dû aux interactions, et sa partie imaginaire donne le taux de désintégration, $\Gamma$ se lisant sur $\operatorname{Im}\tilde\Sigma(m_{\mathrm P}^2)$. Le poids de quasiparticule, lui, se lit sur la <i>pente</i> de la self-énergie au pôle&nbsp;:
+d'où $\tilde G\simeq{\mathrm{i}} Z/(p^2-m\_P^2)$ avec $Z=1/(1-\tilde\Sigma\')$.
 
-<p style="text-align:center;">
-$\displaystyle
-Z = \frac{1}{1 - \dfrac{\mathrm d\tilde\Sigma}{\mathrm dp^2}\Big|_{p^2=m_{\mathrm P}^2}}
-\approx 1 + \frac{\mathrm d\tilde\Sigma}{\mathrm dp^2}\Big|_{p^2=m_{\mathrm P}^2}
-$
-</p>
-
-
-<div id="preuve">
-
-<details>
-<summary>D'où vient ce résultat&nbsp;?</summary>
-
-Le résidu se lit en approchant le pôle, donc en développant $\tilde\Sigma$ à l'ordre 1 autour de $p^2 = m_{\mathrm P}^2$&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\tilde\Sigma(p^2) \simeq \tilde\Sigma(m_{\mathrm P}^2) + (p^2 - m_{\mathrm P}^2)\,\frac{\mathrm d\tilde\Sigma}{\mathrm dp^2}\Big|_{m_{\mathrm P}^2}
-$
-</p>
-
-Injectons dans le dénominateur du propagateur resommé&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-p^2 - m^2 - \tilde\Sigma(p^2)
-\simeq
-\underbrace{p^2 - m^2 - \tilde\Sigma(m_{\mathrm P}^2)}_{\text{voir ci-dessous}}
-- (p^2 - m_{\mathrm P}^2)\,\frac{\mathrm d\tilde\Sigma}{\mathrm dp^2}
-$
-</p>
-
-L'étape qui fait tout le travail est la suivante&nbsp;: la condition du pôle établie juste au-dessus dit exactement que $m^2 + \tilde\Sigma(m_{\mathrm P}^2) = m_{\mathrm P}^2$. La masse nue et la valeur de la self-énergie au pôle disparaissent donc <i>ensemble</i>, remplacées par la seule masse physique, et le dénominateur se factorise&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-p^2 - m^2 - \tilde\Sigma(p^2)
-\simeq
-(p^2 - m_{\mathrm P}^2)\left(1 - \frac{\mathrm d\tilde\Sigma}{\mathrm dp^2}\right)
-$
-</p>
-
-Le propagateur prend alors la forme exacte annoncée au chapitre sur les [quasiparticules](./#quasiparticules-et-surface-de-fermi), $\tilde G \simeq \mathrm iZ/(p^2 - m_{\mathrm P}^2)$, et l'identification du résidu se lit à vue.
+Si l'on travaille avec des contretermes, la masse est déjà la bonne dès le départ, et la condition devient $\mathrm{Re}\\,\tilde\Sigma(m\_P^2)=0$&nbsp;: la self-énergie n'a plus le droit de déplacer le pôle.
 
 </details>
 
+Savourez ce qui vient de se passer. Chaque diagramme, pris seul, a son pôle en $p^2=m^2$, la mauvaise masse. Mille diagrammes aussi. Aucune somme finie ne peut le déplacer d'un cheveu. Et pourtant, la somme **de tous** le déplace.
+
+<div class="dyn-fig">
+<div class="fig-titre">Déplacer un pôle</div>
+<div class="tq-pole"></div>
+<p class="dyn-cap">En rose, la somme des $N$ premiers colliers. En bleu, la somme complète. Augmentez $N$&nbsp;: loin du pôle, l'accord devient parfait. Mais la courbe rose reste obstinément accrochée à l'ancienne masse.</p>
 </div>
 
-La self-énergie ne se contente pas de déplacer la masse par sa <i>valeur</i> au pôle, elle mange aussi une fraction du champ par sa <i>pente</i>. Deux informations distinctes, extraites du même objet à deux ordres du développement.
+### Le couplage habillé
 
-<div id="theo">
+Même traitement pour l'interaction. On prend tous les diagrammes à quatre pattes, et l'on retire l'habit des pattes, déjà compté dans $\tilde\Sigma$.
 
-Il y a deux manières de mener les affaires, et les deux se rencontrent dans la littérature&nbsp;:
-
-<ul style="margin-top:0.5em;">
-<li><b>Sans contretermes</b>&nbsp;: on garde le lagrangien nu, et la condition $m_{\mathrm P}^2 = m^2 + \operatorname{Re}\tilde\Sigma(m_{\mathrm P}^2)$ dit que la self-énergie <i>déplace</i> la masse, d'un décalage potentiellement infini (le choix logique pour le gaz d'électrons, où les divergences sont bénignes).</li>
-<li><b>Avec contretermes</b>&nbsp;: on écrit le lagrangien directement en fonction de $m_{\mathrm P}$, les contretermes entrent dans $\tilde\Sigma$, et la <b>condition de renormalisation</b> devient
-
-<p style="text-align:center;">
-$\displaystyle
-\operatorname{Re}\tilde\Sigma(p^2 = m_{\mathrm P}^2) = 0
-$
-</p>
-
-La masse part de la bonne valeur et l'on exige qu'elle n'en bouge plus (le choix de l'électrodynamique quantique).</li>
-</ul>
-
+<div class="schema">
+<div class="tqc-fig" style="max-width:440px"><img src="/vertexampute.png" alt="On ampute les quatre propagateurs habillés pour garder le cœur de l&#x27;interaction"></div>
+<p class="schema-cap">On garde le cœur, la <b>fonction de vertex</b> $-{\mathrm{i}}\tilde\Gamma$.</p>
 </div>
 
-<br>
-
-### La fonction de vertex et la naissance du point de renormalisation
-
-Le même traitement s'applique au couplage. Physiquement, le couplage change parce que les fluctuations du vide <b>écrantent</b> l'interaction entre deux particules, exactement comme le nuage électronique écrantait la charge test du premier chapitre.
-
-Le plan est calqué sur celui de la self-énergie&nbsp;: isoler un objet qui concentre tout l'habillage du vertex, puis lui imposer une condition qui le relie à une mesure. Mais la deuxième étape va réserver une surprise, et c'est elle qui ouvre le chapitre suivant.
-
-Considérons la fonction de Green à quatre points de la théorie en interaction, celle qui décrit la diffusion de deux particules. Elle contient deux sortes d'information mélangées&nbsp;: ce qui arrive aux particules <i>pendant</i> qu'elles interagissent, et ce qui leur arrive <i>avant et après</i>, c'est-à-dire l'habillage de chacune des quatre pattes, déjà entièrement décrit par la self-énergie de la section précédente.
-
-Compter deux fois la même physique n'aurait aucun sens. On ampute donc les quatre propagateurs complets des pattes externes&nbsp;:
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:520px;max-width:100%;">
-<img src="/vertexampute.png" style="box-shadow:none;background:none;">
+<div class="schema">
+<div class="tqc-fig" style="max-width:460px"><img src="/vertexcontributions.png" alt="Les premières contributions à la fonction de vertex : contact et trois canaux"></div>
 </div>
 
-<div id="def">
+C'est un couplage effectif, celui que ressentent les particules réelles. Mais il y a une différence avec la masse. La masse a une définition sans ambiguïté&nbsp;: l'endroit du pôle. Le couplage, lui, est une **fonction** de l'énergie de la collision, sans aucun point remarquable. Pour en tirer un nombre, il faut décider où on le lit. C'est notre $(s\_0,t\_0,u\_0)$, le **point de renormalisation**.
 
-La <b>fonction de vertex</b> de la théorie $\phi^4$ est la somme de tous les diagrammes connexes à quatre pattes, amputés&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
--\mathrm i\tilde\Gamma = \sum\begin{pmatrix}\text{diagrammes connexes à 4 points,}\\ \text{pattes externes amputées}\end{pmatrix}
-$
-</p>
-
-Autrement dit, la fonction de Green complète à quatre points se reconstruit en rebranchant les propagateurs habillés&nbsp;: $\tilde G(p_1)\tilde G(p_2)\big[-\mathrm i\tilde\Gamma\big]\tilde G(p_3)\tilde G(p_4)$.
-
+<div class="schema">
+<div class="tqc-fig" style="max-width:420px"><img src="/courberen.png" alt="Couplage mesuré en fonction de l&#x27;échelle, avec deux points de lecture"></div>
+<p class="schema-cap">Deux physiciens, deux points de lecture, deux valeurs du couplage. Et une seule physique&nbsp;: la courbe.</p>
 </div>
 
-Deux conventions accompagnent cette définition, et les oublier désaccorde tous les facteurs&nbsp;:
-
-<ul style="margin-top:0.5em;">
-<li>$-\mathrm i\tilde\Gamma$ <b>n'inclut pas</b> la fonction delta globale de conservation de l'énergie-impulsion, contrairement à la règle de Feynman du vertex nu, qui s'écrit $(2\pi)^4\delta^{(4)}(p_4+p_3-p_2-p_1)\,(-\mathrm i\lambda)$&nbsp;;</li>
-<li>le signe est choisi pour qu'<b>au premier ordre</b> on retrouve exactement le vertex nu, $-\mathrm i\tilde\Gamma = -\mathrm i\lambda$. C'est ce choix qui rend légitime de parler de $\tilde\Gamma$ comme d'un «&nbsp;couplage effectif&nbsp;».</li>
-</ul>
-
-La fonction de vertex est donc un vertex <i>effectif</i>&nbsp;: elle se branche entre quatre propagateurs comme le vertex nu, mais elle raconte comment les particules <b>réelles</b> interagissent une fois toutes les particules virtuelles prises en compte. Les premières contributions&nbsp;:
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:760px;max-width:100%;">
-<img src="/vertexcontributions.png" style="box-shadow:none;background:none;">
-</div>
-
-Au deuxième ordre, avec le contreterme du chapitre précédent, c'est le calcul que nous avons déjà mené&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
--\mathrm i\tilde\Gamma(p_1,p_2,p_3) = -\mathrm i\lambda - \mathrm ia\lambda^2\,(\ln s + \ln t + \ln u)
-$
-</p>
-
-
-Pour la masse, la marche à suivre était claire&nbsp;: la masse physique est la position du pôle du propagateur, un point remarquable que la fonction porte en elle, sans qu'aucun choix ne soit demandé.
-
-Pour le couplage, rien de tel. La fonction de vertex est une <b>fonction des impulsions</b>, sans pôle ni aucun autre point distingué. Pour en extraire un nombre unique qui mériterait le nom de couplage physique, il faut décider en quelles impulsions on la lit, et rien dans la théorie ne dicte ce choix&nbsp;:
-
-<div id="def">
-
-<p style="text-align:center;">
-$\displaystyle
--\mathrm i\lambda_{\mathrm P} = -\mathrm i\tilde\Gamma(p_1,p_2,p_3)\Big|_{s_0,\,t_0,\,u_0}
-$
-</p>
-
-Le triplet $(s_0, t_0, u_0)$, librement choisi, s'appelle le <b>point de renormalisation</b>.
-
-</div>
-
-Cette liberté n'est pas un aveu de faiblesse&nbsp;: c'est la situation de tout physicien qui mesure une grandeur relative. On ne mesure jamais une altitude dans l'absolu, mais toujours par rapport à un niveau de référence, et deux cartes qui prennent des références différentes restent parfaitement cohérentes entre elles. Le point de renormalisation est le niveau de la mer du couplage.
-
-Voyons ce choix payer immédiatement sur un calcul en perturbation <i>non</i> renormalisée, c'est-à-dire sans contretermes, en traînant explicitement la coupure $\Lambda$.
-
-<div id="preuve">
-
-Deux expressions sont disponibles, toutes deux au deuxième ordre, et toutes deux divergentes. D'abord la définition du couplage physique, obtenue en lisant $\tilde\Gamma$ au point de renormalisation&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
--\mathrm i\lambda_{\mathrm P} = -\mathrm i\lambda + \mathrm ia\lambda^2\big(3\ln\Lambda^2 - \ln s_0 - \ln t_0 - \ln u_0\big)
-$
-</p>
-
-Ensuite l'amplitude que l'on veut prédire, aux impulsions $s$, $t$, $u$ de l'expérience&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\mathrm i\mathcal M = -\mathrm i\lambda + \mathrm ia\lambda^2\big(3\ln\Lambda^2 - \ln s - \ln t - \ln u\big)
-$
-</p>
-
-Premier pas, inverser&nbsp;:
-
-On extrait $\lambda$ de la première relation&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
--\mathrm i\lambda = -\mathrm i\lambda_{\mathrm P} - \mathrm ia\lambda_{\mathrm P}^2\big(3\ln\Lambda^2 - \ln s_0 - \ln t_0 - \ln u_0\big) + O(\lambda^3)
-$
-</p>
-
-Le remplacement de $\lambda^2$ par $\lambda_{\mathrm P}^2$ dans le terme correctif est légitime&nbsp;: les deux quantités $\lambda$ et $\lambda_{\mathrm P}$ ne diffèrent que d'un terme d'ordre $\lambda^2$ d'après la première équation.
-
-Deuxième pas, injecter&nbsp;: 
-
-On reporte dans l'amplitude&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\mathrm i\mathcal M = -\mathrm i\lambda_{\mathrm P}
-+ \mathrm ia\lambda_{\mathrm P}^2\Big[\big(3\ln\Lambda^2 - \ln s - \ln t - \ln u\big) - \big(3\ln\Lambda^2 - \ln s_0 - \ln t_0 - \ln u_0\big)\Big]
-$
-</p>
-
-Troisième pas, regarder ce qui s'annule&nbsp;: 
-
-Les deux crochets portent <i>le même</i> $3\ln\Lambda^2$, avec le même coefficient, et la soustraction l'élimine. Les logarithmes des impulsions, eux, survivent en se regroupant en rapports&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\mathrm i\mathcal M = -\mathrm i\lambda_{\mathrm P}
-- \mathrm ia\lambda_{\mathrm P}^2\left[\ln\frac{s}{s_0} + \ln\frac{t}{t_0} + \ln\frac{u}{u_0}\right] + O(\lambda^3)
-$
-</p>
-
-</div>
-
-Le troisième pas mérite qu'on s'y arrête, car c'est lui qui explique <i>pourquoi</i> la manœuvre pouvait réussir. Le terme divergent $3\ln\Lambda^2$ <b>ne dépend pas des impulsions externes</b>&nbsp;: il est le même quelle que soit l'énergie de la collision. Il figure donc à l'identique dans l'amplitude et dans sa valeur au point de référence, et disparaît dès qu'on soustrait l'une de l'autre. Une divergence qui aurait dépendu de $s$, $t$ ou $u$ n'aurait pas pu être absorbée dans la définition d'une constante, et la théorie n'aurait pas été renormalisable. Toute la renormalisabilité tient dans cette indépendance.
-
-Le résultat s'énonce alors simplement&nbsp;: l'amplitude s'exprime en fonction du couplage physique, et les impulsions ne sont mesurées que <i>relativement au point de renormalisation</i>. La version avec contretermes donne le même résultat, sans jamais avoir à transporter de $\ln\Lambda$.
-
-Reste la conclusion, plus grosse qu'elle n'en a l'air. La valeur de $\lambda_{\mathrm P}$ dépend du point $(s_0,t_0,u_0)$ où on l'a définie&nbsp;: le couplage physique n'est pas un nombre, c'est la <b>valeur d'une fonction en un point qu'on a choisi</b>. Deux physiciens ayant choisi des points différents mesurent des couplages différents et décrivent pourtant la même physique, puisque la courbe entière est la même. La question «&nbsp;comment $\lambda_{\mathrm P}$ dépend-il de l'échelle&nbsp;?&nbsp;» est la porte du chapitre suivant.
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:460px;max-width:100%;">
-<img src="/courberen.png" style="box-shadow:none;background:none;">
-</div>
-
-<br>
-
-### Bilan
-
-<div id="grosseformule">
-
-<p style="text-align:center;">
-$\displaystyle
-\text{diagrammes à 2 pattes}
-\;\xrightarrow{\ \text{blocs 1PI}\ }\;
-\tilde\Sigma(p)
-\;\xrightarrow{\ \text{série géométrique (Dyson)}\ }\;
-\tilde G = \frac{\mathrm i}{p^2 - m^2 - \tilde\Sigma + \mathrm i\epsilon}
-\;\xrightarrow{\ \text{pôle, résidu, Im}\ }\;
-m_{\mathrm P},\ Z,\ \Gamma
-\;\xrightarrow{\ \text{4 pattes amputées}\ }\;
-\tilde\Gamma
-\;\xrightarrow{\ (s_0,t_0,u_0)\ }\;
-\lambda_{\mathrm P}\ \text{définie à une échelle}
-$
-</p>
-</div>
-
-<br>
-
-### Pièges
-
-<ul>
-<li><b>Collision de notations</b>&nbsp;: $\tilde\Gamma$ est la fonction de vertex, $\Gamma_{\mathbf p}$ le taux de désintégration du premier chapitre. Aucun rapport entre les deux.</li>
-<li>$\tilde\Sigma$ est définie <b>amputée</b> et <b>sans delta global</b> de conservation&nbsp;: oublier l'une de ces conventions désaccorde tous les facteurs de la resommation.</li>
-<li>1PI signifie «&nbsp;survit à la coupure d'<i>une</i> ligne interne&nbsp;»&nbsp;: un diagramme connexe n'est pas forcément 1PI, et c'est l'unicité du découpage en blocs 1PI qui autorise la série géométrique sans double comptage.</li>
-<li>La resommation est une somme formelle&nbsp;: sa convergence n'est pas établie, mais elle accomplit ce qu'aucun ordre fini ne peut faire, déplacer le pôle. Tronquer la série après quelques termes redonnerait un pôle en $m$, pas en $m_{\mathrm P}$.</li>
-<li>Deux conditions de renormalisation cohabitent&nbsp;: $m_{\mathrm P}^2 = m^2 + \operatorname{Re}\tilde\Sigma$ (sans contretermes, décalage infini assumé) et $\operatorname{Re}\tilde\Sigma(m_{\mathrm P}^2) = 0$ (avec contretermes, masse verrouillée). Savoir laquelle un texte utilise avant de comparer des formules.</li>
-<li>La masse est définie par un pôle (sans ambiguïté), le couplage par un <b>choix</b> de point de renormalisation (arbitraire)&nbsp;: cette asymétrie n'est pas un défaut, c'est la graine du groupe de renormalisation.</li>
-<li>Le poids se calcule par $Z \approx 1 + \mathrm d\tilde\Sigma/\mathrm dp^2$ au pôle&nbsp;: la self-énergie ne déplace pas seulement la masse, sa <i>pente</i> mange une fraction du champ.</li>
-</ul>
-
-<br>
+Arrêtons-nous là-dessus. Le couplage physique n'est pas un nombre. **Il dépend de l'énergie à laquelle on regarde.** Ce qui semblait un détail de méthode est la découverte principale de la partie.
 
 ## Le groupe de renormalisation
 
-### Le renversement de Wilson
+### La constante qui varie
 
-Notre stratégie jusqu'ici consistait à cacher $\Lambda$&nbsp;: l'introduire pour régulariser, puis l'éliminer des prédictions. Kenneth Wilson propose l'inverse&nbsp;: <b>vivre avec la coupure</b>. Pour définir proprement une théorie, on admet qu'on intègre jusqu'à un $\Lambda$ librement choisi, et le bon choix dépend de la physique visée&nbsp;: pour des ondes sonores dans un gaz (échelle du centimètre), $\Lambda^{-1}$ de quelques microns convient&nbsp;; pour le nuage électronique d'un atome, on prendra $\Lambda^{-1}$ de la taille d'un noyau. La coupure n'est pas une honte, c'est une déclaration d'échelle d'intérêt. La question devient alors&nbsp;: <b>comment les prédictions, et donc les couplages, changent-ils quand on change l'échelle&nbsp;?</b> Répondre à cette question est tout le programme du groupe de renormalisation.
+Deux physiciens choisissent des échelles $\mu$ et $\mu\'$, et trouvent des couplages différents. Mais la même collision doit donner la même amplitude. En égalant leurs deux formules,
 
-Le chapitre précédent a préparé le terrain sans le dire. Reprenons l'amplitude à deux particules exprimée au point de renormalisation $s_0 = t_0 = u_0 = \mu^2$&nbsp;:
+<p>$$\lambda_P(\mu') = \lambda_P(\mu)+6a\,\lambda_P^2\,\ln\frac{\mu'}\mu$$</p>
 
-<div id="preuve">
+Pour deux échelles très voisines, c'est une équation différentielle&nbsp;:
 
-Deux physiciens choisissent deux points de renormalisation $\mu$ et $\mu'$. Chacun écrit la même amplitude physique&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">équation de flot</div>
 
-<p style="text-align:center;">
-$\displaystyle
-\mathrm i\mathcal M = -\mathrm i\lambda_{\mathrm P}(\mu) + \mathrm ia\,[\lambda_{\mathrm P}(\mu)]^2\left[\ln\frac{\mu^2}{s} + \ln\frac{\mu^2}{t} + \ln\frac{\mu^2}{u}\right]
-$
-</p>
+<p>$$\mu\,\frac{{\mathrm{d}}\lambda}{{\mathrm{d}}\mu} = \beta(\lambda)\qquad\text{ici}\quad\beta(\lambda) = \frac{3\lambda^2}{16\pi^2}$$</p>
 
-<p style="text-align:center;">
-$\displaystyle
-\mathrm i\mathcal M = -\mathrm i\lambda_{\mathrm P}(\mu') + \mathrm ia\,[\lambda_{\mathrm P}(\mu')]^2\left[\ln\frac{\mu'^2}{s} + \ln\frac{\mu'^2}{t} + \ln\frac{\mu'^2}{u}\right]
-$
-</p>
-
-En soustrayant les deux expressions (l'amplitude, elle, est unique), les termes en $s,t,u$ s'éliminent et il reste une relation entre les deux couplages&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\lambda_{\mathrm P}(\mu') = \lambda_{\mathrm P}(\mu) + 6a\,[\lambda_{\mathrm P}(\mu)]^2\,\ln\frac{\mu'}{\mu} + O(\lambda_{\mathrm P}^3)
-$
-</p>
-
-soit, sous forme différentielle,
-
-
-<p style="text-align:center;">
-$\displaystyle
-\mu\,\frac{\mathrm d\lambda_{\mathrm P}}{\mathrm d\mu} = 6a\,\lambda_{\mathrm P}^2 + O(\lambda_{\mathrm P}^3)
-$
-</p>
-
-
-<details style="background-color:#F4F4F4;border-radius:5px;padding:5px;">
-<summary>Le passage à la forme différentielle&nbsp;:</summary>
-
-Il suffit de rapprocher les deux points de renormalisation. Posons $\mu' = \mu + \mathrm d\mu$&nbsp;; alors $\ln(\mu'/\mu) = \ln(1 + \mathrm d\mu/\mu) \simeq \mathrm d\mu/\mu$, et la relation entre les deux couplages devient
-
-<p style="text-align:center;">
-$\displaystyle
-\lambda_{\mathrm P}(\mu + \mathrm d\mu) - \lambda_{\mathrm P}(\mu) = 6a\,\lambda_{\mathrm P}^2\,\frac{\mathrm d\mu}{\mu}
-$
-</p>
-</details>
-
-
-L'écriture $\mu\\,\mathrm d\lambda_{\mathrm P}/\mathrm d\mu$ n'est donc rien d'autre que $\mathrm d\lambda_{\mathrm P}/\mathrm d\ln\mu$&nbsp;: c'est la variation du couplage par <i>facteur multiplicatif</i> d'échelle, et non par incrément additif. C'est la bonne question à poser, puisque changer d'échelle signifie multiplier une énergie, jamais lui ajouter quelque chose.
-
-Le couplage <b>suit un flot</b> quand l'échelle varie, et l'équation qui le gouverne s'appelle équation de Gell-Mann–Low, ou équation de flot. La limite $\mu\to\infty$ interroge le comportement <b>ultraviolet</b> (hautes énergies, courtes distances), la limite $\mu\to0$ le comportement <b>infrarouge</b> (basses énergies, grandes distances).
+(équation de Gell-Mann et Low).
 
 </div>
 
-<br>
+Pourquoi un logarithme&nbsp;? Parce que changer d'échelle, c'est **multiplier** l'énergie, pas lui ajouter quelque chose. Passer de 1 à 10 GeV est le même geste que de passer de 10 à 100.
 
-<div id="def">
+Et regardez ce que l'équation ne contient pas&nbsp;: $\mu$ seul. La vitesse du changement ne dépend que du couplage lui-même. Une théorie est donc comme un bouchon posé sur une rivière&nbsp;: **là où il est, il sait où il va**. La rivière s'appelle le **flot de renormalisation**.
 
-Une théorie est un point $(g_1, g_2, \ldots)$ dans l'espace de ses constantes de couplage (pour $\phi^4$&nbsp;: $m$ et $\lambda$). Changer l'échelle déplace ce point le long d'une <b>trajectoire de renormalisation</b>&nbsp;: c'est le <b>flot de renormalisation</b>. 
+Là où $\beta=0$, l'eau est immobile. Ce sont les **points fixes**&nbsp;: la théorie y est la même à toutes les échelles.
 
-Pour un seul couplage, on visualise le flot par la <b>fonction $\beta$</b>,
+<div class="schema">
+<div class="tqc-fig" style="max-width:440px"><img src="/gscale.png" alt="Quatre fonctions bêta et le sens du flot"></div>
+<p class="schema-cap">Quatre rivières. En bas à gauche, un point fixe dont tout s'éloigne. En bas à droite, un point fixe vers lequel tout converge.</p>
+</div>
 
-<p style="text-align:center;">
-$\displaystyle
-\beta(g) = \frac{\mathrm dg}{\mathrm d\ln b}
-$<br>
-où $b$ est le facteur de changement d'échelle. 
-</p>
+<div class="dyn-fig">
+<div class="fig-titre">Suivre la rivière</div>
+<div class="tq-flot"></div>
+<p class="dyn-cap">Le couplage dérive vers la droite quand $\beta&gt;0$, vers la gauche quand $\beta&lt;0$. Cliquez dans le cadre du haut pour y poser une nouvelle famille de couplages. En bas, leurs valeurs en fonction de l'échelle. Remarquez comme un point fixe attractif fait oublier d'où l'on vient.</p>
+</div>
 
+### La méthode de Wilson
 
+Reste à comprendre **pourquoi** les couplages dépendent de l'échelle. Kenneth Wilson en donne la raison la plus simple du monde&nbsp;: regarder de plus loin, c'est faire la moyenne des détails.
 
-Les zéros de $\beta$ sont les <b>points fixes</b>&nbsp;: des théories invariantes d'échelle, où le flot s'arrête. Un point fixe est <b>attractif</b> si les trajectoires voisines convergent vers lui, <b>répulsif</b> si elles s'en écartent&nbsp;; et un même point peut être attractif d'un côté, répulsif de l'autre.
+Il ne cherche plus à cacher $\Lambda$. Il l'assume&nbsp;: c'est la finesse à laquelle on a décidé de regarder. Puis il recule d'un pas. Son zoom arrière se fait en trois temps.
+
+**1. Flouter.** On sépare le champ en modes lents et modes rapides, ceux dont l'impulsion est entre $\Lambda/b$ et $\Lambda$. On fait la somme sur toutes les configurations des modes rapides.
+
+<div class="schema">
+<div class="tqc-fig" style="max-width:260px"><img src="/wilson1.png" alt="La bande des modes rapides, entre Lambda sur b et Lambda, est éliminée"></div>
+</div>
+
+**2. Réduire.** L'image floue est comparée à l'originale en la rapetissant d'un facteur $b$&nbsp;: les impulsions sont multipliées par $b$, et la coupure revient à $\Lambda$.
+
+<div class="schema">
+<div class="tqc-fig" style="max-width:300px"><img src="/wilson2.png" alt="La plage des modes lents est étirée pour retrouver la coupure Lambda"></div>
+</div>
+
+**3. Ajuster le contraste.** On multiplie le champ par un facteur, pour que son terme de gradient retrouve son $\frac12$.
+
+Si le lagrangien obtenu a la même forme, avec d'autres coefficients, on a trouvé une règle $g\to g\'$. On recommence, encore et encore&nbsp;: c'est le flot.
+
+<div class="encadre">
+<div class="encadre-titre">Moyenner n'est pas jeter</div>
+
+Le premier temps est le plus subtil. On ne se contente pas d'effacer les modes rapides. On **somme** sur eux, comme on calcule la probabilité d'un événement en sommant sur tout ce qu'on n'observe pas. Leur influence reste, cachée dans les nouveaux coefficients. De même, on n'a pas besoin de suivre les molécules de l'eau pour décrire une vague. Mais leur agitation est bien là, dans un coefficient appelé viscosité.
 
 </div>
 
-<!-- Figure à redessiner (L&B fig. 34.2) : quatre petits graphes de β(g) en fonction de g, avec des flèches sur l'axe g indiquant le sens du flot. (a) β > 0 partout : flèches vers la droite, g file à l'infini ; (b) β < 0 partout : flèches vers la gauche, g retombe à 0 ; (c) β s'annule en g* en montant : flèches divergeant de g* (point fixe répulsif) ; (d) β s'annule en g* en descendant : flèches convergeant vers g* (point fixe attractif) -->
-<div style="position:relative;margin-left:auto;margin-right:auto;width:540px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/gscale.png" style="box-shadow:none;background:none;">
+<div class="schema">
+<div class="tqc-fig" style="max-width:460px"><img src="/signalrenorm.png" alt="Un signal, sa version lissée, et sa version lissée puis réduite"></div>
+<p class="schema-cap">(a) Le champ d'origine. (b) Flouté. (c) Réduit. Il faut comparer (a) et (c), qui ont la même finesse. S'ils se ressemblent, le système est à un point fixe. Si (c) est plus lisse, il va vers l'ordre. S'il est plus haché, vers le désordre.</p>
 </div>
 
-### La méthode de Wilson en trois pas
+Une remarque sur le nom. Ce n'est pas un groupe, parce qu'on ne peut pas revenir en arrière&nbsp;: d'une photo floue, on ne reconstruit pas la nette. Cette perte n'est pas un défaut. Si l'on oublie les détails, alors des systèmes très différents peuvent finir par se ressembler. Toute la partie&nbsp;12 est là.
 
-La dérivation ci-dessus était un raccourci. La méthode systématique part de l'intégrale fonctionnelle euclidienne $Z(\Lambda) = \int_\Lambda\mathcal D\phi\\,e^{-\int\mathrm d^dx\\,\mathcal L[\phi]}$, où l'indice $\Lambda$ ordonne d'intégrer sur les configurations dont les composantes de Fourier vont jusqu'à $\Lambda$. On découpe le champ en composantes <b>lentes</b> et <b>rapides</b>&nbsp;:
+<div class="encadre anecdote">
+<div class="encadre-titre">Le professeur qui ne publiait rien</div>
 
-<p style="text-align:center;">
-$\displaystyle
-\tilde\phi(p) = \tilde\phi_{\mathrm s}(p)\ \text{pour } 0 \leq |p| \leq \Lambda/b
-$
-</p>
-
-<p style="text-align:center;">
-$\displaystyle
-\tilde\phi(p) = \tilde\phi_{\mathrm f}(p)\ \text{pour } \Lambda/b \leq |p| \leq \Lambda
-$
-</p>
-
-<p style="text-align:center;">
-avec $b > 1$.
-</p>
-
-Puis trois pas&nbsp;:
-
-<ul style="margin-top:0.5em;">
-<li>Pas I&nbsp;: <b>Intégrer les modes rapides.</b> On effectue la partie de l'intégrale fonctionnelle qui porte sur $\phi_{\mathrm f}$. L'effet est celui d'une paire de lunettes qu'on retire&nbsp;: les détails fins disparaissent, le champ a l'air plus lisse. Le résultat se range dans une correction $\delta\mathcal L[\phi_{\mathrm s}]$ à l'action des modes lents. C'est le pas difficile, en général impossible exactement&nbsp;: on le fait en perturbation.</li>
-</ul>
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:240px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/wilson1.png" style="box-shadow:none;background:none;">
-</div>
-
-{{%notice type="note" round="true"%}}
-L'intégrale du pas I n'est pas une intégrale sur les impulsions&nbsp;: c'est l'<b>intégrale fonctionnelle</b>
-$\int\mathcal D\phi_{\mathrm f}$, c'est-à-dire une somme sur toutes les <i>configurations possibles</i> du champ rapide. C'est très exactement une marginalisation au sens des probabilités&nbsp;: de même qu'on passe d'une loi jointe à une loi marginale par $P(x)=\int P(x,y)\\,\mathrm dy$, on passe ici de $Z=\int\mathcal D\phi_{\mathrm s}\mathcal D\phi_{\mathrm f}\\,\mathrm e^{-S}$ à $Z=\int\mathcal D\phi_{\mathrm s}\\,\mathrm e^{-S_{\text{eff}}[\phi_{\mathrm s}]}$.<br>
-L'anglais dit <i>integrate out</i>, «&nbsp;éliminer par intégration&nbsp;», et le
-français perd le <i>out</i> en route.<br><br>
-<b>On ne jette pas les modes rapides, on les moyenne</b>. Leur influence survit, encodée dans le $\delta\mathcal L$ qui modifie les couplages des modes lents. Une simple troncature ne produirait aucun flot.
-{{%/notice%}}
-
-<ul>
-<li>Pas II&nbsp;: <b>Rééchelonner les impulsions</b>. Le champ lissé vit sur $[0, \Lambda/b]$&nbsp;: pour le comparer loyalement à la théorie de départ, on pose $p' = b\,p$, ce qui redéploie l'espace des impulsions sur $[0, \Lambda]$.</li>
-</ul>
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:220px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/wilson2.png" style="box-shadow:none;background:none;">
-</div>
-
-<ul>
-<li>Pas III&nbsp;: <b>Rééchelonner les champs.</b> On pose $\tilde\phi(p'/b) = b^{\,d - d_\phi}\,\tilde\phi'(p')$, en choisissant l'exposant $d_\phi$ (baptisé, dans le jargon volontiers ésotérique du domaine, <b>dimension anomale</b>) pour laisser invariant le terme jugé dominant, en pratique le terme de gradient.</li>
-</ul>
-
-Si tout se passe bien, le lagrangien final a <b>la même forme</b> que le lagrangien initial, avec des couplages modifiés&nbsp;: on a fabriqué la transformation $g_i \to g_i'$, et il suffit de l'itérer en pensée pour engendrer le flot complet. En posant $b = e^\ell$ et en envoyant $\ell\to\infty$, on suit la physique aux grandes longueurs d'onde.
-
-
-{{%notice type="note" round="true"%}}
-Le «&nbsp;groupe&nbsp;» de renormalisation n'est pas un groupe, et il vaut la peine de comprendre pourquoi. Les changements d'échelle purs forment bien un groupe, mais l'opération complète (intégrer une coquille de modes rapides, <i>puis</i> rééchelonner) détruit de l'information&nbsp;: les détails fins sont perdus et rien ne permet de les reconstruire. La transformation n'a pas d'inverse&nbsp;: c'est un <b>semi-groupe</b> (loi de composition interne associative, sans inverses). Cette irréversibilité n'est pas un défaut technique, c'est le contenu physique de la méthode&nbsp;: la physique de basse énergie oublie les détails microscopiques, et c'est précisément ce qui rendra l'universalité possible au chapitre suivant.
-{{%/notice%}}
-
-Illustration schématique des trois pas, sur une réalisation d'un champ représenté le long d'une direction&nbsp;:
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:620px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/signalrenorm.png" style="box-shadow:none;background:none;">
-</div>
-
-Comment lire la figure&nbsp;? Après le pas I, le champ (b) est plus lisse que (a), mais c'est trivial&nbsp;: on vient de lui retirer ses hautes fréquences. Surtout, (a) et (b) n'ont pas la même coupure et <b>ne sont pas comparables</b>.<br>
-C'est le rétrécissement des pas II et III qui ramène la coupure à $\Lambda$ et rend enfin la comparaison légitime. La comparaison qui porte toute l'information est donc <b>(a) contre (c)</b>, et elle se lit ainsi&nbsp;:
-<ul>
-<li>(c) statistiquement indiscernable de (a)&nbsp;: on est au <b>point fixe</b>, le système est invariant d'échelle&nbsp;;</li>
-<li>(c) plus lisse, tendant vers une valeur uniforme non nulle&nbsp;: le flot va vers la phase <b>ordonnée</b>, la fenêtre finit dans un seul domaine&nbsp;;</li>
-<li>(c) plus haché, tendant vers du bruit décorrélé&nbsp;: le flot va vers la phase <b>désordonnée</b>.</li>
-</ul>
-Dans les deux cas non critiques, la raison est la même&nbsp;: $\xi' = \xi/b$, la longueur de corrélation rétrécit à chaque étape mesurée en unités de la maille. Seul $\xi = \infty$ y résiste, et c'est la définition du point critique.
-
-{{%notice type="note" round="true"%}}
-<b>Deux limites du dessin, à garder en tête.</b><br><br>
-La transformation porte en réalité sur l'<b>action</b>, non sur une configuration particulière&nbsp;: ce que l'on voit ici est une réalisation tirée au sort, pas l'objet sur lequel le groupe de renormalisation agit.<br><br>
-Et le passage de (a) à (b) apparaît comme une simple <b>troncature</b>, alors que l'élimination des modes rapides engendre aussi une correction $\delta\mathcal L$ aux couplages des modes lents. Cette moitié-là de l'opération est invisible sur le tracé, et c'est pourtant elle qui porte toute la physique du procédé.
-{{%/notice%}}
-
-<br>
-
-### Application 1&nbsp;: la liberté asymptotique
-
-La théorie des perturbations est un développement en puissances des couplages&nbsp;: elle marche là où ils sont petits. Or ils varient avec l'échelle. En électrodynamique quantique, la fonction $\beta$ de la charge est <b>positive</b> ($\mu\\,\mathrm de/\mathrm d\mu = |e|^3/12\pi^2$ au premier ordre, dérivée dans un chapitre ultérieur)&nbsp;: la charge effective croît vers l'ultraviolet et décroît vers l'infrarouge. L'image physique est l'<b>écrantage</b>&nbsp;: le vide, peuplé de paires virtuelles polarisables, se comporte comme un diélectrique, et plus on s'approche de la charge (hautes impulsions), moins elle est masquée, donc plus elle paraît grande. La théorie des perturbations de l'électrodynamique est excellente à basse énergie et se dégrade en montant.
-
-Pour une classe de théories, dont les théories de jauge non abéliennes de Yang–Mills (chapitre ultérieur), la surprise est totale&nbsp;: $\beta$ est <b>négative</b>. Le couplage fond vers l'ultraviolet et enfle vers l'infrarouge. C'est la <b>liberté asymptotique</b>&nbsp;: la théorie est presque libre à haute énergie et férocement couplée à basse énergie. Le vide non abélien <i>anti-écrante</i>, les gluons virtuels portant eux-mêmes la charge de couleur et renforçant le champ au lieu de le masquer. Le phénomène explique d'un coup les deux visages de l'interaction forte&nbsp;: dans les expériences de diffusion profondément inélastique, les quarks frappés à très haute énergie se comportent comme des particules quasi libres, tandis qu'à basse énergie le couplage devient si fort qu'aucun quark ne peut être isolé (on ne les trouve qu'en états liés, mésons et baryons). Une image mécanique aide&nbsp;: des masses reliées par des ressorts interagissent faiblement à courte distance et de plus en plus fort à mesure qu'on les écarte.
-
-<br>
-
-### Application 2&nbsp;: la localisation d'Anderson
-
-Question de matière condensée&nbsp;: un métal cristallin conduit, mais que se passe-t-il quand on le salit de plus en plus&nbsp;? Anderson a compris en 1958 qu'au-delà d'un désordre critique, la diffusion sur les impuretés cesse d'être diffusive&nbsp;: les électrons se <b>localisent</b> dans des états liés et le métal devient isolant. Le point de bascule s'appelle le seuil de mobilité. Le groupe de renormalisation transforme cette intuition en théorème, et Thouless a identifié le bon couplage&nbsp;: la conductance sans dimension $g = \hbar G(L)/e^2$ d'un échantillon de taille $L$, avec pour fonction de flot
-
-<p style="text-align:center;">
-$\displaystyle
-\beta(g) = \frac{\mathrm d\ln g}{\mathrm d\ln L}
-$
-</p>
-
-Les deux régimes limites se calculent par analyse dimensionnelle&nbsp;: un métal a $G(L) \propto L^{d-2}$ ($G = \sigma L$ en dimension 3), donc $\beta \approx d-2$ à grand $g$&nbsp;; un isolant a $G \propto e^{-L/\xi}$, donc $\beta \approx \ln g$ à petit $g$, très négatif. En raccordant les deux limites, tout se lit sur le graphe. 
-
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:420px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/anderson.png" style="box-shadow:none;background:none;">
-</div>
-
-
-En dimension 3, la courbe $\beta(g)$ traverse zéro en un point fixe répulsif $g_c$&nbsp;: c'est le seuil de mobilité, plus propre que $g_c$, le flot emporte vers le métal&nbsp;; plus sale, il emporte vers l'isolant. En dimensions 1 et 2, la courbe reste sous zéro&nbsp;: <b>aucun point fixe, aucun seuil</b>. La moindre poussière suffit, à taille assez grande, à rendre le système isolant. Un énoncé profond obtenu en raccordant deux asymptotes.
-
-<br>
-
-### Application 3&nbsp;: la transition de Kosterlitz–Thouless
-
-Voici le plus beau retour sur investissement de la partie précédente. Le théorème de Coleman–Mermin–Wagner interdit toute brisure spontanée d'une symétrie continue en deux dimensions spatiales&nbsp;: pas de transition magnétique ordinaire pour un aimant plan. Et pourtant une transition existe, d'un type entièrement nouveau&nbsp;: une <b>transition de phase topologique</b>, qui sépare deux régimes des <i>vortex</i> (découverts au chapitre sur les objets topologiques).
-
-Le modèle est le champ complexe de module 1, $\phi(\mathbf x) = e^{\mathrm i\theta(\mathbf x)}$, appelé modèle $XY$ bidimensionnel&nbsp;: une flèche plane en chaque point. Nous connaissons déjà l'objet central&nbsp;: le vortex <i>global</i> (non jaugé), dont on avait établi que l'énergie diverge logarithmiquement. 
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:340px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/vortexantivortex.png" style="box-shadow:none;background:none;">
-</div>
-
-
-Ce qui était une pathologie devient ici le moteur de toute la physique. L'action euclidienne d'un vortex vaut
-
-<p style="text-align:center;">
-$\displaystyle
-S = S^{\text{cœur}}(a) + \pi K\,\ln(L/a)$<br>
-avec  $\displaystyle K = \frac{J}{T}$
-</p>
-
-
-où $J$ est la <b>raideur</b> du champ de spins (le coût de ses déformations, la rigidité générique des phases ordonnées), $a$ la taille du cœur et $L$ celle du système.
-
-<div id="preuve">
-
-L'argument d'équilibre énergie-entropie, dû à Kosterlitz et Thouless, tient en quelques lignes et donne déjà la température de transition. 
-
-À température finie, on minimise l'énergie libre $F = U - TS_{\text{ent}}$ et non l'énergie. Un vortex coûte $U = \pi J\ln(L/a)$, mais il rapporte de l'entropie&nbsp;: son cœur peut se placer en $(L/a)^2$ endroits, d'où $S_{\text{ent}} = 2k_{\mathrm B}\ln(L/a)$. 
-
-Le bilan&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-F = \big(\pi J - 2k_{\mathrm B}T\big)\,\ln(L/a)
-$
-</p>
-
-Les deux termes croissent avec le <i>même</i> logarithme&nbsp;: la compétition ne dépend pas de la taille, seulement du signe du préfacteur. En dessous de $k_{\mathrm B}T = \pi J/2$, l'énergie gagne et les vortex libres sont interdits&nbsp;; au-dessus, l'entropie gagne et les vortex prolifèrent. 
-
-Ce raisonnement à un seul vortex ignore les interactions entre vortex et l'écrantage mutuel des paires&nbsp;; le traitement complet passe par le flot de renormalisation ci-dessous, et il confirme le seuil.
+Kenneth Wilson, à l'université Cornell, travaillait depuis des années sur des questions obscures et ne publiait presque rien, au point que ses collègues s'inquiétaient. En 1971, il fait paraître deux articles qui expliquent les transitions de phase. Il reçoit seul le prix Nobel, en 1982. Il passa ensuite une bonne partie de sa carrière à défendre le calcul par ordinateur et à réformer l'enseignement des sciences.
 
 </div>
 
-L'analyse de renormalisation suit deux couplages en fonction de l'échelle&nbsp;: $K^{-1} = T/J$ (l'inverse de la raideur réduite) et la <b>fugacité</b> $y = e^{-S^{\text{cœur}}(a)}$, qui mesure à quel point le système sent la présence des vortex (petit $y$&nbsp;: cœurs coûteux et rares&nbsp;; grand $y$&nbsp;: vortex libres bon marché).
+### Première surprise&nbsp;: la liberté asymptotique
 
-<!-- Figure à redessiner (L&B fig. 34.9) : plan (K⁻¹ en abscisse, y en ordonnée). Des trajectoires de flot : dans la région de droite, elles montent vers K⁻¹, y → ∞ (annoter « phase haute température ») ; dans le coin inférieur gauche, elles plongent vers l'axe y = 0 et s'y arrêtent (annoter « phase basse température ») ; la séparatrice aboutit au point K⁻¹ = π/2 sur l'axe. Légende : le flot de Kosterlitz–Thouless ; la ligne de points fixes y = 0 se termine en K⁻¹ = π/2 -->
-<div style="position:relative;margin-left:auto;margin-right:auto;width:380px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/flowkt.png" style="box-shadow:none;background:none;">
+En électrodynamique, $\beta\gt 0$. Une charge polarise le vide autour d'elle, et cet habit la masque. Plus on approche, plus on traverse le nuage, **plus la charge paraît grande**. C'est l'écrantage, celui du métal.
+
+On croyait que c'était une loi générale. En 1973, David Gross, Frank Wilczek et David Politzer calculent la fonction $\beta$ de la force qui lie les quarks. Elle est **négative**. Plus on approche, plus la force faiblit. La raison, que nous verrons à la partie&nbsp;17, est que les gluons portent eux-mêmes la charge à laquelle ils sont sensibles&nbsp;: l'habit, au lieu de masquer, amplifie.
+
+Les deux visages des quarks s'expliquent d'un coup. Frappés très fort, ils semblent presque libres. Mais si l'on essaie d'en écarter deux, la force ne lâche jamais prise, et l'on n'a jamais vu un quark seul.
+
+### Deuxième surprise&nbsp;: la poussière arrête le courant
+
+Prenez un cristal conducteur, et salissez-le. On s'attend à ce qu'il conduise de moins en moins bien. En 1958, Philip Anderson affirme qu'au-delà d'une certaine saleté, il ne conduit **plus du tout**&nbsp;: les ondes des électrons, diffusées de partout, interfèrent et se retrouvent piégées.
+
+La question se prête au jeu des échelles. Soit $g$ la conductance d'un cube de côté $L$. Que devient-elle si l'on double $L$&nbsp;? Pour un bon métal, $g\propto L^{d-2}$&nbsp;: la conductance augmente avec la section $L^{d-1}$ et diminue avec la longueur $L$. Donc $\beta={\mathrm{d}}\ln g/{\mathrm{d}}\ln L\approx d-2$. Pour un isolant, $g\propto{\mathrm{e}}^{-L/\xi}$, et $\beta\approx\ln g$, très négatif. Entre les deux, on trace une courbe lisse&nbsp;:
+
+<div class="schema">
+<div class="tqc-fig" style="max-width:400px"><img src="/anderson.png" alt="Fonction bêta de la conductance en dimension 1, 2 et 3"></div>
 </div>
 
-Le diagramme de flot raconte deux destins. La plupart des trajectoires filent vers $K^{-1}, y \to\infty$ (en haut à droite)&nbsp;: c'est la phase de haute température, où les vortex libres prolifèrent, brouillent le champ à l'infini, et où la raideur cesse de compter. 
+En dimension 3, la courbe coupe l'axe&nbsp;: il y a un seuil, en deçà duquel tout devient isolant. En dimension 1 et 2, elle reste en dessous. **La moindre poussière finit par bloquer un fil ou une couche mince, s'ils sont assez grands.** Un énoncé profond, obtenu en reliant deux limites évidentes par un trait de crayon.
 
-Mais en bas à gauche, des trajectoires aboutissent sur des points fixes de l'axe $y = 0$, à $K$ fini&nbsp;: c'est la phase de basse température. La fugacité nulle signifie que les vortex n'y survivent qu'en <b>paires liées vortex-antivortex</b>, des dipôles topologiques&nbsp;: vu de loin, le tourbillon horaire de l'un annule le tourbillon antihoraire de l'autre, le champ redevient uniforme à l'infini, et la paire ne coûte qu'une énergie <i>finie</i>. Le système garde une raideur non nulle, la signature d'un ordre (exotique), sans jamais violer Mermin–Wagner puisque l'aimantation moyenne reste nulle. 
+### Troisième surprise&nbsp;: des tourbillons qui se séparent
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:540px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/dipolesvortex.png" style="box-shadow:none;background:none;">
+Terminons par nos vortex de la [partie&nbsp;10](../tqc10/). Sur un plan couvert de flèches, aucune aimantation n'est possible. Et pourtant, il y a une transition.
+
+<div class="schema">
+<div class="tqc-fig" style="max-width:360px"><img src="/vortexantivortex.png" alt="Un vortex et un antivortex"></div>
 </div>
 
-La transition, à $K^{-1} = \pi/2$ (on retrouve le $k_{\mathrm B}T = \pi J/2$ de l'argument entropique), est le <b>déliement des vortex</b>&nbsp;: en chauffant, les dipôles se dissocient et les charges topologiques se libèrent. Kosterlitz et Thouless ont reçu le prix Nobel 2016 pour cette physique (avec Haldane, et Berezinskii l'avait découverte indépendamment en Union soviétique).
+Si l'on note $J$ la raideur des flèches, un vortex isolé coûte l'énergie $\pi J\ln(L/a)$, où $a$ est la taille de son cœur. Mais il a $(L/a)^2$ places où se mettre, donc une entropie $2k\_B\ln(L/a)$. L'énergie libre est
 
-<!-- Figure à redessiner (d'après L&B fig. 34.11 et 34.12) : à gauche, un nuage de symboles + et - appariés deux à deux par de petites ellipses en pointillés (gaz de dipôles, phase basse température) ; à droite, un zoom sur une paire vortex-antivortex avec le champ de flèches : tourbillon antihoraire autour du +, horaire autour du -, et des flèches quasi uniformes loin de la paire. Légende : en dessous de T_KT, les vortex n'existent qu'en dipôles liés dont les tourbillons s'annulent à grande distance -->
+<p>$$F = (\pi J-2k_BT)\,\ln\frac La$$</p>
 
+**Le même logarithme des deux côtés**&nbsp;: la taille du système n'a aucune importance, seul compte le signe de la parenthèse. En dessous de $k\_BT=\pi J/2$, pas de vortex isolé. Au-dessus, ils prolifèrent.
 
-<br>
+Ce raisonnement ne tient pas compte des autres vortex, qui affaiblissent la raideur. Le groupe de renormalisation suit ensemble la température $K^{-1}=T/J$ et l'abondance $y$ des vortex&nbsp;:
 
-### Bilan
-
-<div id="grosseformule">
-
-<p style="text-align:center;">
-$\displaystyle
-\lambda_{\mathrm P}(\mu)\ \text{dépend du point choisi}
-\;\xrightarrow{\ \text{comparer deux choix}\ }\;
-\mu\frac{\mathrm d\lambda_{\mathrm P}}{\mathrm d\mu} = \beta(\lambda_{\mathrm P})
-\;\xrightarrow{\ \text{Wilson : intégrer la coquille, redilater}\ }\;
-\text{flot des } \{g_i\}
-\;\xrightarrow{\ \beta(g^*) = 0\ }\;
-\text{points fixes}
-\;\xrightarrow{\ \text{applications}\ }\;
-\text{liberté asymptotique, localisation, déliement des vortex}
-$
-</p>
+<div class="schema">
+<div class="tqc-fig" style="max-width:400px"><img src="/flowkt.png" alt="Diagramme de flot de Kosterlitz-Thouless"></div>
+<p class="schema-cap">En bas à gauche, le flot s'arrête sur l'axe $y=0$&nbsp;: vus de loin, les vortex ont disparu. À droite, il s'échappe&nbsp;: les vortex sont partout.</p>
 </div>
 
-<br>
+À froid, les vortex n'ont pas vraiment disparu. Ils vivent en couples $(+,-)$, et de loin leurs tourbillons s'annulent.
 
-### Pièges
-
-<ul>
-<li>Le groupe de renormalisation est un <b>semi-groupe</b>&nbsp;: intégrer les modes rapides détruit de l'information, la transformation n'a pas d'inverse. Le nom est un vestige historique.</li>
-<li>La fonction $\beta$ se définit différemment selon les problèmes ($\mathrm dg/\mathrm d\ln b$, $\mu\,\mathrm dg/\mathrm d\mu$, $\mathrm d\ln g/\mathrm d\ln L$...). L'idée est toujours la même.</li>
-<li>Surveiller le <b>sens du flot</b>&nbsp;: $b > 1$ et $\ell\to\infty$ suivent l'infrarouge (grandes distances, convention de la matière condensée), $\mu\to\infty$ suit l'ultraviolet.</li>
-<li>«&nbsp;Constante&nbsp;» de couplage est un abus de langage désormais officiel&nbsp;: tout couplage dépend de l'échelle.</li>
-<li>Un point fixe n'est pas une destination garantie&nbsp;: répulsif, il sépare des bassins&nbsp;; attractif, il ne capture que son bassin. Et un flot $g\to\infty$ ne prédit pas une mesure infinie&nbsp;: une physique absente du lagrangien finit toujours par couper le flot.</li>
-<li>Électrodynamique et chromodynamique tirent en sens opposés&nbsp;: écrantage ($\beta > 0$, la charge croît vers l'ultraviolet) contre anti-écrantage ($\beta < 0$, liberté asymptotique)&nbsp;; la différence vient de ce que les gluons portent eux-mêmes la charge de couleur.</li>
-<li>Kosterlitz–Thouless ne contredit pas Coleman–Mermin–Wagner&nbsp;: aucune symétrie n'est brisée, aucune aimantation n'apparaît. La transition est topologique (déliement de vortex), et le paramètre qui la détecte est la raideur, pas l'ordre.</li>
-<li>Les vortex de ce chapitre sont les vortex <b>globaux</b> (non jaugés) du chapitre sur les objets topologiques&nbsp;: leur énergie en $\pi K\ln(L/a)$ est exactement la divergence logarithmique qui les rendait instables à $T = 0$. La température recycle le défaut en physique.</li>
-<li>Dans l'argument entropique, tout repose sur le fait que l'énergie et l'entropie portent le <i>même</i> $\ln(L/a)$&nbsp;: c'est cette coïncidence de forme qui produit une température de transition finie et indépendante de la taille.</li>
-</ul>
-
-
-
-{{%notice type="note" round="true"%}}
-Et maintenant&nbsp;? Nous possédons la méthode complète&nbsp;: éliminer les modes rapides, redilater, lire comment les couplages varient d'une échelle à l'autre. Mais nous ne l'avons encore fait tourner sur aucun système réel, et aucun nombre comparable à une mesure n'en est sorti.<br><br>
-La partie suivante y est entièrement consacrée&nbsp;: la transition ferromagnétique du fer passée dans la machine, le point fixe de Wilson–Fisher, les exposants critiques calculés à l'ordre $\varepsilon$, et le miracle de l'<b>universalité</b>, qui veut qu'un barreau de fer, du dioxyde de carbone et un mélange de deux liquides obéissent aux mêmes nombres.
-{{%/notice%}}
-
-<br>
-
-<div style="overflow-x: auto;text-align:center;">
-<table>
-  <tr>
-    <th style="text-align:center;"><a href="../">Sommaire</a></th><td><a href="../tqc10">Chapitre précédent</a></td><td><a href="../tqc12">Chapitre suivant</a></td>
-    </tr>
-</table>
+<div class="schema">
+<div class="tqc-fig" style="max-width:440px"><img src="/dipolesvortex.png" alt="Paires de vortex et d&#x27;antivortex liées, et le champ de flèches autour de l&#x27;une d&#x27;elles"></div>
 </div>
+
+<div class="dyn-fig">
+<div class="fig-titre">Chauffer un plan de flèches</div>
+<div class="tq-xy"></div>
+<p class="dyn-cap">Un vrai calcul statistique, sur un petit réseau. Points roses&nbsp;: vortex. Points verts&nbsp;: antivortex. À froid, quelques couples serrés naissent et meurent. Chauffez doucement au-delà de $k_BT\approx0{,}9\,J$&nbsp;: les couples se brisent. (L'argument simple donnait $1{,}57\,J$. L'affaiblissement de la raideur explique la différence.)</p>
+</div>
+
+<div class="encadre anecdote">
+<div class="encadre-titre">Le découragement de Kosterlitz</div>
+
+En 1971, Michael Kosterlitz est un jeune théoricien des particules, spécialiste d'alpinisme, sans poste stable. Un résultat qu'il s'apprêtait à publier vient d'être publié par d'autres. Dépité, il demande autour de lui s'il n'y a pas un problème différent à étudier. David Thouless lui parle de films d'hélium et de tourbillons. Quarante-cinq ans plus tard, quand le comité Nobel l'appelle, il est dans un parking souterrain, à Helsinki.
+
+</div>
+
+## À retenir
+
+1. On ne mesure jamais une particule nue. La renormalisation est le passage aux grandeurs mesurées, infinis ou pas.
+2. Le propagateur dit tout&nbsp;: pôle = masse, poids = $Z$, largeur = durée de vie.
+3. Les infinis viennent des distances que nous ignorons. Ils sont les mêmes dans toutes les expériences, donc ils disparaissent quand on compare deux mesures.
+4. Une théorie est renormalisable si un nombre fini de mesures suffit. Sinon, elle annonce l'énergie où elle doit être remplacée.
+5. Seule la somme de tous les diagrammes déplace le pôle.
+6. Les couplages dépendent de l'échelle. La fonction $\beta$ dit comment.
+7. Regarder de loin, c'est moyenner les détails. On ne revient pas en arrière.
+
+<div class="encadre pieges">
+<div class="encadre-titre">Pièges</div>
+
+- Les contretermes n'ajoutent rien au lagrangien. Ils sont un changement de variables.
+- $Z$ est une probabilité, $\sqrt Z$ l'amplitude.
+- $\tilde\Gamma$ (fonction de vertex) et $\Gamma$ (taux de mort) n'ont rien à voir.
+- 1PI ne veut pas dire «&nbsp;connexe&nbsp;»&nbsp;: un collier est connexe, mais on peut le couper.
+- $D\lt 0$ ne garantit pas la convergence si un sous-diagramme diverge. D'où le nom de degré «&nbsp;superficiel&nbsp;».
+- Attention au sens du flot. En physique des particules, on monte en énergie. En matière condensée, on va vers les grandes distances. Les signes de $\beta$ s'inversent.
+- La transition de Kosterlitz–Thouless ne brise aucune symétrie. Elle ne contredit pas la partie&nbsp;9.
+
+</div>
+
+**Et maintenant&nbsp;?** Nous avons une machine à regarder de loin. Il reste à la faire tourner sur un cas réel, jusqu'aux nombres. Dans la [partie&nbsp;12](../tqc12/), un barreau de fer, une bouteille de gaz et un mélange de liquides vont se révéler être le même objet.
+
+<nav class="tqc-nav" aria-label="Navigation entre les parties">
+<a class="tqc-prec" href="../tqc10/">‹ Partie 10</a>
+<a class="tqc-som" href="../">Sommaire</a>
+<a class="tqc-suiv" href="../tqc12/">Partie 12 ›</a>
+</nav>
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/tqc/commun.js"></script>
+<script src="/js/tqc/tqc11.js"></script>

@@ -1,657 +1,333 @@
 +++
-title = "TQC-0"
+title = "TQC-0 : moindre action"
 date = 2021-03-06T14:20:50+01:00
 weight = 1
 hidden = true
+csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-  #grosseformule 
-{
-    overflow-x: auto; 
-}
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-ul
-{
-margin-top:0em;
-margin-bottom:0.5em;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
+<nav class="tqc-nav" aria-label="Navigation entre les parties">
+<a class="tqc-som" href="../">Sommaire</a>
+<a class="tqc-suiv" href="../tqc1/">Partie 1 ›</a>
+</nav>
 
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-</style>
+# Le principe de moindre action
 
+<p class="tqc-source">Partie 0 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
 
-# Théorie quantique des champs -- Partie 0
+Lancez une balle vers le haut et rattrapez-la une seconde plus tard. Que s'est-il passé entre les deux&nbsp;?
 
-{{%notice type="note" round="true"%}}
-Notes de lecture du livre *Quantum field theory for the gifted amateur* de Thomas Lancaster et Stephen Blundell. 
-{{%/notice%}}
+Newton répond pas à pas&nbsp;: connaissant la position et la vitesse à un instant, la force donne la vitesse à l'instant suivant, qui donne la position suivante, et ainsi de suite. C'est une réponse de comptable. Il en existe une autre, presque choquante&nbsp;: parmi **toutes** les histoires qui mènent de la main à la main en une seconde, la balle suit celle qui rend un certain nombre stationnaire. Ce nombre s'appelle l'**action**.
 
-<div style="overflow-x: auto;text-align:center;">
-<table>
-  <tr>
-    <th style="text-align:center;"><a href="../">Retour sommaire</a></th>
-    </tr>
-</table>
-</div>
-<br>
+La théorie quantique des champs (TQC) parle la langue de l'action, et cette partie explique pourquoi. La raison tient en une phrase&nbsp;: suivre une particule instant par instant est précisément ce que la mécanique quantique interdit, alors que comparer des histoires complètes est précisément ce qu'elle fait.
 
-En théorie quantique des champs (TQC), le langage est celui des lagrangiens plutôt que celui des forces. Pourquoi&nbsp;? Cette partie liminaire tente de répondre avant de commencer. 
+Le chemin comporte trois étapes&nbsp;:
 
-La deuxième loi de Newton exige de suivre la particule instant par instant, précisément ce que la mécanique quantique interdit&nbsp;; le principe de moindre action, lui, ne compare que des trajectoires globales entre deux évènements mesurés. 
-
-Trois étapes&nbsp;:
-
-<ul>
-<li><b>L'outil.</b> Les fonctionnelles et leur dérivée&nbsp;: comment un nombre construit sur toute une trajectoire varie quand on déforme la trajectoire.</li>
-<li><b>La découverte.</b> Autour de la trajectoire classique, les énergies cinétique et potentielle moyennes varient de concert&nbsp;: leur différence est stationnaire. Cette différence reçoit un nom, le <b>lagrangien</b>, son intégrale s'appelle l'<b>action</b>, et la condition de stationnarité accouche des équations d'Euler-Lagrange, y compris en version champs.</li>
-<li><b>La justification.</b> En mécanique quantique, chaque chemin porte une phase $\mathrm{e}^{\mathrm{i}S/\hbar}$, et seuls les chemins d'action stationnaire interfèrent constructivement. Ce raisonnement a un ancêtre classique inattendu&nbsp;: l'optique de Fermat et Huygens.</li>
-</ul>
+1. **découvrir** la règle sur la balle, avec deux moyennes et une dérivée de lycée&nbsp;;
+2. **comprendre** d'où elle vient, en pinçant une trajectoire en un seul point&nbsp;;
+3. **justifier** la règle&nbsp;: chaque histoire possible est une petite flèche qui tourne, et presque toutes les flèches s'annulent.
 
 ## Lagrangien et principe de moindre action
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:400px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/tqctraj.png" style="box-shadow:none;background:none;">
+### L'expérience de la balle
+
+La balle part de la main à $t=0$ et y revient à $t=\tau$. Faisons semblant d'ignorer la loi de la chute des corps. Tout ce que nous savons est que la balle monte à une certaine hauteur $h$, puis redescend. Imaginons pour cela une famille d'histoires, des paraboles de hauteur $h$ quelconque&nbsp;:
+
+<p>$$x(t) = 4h\,\frac{t\,(\tau-t)}{\tau^2}$$</p>
+
+Laquelle est la vraie&nbsp;? Deux envies s'opposent. Monter haut donne beaucoup d'énergie potentielle, mais oblige à aller vite pour être de retour à l'heure, donc coûte de l'énergie cinétique. Calculons les deux énergies, moyennées sur toute la durée du vol.
+
+- La hauteur moyenne d'une parabole vaut les deux tiers de son sommet. L'énergie potentielle moyenne est donc $\bar V = \frac23\\,mgh$&nbsp;: elle croît **comme** $h$.
+- La vitesse est $v = 4h(\tau-2t)/\tau^2$, et la moyenne de son carré vaut $\frac{16h^2}{3\tau^2}$. L'énergie cinétique moyenne est donc $\bar T = \frac{8mh^2}{3\tau^2}$&nbsp;: elle croît **comme** $h^2$.
+
+Augmentons un peu $h$. Au début, monter est bon marché&nbsp;: $\bar V$ augmente plus vite que $\bar T$. Ensuite, c'est l'inverse. Il existe une seule hauteur où les deux énergies moyennes augmentent **exactement du même pas**&nbsp;:
+
+<p>$$\frac{\mathrm d\bar T}{\mathrm dh} = \frac{\mathrm d\bar V}{\mathrm dh}
+\quad\Longleftrightarrow\quad
+\frac{16\,mh}{3\tau^2} = \frac{2\,mg}{3}$$</p>
+
+c'est-à-dire
+
+<p>$$h = \frac{g\tau^2}{8}$$</p>
+
+Or c'est exactement la hauteur que donne la chute libre&nbsp;: la balle tombe de son sommet pendant $\tau/2$, donc de $\frac12 g\left(\frac{\tau}{2}\right)^2 = \frac{g\tau^2}{8}$. Nous n'avons utilisé aucune force, aucune accélération, seulement deux moyennes sur l'histoire entière. Pour $\tau = 1$&nbsp;s, on trouve 1,2&nbsp;m, ce que chacun peut vérifier avec une balle et un chronomètre.
+
+La vraie trajectoire est donc celle pour laquelle $\bar T-\bar V$ ne varie pas quand on la modifie un peu. Reste à savoir si c'est un hasard dû aux paraboles, ou une loi.
+
+<div class="dyn-fig">
+<div class="fig-titre">Déformer une histoire</div>
+<div class="tq-action"></div>
+<p class="dyn-cap">Le temps court vers la droite, la hauteur est verticale&nbsp;; les deux extrémités sont fixées. Tirez sur la courbe avec la souris ou le doigt, puis laissez-la se détendre&nbsp;: à chaque pas, chaque point se déplace un peu dans le sens qui fait baisser $\bar T-\bar V$. Les flèches indiquent ce que chaque point «&nbsp;réclame&nbsp;»&nbsp;; quand elles ont toutes disparu, il reste la trajectoire de Newton (en pointillés). L'énergie est comptée en unités de $mg$ multiplié par la hauteur du cadre.</p>
 </div>
 
-La détermination de la trajectoire $x(t)$ d'une particule entre A et B par intégration de la 2<sup>e</sup> loi de Newton, $F=m\ddot{x}$, ne cadre pas avec les enseignements de la mécanique quantique. Car si on peut bien mesurer la particule en A à $t=0$ et en B à $t=\tau$, un voile impénétrable nous empêche de savoir précisément ce qui s'est passé entre les deux. En effet, $x(t+\mathrm{d}t) \approx x(t) + v(t)\\,\mathrm{d}t$, donc la détermination précise de $x(t+\mathrm{d}t)$ dépend de celle de $x(t)$ et $v(t)$. Or la relation d'incertitude de Heisenberg nous interdit justement de connaître précisément à la fois la position et la vitesse à un instant quelconque. Une équation différentielle ne semble donc pas un point de départ prometteur pour calculer $x(t)$...
+### Un nombre pour toute une histoire
 
-Concentrons-nous sur les variations de l'énergie cinétique $T$ et de l'énergie potentielle $V$ le long de la trajectoire. L'énergie totale $E=T+V$ doit être une constante du mouvement de la particule mais l'équilibre entre les deux types d'énergie peut varier.<br>
-Notons $\displaystyle\bar{T}[x]=\frac{1}{\tau}\int_0^\tau\frac{1}{2}m\\,\dot{x}(s)^2\\,\mathrm{d}s$ l'énergie cinétique moyenne sur la trajectoire et $\displaystyle\bar{V}[x]=\frac{1}{\tau}\int_0^\tau V\big(x(s)\big)\\,\mathrm{d}s$, l'énergie potentielle moyenne. On a bien sûr $E=\bar{E}=\bar{T}+\bar{V}$.
-
-Mathématiquement, $\bar{T}$ et $\bar{V}$ sont des **fonctionnelles**. Là où des fonctions se nourrissent de nombres pour produire des nombres, les fonctionnelles produisent des nombres à partir de fonctions.
-
-<div id="def">
-<p style="text-align:center;">
-nombre $\xrightarrow{\text{fonction}}$ nombre
-</p>
-<p style="text-align:center;">
-fonction $\xrightarrow{\text{fonctionnelle}}$ nombre
-</p>
+<div class="schema">
+<div class="tqc-fig" style="max-width:380px"><img src="/tqctraj.png" alt="Plusieurs trajectoires voisines reliant A et B dans un diagramme espace-temps"></div>
+<p class="schema-cap">On fixe deux évènements, A et B, et l'on compare toutes les histoires qui les relient en la même durée $\tau$.</p>
 </div>
 
-<br>
+Pour une trajectoire $x(t)$ quelconque entre A et B, les deux énergies moyennes sont
 
-Toutes deux se nourrissent de la **même** fonction, la trajectoire $x$&nbsp;; mais pas de la même manière&nbsp;: $\bar{V}$ ne regarde que la *valeur* de $x$ à chaque instant, tandis que $\bar{T}$ ne regarde que sa *pente*. Cette distinction, anodine pour l'instant, va organiser tout ce qui suit.
+<p>$$\begin{aligned}
+\bar T[x] &amp;= \frac1\tau\int_0^\tau \tfrac12 m\,\dot x(t)^2\,{\mathrm{d}} t\\[1mm]
+\bar V[x] &amp;= \frac1\tau\int_0^\tau V\big(x(t)\big)\,{\mathrm{d}} t
+\end{aligned}$$</p>
 
-{{%notice type="piege" round="true"%}}
-Les crochets ne sont pas décoratifs&nbsp;: $\bar{V}[x]$ dépend de la trajectoire **entière**, alors que $V(x)$ est une fonction ordinaire d'un nombre. Dans toute cette page, crochets $=$ fonctionnelle, parenthèses $=$ fonction. Attention aussi à ne pas confondre le $F$ générique d'une fonctionnelle $F[f]$ avec le $F$ de la force&nbsp;: le second n'apparaît plus au-delà de cette introduction.
-{{%/notice%}}
+<div class="bloc bloc-def">
+<div class="bloc-titre">fonctionnelle</div>
 
-<br>
-
-### Dérivée fonctionnelle
-
-
-La dérivée fonctionnelle de $F[f]$ nous dit comment le nombre produit par la fonctionnelle varie lorsqu'on change légèrement la fonction $f$ qu'elle mâchouille. On déforme $f$ en lui ajoutant un pic infiniment fin placé en $x$, et on regarde la réponse de $F$ au premier ordre en $\epsilon$.<br>
-
-<div id="def">
-<p style="text-align:center;">
-$\displaystyle
-\frac{\delta F[f]}{\delta f(x)}
-=\lim_{\epsilon \to 0}\frac{1}{\epsilon}\Big(F\big[f+\epsilon\,\delta_{x}\big]-F[f]\Big)$<br>
-avec $\displaystyle \delta_{x}(y)=\delta(y-x)$
-</p>
-</div>
-
-<br>
-
-Cette définition ne changera plus. Ce qui change d'un cas à l'autre, c'est uniquement **la façon dont l'intégrande dépend de $f$**. Les fonctionnelles qui nous occupent ont un intégrande de la forme $g\big(f(y),f'(y)\big)$&nbsp;; comme la dérivée fonctionnelle est linéaire, il suffit de savoir traiter deux briques élémentaires&nbsp;: celle qui ne voit que la valeur de $f$, et celle qui ne voit que sa pente. Dans les deux cas, $g$ est une fonction ordinaire d'une variable réelle et $g'$ désigne sa dérivée par rapport à son argument.
-
-#### Première brique&nbsp;: l'intégrande dépend de la valeur de $f$
-
-<p style="text-align:center;">
-$\displaystyle
-F[f]=\int_a^b g\big(f(y)\big)\,\mathrm{d}y
-$
-</p>
-
-On a alors&nbsp;:
-
-
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\delta F[f]}{\delta f(x)} = g'\big(f(x)\big)
-$
-</p>
-</div>
-
-<br>
-
-<div id="preuve">
-
-Le développement de $g$ au premier ordre donne $g\big(f(y)+\epsilon\\,\delta(y-x)\big)\simeq g\big(f(y)\big)+\epsilon\\,\delta(y-x)\\,g'\big(f(y)\big)$, d'où&nbsp;:
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\begin{aligned}
-\frac{\delta F[f]}{\delta f(x)}
-&=\lim_{\epsilon \to 0}\frac{1}{\epsilon}\left[\int g\big(f(y)+\epsilon \delta(y-x)\big)\mathrm{d}y-\int g\big(f(y)\big)\mathrm{d}y\right]\\
-&=\lim_{\epsilon \to 0}\frac{1}{\epsilon}\left[\int \Big(g\big(f(y)\big)+\epsilon\,\delta(y-x)\,g'\big(f(y)\big)\Big)\mathrm{d}y - \int g\big(f(y)\big)\mathrm{d}y\right]\\
-&=\int \delta(y-x)\, g'\big(f(y)\big)\, \mathrm{d}y\\
-&= g'\big(f(x)\big)
-\end{aligned}
-$
-</p>
-</div>
-
-Le résultat est purement local&nbsp;: la fonctionnelle ne «&nbsp;voit&nbsp;» que la valeur de $f$ en $x$, et la dérivée fonctionnelle se réduit à la dérivée ordinaire de $g$ évaluée en ce point.
-
-
-#### Seconde brique&nbsp;: l'intégrande dépend de la pente de $f$
-
-
-<p style="text-align:center;">
-$\displaystyle F[f]=\int_a^b g\big(f'(y)\big) \, \mathrm{d}y$ avec $\displaystyle f'=\mathrm{d}f/\mathrm{d}y$
-</p>
-
-On a alors&nbsp;:
-
-<div id="def">
-<p style="text-align:center;">
-$\displaystyle
-\frac{\delta F[f]}{\delta f(x)}=-\frac{\mathrm{d}}{\mathrm{d} x}\Big(g'\big(f'(x)\big)\Big)
-$
-</p>
-</div>
-
-<br>
-
-<div id="preuve">
-
-Cette fois la déformation atteint $f$ à travers sa dérivée&nbsp;:
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\delta F[f]}{\delta f(x)}=\lim_{\epsilon \to 0}\frac{1}{\epsilon}\left[\int \mathrm{d}y \,g\!\left( \frac{\partial}{\partial y}\big[f(y)+\epsilon \delta(y-x)\big]\right) - \int \mathrm{d}y \,g\big(f'(y)\big)\right]
-$
-</p>
-
-Le pic devient un <em>doublet</em> $\delta'(y-x)$, et le développement de Taylor au premier
-ordre s'écrit&nbsp;:
-<p style="text-align:center;">
-$\displaystyle
-g\!\left(\frac{\partial}{\partial y}\big[f(y)+\epsilon\delta(y-x)\big]\right)=g\big(f'+\epsilon\delta'(y-x)\big)\simeq g(f')+\epsilon\,\delta'(y-x)\,g'(f')
-$
-</p>
-
-Il reste donc&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\delta F[f]}{\delta f(x)}=\int \mathrm{d}y\,\delta'(y-x)\,g'\big(f'(y)\big)
-$
-</p>
-
-La dérivée porte sur la distribution, pas sur $g'$&nbsp;: on la fait basculer par intégration par parties&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\int \mathrm{d}y\, \delta'(y-x)\,g'\big(f'(y)\big)=\Big[\delta(y-x)\,g'\big(f'(y)\big)\Big]_{y=a}^{y=b}-\int \mathrm{d}y \,\delta(y-x)\,\frac{\mathrm{d}}{\mathrm{d} y}\Big(g'\big(f'(y)\big)\Big)
-$
-</p>
-
-Si $x$ est strictement à l'intérieur de l'intervalle d'intégration, le pic de la distribution $\delta$ n'atteint pas les bornes&nbsp;: le terme entre crochets s'annule et il vient&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\delta F[f]}{\delta f(x)}=-\frac{\mathrm{d}}{\mathrm{d} x}\Big(g'\big(f'(x)\big)\Big)
-$
-</p>
-</div>
-
-Le résultat n'est plus local&nbsp;: déplacer $f$ en un point modifie sa pente <em>de part et d'autre</em> de ce point, d'où l'apparition d'une dérivée supplémentaire, et du signe moins.
-
-
-{{%notice type="info" title="D'où viennent vraiment le signe moins et la dérivée ? Une lecture géométrique" round="true"%}}
-
-L'intégration par parties donne le résultat mais escamote sa raison d'être. Discrétisons la fonction pour voir ce qui se passe réellement.
-
-Découpons l'intervalle en nœuds régulièrement espacés, $y_n=a+nh$, et notons $f_n=f(y_n)$. Une pente ne vit pas sur un nœud mais sur un **segment**&nbsp;: notons $f'_{n+1/2}$ celle du segment joignant les nœuds $n$ et $n+1$.
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-f'_{n+1/2}=\frac{f_{n+1}-f_n}{h}$
-</p>
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-F\simeq\sum_n h\;g\big(f_n,\,f'_{n+1/2}\big)
-$
-</p>
-
-Pinçons maintenant un seul nœud intérieur&nbsp;: $f_n\to f_n+\delta f$, tous les autres inchangés. Le nœud $n$ appartient à trois choses seulement&nbsp;: lui-même, le segment à sa gauche, le segment à sa droite. Trois contributions, donc.
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:400px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/lagrhist.png" style="box-shadow:none;background:none;">
-</div>
-
-<b>Contribution 1&nbsp;: la valeur.</b> Le terme d'indice $n$ voit son premier argument changer de $\delta f$&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\delta F_1=h\,\frac{\partial g}{\partial f}\bigg|_{n}\,\delta f
-$
-</p>
-
-<b>Contribution 2&nbsp;: les deux pentes.</b> C'est ici que tout se joue. Le segment de gauche voit son extrémité droite remonter&nbsp;: il se redresse, sa pente augmente de $\delta f/h$. Le segment de droite voit son extrémité gauche remonter&nbsp;: il se couche, sa pente diminue de $\delta f/h$. Les deux variations sont <b>opposées</b>&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\Delta f'_{n-1/2}=+\frac{\delta f}{h}
-$
-</p>
-<p style="text-align:center;">
-$\displaystyle
-\Delta f'_{n+1/2}=-\frac{\delta f}{h}
-$
-</p>
-
-D'où, en sommant les deux termes concernés (celui d'indice $n-1$, qui porte la pente de gauche, et celui d'indice $n$, qui porte celle de droite)&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\begin{aligned}
-\delta F_2&=h\,\frac{\partial g}{\partial f'}\bigg|_{n-1/2}\!\!\cdot\frac{\delta f}{h}\;+\;h\,\frac{\partial g}{\partial f'}\bigg|_{n+1/2}\!\!\cdot\left(-\frac{\delta f}{h}\right)\\[2mm]
-&=-\left(\frac{\partial g}{\partial f'}\bigg|_{n+1/2}-\frac{\partial g}{\partial f'}\bigg|_{n-1/2}\right)\delta f\\[2mm]
-&\simeq -h\,\frac{\mathrm{d}}{\mathrm{d}y}\left(\frac{\partial g}{\partial f'}\right)\bigg|_{y_n}\delta f
-\end{aligned}
-$
-</p>
-
-Tout est là. Le <b>signe moins</b> vient de ce que les deux pentes bougent en sens contraire&nbsp;; la <b>dérivée</b> vient de ce qu'il reste une différence entre deux valeurs voisines de $\partial g/\partial f'$, séparées de $h$. Aucune intégration par parties n'a été nécessaire&nbsp;: le résultat est local, et l'argument l'est aussi.
-
-<b>Retour au continu.</b> Le pic discret a une hauteur $\delta f$ sur une largeur $h$&nbsp;: son aire vaut $h\\,\delta f$, c'est-à-dire exactement le $\epsilon$ de la définition, puisque $\int\epsilon\\,\delta(y-x)\\,\mathrm{d}y=\epsilon$. En divisant, les deux facteurs disparaissent ensemble&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\delta F[f]}{\delta f(x)}=\lim_{h\to 0}\frac{\delta F_1+\delta F_2}{h\,\delta f}=\frac{\partial g}{\partial f}\bigg|_{x}-\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\partial g}{\partial f'}\bigg|_{x}\right)
-$
-</p>
-
-On retrouve les deux briques d'un coup&nbsp;: le premier terme est la première brique, le second est la seconde. Et l'on comprend au passage pourquoi la normalisation du $\delta$ de Dirac est la bonne comptabilité&nbsp;; c'est elle qui rend la réponse indépendante de la finesse du pincement.
-
-<b>Et les bords&nbsp;?</b> Pinçons cette fois le <b>dernier</b> nœud. Il n'a pas de segment à sa droite&nbsp;: la compensation ne peut pas avoir lieu, et il subsiste un terme isolé $\partial g/\partial f'$ évalué au bord. C'est, vu du côté discret, l'exact terme entre crochets de l'intégration par parties.
-
-<br>
-<i>D'après la dérivation géométrique de Preetum Nakkiran, <a href="https://preetum.nakkiran.org/lagrange.html">Geometric Derivation of Euler-Lagrange Equation</a>.</i>
-
-{{%/notice%}}
-
-
-<br>
-
-### Application à $\bar T$ et $\bar V$
-
-On peut maintenant vérifier comment $\bar{T}$ et $\bar{V}$ varient lorsque la trajectoire $x(t)$ est un peu modifiée. Chacune relève de l'une des deux briques.
-
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\delta \bar{V}[x]}{\delta x(t)}=\frac{V'\big(x(t)\big)}{\tau}
-$
-</p>
-</div>
-
-<br>
-
-<div id="preuve">
-<p style="text-align:center;">
-$\displaystyle
-\bar V[x]=\frac{1}{\tau}\int_0^\tau V\big(x(s)\big)\,\mathrm{d}s
-$
-</p>
-
-L'intégrande ne dépend que de la valeur de la trajectoire&nbsp;: c'est la **première brique**, avec le dictionnaire $f\leftrightarrow x$, $y\leftrightarrow s$, $x\leftrightarrow t$ et $g\leftrightarrow V$ (le facteur $1/\tau$ sort par linéarité). Comme $g'=V'=\mathrm{d}V/\mathrm{d}x$&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle \frac{\delta \bar{V}[x]}{\delta x(t)}=\frac{1}{\tau}V'\big(x(t)\big)
-$
-</p>
-
-c'est-à-dire, au facteur $1/\tau$ près, l'opposé de la force ressentie à l'instant $t$.
-</div>
-
-<br>
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\delta \bar{T}[x]}{\delta x(t)}=-\frac{m\ddot{x}(t)}{\tau}
-$
-</p>
-</div>
-
-<br>
-
-<div id="preuve">
-<p style="text-align:center;">
-$\displaystyle
-\bar T[x]=\frac{1}{\tau}\int_0^\tau \frac{1}{2}m\,\dot x(s)^2\,\mathrm{d}s
-$
-</p>
-
-L'intégrande ne dépend que de la pente&nbsp;: c'est la **seconde brique**, avec le même dictionnaire et $g(u)=\frac{1}{2}mu^2$, donc $g'(u)=mu$.
-
-Évaluée sur la trajectoire, la quantité qu'il faut dériver est $g'\big(\dot x(s)\big)=m\dot x(s)=p(s)$, la quantité de mouvement&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle \frac{\delta \bar{T}[x]}{\delta x(t)}=-\frac{1}{\tau}\frac{\mathrm{d}}{\mathrm{d} t}\Big(m\dot x(t)\Big)=-\frac{m\ddot{x}(t)}{\tau}
-$
-</p>
-
-L'annulation du terme de bord traduit ici une hypothèse physique familière&nbsp;: on ne déforme la trajectoire qu'à des instants $t$ strictement compris entre $0$ et $\tau$, les extrémités A et B restant fixées.
-</div>
-
-<br>
-
-Or d'après la 2<sup>e</sup> loi de Newton, la trajectoire classique correspond à $m\ddot{x}=-V'(x)$, et d'après ce qui précède, cela entraîne que&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;">
-$\displaystyle
-\frac{\delta \bar{V}[x]}{\delta x(t)}=\frac{\delta \bar{T}[x]}{\delta x(t)}
-$
-</p>
-</div>
-
-On en conclut que pour une légère déviation autour de la trajectoire classique, l'énergie potentielle moyenne et l'énergie cinétique moyenne vont varier ensemble et de la même valeur (dans le même sens, quel que soit ce sens)&nbsp;! 
-
-Cela peut se réécrire&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;">
-$\displaystyle
-\frac{\delta }{\delta x(t)}(\bar{T}[x]- \bar{V}[x])=0
-$
-</p>
-</div>
-
-La **différence** entre les deux énergies moyennes est *stationnaire* près de la trajectoire classique. 
-
-<br>
-
-### Lagrangien, action et équations d'Euler-Lagrange
-
-On décide alors de donner un nom à cette différence entre énergie cinétique et potentielle&nbsp;: le **lagrangien** $L$.
-
-<div id="def">
-<p style="text-align:center;">
-$\displaystyle
-L=T-V
-$
-</p>
-</div>
-
-L'intégrale du lagrangien sur le temps définit l'**action** $S$.
-
-<div id="def">
-<p style="text-align:center;">
-$\displaystyle
-S=\int_0^\tau L\,\mathrm{d}t
-$
-</p>
-</div>
-
-Ces deux nouvelles grandeurs vont nous permettre de réécrire de manière synthétique ce qu'on a découvert jusque-là.<br>
-$\displaystyle S=\int_0^\tau(T-V)\\,\mathrm{d}t = \tau\big(\bar{T}[x]-\bar{V}[x]\big)$, et donc
-
-<div id="theo">
-<p style="text-align:center;">
-$\displaystyle
-\frac{\delta S}{\delta x(t)} = 0
-$
-</p>
-
-<p style="text-align:center;">C'est le <b>principe de moindre action</b> de Hamilton.</p>
-</div>
-
-<br>
-
-<div id="theo">
-
-<b>Équations d'Euler-Lagrange</b>&nbsp;:
-
-Le lagrangien $L$ peut s'écrire comme une fonction à la fois de la position et de la vitesse, $L\big(x(t),\dot{x}(t)\big)$. Le principe de moindre action donne alors&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\frac{\partial L}{\partial x}-\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{x}} = 0
-$
-</p>
+Une **fonction** avale un nombre et rend un nombre. Une **fonctionnelle** avale une fonction entière et rend un nombre. On la note avec des crochets&nbsp;: $F\[f\]$.
 
 </div>
 
-<br>
+$\bar T$ et $\bar V$ avalent la même trajectoire, mais n'y regardent pas la même chose. $\bar V$ ne voit que la **valeur** de $x$ à chaque instant&nbsp;; $\bar T$ ne voit que sa **pente**. Tout ce qui suit découle de cette différence.
 
-<div id="preuve">
+### Pincer la trajectoire en un point
 
-Aucun calcul nouveau n'est nécessaire&nbsp;: l'intégrande de $\displaystyle S=\int_0^\tau L\big(x(u),\dot{x}(u)\big)\,\mathrm{d}u$ dépend de la trajectoire à la fois par sa valeur et par sa pente. Par linéarité de $\delta/\delta x(t)$, il suffit d'**additionner les deux briques**&nbsp;: la première appliquée à la dépendance en $x$ (elle fournit $\partial L/\partial x$), la seconde appliquée à la dépendance en $\dot{x}$ (elle fournit $-\frac{\mathrm{d}}{\mathrm{d}t}\,\partial L/\partial\dot{x}$).
+Comment varie un tel nombre quand on déforme un peu la trajectoire&nbsp;? Inutile d'examiner toutes les déformations&nbsp;: une déformation quelconque est une somme de petits pincements, chacun en un seul instant. Il suffit de savoir ce que coûte **un** pincement.
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\delta S}{\delta x(t)}=\frac{\partial L}{\partial x}\bigg|_{t}-\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{x}}\bigg|_{t}\right)
-$
-</p>
+Découpons le temps en petits intervalles de durée $\epsilon$, et la trajectoire en segments. Soulevons un seul nœud, celui de l'instant $t$, d'une hauteur minuscule $\delta x$.
 
-<details>
-<summary>Le même calcul, écrit en entier&nbsp;:</summary>
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\begin{aligned}
-\frac{\delta S}{\delta x(t)} & = \int_0^\tau \mathrm{d}u\left[\frac{\partial L}{\partial x(u)}\frac{\delta x(u)}{\delta x(t)}+\frac{\partial L}{\partial \dot{x}(u)}\frac{\delta \dot{x}(u)}{\delta x(t)}\right]\\
-& = \int_0^\tau \mathrm{d}u\left[\frac{\partial L}{\partial x(u)}\delta(u-t)+\frac{\partial L}{\partial \dot{x}(u)}\frac{\mathrm{d}}{\mathrm{d}u}\delta(u-t)\right]\\
-&=\frac{\partial L}{\partial x(t)}+\left[\delta(u-t)\frac{\partial L}{\partial \dot{x}(u)}\right]_{u=0}^{u=\tau}-\int_0^\tau \mathrm{d}u\,\delta(u-t)\frac{\mathrm{d}}{\mathrm{d}u}\frac{\partial L}{\partial\dot{x}(u)}\\
-&=\frac{\partial L}{\partial x(t)}-\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{x}(t)}
-\end{aligned}
-$
-</p>
+<div class="schema">
+<div class="tqc-fig" style="max-width:420px"><img src="/lagrhist.png" alt="Un nœud soulevé : le segment de gauche se redresse, celui de droite se couche"></div>
+<p class="schema-cap">Soulever un nœud redresse le segment de gauche et couche celui de droite, d'autant. (Sur le schéma, la variable est $y$, la fonction $f$ et le pas $h$.)</p>
+</div>
+
+**La valeur change au nœud, et là seulement.** L'intégrale de $V$ varie de $\epsilon\\,V\'(x)\\,\delta x$&nbsp;: la durée du pincement, multipliée par la pente du potentiel.
+
+**La pente change des deux côtés, en sens contraires.** Le segment de gauche devient plus raide&nbsp;: sa vitesse augmente de $\delta x/\epsilon$. Le segment de droite devient moins raide&nbsp;: sa vitesse diminue de $\delta x/\epsilon$. Quand la vitesse varie de $\delta v$, l'énergie cinétique varie de $mv\\,\delta v$. L'intégrale de $T$ varie donc de
+
+<p>$$\begin{aligned}
+&amp;\epsilon\, m v_{\text{g}}\,\frac{\delta x}{\epsilon} - \epsilon\, m v_{\text{d}}\,\frac{\delta x}{\epsilon}\\
+&amp;\qquad = -\,m\,(v_{\text{d}}-v_{\text{g}})\,\delta x\\
+&amp;\qquad = -\,\epsilon\, m\ddot x\,\delta x
+\end{aligned}$$</p>
+
+puisque la différence entre la vitesse après et la vitesse avant est l'accélération multipliée par $\epsilon$.
+
+C'est tout. Le **signe moins** vient de ce que les deux segments bougent en sens contraires&nbsp;; la **dérivée supplémentaire** (l'accélération au lieu de la vitesse) vient de ce qu'il ne reste que la différence entre deux voisins. Si la vitesse est la même des deux côtés, ce que l'on gagne à gauche est perdu à droite.
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">coût d'un pincement</div>
+
+Pincer la trajectoire à l'instant $t$ fait varier l'intégrale de $T$ de $-m\ddot x$ et l'intégrale de $V$ de $V\'(x)$, par unité d'aire $\epsilon\\,\delta x$ du pincement.
+
+</div>
+
+Newton affirme que $m\ddot x = -V\'(x)$. Autrement dit&nbsp;: **pour la vraie trajectoire, et pour elle seule, un pincement où que ce soit fait varier les deux intégrales de la même quantité.** Leur différence ne bouge pas. Ce que nous avions trouvé avec la balle n'était pas un hasard&nbsp;; c'est la deuxième loi de Newton, lue de la première à la dernière seconde au lieu de l'être instant par instant.
+
+### L'action
+
+La différence $T-V$ mérite un nom, et son intégrale aussi.
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">lagrangien et action</div>
+
+<p>$$L = T-V$$</p>
+
+<p>$$S[x] = \int_0^\tau L\big(x,\dot x\big)\,{\mathrm{d}} t$$</p>
+
+</div>
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">principe de moindre action</div>
+
+Entre deux évènements fixés, la trajectoire réalisée rend l'action **stationnaire**&nbsp;: au premier ordre, aucune petite déformation ne change $S$.
+
+<p>$$\delta S = 0$$</p>
+
+</div>
+
+«&nbsp;Stationnaire&nbsp;» s'entend comme pour une fonction en son minimum, en son maximum ou en un col&nbsp;: à cet endroit, le terrain est plat.
+
+<div class="encadre anecdote">
+<div class="encadre-titre">Un professeur qui voyait qu'un élève s'ennuyait</div>
+
+Au lycée, Richard Feynman finissait ses exercices trop vite. Son professeur de physique, Abram Bader, le retint un jour après le cours&nbsp;: «&nbsp;Tu as l'air de t'ennuyer&nbsp;; je vais te raconter quelque chose d'intéressant.&nbsp;» Il lui parla de la balle, de la différence des deux énergies et de l'histoire qui la rend minimale. Feynman raconta plus tard que cette conversation l'avait fasciné pour toujours. Il en fit sa thèse, puis une nouvelle formulation de la mécanique quantique&nbsp;: celle que nous allons rencontrer à la fin de cette partie.
+
+</div>
+
+### Les équations d'Euler-Lagrange
+
+L'argument du pincement ne dépend pas de la forme particulière de $T$ et de $V$. Prenons un lagrangien quelconque $L(x,\dot x)$. Un pincement le modifie de deux façons&nbsp;:
+
+- par la valeur, au nœud&nbsp;: contribution $\dfrac{\partial L}{\partial x}$&nbsp;;
+- par les deux pentes, qui varient en sens contraires&nbsp;: il reste la différence de $\dfrac{\partial L}{\partial\dot x}$ entre l'intervalle de gauche et celui de droite, soit $-\dfrac{{\mathrm{d}}}{{\mathrm{d}} t}\dfrac{\partial L}{\partial\dot x}$.
+
+La trajectoire est la bonne si la somme est nulle à chaque instant.
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">équations d'Euler-Lagrange</div>
+
+<p>$$\frac{\partial L}{\partial x}-\frac{{\mathrm{d}}}{{\mathrm{d}} t}\frac{\partial L}{\partial\dot x} = 0$$</p>
+
+</div>
+
+Avec $L = \frac12m\dot x^2-V(x)$, on relit $-V\'(x)-m\ddot x=0$, c'est-à-dire Newton. La quantité $\partial L/\partial\dot x$, ici $m\dot x$, est l'impulsion. L'équation dit que l'impulsion change au rythme $\partial L/\partial x$. Notons dès maintenant une conséquence qui deviendra immense dans la partie&nbsp;3&nbsp;: **si $L$ ne dépend pas de $x$, l'impulsion se conserve**.
+
+<details class="encadre calcul">
+<summary class="encadre-titre">La même chose avec un pic de Dirac&nbsp;: la dérivée fonctionnelle</summary>
+
+La TQC utilise sans cesse la version continue de l'argument. Le pincement de hauteur $\delta x$ et de largeur $\epsilon$ devient un pic infiniment fin d'aire donnée, un $\delta$ de Dirac. On définit
+
+<p>$$\frac{\delta F[f]}{\delta f(x)} = \lim_{\varepsilon\to0}\frac{F[f+\varepsilon\,\delta_x]-F[f]}{\varepsilon}$$</p>
+
+où $\delta\_x(y) = \delta(y-x)$. C'est la variation de $F$ par unité d'aire du pincement placé en $x$.
+
+**Si l'intégrande dépend de la valeur**, $F\[f\]=\int g\big(f(y)\big){\mathrm{d}} y$, le développement au premier ordre donne
+
+<p>$$\begin{aligned}
+\frac{\delta F}{\delta f(x)} &amp;= \int \delta(y-x)\,g'\big(f(y)\big)\,{\mathrm{d}} y\\
+&amp;= g'\big(f(x)\big)
+\end{aligned}$$</p>
+
+**S'il dépend de la pente**, $F\[f\]=\int g\big(f\'(y)\big){\mathrm{d}} y$, c'est la dérivée du pic qui intervient, et une intégration par parties la déplace&nbsp;:
+
+<p>$$\begin{aligned}
+\frac{\delta F}{\delta f(x)} &amp;= \int \delta'(y-x)\,g'\big(f'(y)\big)\,{\mathrm{d}} y\\
+&amp;= -\frac{{\mathrm{d}}}{{\mathrm{d}} x}\,g'\big(f'(x)\big)
+\end{aligned}$$</p>
+
+Le terme de bord est nul tant que l'on pince à l'intérieur de l'intervalle. L'intégration par parties est la version continue de «&nbsp;ce que l'on gagne à gauche est perdu à droite&nbsp;».
+
+En ajoutant les deux morceaux, on retrouve
+
+<p>$$\frac{\delta S}{\delta x(t)} = \frac{\partial L}{\partial x}-\frac{{\mathrm{d}}}{{\mathrm{d}} t}\frac{\partial L}{\partial\dot x}$$</p>
+
+La lecture discrète est inspirée de Preetum Nakkiran, [*Geometric derivation of the Euler-Lagrange equation*](https://preetum.nakkiran.org/lagrange.html).
+
 </details>
+
+### Des particules aux champs
+
+Un champ est une grandeur définie en tout point de l'espace et à tout instant&nbsp;: la température d'une pièce, la hauteur d'une corde, le champ électrique. Notons-le $\phi(t,x)$. Une «&nbsp;histoire&nbsp;» n'est plus une courbe, c'est une nappe tendue au-dessus de l'espace-temps.
+
+Rien ne change dans le raisonnement. On découpe l'espace-temps en petites cases et l'on soulève la nappe en un seul point. La **valeur** change en ce point&nbsp;; les **pentes** changent de part et d'autre, mais cette fois dans chaque direction&nbsp;: avant et après dans le temps, à gauche et à droite dans l'espace. Chaque direction apporte donc son propre terme «&nbsp;moins une dérivée&nbsp;».
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">densité lagrangienne</div>
+
+Le lagrangien d'un champ est une somme sur tout l'espace&nbsp;: $L = \int{\mathrm{d}}^3x\\,{\mathcal{L}}$. La fonction ${\mathcal{L}}$ est la **densité lagrangienne**, et l'action devient une intégrale sur l'espace-temps&nbsp;:
+
+<p>$$S = \int{\mathrm{d}}^4x\;{\mathcal{L}}(\phi,\partial_\mu\phi)$$</p>
+
 </div>
 
-<br>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">équations d'Euler-Lagrange pour un champ</div>
 
-On introduit aussi la densité lagrangienne $\mathcal{L}$&nbsp;:
+<p>$$\frac{\partial{\mathcal{L}}}{\partial\phi}-\partial_\mu\left(\frac{\partial{\mathcal{L}}}{\partial(\partial_\mu\phi)}\right) = 0$$</p>
 
-<div id="def">
-<p style="text-align:center;">
-$\displaystyle
-L=\int \mathrm{d}^3x\,\mathcal{L}
-$
-</p>
+L'indice répété $\mu$ désigne une somme sur les quatre directions de l'espace-temps, une par façon d'avoir des voisins.
 
-<p style="text-align:center;">
-$\displaystyle
-S=\int \mathrm{d}t\,\mathrm{d}^3x\,\mathcal{L}
-$
-</p>
 </div>
 
-Plaçons-nous désormais dans un cadre relativiste&nbsp;: le lagrangien dépend maintenant d'une fonction $\phi(x)$ où $x$ est un point de l'espace-temps, et le gradient de $\phi$ est le quadrivecteur $\partial_\mu\phi$. 
+<div class="bloc bloc-ex">
+<div class="bloc-titre">une corde qui vibre</div>
 
-L'action devient&nbsp;:
+Une corde de masse linéique $\rho$ et de tension $\mathcal T$ a une hauteur $\phi(t,x)$. Son énergie cinétique par unité de longueur est $\frac12\rho(\partial\_t\phi)^2$. Son énergie potentielle vient de son allongement&nbsp;: un petit bout incliné est plus long que sa projection, de $\frac12(\partial\_x\phi)^2$ par unité de longueur. D'où
 
-<p style="text-align:center;">
-$\displaystyle
-S=\int \mathrm{d}^4 x\,\mathcal{L}(\phi,\partial_\mu\phi)
-$
-</p>
+<p>$${\mathcal{L}} = \tfrac12\rho\,(\partial_t\phi)^2-\tfrac12\mathcal T\,(\partial_x\phi)^2$$</p>
 
-Le principe de moindre action fournit dès lors une version quadrivectorielle des équations d'Euler-Lagrange&nbsp;:
+Il n'y a pas de terme de valeur, et deux termes de pente. L'équation d'Euler-Lagrange donne $-\rho\\,\partial\_t^2\phi+\mathcal T\\,\partial\_x^2\phi = 0$&nbsp;: l'équation des ondes, de vitesse $\sqrt{\mathcal T/\rho}$. Deux carrés dans une densité lagrangienne, et une guitare sonne.
 
-<div id="theo">
-<p style="text-align:center;">
-$\displaystyle
-\frac{\delta S}{\delta \phi} = \frac{\partial\mathcal{L}}{\partial \phi}-\partial_\mu\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\right) = 0
-$
-</p>
 </div>
 
-<br>
+Voilà ce que gagne la physique des champs à parler d'action. Une théorie tout entière tient dans une seule fonction ${\mathcal{L}}$, un simple nombre en chaque point de l'espace-temps. Et comme un nombre ne dépend pas de l'observateur, il suffit de construire ${\mathcal{L}}$ avec des quantités invariantes pour que toutes les équations respectent d'office la relativité.
 
-### Pourquoi ça marche&nbsp;: les chemins quantiques
+## Pourquoi ça marche&nbsp;: les chemins quantiques
 
-Le principe de moindre action tire sa justification de la mécanique quantique où les particules ne sont plus des particules mais des ondes. La particule allant d'un point A à un point B en empruntant toutes les trajectoires possibles (jusqu'aux plus saugrenues) devient donc une onde affublée d'un facteur de phase $\mathrm{e}^{\mathrm{i}S/\hbar}$ où $S$ est l'action. Une action stationnaire correspond alors à une phase stationnaire.
+Il reste un malaise. Comment la balle «&nbsp;sait&nbsp;»-elle quelle histoire choisir, elle qui devrait comparer des trajectoires qu'elle n'a pas suivies&nbsp;? En mécanique classique, la question n'a pas de réponse. En mécanique quantique, elle en a une&nbsp;: **elle les essaie toutes**.
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/tqcchemsuiv.png">
+### Une flèche par histoire
+
+Entre A et B, une particule quantique n'a pas de trajectoire. La règle, énoncée par Feynman, est la suivante.
+
+<div class="bloc bloc-prop">
+<div class="bloc-titre">règle des chemins</div>
+
+À chaque histoire possible, même la plus saugrenue, on associe une flèche de longueur fixe, tournée de l'angle $S/\hbar$, c'est-à-dire le nombre complexe ${\mathrm{e}}^{{\mathrm{i}} S/\hbar}$. On met toutes les flèches bout à bout. Le carré de la longueur de la flèche totale donne la probabilité d'aller de A à B.
+
 </div>
 
-Lorsqu'on se retrouve à sommer sur toutes les trajectoires possibles, les différents termes vont interférer. L'interférence sera destructive dans l'immense majorité des cas, là où la phase fluctuera fortement d'une trajectoire à l'autre. Au contraire, la trajectoire rendant l'action stationnaire va émerger car toutes les trajectoires voisines auront des phases proches et interféreront constructivement.
+Prenons un paquet d'histoires voisines les unes des autres. Si leurs actions diffèrent beaucoup à l'échelle de $\hbar$, les flèches pointent dans tous les sens, et leur somme tourne en rond&nbsp;: elle est presque nulle. Mais autour d'une histoire où l'action est **stationnaire**, les voisines ont, au premier ordre, la même action. Leurs flèches sont alignées et s'ajoutent.
 
-
-{{%notice type="info" title="Aparté : la mécanique est une optique (Hamilton, 1834)" round="true"%}}
-
-**Deux principes, un seul énoncé**<br>
-L'optique géométrique a son principe variationnel, antérieur de deux siècles à celui de Hamilton&nbsp;: un rayon traversant un milieu d'indice $n(x)$ rend stationnaire le **chemin optique** $\int n\\,\mathrm{d}\ell$. C'est le principe de Fermat.
-
-La mécanique a le sien, dû à Maupertuis. Il faut pour l'énoncer changer de contrainte&nbsp;: au lieu de fixer la durée $\tau$, on fixe l'énergie $E$, et l'on ne cherche plus que la **forme** de l'orbite, sans son horaire. La quantité stationnaire est l'**action réduite** $\int p\\,\mathrm{d}\ell$, avec $p=\sqrt{2m(E-V)}$.
-
-Les deux énoncés sont le même énoncé. Il suffit de lire&nbsp;:
-
-<div style="border:solid 3px #E7B586;width:fit-content;margin:auto;padding:0 10px;border-radius:5px;">
-<p style="text-align:center;">
-$\displaystyle
-n(x)=\sqrt{2m\big(E-V(x)\big)}
-$
-</p>
+<div class="schema">
+<div class="tqc-fig" style="max-width:470px"><img src="/tqcchemsuiv.png" alt="Des chemins voisins du chemin classique interfèrent constructivement, les autres destructivement"></div>
+<p class="schema-cap">Autour du chemin d'action stationnaire, les histoires voisines sont en phase&nbsp;; ailleurs, elles se détruisent.</p>
 </div>
 
-Une particule dans un potentiel se comporte exactement comme un rayon dans un milieu dont le potentiel fixe l'indice.
+Le principe de moindre action n'est donc pas un ordre donné à la nature. C'est ce qui reste quand tout le reste s'est annulé. La balle ne choisit pas&nbsp;: elle explore tout, et seule la trajectoire de Newton survit au vacarme.
 
-L'indice est purement cinétique  ($n=p=\sqrt{2mT}$). Mais en optique, un indice uniforme ne dévie rien&nbsp;; seul son gradient réfracte, et ce gradient $\boldsymbol{\nabla}n=-m\boldsymbol{\nabla}V/p$ est purement potentiel. L'échelle locale du rayon est fixée par $T$, sa courbure par $V$&nbsp;: les deux se partagent le travail. À $E$ fixé, $T=E-V$ n'est plus une fonctionnelle libre du chemin mais une fonction de la position, et les deux fonctionnelles de Hamilton se réduisent à un seul champ $n(x)$. La stationnarité devient alors géométrique&nbsp;: le chemin optique est une *longueur*, mesurée avec une règle que le potentiel dilate ou contracte, et la trajectoire classique en est la géodésique.
-
-Cette lecture de l'action comme une longueur reviendra telle quelle en partie&nbsp;2, sous la forme relativiste $S=-mc\int\mathrm{d}s$&nbsp;: la particule libre suit une géodésique de l'espace-temps.
-
-**Le pas non franchi**<br>
-L'optique géométrique n'est pas fondamentale&nbsp;: c'est l'approximation de l'optique ondulatoire aux courtes longueurs d'onde. Si la mécanique classique est une optique géométrique, elle doit donc être elle aussi l'approximation d'une **mécanique ondulatoire**, et il doit exister une longueur d'onde.
-
-Hamilton n'avait, en 1834, aucune raison de la prendre au sérieux&nbsp;: aucune expérience ne réclamait une ondulation de la matière, et $h$ n'apparaîtrait que soixante-dix ans plus tard. Il a construit l'analogie, l'a jugée profonde, et s'est arrêté là. De&nbsp;Broglie en 1923, puis Schrödinger en 1926 (qui cite Hamilton explicitement) ont franchi le pas dans l'autre sens&nbsp;: partant de l'optique géométrique, remonter à l'équation d'onde dont elle est la limite.
-
-{{%/notice%}}
-
-{{%notice type="note" round="true"%}}
-Toute cette histoire (Fermat, Huygens, Fresnel, Bernoulli, Maupertuis, Hamilton, Jacobi, de&nbsp;Broglie, Schrödinger, Feynman) est racontée en détail sur la page [Principe de moindre action](../../../meca/action/).
-{{%/notice%}}
-
-<br>
-
-### Bilan
-
-<p style="text-align:center;">
-$\displaystyle
-\frac{\delta\bar{V}}{\delta x(t)} = \frac{V'}{\tau},
-\quad
-\frac{\delta\bar{T}}{\delta x(t)} = -\frac{m\ddot{x}}{\tau}
-\;\xrightarrow{\ m\ddot{x}\, =\, -V'\ }\;
-\frac{\delta}{\delta x(t)}\big(\bar{T} - \bar{V}\big) = 0
-$
-</p>
-
-<p style="text-align:center;">
-$\displaystyle
-L = T - V
-\;\longrightarrow\;
-S = \int_0^\tau L\,\mathrm{d}t
-\;\xrightarrow{\ \delta S = 0\ }\;
-\frac{\partial L}{\partial x} - \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{x}} = 0
-$
-</p>
-
-<p style="text-align:center;">
-$\displaystyle
-S = \int\mathrm{d}^4x\,\mathcal{L}(\phi, \partial_\mu\phi)
-\;\xrightarrow{\ \delta S = 0\ }\;
-\frac{\partial\mathcal{L}}{\partial\phi} - \partial_\mu\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\right) = 0
-$
-</p>
-
-<p style="text-align:center;">
-$\displaystyle
-\text{chaque chemin} \to \mathrm{e}^{\mathrm{i}S/\hbar}
-\;\xrightarrow{\ \text{interférences}\ }\;
-\text{seuls les chemins à } S \text{ stationnaire survivent}
-$
-</p>
-
-<br>
-
-### Pièges
-
-<ul>
-<li>«&nbsp;Moindre action&nbsp;» est un abus de langage&nbsp;: l'action est <b>stationnaire</b> le long de la trajectoire classique, pas nécessairement minimale.</li>
-<li>Le lagrangien $L = T - V$ n'est pas l'énergie&nbsp;: ne pas le confondre avec $H = T + V$, qui entrera en scène à la partie&nbsp;2 via la transformation de Legendre.</li>
-<li>Une dérivée fonctionnelle dérive par rapport à une <b>fonction entière</b>, pas par rapport à un nombre&nbsp;: le résultat dépend du point $t$ où l'on pince la trajectoire.</li>
-<li>Le développement de Taylor de $g$ en $\epsilon\,\delta'(y-x)$ est <b>formel</b>&nbsp;: on développe une fonction ordinaire autour d'une distribution, ce qui n'a de sens qu'une fois l'intégration effectuée. La justification propre consiste à déformer $f$ par une fonction test régulière $h$, à écrire $\displaystyle \delta F=\int \frac{\delta F}{\delta f(y)}\,h(y)\,\mathrm{d}y$, puis à resserrer $h$ vers un pic. Le $\delta$ de Dirac n'est que la limite commode de ce procédé — commodité qu'on paiera plus tard, quand les produits de distributions au même point deviendront les divergences à renormaliser.</li>
-<li>Les termes de bord des intégrations par parties ne disparaissent pas par magie, et ne disparaissent pas toujours&nbsp;: ici ils s'annulent parce qu'on ne pince la trajectoire qu'à l'<b>intérieur</b> de l'intervalle, les extrémités A et B étant fixées. Si au contraire une extrémité est laissée libre, le terme de bord survit et impose une <b>condition aux limites naturelle</b>, $\partial g/\partial f'=0$ à cette borne&nbsp;: la condition n'est plus choisie, elle est <i>produite</i> par le principe variationnel lui-même.</li>
-<li>Hamilton et Maupertuis ne fixent pas la même chose. Le principe de Hamilton fixe la <b>durée</b> $\tau$ et détermine la trajectoire complète, horaire compris&nbsp;; celui de Maupertuis fixe l'<b>énergie</b> $E$ et ne détermine que la forme géométrique de l'orbite. Les deux sont conjugués par une transformation de Legendre, $W=S+E\tau$ (voir partie&nbsp;2), et ne sont pas interchangeables&nbsp;: comparer des chemins à $E$ constant impose de laisser varier leur durée.</li>
-<li>Le principe de moindre action n'est pas un axiome tombé du ciel&nbsp;: il hérite sa légitimité des interférences quantiques entre chemins, et c'est cette lecture qui reviendra avec les intégrales de chemin.</li>
-</ul>
-
-{{%notice type="note" round="true"%}}
-Et maintenant&nbsp;? Le langage est en place&nbsp;: lagrangien, action, stationnarité. La partie suivante entre dans le vif en posant la brique élémentaire de toute la théorie quantique des champs&nbsp;: l'oscillateur harmonique, ses opérateurs d'échelle, et la découverte que créer un quantum d'énergie, c'est déjà créer une particule.
-{{%/notice%}}
-
-
-<br>
-<br>
-
-<div style="overflow-x: auto;text-align:center;">
-<table>
-  <tr>
-    <th style="text-align:center;"><a href="../">Sommaire</a></th><td><a href="../tqc1">Chapitre suivant</a></td>
-    </tr>
-</table>
+<div class="dyn-fig">
+<div class="fig-titre">Additionner les histoires</div>
+<div class="tq-fleches"></div>
+<p class="dyn-cap">À gauche, la famille de paraboles de la balle, de hauteur $h$ variable. À droite, leurs flèches ${\mathrm{e}}^{{\mathrm{i}} S/\hbar}$ mises bout à bout, de la plus basse à la plus haute&nbsp;; la flèche noire est le total. Les paraboles colorées en rose, proches de la trajectoire classique, fournissent la portion rectiligne de la spirale&nbsp;; les bleues s'enroulent sur place. Diminuez $\hbar$&nbsp;: le paquet d'histoires qui comptent se resserre sur la trajectoire de Newton.</p>
 </div>
+
+### Combien de chemins comptent vraiment&nbsp;?
+
+Pour la famille de paraboles, l'action vaut $S = \tau(\bar T-\bar V)$. Autour de la bonne hauteur $h\_0$, elle s'écrit exactement
+
+<p>$$S(h) = S(h_0)+\frac{8m}{3\tau}\,(h-h_0)^2$$</p>
+
+Les flèches restent à peu près alignées tant que le second terme ne dépasse pas $\hbar$, c'est-à-dire pour
+
+<p>$$|h-h_0|\lesssim\sqrt{\frac{\hbar\tau}{m}}$$</p>
+
+- Pour une balle de 100&nbsp;g pendant une seconde, cela fait $3\times10^{-17}$&nbsp;m, bien moins que la taille d'un noyau d'atome&nbsp;: la trajectoire est une ligne parfaite.
+- Pour un électron, sur la même durée, cela fait 1&nbsp;cm&nbsp;: parler de sa trajectoire n'a plus de sens.
+
+La constante $\hbar$ joue ainsi le rôle de la longueur d'onde en optique. Une lumière de très courte longueur d'onde voyage en rayons&nbsp;; la même lumière, face à un trou d'épingle, s'étale.
+
+<div class="encadre">
+<div class="encadre-titre">La mécanique est une optique (Hamilton, 1834)</div>
+
+Cette comparaison n'est pas une image. En optique, Fermat avait énoncé dès 1662 qu'un rayon lumineux rend stationnaire le chemin optique $\int n\\,{\mathrm{d}}\ell$, où $n$ est l'indice du milieu. En mécanique, si l'on fixe l'énergie $E$ au lieu de la durée, l'orbite rend stationnaire $\int p\\,{\mathrm{d}}\ell$, avec $p = \sqrt{2m(E-V)}$ (principe de Maupertuis).
+
+C'est le même énoncé, à condition de lire
+
+<p>$$n(\boldsymbol{x}) = \sqrt{2m\big(E-V(\boldsymbol{x})\big)}$$</p>
+
+Une particule dans un potentiel se comporte comme un rayon dans un verre d'indice variable. Hamilton le savait. Or l'optique des rayons n'est que l'approximation d'une optique ondulatoire. Il ne manquait qu'un pas&nbsp;: la mécanique des trajectoires devait, elle aussi, être l'approximation d'une mécanique ondulatoire. Rien ne l'exigeait en 1834, et il s'arrêta là. De Broglie fit le pas en 1923, et Schrödinger écrivit l'équation d'onde en 1926, en citant Hamilton.
+
+L'histoire complète est racontée sur la page [Principe de moindre action](/physique/meca/action/).
+
+</div>
+
+<div class="encadre anecdote">
+<div class="encadre-titre">Maupertuis, l'action et le docteur Akakia</div>
+
+Pierre Louis de Maupertuis annonça en 1744 que la nature économise toujours son action, et y vit une preuve de l'existence de Dieu. Le mathématicien Samuel König lui contesta la priorité, au profit de Leibniz&nbsp;; l'Académie de Berlin, présidée par Maupertuis, condamna König. Voltaire, qui vivait alors chez Frédéric&nbsp;II, prit la défense du faible et publia la *Diatribe du docteur Akakia*, où le président de l'Académie propose de percer un trou jusqu'au centre de la Terre et de disséquer des géants pour étudier l'âme. Le roi fit brûler le pamphlet en place publique. L'Europe entière en riait déjà.
+
+</div>
+
+## À retenir
+
+1. À durée et extrémités fixées, la trajectoire réelle est celle pour laquelle un pincement fait varier les intégrales de $T$ et de $V$ de la même quantité. Leur différence, l'action $S=\int(T-V)\\,{\mathrm{d}} t$, est stationnaire.
+2. Un pincement change la valeur en un point et la pente des deux côtés, en sens contraires. De là viennent les deux termes des équations d'Euler-Lagrange, la dérivée et le signe moins compris.
+3. Pour un champ, l'histoire est une nappe au-dessus de l'espace-temps, et l'on a une paire de voisins par direction. La théorie est contenue dans une seule fonction, ${\mathcal{L}}(\phi,\partial\_\mu\phi)$.
+4. Chaque histoire porte une flèche ${\mathrm{e}}^{{\mathrm{i}} S/\hbar}$. Seules les histoires proches d'une action stationnaire ajoutent leurs flèches&nbsp;; les autres s'annulent.
+
+<div class="encadre pieges">
+<div class="encadre-titre">Pièges</div>
+
+- «&nbsp;Moindre&nbsp;» action est un abus de langage&nbsp;: l'action est **stationnaire**, pas toujours minimale. Un ressort observé pendant plus d'une demi-période en donne un contre-exemple.
+- $L = T-V$ n'est pas l'énergie. L'énergie est $H=T+V$, qui entre en scène dans la partie&nbsp;2.
+- On compare des histoires de **même durée** et de mêmes extrémités. Le principe de Maupertuis, lui, fixe l'énergie et laisse la durée libre&nbsp;: les deux ne sont pas interchangeables.
+- Si une extrémité est libre, le terme de bord ne disparaît plus. Le principe impose alors de lui-même une condition au bord, $\partial L/\partial\dot x=0$&nbsp;: l'extrémité libre d'une corde arrive horizontalement.
+- Le pic de Dirac dans la dérivée fonctionnelle est une notation commode, pas une vraie fonction. Multiplier deux pics au même point n'a pas de sens, et c'est de là que viendront les infinis de la partie&nbsp;11.
+
+</div>
+
+**Et maintenant&nbsp;?** Nous avons la langue. Il manque le premier mot&nbsp;: une particule. La [partie&nbsp;1](../tqc1/) va la faire surgir de l'objet le plus banal de la physique, une masse au bout d'un ressort.
+
+<nav class="tqc-nav" aria-label="Navigation entre les parties">
+<a class="tqc-som" href="../">Sommaire</a>
+<a class="tqc-suiv" href="../tqc1/">Partie 1 ›</a>
+</nav>
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/tqc/commun.js"></script>
+<script src="/js/tqc/tqc0.js"></script>

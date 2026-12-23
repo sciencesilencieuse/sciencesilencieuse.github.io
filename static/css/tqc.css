@@ -1,0 +1,72 @@
+/* Notes de lecture de théorie quantique des champs (physique/tqc/gifted_amateur) : complète maths.css et dyn.css. */
+.bloc-def > .bloc-titre::before { content: "Définition ("; }
+.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
+.bloc-theo > .bloc-titre::before { content: "Résultat ("; }
+.bloc-def > .bloc-titre::after, .bloc-prop > .bloc-titre::after, .bloc-theo > .bloc-titre::after { content: ")"; }
+.bloc-ex > .bloc-titre::before { content: "Exemple : "; }
+.bloc p, .encadre p { overflow-wrap: break-word; }
+.encadre.anecdote { border-color: #C2770B; background: #FDF8EF; }
+.encadre.anecdote > .encadre-titre { color: #A65F05; }
+.encadre.pieges { border-color: #B3261E; background: #FDF4F3; }
+.encadre.pieges > .encadre-titre { color: #B3261E; }
+details.encadre.calcul { border-color: #64748B; background: #F6F8FA; }
+details.encadre.calcul > summary { color: #475569; }
+.tqc-source
+{
+    text-align: center;
+    color: #64748B;
+    font-size: 0.9em;
+    margin-top: -0.4em;
+}
+.tqc-nav
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5em 0.8em;
+    margin: 1.2em 0;
+}
+#body .tqc-nav a
+{
+    border: 1.5px solid #004D80;
+    border-radius: 999px;
+    background: #fff;
+    color: #004D80;
+    padding: 0.15em 1em;
+    text-decoration: none;
+    font-size: 0.92em;
+}
+#body .tqc-nav a:hover { background: #EEF4FA; }
+#body .tqc-nav a.tqc-som { background: #004D80; color: #fff; }
+.tableau-large { overflow-x: auto; margin: 1.2em 0; }
+.tableau-large table { width: auto; min-width: 18rem; margin: 0 auto; }
+.tableau-large td, .tableau-large th { padding: 0.3em 0.7em; }
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.dyn-btns button[aria-pressed="true"] { background: #004D80; color: #fff; }
+.tqc-duo { margin-top: 0.8em; display: flex; flex-wrap: wrap; gap: 0.8em; justify-content: center; }
+.tqc-duo > div { flex: 1 1 15rem; min-width: 0; }
+.tqc-sous { text-align: center; font-size: 0.88em; color: #475569; margin: 0.2em 0 0.3em; }
+@media (max-width: 480px)
+{
+    #body-inner .anchor { display: none; }
+    #body-inner mjx-container[display="true"] { font-size: 86%; }
+    .bloc, .encadre, .exercice { padding-left: 0.8em; padding-right: 0.8em; }
+}
+/* sommaire */
+.tqc-livre { display: flex; flex-wrap: wrap; gap: 1em 1.6em; align-items: center; justify-content: center; margin: 1.2em 0; }
+#body .tqc-livre img { width: 170px; height: auto; margin: 0; border-radius: 8px; }
+.tqc-livre > :first-child { flex: 0 0 auto; width: 170px; }
+.tqc-livre > div:last-child { flex: 1 1 16rem; min-width: 0; }
+.tqc-parties { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.9em; margin: 1em 0 1.8em; }
+.tqc-partie { border: 1.5px solid #D5DEE8; border-radius: 10px; background: #fff; padding: 0.7em 1em 0.8em; min-width: 0; }
+.tqc-partie p { margin: 0; }
+#body .tqc-partie-titre a { color: #004D80; font-weight: 600; text-decoration: none; }
+#body .tqc-partie-titre a:hover { text-decoration: underline; }
+.tqc-partie-titre span { display: inline-block; min-width: 1.7em; padding: 0 0.35em; margin-right: 0.25em; border-radius: 999px; background: #004D80; color: #fff; text-align: center; font-size: 0.85em; }
+.tqc-partie .tqc-partie-phrase { margin: 0.35em 0 0.45em; color: #475569; font-size: 0.93em; }
+.tqc-partie ul { margin: 0; padding-left: 1.1em; font-size: 0.86em; line-height: 1.45; }
+.tqc-video { max-width: 560px; aspect-ratio: 16 / 9; margin: 1.2em auto; border-radius: 10px; overflow: hidden; background: #0f172a; }
+.tqc-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* le thème impose width: auto aux images : la largeur voulue est portée par le cadre */
+.tqc-fig { margin: 0 auto; }
+#body .tqc-fig img { display: block; width: 100% !important; height: auto !important; margin: 0 auto; box-shadow: none; background: none; }

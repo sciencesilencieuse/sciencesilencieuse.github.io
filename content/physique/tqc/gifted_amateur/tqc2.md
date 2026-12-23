@@ -1,1327 +1,467 @@
 +++
-title = "TQC-2"
+title = "TQC-2 : champs classiques et relativité"
 date = 2021-03-06T14:20:50+01:00
-weight = 2
+weight = 3
 hidden = true
+csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-  #grosseformule 
-{
-    overflow-x: auto; 
-}
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-ul
-{
-margin-top:0em;
-margin-bottom:0.5em;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
+<nav class="tqc-nav" aria-label="Navigation entre les parties">
+<a class="tqc-prec" href="../tqc1/">‹ Partie 1</a>
+<a class="tqc-som" href="../">Sommaire</a>
+<a class="tqc-suiv" href="../tqc3/">Partie 3 ›</a>
+</nav>
 
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-</style>
+# Des champs, la relativité et un scandale
 
+<p class="tqc-source">Partie 2 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
 
+Au printemps 1926, l'équation de Schrödinger triomphe&nbsp;: elle explique l'atome d'hydrogène, la chimie, la couleur des flammes. Elle a pourtant un défaut rédhibitoire. Elle traite le temps et l'espace comme deux étrangers, alors qu'Einstein a montré vingt ans plus tôt qu'ils ne font qu'un.
 
-# Théorie quantique des champs -- Partie 2
+Il suffit, semble-t-il, de la réécrire en version relativiste. C'est ce que nous allons faire, et tout va mal tourner&nbsp;: des énergies négatives, puis des probabilités négatives. Ce désastre est l'une des plus belles choses qui soient arrivées à la physique, car il contenait une prédiction que personne n'osait lire, l'existence de l'**antimatière**.
 
-{{%notice type="note" round="true"%}}
-Notes de lecture du livre *Quantum field theory for the gifted amateur* de Thomas Lancaster et Stephen Blundell.<br>
-Le premier encadré gris est issu de *No-Nonsense Classical Mechanics* de Jakob Schwichtenberg.
-{{%/notice%}}
+Le chemin&nbsp;:
 
-<div style="overflow-x: auto;text-align:center;">
-<table>
-  <tr>
-    <th style="text-align:center;"><a href="../">Retour sommaire</a></th></td>
-    </tr>
-</table>
-</div>
-<br>
-
-Avant de quantifier des champs, encore faut-il en avoir. Cette partie construit la **théorie classique des champs**, et le détour commence au 19<sup>e</sup> siècle&nbsp;: la mécanique hamiltonienne, avec ses crochets de Poisson, ressemble déjà tellement à la mécanique quantique qu'un simple «&nbsp;pont&nbsp;» les relie.
-
-<ul>
-<li><b>Le socle.</b> Du lagrangien au hamiltonien par transformation de Legendre, les équations de Hamilton, les crochets de Poisson, puis la version relativiste&nbsp;: l'action $S=-mc\int\mathrm{d}s$, la particule chargée et le tenseur $F_{\mu\nu}$.</li>
-<li><b>Le passage aux champs.</b> Densités lagrangienne et hamiltonienne, équations d'Euler-Lagrange quadridimensionnelles, avec l'électromagnétisme de Maxwell comme banc d'essai.</li>
-<li><b>La première tentative relativiste.</b> L'équation de Klein-Gordon, obtenue en quantifiant la relation de dispersion relativiste, et ses deux scandales&nbsp;: des énergies négatives et des densités de probabilité négatives. L'interprétation de Feynman transforme le premier en prédiction&nbsp;: les antiparticules.</li>
-<li><b>Le catalogue.</b> Une collection de lagrangiens de champs (sans masse, massif, avec source, en $\phi^4$, à deux champs, complexe) qui servira de réservoir dans la suite&nbsp;: la masse y est un terme en $\phi^2$, l'interaction une non-linéarité, et les symétries internes y font leur première apparition.</li>
-</ul>
+1. compléter la boîte à outils classique&nbsp;: le **hamiltonien** et un pont vers la mécanique quantique&nbsp;;
+2. faire entrer la **relativité**&nbsp;: une particule libre est celle qui vieillit le plus vite possible&nbsp;;
+3. construire des **champs** et leur densité lagrangienne&nbsp;;
+4. écrire l'équation d'onde relativiste, constater le scandale, et le retourner&nbsp;;
+5. dresser un petit catalogue de champs où l'on apprend à lire une **masse** et une **interaction** dans une formule.
 
 ## Théorie classique des champs
 
-
 ### Du lagrangien au hamiltonien
 
-Le taux de variation du lagrangien est donné par&nbsp;:
+La partie&nbsp;0 a tout construit sur l'action. Où est passée l'énergie&nbsp;? Cherchons ce qui se conserve quand les lois ne changent pas avec le temps, c'est-à-dire quand $L(q,\dot q)$ ne contient pas $t$ explicitement. Le lagrangien varie parce que $q$ et $\dot q$ varient&nbsp;:
 
-<p style="text-align:center;">
-$\displaystyle
-\frac{\mathrm{d}L}{\mathrm{d}t} = \frac{\partial L}{\partial q_i} \dot{q}_i + \frac{\partial L}{\partial \dot{q}_i} \ddot{q}_i
-$
-</p>
+<p>$$\frac{{\mathrm{d}} L}{{\mathrm{d}} t} = \frac{\partial L}{\partial q}\,\dot q+\frac{\partial L}{\partial\dot q}\,\ddot q$$</p>
 
-Et en utilisant les équations d'Euler-Lagrange, on obtient&nbsp;:
+Appelons $p = \partial L/\partial\dot q$ l'**impulsion conjuguée**. L'équation d'Euler-Lagrange dit que $\partial L/\partial q = \dot p$. Le membre de droite est donc $\dot p\\,\dot q+p\\,\ddot q$, la dérivée du produit $p\\,\dot q$. D'où
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\mathrm{d}L}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t} \left( \frac{\partial L}{\partial \dot{q}_i} \right) \dot{q}_i + \frac{\partial L}{\partial \dot{q}_i} \ddot{q}_i = \frac{\mathrm{d}}{\mathrm{d}t} \left( \frac{\partial L}{\partial \dot{q}_i} \dot{q}_i \right)
-$
-</p>
+<p>$$\frac{{\mathrm{d}}}{{\mathrm{d}} t}\big(p\,\dot q-L\big) = 0$$</p>
 
-On définit le moment canonique conjugué $p\_i$&nbsp;:
+<div class="bloc bloc-def">
+<div class="bloc-titre">hamiltonien</div>
 
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-p_i = \frac{\partial L}{\partial \dot{q}_i}
-$
-</p>
-</div>
+<p>$$H = p\,\dot q-L$$</p>
 
-Cela permet de réécrire l'équation précédente en lui donnant la forme d'une équation de conservation&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\mathrm{d}}{\mathrm{d}t} (p_i \dot{q}_i - L) = 0
-$
-</p>
-
-On appelle **hamiltonien $H$** la quantité conservée et on montrera plus loin qu'elle correspond à l'énergie du système&nbsp;:
-
-<div id="def">
-
-<p style="text-align:center;">
-$\displaystyle
-H = p_i \dot{q}_i - L
-$
-</p>
+C'est la quantité conservée lorsque les lois ne dépendent pas du temps&nbsp;: l'**énergie**.
 
 </div>
 
-<br>
+Pour $L = \frac12m\dot q^2-V$, on a $p=m\dot q$ et $H = \frac12m\dot q^2+V = T+V$, comme il se doit.
 
-<div id="preuve">
+L'opération qui fait passer de $L$ à $H$ est géométrique. Traçons $p$ en fonction de la vitesse $v$. Comme $p$ est la pente de $L$, l'aire **sous** la courbe est $L(v)$. L'aire **à gauche** de la courbe est $H(p)$. Ensemble, elles remplissent le rectangle $p\times v$.
 
-Le passage de $L$ à $H$ correspond mathématiquement à une transformation de Legendre. 
-
-La transformation de Legendre permet d'encoder différemment l'information d'une fonction. En particulier, elle permet de changer la dépendance en une coordonnée en sa coordonnée conjuguée. Ici, elle va nous permettre de passer de $\dot{q}$ à $p$.
-
-Imaginons une fonction $L(v)$ convexe et calculons la pente $p(v)=\frac{\partial L(v)}{\partial v}$ (une fonction convexe voit sa pente croître de manière monotone, ce qui implique que $p$ et $v$ sont en bijection&nbsp;; si la fonction est concave, il suffit de considérer son opposée).
-
-On peut aussi écrire que la fonction de départ est la primitive de sa pente&nbsp;: $L(v)=\int\_0^vp(v')\mathrm{d}v'$. $L(v)$ devient ainsi l'aire sous la courbe définie par la pente $p(v)$. 
-
-Mais comme on s'est assuré grâce à la convexité de $L$ qu'à chaque $v$ correspond un et un seul $p$, on peut aussi considérer la fonction $v(p)$.
-
-Appelons $H(p)$ l'aire sous la courbe de $v(p)$&nbsp;: $H(p)\equiv\int\_0^p v(p')\mathrm{d}p'$.
-
-On peut voir sur le schéma suivant que ces deux aires ont un lien très simple&nbsp;: leur somme vaut $p\times v$&nbsp;!
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/tqclegendre.png">
+<div class="schema">
+<div class="tqc-fig" style="max-width:640px"><img src="/tqclegendre.png" alt="L&#x27;aire sous la courbe p(v) est L, l&#x27;aire complémentaire est H, leur somme est le rectangle pv"></div>
+<p class="schema-cap">La transformation de Legendre&nbsp;: $L(v)+H(p) = pv$. La même courbe, regardée depuis l'axe des vitesses ou depuis l'axe des impulsions. Il faut seulement que la courbe monte sans cesse, pour qu'à chaque $v$ corresponde un seul $p$.</p>
 </div>
 
-On a ainsi $H(p) = pv - L(v)$.
+$L$ se nourrit de positions et de vitesses, $H$ de positions et d'impulsions. En faisant varier $H = p\dot q-L$, les termes en $\delta\dot q$ s'annulent (c'est la définition de $p$), et il reste $\delta H = \dot q\\,\delta p-\dot p\\,\delta q$. On lit&nbsp;:
 
-Par conséquent, la transformée de Legendre du lagrangien $L(q,\dot{q})$ par rapport à $\dot{q}$ est donnée par $H(q,p)=p\dot{q}(p)-L(q,\dot{q})$ en appelant $p$ la pente $\frac{\partial L}{\partial\dot{q}}$.
+<div class="bloc bloc-theo">
+<div class="bloc-titre">équations de Hamilton</div>
 
+<p>$$\dot q = \frac{\partial H}{\partial p},\qquad\dot p = -\frac{\partial H}{\partial q}$$</p>
 
 </div>
 
+Une grandeur quelconque $F(q,p)$ évolue alors selon
 
-Faisons varier $H$&nbsp;:
+<p>$$\frac{{\mathrm{d}} F}{{\mathrm{d}} t} = \frac{\partial F}{\partial q}\frac{\partial H}{\partial p}-\frac{\partial F}{\partial p}\frac{\partial H}{\partial q}$$</p>
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\begin{aligned}
-\delta H &= p_i \delta \dot{q}_i + \delta p_i \dot{q}_i - \frac{\partial L}{\partial q_i} \delta q_i - \frac{\partial L}{\partial \dot{q}_i} \delta \dot{q}_i\\
-&= \delta\dot{q}_i\left(\cancel{p_i - \frac{\partial L}{\partial \dot{q}_i}}\right)+ \delta p_i \dot{q}_i - \frac{\partial L}{\partial q_i} \delta q_i \\
-&=\delta p_i \dot{q}_i -\frac{\partial L}{\partial q_i}\delta q_i \\
-&=\delta p_i {\color{#D41876}\dot{q}_i} - {\color{#0076BA}\dot{p}_i}\delta q_i
-\end{aligned}
-$
-</p>
+Cette combinaison antisymétrique revient si souvent qu'elle a un nom, le **crochet de Poisson** $\\{F,H\\}$.
 
-Et comme $H$ ne dépend que de $q\_i$ et $p\_i$, on a&nbsp;:
+<p>$$\frac{{\mathrm{d}} F}{{\mathrm{d}} t} = \{F,H\}$$</p>
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\delta H = {\color{#0076BA}\frac{\partial H}{\partial q_i}} \delta q_i + {\color{#D41876}\frac{\partial H}{\partial p_i}} \delta p_i
-$
-</p>
+Si $\\{F,H\\}=0$, $F$ se conserve. L'image est celle d'un promeneur&nbsp;: l'état du système glisse sur la surface où $H$ est constant&nbsp;; si $F$ est aussi conservé, il glisse sur l'intersection de deux surfaces.
 
-Par identification, on obtient les équations de Hamilton qui permettent de déterminer les équations du mouvement du système d'une nouvelle façon&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-{\color{#D41876} \frac{\partial H}{\partial p_i} = \dot{q}_i} \qquad {\color{#0076BA}\frac{\partial H}{\partial q_i} = -\dot{p}_i}
-$
-</p>
+<div class="schema">
+<div class="tqc-fig" style="max-width:360px"><img src="/tqcpoisson.png" alt="Deux surfaces, H constant et F constant ; la trajectoire suit leur intersection"></div>
+<p class="schema-cap">Quand $\{F,H\}=0$, la trajectoire reste à la fois sur la surface $H=$ constante et sur la surface $F=$ constante.</p>
 </div>
 
-Définissons maintenant le **crochet de Poisson $\\{A,B\\}$**&nbsp;:
+La page [Bypass vers Hamilton](/physique/meca/hamilton/) développe cette géométrie. Ce qui nous intéresse ici est une ressemblance troublante. En mécanique quantique, la valeur moyenne d'un opérateur évolue selon
 
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\{A, B\} = \frac{\partial A}{\partial q_i} \frac{\partial B}{\partial p_i} - \frac{\partial A}{\partial p_i} \frac{\partial B}{\partial q_i}
-$
-</p>
-</div>
+<p>$$\frac{{\mathrm{d}}\langle\hat{F}\rangle}{{\mathrm{d}} t} = \frac{1}{{\mathrm{i}}\hbar}\big\langle[\hat{F},\hat{H}]\big\rangle$$</p>
 
-Puis considérons une fonction $F$ des coordonnées généralisées $q\_i$ et $p\_i$. Le taux de variation de $F$ est donné par&nbsp;:
+C'est la même phrase, dans une autre langue.
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\begin{aligned}
-\frac{\mathrm{d}F}{\mathrm{d}t} &= \frac{\partial F}{\partial t} + \frac{\partial F}{\partial q_i}{\color{#0076BA}\dot{q}_i} +  \frac{\partial F}{\partial p_i}{\color{#D41876}\dot{p}_i}\\
- &= \frac{\partial F}{\partial t} + \frac{\partial F}{\partial q_i}{\color{#0076BA}\frac{\partial H}{\partial p_i}} +  \frac{\partial F}{\partial p_i}\left({\color{#D41876}-\frac{\partial H}{\partial q_i}}\right)\\
- &=\frac{\partial F}{\partial t} + \{F, H\}
-\end{aligned}
-$
-</p>
+<div class="bloc bloc-prop">
+<div class="bloc-titre">le pont vers le quantique</div>
 
-Et si $F$ n'est pas une fonction du temps&nbsp;:
+Pour quantifier une théorie classique, on remplace ses crochets de Poisson par des commutateurs&nbsp;:
 
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\mathrm{d}F}{\mathrm{d}t} = \{F, H\}
-$
-</p>
-</div>
+<p>$$\{A,B\}\;\longrightarrow\;\frac{1}{{\mathrm{i}}\hbar}[\hat{A},\hat{B}]$$</p>
 
-Donc si $\\{F, H\\}=0$, alors $F$ est une constante du mouvement&nbsp;!
-
-
-
-<div id="preuve">
-
-Il y a une interprétation géométrique à cette relation.
-
-<div style="position:relative;margin:auto;width:400px;max-width:100%;">
-<img src="/tqcpoisson.png">
-</div>
-
-Si $F=F(\boldsymbol{q},\boldsymbol{p})$, alors le vecteur $(\dot{\boldsymbol{q}},\dot{\boldsymbol{p}})=\left(\frac{\partial H}{\partial\boldsymbol{p}},-\frac{\partial H}{\partial \boldsymbol{q}}\right)$ est tangent à la surface $F(\boldsymbol{q},\boldsymbol{p})=$ constante. En effet 
-
-<p style="text-align:center;">
-$\displaystyle
-\boldsymbol{\nabla} F \cdot (\dot{\boldsymbol{q}}, \dot{\boldsymbol{p}}) = \left(\frac{\partial F}{\partial \boldsymbol{q}},\frac{\partial F}{\partial \boldsymbol{p}}\right)\cdot (\dot{\boldsymbol{q}},\dot{\boldsymbol{p}})= \frac{\partial F}{\partial q_i} \frac{\partial H}{\partial p_i} - \frac{\partial F}{\partial p_i} \frac{\partial H}{\partial q_i}=\{F,H\}=0
-$
-</p>
-
-
-Et de même, $(\dot{\boldsymbol{q}},\dot{\boldsymbol{p}})$ est tangent à la surface $H(\boldsymbol{q},\boldsymbol{p})=$ constante puisque 
-
-<p style="text-align:center;">
-$\displaystyle
-\boldsymbol{\nabla} H \cdot (\dot{\boldsymbol{q}}, \dot{\boldsymbol{p}}) = \left(\frac{\partial H}{\partial \boldsymbol{q}},\frac{\partial H}{\partial \boldsymbol{p}}\right)\cdot (\dot{\boldsymbol{q}},\dot{\boldsymbol{p}})= -\dot{\boldsymbol{p}}\cdot\dot{\boldsymbol{q}}+\dot{\boldsymbol{q}}\cdot\dot{\boldsymbol{p}}=0
-$
-</p>
-
+Ainsi $\\{q,p\\}=1$ devient $\[\hat{q},\hat{p}\]={\mathrm{i}}\hbar$.
 
 </div>
 
+<div class="encadre anecdote">
+<div class="encadre-titre">Dirac et la bibliothèque fermée</div>
 
-Le lien entre crochets de Poisson et loi de conservation rappelle bien sûr le rôle du commutateur en mécanique quantique.<br>
-Le taux de variation de l'espérance quantique de l'opérateur $\hat{F}$ est en effet donné par&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\mathrm{d}\langle \hat{F} \rangle}{\mathrm{d}t} = \frac{1}{\mathrm{i}\hbar} \langle [\hat{F}, \hat{H}] \rangle
-$
-</p>
-
-Le parallélisme entre mécanique quantique et formalisme hamiltonien pousse à jeter un pont entre les deux&nbsp;:
-
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\{ A, B \} \rightarrow \frac{1}{\mathrm{i} \hbar} \langle [\hat{A}, \hat{B}] \rangle
-$
-</p>
-</div>
-
-<br>
-
-<div id="preuve">
-
-
-Vérifions le parallèle pour le couple (position, moment conjugué)&nbsp;:
-
- <div id="grosseformule">
-
-<p style="text-align:center;">
-$\displaystyle
-\begin{aligned}
-\{ q_j, p_k \} &= \frac{\partial q_j}{\partial q_i}\frac{\partial p_k}{\partial p_i}-\frac{\partial p_k}{\partial q_i}\frac{\partial q_j}{\partial p_i}\\
-&= \delta_{ij}\delta_{ik}-0\times 0\\
-&= \delta_{jk}\\
-\end{aligned}
-$
-</p>
-
-Ce qui donnerait avec le pont $[\hat{q}\_j,\hat{p}\_k]=\mathrm{i}\hbar\delta\_{jk}$ qui est bien le commutateur quantique entre position et impulsion.
+En septembre 1925, le jeune Paul Dirac lit les épreuves de l'article de Heisenberg, où des quantités refusent de commuter. Un dimanche d'octobre, pendant une longue promenade, il se souvient vaguement d'une construction de la mécanique classique, les crochets de Poisson, qui ressemblait à cela. Il rentre en hâte&nbsp;: aucun de ses livres n'en parle, et les bibliothèques sont fermées. «&nbsp;Je dus attendre impatiemment toute la nuit&nbsp;», racontera-t-il. Le lundi matin, à l'ouverture, il vérifia. La ressemblance était exacte.
 
 </div>
-
-</div>
-
-<br>
 
 ### En relativité restreinte
 
-Cherchons le lagrangien d'une particule libre de masse $m$ dans le cadre de la relativité restreinte.
+Quelle est l'action d'une particule libre, si l'on prend la relativité au sérieux&nbsp;? L'action est un nombre attaché à une histoire. Tous les observateurs doivent s'accorder sur lui. Or, entre deux évènements, il existe une seule quantité sur laquelle tous s'accordent&nbsp;: la durée $\tau$ mesurée par une montre portée par la particule, son **temps propre**. L'action ne peut être que proportionnelle à cette durée.
 
-L'action $S=\int\_{t\_1}^{t\_2} L \mathrm{d}t$ de la particule se doit d'être invariante de Lorentz. L'introduction du temps propre $\mathrm{d}\tau=\frac{\mathrm{d}t}{\gamma}$ (le seul véritable invariant) semble s'imposer&nbsp;: $S = \int\_{\tau\_1}^{\tau\_2}L\gamma\mathrm{d}\tau$.
+Reste à trouver le coefficient. Une montre en mouvement retarde&nbsp;: ${\mathrm{d}}\tau = \sqrt{1-v^2/c^2}\\;{\mathrm{d}} t\approx\left(1-\frac{v^2}{2c^2}\right){\mathrm{d}} t$. Pour retrouver l'énergie cinétique $\frac12mv^2$ aux petites vitesses, il faut multiplier par $-mc^2$.
 
-$L\gamma$ doit alors à son tour être invariant de Lorentz et on ne voit pas vraiment d'autre possibilité que d'être constant. On pose donc $L=\frac{K}{\gamma}$ où $K$ est une constante. Or on sait qu'aux petites vitesses, on doit retrouver $L=\frac{1}{2}mv^2\\, (+\text{cste})$, et comme $\gamma^{-1} \approx 1 - \frac{1}{2} \frac{v^2}{c^2} $ lorsque $v\ll c$, on obtient $K\left(1-\frac{1}{2}\left(\frac{v^2}{c^2}\right)\right)=\frac{1}{2}mv^2+\text{cste}$. Cela impose $K=-mc^2$. Et finalement&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">action d'une particule libre</div>
 
-
-<div id="theo">
- <div id="grosseformule">
-
-<p style="text-align:center;">
-$\displaystyle
-S=-mc^2\int_{\tau_1}^{\tau_2}\mathrm{d}\tau=-mc\int_a^b \mathrm{d}s
-$
-</p>
-
-<p style="text-align:center;">avec $\mathrm{d}s=\sqrt{c^2\mathrm{d}t^2-\mathrm{d}x^2-\mathrm{d}y^2-\mathrm{d}z^2}$</p>
-</div>
-</div>
-
-Par principe de moindre action, $\delta S = 0$. Et comme $S=-mc\int\_a^b\mathrm{d}s$, minimiser l'action revient à <b>maximiser</b> le temps propre écoulé&nbsp;; or $\int\_a^b \mathrm{d}s$ est maximal le long d'une ligne droite. On retrouve donc que la trajectoire d'une particule libre est une ligne droite.
-
-<div id="preuve">
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:200px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/tqclgchem.png">
-</div>
-
-Il est par exemple facile de se convaincre mathématiquement que le chemin purement temporel joignant A à B est le plus long possible puisque $c\mathrm{d}t>\sqrt{c^2\mathrm{d}t^2-\mathrm{d}x^2}$ (c'est la magie de la métrique minkowskienne que de rendre plus long un chemin sans détour).
+<p>$$S = -mc^2\int{\mathrm{d}}\tau$$</p>
 
 </div>
 
-On en déduit l'expression du moment conjugué d'une particule libre (sa quantité de mouvement)&nbsp;:
+À cause du signe moins, une action minimale est un temps propre **maximal**. Livrée à elle-même, une particule choisit l'histoire qui la fait vieillir le plus. Et c'est la ligne droite, car tout détour oblige à se presser, et se presser ralentit la montre.
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\boldsymbol{p}=\frac{\partial L}{\partial \boldsymbol{v}}=\frac{\partial }{\partial \boldsymbol{v}}\left( -mc^2\sqrt{1-v^2/c^2}\right)=\gamma m  \boldsymbol{v}
-$
-</p>
+<div class="schema">
+<div class="tqc-fig" style="max-width:170px"><img src="/tqclgchem.png" alt="Deux lignes d&#x27;univers entre A et B, l&#x27;une droite, l&#x27;autre sinueuse"></div>
+<p class="schema-cap">Entre A et B, la ligne droite est le chemin où la montre avance le plus. Le voyageur du paradoxe des jumeaux, qui suit la courbe, revient plus jeune.</p>
+</div>
 
-Et son énergie&nbsp;:
+La loi d'inertie de Galilée et le paradoxe des jumeaux sont donc le même énoncé.
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-E=H=\boldsymbol{p}\cdot\boldsymbol{v}-L=\gamma m v^2 +\frac{mc^2}{\gamma}=\gamma m c^2\left[\frac{v^2}{c^2}+\left(1-\frac{v^2}{c^2}\right)\right]=\gamma m c^2
-$
-</p>
+<div class="encadre">
+<div class="encadre-titre">Chaque particule est une horloge</div>
 
-En relativité restreinte, on assemble l'énergie et le moment en un quadrivecteur $p^\mu=(\frac{E}{c},\boldsymbol{p})$ (ou $p\_\mu=(\frac{E}{c},-\boldsymbol{p})$).
+Mettons bout à bout deux choses que nous savons. Une histoire porte une flèche d'angle $S/\hbar$ (partie&nbsp;0). L'action vaut $-mc^2\tau$. Donc la flèche d'une particule **tourne à un rythme constant dans son temps propre**, de $mc^2/h$ tours par seconde. Pour un électron, cela fait $1{,}2\times10^{20}$ tours par seconde. La masse d'une particule est la fréquence de son horloge interne&nbsp;: c'est l'idée d'où partit de Broglie en 1923. Cette lecture resservira tout au long de ces notes.
 
-<br>
+</div>
+
+Le lagrangien est $L = -mc^2\sqrt{1-v^2/c^2}$. On en tire l'impulsion et l'énergie, avec $\gamma = 1/\sqrt{1-v^2/c^2}$&nbsp;:
+
+<p>$$\boldsymbol{p} = \frac{\partial L}{\partial\boldsymbol{v}} = \gamma m\boldsymbol{v}$$</p>
+
+<p>$$E = \boldsymbol{p}\cdot\boldsymbol{v}-L = \gamma mc^2$$</p>
+
+et ces deux grandeurs vérifient $E^2 = \boldsymbol{p}^2c^2+m^2c^4$. Au repos, $E=mc^2$&nbsp;: la formule la plus célèbre de la physique est l'énergie de l'horloge immobile.
+
+<div class="encadre">
+<div class="encadre-titre">Unités naturelles</div>
+
+Dès maintenant, on mesure les vitesses en fractions de $c$ et les actions en unités de $\hbar$&nbsp;: $\hbar=c=1$. Ce n'est pas une approximation, c'est un choix de règle graduée. Une masse, une énergie et l'inverse d'une longueur deviennent la même chose. Pour revenir à la vie ordinaire, une seule conversion suffit&nbsp;: $\hbar c\approx197$&nbsp;MeV·fm. Une particule de 200&nbsp;MeV correspond ainsi à une longueur d'environ 1&nbsp;fm, la taille d'un proton.
+
+En électromagnétisme, on prend aussi $\epsilon\_0=\mu\_0=1$ (unités de Lorentz-Heaviside).
+
+</div>
 
 ### Particule chargée dans un champ électromagnétique
 
-Donnons une charge $q$ à notre particule et couplons-la à un champ électromagnétique. Ce dernier peut être décrit par un champ quadrivectoriel $A^\mu(x)=\left(\frac{V(x)}{c},\boldsymbol{A}(x)\right)$ où $V(x)$ est le potentiel électrique (scalaire) et $\boldsymbol{A}(x)$ est le potentiel magnétique (vectoriel). L'interaction avec le champ correspond à une énergie $-qA\_\mu\mathrm{d}x^\mu$ et donc l'action s'écrit&nbsp;:
+Comment coupler une particule de charge $q$ à un champ électromagnétique&nbsp;? L'action doit rester un nombre indépendant de l'observateur, et s'accumuler le long de l'histoire. Si le champ est décrit par quatre nombres $A\_\mu = (V,-\boldsymbol{A})$, le plus simple est de les contracter avec le petit déplacement ${\mathrm{d}} x^\mu$&nbsp;:
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-S = \int_{t_1}^{t_2} \left( - \frac{mc^2}{\gamma} + q\boldsymbol{A} \cdot \boldsymbol{v} - qV \right) dt
-$
-</p>
+<p>$$S = -m\int{\mathrm{d}}\tau-q\int A_\mu\,{\mathrm{d}} x^\mu$$</p>
 
-Le lagrangien est l'intégrande et donc le moment canonique conjugué est donné par&nbsp;:
+Le champ règle l'horloge de la particule&nbsp;: en traversant une région où $A\_\mu$ n'est pas nul, sa flèche prend de l'avance ou du retard. (Cette phrase est le germe de la théorie de jauge, partie&nbsp;5.) Le lagrangien correspondant est $L = -m/\gamma+q\boldsymbol{A}\cdot\boldsymbol{v}-qV$, d'où une impulsion inattendue&nbsp;:
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\boldsymbol{p} = \frac{\partial L}{\partial \boldsymbol{v}} = \gamma m \boldsymbol{v} + q\boldsymbol{A}
-$
-</p>
+<p>$$\boldsymbol{p} = \gamma m\boldsymbol{v}+q\boldsymbol{A}$$</p>
 
+L'impulsion conjuguée n'est plus seulement «&nbsp;masse fois vitesse&nbsp;»&nbsp;; une part en est stockée dans le champ.
 
-<div id="preuve">
+Les champs électrique et magnétique sont les variations de $A\_\mu$ d'un point à l'autre, combinées de façon antisymétrique&nbsp;:
 
-Systèmes d'unités utilisés en TQC&nbsp;:
+<div class="bloc bloc-def">
+<div class="bloc-titre">tenseur électromagnétique</div>
 
-- <b>unités de Lorentz-Heaviside</b><br>
-Elles simplifient l'écriture des équations de l'électromagnétisme en posant&nbsp;:
-<br>
-<p style="text-align:center;">
-$\displaystyle
-\mu_0=\epsilon_0=1
-$
-</p>
-<br>
-Les équations de Maxwell deviennent&nbsp;:
+<p>$$F_{\mu\nu} = \partial_\mu A_\nu-\partial_\nu A_\mu$$</p>
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\begin{array}{ll}
-\boldsymbol{\nabla} \cdot \boldsymbol{E} = \rho &\boldsymbol{\nabla} \times \boldsymbol{E} = -\frac{1}{c}\frac{\partial \boldsymbol{B}}{\partial t}\\ \boldsymbol{\nabla} \cdot \boldsymbol{B} = 0 &\boldsymbol{\nabla} \times \boldsymbol{B} = \frac{1}{c}\left( \boldsymbol{J} + \frac{\partial \boldsymbol{E}}{\partial t}\right)
-\end{array}
-$
-</p>
-
-- <b>unités naturelles</b><br>
-Comme les vitesses s'expriment en fraction de $c$ et les spins en unités de $\hbar$, il est plus commode de les utiliser comme étalon de mesure en posant&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\hbar=c=1
-$
-</p>
-
+<p>$$F_{\mu\nu} = \begin{pmatrix}
+0&amp;E_1&amp;E_2&amp;E_3\\
+-E_1&amp;0&amp;-B_3&amp;B_2\\
+-E_2&amp;B_3&amp;0&amp;-B_1\\
+-E_3&amp;-B_2&amp;B_1&amp;0
+\end{pmatrix}$$</p>
 
 </div>
 
-On définit le tenseur antisymétrique de second rang $F\_{\mu\nu}$ comme&nbsp;:
-
-<div id="def">
-<p style="text-align:center;">
-$\displaystyle
-F_{\mu \nu} = \partial_{\mu} A_{\nu} - \partial_{\nu} A_{\mu}
-$
-</p>
-</div>
-
-C'est le **tenseur du champ électromagnétique**  (il ressemble à un rotationnel à 4 dimensions). Ses éléments contiennent les composantes des champs $\boldsymbol{E}$ et $\boldsymbol{B}$. 
-
-En notant que $\partial^\mu=\left(\frac{\partial}{\partial t},-\nabla\right)$ et $\partial\_\mu=\left(\frac{\partial}{\partial t},\nabla\right)$, on obtient les composantes du champ à partir de&nbsp;:
-- $\boldsymbol{B}=\boldsymbol{\nabla} \times \boldsymbol{A}$, qui donne ${\color{#0076BA}B^i}=-\varepsilon^{ijk}\partial\_jA\_k=-\frac{1}{2}\varepsilon^{ijk}F^{jk}$ où $\varepsilon^{ijk}$ est le symbole de Levi-Civita, 
-- $\boldsymbol{E}=-\frac{\partial \boldsymbol{A}}{\partial t}-\boldsymbol{\nabla} V$, qui donne ${\color{#D41876}E^i}=-\partial^0 A^i+\partial^i A^0=-F^{0i}=F^{i0}$.
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-F_{\mu \nu} = \begin{pmatrix} 
-0 &\color{#D41876} E_1 & \color{#D41876}E_2 & \color{#D41876}E_3 \\
-\color{#D41876}-E_1 & 0 & \color{#0076BA}-B_3 & \color{#0076BA}B_2 \\
-\color{#D41876}-E_2 &\color{#0076BA} B_3 & 0 &\color{#0076BA} -B_1 \\
-\color{#D41876}-E_3 &\color{#0076BA} -B_2 &\color{#0076BA} B_1 & 0 
-\end{pmatrix}
-$
-</p>
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-F^{\mu \nu} = \begin{pmatrix} 
-0 & \color{#D41876}{-E^1} & \color{#D41876}-E^2 & \color{#D41876}-E^3 \\
-\color{#D41876}E^1 & 0 &\color{#0076BA} -B^3 & \color{#0076BA}B^2 \\
-\color{#D41876}E^2 &\color{#0076BA} B^3 & 0 &\color{#0076BA} -B^1 \\
-\color{#D41876}E^3 &\color{#0076BA} -B^2 & \color{#0076BA}B^1 & 0 
-\end{pmatrix}
-$
-</p>
-
-
-
-On cherche à nouveau un invariant de Lorentz pour le lagrangien du champ, ce qui nous amène logiquement au produit scalaire du tenseur champ&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-F_{\mu \nu} F^{\mu \nu} = 2({\color{#0076BA}\boldsymbol{B}}^2 - {\color{#D41876}\boldsymbol{E}}^2)
-$
-</p>
-
-Et le lagrangien peut s'écrire ainsi&nbsp;:
-
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-L = -\frac{1}{4} \int \mathrm{d}^3 x \, F_{\mu \nu} F^{\mu \nu}
-$
-</p>
-</div>
-
-Le facteur $1/4$ se justifiera par la suite.
-
-Enfin, la conservation *locale* de la charge s'exprime par l'**équation de continuité**&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\partial \rho}{\partial t} + \boldsymbol{\nabla} \cdot \boldsymbol{J} = \partial_{\mu} J^{\mu} = 0
-$
-</p>
-</div>
-
-<br>
+Champ électrique et champ magnétique ne sont pas deux entités, mais six cases d'un même tableau. Un observateur en mouvement mélange les cases, comme une rotation mélange les composantes d'un vecteur&nbsp;: ce qui est purement électrique pour l'un est en partie magnétique pour l'autre.
 
 ### Champs classiques
 
-Un champ classique est une bestiole qui se nourrit d'une position dans l'espace-temps et qui pond l'amplitude du champ en ce point. La sortie peut être un scalaire (ex&nbsp;: température), un nombre complexe, un vecteur (ex&nbsp;: champ magnétique), un tenseur (ex&nbsp;: $F\_{\mu\nu}(x)$) ou tout objet plus complexe. On obtient alors respectivement un **champ scalaire**, un **champ scalaire complexe**, un **champ vectoriel**, un **champ tensoriel**, etc.
+Un champ est une machine qui, en chaque point de l'espace-temps, donne une valeur. Cette valeur peut être un nombre réel (une température&nbsp;: **champ scalaire**), un nombre complexe, un vecteur (le champ $A\_\mu$), un tableau...
 
-Les champs sont définis *localement*.
+Il est utile d'imaginer que ces valeurs vivent dans un espace supplémentaire, planté au-dessus de chaque point, comme des brins d'herbe sur une pelouse. Choisir un champ, c'est marquer une hauteur sur chaque brin.
 
-Les valeurs du champ vivent dans un espace supplémentaire «&nbsp;au-dessus&nbsp;» de l'espace-temps. Pour un champ scalaire, par exemple, l'amplitude pouvant prendre une valeur réelle en chaque point de l'espace-temps, c'est comme si passait en ce point un axe réel supplémentaire. Et pour un champ dont l'amplitude s'ébat dans un espace plus complexe, c'est comme si on avait collé une copie de cet espace en tout point de l'espace-temps. L'espace total obtenu (espace de base + copies en tout point de l'espace des amplitudes) s'appelle un **fibré**.
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:400px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/tqcfibre.png">
+<div class="schema">
+<div class="tqc-fig" style="max-width:330px"><img src="/tqcfibre.png" alt="Une surface dont partent des fibres verticales, une par point"></div>
+<p class="schema-cap">Au-dessus de chaque point de l'espace-temps (en vert), une fibre porte les valeurs possibles du champ&nbsp;; la croix marque la valeur choisie. L'ensemble s'appelle un <b>fibré</b>.</p>
 </div>
 
-<br>
+Pour l'instant, l'image est un simple décor. Elle deviendra essentielle quand nous demanderons comment **comparer** les valeurs portées par deux brins différents.
 
 ### Densité lagrangienne et hamiltonienne
 
-Le but ici est de formuler des lagrangiens et hamiltoniens dans le langage des champs classiques.
+Le plus simple des champs est déjà connu&nbsp;: c'est la chaîne de masses et de ressorts de la partie&nbsp;1, vue de si loin que l'on ne distingue plus les masses. La position $q\_j$ de la masse $j$ devient la hauteur $\phi(x)$ d'une corde continue, et la différence entre voisines devient une pente&nbsp;:
 
-<div id="preuve">
+<p>$$L = \int{\mathrm{d}} x\left[\tfrac12\rho\,(\partial_t\phi)^2-\tfrac12\mathcal T\,(\partial_x\phi)^2\right]$$</p>
 
-Dans le cas d'un réseau linéaire discret de ressorts de constante de raideur $K$ et de masselottes de masses $m$ séparées d'une longueur $\ell$, on avait écrit le hamiltonien suivant&nbsp;:
+Le lagrangien est une somme sur l'espace d'une densité ${\mathcal{L}}$, et l'action $S = \int{\mathrm{d}}^4x\\,{\mathcal{L}}$ traite enfin le temps et l'espace de la même manière. Tout ce que nous avons fait pour une particule se transpose, en chaque point.
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-H = \sum_j \frac{p_j^2}{2m} + \frac{1}{2} K(q_{j+1} - q_j)^2
-$
-</p>
+<div class="bloc bloc-def">
+<div class="bloc-titre">moment conjugué et densité hamiltonienne</div>
 
-Et le lagrangien&nbsp;:
+<p>$$\pi(x) = \frac{\partial{\mathcal{L}}}{\partial\dot\phi}$$</p>
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-L = \sum_j \frac{p_j^2}{2m} - \frac{1}{2} K(q_{j+1} - q_j)^2
-$
-</p>
-
-On passe à la limite continue&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\begin{aligned}
-\ell &\rightarrow 0\\
-q_j &\rightarrow \phi(x,t)\\
-\sum_j &\rightarrow \frac{1}{\ell}\int\mathrm{d}x\\
-\frac{q_{j+1}-q_j}{\ell} &\rightarrow \frac{\partial \phi(x,t)}{\partial x}
-\end{aligned}
-$
-</p>
-
-On obtient&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-H = \int \mathrm{d}^3x \left[\frac{1}{2} \rho \left( \frac{\partial \phi}{\partial t} \right)^2 + \frac{1}{2} \mathcal{T} \left(\boldsymbol{\nabla}\phi \right)^2 \right]
-$
-</p>
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-L = \int \mathrm{d}^3x \left[\frac{1}{2} \rho \left( \frac{\partial \phi}{\partial t} \right)^2 - \frac{1}{2} \mathcal{T} \left( \boldsymbol{\nabla} \phi \right)^2 \right]
-$
-</p>
-
-On a introduit la masse linéique $\rho=m/\ell$ et la tension du ressort $\mathcal{T}=K\ell$.
+<p>$${\mathcal{H}} = \pi\dot\phi-{\mathcal{L}}$$</p>
 
 </div>
 
-Définissons les densités hamiltonienne et lagrangienne comme&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">équations du champ</div>
 
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-H = \int \mathrm{d}^3x \, \mathcal{H}
-$
-</p>
-</div>
-
-<br>
-
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-L = \int \mathrm{d}^3x \, \mathcal{L}
-$
-</p>
-</div>
-
-L'intérêt du passage à cette densité devient plus clair si on regarde ce que devient la formule de l'action&nbsp;: $S=\int\mathrm{d}^4x\\,\mathcal{L}$. Le temps et l'espace sont maintenant traités sur un pied d'égalité, ce qui sied beaucoup mieux à une théorie relativiste.
-
-$\mathcal{H}$ et $\mathcal{L}$ sont généralement fonction de $\phi$, $\dot{\phi}$ et $\phi'$. 
-
-Définissons le moment conjugué $\pi(x)$ à partir de la dérivée fonctionnelle&nbsp;:
-
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\pi(x) = \frac{\delta L}{\delta \dot{\phi}} = \frac{\partial \mathcal{L}}{\partial \dot{\phi}}
-$
-</p>
-</div>
-
-<br>
-
-<div id="preuve">
-
-Remarque&nbsp;: le lagrangien $L$ étant une fonctionnelle, on utilise la dérivée fonctionnelle $\delta/\delta \dot \phi$. Mais sa densité $\mathcal L$ ne fait qu'observer un point précis de l'espace-temps, c'est une simple fonction locale&nbsp;; d'où l'utilisation de la dérivée partielle $\partial/\partial\dot \phi$.
+<p>$$\partial_\mu\left(\frac{\partial{\mathcal{L}}}{\partial(\partial_\mu\phi)}\right) = \frac{\partial{\mathcal{L}}}{\partial\phi}$$</p>
 
 </div>
 
-Cela permet de relier $\mathcal{H}$ et $\mathcal{L}$&nbsp;:
+<div class="bloc bloc-ex">
+<div class="bloc-titre">Maxwell en une ligne</div>
 
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{H} = \pi \dot{\phi} - \mathcal{L}
-$
-</p>
-</div>
+Cherchons l'action de la lumière. Il faut un nombre invariant, construit avec les variations du champ, au carré. Il n'y a guère de choix&nbsp;:
 
-<br>
+<p>$${\mathcal{L}} = -\tfrac14F_{\mu\nu}F^{\mu\nu} = \tfrac12\left(\boldsymbol{E}^2-\boldsymbol{B}^2\right)$$</p>
 
-<div id="preuve">
+C'est bien une énergie «&nbsp;cinétique&nbsp;» ($\boldsymbol{E}$ contient $\dot{\boldsymbol{A}}$) moins une énergie «&nbsp;potentielle&nbsp;» ($\boldsymbol{B}$ contient les pentes de $\boldsymbol{A}$ dans l'espace). Ajoutons un courant de charges $J^\mu = (\rho,\boldsymbol{J})$ par le terme $-J^\mu A\_\mu$. Les équations du champ donnent
 
-Dans le cas de l'exemple masselottes-ressorts, on obtient&nbsp;:
+<p>$$\partial_\mu F^{\mu\nu} = J^\nu$$</p>
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{L}=\frac{1}{2}\rho\left(\frac{\partial\phi}{\partial t}\right)^2-\frac{1}{2}\mathcal{T}(\boldsymbol{\nabla}\phi)^2
-$
-</p>
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{H}=\frac{1}{2}\rho\left(\frac{\partial\phi}{\partial t}\right)^2+\frac{1}{2}\mathcal{T}(\boldsymbol{\nabla}\phi)^2
-$
-</p>
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\pi=\rho\frac{\partial\phi}{\partial t}
-$
-</p>
-</div>
+c'est-à-dire $\boldsymbol{\nabla}\cdot\boldsymbol{E}=\rho$ et $\boldsymbol{\nabla}\times\boldsymbol{B}=\boldsymbol{J}+\partial\_t\boldsymbol{E}$. Les deux autres équations de Maxwell sont automatiques, par construction de $F$ à partir de $A$. Le facteur $\frac14$ est choisi pour que les coefficients tombent juste.
 
-Le principe de moindre action $\delta S = 0$ sur $S=\int\mathrm{d}^4x\\,\mathcal{L}(\phi,\partial\_\mu\phi)$ donne la version quadridimensionnelle des équations d'Euler-Lagrange&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\partial \mathcal{L}}{\partial \phi} - \partial_\mu \left( \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} \right) = 0
-$
-</p>
-</div>
-
-<br>
-
-<div id="preuve">
-
-Regardons ce que cela donne pour le champ électromagnétique.
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu}=\frac{1}{2}  (\boldsymbol{E}^2 -  \boldsymbol{B}^2)
-$
-</p>
-
-En l'absence de potentiel électrique ($V=0$), on a $A^\mu=(0,\boldsymbol{A})$ et donc $E^i=F^{i0}=\partial^iA^0-\partial^0 A^i=-\partial^0 A^i$.<br>
-Par conséquent $\mathcal{L} =\frac{1}{2}  (\boldsymbol{E}^2 -  \boldsymbol{B}^2)=\frac{1}{2}(\dot{\boldsymbol{A}}^2 -  \boldsymbol{B}^2)$.<br>
-Et le moment conjugué est $\pi^i=\partial\mathcal{L}/\partial(\partial\_0A\_i)$ (puisqu'ici $\phi=A$) et donc $\boldsymbol{\pi}=-\dot{\boldsymbol{A}}=\boldsymbol{E}$, ce qui donne&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{H} = \pi^i\dot{A}_i-\mathcal{L} =  \frac{1}{2} \left( \boldsymbol{E}^2 + \boldsymbol{B}^2 \right)
-$
-</p>
-
-Et les équations d'Euler-Lagrange donnent&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\partial \mathcal{L}}{\partial A_\mu} - \partial_\lambda \left( \frac{\partial \mathcal{L}}{\partial (\partial_\lambda A_\mu)} \right) = 0
-$
-</p>
-
-Le premier terme est nul puisque $\mathcal{L}=-\frac{1}{4}F\_{\mu\nu}F^{\mu\nu}$ ne contient que des dérivées de $A\_\mu$. Et en réécrivant le second terme comme $\partial\_\lambda F^{\lambda\mu}$, on obtient&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\partial_\lambda F^{\lambda\mu} = 0
-$
-</p>
-
-Écriture compacte des deux équations de Maxwell inhomogènes dans le vide ($\boldsymbol{\nabla}\cdot\boldsymbol{E}=0$ et $\boldsymbol{\nabla}\times\boldsymbol{B}=\dot{\boldsymbol{E}}$).
-
-En couplant linéairement le quadrivecteur densité de courant $J^\mu=(\rho,\boldsymbol{J})$ au champ électromagnétique, on obtient un nouveau lagrangien&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{L} = -\frac{1}{4} F_{\mu\nu}F^{\mu\nu} - J^\mu A_\mu
-$
-</p>
-
-On a maintenant
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\partial \mathcal{L}}{\partial A_\mu} = - J^\mu
-$
-</p>
-
-Et donc
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\partial_\lambda F^{\lambda\mu} = J^\mu
-$
-</p>
-
-On retrouve les deux équations de Maxwell inhomogènes avec charges ($\boldsymbol{\nabla}\cdot\boldsymbol{E}=\rho$ et $\boldsymbol{\nabla}\times\boldsymbol{B}=\boldsymbol{J}+\dot{\boldsymbol{E}}$).
-
-Le facteur $1/4$ dans le lagrangien se justifie donc a posteriori par le fait qu'il nous a donné les bonnes équations.	
+Dérivons encore&nbsp;: $\partial\_\nu\partial\_\mu F^{\mu\nu}=0$, car $F$ est antisymétrique alors que les deux dérivées sont symétriques. Donc $\partial\_\nu J^\nu=0$&nbsp;: **la charge se conserve**, et la théorie l'exige d'elle-même.
 
 </div>
-
-Dans la suite, lorsqu'on parlera de lagrangien, il s'agira le plus souvent en réalité de la densité lagrangienne.
-
-La résolution des équations d'Euler-Lagrange va produire tous les *modes d'oscillations* et donc les vecteurs d'onde autorisés, c'est-à-dire les valeurs particulières $k\_n$ qui survivent à la dissipation. Par principe de superposition, l'onde la plus générale est faite de la somme pondérée des différents modes possibles&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\phi(x, t) = \sum_{\boldsymbol{k}_n} a_{\boldsymbol{k}_n} \mathrm{e}^{-\mathrm{i}(\omega t - \boldsymbol{k}_n \cdot \boldsymbol{x})}
-$
-</p>
-
-Or on sait maintenant interpréter ces modes normaux comme des oscillateurs harmoniques qui peuvent donc être quantifiés, aboutissant à des solutions sous forme de particules.
-
-<br>
-
 
 ## Mécanique quantique relativiste, première tentative
 
 ### Équation de Klein-Gordon
 
-Rappelons le raisonnement permettant d'aboutir à l'équation de Schrödinger (cadre&nbsp;: particule libre en mécanique quantique non relativiste)&nbsp;:
-<ul style="margin-top:-0.5em; margin-bottom:1em;">
-<li>on part de la relation de dispersion qui lie énergie et impulsion de la particule&nbsp;: $E=\frac{\boldsymbol{p}^2}{2m}$&nbsp;;</li>
-<li>on transforme $E$ et $\boldsymbol{p}$ en opérateurs&nbsp;: $E\rightarrow\hat{E}$ et $\boldsymbol{p}\rightarrow \hat{\boldsymbol{p}}$&nbsp;;</li>
-<li>on substitue $\hat{E}=\mathrm{i}\hbar\frac{\partial}{\partial t}$ et $\hat{\boldsymbol{p}}=-\mathrm{i}\hbar\boldsymbol{\nabla}$&nbsp;;</li>
-<li>on obtient l'équation de Schrödinger&nbsp;:</li>
-</ul>
+Rappelons la recette de Schrödinger. Une particule d'énergie $E$ et d'impulsion $\boldsymbol{p}$ est une onde ${\mathrm{e}}^{-{\mathrm{i}}(Et-\boldsymbol{p}\cdot\boldsymbol{x})}$. Dériver cette onde par rapport au temps multiplie par $-{\mathrm{i}} E$, par rapport à l'espace, par ${\mathrm{i}}\boldsymbol{p}$. On traduit donc
 
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathrm{i} \hbar \frac{\partial \phi(x,t)}{\partial t} = - \frac{\hbar^2}{2m} \boldsymbol{\nabla}^2 \phi(\boldsymbol{x},t)
-$
-</p>
+<p>$$E\to{\mathrm{i}}\,\partial_t,\qquad\boldsymbol{p}\to-{\mathrm{i}}\boldsymbol{\nabla}$$</p>
+
+et la relation $E=\boldsymbol{p}^2/2m$ devient l'équation de Schrödinger. Appliquons la même recette à la relation relativiste $E = \sqrt{\boldsymbol{p}^2+m^2}$&nbsp;:
+
+<p>$${\mathrm{i}}\,\partial_t\phi = \sqrt{-\boldsymbol{\nabla}^2+m^2}\;\phi$$</p>
+
+Que faire de la racine carrée d'une dérivée&nbsp;? On peut essayer de l'extraire pour de bon&nbsp;; Dirac y parviendra, et ce sera la partie&nbsp;13. Pour l'instant, esquivons, en partant du carré, $E^2=\boldsymbol{p}^2+m^2$.
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">équation de Klein-Gordon</div>
+
+<p>$$\left(\partial_t^2-\boldsymbol{\nabla}^2+m^2\right)\phi = 0$$</p>
+
+ou, en notant $\partial^2 = \partial\_\mu\partial^\mu = \partial\_t^2-\boldsymbol{\nabla}^2$,
+
+<p>$$\left(\partial^2+m^2\right)\phi = 0$$</p>
+
 </div>
 
-$\phi(\boldsymbol{x},t)$ est la fonction d'onde et les solutions de l'équation sont des ondes planes $\phi(\boldsymbol{x},t)=N\mathrm{e}^{-\mathrm{i}(\omega t-\boldsymbol{k}\cdot\boldsymbol{x})}$ où $N$ est une constante de normalisation (il s'agit ici d'une **onde incidente**). On peut réécrire la solution sous forme quadrivectorielle $\phi(x)=\mathrm{e}^{-\mathrm{i} p\cdot x}$.
+### À quoi ressemble une masse&nbsp;?
 
-Appliquons les opérateurs impulsion et énergie sur la solution&nbsp;:
+Oublions un instant la mécanique quantique, et lisons cette équation comme celle d'un objet. Sans le terme $m^2$, c'est la corde vibrante. Le terme $-m^2\phi$ est une force de rappel&nbsp;: **chaque point de la corde est en plus attaché au sol par un petit ressort.**
 
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\begin{aligned}
-\hat{\boldsymbol{p}}\,\phi(\boldsymbol{x},t)=\hbar\boldsymbol{k}\,\phi(\boldsymbol{x},t)\\
-\hat{E}\,\phi(\boldsymbol{x},t)=\hbar\omega\,\phi(\boldsymbol{x},t)
-\end{aligned}
-$
-</p>
+Alors, même si toute la corde est à plat et monte d'un seul bloc, sans aucune onde, elle ne reste pas là&nbsp;: elle oscille sur place, à la pulsation $m$. Une corde libre ne le ferait pas. Voilà ce qu'est la masse d'un champ&nbsp;: le rythme auquel il bat quand rien ne se propage. En unités ordinaires, $\hbar\omega=mc^2$. L'horloge de la section précédente est devenue visible.
+
+<div class="dyn-fig">
+<div class="fig-titre">Une corde attachée au sol</div>
+<div class="tq-kg"></div>
+<p class="dyn-cap">Un paquet d'ondes de l'équation de Klein-Gordon, calculé exactement. En dessous, la relation $\omega^2=k^2+m^2$, et le point où se trouve le paquet. Le trait vertical orange avance à la vitesse de la lumière. Avec $m=0$, le paquet le suit sans se déformer&nbsp;; avec une masse, il prend du retard et s'étale. Réglez $k=0$&nbsp;: le champ n'a plus nulle part où aller, il bat sur place.</p>
 </div>
 
-Une onde incidente a donc une impulsion et une énergie positives.
+L'énergie minimale pour exciter le champ est donc $m$, et non zéro&nbsp;: on dit que le spectre a un **gap**. La vitesse du paquet est la pente de la courbe, ${\mathrm{d}}\omega/{\mathrm{d}} k = k/\omega$, toujours inférieure à&nbsp;1. On reconnaît $p/E$, la vitesse d'une particule relativiste.
 
-Pour obtenir une équation d'onde relativiste, on va tenter le même cheminement.<br>
-L'équation de dispersion d'une particule relativiste est donnée par&nbsp;:
+<div class="encadre anecdote">
+<div class="encadre-titre">L'équation aux nombreux pères</div>
 
-<p style="text-align:center;">
-$\displaystyle
-E = \left( \boldsymbol{p}^2 c^2 + m^2 c^4 \right)^{\frac{1}{2}}
-$
-</p>
+Schrödinger la découvrit le premier, pendant les vacances de Noël 1925 à Arosa, avant son équation. Il calcula les niveaux de l'hydrogène, trouva une structure fine fausse (il ignorait, comme tout le monde, le rôle du spin de l'électron), et la rangea dans un tiroir pour n'en publier que la version approchée. En 1926, Klein, Gordon, Fock et plusieurs autres la retrouvèrent chacun de leur côté. Pauli l'appelait «&nbsp;l'équation aux nombreux pères&nbsp;».
 
-Et avec les mêmes substitutions ($E\rightarrow\hat{E}=\mathrm{i}\hbar\frac{\partial}{\partial t}$ et $\boldsymbol{p}\rightarrow \hat{\boldsymbol{p}}=-\mathrm{i}\hbar\boldsymbol{\nabla}$), on obtient&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\mathrm{i} \hbar \frac{\partial \phi}{\partial t} = \left( -\hbar^2 c^2 \boldsymbol{\nabla}^2 + m^2 c^4 \right)^{\frac{1}{2}} \phi
-$
-</p>
-
-Deux problèmes&nbsp;:
-
-- l'équation n'a pas l'air covariante,
-- que faire avec la racine carrée&nbsp;? Comment prend-on la racine carrée d'un opérateur différentiel&nbsp;?
-
-Esquivons les deux problèmes en partant du carré de la relation de dispersion. On obtient maintenant&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
--\hbar^2 \frac{\partial^2 \phi}{\partial t^2} = \left( -\hbar^2 c^2 \boldsymbol{\nabla}^2 + m^2 c^4 \right) \phi
-$
-</p>
-
-Il s'agit de l'**équation de Klein-Gordon**. Par souci de clarté, on repart en unités naturelles ($\hbar=c=1$)&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
--\frac{\partial^2 \phi(x, t)}{\partial t^2} = \left( -\boldsymbol{\nabla}^2 + m^2 \right) \phi(\boldsymbol{x}, t)
-$
-</p>
-
-Tout semble maintenant parfaitement covariant. En notant $\partial^2=\partial\_\mu\partial^\mu=\frac{\partial^2}{\partial t^2}-\boldsymbol{\nabla}^2$, on peut réécrire joliment l'équation de Klein-Gordon&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;">
-$\displaystyle
-(\partial^2 + m^2)\phi(x)=0
-$
-</p>
 </div>
 
-C'est Schrödinger qui découvrit le premier l'équation de Klein-Gordon... mais il l'a vite rejetée car elle ne donnait pas la bonne structure fine pour l'atome d'hydrogène. Il n'a finalement gardé que sa limite non relativiste, l'équation de Schrödinger (on [verra plus loin](../tqc4/#limite-non-relativiste-le-prix-de-la-covariance) comment on passe de l'une à l'autre).
+### Le scandale
 
-Pour résoudre l'équation, tentons la solution $\phi(\boldsymbol{x},t)=N\mathrm{e}^{-\mathrm{i}Et+\mathrm{i}\boldsymbol{p}\cdot\boldsymbol{x}}=N\mathrm{e}^{-\mathrm{i}p\cdot x}$ (en unités naturelles, $\boldsymbol{k}=\boldsymbol{p}$ et $\omega=E$ et comme on est plus intéressé par l'énergie et l'impulsion des particules, ce sont eux qu'on utilise).
+La solution ${\mathrm{e}}^{-{\mathrm{i}}(Et-\boldsymbol{p}\cdot\boldsymbol{x})}$ convient à condition que $E^2=\boldsymbol{p}^2+m^2$, donc
 
-En substituant dans l'équation, on retrouve la relation de dispersion $E^2=\boldsymbol{p}^2+m^2$. $\phi$ est donc bien une solution et tout semble parfait jusqu'au moment où on constate que pour obtenir l'énergie de la particule, il faut prendre la racine carrée de l'équation de dispersion... Deux solutions coexistent&nbsp;: $E=\pm(\boldsymbol{p}^2+m^2)^{\frac{1}{2}}$. Peut-on juste ignorer la solution négative en arguant qu'elle est non physique&nbsp;?
+<p>$$E = \pm\sqrt{\boldsymbol{p}^2+m^2}$$</p>
 
-<br>
+Nous avons élevé au carré, et le carré a oublié le signe. À côté des énergies positives, l'équation admet des énergies **négatives**, sans limite vers le bas. Peut-on simplement les ignorer&nbsp;? En physique classique, oui&nbsp;: une particule d'énergie positive ne peut pas sauter le gap de $+m$ à $-m$. En mécanique quantique, non&nbsp;: dès qu'elle interagit, elle saute.
 
-### Courants de probabilité et densités
+Il y a pire. Cherchons ce qui joue le rôle de la probabilité. Il faut une densité $\rho$ et un courant $\boldsymbol{j}$ qui vérifient la conservation $\partial\_t\rho+\boldsymbol{\nabla}\cdot\boldsymbol{j}=0$. L'équation de Klein-Gordon en fournit un seul candidat naturel&nbsp;:
 
+<p>$$j^\mu = {\mathrm{i}}\left[\phi^*\partial^\mu\phi-\phi\,\partial^\mu\phi^*\right]$$</p>
 
-Les énergies négatives, c'est déjà pas mal incommodant... mais elles engendrent quelque chose de peut-être encore plus dur à avaler&nbsp;: des densités de probabilité négatives&nbsp;!
+<details class="encadre calcul">
+<summary class="encadre-titre">D'où vient ce courant&nbsp;?</summary>
 
-La densité de probabilité $\rho$ et le courant de probabilité $\boldsymbol{j}$ obéissent à l'équation de continuité&nbsp;:
+Multiplions l'équation de $\phi$ par $\phi^\*$, celle de $\phi^\*$ par $\phi$, et soustrayons. Les termes de masse disparaissent&nbsp;:
 
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\frac{\partial \rho}{\partial t} +\boldsymbol{\nabla} \cdot \boldsymbol{j}  = 0
-$
-</p>
-</div>
+<p>$$\phi^*\partial^2\phi-\phi\,\partial^2\phi^* = 0$$</p>
 
-<br>
+Or c'est une dérivée totale, car les produits croisés $\partial\_\mu\phi^\*\partial^\mu\phi$ s'annulent deux à deux&nbsp;:
 
-<div id="preuve">
+<p>$$\partial_\mu\left(\phi^*\partial^\mu\phi-\phi\,\partial^\mu\phi^*\right) = 0$$</p>
 
-<details>
-<summary>
-Démonstration&nbsp;:
-</summary>
-
-On multiplie l'équation de Klein-Gordon pour $\phi$ par $\phi^*$&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\begin{aligned}
-\phi^*\left(-\hbar^2 \frac{\partial^2 \phi}{\partial t^2}\right) &= \phi^*\left( -\hbar^2 c^2 \boldsymbol{\nabla}^2 + m^2 c^4 \right) \phi\\
-& =  -\hbar^2 c^2 \phi^*\boldsymbol{\nabla}^2 \phi+ m^2 c^4 |\phi|^2
-\end{aligned}
-$
-</p>
-
-Puis on multiplie l'équation de Klein-Gordon pour $\phi^*$ par $\phi$&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
--\hbar^2 \phi\frac{\partial^2 \phi^*}{\partial t^2} =  -\hbar^2 c^2 \phi\boldsymbol{\nabla}^2 \phi^*+ m^2 c^4 |\phi|^2
-$
-</p>
-
-En soustrayant membre à membre les deux équations, on obtient&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\left( \phi^*\frac{\partial^2 \phi}{\partial t^2}- \phi\frac{\partial^2 \phi^*}{\partial t^2}\right)=c^2\left( \phi^*\boldsymbol{\nabla}^2 \phi- \phi\boldsymbol{\nabla}^2 \phi^*\right)
-$
-</p>
-
-Qu'on peut réécrire&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathrm{i}\hbar\frac{\partial}{\partial t}\left( \phi^*\frac{\partial \phi}{\partial t}- \phi\frac{\partial \phi^*}{\partial t}\right)=-\mathrm{i}\hbar c^2\boldsymbol{\nabla}\cdot\left( \phi^*\boldsymbol{\nabla} \phi- \phi\boldsymbol{\nabla}\phi^*\right)
-$
-</p>
-
-En effet, $\frac{\partial \phi^\*}{\partial t}\frac{\partial \phi}{\partial t}-\frac{\partial \phi}{\partial t}\frac{\partial \phi^\*}{\partial t}=0$, et de même $\boldsymbol{\nabla} \phi^\*\cdot\boldsymbol{\nabla} \phi-\boldsymbol{\nabla} \phi\cdot\boldsymbol{\nabla} \phi^\*=0$.
-
-On retrouve bien l'équation de continuité en posant&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\rho=\mathrm{i}\hbar\left(\phi^* \frac{\partial \phi}{\partial t}-\phi \frac{\partial \phi^*}{\partial t}\right)
-$
-</p>
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\boldsymbol{J}=- \mathrm{i}\hbar c^2\left(\phi^* \boldsymbol{\nabla} \phi-\phi \boldsymbol{\nabla} \phi^*\right)
-$
-</p>
+Le facteur ${\mathrm{i}}$ rend le courant réel.
 
 </details>
 
-</div>
+Pour une onde plane d'amplitude $N$, la densité vaut
 
+<p>$$\rho = j^0 = 2|N|^2E$$</p>
 
-
-qui devient en notation quadrivectorielle&nbsp;:
-
-<p style="text-align:center;">
-$\displaystyle
-\partial_\mu j^\mu = 0
-$
-</p>
-
-Et le courant de probabilité quadrivectoriel s'écrit&nbsp;:
-
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-j^\mu(x) = \mathrm{i} \left[ \phi^*(x) \partial^\mu \phi(x) - \phi(x) \partial^\mu \phi^*(x) \right]
-$
-</p>
-</div>
-
-En substituant la solution $\phi(x)=N\mathrm{e}^{-\mathrm{i}p\cdot x}$, on obtient une composante temporelle du courant de probabilité, la densité de probabilité, à l'allure inquiétante&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-j^0 = \rho = 2|N|^2 E
-$
-</p>
-
-Comme $E$ peut être négative, $\rho$ aussi, et il faudrait alors donner un sens à des probabilités négatives...
-
-<br>
+Si $E$ est négative, la «&nbsp;probabilité&nbsp;» l'est aussi. Une chance sur moins trois de trouver la particule ici&nbsp;: la phrase n'a aucun sens. L'équation ne peut pas décrire la fonction d'onde d'**une** particule.
 
 ### L'interprétation de Feynman des énergies négatives
 
-Feynman a proposé une interprétation audacieuse des états à énergie négative solutions de l'équation de Klein-Gordon&nbsp;: il s'agirait de particules remontant le temps, des **antiparticules**&nbsp;!
+Reprenons calmement. Une onde d'énergie négative $-E$ s'écrit ${\mathrm{e}}^{+{\mathrm{i}} Et}$. Mais ${\mathrm{e}}^{+{\mathrm{i}} Et} = {\mathrm{e}}^{-{\mathrm{i}} E(-t)}$&nbsp;: c'est aussi une onde d'énergie **positive** parcourue à l'envers dans le temps. Feynman, suivant une idée de Stueckelberg, propose de prendre cette lecture au mot.
 
-Considérons l'équation classique gouvernant le mouvement d'une particule chargée dans un champ électromagnétique&nbsp;:
+Que verrait-on, si une particule de charge $q$ remontait le temps&nbsp;? Regardons l'équation du mouvement d'une charge dans un champ&nbsp;:
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-m \frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\tau^2} = q F^{\mu\nu} \frac{\mathrm{d}x_\nu}{\mathrm{d}\tau}​
-$
-</p>
+<p>$$m\,\frac{{\mathrm{d}}^2x^\mu}{{\mathrm{d}}\tau^2} = q\,F^{\mu\nu}\,\frac{{\mathrm{d}} x_\nu}{{\mathrm{d}}\tau}$$</p>
 
-Changer le signe du temps propre $\tau$ dans l'équation a la même conséquence que changer le signe de la charge $q$. Donc une particule remontant le temps est équivalente à une particule de charge opposée avec un temps s'écoulant normalement.
+Renversons le sens de l'horloge, $\tau\to-\tau$. Le membre de gauche, avec deux dérivées, ne change pas&nbsp;; celui de droite, avec une seule, change de signe. C'est exactement comme si l'on avait changé $q$ en $-q$. **Une charge qui remonte le temps est, pour nous qui le descendons, une charge opposée qui avance normalement.**
 
-Pour nos solutions de la forme $\mathrm{e}^{-\mathrm{i}(Et-\boldsymbol{p}\cdot\boldsymbol{x})}$ (avec $E<0$), changer $t\rightarrow -t$ doit être compensé par $E\rightarrow -E$ pour rétablir le sens normal d'écoulement du temps. Mais le renversement du temps touche aussi l'impulsion $\boldsymbol{p}\rightarrow\boldsymbol{-p}$. Cela donne au final $\mathrm{e}^{-\mathrm{i}(Et+\boldsymbol{p}\cdot\boldsymbol{x})}$ avec $E>0$. La particule incidente d'énergie négative devient une particule émise d'énergie positive.
+La comptabilité confirme cette lecture. Recevoir une particule d'énergie $-E$ et de charge $e$ appauvrit le système de $E$ et l'enrichit de $e$. Émettre une particule d'énergie $+E$ et de charge $-e$ fait exactement la même chose.
 
-On sait maintenant gérer les énergies négatives&nbsp;: une particule d'énergie négative se transforme en antiparticule d'énergie positive en changeant le signe de la charge et de l'impulsion tridimensionnelle.
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/tqcantipart.png">
+<div class="schema">
+<div class="tqc-fig" style="max-width:560px"><img src="/tqcantipart.png" alt="Recevoir une particule d&#x27;énergie négative équivaut à émettre une antiparticule d&#x27;énergie positive"></div>
+<p class="schema-cap">En haut, recevoir ou émettre une particule ordinaire. En bas, recevoir une énergie négative (à gauche) a les mêmes conséquences qu'émettre une antiparticule d'énergie positive et de charge opposée (à droite).</p>
 </div>
 
-Une solution générale de l'équation de Klein-Gordon pour une énergie positive particulière est donnée par la superposition de deux états&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">lecture d'une solution</div>
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\phi(x) = \left[
-\begin{array}{c}
-\text{Particule reçue} \\
-\text{d'énergie positive} \\
-\propto \mathrm{e}^{-\mathrm{i}(Et - \boldsymbol{p} \cdot \boldsymbol{x})}
-\end{array}
-\right]
-+ 
-\left[
-\begin{array}{c}
-\text{Antiparticule émise} \\
-\text{d'énergie positive} \\
-\propto \mathrm{e}^{+\mathrm{i}(Et - \boldsymbol{p} \cdot \boldsymbol{x})}
-\end{array}
-\right]
-$
-</p>
+Dans une solution de l'équation de Klein-Gordon, pour une énergie $E\gt 0$&nbsp;:
 
-<br>
+- ${\mathrm{e}}^{-{\mathrm{i}}(Et-\boldsymbol{p}\cdot\boldsymbol{x})}$ correspond à une **particule qui entre**&nbsp;;
+- ${\mathrm{e}}^{+{\mathrm{i}}(Et-\boldsymbol{p}\cdot\boldsymbol{x})}$ correspond à une **antiparticule qui sort**.
+
+</div>
+
+L'image qui en résulte est saisissante. Une seule ligne qui zigzague dans l'espace-temps est vue, tranche de temps après tranche de temps, comme une histoire à plusieurs personnages.
+
+<div class="dyn-fig">
+<div class="fig-titre">Une seule ligne, trois particules</div>
+<div class="tq-zigzag"></div>
+<p class="dyn-cap">Le temps va vers le haut. La barre horizontale est le «&nbsp;présent&nbsp;». Une seule ligne d'univers fait demi-tour deux fois&nbsp;; l'observateur, lui, voit une particule seule, puis la naissance d'une paire, puis l'annihilation de l'antiparticule avec la première particule. La charge totale ne change jamais.</p>
+</div>
+
+La densité $\rho$ retrouve elle aussi un sens&nbsp;: ce n'est pas une probabilité, c'est une densité de **charge**, qui a parfaitement le droit d'être négative.
+
+Mais voyez ce qu'il a fallu abandonner. Le nombre de particules n'est plus fixé&nbsp;: des paires naissent et meurent. Aucune fonction d'onde «&nbsp;d'une particule&nbsp;» ne peut raconter cela. Il faut un langage où l'on crée et détruit&nbsp;: celui de la partie&nbsp;1.
+
+<div class="encadre anecdote">
+<div class="encadre-titre">«&nbsp;C'est toujours le même électron&nbsp;!&nbsp;»</div>
+
+À l'automne 1940, John Wheeler téléphone à son étudiant Feynman&nbsp;: «&nbsp;Feynman, je sais pourquoi tous les électrons ont la même charge et la même masse. — Pourquoi&nbsp;? — Parce que c'est toujours le même électron&nbsp;!&nbsp;» Une seule ligne d'univers, immense, tricotant l'espace-temps d'avant en arrière&nbsp;; chaque passage vers le futur serait un électron, chaque retour, un positron. Mais alors, objecta Feynman, où sont les positrons, aussi nombreux que les électrons&nbsp;? «&nbsp;Cachés dans les protons, peut-être&nbsp;», hasarda Wheeler. Feynman ne crut pas à l'électron unique, mais il garda l'idée du positron qui remonte le temps. Il l'avoua en recevant le prix Nobel&nbsp;: «&nbsp;Celle-là, je la lui ai volée.&nbsp;»
+
+</div>
 
 ## Quelques lagrangiens de champs classiques
 
+Une théorie des champs tient dans son lagrangien. Apprenons à lire les plus simples, comme on apprend à lire une partition. Les mêmes signes reviendront jusqu'à la dernière page.
+
 ### Champ scalaire sans masse
 
-Un champ scalaire $\phi(x)$ assigne une amplitude scalaire à toute position $x$ de l'espace-temps. Le lagrangien ne dépend que du taux de variation temporel $\partial\_t\phi$ et spatial $\boldsymbol{\nabla}\phi$ du champ. Et pour que $\mathcal{L}$ respecte les canons relativistes, on choisit&nbsp;:
+<p>$${\mathcal{L}} = \tfrac12(\partial_\mu\phi)^2 = \tfrac12\dot\phi^2-\tfrac12(\boldsymbol{\nabla}\phi)^2$$</p>
 
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{L}=\frac{1}{2} \partial^\mu \phi \partial_\mu \phi=\frac{1}{2}\left(\partial_\mu \phi\right)^2
-$
-</p>
-</div>
+C'est la corde libre. Équation&nbsp;: $\partial^2\phi=0$. Les ondes vérifient $E=|\boldsymbol{p}|$&nbsp;: elles vont toutes à la vitesse de la lumière, et il n'y a pas d'énergie minimale.
 
-Il se développe en $\mathcal{L}=\frac{1}{2}\left(\partial\_0 \phi\right)^2-\frac{1}{2} (\boldsymbol{\nabla} \phi)^2$ pour lui donner un air de $\mathcal{L}=$ (énergie cinétique) − (énergie potentielle). Comme d'habitude, le facteur ($\frac{1}{2}$, ici) est là pour faire coller les prédictions du lagrangien à ce qu'on connaît.
-
-Comme $\frac{\partial \mathcal{L}}{\partial \phi}=0$ et $\frac{\partial \mathcal{L}}{\partial\left(\partial\_\mu \phi\right)}=\partial^\mu \phi$, l'équation d'Euler-Lagrange implique l'équation de mouvement suivante&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\partial_\mu\partial^\mu\phi =0
-$
-</p>
-</div>
-
-Ce n'est autre que l'équation des ondes (équation de d'Alembert) $\partial^2\phi=0$ ou $\frac{\partial^2 \phi}{\partial t^2}-\boldsymbol{\nabla}^2 \phi=0$.
-
-Et les solutions ondulent sous la forme&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\phi(x, t)=\sum_{\boldsymbol{p}} a_{\boldsymbol{p}} \mathrm{e}^{-\mathrm{i}\left(E_{\boldsymbol{p}} t-\boldsymbol{p} \cdot \boldsymbol{x}\right)}
-$
-</p>
-</div>
-
-avec une équation de dispersion donnée par&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-E_{\boldsymbol{p}}=c|\boldsymbol{p}|
-$
-</p>
-</div>
-
-(ou $E\_{\boldsymbol{p}}=|\boldsymbol{p}|$ avec $c=1$).
-
-Comme $E\_{\boldsymbol{p}}=0$ en $|\boldsymbol{p}|=0$, on dit que la relation de dispersion est sans gap.
-
-Cette équation décrira plus loin l'énergie des excitations quantiques du système et puisque c'est la version $m=0$ de la relation de dispersion relativiste $E\_p=\sqrt{p^2+m^2}$, on parle de particules non massives ainsi que d'un champ scalaire sans masse.
-
-L'équation d'onde étant linéaire, les ondes solutions obéissent au principe de superposition. Les particules correspondantes sont alors dites libres ou sans interaction. Si on les envoie les unes contre les autres, elles se traversent sans se voir.
-
-<br>
+L'équation est **linéaire**&nbsp;: la somme de deux solutions est une solution. Deux paquets d'ondes lancés l'un contre l'autre se traversent sans se voir. Des particules décrites par une équation linéaire n'interagissent pas.
 
 ### Champ scalaire avec masse
 
-Pour inclure une masse, on fait dépendre $\mathcal{L}$ non plus seulement de $\partial\_\mu\phi$ mais aussi du champ $\phi$ lui-même en introduisant un terme d'énergie potentielle $U(\phi)\propto\phi^2$ qui va traduire le coût d'avoir un champ plutôt que du vide à cet endroit. 
+<p>$${\mathcal{L}} = \tfrac12(\partial_\mu\phi)^2-\tfrac12m^2\phi^2$$</p>
 
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{L}=\frac{1}{2}\left(\partial_\mu \phi\right)^2-\frac{1}{2} m^2 \phi^2,
-$
-</p>
+On a ajouté les ressorts au sol&nbsp;: un coût à être non nul, au carré. L'équation du champ est celle de Klein-Gordon. **Dans un lagrangien, une masse est le coefficient d'un terme quadratique.**
+
+<div class="schema">
+<div class="tqc-fig" style="max-width:300px"><img src="/tqcdispmasse.png" alt="Énergie en fonction de l&#x27;impulsion, avec et sans masse"></div>
+<p class="schema-cap">Avec une masse, l'énergie démarre à $m$ au lieu de zéro. Aux grandes impulsions, la masse se fait oublier.</p>
 </div>
-
-Montrons à partir des équations d'Euler-Lagrange que le paramètre $m$ est bien une masse.<br>
-Comme on a $\frac{\partial \mathcal{L}}{\partial \phi}=-m^2 \phi$ et $\frac{\partial \mathcal{L}}{\partial\left(\partial\_\mu \phi\right)}=\partial^\mu \phi$, on obtient&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\left(\partial_\mu \partial^\mu+m^2\right) \phi=0
-$
-</p>
-</div>
-
-L'équation du mouvement de ce champ est donc l'équation de Klein-Gordon&nbsp;!
-
-Ses solutions sont à nouveau&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\phi(x, t)=\sum_{\boldsymbol{p}} a_{\boldsymbol{p}} \mathrm{e}^{-\mathrm{i}\left(E_{\boldsymbol{p}} t-\boldsymbol{p} \cdot \boldsymbol{x}\right)}
-$
-</p>
-</div>
-
-avec la relation de dispersion&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-E^2_{\boldsymbol{p}} = \boldsymbol{p}^2 + m^2
-$
-</p>
-</div>
-
-Avoir $m\neq 0$ crée un gap dans la relation de dispersion (à $\boldsymbol{p}=0$, $E\_{\boldsymbol{p}}=\pm m$) correspondant à la masse de la particule.
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/tqcdispmasse.png">
-</div>
-
-À nouveau, les équations du mouvement sont linéaires et donc les particules ainsi décrites n'interagissent pas.
-
-<br>
 
 ### Source externe
 
-On veut maintenant introduire des interactions. Le plus simple est de faire interagir un champ scalaire avec un potentiel externe. On décrit le potentiel par une fonction $J(x)$ (**source externe**) qui interagit avec le champ via le terme $-J(x)\phi(x)$ dans le potentiel. Cela donne le lagrangien&nbsp;:
+<p>$${\mathcal{L}} = \tfrac12(\partial_\mu\phi)^2-\tfrac12m^2\phi^2+J(x)\,\phi$$</p>
 
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{L}=\frac{1}{2}\left[\partial_\mu \phi(x)\right]^2-\frac{1}{2} m^2[\phi(x)]^2+J(x) \phi(x)
-$
-</p>
-</div>
-
-L'équation du mouvement devient&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\left(\partial_\mu \partial^\mu+m^2\right) \phi(x)=J(x) .
-$
-</p>
-</div>
-
-On a ainsi maintenant une équation différentielle inhomogène.
-
-<br>
+La fonction $J(x)$ est une main qui appuie sur la corde. L'équation devient $(\partial^2+m^2)\phi = J$. C'est ainsi que l'on crée des ondes, et nous en ferons un outil redoutable&nbsp;: pour interroger un champ, on le touche et l'on regarde comment il réagit (partie&nbsp;8).
 
 ### La théorie $\phi^4$
 
-Comment faire interagir des particules les unes avec les autres (ou des champs avec des champs)&nbsp;? La recette la plus simple consiste à ajouter un terme d'énergie potentielle $U(\phi)$ proportionnel à $\phi^4$ au lagrangien scalaire. S'il crée bien des interactions, ce terme empêche dans le même temps de trouver des solutions aux équations autrement que par une théorie des perturbations...
+<p>$${\mathcal{L}} = \tfrac12(\partial_\mu\phi)^2-\tfrac12m^2\phi^2-\frac{\lambda}{4!}\phi^4$$</p>
 
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{L}=\frac{1}{2} \partial^\mu \phi \partial_\mu \phi-\frac{1}{2} m^2 \phi^2-\frac{1}{4!} \lambda \phi^4,
-$
-</p>
-</div>
+Les ressorts au sol ne sont plus parfaits&nbsp;: ils durcissent quand on les étire. L'équation
 
-Et cela donne une équation du mouvement pas très jolie&nbsp;:
+<p>$$(\partial^2+m^2)\,\phi = -\frac{\lambda}{3!}\,\phi^3$$</p>
 
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\left(\partial^2+m^2\right) \phi=-\frac{\lambda}{3!} \phi^3 .
-$
-</p>
-</div>
-
-<br>
+n'est plus linéaire. Deux ondes qui se croisent se gênent&nbsp;: là où l'une est déjà passée, la corde est plus raide pour l'autre. **Une interaction est tout ce qui dépasse le carré.** Le prix est qu'on ne sait plus résoudre exactement&nbsp;; les parties&nbsp;6 et&nbsp;7 apprendront à le faire par approximations successives. Le $4!$ est une politesse, qui simplifiera les comptes.
 
 ### Deux champs scalaires
 
-Pour faire interagir des particules, on peut aussi décrire deux types de particules via deux champs différents $\phi\_1(x)$ et $\phi\_2(x)$ et les faire interagir grâce au potentiel $U(\phi\_1,\phi\_2)=g(\phi\_1^2+\phi\_2^2)^2$ où $g$ paramétrise la force de l'interaction.
+<p>$$\begin{aligned}
+{\mathcal{L}} &amp;= \tfrac12(\partial_\mu\phi_1)^2+\tfrac12(\partial_\mu\phi_2)^2\\
+&amp;\quad-\tfrac12m^2(\phi_1^2+\phi_2^2)-g\,(\phi_1^2+\phi_2^2)^2
+\end{aligned}$$</p>
 
-Développer le carré donne des termes d'interaction propre en $\phi^4$ mais aussi un terme d'interaction mutuelle $2g\\,\phi\_1^2\phi\_2^2$.
+Deux cordes de même masse, qui interagissent. Remarquez que $\phi\_1$ et $\phi\_2$ n'apparaissent que par $\phi\_1^2+\phi\_2^2$, le carré d'une longueur. Dessinons un plan imaginaire, d'axes $\phi\_1$ et $\phi\_2$&nbsp;: on peut le faire tourner sans que rien ne change.
 
-La densité lagrangienne est donnée par&nbsp;:
-
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{L}=\frac{1}{2}\left(\partial_\mu \phi_1\right)^2-\frac{1}{2} m^2 \phi_1^2+\frac{1}{2}\left(\partial_\mu \phi_2\right)^2-\frac{1}{2} m^2 \phi_2^2-g\left(\phi_1^2+\phi_2^2\right)^2
-$
-</p>
-</div>
-
-On remarque que certaines transformations des champs gardent invariant le lagrangien. On peut ainsi opérer une rotation des champs dans l'espace abstrait $\phi\_1$-$\phi\_2$. On a alors $\phi\_1 \rightarrow \phi\_1^{\prime}$ et $\phi\_2 \rightarrow \phi\_2^{\prime}$ avec&nbsp;:
-
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\binom{\phi_1^{\prime}}{\phi_2^{\prime}}=\left(\begin{array}{cc}
-\cos \theta & -\sin \theta \\
-\sin \theta & \cos \theta
-\end{array}\right)\binom{\phi_1}{\phi_2}
-$
-</p>
-
-On dit que les particules décrites par ce lagrangien ont un **degré de liberté interne**. L'invariance de la physique par rapport aux rotations d'un angle $\theta$ dans l'espace $\phi\_1$-$\phi\_2$ exprime une symétrie $SO(2)$ de la théorie.
-
-<div id="preuve">
-
-$SO(2)$ est le groupe spécial orthogonal à 2 dimensions. Il correspond aux matrices $2\times2$ orthogonales avec un déterminant égal à 1.<br>
-C'est une symétrie continue et on va voir plus loin que les symétries continues conduisent à des quantités conservées.
-
-</div>
-
-<br>
+Cette rotation n'a pas lieu dans l'espace où nous vivons. Elle a lieu dans la fibre, dans l'espace des valeurs du champ. C'est une **symétrie interne**. La partie&nbsp;3 montrera qu'une telle symétrie impose l'existence d'une quantité conservée.
 
 ### Champ scalaire complexe
 
-On peut simplifier le lagrangien à deux champs scalaires précédent en passant à des champs scalaires complexes $\psi$ et $\psi^\dagger$ définis par&nbsp;:
+Puisque tout se passe dans un plan, autant utiliser un nombre complexe&nbsp;:
 
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\begin{aligned}
-\psi & =\frac{1}{\sqrt{2}}\left[\phi_1+\mathrm{i} \phi_2\right] \\
-\psi^{\dagger} & =\frac{1}{\sqrt{2}}\left[\phi_1-\mathrm{i} \phi_2\right]
-\end{aligned}
-$
-</p>
+<p>$$\psi = \frac{\phi_1+{\mathrm{i}}\phi_2}{\sqrt2}$$</p>
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/tqcargand.png">
+<p>$${\mathcal{L}} = \partial^\mu\psi^\dagger\partial_\mu\psi-m^2\psi^\dagger\psi-g\,(\psi^\dagger\psi)^2$$</p>
+
+<div class="schema">
+<div class="tqc-fig" style="max-width:560px"><img src="/tqcargand.png" alt="Le champ complexe comme point du plan ; une phase le fait tourner"></div>
+<p class="schema-cap">À gauche, les deux champs réels sont les coordonnées d'un champ complexe. À droite, multiplier $\psi$ par ${\mathrm{e}}^{{\mathrm{i}}\alpha}$ le fait tourner d'un angle $\alpha$.</p>
 </div>
 
-On obtient&nbsp;:
-
-<div id="theo">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{L}=\partial^\mu \psi^{\dagger} \partial_\mu \psi-m^2 \psi^{\dagger} \psi-g\left(\psi^{\dagger} \psi\right)^2
-$
-</p>
-</div>
-
-Le nouveau champ scalaire complexe $\psi$ contient, comme avant, deux degrés de liberté. Le nouveau lagrangien se retrouve maintenant invariant par rapport aux rotations dans le plan complexe $\psi \rightarrow \psi \mathrm{e}^{\mathrm{i} \alpha}$ et $\psi^{\dagger} \rightarrow \mathrm{e}^{-\mathrm{i} \alpha} \psi^{\dagger}$ qui expriment une symétrie $U(1)$.
-
-<div id="preuve">
-
-$U(1)$ est le groupe des transformations unitaires à 1 dimension.
-
-L'équivalence entre les deux descriptions précédentes découle de l'isomorphisme entre $SO(2)$ et $U(1)$ noté $SO(2)\simeq U(1)$.
-
-</div>
-
-<br>
+La rotation est devenue une multiplication par une phase, $\psi\to{\mathrm{e}}^{{\mathrm{i}}\alpha}\psi$. C'est le même objet sous deux noms&nbsp;: $SO(2)$ pour les rotations du plan, $U(1)$ pour les phases. Cette phase, qui semble bien anodine, va engendrer la charge électrique, puis l'électromagnétisme tout entier.
 
 ### Théorie $\psi^\dagger\psi\phi$
 
-Terminons par une théorie décrivant 3 types de particules. On additionne les lagrangiens de champ scalaire complexe (avec une masse $m$) et de champ scalaire réel (avec une masse $\mu$) et on ajoute un terme d'interaction entre les deux $g\psi^\dagger\psi\phi$&nbsp;:
+<p>$$\begin{aligned}
+{\mathcal{L}} &amp;= \partial^\mu\psi^\dagger\partial_\mu\psi-m^2\psi^\dagger\psi\\
+&amp;\quad+\tfrac12(\partial_\mu\phi)^2-\tfrac12\mu^2\phi^2-g\,\psi^\dagger\psi\,\phi
+\end{aligned}$$</p>
 
-<div id="def">
-<p style="text-align:center;overflow-x:auto;">
-$\displaystyle
-\mathcal{L}= \partial^\mu \psi^{\dagger} \partial_\mu \psi-m^2 \psi^{\dagger} \psi+\frac{1}{2}\left(\partial_\mu \phi\right)^2-\frac{1}{2} \mu^2 \phi^2-g \psi^{\dagger} \psi \phi
-$
-</p>
+Un champ complexe $\psi$ (particules et antiparticules de masse $m$) et un champ réel $\phi$ (masse $\mu$), couplés. Comparez le dernier terme avec $J\phi$&nbsp;: ici, c'est $\psi^\dagger\psi$, la présence de particules $\psi$, qui appuie sur la corde $\phi$. Une particule en remue une autre par l'intermédiaire d'un champ. C'est une maquette de l'électrodynamique, avec des électrons sans spin et une lumière simplifiée&nbsp;; elle nous servira de terrain d'entraînement dans la partie&nbsp;7.
+
+## À retenir
+
+1. $H=p\dot q-L$ est conservé quand les lois ne dépendent pas du temps. Remplacer les crochets de Poisson par des commutateurs fait passer du classique au quantique.
+2. L'action d'une particule libre est $-m$ multiplié par son temps propre. La ligne droite est l'histoire où l'on vieillit le plus, et la masse est le rythme de l'horloge interne.
+3. $E^2=\boldsymbol{p}^2+m^2$ donne l'équation de Klein-Gordon&nbsp;: une corde attachée au sol, dont la masse est la pulsation au repos.
+4. Les énergies négatives sont des antiparticules. En contrepartie, le nombre de particules n'est plus fixe et la fonction d'onde d'une particule isolée perd son sens.
+5. Dans un lagrangien, les dérivées au carré font se propager, le carré du champ donne une masse, tout ce qui dépasse le carré est une interaction.
+
+<div class="encadre pieges">
+<div class="encadre-titre">Pièges</div>
+
+- L'équation de Klein-Gordon n'est pas fausse&nbsp;: elle décrit très bien le pion ou le Higgs. Ce qui est faux est de la lire comme l'équation de la fonction d'onde d'une seule particule.
+- «&nbsp;Remonter le temps&nbsp;» est une façon de lire les solutions, pas un moyen d'envoyer un message dans le passé. Tout ce que mesure un observateur se déroule dans l'ordre habituel.
+- Une antiparticule a une énergie **positive** et une masse positive. Seule sa charge est opposée.
+- L'impulsion conjuguée $\boldsymbol{p}$ d'une charge dans un champ n'est pas $\gamma m\boldsymbol{v}$ mais $\gamma m\boldsymbol{v}+q\boldsymbol{A}$.
+- La théorie $\phi^4$ a un potentiel $+\frac{\lambda}{4!}\phi^4$, donc un signe moins dans ${\mathcal{L}}$. Avec l'autre signe, le champ s'effondrerait vers des valeurs infinies.
+
 </div>
 
-Comme on le verra plus tard, cette théorie ressemble beaucoup à l'électrodynamique quantique.
+**Et maintenant&nbsp;?** Nous avons remarqué au passage que certains lagrangiens ne changent pas quand on fait tourner les champs, ou quand on déplace l'origine du temps. La [partie&nbsp;3](../tqc3/) prend ces observations au sérieux et en tire le plus beau théorème de la physique&nbsp;: à chaque symétrie, une quantité qui se conserve.
 
-<br>
+<nav class="tqc-nav" aria-label="Navigation entre les parties">
+<a class="tqc-prec" href="../tqc1/">‹ Partie 1</a>
+<a class="tqc-som" href="../">Sommaire</a>
+<a class="tqc-suiv" href="../tqc3/">Partie 3 ›</a>
+</nav>
 
-<br>
-
-### Bilan
-
-<p style="text-align:center;">
-$\displaystyle
-H = p_i\dot{q}_i - L
-\;\xrightarrow{\ \text{Legendre}\ }\;
-\dot{q}_i = \frac{\partial H}{\partial p_i},\ \ \dot{p}_i = -\frac{\partial H}{\partial q_i}
-\;\xrightarrow{\ \text{pont}\ }\;
-\{A,B\} \to \frac{1}{\mathrm{i}\hbar}[\hat{A},\hat{B}]
-$
-</p>
-
-<p style="text-align:center;">
-$\displaystyle
-S = -mc\int\mathrm{d}s
-\;\longrightarrow\;
-\boldsymbol{p} = \gamma m\boldsymbol{v},\ \ E = \gamma mc^2
-\;\xrightarrow{\ \mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - J^\mu A_\mu\ }\;
-\partial_\lambda F^{\lambda\mu} = J^\mu
-$
-</p>
-
-<p style="text-align:center;">
-$\displaystyle
-E^2 = \boldsymbol{p}^2 + m^2
-\;\longrightarrow\;
-(\partial^2 + m^2)\,\phi = 0
-\;\longrightarrow\;
-\rho = 2|N|^2 E \lessgtr 0
-\;\xrightarrow{\ \text{Feynman}\ }\;
-\text{antiparticules}
-$
-</p>
-
-<p style="text-align:center;">
-$\displaystyle
-\frac{1}{2}(\partial_\mu\phi)^2
-\;\xrightarrow{\ -\frac{1}{2}m^2\phi^2\ }\;
-\text{masse}
-\;\xrightarrow{\ +J\phi,\ -\frac{\lambda}{4!}\phi^4,\ \ldots\ }\;
-\text{interactions}
-\;\xrightarrow{\ \psi = \frac{\phi_1 + \mathrm{i}\phi_2}{\sqrt{2}}\ }\;
-\text{symétrie } U(1)
-$
-</p>
-
-<br>
-
-### Pièges
-
-<ul>
-<li>La transformation de Legendre exige la convexité&nbsp;: c'est elle qui met $p$ et $\dot{q}$ en bijection et rend le changement de variables inversible.</li>
-<li>Le facteur $-\frac{1}{4}$ devant $F_{\mu\nu}F^{\mu\nu}$ n'est pas esthétique&nbsp;: c'est le seul qui redonne les équations de Maxwell.</li>
-<li>La masse est un terme <b>quadratique</b> du lagrangien, lisible comme un gap dans la relation de dispersion&nbsp;; l'interaction est tout ce qui rend les équations <b>non linéaires</b>. Des équations linéaires décrivent des particules qui se traversent sans se voir.</li>
-<li>L'équation de Klein-Gordon n'est pas «&nbsp;fausse&nbsp;»&nbsp;: elle est mal interprétée comme équation d'une fonction d'onde à une particule. Ses densités négatives signalent que ce cadre-là est mort, pas l'équation.</li>
-<li>Une énergie négative n'est pas une pathologie&nbsp;: relue à la Feynman, c'est une antiparticule d'énergie positive dans le bon sens du temps.</li>
-<li>$\hbar = c = 1$ n'est pas une approximation&nbsp;: c'est un choix d'unités, et tout facteur manquant se restaure par analyse dimensionnelle.</li>
-</ul>
-
-{{%notice type="note" round="true"%}}
-Et maintenant&nbsp;? Nous avons des champs classiques et un catalogue de lagrangiens, mais pas encore de quoi les quantifier proprement. La partie suivante rassemble l'outillage&nbsp;: la représentation d'Heisenberg, où les opérateurs portent la dynamique, taillée sur mesure pour des champs d'opérateurs&nbsp;; les transformations continues et leurs générateurs&nbsp;; et le théorème de Noether, qui convertit chaque symétrie continue en loi de conservation. Les particules émergeront ensuite comme excitations des champs quantifiés.
-{{%/notice%}}
-
-
-
-<br>
-
-
-
-<div style="overflow-x: auto;text-align:center;">
-<table>
-  <tr>
-    <th style="text-align:center;"><a href="../">Sommaire</a></th><td><a href="../tqc1">Chapitre précédent</a></td><td><a href="../tqc3">Chapitre suivant</a></td>
-    </tr>
-</table>
-</div>
+<script src="/js/dynsys.js"></script>
+<script src="/js/tqc/commun.js"></script>
+<script src="/js/tqc/tqc2.js"></script>
