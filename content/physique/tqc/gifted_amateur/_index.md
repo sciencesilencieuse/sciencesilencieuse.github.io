@@ -12,252 +12,430 @@ csscommun = ["maths.css", "tqc.css"]
 <div class="tqc-livre">
 <img src="/lancaster.jpg" alt="Couverture du livre Quantum Field Theory for the Gifted Amateur" width="170">
 <div>
-<p>Notes de lecture du livre <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
-<p>Les auteurs nous tiennent fermement par la main pour traverser une forêt peu accueillante, où s'enchevêtrent mathématiques et formalismes, et ils ne cessent de nous faire miroiter la clairière qui se trouve de l'autre côté&nbsp;: un panorama immense sur l'ensemble de la physique.</p>
+<p class="tqc-accroche">Le monde n'est pas fait de petites billes. Il est fait de champs, et les particules sont leur façon de vibrer.</p>
+<p>Dix-neuf étapes pour comprendre cette phrase, d'une balle que l'on lance à l'origine de la masse. Ce sont mes notes de lecture du livre de Thomas Lancaster et Stephen Blundell, <i>Quantum Field Theory for the Gifted Amateur</i>, qui tient fermement son lecteur par la main dans une forêt peu accueillante. Au bout, il y a une clairière, et une vue immense sur toute la physique.</p>
 </div>
 </div>
 
-Ces notes suivent le même sentier, mais s'arrêtent plus souvent pour regarder. Chaque partie commence par une chose que l'on peut voir ou imaginer, et n'écrit une formule que lorsqu'on sait déjà ce qu'elle va dire.
+<nav class="tqc-frise" aria-label="Les cinq étapes">
+<div class="tqc-etape c-bleu"><a class="tqc-jalon" href="#des-champs-et-des-particules" tabindex="-1" aria-hidden="true">1</a><a class="tqc-etape-nom" href="#des-champs-et-des-particules">Des champs et des particules</a><small>parties&nbsp;0&nbsp;à&nbsp;5</small></div>
+<div class="tqc-etape c-canard"><a class="tqc-jalon" href="#les-forces-en-dessins" tabindex="-1" aria-hidden="true">2</a><a class="tqc-etape-nom" href="#les-forces-en-dessins">Les forces, en dessins</a><small>parties&nbsp;6&nbsp;à&nbsp;7</small></div>
+<div class="tqc-etape c-ambre"><a class="tqc-jalon" href="#changer-de-regard" tabindex="-1" aria-hidden="true">3</a><a class="tqc-etape-nom" href="#changer-de-regard">Changer de regard</a><small>parties&nbsp;8&nbsp;à&nbsp;12</small></div>
+<div class="tqc-etape c-magenta"><a class="tqc-jalon" href="#lélectron-et-la-lumière" tabindex="-1" aria-hidden="true">4</a><a class="tqc-etape-nom" href="#lélectron-et-la-lumière">L'électron et la lumière</a><small>parties&nbsp;13&nbsp;à&nbsp;16</small></div>
+<div class="tqc-etape c-vert"><a class="tqc-jalon" href="#aux-deux-bouts-du-monde" tabindex="-1" aria-hidden="true">5</a><a class="tqc-etape-nom" href="#aux-deux-bouts-du-monde">Aux deux bouts du monde</a><small>parties&nbsp;17&nbsp;à&nbsp;18</small></div>
+</nav>
 
 <div class="encadre">
-<p class="encadre-titre">Mode d'emploi</p>
+<div class="encadre-titre">Mode d'emploi</div>
 
-- Le texte principal se lit d'une traite, sans ouvrir les blocs repliés. Ceux-ci contiennent les calculs un peu longs, pour qui veut tout vérifier.
-- Les figures animées se manipulent. Essayez de deviner ce qui va se passer **avant** de toucher au réglage&nbsp;: c'est là qu'on apprend.
-- Chaque partie se termine par l'essentiel en quelques lignes, et par une liste de pièges.
-- Il faut avoir déjà rencontré la mécanique quantique (une fonction d'onde, un opérateur) et la relativité restreinte. Le reste se construit en chemin.
+- Il faut avoir déjà croisé une fonction d'onde et la relativité restreinte. Le reste se construit en chemin.
+- Le texte se lit d'une traite. Les calculs plus longs attendent dans des blocs repliés.
+- Les figures animées se manipulent. Devinez ce qui va se passer **avant** de toucher au réglage&nbsp;: c'est là que l'on apprend.
 </div>
 
 ## Des champs et des particules
 
-De la balle que l'on lance à la lumière&nbsp;: ce qu'est un champ, et pourquoi il est fait de grains.
+<p class="tqc-chapeau">De la balle que l'on lance à la lumière&nbsp;: ce qu'est un champ, et pourquoi il est fait de grains.</p>
 
-<div class="tqc-parties">
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc0/"><span>0</span> Le principe de moindre action</a></p>
-<p class="tqc-partie-phrase">Pourquoi une balle lancée connaît le meilleur chemin&nbsp;: elle les essaie tous.</p>
-<ul>
-<li><a href="./tqc0/#lagrangien-et-principe-de-moindre-action">Lagrangien et principe de moindre action</a></li>
-<li><a href="./tqc0/#pourquoi-ça-marche-les-chemins-quantiques">Pourquoi ça marche : les chemins quantiques</a></li>
-</ul>
+<div class="math-container tqc-cartes">
+
+<div class="math-grid">
+
+<div class="math-card c-bleu">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">0</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M5 42C14 24 34 24 43 42" style="fill:none;stroke:#C9CFD7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M5 42C8 32 14 14 22 22S34 24 43 42" style="fill:none;stroke:#C9CFD7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M5 42C12 2 36 2 43 42" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24" cy="12" r="3.4" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="5" cy="42" r="2.4" style="fill:#4B5563"/><circle cx="43" cy="42" r="2.4" style="fill:#4B5563"/></svg></span>
+<h3><a href="./tqc0/">Le principe de moindre action</a></h3>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc1/"><span>1</span> Des ressorts aux particules</a></p>
-<p class="tqc-partie-phrase">Compter des ressorts, c'est compter des particules.</p>
-<ul>
-<li><a href="./tqc1/#les-oscillateurs-harmoniques">Les oscillateurs harmoniques</a></li>
-<li><a href="./tqc1/#représentation-en-nombre-doccupation">Représentation en nombre d’occupation</a></li>
-<li><a href="./tqc1/#seconde-quantification">Seconde quantification</a></li>
-<li><a href="./tqc1/#la-machine-au-travail-des-électrons-dans-un-cristal">La machine au travail : des électrons dans un cristal</a></li>
-</ul>
+<div class="carte-texte">Comment une balle trouve-t-elle le meilleur chemin&nbsp;? Elle les essaie tous.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc0/#lagrangien-et-principe-de-moindre-action" class="math-btn">Moindre action</a>
+  <a href="./tqc0/#pourquoi-ça-marche-les-chemins-quantiques" class="math-btn">Les chemins quantiques</a>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc2/"><span>2</span> Des champs, la relativité et un scandale</a></p>
-<p class="tqc-partie-phrase">Un champ, la relativité, et des énergies négatives qui font scandale.</p>
-<ul>
-<li><a href="./tqc2/#théorie-classique-des-champs">Théorie classique des champs</a></li>
-<li><a href="./tqc2/#mécanique-quantique-relativiste-première-tentative">Mécanique quantique relativiste, première tentative</a></li>
-<li><a href="./tqc2/#quelques-lagrangiens-de-champs-classiques">Quelques lagrangiens de champs classiques</a></li>
-</ul>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc3/"><span>3</span> Symétries&nbsp;: ce qui ne change pas quand tout change</a></p>
-<p class="tqc-partie-phrase">Ce qu'on ne peut pas distinguer se conserve.</p>
-<ul>
-<li><a href="./tqc3/#évolution-temporelle">Évolution temporelle</a></li>
-<li><a href="./tqc3/#transformations-continues">Transformations continues</a></li>
-<li><a href="./tqc3/#symétrie">Symétrie</a></li>
-</ul>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc4/"><span>4</span> Un champ devient des particules</a></p>
-<p class="tqc-partie-phrase">La recette qui change un champ en particules, et les antiparticules en prime.</p>
-<ul>
-<li><a href="./tqc4/#la-recette-de-la-quantification-canonique-des-champs">La recette de la quantification canonique des champs</a></li>
-<li><a href="./tqc4/#champ-scalaire-réel-le-laboratoire">Champ scalaire réel : le laboratoire</a></li>
-<li><a href="./tqc4/#champ-scalaire-complexe-pour-avoir-une-charge">Champ scalaire complexe : pour avoir une charge</a></li>
-<li><a href="./tqc4/#champ-à-plusieurs-composantes-généraliser-la-charge">Champ à plusieurs composantes : généraliser la charge</a></li>
-<li><a href="./tqc4/#champ-vectoriel-massif-quand-les-composantes-vivent-dans-minkowski">Champ vectoriel massif : quand les composantes vivent dans Minkowski</a></li>
-</ul>
+
+<div class="math-card c-bleu">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">1</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M9 5h30M9 13h30M9 21h30" style="fill:none;stroke:#C9CFD7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="18" cy="13" r="2.8" style="fill:var(--acc)"/><circle cx="27" cy="13" r="2.8" style="fill:var(--acc)"/><circle cx="23" cy="5" r="2.8" style="fill:var(--acc2)"/><path d="M14 36l2-4 3 8 3.4-8 3.4 8 3.4-8 3 8 1.8-4" style="fill:none;stroke:#4B5563;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><rect x="3" y="30.5" width="11" height="11" rx="2" style="fill:var(--acc2)"/><rect x="34" y="30.5" width="11" height="11" rx="2" style="fill:var(--acc)"/></svg></span>
+<h3><a href="./tqc1/">Des ressorts aux particules</a></h3>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc5/"><span>5</span> La lumière, fille d'une exigence</a></p>
-<p class="tqc-partie-phrase">Laissez chacun choisir sa phase&nbsp;: la lumière devient obligatoire.</p>
-<ul>
-<li><a href="./tqc5/#champs-de-jauge-et-théorie-de-jauge">Champs de jauge et théorie de jauge</a></li>
-<li><a href="./tqc5/#symétries-discrètes">Symétries discrètes</a></li>
-</ul>
+<div class="carte-texte">Un ressort quantique monte par échelons. Compter les échelons, c'est compter des particules.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc1/#les-oscillateurs-harmoniques" class="math-btn">Oscillateurs</a>
+  <a href="./tqc1/#représentation-en-nombre-doccupation" class="math-btn">Compter au lieu de nommer</a>
+  <a href="./tqc1/#seconde-quantification" class="math-btn">Seconde quantification</a>
+  <a href="./tqc1/#la-machine-au-travail-des-électrons-dans-un-cristal" class="math-btn">Électrons d'un cristal</a>
 </div>
+</div>
+</div>
+
+<div class="math-card c-bleu">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">2</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M8 6L24 24L8 42" style="fill:none"/><path d="M8 43L24 24L40 43z" style="fill:#E3E7EC"/><ellipse cx="24" cy="43" rx="16" ry="3.2" style="fill:#C9CFD7;stroke:#9AA3AE;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"/><path d="M8 5L24 24L40 5z" style="fill:var(--acc2);opacity:0.55"/><ellipse cx="24" cy="5" rx="16" ry="3.2" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M19 44C20 34 28 14 29 5" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24.2" cy="24" r="2.4" style="fill:#4B5563"/></svg></span>
+<h3><a href="./tqc2/">Des champs, la relativité et un scandale</a></h3>
+</div>
+<div class="carte-texte">Un nombre en chaque point, la relativité, et des énergies négatives qui font scandale.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc2/#théorie-classique-des-champs" class="math-btn">Champs classiques</a>
+  <a href="./tqc2/#mécanique-quantique-relativiste-première-tentative" class="math-btn">Klein–Gordon</a>
+  <a href="./tqc2/#quelques-lagrangiens-de-champs-classiques" class="math-btn">Quelques lagrangiens</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-bleu">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">3</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M24 11L37 33H11z" style="fill:#E3E7EC;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M24 16v14" style="fill:none;stroke:#C9CFD7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M7.11 15.75A19.5 19.5 0 0 1 33.61 8.65" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:butt;stroke-linejoin:round"/><path d="M38.94 12.97L30.38 11.70L35.91 4.86z" style="fill:var(--acc)"/><path d="M40.89 35.25A19.5 19.5 0 0 1 14.39 42.35" style="fill:none;stroke:var(--acc2);stroke-width:2.6;stroke-linecap:butt;stroke-linejoin:round"/><path d="M9.06 38.03L17.62 39.30L12.09 46.14z" style="fill:var(--acc2)"/></svg></span>
+<h3><a href="./tqc3/">Symétries&nbsp;: ce qui ne change pas quand tout change</a></h3>
+</div>
+<div class="carte-texte">Ce que l'on ne peut pas distinguer se conserve. L'énergie, par exemple.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc3/#évolution-temporelle" class="math-btn">Passage du temps</a>
+  <a href="./tqc3/#transformations-continues" class="math-btn">Transformations</a>
+  <a href="./tqc3/#symétrie" class="math-btn">Noether</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-bleu">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">4</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M2 40c4 0 4-12 8-12s4 12 8 12 4-12 8-12 4 12 8 12 4-12 8-12" style="fill:none;stroke:var(--acc2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M10 24L10.0 18.6" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M10 15L12.0 18.6L8.0 18.6z" style="fill:#9AA3AE"/><path d="M26 24L26.0 18.6" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M26 15L28.0 18.6L24.0 18.6z" style="fill:#9AA3AE"/><path d="M42 24L42.0 18.6" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M42 15L44.0 18.6L40.0 18.6z" style="fill:#9AA3AE"/><circle cx="10" cy="9" r="4" style="fill:var(--acc)"/><circle cx="26" cy="9" r="4" style="fill:var(--acc)"/><circle cx="41.6" cy="9" r="4" style="fill:var(--acc)"/></svg></span>
+<h3><a href="./tqc4/">Un champ devient des particules</a></h3>
+</div>
+<div class="carte-texte">La recette qui change un champ en particules, antiparticules comprises.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc4/#la-recette-de-la-quantification-canonique-des-champs" class="math-btn">La recette</a>
+  <a href="./tqc4/#champ-scalaire-réel-le-laboratoire" class="math-btn">Champ réel</a>
+  <a href="./tqc4/#champ-scalaire-complexe-pour-avoir-une-charge" class="math-btn">Champ complexe</a>
+  <a href="./tqc4/#champ-à-plusieurs-composantes-généraliser-la-charge" class="math-btn">Symétries internes</a>
+  <a href="./tqc4/#champ-vectoriel-massif-quand-les-composantes-vivent-dans-minkowski" class="math-btn">Champ vectoriel</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-bleu">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">5</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><circle cx="8.5" cy="14" r="7" style="fill:#E3E7EC;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M8.5 14L8.9 11.5" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M9.5 8.1L10.8 11.8L7.1 11.1z" style="fill:#4B5563"/><circle cx="24" cy="14" r="7" style="fill:#E3E7EC;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M24 14L26.4 13.1" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M29.6 11.9L27.1 14.8L25.8 11.3z" style="fill:#4B5563"/><circle cx="39.5" cy="14" r="7" style="fill:#E3E7EC;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M39.5 14L37.5 12.3" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M34.9 10.1L38.7 10.9L36.3 13.7z" style="fill:#4B5563"/><path d="M2 36c3.7-9 7.3-9 11 0s7.3 9 11 0 7.3-9 11 0 7.3 9 11 0" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./tqc5/">La lumière, fille d'une exigence</a></h3>
+</div>
+<div class="carte-texte">Laissez chacun choisir sa phase&nbsp;: la lumière devient obligatoire.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc5/#champs-de-jauge-et-théorie-de-jauge" class="math-btn">Théorie de jauge</a>
+  <a href="./tqc5/#symétries-discrètes" class="math-btn">Symétries discrètes</a>
+</div>
+</div>
+</div>
+
+</div>
+
 </div>
 
 ## Les forces, en dessins
 
-Comment les champs se parlent, et comment on calcule ce que l'on mesure.
+<p class="tqc-chapeau">Comment les champs se parlent, et comment on calcule ce que l'on mesure.</p>
 
-<div class="tqc-parties">
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc6/"><span>6</span> Frapper ici, écouter là</a></p>
-<p class="tqc-partie-phrase">Une force, c'est une particule prêtée.</p>
-<ul>
-<li><a href="./tqc6/#fonction-de-green-et-propagateur">Fonction de Green et propagateur</a></li>
-<li><a href="./tqc6/#propagateurs-et-champs">Propagateurs et champs</a></li>
-</ul>
+<div class="math-container tqc-cartes">
+
+<div class="math-grid">
+
+<div class="math-card c-canard">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">6</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><circle cx="15" cy="24" r="8" style="fill:none;stroke:var(--acc2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="15" cy="24" r="13.5" style="fill:none;stroke:var(--acc2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M28.8 9A20 20 0 0 1 28.8 39" style="fill:none;stroke:var(--acc2);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="15" cy="24" r="3.6" style="fill:var(--acc)"/><path d="M37 17c5-5 10 0 8 5-1 3-4 3.5-4 7 0 3-4 3-4.5 0" style="fill:none;stroke:#4B5563;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./tqc6/">Frapper ici, écouter là</a></h3>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc7/"><span>7</span> Dessiner pour calculer</a></p>
-<p class="tqc-partie-phrase">Des dessins d'enfant qui sont des intégrales.</p>
-<ul>
-<li><a href="./tqc7/#la-matrice-s">La matrice S</a></li>
-<li><a href="./tqc7/#les-diagrammes-de-feynman">Les diagrammes de Feynman</a></li>
-<li><a href="./tqc7/#théorie-de-la-diffusion">Théorie de la diffusion</a></li>
-</ul>
+<div class="carte-texte">Deux billes creusent le même matelas et s'attirent. Voilà ce qu'est une force.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc6/#fonction-de-green-et-propagateur" class="math-btn">Fonctions de Green</a>
+  <a href="./tqc6/#propagateurs-et-champs" class="math-btn">Propagateurs</a>
 </div>
+</div>
+</div>
+
+<div class="math-card c-canard">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">7</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M5 5L16 24L5 43M43 5L32 24L43 43" style="fill:none;stroke:#4B5563;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M16 24q2-6 4 0t4 0 4 0 4 0" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16" cy="24" r="2.8" style="fill:var(--acc)"/><circle cx="32" cy="24" r="2.8" style="fill:var(--acc)"/></svg></span>
+<h3><a href="./tqc7/">Dessiner pour calculer</a></h3>
+</div>
+<div class="carte-texte">Des dessins que l'on pourrait confier à un enfant, et dont chacun est un calcul.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc7/#la-matrice-s" class="math-btn">Matrice S</a>
+  <a href="./tqc7/#les-diagrammes-de-feynman" class="math-btn">Diagrammes de Feynman</a>
+  <a href="./tqc7/#théorie-de-la-diffusion" class="math-btn">Diffusion</a>
+</div>
+</div>
+</div>
+
+</div>
+
 </div>
 
 ## Changer de regard
 
-Toutes les histoires, toutes les échelles&nbsp;: les idées qui relient les particules, les aimants et l'eau qui bout.
+<p class="tqc-chapeau">Toutes les histoires, toutes les échelles&nbsp;: ce qui relie les particules, les aimants et l'eau qui bout.</p>
 
-<div class="tqc-parties">
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc8/"><span>8</span> Chatouiller le vide</a></p>
-<p class="tqc-partie-phrase">Une seule fonction contient toute la théorie, à condition de la chatouiller.</p>
-<ul>
-<li><a href="./tqc8/#détour-par-la-physique-statistique">Détour par la physique statistique</a></li>
-<li><a href="./tqc8/#la-fonctionnelle-génératrice">La fonctionnelle génératrice</a></li>
-<li><a href="./tqc8/#deux-clous-dans-le-vide">Deux clous dans le vide</a></li>
-</ul>
+<div class="math-container tqc-cartes">
+
+<div class="math-grid">
+
+<div class="math-card c-ambre">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">8</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M2 20C10 20 11 38 15 38S20 28 24 28S29 38 33 38S38 20 46 20V45H2z" style="fill:#E3E7EC"/><path d="M2 20C10 20 11 38 15 38S20 28 24 28S29 38 33 38S38 20 46 20" style="fill:none;stroke:#4B5563;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><path d="M15 5L15.0 28.0" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M15 34L11.7 28.0L18.3 28.0z" style="fill:var(--acc)"/><path d="M33 5L33.0 28.0" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M33 34L29.7 28.0L36.3 28.0z" style="fill:var(--acc)"/></svg></span>
+<h3><a href="./tqc8/">Chatouiller le vide</a></h3>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc9/"><span>9</span> Toutes les histoires à la fois</a></p>
-<p class="tqc-partie-phrase">Tous les chemins, le temps imaginaire, et des symétries qui se brisent.</p>
-<ul>
-<li><a href="./tqc9/#lintégrale-de-chemin-toutes-les-histoires-à-la-fois">L’intégrale de chemin : toutes les histoires à la fois</a></li>
-<li><a href="./tqc9/#les-intégrales-de-champs">Les intégrales de champs</a></li>
-<li><a href="./tqc9/#le-temps-imaginaire">Le temps imaginaire</a></li>
-<li><a href="./tqc9/#brisure-de-symétrie">Brisure de symétrie</a></li>
-<li><a href="./tqc9/#les-états-cohérents">Les états cohérents</a></li>
-<li><a href="./tqc9/#les-nombres-de-grassmann">Les nombres de Grassmann</a></li>
-</ul>
+<div class="carte-texte">Une seule fonction contient toute la théorie. Encore faut-il la chatouiller.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc8/#détour-par-la-physique-statistique" class="math-btn">Physique statistique</a>
+  <a href="./tqc8/#la-fonctionnelle-génératrice" class="math-btn">Fonctionnelle génératrice</a>
+  <a href="./tqc8/#deux-clous-dans-le-vide" class="math-btn">Yukawa, autrement</a>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc10/"><span>10</span> Des nœuds que rien ne défait</a></p>
-<p class="tqc-partie-phrase">Des nœuds, des tourbillons, et des particules qui se souviennent de leur tresse.</p>
-<ul>
-<li><a href="./tqc10/#les-objets-topologiques">Les objets topologiques</a></li>
-<li><a href="./tqc10/#la-théorie-topologique-des-champs">La théorie topologique des champs</a></li>
-</ul>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc11/"><span>11</span> L'art de changer d'échelle</a></p>
-<p class="tqc-partie-phrase">Les infinis n'étaient qu'une question mal posée.</p>
-<ul>
-<li><a href="./tqc11/#quasiparticules-et-surface-de-fermi">Quasiparticules et surface de Fermi</a></li>
-<li><a href="./tqc11/#le-problème-divergences-et-sa-solution-contretermes">Le problème (divergences) et sa solution (contretermes)</a></li>
-<li><a href="./tqc11/#la-renormalisation-en-action-self-énergie-et-vertex">La renormalisation en action : self-énergie et vertex</a></li>
-<li><a href="./tqc11/#le-groupe-de-renormalisation">Le groupe de renormalisation</a></li>
-</ul>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc12/"><span>12</span> Un même nombre pour le fer et le gaz</a></p>
-<p class="tqc-partie-phrase">Pourquoi l'aimant et l'eau bouillante obéissent au même nombre.</p>
-<ul>
-<li><a href="./tqc12/#le-ferromagnétisme-un-tutoriel-de-renormalisation">Le ferromagnétisme, un tutoriel de renormalisation</a></li>
-<li><a href="./tqc12/#le-calcul-de-wilson-et-fisher">Le calcul de Wilson et Fisher</a></li>
-<li><a href="./tqc12/#luniversalité">L’universalité</a></li>
-</ul>
+
+<div class="math-card c-ambre">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">9</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M5 24C12 0 34 0 43 24M5 24C16 46 34 48 43 24M5 24C16 50 26 -6 43 24" style="fill:none;stroke:#C9CFD7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M5 24C15 34 32 35 43 24M5 24C15 13 32 12 43 24" style="fill:none;stroke:var(--acc2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M5 24H43" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="5" cy="24" r="3" style="fill:#4B5563"/><circle cx="43" cy="24" r="3" style="fill:#4B5563"/></svg></span>
+<h3><a href="./tqc9/">Toutes les histoires à la fois</a></h3>
 </div>
+<div class="carte-texte">Tous les chemins, le temps imaginaire, et des symétries qui se brisent.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc9/#lintégrale-de-chemin-toutes-les-histoires-à-la-fois" class="math-btn">Intégrale de chemin</a>
+  <a href="./tqc9/#les-intégrales-de-champs" class="math-btn">Champs</a>
+  <a href="./tqc9/#le-temps-imaginaire" class="math-btn">Temps imaginaire</a>
+  <a href="./tqc9/#brisure-de-symétrie" class="math-btn">Brisure de symétrie</a>
+  <a href="./tqc9/#les-états-cohérents" class="math-btn">États cohérents</a>
+  <a href="./tqc9/#les-nombres-de-grassmann" class="math-btn">Grassmann</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-ambre">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">10</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M34 3C34 14 14 14 14 24S34 34 34 45" style="fill:none;stroke:var(--acc2);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M14 3C14 14 34 14 34 24" style="fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/><path d="M14 3C14 14 34 14 34 24S14 34 14 45" style="fill:none;stroke:var(--acc);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M15 27C17 34 31 34 33 41" style="fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/><path d="M14 24C14 34 34 34 34 45" style="fill:none;stroke:var(--acc2);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./tqc10/">Des nœuds que rien ne défait</a></h3>
+</div>
+<div class="carte-texte">Des tourbillons indestructibles, et des particules qui se souviennent de leur tresse.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc10/#les-objets-topologiques" class="math-btn">Objets topologiques</a>
+  <a href="./tqc10/#la-théorie-topologique-des-champs" class="math-btn">Théorie topologique</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-ambre">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">11</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="4" style="fill:#E3E7EC;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><rect x="9" y="13" width="29" height="29" rx="3" style="fill:var(--acc2)"/><rect x="13.5" y="22" width="17" height="17" rx="2" style="fill:var(--acc)"/><rect x="17" y="28" width="8" height="8" rx="1.2" style="fill:#fff"/><path d="M9 13L3 3M38 13L45 3" style="fill:none;stroke:#9AA3AE;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./tqc11/">L'art de changer d'échelle</a></h3>
+</div>
+<div class="carte-texte">Les infinis venaient d'une question mal posée.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc11/#quasiparticules-et-surface-de-fermi" class="math-btn">Quasiparticules</a>
+  <a href="./tqc11/#le-problème-divergences-et-sa-solution-contretermes" class="math-btn">Contretermes</a>
+  <a href="./tqc11/#la-renormalisation-en-action-self-énergie-et-vertex" class="math-btn">Self-énergie et vertex</a>
+  <a href="./tqc11/#le-groupe-de-renormalisation" class="math-btn">Groupe de renormalisation</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-ambre">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">12</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M8 5h10v19a6 6 0 0 0 12 0V5h10v19a16 16 0 0 1-32 0z" style="fill:var(--acc)"/><rect x="8" y="4" width="10" height="8" rx="1" style="fill:#C9CFD7"/><rect x="30" y="4" width="10" height="8" rx="1" style="fill:#C9CFD7"/><circle cx="8" cy="43" r="2.4" style="fill:var(--acc2)"/><circle cx="24" cy="45" r="1.8" style="fill:var(--acc2)"/><circle cx="39" cy="42.5" r="3" style="fill:var(--acc2)"/></svg></span>
+<h3><a href="./tqc12/">Un même nombre pour le fer et le gaz</a></h3>
+</div>
+<div class="carte-texte">Pourquoi un aimant que l'on chauffe imite l'eau sur le point de bouillir.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc12/#le-ferromagnétisme-un-tutoriel-de-renormalisation" class="math-btn">Ferromagnétisme</a>
+  <a href="./tqc12/#le-calcul-de-wilson-et-fisher" class="math-btn">Wilson et Fisher</a>
+  <a href="./tqc12/#luniversalité" class="math-btn">Universalité</a>
+</div>
+</div>
+</div>
+
+</div>
+
 </div>
 
 ## L'électron et la lumière
 
-La théorie la mieux vérifiée de toutes.
+<p class="tqc-chapeau">La théorie la mieux vérifiée de toutes, de l'équation de Dirac au vide qui frémit.</p>
 
-<div class="tqc-parties">
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc13/"><span>13</span> L'électron, racine carrée</a></p>
-<p class="tqc-partie-phrase">Prendre la racine carrée de la relativité, et trouver le spin et l'antimatière.</p>
-<ul>
-<li><a href="./tqc13/#léquation-de-dirac">L’équation de Dirac</a></li>
-<li><a href="./tqc13/#comment-transformer-un-spineur">Comment transformer un spineur ?</a></li>
-</ul>
+<div class="math-container tqc-cartes tqc-paires">
+
+<div class="math-grid">
+
+<div class="math-card c-magenta">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">13</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M7.58 31.40A17 17 0 0 0 37.86 36.67" style="fill:none;stroke:#9AA3AE;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round"/><path d="M40.42 31.40L41.01 38.87L34.18 35.55z" style="fill:#9AA3AE"/><circle cx="24" cy="25" r="10" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M24 44L24.0 10.0" style="fill:none;stroke:var(--acc);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M24 3L27.9 10.0L20.1 10.0z" style="fill:var(--acc)"/></svg></span>
+<h3><a href="./tqc13/">L'électron, racine carrée</a></h3>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc14/"><span>14</span> La lumière n'était pas invitée</a></p>
-<p class="tqc-partie-phrase">Les électrons, la lumière, et le premier vrai calcul.</p>
-<ul>
-<li><a href="./tqc14/#le-champ-de-dirac-quantique">Le champ de Dirac quantique</a></li>
-<li><a href="./tqc14/#petit-guide-de-lélectrodynamique-quantique">Petit guide de l’électrodynamique quantique</a></li>
-</ul>
+<div class="carte-texte">La racine carrée de la relativité contient le spin et l'antimatière.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc13/#léquation-de-dirac" class="math-btn">Équation de Dirac</a>
+  <a href="./tqc13/#comment-transformer-un-spineur" class="math-btn">Transformer un spineur</a>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc15/"><span>15</span> Voir avec des projectiles</a></p>
-<p class="tqc-partie-phrase">Lancer des projectiles pour voir l'invisible.</p>
-<ul>
-<li><a href="./tqc15/#rutherford-la-découverte-du-noyau">Rutherford : la découverte du noyau</a></li>
-<li><a href="./tqc15/#mott-le-demi-tour-interdit">Mott : le demi-tour interdit</a></li>
-<li><a href="./tqc15/#compton-la-lumière-joue-au-billard">Compton : la lumière joue au billard</a></li>
-<li><a href="./tqc15/#le-croisement">Le croisement</a></li>
-</ul>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc16/"><span>16</span> Le vide laisse des traces</a></p>
-<p class="tqc-partie-phrase">Un vide qui agit, mesuré jusqu'à la douzième décimale.</p>
-<ul>
-<li><a href="./tqc16/#la-renormalisation-de-qed">La renormalisation de QED</a></li>
-<li><a href="./tqc16/#lélectron-en-avance">L’électron en avance</a></li>
-</ul>
 </div>
+
+<div class="math-card c-magenta">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">14</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M7 44L20 26L9 5" style="fill:none;stroke:#4B5563;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M20 26c1.5-4.5 4.5-4.5 6-1s4.5 3 6-1.5 4.5-4.5 6-1 4.5 3 6-1.5" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="20" cy="26" r="3.2" style="fill:var(--acc)"/></svg></span>
+<h3><a href="./tqc14/">La lumière n'était pas invitée</a></h3>
+</div>
+<div class="carte-texte">Les électrons, la lumière, et le premier vrai calcul.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc14/#le-champ-de-dirac-quantique" class="math-btn">Champ de Dirac</a>
+  <a href="./tqc14/#petit-guide-de-lélectrodynamique-quantique" class="math-btn">Électrodynamique</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-magenta">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">15</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M2 7C18 7 32 8 46 4M2 41C18 41 32 40 46 44" style="fill:none;stroke:#C9CFD7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M2 15C20 15 28 16 38 3" style="fill:none;stroke:var(--acc2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><path d="M2 24C16 24 25 23.5 23 29S10 36 4 36" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M3.5 32.500l-2.5 4 4.8 2z" style="fill:var(--acc)"/><circle cx="32" cy="24" r="5" style="fill:var(--acc)"/><circle cx="32" cy="24" r="9" style="fill:none;stroke:#C9CFD7;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<h3><a href="./tqc15/">Voir avec des projectiles</a></h3>
+</div>
+<div class="carte-texte">Lancer des projectiles pour voir ce qui est trop petit pour être vu.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc15/#rutherford-la-découverte-du-noyau" class="math-btn">Rutherford</a>
+  <a href="./tqc15/#mott-le-demi-tour-interdit" class="math-btn">Mott</a>
+  <a href="./tqc15/#compton-la-lumière-joue-au-billard" class="math-btn">Compton</a>
+  <a href="./tqc15/#le-croisement" class="math-btn">Le croisement</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-magenta">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">16</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M35.0 24.0L42.0 24.0" style="fill:none;stroke:#C9CFD7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="35.0" cy="24.0" r="2.6" style="fill:var(--acc2)"/><circle cx="42.0" cy="24.0" r="2.6" style="fill:#9AA3AE"/><path d="M31.8 31.8L36.7 36.7" style="fill:none;stroke:#C9CFD7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="31.8" cy="31.8" r="2.6" style="fill:var(--acc2)"/><circle cx="36.7" cy="36.7" r="2.6" style="fill:#9AA3AE"/><path d="M24.0 35.0L24.0 42.0" style="fill:none;stroke:#C9CFD7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24.0" cy="35.0" r="2.6" style="fill:var(--acc2)"/><circle cx="24.0" cy="42.0" r="2.6" style="fill:#9AA3AE"/><path d="M16.2 31.8L11.3 36.7" style="fill:none;stroke:#C9CFD7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16.2" cy="31.8" r="2.6" style="fill:var(--acc2)"/><circle cx="11.3" cy="36.7" r="2.6" style="fill:#9AA3AE"/><path d="M13.0 24.0L6.0 24.0" style="fill:none;stroke:#C9CFD7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="13.0" cy="24.0" r="2.6" style="fill:var(--acc2)"/><circle cx="6.0" cy="24.0" r="2.6" style="fill:#9AA3AE"/><path d="M16.2 16.2L11.3 11.3" style="fill:none;stroke:#C9CFD7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="16.2" cy="16.2" r="2.6" style="fill:var(--acc2)"/><circle cx="11.3" cy="11.3" r="2.6" style="fill:#9AA3AE"/><path d="M24.0 13.0L24.0 6.0" style="fill:none;stroke:#C9CFD7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24.0" cy="13.0" r="2.6" style="fill:var(--acc2)"/><circle cx="24.0" cy="6.0" r="2.6" style="fill:#9AA3AE"/><path d="M31.8 16.2L36.7 11.3" style="fill:none;stroke:#C9CFD7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="31.8" cy="16.2" r="2.6" style="fill:var(--acc2)"/><circle cx="36.7" cy="11.3" r="2.6" style="fill:#9AA3AE"/><circle cx="24" cy="24" r="5.5" style="fill:var(--acc)"/></svg></span>
+<h3><a href="./tqc16/">Le vide laisse des traces</a></h3>
+</div>
+<div class="carte-texte">Le vide agit sur l'électron, et on le mesure avec douze chiffres.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc16/#la-renormalisation-de-qed" class="math-btn">Renormaliser QED</a>
+  <a href="./tqc16/#lélectron-en-avance" class="math-btn">L'électron en avance</a>
+</div>
+</div>
+</div>
+
+</div>
+
 </div>
 
 ## Aux deux bouts du monde
 
-Les premiers instants de l'Univers, puis un simple morceau de métal.
+<p class="tqc-chapeau">Les premiers instants de l'Univers, puis un simple morceau de métal.</p>
 
-<div class="tqc-parties">
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc17/"><span>17</span> Quand les messagers se parlent</a></p>
-<p class="tqc-partie-phrase">Des messagers qui se parlent, et l'origine de la masse.</p>
-<ul>
-<li><a href="./tqc17/#théorie-de-jauge-non-abélienne">Théorie de jauge non abélienne</a></li>
-<li><a href="./tqc17/#le-modèle-de-weinbergsalam">Le modèle de Weinberg–Salam</a></li>
-</ul>
+<div class="math-container tqc-cartes">
+
+<div class="math-grid">
+
+<div class="math-card c-vert">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">17</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M4 5C6 36 11 41 15 41S21 22 24 22S29 41 33 41S42 36 44 5V46H4z" style="fill:#E3E7EC"/><path d="M4 5C6 36 11 41 15 41S21 22 24 22S29 41 33 41S42 36 44 5" style="fill:none;stroke:#4B5563;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24" cy="17" r="4" style="fill:none;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M28 16C33 17 35 23 34.5 29" style="fill:none;stroke:var(--acc2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="33" cy="36.5" r="4.4" style="fill:var(--acc)"/></svg></span>
+<h3><a href="./tqc17/">Quand les messagers se parlent</a></h3>
 </div>
-<div class="tqc-partie">
-<p class="tqc-partie-titre"><a href="./tqc18/"><span>18</span> Un vide que l'on tient dans la main</a></p>
-<p class="tqc-partie-phrase">Toutes ces idées, dans une pièce de cuivre.</p>
-<ul>
-<li><a href="./tqc18/#le-cadre-des-électrons-dans-une-boîte">Le cadre : des électrons dans une boîte</a></li>
-<li><a href="./tqc18/#deux-façons-de-ne-rien-changer">Deux façons de ne rien changer</a></li>
-<li><a href="./tqc18/#pourquoi-un-métal-tient">Pourquoi un métal tient</a></li>
-<li><a href="./tqc18/#la-catastrophe">La catastrophe</a></li>
-<li><a href="./tqc18/#la-réparation">La réparation</a></li>
-<li><a href="./tqc18/#deux-prolongements">Deux prolongements</a></li>
-</ul>
+<div class="carte-texte">Des messagers qui portent eux-mêmes la charge, et l'origine de la masse.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc17/#théorie-de-jauge-non-abélienne" class="math-btn">Yang–Mills</a>
+  <a href="./tqc17/#le-modèle-de-weinbergsalam" class="math-btn">Weinberg–Salam</a>
+</div>
 </div>
 </div>
 
-<div class="encadre">
-<p class="encadre-titre">Des raccourcis</p>
+<div class="math-card c-vert">
+<div class="math-card-head">
+<span class="tqc-num" aria-hidden="true">18</span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><rect x="3" y="6" width="42" height="36" rx="6" style="fill:var(--acc2);opacity:0.45"/><circle cx="12" cy="15" r="5" style="fill:#fff;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M9.8 15h4.400M12 12.8v4.4" style="fill:none;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="12" cy="33" r="5" style="fill:#fff;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M9.8 33h4.400M12 30.8v4.4" style="fill:none;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24" cy="15" r="5" style="fill:#fff;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M21.8 15h4.400M24 12.8v4.4" style="fill:none;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24" cy="33" r="5" style="fill:#fff;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M21.8 33h4.400M24 30.8v4.4" style="fill:none;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="36" cy="15" r="5" style="fill:#fff;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M33.8 15h4.400M36 12.8v4.4" style="fill:none;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="36" cy="33" r="5" style="fill:#fff;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M33.8 33h4.400M36 30.8v4.4" style="fill:none;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="6.5" cy="24" r="2" style="fill:var(--acc)"/><circle cx="15" cy="23" r="2" style="fill:var(--acc)"/><circle cx="20" cy="26" r="2" style="fill:var(--acc)"/><circle cx="28" cy="22" r="2" style="fill:var(--acc)"/><circle cx="33" cy="26" r="2" style="fill:var(--acc)"/><circle cx="41" cy="23" r="2" style="fill:var(--acc)"/><circle cx="18" cy="10" r="2" style="fill:var(--acc)"/><circle cx="30" cy="11" r="2" style="fill:var(--acc)"/><circle cx="18" cy="38" r="2" style="fill:var(--acc)"/><circle cx="30" cy="37" r="2" style="fill:var(--acc)"/><circle cx="41" cy="39" r="2" style="fill:var(--acc)"/></svg></span>
+<h3><a href="./tqc18/">Un vide que l'on tient dans la main</a></h3>
+</div>
+<div class="carte-texte">Toutes ces idées, réunies dans une pièce de cuivre.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./tqc18/#le-cadre-des-électrons-dans-une-boîte" class="math-btn">Électrons en boîte</a>
+  <a href="./tqc18/#deux-façons-de-ne-rien-changer" class="math-btn">Hartree et Fock</a>
+  <a href="./tqc18/#pourquoi-un-métal-tient" class="math-btn">Cohésion</a>
+  <a href="./tqc18/#la-catastrophe" class="math-btn">Masse nulle&nbsp;?</a>
+  <a href="./tqc18/#la-réparation" class="math-btn">Écran et plasmons</a>
+  <a href="./tqc18/#deux-prolongements" class="math-btn">Prolongements</a>
+</div>
+</div>
+</div>
 
-- **Pour comprendre les diagrammes de Feynman**&nbsp;: parties [1](./tqc1/), [4](./tqc4/), [6](./tqc6/), [7](./tqc7/).
-- **Pour savoir d'où vient la masse**&nbsp;: parties [5](./tqc5/), [9](./tqc9/), [13](./tqc13/), [17](./tqc17/).
-- **Pour les métaux, les aimants et les transitions de phase**&nbsp;: parties [1](./tqc1/), [9](./tqc9/), [11](./tqc11/), [12](./tqc12/), [18](./tqc18/).
-- **Pour le plaisir**&nbsp;: parties [0](./tqc0/) et [10](./tqc10/).
+</div>
+
+</div>
+
+## Itinéraires
+
+<p class="tqc-chapeau">Rien n'oblige à tout lire dans l'ordre.</p>
+
+<div class="tqc-itineraires">
+<div class="tqc-iti">
+<p><b>Les diagrammes de Feynman</b><br>Le chemin le plus court vers les petits dessins.</p>
+<p class="tqc-pas"><a class="c-bleu" href="./tqc1/" title="Des ressorts aux particules" aria-label="Partie 1 : Des ressorts aux particules">1</a><span aria-hidden="true">→</span><a class="c-bleu" href="./tqc4/" title="Un champ devient des particules" aria-label="Partie 4 : Un champ devient des particules">4</a><span aria-hidden="true">→</span><a class="c-canard" href="./tqc6/" title="Frapper ici, écouter là" aria-label="Partie 6 : Frapper ici, écouter là">6</a><span aria-hidden="true">→</span><a class="c-canard" href="./tqc7/" title="Dessiner pour calculer" aria-label="Partie 7 : Dessiner pour calculer">7</a></p>
+</div>
+<div class="tqc-iti">
+<p><b>D'où vient la masse</b><br>Du photon sans masse au proton, qui est presque tout entier de l'énergie en cage.</p>
+<p class="tqc-pas"><a class="c-bleu" href="./tqc5/" title="La lumière, fille d&#x27;une exigence" aria-label="Partie 5 : La lumière, fille d&#x27;une exigence">5</a><span aria-hidden="true">→</span><a class="c-ambre" href="./tqc9/" title="Toutes les histoires à la fois" aria-label="Partie 9 : Toutes les histoires à la fois">9</a><span aria-hidden="true">→</span><a class="c-magenta" href="./tqc13/" title="L&#x27;électron, racine carrée" aria-label="Partie 13 : L&#x27;électron, racine carrée">13</a><span aria-hidden="true">→</span><a class="c-vert" href="./tqc17/" title="Quand les messagers se parlent" aria-label="Partie 17 : Quand les messagers se parlent">17</a></p>
+</div>
+<div class="tqc-iti">
+<p><b>Aimants, métaux, ébullition</b><br>La théorie des champs sans accélérateur.</p>
+<p class="tqc-pas"><a class="c-bleu" href="./tqc1/" title="Des ressorts aux particules" aria-label="Partie 1 : Des ressorts aux particules">1</a><span aria-hidden="true">→</span><a class="c-ambre" href="./tqc9/" title="Toutes les histoires à la fois" aria-label="Partie 9 : Toutes les histoires à la fois">9</a><span aria-hidden="true">→</span><a class="c-ambre" href="./tqc11/" title="L&#x27;art de changer d&#x27;échelle" aria-label="Partie 11 : L&#x27;art de changer d&#x27;échelle">11</a><span aria-hidden="true">→</span><a class="c-ambre" href="./tqc12/" title="Un même nombre pour le fer et le gaz" aria-label="Partie 12 : Un même nombre pour le fer et le gaz">12</a><span aria-hidden="true">→</span><a class="c-vert" href="./tqc18/" title="Un vide que l&#x27;on tient dans la main" aria-label="Partie 18 : Un vide que l&#x27;on tient dans la main">18</a></p>
+</div>
+<div class="tqc-iti">
+<p><b>Pour le plaisir</b><br>Deux parties qui se lisent presque sans bagage.</p>
+<p class="tqc-pas"><a class="c-bleu" href="./tqc0/" title="Le principe de moindre action" aria-label="Partie 0 : Le principe de moindre action">0</a><span aria-hidden="true">→</span><a class="c-ambre" href="./tqc10/" title="Des nœuds que rien ne défait" aria-label="Partie 10 : Des nœuds que rien ne défait">10</a></p>
+</div>
 </div>
 
 ## Notations
 
-**Le gras est pour l'espace.** Un point de l'espace-temps s'écrit $x=(x^0,x^1,x^2,x^3)$, où $x^0=ct$. Sa partie spatiale s'écrit en gras, $\boldsymbol x=(x^1,x^2,x^3)$, si bien que $x=(x^0,\boldsymbol x)$.
-
-**Grec ou latin.** Un indice grec ($\mu$, $\nu$) va de 0 à 3, un indice latin ($i$, $j$) de 1 à 3.
-
-**Un indice répété se somme.** C'est la convention d'Einstein&nbsp;: quand le même indice apparaît une fois en haut et une fois en bas, on additionne sur toutes ses valeurs, sans écrire le signe somme.
-
-**Le temps compte positivement.** La matrice $\eta_{\mu\nu}$ est diagonale, avec $\eta_{00}=1$ et $\eta_{11}=\eta_{22}=\eta_{33}=-1$. Le produit de deux vecteurs de l'espace-temps est
-
-$$x\cdot y = \eta_{\mu\nu}x^\mu y^\nu = x^0y^0-x^1y^1-x^2y^2-x^3y^3$$
-
-L'espace-temps muni de ce produit s'appelle l'**espace de Minkowski**, et se note $\mathbb R^{1,3}$ pour rappeler la signature $(+,-,-,-)$.
-
-**Unités.** Sauf mention contraire, $\hbar=c=1$. Une masse, une énergie et l'inverse d'une longueur se mesurent alors dans la même unité.
+<dl class="tqc-notations">
+<dt>$x$ et $\boldsymbol x$</dt>
+<dd>Le gras est réservé à l'espace&nbsp;: $x=(x^0,\boldsymbol x)$, où $x^0=ct$ est le temps et $\boldsymbol x=(x^1,x^2,x^3)$ la position.</dd>
+<dt>$x^\mu$ et $x^i$</dt>
+<dd>Un indice grec va de 0 à 3 (temps et espace), un indice latin de 1 à 3 (espace seul).</dd>
+<dt>$a_\mu b^\mu$</dt>
+<dd>Un indice répété, une fois en haut et une fois en bas, se somme&nbsp;: $a_\mu b^\mu=a_0b^0+a_1b^1+a_2b^2+a_3b^3$. C'est la convention d'Einstein.</dd>
+<dt>$\eta_{\mu\nu}$</dt>
+<dd>Le temps compte positivement et l'espace négativement&nbsp;: $x\cdot y=\eta_{\mu\nu}x^\mu y^\nu=x^0y^0-\boldsymbol x\cdot\boldsymbol y$.</dd>
+<dt>$\mathbb R^{1,3}$</dt>
+<dd>L'espace-temps muni de ce produit, ou <b>espace de Minkowski</b>. Les chiffres rappellent la signature $(+,-,-,-)$.</dd>
+<dt>$\hbar=c=1$</dt>
+<dd>Sauf mention contraire, masse, énergie et inverse d'une longueur se mesurent dans la même unité.</dd>
+</dl>

@@ -154,6 +154,27 @@ for k in range(6):
     a = math.radians(15 + 28 * k); nx, ny = x + 9 * math.cos(a), y - 9 * math.sin(a)
     fv += fl(round(x, 1), round(y, 1), round(nx, 1), round(ny, 1), B, 1.6, 3.2); x, y = nx, ny
 I[('physique/tqc', 'La lumière selon Feynman')] = svg(fv, fl(8, 42, round(x, 1), round(y, 1), A, 2.4, 5), C(8, 42, 2, G4))
+# tqc, notes de lecture (Gifted Amateur) : une par partie
+GA = 'physique/tqc/gifted_amateur'
+I[(GA, 'Le principe de moindre action')] = svg(L('M5 42C14 24 34 24 43 42', G2, 1.6), L('M5 42C8 32 14 14 22 22S34 24 43 42', G2, 1.6), L('M5 42C12 2 36 2 43 42', A, 2.4), C(24, 12, 3.4, B, A, 1.4), C(5, 42, 2.4, G4), C(43, 42, 2.4, G4))
+I[(GA, 'Des ressorts aux particules')] = svg(L('M9 5h30M9 13h30M9 21h30', G2, 1.6), C(18, 13, 2.8, A), C(27, 13, 2.8, A), C(23, 5, 2.8, B), L('M14 36l2-4 3 8 3.4-8 3.4 8 3.4-8 3 8 1.8-4', G4, 1.8), R(3, 30.5, 11, 11, 2, B), R(34, 30.5, 11, 11, 2, A))
+I[(GA, 'Des champs, la relativité et un scandale')] = svg(P('M8 6L24 24L8 42', None), P('M8 43L24 24L40 43z', G1), E(24, 43, 16, 3.2, G2, G3, 1), P('M8 5L24 24L40 5z', B, None, None, 0.55), E(24, 5, 16, 3.2, B, A, 1.2), L('M19 44C20 34 28 14 29 5', A, 2.4), C(24.2, 24, 2.4, G4))
+I[(GA, 'Symétries&nbsp;: ce qui ne change pas quand tout change')] = svg(P('M24 11L37 33H11z', G1, G3, 1.4), L('M24 16v14', G2, 1.6), arc_fleche(24, 25.5, 19.5, 150, 40, A), arc_fleche(24, 25.5, 19.5, -30, -140, B))
+I[(GA, 'Un champ devient des particules')] = svg(L('M2 40c4 0 4-12 8-12s4 12 8 12 4-12 8-12 4 12 8 12 4-12 8-12', B, 2.2), *[fl(x, 24, x, 15, G3, 1.4, 3.6) for x in (10, 26, 42)], C(10, 9, 4, A), C(26, 9, 4, A), C(41.6, 9, 4, A))
+I[(GA, "La lumière, fille d'une exigence")] = svg(*[C(x, 14, 7, G1, G3, 1.2) + fl(x, 14, round(x + 6 * math.cos(math.radians(a)), 1), round(14 - 6 * math.sin(math.radians(a)), 1), G4, 1.6, 3.4) for x, a in ((8.5, 80), (24, 20), (39.5, 140))], L('M2 36c3.7-9 7.3-9 11 0s7.3 9 11 0 7.3-9 11 0 7.3 9 11 0', A, 2.6))
+I[(GA, 'Frapper ici, écouter là')] = svg(*[C(15, 24, r, None, B, w) for r, w in ((8, 2.4), (13.5, 1.8))], L('M28.8 9A20 20 0 0 1 28.8 39', B, 1.4), C(15, 24, 3.6, A), L('M37 17c5-5 10 0 8 5-1 3-4 3.5-4 7 0 3-4 3-4.5 0', G4, 2))
+I[(GA, 'Dessiner pour calculer')] = svg(L('M5 5L16 24L5 43M43 5L32 24L43 43', G4, 2.2), L('M16 24q2-6 4 0t4 0 4 0 4 0', A, 2.4), C(16, 24, 2.8, A), C(32, 24, 2.8, A))
+I[(GA, 'Chatouiller le vide')] = svg(P('M2 20C10 20 11 38 15 38S20 28 24 28S29 38 33 38S38 20 46 20V45H2z', G1), L('M2 20C10 20 11 38 15 38S20 28 24 28S29 38 33 38S38 20 46 20', G4, 2), fl(15, 5, 15, 34, A, 2.4, 6), fl(33, 5, 33, 34, A, 2.4, 6))
+I[(GA, 'Toutes les histoires à la fois')] = svg(L('M5 24C12 0 34 0 43 24M5 24C16 46 34 48 43 24M5 24C16 50 26 -6 43 24', G2, 1.6), L('M5 24C15 34 32 35 43 24M5 24C15 13 32 12 43 24', B, 1.8), L('M5 24H43', A, 2.6), C(5, 24, 3, G4), C(43, 24, 3, G4))
+I[(GA, 'Des nœuds que rien ne défait')] = svg(L('M34 3C34 14 14 14 14 24S34 34 34 45', B, 4.5), L('M14 3C14 14 34 14 34 24', '#fff', 9), L('M14 3C14 14 34 14 34 24S14 34 14 45', A, 4.5), L('M15 27C17 34 31 34 33 41', '#fff', 9), L('M14 24C14 34 34 34 34 45', B, 4.5))
+I[(GA, "L'art de changer d'échelle")] = svg(R(3, 3, 42, 42, 4, G1, G3, 1.2), R(9, 13, 29, 29, 3, B), R(13.5, 22, 17, 17, 2, A), R(17, 28, 8, 8, 1.2, '#fff'), L('M9 13L3 3M38 13L45 3', G3, 1))
+I[(GA, 'Un même nombre pour le fer et le gaz')] = svg(P('M8 5h10v19a6 6 0 0 0 12 0V5h10v19a16 16 0 0 1-32 0z', A), R(8, 4, 10, 8, 1, G2), R(30, 4, 10, 8, 1, G2), C(8, 43, 2.4, B), C(24, 45, 1.8, B), C(39, 42.5, 3, B))
+I[(GA, "L'électron, racine carrée")] = svg(arc_fleche(24, 27, 17, 195, 345, G3, 2, 6.5, 3.8), C(24, 25, 10, B, A, 1.4), fl(24, 44, 24, 3, A, 2.8, 7))
+I[(GA, "La lumière n'était pas invitée")] = svg(L('M7 44L20 26L9 5', G4, 2.4), L('M20 26c1.5-4.5 4.5-4.5 6-1s4.5 3 6-1.5 4.5-4.5 6-1 4.5 3 6-1.5', A, 2.6), C(20, 26, 3.2, A))
+I[(GA, 'Voir avec des projectiles')] = svg(L('M2 7C18 7 32 8 46 4M2 41C18 41 32 40 46 44', G2, 1.8), L('M2 15C20 15 28 16 38 3', B, 2), L('M2 24C16 24 25 23.5 23 29S10 36 4 36', A, 2.4), P('M3.5 32.500l-2.5 4 4.8 2z', A), C(32, 24, 5, A), C(32, 24, 9, None, G2, 1.2))
+I[(GA, 'Le vide laisse des traces')] = svg(*[L(f'M{24 + 11 * math.cos(math.radians(a)):.1f} {24 + 11 * math.sin(math.radians(a)):.1f}L{24 + 18 * math.cos(math.radians(a)):.1f} {24 + 18 * math.sin(math.radians(a)):.1f}', G2, 2) + C(round(24 + 11 * math.cos(math.radians(a)), 1), round(24 + 11 * math.sin(math.radians(a)), 1), 2.6, B) + C(round(24 + 18 * math.cos(math.radians(a)), 1), round(24 + 18 * math.sin(math.radians(a)), 1), 2.6, G3) for a in range(0, 360, 45)], C(24, 24, 5.5, A))
+I[(GA, 'Quand les messagers se parlent')] = svg(P('M4 5C6 36 11 41 15 41S21 22 24 22S29 41 33 41S42 36 44 5V46H4z', G1), L('M4 5C6 36 11 41 15 41S21 22 24 22S29 41 33 41S42 36 44 5', G4, 2), C(24, 17, 4, None, G3, 1.2), L('M28 16C33 17 35 23 34.5 29', B, 1.8), C(33, 36.5, 4.4, A))
+I[(GA, "Un vide que l'on tient dans la main")] = svg(R(3, 6, 42, 36, 6, B, None, None, 0.45), *[C(x, y, 5, '#fff', G3, 1.2) + L(f'M{x - 2.2} {y}h4.400M{x} {y - 2.2}v4.4', G3, 1.2) for x in (12, 24, 36) for y in (15, 33)], *[C(x, y, 2, A) for x, y in ((6.5, 24), (15, 23), (20, 26), (28, 22), (33, 26), (41, 23), (18, 10), (30, 11), (18, 38), (30, 37), (41, 39))])
 
 def couleur_carte(bloc):
     m = re.search(r'class="math-card ([^"]*)"', bloc)

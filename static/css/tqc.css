@@ -52,21 +52,55 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
     #body-inner mjx-container[display="true"] { font-size: 86%; }
     .bloc, .encadre, .exercice { padding-left: 0.8em; padding-right: 0.8em; }
 }
-/* sommaire */
-.tqc-livre { display: flex; flex-wrap: wrap; gap: 1em 1.6em; align-items: center; justify-content: center; margin: 1.2em 0; }
-#body .tqc-livre img { width: 170px; height: auto; margin: 0; border-radius: 8px; }
-.tqc-livre > :first-child { flex: 0 0 auto; width: 170px; }
-.tqc-livre > div:last-child { flex: 1 1 16rem; min-width: 0; }
-.tqc-parties { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.9em; margin: 1em 0 1.8em; }
-.tqc-partie { border: 1.5px solid #D5DEE8; border-radius: 10px; background: #fff; padding: 0.7em 1em 0.8em; min-width: 0; }
-.tqc-partie p { margin: 0; }
-#body .tqc-partie-titre a { color: #004D80; font-weight: 600; text-decoration: none; }
-#body .tqc-partie-titre a:hover { text-decoration: underline; }
-.tqc-partie-titre span { display: inline-block; min-width: 1.7em; padding: 0 0.35em; margin-right: 0.25em; border-radius: 999px; background: #004D80; color: #fff; text-align: center; font-size: 0.85em; }
-.tqc-partie .tqc-partie-phrase { margin: 0.35em 0 0.45em; color: #475569; font-size: 0.93em; }
-.tqc-partie ul { margin: 0; padding-left: 1.1em; font-size: 0.86em; line-height: 1.45; }
 .tqc-video { max-width: 560px; aspect-ratio: 16 / 9; margin: 1.2em auto; border-radius: 10px; overflow: hidden; background: #0f172a; }
 .tqc-video iframe { width: 100%; height: 100%; border: 0; display: block; }
 /* le thème impose width: auto aux images : la largeur voulue est portée par le cadre */
 .tqc-fig { margin: 0 auto; }
 #body .tqc-fig img { display: block; width: 100% !important; height: auto !important; margin: 0 auto; box-shadow: none; background: none; }
+
+/* SOMMAIRE : complète cartes.css (cartes, boutons et couleurs communs à tout le site) */
+.tqc-livre { display: flex; flex-wrap: wrap; gap: 1em 1.8em; align-items: center; justify-content: center; margin: 1.4em 0 2em; }
+.tqc-livre > :first-child { flex: 0 0 auto; width: 170px; }
+.tqc-livre > div:last-child { flex: 1 1 16rem; min-width: 0; }
+#body .tqc-livre img { width: 170px; height: auto; margin: 0; border-radius: 10px; box-shadow: 0 6px 18px rgba(16, 24, 40, 0.18); }
+#body .tqc-accroche { margin-top: 0; font-size: 1.22em; line-height: 1.45; color: #1F4E79; }
+.tqc-frise { display: flex; margin: 0 0 2em; }
+.tqc-etape { flex: 1 1 0; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 0.35em; line-height: 1.3; }
+.tqc-etape::before { content: ""; position: absolute; top: 1.2em; left: -50%; width: 100%; height: 2px; background: #D5DEE8; }
+.tqc-etape:first-child::before { display: none; }
+#body .tqc-etape .tqc-jalon { position: relative; z-index: 1; width: 2.5em; height: 2.5em; line-height: 2.5em; border-radius: 50%; background: var(--c); color: #fff; font-weight: 600; text-align: center; text-decoration: none; box-shadow: 0 0 0 6px #fff; transition: transform 0.2s ease; }
+.tqc-etape:hover .tqc-jalon { transform: scale(1.12); }
+#body .tqc-etape .tqc-etape-nom { margin-top: 0.7em; font-size: 0.95em; font-weight: 600; color: var(--c); text-decoration: none; }
+.tqc-etape small { color: #64748B; white-space: nowrap; }
+#body .tqc-chapeau { color: #475569; margin: -0.5em 0 1.3em; }
+#body .tqc-livre ~ .encadre ul { margin: 0.3em 0 0.6em; }
+.tqc-cartes.math-container { margin: 0 auto 1em; padding: 0; }
+.tqc-cartes .math-grid { gap: 18px; margin-bottom: 10px; }
+.tqc-cartes .math-card { flex: 1 1 280px; max-width: 420px; padding: 20px 18px 8px; }
+.tqc-cartes .math-card h3 { font-size: 1.25rem; line-height: 1.3; }
+.tqc-paires .math-card { flex-basis: 340px; }
+.tqc-num { position: absolute; top: 14px; left: 16px; font-size: 1.5rem; line-height: 1; font-weight: 300; color: var(--c); opacity: 0.75; }
+.tqc-itineraires { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 1em 0 2em; }
+.tqc-iti { border: 1px solid #e2e5ea; border-radius: 14px; padding: 0.8em 1.1em; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+#body .tqc-iti p { margin: 0 0 0.7em; font-size: 0.95em; color: #52606d; }
+.tqc-iti b { color: #1f2933; }
+#body .tqc-iti .tqc-pas { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35em; color: #94A3B8; }
+#body .tqc-pas a { width: 2.1em; height: 2.1em; line-height: 2.1em; border-radius: 50%; text-align: center; background: var(--c); color: #fff; text-decoration: none; font-weight: 600; }
+#body .tqc-pas a:hover { filter: brightness(1.25); }
+.tqc-notations { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 1em 0; border-top: 1px solid #e2e5ea; }
+.tqc-notations dt, .tqc-notations dd { margin: 0; padding: 0.65em 0; border-bottom: 1px solid #e2e5ea; }
+#body .tqc-notations dt, #body .tqc-notations dd { font-weight: inherit !important; }
+.tqc-notations dt { padding-right: 1.6em; }
+@media (max-width: 600px)
+{
+    .tqc-frise { flex-direction: column; gap: 1em; }
+    .tqc-etape { display: grid; grid-template-columns: 2.5em 1fr; column-gap: 0.9em; text-align: left; align-items: center; justify-items: start; }
+    .tqc-etape::before { top: -1.4em; left: 1.55em; width: 2px; height: 1.8em; }
+    #body .tqc-etape .tqc-jalon { grid-row: 1 / 3; box-shadow: none; }
+    #body .tqc-etape .tqc-etape-nom { margin: 0; align-self: end; }
+    .tqc-etape small { align-self: start; }
+    .tqc-itineraires { grid-template-columns: minmax(0, 1fr); }
+    .tqc-notations { grid-template-columns: minmax(0, 1fr); }
+    .tqc-notations dt { padding: 0.65em 0 0; border-bottom: 0; }
+    .tqc-notations dd { padding-top: 0.2em; }
+}
