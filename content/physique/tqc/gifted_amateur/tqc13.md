@@ -1,20 +1,20 @@
 +++
-title = "TQC-13 : l'équation de Dirac"
+title = "TQC-14 : l'équation de Dirac"
 date = 2026-07-30T10:00:00+01:00
-weight = 14
+weight = 15
 hidden = true
 csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc12/">‹ Partie 12</a>
+<a class="tqc-prec" href="../tqc12/">‹ Partie 13</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc14/">Partie 14 ›</a>
+<a class="tqc-suiv" href="../tqc14/">Partie 15 ›</a>
 </nav>
 
 # L'électron, racine carrée
 
-<p class="tqc-source">Partie 13 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
+<p class="tqc-source">Partie 14 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
 
 Posez une tasse pleine sur votre paume ouverte. Faites-la tourner d'un tour complet, sans la renverser et sans changer de prise, en passant la main sous l'aisselle. La tasse a retrouvé son orientation. Votre bras, non&nbsp;: il est tordu, coude en l'air. Continuez dans le **même sens**, un second tour, en passant cette fois au-dessus de la tête. Votre bras se dénoue.
 
@@ -156,7 +156,7 @@ La chiralité, elle, a le même sens pour tous. Mais un électron massif n'en a 
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:420px"><img src="/helchir.png" alt="Hélicité des électrons et des positrons gauches et droits ultrarelativistes"></div>
-<p class="schema-cap">À très grande vitesse. Notez l'inversion pour les positrons&nbsp;: un positron «&nbsp;gauche&nbsp;» a l'hélicité $+1$. Nous verrons pourquoi à la partie&nbsp;14.</p>
+<p class="schema-cap">À très grande vitesse. Notez l'inversion pour les positrons&nbsp;: un positron «&nbsp;gauche&nbsp;» a l'hélicité $+1$. Nous verrons pourquoi à la partie&nbsp;15.</p>
 </div>
 
 ### La nature est gauchère
@@ -253,7 +253,7 @@ La somme vaut $-{\mathrm{i}}\boldsymbol{B}\psi$, donc $\boldsymbol{\pi}\times\bo
 
 </details>
 
-L'expérience donne $g=2{,}002319\dots$. L'écart n'est pas une imperfection de Dirac. Il vient des autres particules qui peuplent le vide, et la [partie&nbsp;16](../tqc16/) le calculera.
+L'expérience donne $g=2{,}002319\dots$. L'écart n'est pas une imperfection de Dirac. Il vient des autres particules qui peuplent le vide, et la [partie&nbsp;17](../tqc16/) le calculera.
 
 ## Comment transformer un spineur&nbsp;?
 
@@ -402,12 +402,12 @@ L'interaction faible, elle, se contente de $\psi\_L$. C'est ce que madame Wu a v
 
 </div>
 
-**Et maintenant&nbsp;?** Un électron peut rencontrer son antiparticule et disparaître. Une théorie à une seule particule n'y survit pas. Dans la [partie&nbsp;14](../tqc14/), $\psi$ devient un champ. Une surprise nous y attend, dont dépend la solidité des tables et des chaises. Puis nous exigerons un peu trop de symétrie, et la lumière apparaîtra.
+**Et maintenant&nbsp;?** Un électron peut rencontrer son antiparticule et disparaître. Une théorie à une seule particule n'y survit pas. Dans la [partie&nbsp;15](../tqc14/), $\psi$ devient un champ. Une surprise nous y attend, dont dépend la solidité des tables et des chaises. Puis nous exigerons un peu trop de symétrie, et la lumière apparaîtra.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc12/">‹ Partie 12</a>
+<a class="tqc-prec" href="../tqc12/">‹ Partie 13</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc14/">Partie 14 ›</a>
+<a class="tqc-suiv" href="../tqc14/">Partie 15 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>

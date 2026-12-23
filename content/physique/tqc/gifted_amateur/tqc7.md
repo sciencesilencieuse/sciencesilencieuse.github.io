@@ -283,7 +283,7 @@ La famille B vaut
 
 <p>$$\frac{-{\mathrm{i}}\lambda}{2}\,(2\pi)^4\delta^{(4)}(q-p)\int\!\frac{{\mathrm{d}}^4k}{(2\pi)^4}\,\frac{{\mathrm{i}}}{k^2-m^2+{\mathrm{i}}\varepsilon}$$</p>
 
-Le facteur $\frac12$ est $12/4!$. Le $\delta$ dit que l'impulsion est conservée. Quant à l'intégrale, elle additionne toutes les impulsions $k$ qui peuvent circuler dans la boucle, et elle est **infinie**. Rangeons ce problème dans un tiroir&nbsp;; nous l'ouvrirons à la partie&nbsp;11.
+Le facteur $\frac12$ est $12/4!$. Le $\delta$ dit que l'impulsion est conservée. Quant à l'intégrale, elle additionne toutes les impulsions $k$ qui peuvent circuler dans la boucle, et elle est **infinie**. Rangeons ce problème dans un tiroir&nbsp;; nous l'ouvrirons à la partie&nbsp;12.
 
 ### Anatomie d'un diagramme
 
@@ -635,7 +635,7 @@ ${\mathrm{i}}{\mathcal{M}}$ est la somme des diagrammes **connexes** et **amput�
 
 </div>
 
-«&nbsp;Amputés&nbsp;»&nbsp;: on coupe les huîtres qui poussent sur les lignes externes. Elles ne disent rien de la collision, seulement de ce qu'est une particule bien habillée. La partie&nbsp;11 s'en occupe.
+«&nbsp;Amputés&nbsp;»&nbsp;: on coupe les huîtres qui poussent sur les lignes externes. Elles ne disent rien de la collision, seulement de ce qu'est une particule bien habillée. La partie&nbsp;12 s'en occupe.
 
 #### La section efficace
 

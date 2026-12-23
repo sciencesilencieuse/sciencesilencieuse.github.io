@@ -9,7 +9,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../tqc9/">‹ Partie 9</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc11/">Partie 11 ›</a>
+<a class="tqc-suiv" href="../superfluides/">Partie 11 ›</a>
 </nav>
 
 # Des nœuds que rien ne défait
@@ -353,12 +353,12 @@ Est-ce un jeu de l'esprit&nbsp;? Un gaz d'électrons coincé à l'interface de d
 
 </div>
 
-**Et maintenant&nbsp;?** Nous avons gardé dans un tiroir un problème embarrassant&nbsp;: dès qu'un diagramme contient une boucle, le résultat est infini. La [partie&nbsp;11](../tqc11/) ouvre ce tiroir, et y trouve l'une des idées les plus profondes de la physique.
+**Et maintenant&nbsp;?** Des angles qui s'accordent, des vortex qui comptent&nbsp;: tout cela n'est pas réservé aux tableaux noirs. Il existe un liquide dont chaque goutte est un seul champ quantique, et qui sort tout seul de son verre. C'est la [partie&nbsp;11](../superfluides/).
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../tqc9/">‹ Partie 9</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc11/">Partie 11 ›</a>
+<a class="tqc-suiv" href="../superfluides/">Partie 11 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>

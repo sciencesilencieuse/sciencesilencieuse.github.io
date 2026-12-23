@@ -1,20 +1,20 @@
 +++
-title = "TQC-12 : phénomènes critiques"
+title = "TQC-13 : phénomènes critiques"
 date = 2026-07-28T14:00:00+01:00
-weight = 13
+weight = 14
 hidden = true
 csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc11/">‹ Partie 11</a>
+<a class="tqc-prec" href="../tqc11/">‹ Partie 12</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc13/">Partie 13 ›</a>
+<a class="tqc-suiv" href="../tqc13/">Partie 14 ›</a>
 </nav>
 
 # Un même nombre pour le fer et le gaz
 
-<p class="tqc-source">Partie 12 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
+<p class="tqc-source">Partie 13 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
 
 Chauffez un barreau de fer. À 770&nbsp;°C, d'un coup, il cesse d'être un aimant. Juste avant, son aimantation s'effondre en suivant une certaine courbe.
 
@@ -22,7 +22,7 @@ Prenez maintenant une bouteille de gaz carbonique à moitié pleine de liquide, 
 
 **C'est la même courbe.** Pas une courbe qui lui ressemble&nbsp;: le même exposant, 0,326, au millième près. D'un côté des électrons dans un cristal, de l'autre des molécules qui se cognent. Qu'ont-ils en commun&nbsp;?
 
-À peu près rien. Et c'est justement la réponse. Vus d'assez loin, ils ont tout oublié d'eux-mêmes, sauf deux choses&nbsp;: le nombre de dimensions de l'espace, et une symétrie. La machine de la [partie&nbsp;11](../tqc11/) va nous le montrer, et nous donner le nombre.
+À peu près rien. Et c'est justement la réponse. Vus d'assez loin, ils ont tout oublié d'eux-mêmes, sauf deux choses&nbsp;: le nombre de dimensions de l'espace, et une symétrie. La machine de la [partie&nbsp;12](../tqc11/) va nous le montrer, et nous donner le nombre.
 
 Le chemin&nbsp;:
 
@@ -276,7 +276,7 @@ Allumons $\lambda$. Les modes rapides influencent maintenant les lents. À une b
 <p class="schema-cap">À gauche, la correction de $m^2$. À droite, celle de $\lambda$.</p>
 </div>
 
-Ce sont les deux contretermes utiles de la partie&nbsp;11, vus autrement. Ce n'est pas un hasard&nbsp;: un couplage «&nbsp;pertinent&nbsp;» et un diagramme «&nbsp;divergent&nbsp;» sont une seule et même chose.
+Ce sont les deux contretermes utiles de la partie&nbsp;12, vus autrement. Ce n'est pas un hasard&nbsp;: un couplage «&nbsp;pertinent&nbsp;» et un diagramme «&nbsp;divergent&nbsp;» sont une seule et même chose.
 
 Reculons par petits pas, $b=1+{\mathrm{d}}\ell$. Avec $\Lambda=1$ et près de quatre dimensions, on obtient
 
@@ -433,12 +433,12 @@ Cela explique, au passage, pourquoi la physique est **possible**. Si les détail
 
 </div>
 
-**Et maintenant&nbsp;?** Nos champs n'étaient jusqu'ici que des nombres, ou des flèches ordinaires. L'électron n'est ni l'un ni l'autre&nbsp;: il lui faut **deux** tours pour revenir à son point de départ. La [partie&nbsp;13](../tqc13/) raconte comment Dirac, en cherchant une racine carrée, est tombé sur le spin et sur l'antimatière.
+**Et maintenant&nbsp;?** Nos champs n'étaient jusqu'ici que des nombres, ou des flèches ordinaires. L'électron n'est ni l'un ni l'autre&nbsp;: il lui faut **deux** tours pour revenir à son point de départ. La [partie&nbsp;14](../tqc13/) raconte comment Dirac, en cherchant une racine carrée, est tombé sur le spin et sur l'antimatière.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc11/">‹ Partie 11</a>
+<a class="tqc-prec" href="../tqc11/">‹ Partie 12</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc13/">Partie 13 ›</a>
+<a class="tqc-suiv" href="../tqc13/">Partie 14 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>

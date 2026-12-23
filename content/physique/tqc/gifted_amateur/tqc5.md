@@ -138,7 +138,7 @@ La masse nulle du photon n'est pas un heureux hasard que l'on aurait mesuré, el
 <details class="encadre calcul">
 <summary class="encadre-titre">Pourquoi ce terme-là, et pas un autre&nbsp;?</summary>
 
-Le signe moins garantit que l'énergie $\frac12(\boldsymbol{E}^2+\boldsymbol{B}^2)$ est positive. Le $\frac14$ compense les doubles comptes de la somme sur $\mu$ et $\nu$. D'autres expressions sont invariantes, comme $(F\_{\mu\nu}F^{\mu\nu})^2$&nbsp;; la partie&nbsp;11 montrera que leurs effets s'effacent aux basses énergies. $F^2$ est le seul qui survive.
+Le signe moins garantit que l'énergie $\frac12(\boldsymbol{E}^2+\boldsymbol{B}^2)$ est positive. Le $\frac14$ compense les doubles comptes de la somme sur $\mu$ et $\nu$. D'autres expressions sont invariantes, comme $(F\_{\mu\nu}F^{\mu\nu})^2$&nbsp;; la partie&nbsp;12 montrera que leurs effets s'effacent aux basses énergies. $F^2$ est le seul qui survive.
 
 </details>
 
@@ -178,7 +178,7 @@ Exiger une symétrie locale **impose** l'existence d'un champ de force, sa propr
 
 </div>
 
-Les forces faible et forte seront construites de la même manière, avec des rotations plus riches qu'une phase (partie&nbsp;17). Et la gravitation n'est pas loin&nbsp;: là aussi, on compare des flèches en des points différents, là aussi, ce qui compte est ce qui a tourné quand on revient au départ.
+Les forces faible et forte seront construites de la même manière, avec des rotations plus riches qu'une phase (partie&nbsp;20). Et la gravitation n'est pas loin&nbsp;: là aussi, on compare des flèches en des points différents, là aussi, ce qui compte est ce qui a tourné quand on revient au départ.
 
 ### Combien de polarisations&nbsp;?
 

@@ -105,3 +105,6 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
     .tqc-notations dt { padding: 0.65em 0 0; border-bottom: 0; }
     .tqc-notations dd { padding-top: 0.2em; }
 }
+.tqc-carte { max-width: 34rem; margin: 0.4em auto 0.6em; font-size: 0.95em; }
+#body .tqc-carte li { margin: 0.15em 0; }
+#body .tqc-carte a { font-weight: 600; }

@@ -1,20 +1,20 @@
 +++
-title = "TQC-14 : électrodynamique quantique"
+title = "TQC-15 : électrodynamique quantique"
 date = 2026-07-30T10:00:00+01:00
-weight = 15
+weight = 16
 hidden = true
 csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc13/">‹ Partie 13</a>
+<a class="tqc-prec" href="../tqc13/">‹ Partie 14</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc15/">Partie 15 ›</a>
+<a class="tqc-suiv" href="../tqc15/">Partie 16 ›</a>
 </nav>
 
 # La lumière n'était pas invitée
 
-<p class="tqc-source">Partie 14 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
+<p class="tqc-source">Partie 15 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
 
 Pourquoi ne passez-vous pas à travers votre chaise&nbsp;? Les atomes sont presque vides. Si les électrons n'étaient que de petites charges, rien n'empêcherait ceux de la chaise et les vôtres de s'empiler tous au même endroit.
 
@@ -100,7 +100,7 @@ Ce que nous venons de voir est un cas particulier d'un théorème, démontré pa
 
 On remplace $\hat{\psi}$ et $\hat{\psi}^\dagger$ dans $\int{\mathrm{d}}^3x\\,\hat{\psi}^\dagger\\,{\mathrm{i}}\partial\_t\hat{\psi}$. L'intégrale sur $\boldsymbol{x}$ impose que les impulsions soient égales (pour ${\hat{a}^\dagger}{\hat{a}}$ et $\hat{b}\hat{b}^\dagger$) ou opposées (pour ${\hat{a}^\dagger}\hat{b}^\dagger$ et $\hat{b}{\hat{a}}$).
 
-Les relations de la partie&nbsp;13 font le reste. $u^{r\dagger}u^s=v^{r\dagger}v^s=2E\delta^{rs}$ simplifie le $1/2E$ de la normalisation. Et $u^\dagger(E,-\boldsymbol{p})\\,v(E,\boldsymbol{p})=0$ élimine les termes croisés.
+Les relations de la partie&nbsp;14 font le reste. $u^{r\dagger}u^s=v^{r\dagger}v^s=2E\delta^{rs}$ simplifie le $1/2E$ de la normalisation. Et $u^\dagger(E,-\boldsymbol{p})\\,v(E,\boldsymbol{p})=0$ élimine les termes croisés.
 
 La constante $-1$ qui reste après la remise en ordre donne une énergie du vide infinie et **négative**, à l'opposé de celle des bosons. Comme d'habitude, on compte les énergies à partir du vide.
 
@@ -145,7 +145,7 @@ C'est une matrice $4\times4$, et elle raconte une histoire. Écrite par blocs, e
 <p class="schema-cap">Chaque bloc est une somme de zigzags. Pour changer de camp, il faut un nombre impair de virages&nbsp;; pour y rester, un nombre pair. Chaque virage coûte un facteur $m$.</p>
 </div>
 
-Nous retrouvons l'électron de la partie&nbsp;13, qui clignote entre gauche et droite au rythme de sa masse.
+Nous retrouvons l'électron de la partie&nbsp;14, qui clignote entre gauche et droite au rythme de sa masse.
 
 ### Les règles pour les fermions
 
@@ -231,7 +231,7 @@ On peut essayer d'inventer d'autres couplages entre $\psi$ et $A\_\mu$.
 
 - $\bar\psi\psi A\_\mu A^\mu$&nbsp;: change quand on change de jauge. Interdit.
 - $\bar\psi\gamma^\mu\gamma^5\psi A\_\mu$&nbsp;: distingue la droite de la gauche. L'électromagnétisme ne le fait pas. (L'interaction faible, si.)
-- $\bar\psi\\,{\mathrm{i}}\[\gamma^\mu,\gamma^\nu\]\psi F\_{\mu\nu}$&nbsp;: celui-là respecte toutes les symétries&nbsp;! Mais son couplage a la dimension de l'inverse d'une masse, et la théorie ne serait pas renormalisable (partie&nbsp;11).
+- $\bar\psi\\,{\mathrm{i}}\[\gamma^\mu,\gamma^\nu\]\psi F\_{\mu\nu}$&nbsp;: celui-là respecte toutes les symétries&nbsp;! Mais son couplage a la dimension de l'inverse d'une masse, et la théorie ne serait pas renormalisable (partie&nbsp;12).
 
 Ce dernier terme modifierait directement l'aimantation de l'électron, avec un coefficient libre. Comme il est exclu, $g$ n'est pas un paramètre à ajuster&nbsp;: c'est une **prédiction**.
 
@@ -324,7 +324,7 @@ Un électron et un positron se heurtent de plein fouet, à grande vitesse. Ils d
 <div class="tqc-fig" style="max-width:200px"><img src="/eemumu.png" alt="Diagramme de Feynman : annihilation en un photon virtuel, puis création de la paire de muons"></div>
 </div>
 
-Dans quelle direction partent-ils&nbsp;? On peut le trouver avec un crayon et le demi-angle de la partie&nbsp;13.
+Dans quelle direction partent-ils&nbsp;? On peut le trouver avec un crayon et le demi-angle de la partie&nbsp;14.
 
 **Les spins qui entrent.** L'électron a, disons, son spin dans le sens de sa marche. Le vertex exige que le positron soit de la même chiralité. Or pour une antiparticule, tout est inversé&nbsp;: son spin est à l'**opposé** de sa marche. Comme il arrive en face, les deux spins pointent dans la même direction. La paire possède un spin total de 1, aligné sur l'axe du faisceau.
 
@@ -430,7 +430,7 @@ Un boson de masse $m$ a trois polarisations, perpendiculaires à $k$. En les som
 
 (On vérifie&nbsp;: contracter avec $k^\mu$ donne 0 des deux côtés, et la trace vaut $-3$ des deux côtés.) C'est le numérateur du propagateur&nbsp;: là encore, se propager, c'est sommer sur les états possibles.
 
-Pour un photon branché sur des courants conservés, on peut donc remplacer $\sum\epsilon\_\mu\epsilon^\*\_\nu$ par $-g\_{\mu\nu}$. Cette recette servira à la partie&nbsp;15.
+Pour un photon branché sur des courants conservés, on peut donc remplacer $\sum\epsilon\_\mu\epsilon^\*\_\nu$ par $-g\_{\mu\nu}$. Cette recette servira à la partie&nbsp;16.
 
 Et puisque les termes en $k\_\mu k\_\nu$ ne comptent jamais, on peut en ajouter autant qu'on veut&nbsp;:
 
@@ -462,12 +462,12 @@ $\xi=1$ est la jauge de Feynman, $\xi=0$ celle de Landau. Si un résultat physiq
 
 </div>
 
-**Et maintenant&nbsp;?** Nous avons une amplitude. Un détecteur, lui, compte des impacts. La [partie&nbsp;15](../tqc15/) relie les deux, avec trois expériences qui ont changé notre vision du monde&nbsp;: celle qui a révélé le noyau de l'atome, sa version relativiste, et celle qui a convaincu tout le monde que la lumière était faite de grains.
+**Et maintenant&nbsp;?** Nous avons une amplitude. Un détecteur, lui, compte des impacts. La [partie&nbsp;16](../tqc15/) relie les deux, avec trois expériences qui ont changé notre vision du monde&nbsp;: celle qui a révélé le noyau de l'atome, sa version relativiste, et celle qui a convaincu tout le monde que la lumière était faite de grains.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc13/">‹ Partie 13</a>
+<a class="tqc-prec" href="../tqc13/">‹ Partie 14</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc15/">Partie 15 ›</a>
+<a class="tqc-suiv" href="../tqc15/">Partie 16 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>

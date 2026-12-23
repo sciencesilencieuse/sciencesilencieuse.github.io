@@ -379,7 +379,7 @@ Pour une particule au repos, $p=(m,\boldsymbol{0})$, c'est simple. Les flèches 
 <p class="dyn-cap">L'impulsion $p/m$ (en bleu) et la polarisation longitudinale $\epsilon_3$ (en rose) dans le plan $(z,t)$. Elles restent perpendiculaires au sens de Minkowski, c'est-à-dire symétriques par rapport au cône de lumière. Quand la vitesse augmente, elles s'allongent sans limite et finissent par se confondre. Les deux autres polarisations ne bougent pas.</p>
 </div>
 
-Quand la particule file à la vitesse de la lumière, ou quand sa masse tend vers zéro, $\epsilon\_3$ devient infinie et se colle à $p$. Le passage à la masse nulle n'est donc pas une limite tranquille. Et de fait, le photon n'a que **deux** polarisations. Où est passée la troisième&nbsp;? La partie suivante montre pourquoi elle n'a pas le droit d'exister, et la partie&nbsp;17 comment les bosons $W$ et $Z$ s'en procurent une.
+Quand la particule file à la vitesse de la lumière, ou quand sa masse tend vers zéro, $\epsilon\_3$ devient infinie et se colle à $p$. Le passage à la masse nulle n'est donc pas une limite tranquille. Et de fait, le photon n'a que **deux** polarisations. Où est passée la troisième&nbsp;? La partie suivante montre pourquoi elle n'a pas le droit d'exister, et la partie&nbsp;20 comment les bosons $W$ et $Z$ s'en procurent une.
 
 ## À retenir
 

@@ -7,8 +7,9 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc17/">‹ Partie 17</a>
+<a class="tqc-prec" href="../tqc16/">‹ Partie 17</a>
 <a class="tqc-som" href="../">Sommaire</a>
+<a class="tqc-suiv" href="../supraconducteurs/">Partie 19 ›</a>
 </nav>
 
 # Un vide que l'on tient dans la main
@@ -19,7 +20,7 @@ Prenez une pièce de cuivre. Elle brille, elle est froide au toucher, elle condu
 
 Pourquoi brille-t-elle&nbsp;? Pourquoi ne se défait-elle pas&nbsp;? Pourquoi un électron, au milieu de cette foule, se comporte-t-il comme s'il était seul&nbsp;?
 
-Ce sont des questions de théorie des champs. Le vide, ici, est une mer pleine d'électrons&nbsp;; les antiparticules sont des places vides&nbsp;; et les paires qui masquent les charges, dans le vide de la partie&nbsp;16, masquent aussi celles du cuivre. **Toutes les idées de ces notes vont resservir, mais cette fois le vide se tient dans la main.**
+Ce sont des questions de théorie des champs. Le vide, ici, est une mer pleine d'électrons&nbsp;; les antiparticules sont des places vides&nbsp;; et les paires qui masquent les charges, dans le vide de la partie&nbsp;17, masquent aussi celles du cuivre. **Toutes les idées de ces notes vont resservir, mais cette fois le vide se tient dans la main.**
 
 Le chemin&nbsp;:
 
@@ -63,7 +64,7 @@ En décomposant les champs en ondes, $\hat{\psi}(\boldsymbol{x})=\mathcal V^{-1/
 
 ### Le vide est plein
 
-Le principe de Pauli interdit à deux électrons d'occuper le même état. Au repos, ils remplissent donc tous les états, un spin en haut et un spin en bas dans chacun, jusqu'à l'impulsion de Fermi $p\_F$. C'est la **mer de Fermi** de la [partie&nbsp;11](../tqc11/).
+Le principe de Pauli interdit à deux électrons d'occuper le même état. Au repos, ils remplissent donc tous les états, un spin en haut et un spin en bas dans chacun, jusqu'à l'impulsion de Fermi $p\_F$. C'est la **mer de Fermi** de la [partie&nbsp;12](../tqc11/).
 
 Dans toutes les parties précédentes, «&nbsp;le vide&nbsp;» $\vert 0\rangle$ était l'état sans particule. **Ici, $\vert 0\rangle$ est la mer pleine.** Bien des diagrammes qui étaient nuls ne le seront plus.
 
@@ -326,7 +327,7 @@ Et pour un électron, les diagrammes que l'on ne peut pas couper en deux, additi
 
 ### Des bulles
 
-Vous reconnaissez la situation. À la partie&nbsp;16, le photon créait en chemin une paire électron–positron, et le vide masquait la charge. Ici, l'interaction crée en chemin une paire électron–trou.
+Vous reconnaissez la situation. À la partie&nbsp;17, le photon créait en chemin une paire électron–positron, et le vide masquait la charge. Ici, l'interaction crée en chemin une paire électron–trou.
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:380px"><img src="/tqc18polarisation.png" alt="L&#x27;interaction crée une paire électron-trou en chemin"></div>
@@ -528,7 +529,7 @@ La force n'a plus une portée infinie, la pente n'est plus verticale, et la mass
 
 <p>$$\frac m{m^*} = 1-0{,}083\,r_s\,(\ln r_s+0{,}203)$$</p>
 
-La quasiparticule de la partie&nbsp;11 est donc un électron entouré de son écran. Ce qui se déplace dans un fil de cuivre, ce ne sont pas des charges nues, mais de petits objets presque neutres, qui n'ont presque plus rien à se dire.
+La quasiparticule de la partie&nbsp;12 est donc un électron entouré de son écran. Ce qui se déplace dans un fil de cuivre, ce ne sont pas des charges nues, mais de petits objets presque neutres, qui n'ont presque plus rien à se dire.
 
 ### La carte complète
 
@@ -568,7 +569,7 @@ Dans un fil si mince que les électrons n'ont qu'une direction, la surface de Fe
 
 <p>$$\left(\frac\partial{\partial t}\pm v_F\frac\partial{\partial x}\right)\psi_\pm = 0$$</p>
 
-C'est l'équation de **Dirac** sans masse de la [partie&nbsp;13](../tqc13/), en une dimension, avec $v\_F$ à la place de la vitesse de la lumière. La même chose se produit, en deux dimensions, dans le graphène. Un trait de crayon sur une feuille contient des particules relativistes sans masse, trois cents fois plus lentes que la lumière.
+C'est l'équation de **Dirac** sans masse de la [partie&nbsp;14](../tqc13/), en une dimension, avec $v\_F$ à la place de la vitesse de la lumière. La même chose se produit, en deux dimensions, dans le graphène. Un trait de crayon sur une feuille contient des particules relativistes sans masse, trois cents fois plus lentes que la lumière.
 
 </details>
 
@@ -593,11 +594,12 @@ C'est l'équation de **Dirac** sans masse de la [partie&nbsp;13](../tqc13/), en 
 
 </div>
 
-**Et maintenant&nbsp;?** Regardez encore la pièce de cuivre. Il a fallu, pour comprendre son reflet, des oscillateurs, un vide habité, des fermions, des diagrammes et une somme infinie. Ce sont les mêmes idées qui donnent le moment magnétique de l'électron à douze décimales, et qui disent pourquoi le proton est lourd. Nous étions partis d'une balle que l'on lance et que l'on rattrape, et d'une question&nbsp;: comment fait-elle pour connaître le meilleur chemin&nbsp;? Elle les essaie tous. Le reste en découle. Le [sommaire](../) vous attend si vous voulez recommencer&nbsp;: à la deuxième lecture, tout se parle.
+**Et maintenant&nbsp;?** Regardez encore la pièce de cuivre. Il a fallu, pour comprendre son reflet, des oscillateurs, un vide habité, des fermions, des diagrammes et une somme infinie. Refroidissons-la, ou plutôt prenons du plomb, car le cuivre s'y refuse. À 7&nbsp;kelvins, la mer d'électrons s'organise d'un seul coup, les aimants se mettent à flotter, et la lumière devient lourde. C'est la [partie&nbsp;19](../supraconducteurs/).
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc17/">‹ Partie 17</a>
+<a class="tqc-prec" href="../tqc16/">‹ Partie 17</a>
 <a class="tqc-som" href="../">Sommaire</a>
+<a class="tqc-suiv" href="../supraconducteurs/">Partie 19 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>

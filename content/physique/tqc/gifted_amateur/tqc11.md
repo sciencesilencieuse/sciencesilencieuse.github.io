@@ -1,20 +1,20 @@
 +++
-title = "TQC-11 : renormalisation"
+title = "TQC-12 : renormalisation"
 date = 2026-07-28T14:00:00+01:00
-weight = 12
+weight = 13
 hidden = true
 csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc10/">‹ Partie 10</a>
+<a class="tqc-prec" href="../superfluides/">‹ Partie 11</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc12/">Partie 12 ›</a>
+<a class="tqc-suiv" href="../tqc12/">Partie 13 ›</a>
 </nav>
 
 # L'art de changer d'échelle
 
-<p class="tqc-source">Partie 11 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
+<p class="tqc-source">Partie 12 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
 
 Enfoncez une balle de ping-pong dans une piscine et lâchez-la. Elle ne contient que de l'air, sa masse est ridicule&nbsp;: 2,7&nbsp;grammes. La poussée d'Archimède devrait la projeter vers le haut à plus de onze fois l'accélération de la pesanteur. Elle n'en fait rien. Elle monte vite, mais raisonnablement, comme si elle était sept fois plus lourde.
 
@@ -508,7 +508,7 @@ Le premier temps est le plus subtil. On ne se contente pas d'effacer les modes r
 <p class="schema-cap">(a) Le champ d'origine. (b) Flouté. (c) Réduit. Il faut comparer (a) et (c), qui ont la même finesse. S'ils se ressemblent, le système est à un point fixe. Si (c) est plus lisse, il va vers l'ordre. S'il est plus haché, vers le désordre.</p>
 </div>
 
-Une remarque sur le nom. Ce n'est pas un groupe, parce qu'on ne peut pas revenir en arrière&nbsp;: d'une photo floue, on ne reconstruit pas la nette. Cette perte n'est pas un défaut. Si l'on oublie les détails, alors des systèmes très différents peuvent finir par se ressembler. Toute la partie&nbsp;12 est là.
+Une remarque sur le nom. Ce n'est pas un groupe, parce qu'on ne peut pas revenir en arrière&nbsp;: d'une photo floue, on ne reconstruit pas la nette. Cette perte n'est pas un défaut. Si l'on oublie les détails, alors des systèmes très différents peuvent finir par se ressembler. Toute la partie&nbsp;13 est là.
 
 <div class="encadre anecdote">
 <div class="encadre-titre">Le professeur qui ne publiait rien</div>
@@ -521,7 +521,7 @@ Kenneth Wilson, à l'université Cornell, travaillait depuis des années sur des
 
 En électrodynamique, $\beta\gt 0$. Une charge polarise le vide autour d'elle, et cet habit la masque. Plus on approche, plus on traverse le nuage, **plus la charge paraît grande**. C'est l'écrantage, celui du métal.
 
-On croyait que c'était une loi générale. En 1973, David Gross, Frank Wilczek et David Politzer calculent la fonction $\beta$ de la force qui lie les quarks. Elle est **négative**. Plus on approche, plus la force faiblit. La raison, que nous verrons à la partie&nbsp;17, est que les gluons portent eux-mêmes la charge à laquelle ils sont sensibles&nbsp;: l'habit, au lieu de masquer, amplifie.
+On croyait que c'était une loi générale. En 1973, David Gross, Frank Wilczek et David Politzer calculent la fonction $\beta$ de la force qui lie les quarks. Elle est **négative**. Plus on approche, plus la force faiblit. La raison, que nous verrons à la partie&nbsp;20, est que les gluons portent eux-mêmes la charge à laquelle ils sont sensibles&nbsp;: l'habit, au lieu de masquer, amplifie.
 
 Les deux visages des quarks s'expliquent d'un coup. Frappés très fort, ils semblent presque libres. Mais si l'on essaie d'en écarter deux, la force ne lâche jamais prise, et l'on n'a jamais vu un quark seul.
 
@@ -600,12 +600,12 @@ En 1971, Michael Kosterlitz est un jeune théoricien des particules, spécialist
 
 </div>
 
-**Et maintenant&nbsp;?** Nous avons une machine à regarder de loin. Il reste à la faire tourner sur un cas réel, jusqu'aux nombres. Dans la [partie&nbsp;12](../tqc12/), un barreau de fer, une bouteille de gaz et un mélange de liquides vont se révéler être le même objet.
+**Et maintenant&nbsp;?** Nous avons une machine à regarder de loin. Il reste à la faire tourner sur un cas réel, jusqu'aux nombres. Dans la [partie&nbsp;13](../tqc12/), un barreau de fer, une bouteille de gaz et un mélange de liquides vont se révéler être le même objet.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc10/">‹ Partie 10</a>
+<a class="tqc-prec" href="../superfluides/">‹ Partie 11</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc12/">Partie 12 ›</a>
+<a class="tqc-suiv" href="../tqc12/">Partie 13 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>

@@ -1,20 +1,20 @@
 +++
-title = "TQC-16 : la renormalisation de QED"
+title = "TQC-17 : la renormalisation de QED"
 date = 2026-08-02T10:00:00+01:00
-weight = 17
+weight = 18
 hidden = true
 csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc15/">‹ Partie 15</a>
+<a class="tqc-prec" href="../tqc15/">‹ Partie 16</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc17/">Partie 17 ›</a>
+<a class="tqc-suiv" href="../tqc18/">Partie 18 ›</a>
 </nav>
 
 # Le vide laisse des traces
 
-<p class="tqc-source">Partie 16 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
+<p class="tqc-source">Partie 17 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
 
 Prenez la distance de New York à Los Angeles. Mesurez-la avec une erreur plus petite que l'épaisseur d'un cheveu. C'était, dans les années 1980, la comparaison de Feynman pour décrire l'accord entre la théorie et l'expérience sur **un** nombre&nbsp;: l'aimantation de l'électron. Depuis, on a gagné encore un facteur mille.
 
@@ -36,7 +36,7 @@ Le chemin&nbsp;:
 
 ### Combien d'infinis&nbsp;?
 
-La méthode est celle de la [partie&nbsp;11](../tqc11/). Les paramètres écrits dans le lagrangien ne sont pas ceux que l'on mesure. On mesure la masse et la charge d'un électron déjà habillé par le vide. On réécrit donc tout en fonction de ces grandeurs mesurées, et les infinis disparaissent, à condition qu'il n'y en ait qu'un petit nombre de sortes.
+La méthode est celle de la [partie&nbsp;12](../tqc11/). Les paramètres écrits dans le lagrangien ne sont pas ceux que l'on mesure. On mesure la masse et la charge d'un électron déjà habillé par le vide. On réécrit donc tout en fonction de ces grandeurs mesurées, et les infinis disparaissent, à condition qu'il n'y en ait qu'un petit nombre de sortes.
 
 Comptons-les. À grande impulsion $k$, chaque boucle apporte $k^4$, chaque électron intérieur $1/k$, chaque photon intérieur $1/k^2$. Un diagramme avec $N\_e$ pattes extérieures d'électron et $N\_\gamma$ de photon se comporte comme $k^D$, avec
 
@@ -99,7 +99,7 @@ Pour en tirer un nombre, on additionne tous les colliers possibles&nbsp;: le pho
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:340px"><img src="/dysonphoton.png" alt="Somme géométrique des insertions dans une ligne de photon"></div>
-<p class="schema-cap">Une série géométrique, comme à la partie&nbsp;11.</p>
+<p class="schema-cap">Une série géométrique, comme à la partie&nbsp;12.</p>
 </div>
 
 L'identité de Ward impose la forme de la perle&nbsp;: $\tilde\Pi^{\mu\nu}=(q^2g^{\mu\nu}-q^\mu q^\nu)\\,\tilde\Pi(q^2)$. Une seule fonction inconnue, donc, et le facteur $q^2$ devant a une conséquence immense.
@@ -156,7 +156,7 @@ Une boucle de fermions apporte un signe moins et une trace&nbsp;:
 
 <p>$${\mathrm{i}}\tilde\Pi^{\mu\nu} = -(-{\mathrm{i}} e)^2\!\int\!\frac{{\mathrm{d}}^4p}{(2\pi)^4}\,\mathrm{Tr}\left[\gamma^\mu\frac{{\mathrm{i}}}{{\not{p}}-m}\gamma^\nu\frac{{\mathrm{i}}}{{\not{p}}+{\not{q}}-m}\right]$$</p>
 
-On réunit les deux dénominateurs avec un paramètre $x$ (l'astuce de Feynman, partie&nbsp;11), on décale $p$, et on trouve un logarithme de la coupure&nbsp;: $\ln\Lambda^2/(m^2-x(1-x)q^2)$. La soustraction en $q=0$ élimine $\Lambda$.
+On réunit les deux dénominateurs avec un paramètre $x$ (l'astuce de Feynman, partie&nbsp;12), on décale $p$, et on trouve un logarithme de la coupure&nbsp;: $\ln\Lambda^2/(m^2-x(1-x)q^2)$. La soustraction en $q=0$ élimine $\Lambda$.
 
 </details>
 
@@ -220,7 +220,7 @@ Avec les trois leptons chargés et les cinq quarks assez légers, on trouve $128
 <div class="encadre">
 <div class="encadre-titre">Et si cela continuait&nbsp;?</div>
 
-La ligne finit par atteindre zéro&nbsp;: $\alpha$ infini. Avec l'électron seul, cela se produit vers $10^{280}$ MeV, une énergie sans signification physique. Landau y voyait la preuve que la théorie était incohérente. Aujourd'hui, on pense plutôt que l'électrodynamique cède la place, bien avant, à une théorie plus vaste. Pour l'interaction forte, la pente a le signe **opposé**&nbsp;: la charge diminue quand on s'approche. Ce sera l'affaire de la [partie&nbsp;17](../tqc17/).
+La ligne finit par atteindre zéro&nbsp;: $\alpha$ infini. Avec l'électron seul, cela se produit vers $10^{280}$ MeV, une énergie sans signification physique. Landau y voyait la preuve que la théorie était incohérente. Aujourd'hui, on pense plutôt que l'électrodynamique cède la place, bien avant, à une théorie plus vaste. Pour l'interaction forte, la pente a le signe **opposé**&nbsp;: la charge diminue quand on s'approche. Ce sera l'affaire de la [partie&nbsp;20](../tqc17/).
 
 </div>
 
@@ -390,12 +390,12 @@ Le muon est un électron deux cents fois plus lourd. Son anomalie est quarante m
 
 </div>
 
-**Et maintenant&nbsp;?** Une seule phase, un seul photon, et déjà tout cela. Que se passe-t-il si, au lieu de choisir une phase en chaque point, chacun peut choisir ce qu'il appelle «&nbsp;électron&nbsp;» et ce qu'il appelle «&nbsp;neutrino&nbsp;»&nbsp;? Les rotations ne commutent plus, les messagers se mettent à parler entre eux, et l'un des plus grands mystères de la physique s'éclaire&nbsp;: d'où vient la masse. C'est la [partie&nbsp;17](../tqc17/).
+**Et maintenant&nbsp;?** Tout cela se passait dans le vide, avec un électron et un photon. Que devient l'électron au milieu de cent milliards de milliards d'autres&nbsp;? La [partie&nbsp;18](../tqc18/) ouvre un morceau de cuivre, et y retrouve tout&nbsp;: le vide qui n'est pas vide, les paires qui masquent, les particules habillées. Mais cette fois, le vide, on peut le tenir dans la main.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc15/">‹ Partie 15</a>
+<a class="tqc-prec" href="../tqc15/">‹ Partie 16</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc17/">Partie 17 ›</a>
+<a class="tqc-suiv" href="../tqc18/">Partie 18 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>

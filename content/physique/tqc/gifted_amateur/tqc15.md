@@ -1,20 +1,20 @@
 +++
-title = "TQC-15 : Rutherford, Mott, Compton"
+title = "TQC-16 : Rutherford, Mott, Compton"
 date = 2026-07-30T10:00:00+01:00
-weight = 16
+weight = 17
 hidden = true
 csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc14/">‹ Partie 14</a>
+<a class="tqc-prec" href="../tqc14/">‹ Partie 15</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc16/">Partie 16 ›</a>
+<a class="tqc-suiv" href="../tqc16/">Partie 17 ›</a>
 </nav>
 
 # Voir avec des projectiles
 
-<p class="tqc-source">Partie 15 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
+<p class="tqc-source">Partie 16 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
 
 Manchester, 1909. Un étudiant de vingt ans, Ernest Marsden, passe ses journées dans le noir à compter des étincelles. Des particules alpha traversent une feuille de métal et frappent un écran. Presque toutes passent tout droit, comme prévu&nbsp;: l'atome, pense-t-on, est une sorte de brioche légère, où la charge positive est étalée partout. Son professeur lui suggère, sans y croire, de vérifier si aucune ne revient en arrière.
 
@@ -102,7 +102,7 @@ Dans les années 1950, Robert Hofstadter refait l'expérience avec des électron
 
 Refaisons le calcul avec de vrais électrons, rapides, dotés d'un spin. Le potentiel électrique agit par $\gamma^0$, et il faut calculer $\bar u(p\')\gamma^0u(p)=u^\dagger(p\')u(p)$&nbsp;: un simple recouvrement entre le spineur qui arrive et celui qui repart.
 
-D'après la [partie&nbsp;13](../tqc13/), un électron dont le spin suit le mouvement a une part gauche $\sqrt{E-|\boldsymbol{p}|}$ et une part droite $\sqrt{E+|\boldsymbol{p}|}$. S'il est dévié d'un angle $\theta$, le recouvrement des spins apporte le demi-angle&nbsp;:
+D'après la [partie&nbsp;14](../tqc13/), un électron dont le spin suit le mouvement a une part gauche $\sqrt{E-|\boldsymbol{p}|}$ et une part droite $\sqrt{E+|\boldsymbol{p}|}$. S'il est dévié d'un angle $\theta$, le recouvrement des spins apporte le demi-angle&nbsp;:
 
 - **le spin suit encore le mouvement**&nbsp;: $\big\[(E-|\boldsymbol{p}|)+(E+|\boldsymbol{p}|)\big\]\cos\frac\theta2=2E\cos\frac\theta2$&nbsp;;
 - **le spin est à contresens**&nbsp;: $2\sqrt{(E-|\boldsymbol{p}|)(E+|\boldsymbol{p}|)}\\,\sin\frac\theta2=2m\sin\frac\theta2$.
@@ -269,7 +269,7 @@ Les trois ne sont pas indépendants&nbsp;: $s+t+u=\sum m\_i^2$. Il ne reste que 
 
 ### Tourner la page
 
-Voici la plus belle surprise de cette partie. À la [partie&nbsp;14](../tqc14/), nous avons calculé la probabilité pour qu'un électron et un positron s'annihilent en une paire de muons&nbsp;: $e^4(1+\cos^2\theta)$. Écrivons-la avec $s$, $t$ et $u$. Sans masses, $t=-\frac s2(1-\cos\theta)$ et $u=-\frac s2(1+\cos\theta)$, donc
+Voici la plus belle surprise de cette partie. À la [partie&nbsp;15](../tqc14/), nous avons calculé la probabilité pour qu'un électron et un positron s'annihilent en une paire de muons&nbsp;: $e^4(1+\cos^2\theta)$. Écrivons-la avec $s$, $t$ et $u$. Sans masses, $t=-\frac s2(1-\cos\theta)$ et $u=-\frac s2(1+\cos\theta)$, donc
 
 <p>$$e^4(1+\cos^2\theta) = 2e^4\;\frac{t^2+u^2}{s^2}$$</p>
 
@@ -340,12 +340,12 @@ L'amplitude se croise, mais pas la section efficace&nbsp;: celle-ci dépend auss
 
 </div>
 
-**Et maintenant&nbsp;?** Tous ces calculs utilisent les diagrammes les plus simples. Le suivant contient une boucle, et il est infini. Mais nous avons appris à la partie&nbsp;11 à ne plus avoir peur. La [partie&nbsp;16](../tqc16/) ose, et obtient en récompense le nombre le plus précis de toute la science.
+**Et maintenant&nbsp;?** Tous ces calculs utilisent les diagrammes les plus simples. Le suivant contient une boucle, et il est infini. Mais nous avons appris à la partie&nbsp;12 à ne plus avoir peur. La [partie&nbsp;17](../tqc16/) ose, et obtient en récompense le nombre le plus précis de toute la science.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc14/">‹ Partie 14</a>
+<a class="tqc-prec" href="../tqc14/">‹ Partie 15</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc16/">Partie 16 ›</a>
+<a class="tqc-suiv" href="../tqc16/">Partie 17 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>

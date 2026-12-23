@@ -317,7 +317,7 @@ Pierre Louis de Maupertuis annonça en 1744 que la nature économise toujours so
 - $L = T-V$ n'est pas l'énergie. L'énergie est $H=T+V$, qui entre en scène dans la partie&nbsp;2.
 - On compare des histoires de **même durée** et de mêmes extrémités. Le principe de Maupertuis, lui, fixe l'énergie et laisse la durée libre&nbsp;: les deux ne sont pas interchangeables.
 - Si une extrémité est libre, le terme de bord ne disparaît plus. Le principe impose alors de lui-même une condition au bord, $\partial L/\partial\dot x=0$&nbsp;: l'extrémité libre d'une corde arrive horizontalement.
-- Le pic de Dirac dans la dérivée fonctionnelle est une notation commode, pas une vraie fonction. Multiplier deux pics au même point n'a pas de sens, et c'est de là que viendront les infinis de la partie&nbsp;11.
+- Le pic de Dirac dans la dérivée fonctionnelle est une notation commode, pas une vraie fonction. Multiplier deux pics au même point n'a pas de sens, et c'est de là que viendront les infinis de la partie&nbsp;12.
 
 </div>
 

@@ -1,20 +1,20 @@
 +++
-title = "TQC-17 : Yang–Mills, Weinberg–Salam"
+title = "TQC-20 : Yang–Mills, Weinberg–Salam"
 date = 2026-08-02T10:00:00+01:00
-weight = 18
+weight = 21
 hidden = true
 csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc16/">‹ Partie 16</a>
+<a class="tqc-prec" href="../supraconducteurs/">‹ Partie 19</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc18/">Partie 18 ›</a>
+<a class="tqc-suiv" href="../bilan/">Bilan ›</a>
 </nav>
 
 # Quand les messagers se parlent
 
-<p class="tqc-source">Partie 17 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
+<p class="tqc-source">Partie 20 des notes de lecture de <i>Quantum Field Theory for the Gifted Amateur</i>, de Thomas Lancaster et Stephen Blundell.</p>
 
 Posez un livre devant vous. Basculez-le d'un quart de tour vers l'avant, puis tournez-le d'un quart de tour sur la table. Retenez sa position. Recommencez dans l'autre ordre. Le livre n'est pas dans la même position.
 
@@ -44,7 +44,7 @@ Le proton et le neutron ont presque la même masse, et la force nucléaire ne fa
 
 <p>$$\Psi = \begin{pmatrix}f\\g\end{pmatrix}\qquad\qquad\Psi\to U\Psi,\qquad U = {\mathrm{e}}^{{\mathrm{i}}\boldsymbol{\tau}\cdot\boldsymbol{\alpha}/2}$$</p>
 
-Ce sont les rotations du spineur de la [partie&nbsp;13](../tqc13/), mais dans un espace **intérieur**&nbsp;: on écrit $\boldsymbol{\tau}$ les matrices de Pauli pour ne pas les confondre avec le spin. On appelle **isospin** la charge conservée correspondante.
+Ce sont les rotations du spineur de la [partie&nbsp;14](../tqc13/), mais dans un espace **intérieur**&nbsp;: on écrit $\boldsymbol{\tau}$ les matrices de Pauli pour ne pas les confondre avec le spin. On appelle **isospin** la charge conservée correspondante.
 
 En 1954, Chen Ning Yang et Robert Mills posent la question du physicien d'Andromède. Si l'orientation de la boussole est une convention, pourquoi faudrait-il que ce soit la même partout&nbsp;? **Chacun, en chaque point, doit pouvoir choisir ce qu'il appelle proton.**
 
@@ -111,7 +111,7 @@ Février 1954, Princeton. Yang commence son séminaire. Pauli est au premier ran
 
 ### L'élastique qui ne casse pas
 
-À la [partie&nbsp;16](../tqc16/), le vide masquait la charge électrique. Ici, il y a deux effets contraires. Les paires de quarks masquent la couleur, comme les électrons. Mais les gluons, colorés eux-mêmes, **répandent** la couleur autour d'eux. Lequel l'emporte&nbsp;?
+À la [partie&nbsp;17](../tqc16/), le vide masquait la charge électrique. Ici, il y a deux effets contraires. Les paires de quarks masquent la couleur, comme les électrons. Mais les gluons, colorés eux-mêmes, **répandent** la couleur autour d'eux. Lequel l'emporte&nbsp;?
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">liberté asymptotique</div>
@@ -178,7 +178,9 @@ Trois faits, apparemment sans rapport&nbsp;:
 - l'électron a une masse&nbsp;;
 - le photon n'en a pas.
 
-Les deux premiers se contredisent. À la partie&nbsp;13, nous avons vu que la masse est ce qui change un électron gauche en électron droit. Si une symétrie fait tourner les électrons gauches avec les neutrinos, et laisse les droits tranquilles, alors gauche et droit ne sont pas de même nature. Un terme qui change l'un en l'autre est interdit. **La symétrie de l'interaction faible interdit à l'électron d'avoir une masse.**
+Les deux premiers se contredisent. À la partie&nbsp;14, nous avons vu que la masse est ce qui change un électron gauche en électron droit. Si une symétrie fait tourner les électrons gauches avec les neutrinos, et laisse les droits tranquilles, alors gauche et droit ne sont pas de même nature. Un terme qui change l'un en l'autre est interdit. **La symétrie de l'interaction faible interdit à l'électron d'avoir une masse.**
+
+Et pourtant, nous connaissons un endroit où une symétrie semble interdire une masse, et où la masse est là quand même&nbsp;: un morceau de plomb froid, à la [partie&nbsp;19](../supraconducteurs/). Le photon y est lourd parce que le métal s'est choisi un angle.
 
 La réponse de Steven Weinberg et d'Abdus Salam tient en une phrase&nbsp;: la symétrie est exacte, mais le vide ne l'est pas.
 
@@ -247,7 +249,7 @@ Le neutrino, qui n'a pas de partenaire droit, reste sans masse.
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:240px"><img src="/couplagefermionhiggs.png" alt="L&#x27;électron alterne entre gauche et droite en rebondissant sur le champ de Higgs du vide"></div>
-<p class="schema-cap">Le zigzag de la partie&nbsp;13, enfin expliqué&nbsp;: à chaque virage, l'électron rencontre le champ de Higgs.</p>
+<p class="schema-cap">Le zigzag de la partie&nbsp;14, enfin expliqué&nbsp;: à chaque virage, l'électron rencontre le champ de Higgs.</p>
 </div>
 
 Il y a là une prédiction. Les vibrations du champ, qui sont la particule de Higgs, se couplent à chaque particule **en proportion de sa masse**. On l'a vérifié depuis, du muon au quark top, sur trois ordres de grandeur. Et le quark top, avec ses 173&nbsp;GeV, a un couplage $G=0{,}99$. C'est la seule masse «&nbsp;naturelle&nbsp;» de la liste. Pourquoi celle de l'électron est trois cent mille fois plus petite, personne ne le sait.
@@ -428,12 +430,12 @@ Le pour cent restant n'est pas inutile pour autant. C'est la masse de l'électro
 
 </div>
 
-**Et maintenant&nbsp;?** Nous sommes montés aussi haut que l'expérience le permet. Redescendons sur Terre, dans un simple morceau de cuivre. La [partie&nbsp;18](../tqc18/) y retrouve tout&nbsp;: le vide qui n'est pas vide, les paires qui masquent, les particules habillées. Mais cette fois, le vide, on peut le tenir dans la main.
+**Et maintenant&nbsp;?** Nous sommes montés aussi haut que l'expérience le permet. Il reste à redescendre, et à regarder tout le chemin d'un seul coup. Vous verrez qu'il n'y avait que six idées. C'est le [bilan](../bilan/).
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc16/">‹ Partie 16</a>
+<a class="tqc-prec" href="../supraconducteurs/">‹ Partie 19</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../tqc18/">Partie 18 ›</a>
+<a class="tqc-suiv" href="../bilan/">Bilan ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>

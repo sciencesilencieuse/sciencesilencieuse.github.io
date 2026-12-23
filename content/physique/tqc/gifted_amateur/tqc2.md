@@ -248,7 +248,7 @@ et la relation $E=\boldsymbol{p}^2/2m$ devient l'équation de Schrödinger. Appl
 
 <p>$${\mathrm{i}}\,\partial_t\phi = \sqrt{-\boldsymbol{\nabla}^2+m^2}\;\phi$$</p>
 
-Que faire de la racine carrée d'une dérivée&nbsp;? On peut essayer de l'extraire pour de bon&nbsp;; Dirac y parviendra, et ce sera la partie&nbsp;13. Pour l'instant, esquivons, en partant du carré, $E^2=\boldsymbol{p}^2+m^2$.
+Que faire de la racine carrée d'une dérivée&nbsp;? On peut essayer de l'extraire pour de bon&nbsp;; Dirac y parviendra, et ce sera la partie&nbsp;14. Pour l'instant, esquivons, en partant du carré, $E^2=\boldsymbol{p}^2+m^2$.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">équation de Klein-Gordon</div>

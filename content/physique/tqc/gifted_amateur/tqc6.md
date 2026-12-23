@@ -190,7 +190,7 @@ C'est une série géométrique, comme $1+x+x^2+\dots=\frac1{1-x}$. On peut donc 
 <p class="schema-cap">La même somme, en images. Une infinité de chocs ne fait finalement que <b>déplacer le pôle</b>.</p>
 </div>
 
-Retenez cette dernière observation. Traverser un milieu où l'on se cogne sans arrêt ne change pas la nature de la particule, mais sa note, c'est-à-dire sa masse. La partie&nbsp;11 en fera la **renormalisation**.
+Retenez cette dernière observation. Traverser un milieu où l'on se cogne sans arrêt ne change pas la nature de la particule, mais sa note, c'est-à-dire sa masse. La partie&nbsp;12 en fera la **renormalisation**.
 
 ## Propagateurs et champs
 
@@ -361,7 +361,7 @@ En 1935, à Osaka, Hideki Yukawa a 27&nbsp;ans et dort mal. La force nucléaire 
 
 </div>
 
-L'interaction faible n'est donc pas faible en elle-même. Elle est **courte**. Quant à la dernière ligne, elle rappelle que notre raisonnement suppose un couplage modéré. Les gluons, qui interagissent entre eux, jouent un autre jeu (partie&nbsp;17).
+L'interaction faible n'est donc pas faible en elle-même. Elle est **courte**. Quant à la dernière ligne, elle rappelle que notre raisonnement suppose un couplage modéré. Les gluons, qui interagissent entre eux, jouent un autre jeu (partie&nbsp;20).
 
 ### Particules réelles, particules virtuelles
 
