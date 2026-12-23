@@ -1,13 +1,13 @@
 +++
 title = "TQC : bilan"
 date = 2026-12-23T10:00:00+01:00
-weight = 22
+weight = 23
 hidden = true
 csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc17/">‹ Partie 20</a>
+<a class="tqc-prec" href="../instantons/">‹ Partie 21</a>
 <a class="tqc-som" href="../">Sommaire</a>
 </nav>
 
@@ -17,7 +17,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 
 Nous étions partis d'une balle que l'on lance et que l'on rattrape, et d'une question&nbsp;: comment fait-elle pour connaître le meilleur chemin&nbsp;?
 
-Vingt et une parties plus tard, nous avons rencontré l'antimatière, pesé la lumière, fait couler un liquide sans frottement et compris pourquoi le cuivre brille. Cela fait beaucoup. Mais prenez un peu de recul, et regardez bien&nbsp;: il n'y a pas eu beaucoup d'idées. Il y en a eu **six**, qui sont revenues sans cesse, sous des costumes différents.
+Vingt-deux parties plus tard, nous avons rencontré l'antimatière, pesé la lumière, fait couler un liquide sans frottement et compris pourquoi le cuivre brille. Cela fait beaucoup. Mais prenez un peu de recul, et regardez bien&nbsp;: il n'y a pas eu beaucoup d'idées. Il y en a eu **six**, qui sont revenues sans cesse, sous des costumes différents.
 
 Cette page ne contient presque rien de nouveau. Elle sert à tout voir en même temps.
 
@@ -35,9 +35,9 @@ Les dessins à boucles donnent des infinis. Ils venaient d'une question mal pos�
 
 L'électron, lui, est une racine carrée ([14](../tqc13/)). Il fait deux tours pour en faire un, il refuse la compagnie de ses semblables, et la lumière s'invite chez lui ([15](../tqc14/)). On le bombarde, on l'éclaire ([16](../tqc15/)), et le vide qui l'entoure change son aimantation d'un millième, que l'on calcule avec douze chiffres ([17](../tqc16/)).
 
-Ouvrons enfin un morceau de métal. Son vide est une mer d'électrons ([18](../tqc18/)). Refroidie, cette mer s'accorde sur un angle, et la lumière y devient lourde ([19](../supraconducteurs/)). L'Univers a fait la même chose dans sa première seconde. Depuis, l'électron a une masse, et nous sommes là pour en parler ([20](../tqc17/)).
+Ouvrons enfin un morceau de métal. Son vide est une mer d'électrons ([18](../tqc18/)). Refroidie, cette mer s'accorde sur un angle, et la lumière y devient lourde ([19](../supraconducteurs/)). L'Univers a fait la même chose dans sa première seconde. Depuis, l'électron a une masse, et nous sommes là pour en parler ([20](../tqc17/)). Ce nouveau vide est-il le dernier&nbsp;? Un chemin passe peut-être sous la montagne ([21](../instantons/)).
 
-## Six idées, vingt et un costumes
+## Six idées, vingt-deux costumes
 
 <div class="dyn-fig">
 <div class="fig-titre">La même idée, encore</div>
@@ -59,7 +59,7 @@ Une symétrie est une impuissance, et une impuissance est une loi. Ne pas pouvoi
 
 ### 4. Le vide n'est pas rien
 
-Le vide est l'état de plus basse énergie, et cet état a une forme. Il peut être plein (un métal), penché (le Higgs), tordu (un vortex), grouillant (la polarisation du vide). **Les lois sont symétriques. C'est le vide qui choisit.** La diversité du monde vient de là.
+Le vide est l'état de plus basse énergie, et cet état a une forme. Il peut être plein (un métal), penché (le Higgs), tordu (un vortex), grouillant (la polarisation du vide), et peut-être provisoire. **Les lois sont symétriques. C'est le vide qui choisit.** La diversité du monde vient de là.
 
 ### 5. Frapper, puis écouter
 
@@ -84,6 +84,7 @@ Les mêmes équations décrivent les particules et la matière ordinaire. Ce n'e
 | la polarisation du vide | l'écran d'un métal |
 | le $W$ et le $Z$ massifs | l'effet Meissner |
 | le boson de Higgs | la vibration du gap |
+| un faux vide qui se change en bulles | l'eau trop chaude qui se met à bouillir |
 | une distance minimale, inconnue | l'écart entre deux atomes, connu |
 | le temps imaginaire, refermé en boucle | la température |
 
@@ -168,6 +169,18 @@ Au point critique, les fluctuations ont toutes les tailles. En reculant pas à p
 </div>
 
 <div class="exercice">
+<div class="exercice-titre">Pourquoi un aimant ne change-t-il pas d'avis&nbsp;?</div>
+
+<details class="solution">
+<summary>Réponse</summary>
+
+Parce qu'il est grand. Un seul atome peut passer sous la montagne qui sépare les deux choix. Pour un aimant, tous les atomes devraient traverser ensemble, et la probabilité est une exponentielle de leur nombre. ([Partie 21](../instantons/))
+
+</details>
+
+</div>
+
+<div class="exercice">
 <div class="exercice-titre">D'où vient votre masse&nbsp;?</div>
 
 <details class="solution">
@@ -221,7 +234,7 @@ Et son chemin&nbsp;? Elle a essayé d'aller sur la Lune, de faire trois fois le 
 Elle est dans votre main.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../tqc17/">‹ Partie 20</a>
+<a class="tqc-prec" href="../instantons/">‹ Partie 21</a>
 <a class="tqc-som" href="../">Sommaire</a>
 </nav>
 

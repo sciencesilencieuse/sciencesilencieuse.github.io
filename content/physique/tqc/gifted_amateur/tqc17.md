@@ -9,7 +9,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../supraconducteurs/">‹ Partie 19</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../bilan/">Bilan ›</a>
+<a class="tqc-suiv" href="../instantons/">Partie 21 ›</a>
 </nav>
 
 # Quand les messagers se parlent
@@ -430,12 +430,12 @@ Le pour cent restant n'est pas inutile pour autant. C'est la masse de l'électro
 
 </div>
 
-**Et maintenant&nbsp;?** Nous sommes montés aussi haut que l'expérience le permet. Il reste à redescendre, et à regarder tout le chemin d'un seul coup. Vous verrez qu'il n'y avait que six idées. C'est le [bilan](../bilan/).
+**Et maintenant&nbsp;?** Notre masse, notre chimie, nos étoiles tiennent à un champ posé au fond d'un creux. Est-ce le creux le plus profond&nbsp;? Et s'il y en avait un autre, derrière une montagne&nbsp;? Un noyau d'uranium sait passer sous une montagne. La [partie&nbsp;21](../instantons/) montre par où il passe, et ce qui arriverait si le vide en faisait autant.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../supraconducteurs/">‹ Partie 19</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../bilan/">Bilan ›</a>
+<a class="tqc-suiv" href="../instantons/">Partie 21 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>
