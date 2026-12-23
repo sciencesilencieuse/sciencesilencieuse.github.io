@@ -153,8 +153,6 @@ csscommun = ["maths.css", "tqc.css"]
 
 </div>
 
-</div>
-
 ## Les forces, en dessins
 
 <p class="tqc-chapeau">Comment les champs se parlent, et comment on calcule ce que l'on mesure.</p>
@@ -192,8 +190,6 @@ csscommun = ["maths.css", "tqc.css"]
   <a href="./tqc7/#théorie-de-la-diffusion" class="math-btn">Diffusion</a>
 </div>
 </div>
-</div>
-
 </div>
 
 </div>
@@ -313,8 +309,6 @@ csscommun = ["maths.css", "tqc.css"]
 
 </div>
 
-</div>
-
 ## L'électron et la lumière
 
 <p class="tqc-chapeau">La théorie la mieux vérifiée de toutes, de l'équation de Dirac au vide qui frémit.</p>
@@ -383,8 +377,6 @@ csscommun = ["maths.css", "tqc.css"]
   <a href="./tqc16/#lélectron-en-avance" class="math-btn">L'électron en avance</a>
 </div>
 </div>
-</div>
-
 </div>
 
 </div>
@@ -537,8 +529,6 @@ csscommun = ["maths.css", "tqc.css"]
   <a href="./bilan/#ce-que-nous-ne-savons-pas" class="math-btn">Ce que nous ignorons</a>
 </div>
 </div>
-</div>
-
 </div>
 
 </div>
