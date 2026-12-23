@@ -1,13 +1,13 @@
 +++
 title = "TQC : bilan"
 date = 2026-12-23T10:00:00+01:00
-weight = 23
+weight = 24
 hidden = true
 csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../instantons/">‹ Partie 21</a>
+<a class="tqc-prec" href="../monopoles/">‹ Partie 22</a>
 <a class="tqc-som" href="../">Sommaire</a>
 </nav>
 
@@ -17,7 +17,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 
 Nous étions partis d'une balle que l'on lance et que l'on rattrape, et d'une question&nbsp;: comment fait-elle pour connaître le meilleur chemin&nbsp;?
 
-Vingt-deux parties plus tard, nous avons rencontré l'antimatière, pesé la lumière, fait couler un liquide sans frottement et compris pourquoi le cuivre brille. Cela fait beaucoup. Mais prenez un peu de recul, et regardez bien&nbsp;: il n'y a pas eu beaucoup d'idées. Il y en a eu **six**, qui sont revenues sans cesse, sous des costumes différents.
+Vingt-trois parties plus tard, nous avons rencontré l'antimatière, pesé la lumière, fait couler un liquide sans frottement et compris pourquoi le cuivre brille. Cela fait beaucoup. Mais prenez un peu de recul, et regardez bien&nbsp;: il n'y a pas eu beaucoup d'idées. Il y en a eu **six**, qui sont revenues sans cesse, sous des costumes différents.
 
 Cette page ne contient presque rien de nouveau. Elle sert à tout voir en même temps.
 
@@ -35,9 +35,9 @@ Les dessins à boucles donnent des infinis. Ils venaient d'une question mal pos�
 
 L'électron, lui, est une racine carrée ([14](../tqc13/)). Il fait deux tours pour en faire un, il refuse la compagnie de ses semblables, et la lumière s'invite chez lui ([15](../tqc14/)). On le bombarde, on l'éclaire ([16](../tqc15/)), et le vide qui l'entoure change son aimantation d'un millième, que l'on calcule avec douze chiffres ([17](../tqc16/)).
 
-Ouvrons enfin un morceau de métal. Son vide est une mer d'électrons ([18](../tqc18/)). Refroidie, cette mer s'accorde sur un angle, et la lumière y devient lourde ([19](../supraconducteurs/)). L'Univers a fait la même chose dans sa première seconde. Depuis, l'électron a une masse, et nous sommes là pour en parler ([20](../tqc17/)). Ce nouveau vide est-il le dernier&nbsp;? Un chemin passe peut-être sous la montagne ([21](../instantons/)).
+Ouvrons enfin un morceau de métal. Son vide est une mer d'électrons ([18](../tqc18/)). Refroidie, cette mer s'accorde sur un angle, et la lumière y devient lourde ([19](../supraconducteurs/)). L'Univers a fait la même chose dans sa première seconde. Depuis, l'électron a une masse, et nous sommes là pour en parler ([20](../tqc17/)). Ce nouveau vide est-il le dernier&nbsp;? Un chemin passe peut-être sous la montagne ([21](../instantons/)). Et s'il s'y trouve un nœud, un seul, la charge électrique est obligée de compter ([22](../monopoles/)).
 
-## Six idées, vingt-deux costumes
+## Six idées, vingt-trois costumes
 
 <div class="dyn-fig">
 <div class="fig-titre">La même idée, encore</div>
@@ -51,7 +51,7 @@ Près d'un creux, n'importe quelle courbe ressemble à une parabole. C'est pourq
 
 ### 2. Des flèches que l'on additionne
 
-Une histoire, une flèche. Un chemin, une flèche. On ajoute les flèches **avant** de regarder leur longueur. De là viennent les interférences, la trajectoire de la balle, les franges d'Aharonov–Bohm, et ce fil si solide&nbsp;: une flèche qui fait un tour doit se raccorder, donc la nature **compte**.
+Une histoire, une flèche. Un chemin, une flèche. On ajoute les flèches **avant** de regarder leur longueur. De là viennent les interférences, la trajectoire de la balle, les franges d'Aharonov–Bohm, et ce fil si solide&nbsp;: une flèche qui fait un tour doit se raccorder, donc la nature **compte**. Le flux d'un supraconducteur, la circulation de l'hélium, et peut-être la charge électrique, sont entiers pour cette raison.
 
 ### 3. Ce que l'on ne peut pas distinguer
 
@@ -85,6 +85,7 @@ Les mêmes équations décrivent les particules et la matière ordinaire. Ce n'e
 | le $W$ et le $Z$ massifs | l'effet Meissner |
 | le boson de Higgs | la vibration du gap |
 | un faux vide qui se change en bulles | l'eau trop chaude qui se met à bouillir |
+| un pôle magnétique, jamais vu | un défaut dans une glace de spin, observé |
 | une distance minimale, inconnue | l'écart entre deux atomes, connu |
 | le temps imaginaire, refermé en boucle | la température |
 
@@ -181,6 +182,18 @@ Parce qu'il est grand. Un seul atome peut passer sous la montagne qui sépare le
 </div>
 
 <div class="exercice">
+<div class="exercice-titre">Pourquoi la charge du proton est-elle exactement l'opposé de celle de l'électron&nbsp;?</div>
+
+<details class="solution">
+<summary>Réponse</summary>
+
+Personne n'en est sûr. Mais il suffirait d'un seul pôle magnétique dans l'Univers. Une charge et un pôle forment une toupie, et une toupie quantique ne tourne que par demi-unités entières. Toutes les charges seraient alors des multiples d'une même charge. ([Partie 22](../monopoles/))
+
+</details>
+
+</div>
+
+<div class="exercice">
 <div class="exercice-titre">D'où vient votre masse&nbsp;?</div>
 
 <details class="solution">
@@ -234,7 +247,7 @@ Et son chemin&nbsp;? Elle a essayé d'aller sur la Lune, de faire trois fois le 
 Elle est dans votre main.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../instantons/">‹ Partie 21</a>
+<a class="tqc-prec" href="../monopoles/">‹ Partie 22</a>
 <a class="tqc-som" href="../">Sommaire</a>
 </nav>
 

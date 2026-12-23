@@ -9,7 +9,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../tqc17/">‹ Partie 20</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../bilan/">Bilan ›</a>
+<a class="tqc-suiv" href="../monopoles/">Partie 22 ›</a>
 </nav>
 
 # Passer sous la montagne
@@ -425,12 +425,12 @@ Dans chacun des cas suivants, dites ce qui passe sous la montagne, et ce que l'o
 
 </div>
 
-**Et maintenant&nbsp;?** Nous sommes montés aussi haut que l'expérience le permet, et même un peu plus haut. Il reste à redescendre, et à regarder tout le chemin d'un seul coup. Vous verrez qu'il n'y avait que six idées. C'est le [bilan](../bilan/).
+**Et maintenant&nbsp;?** Un nœud dans le temps est un événement. Et un nœud dans l'espace&nbsp;? Nous avons vu ceux d'une ligne et ceux d'un plan. Il manque ceux de l'espace entier. Ils ont une propriété que personne n'attendait&nbsp;: ce sont des aimants à un seul pôle. S'il en existe un, un seul, une très vieille question reçoit sa réponse&nbsp;: pourquoi la charge de l'électron est-elle exactement celle du proton&nbsp;? C'est la [partie&nbsp;22](../monopoles/).
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../tqc17/">‹ Partie 20</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../bilan/">Bilan ›</a>
+<a class="tqc-suiv" href="../monopoles/">Partie 22 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>
