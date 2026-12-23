@@ -1,13 +1,13 @@
 +++
 title = "TQC : bilan"
 date = 2026-12-23T10:00:00+01:00
-weight = 25
+weight = 26
 hidden = true
 csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../hall/">‹ Partie 23</a>
+<a class="tqc-prec" href="../majorana/">‹ Partie 24</a>
 <a class="tqc-som" href="../">Sommaire</a>
 </nav>
 
@@ -17,7 +17,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 
 Nous étions partis d'une balle que l'on lance et que l'on rattrape, et d'une question&nbsp;: comment fait-elle pour connaître le meilleur chemin&nbsp;?
 
-Vingt-quatre parties plus tard, nous avons rencontré l'antimatière, pesé la lumière, fait couler un liquide sans frottement et compris pourquoi le cuivre brille. Cela fait beaucoup. Mais prenez un peu de recul, et regardez bien&nbsp;: il n'y a pas eu beaucoup d'idées. Il y en a eu **six**, qui sont revenues sans cesse, sous des costumes différents.
+Vingt-cinq parties plus tard, nous avons rencontré l'antimatière, pesé la lumière, fait couler un liquide sans frottement et compris pourquoi le cuivre brille. Cela fait beaucoup. Mais prenez un peu de recul, et regardez bien&nbsp;: il n'y a pas eu beaucoup d'idées. Il y en a eu **six**, qui sont revenues sans cesse, sous des costumes différents.
 
 Cette page ne contient presque rien de nouveau. Elle sert à tout voir en même temps.
 
@@ -35,9 +35,9 @@ Les dessins à boucles donnent des infinis. Ils venaient d'une question mal pos�
 
 L'électron, lui, est une racine carrée ([14](../tqc13/)). Il fait deux tours pour en faire un, il refuse la compagnie de ses semblables, et la lumière s'invite chez lui ([15](../tqc14/)). On le bombarde, on l'éclaire ([16](../tqc15/)), et le vide qui l'entoure change son aimantation d'un millième, que l'on calcule avec douze chiffres ([17](../tqc16/)).
 
-Ouvrons enfin un morceau de métal. Son vide est une mer d'électrons ([18](../tqc18/)). Refroidie, cette mer s'accorde sur un angle, et la lumière y devient lourde ([19](../supraconducteurs/)). L'Univers a fait la même chose dans sa première seconde. Depuis, l'électron a une masse, et nous sommes là pour en parler ([20](../tqc17/)). Ce nouveau vide est-il le dernier&nbsp;? Un chemin passe peut-être sous la montagne ([21](../instantons/)). Et s'il s'y trouve un nœud, un seul, la charge électrique est obligée de compter ([22](../monopoles/)). Elle compte, mais elle sait aussi surprendre&nbsp;: dans une couche d'électrons bien froide, des tourbillons en portent un tiers ([23](../hall/)).
+Ouvrons enfin un morceau de métal. Son vide est une mer d'électrons ([18](../tqc18/)). Refroidie, cette mer s'accorde sur un angle, et la lumière y devient lourde ([19](../supraconducteurs/)). L'Univers a fait la même chose dans sa première seconde. Depuis, l'électron a une masse, et nous sommes là pour en parler ([20](../tqc17/)). Ce nouveau vide est-il le dernier&nbsp;? Un chemin passe peut-être sous la montagne ([21](../instantons/)). Et s'il s'y trouve un nœud, un seul, la charge électrique est obligée de compter ([22](../monopoles/)). Elle compte, mais elle sait aussi surprendre&nbsp;: dans une couche d'électrons bien froide, des tourbillons en portent un tiers ([23](../hall/)). Et une particule qui n'en porte aucune peut être son propre reflet&nbsp;: le neutrino, peut-être ([24](../majorana/)).
 
-## Six idées, vingt-quatre costumes
+## Six idées, vingt-cinq costumes
 
 <div class="dyn-fig">
 <div class="fig-titre">La même idée, encore</div>
@@ -86,6 +86,7 @@ Les mêmes équations décrivent les particules et la matière ordinaire. Ce n'e
 | le boson de Higgs | la vibration du gap |
 | un faux vide qui se change en bulles | l'eau trop chaude qui se met à bouillir |
 | un pôle magnétique, jamais vu | un défaut dans une glace de spin, observé |
+| un neutrino qui serait son propre reflet, cherché | une moitié d'électron au bout d'un fil, cherchée |
 | une distance minimale, inconnue | l'écart entre deux atomes, connu |
 | le temps imaginaire, refermé en boucle | la température |
 
@@ -206,6 +207,18 @@ Avec une foule. Dans un aimant très fort, les électrons s'installent sur un si
 </div>
 
 <div class="exercice">
+<div class="exercice-titre">Que verrait-on en doublant un neutrino&nbsp;?</div>
+
+<details class="solution">
+<summary>Réponse</summary>
+
+Il est gaucher. Vu par quelqu'un qui le double, il recule en tournant toujours dans le même sens&nbsp;: il est droitier. Or il n'a pas de charge pour rappeler qui il est. C'est donc soit une particule jamais vue, soit l'antineutrino lui-même. Personne ne sait encore. ([Partie 24](../majorana/))
+
+</details>
+
+</div>
+
+<div class="exercice">
 <div class="exercice-titre">D'où vient votre masse&nbsp;?</div>
 
 <details class="solution">
@@ -231,12 +244,13 @@ Ils n'ont jamais été dans la nature. Ils apparaissaient quand on exprimait les
 
 ## Ce que nous ne savons pas
 
-Aucune théorie n'a jamais été vérifiée avec autant de chiffres. Et pourtant, elle est pleine de trous. En voici six, honnêtement.
+Aucune théorie n'a jamais été vérifiée avec autant de chiffres. Et pourtant, elle est pleine de trous. En voici sept, honnêtement.
 
 - **La gravitation.** Quantifiez-la comme le reste, et chaque ordre de calcul demande de nouvelles mesures&nbsp;: on n'en finit jamais. La théorie marche très bien aux énergies accessibles, et ne dit plus rien au voisinage de $10^{19}$&nbsp;GeV, là où l'espace lui-même devrait trembler.
 - **Le poids du vide.** Tous ces ressorts au repos ont une énergie. Si l'on additionne naïvement, elle devrait recourber l'Univers dans une tête d'épingle. L'écart avec ce que l'on observe est un nombre d'environ cent vingt chiffres. C'est sans doute la plus mauvaise estimation de l'histoire, et personne ne sait où est l'erreur.
 - **La cage des quarks.** Les ordinateurs confirment que les quarks sont enfermés. Personne ne l'a démontré avec un crayon. Il y a un million de dollars pour qui y parviendra.
 - **La liste des nombres.** La théorie a besoin d'une vingtaine de constantes, mesurées et non expliquées. Pourquoi l'électron est-il trois cent mille fois plus léger que le quark top&nbsp;? Pourquoi trois familles, et pas une&nbsp;?
+- **Le neutrino.** Il a une masse, minuscule, et nous ne savons ni combien, ni pourquoi. Nous ne savons même pas s'il est distinct de son antiparticule ([24](../majorana/)).
 - **Le reste de l'Univers.** Les galaxies tournent comme si elles contenaient cinq fois plus de matière que la nôtre. Aucun de nos champs ne convient.
 - **Les foules serrées.** Quand des électrons interagissent fortement, aucun petit paramètre ne guide le calcul. Laughlin a su deviner une réponse, une fois ([23](../hall/)). Les supraconducteurs à haute température attendent leur explication depuis 1986.
 
@@ -259,7 +273,7 @@ Et son chemin&nbsp;? Elle a essayé d'aller sur la Lune, de faire trois fois le 
 Elle est dans votre main.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
-<a class="tqc-prec" href="../hall/">‹ Partie 23</a>
+<a class="tqc-prec" href="../majorana/">‹ Partie 24</a>
 <a class="tqc-som" href="../">Sommaire</a>
 </nav>
 

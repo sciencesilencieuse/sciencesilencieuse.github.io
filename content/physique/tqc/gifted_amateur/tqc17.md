@@ -379,7 +379,7 @@ On ne mesure que des différences de carrés&nbsp;: $7{,}5\cdot10^{-5}$ et $2{,}
 
 <p>$$\begin{pmatrix}0&amp;m\\m&amp;M\end{pmatrix}\qquad\text{soit environ }M\text{ et }\frac{m^2}M$$</p>
 
-Plus l'un est lourd, plus l'autre est léger. Avec $m\approx100$&nbsp;GeV, il faudrait $M\approx10^{14}$&nbsp;GeV. La masse du neutrino serait le murmure d'une physique mille milliards de fois plus énergique que nos machines. C'est une hypothèse, que l'on cherche à tester en guettant une radioactivité bêta double sans neutrinos.
+Plus l'un est lourd, plus l'autre est léger. Avec $m\approx100$&nbsp;GeV, il faudrait $M\approx10^{14}$&nbsp;GeV. La masse du neutrino serait le murmure d'une physique mille milliards de fois plus énergique que nos machines. C'est une hypothèse, que l'on cherche à tester en guettant une radioactivité bêta double sans neutrinos ([partie&nbsp;24](../majorana/)).
 
 </details>
 

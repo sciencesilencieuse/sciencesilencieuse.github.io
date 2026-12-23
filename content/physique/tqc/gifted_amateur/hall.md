@@ -9,7 +9,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../monopoles/">‹ Partie 22</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../bilan/">Bilan ›</a>
+<a class="tqc-suiv" href="../majorana/">Partie 24 ›</a>
 </nav>
 
 # Un tiers d'électron
@@ -316,12 +316,12 @@ Et nous&nbsp;? Nos électrons sont tous identiques. Ils font deux tours pour en 
 
 </div>
 
-**Et maintenant&nbsp;?** Nous avons commencé par affirmer qu'une particule est la vibration d'un champ. Nous finissons par un liquide où les particules sont des tourbillons, et où le tout est plus subtil que ses parties. Il est temps de prendre du recul et de regarder tout le chemin d'un seul coup. Vous verrez qu'il n'y avait que six idées. C'est le [bilan](../bilan/).
+**Et maintenant&nbsp;?** Une foule d'électrons sait faire des tiers. Peut-on, avec un seul électron, faire deux **moitiés**&nbsp;? Oui, sur le papier, depuis 1937. L'idée vient d'un jeune Sicilien qui se demandait si une particule pouvait être son propre reflet, et qui a disparu un an plus tard, en mer ou ailleurs. C'est la [partie&nbsp;24](../majorana/).
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../monopoles/">‹ Partie 22</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../bilan/">Bilan ›</a>
+<a class="tqc-suiv" href="../majorana/">Partie 24 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>
