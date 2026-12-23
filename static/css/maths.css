@@ -32,6 +32,12 @@ color:#004D80 !important;
 .bloc-preuve > .bloc-titre { color: #475569; }
 .bloc-ex { border-color: #006C65; background: #F3F8F7; }
 .bloc-ex > .bloc-titre { color: #006C65; }
+/* cadre sans titre : le nom seul, sans parenthèses */
+.bloc-def > .bloc-titre:empty::before { content: "Définition"; }
+.bloc-prop > .bloc-titre:empty::before { content: "Propriété"; }
+.bloc-theo > .bloc-titre:empty::before { content: "Théorème"; }
+.bloc-ex > .bloc-titre:empty::before { content: "Exemple"; }
+.bloc > .bloc-titre:empty::after { content: none; }
 .encadre
 {
     max-width: 40rem;

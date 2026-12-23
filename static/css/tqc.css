@@ -3,6 +3,7 @@
 .bloc-prop > .bloc-titre::before { content: "Propriété ("; }
 .bloc-theo > .bloc-titre::before { content: "Résultat ("; }
 .bloc-def > .bloc-titre::after, .bloc-prop > .bloc-titre::after, .bloc-theo > .bloc-titre::after { content: ")"; }
+.bloc-theo > .bloc-titre:empty::before { content: "Résultat"; }
 .bloc-ex > .bloc-titre::before { content: "Exemple : "; }
 .bloc p, .encadre p { overflow-wrap: break-word; }
 .encadre.anecdote { border-color: #C2770B; background: #FDF8EF; }
@@ -60,9 +61,9 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 
 /* SOMMAIRE : complète cartes.css (cartes, boutons et couleurs communs à tout le site) */
 .tqc-livre { display: flex; flex-wrap: wrap; gap: 1em 1.8em; align-items: center; justify-content: center; margin: 1.4em 0 2em; }
-.tqc-livre > :first-child { flex: 0 0 auto; width: 170px; }
+.tqc-livre > :first-child { flex: 0 0 auto; width: 140px; }
 .tqc-livre > div:last-child { flex: 1 1 16rem; min-width: 0; }
-#body .tqc-livre img { width: 170px; height: auto; margin: 0; border-radius: 10px; box-shadow: 0 6px 18px rgba(16, 24, 40, 0.18); }
+#body .tqc-livre img { width: 140px; height: auto; margin: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 5px 9px rgba(16, 24, 40, 0.32)); }
 #body .tqc-accroche { margin-top: 0; font-size: 1.22em; line-height: 1.45; color: #1F4E79; }
 .tqc-frise { display: flex; margin: 0 0 2em; }
 .tqc-etape { flex: 1 1 0; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 0.35em; line-height: 1.3; }

@@ -10,7 +10,7 @@ csscommun = ["maths.css", "tqc.css"]
 # Théorie quantique des champs
 
 <div class="tqc-livre">
-<img src="/lancaster.jpg" alt="Couverture du livre Quantum Field Theory for the Gifted Amateur" width="140">
+<img src="/lancaster.webp" alt="Couverture du livre Quantum Field Theory for the Gifted Amateur" width="140">
 <div>
 <p class="tqc-accroche">Le monde n'est pas fait de petites billes. Il est fait de champs, et les particules sont leur façon de vibrer.</p>
 <p>Dix-neuf étapes pour comprendre cette phrase, d'une balle que l'on lance à l'origine de la masse. Ces pages étaient originellement des notes de lecture du livre de Thomas Lancaster et Stephen Blundell, <i>Quantum Field Theory for the Gifted Amateur</i>.</p>
