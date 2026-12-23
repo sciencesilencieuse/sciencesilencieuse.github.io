@@ -9,7 +9,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css"]
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../instantons/">‹ Partie 21</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../bilan/">Bilan ›</a>
+<a class="tqc-suiv" href="../hall/">Partie 23 ›</a>
 </nav>
 
 # Un pôle, un seul
@@ -346,12 +346,12 @@ Où en sommes-nous&nbsp;? Un argument de géométrie explique un fait vérifié 
 
 </div>
 
-**Et maintenant&nbsp;?** Nous sommes montés aussi haut que l'expérience le permet, et même un peu plus haut. Il reste à redescendre, et à regarder tout le chemin d'un seul coup. Vous verrez qu'il n'y avait que six idées. C'est le [bilan](../bilan/).
+**Et maintenant&nbsp;?** Un seul pôle, et toutes les charges seraient des multiples entiers de la plus petite. Dans le vide, la plus petite que l'on ait vue circuler librement est celle de l'électron. Descendons maintenant dans un morceau de cristal, tout près du zéro absolu. Il n'y a là que des électrons, bien entiers. Et pourtant, on y mesure des charges d'**un tiers**. C'est la [partie&nbsp;23](../hall/).
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../instantons/">‹ Partie 21</a>
 <a class="tqc-som" href="../">Sommaire</a>
-<a class="tqc-suiv" href="../bilan/">Bilan ›</a>
+<a class="tqc-suiv" href="../hall/">Partie 23 ›</a>
 </nav>
 
 <script src="/js/dynsys.js"></script>
