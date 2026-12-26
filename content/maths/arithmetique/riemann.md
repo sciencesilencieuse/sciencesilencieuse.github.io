@@ -17,6 +17,23 @@ mjx-container[display="true"]
     overflow-x: auto;
     overflow-y: hidden;
 }
+.tableau-large
+{
+    overflow-x: auto;
+}
+.tableau-large table
+{
+    width: auto;
+    margin: 0 auto;
+}
+.tableau-large td, .tableau-large th
+{
+    padding: 0.25em 0.6em;
+}
+.tableau-large td:first-child
+{
+    white-space: nowrap;
+}
 .rz-stage
 {
     position: relative;
@@ -83,7 +100,7 @@ mjx-container[display="true"]
 
 # L'hypothèse de Riemann
 
-Les nombres premiers $2, 3, 5, 7, 11, 13, \dots$ échappent à toute formule simple qui donnerait le suivant. Pourtant, vus de loin, ils sont très réguliers&nbsp;: il y en a environ $x/\ln x$ parmi les entiers inférieurs à $x$. En 1859, Bernhard Riemann a découvert que cette régularité, et surtout les écarts à cette régularité, se lisent dans les **zéros d'une fonction de variable complexe**, la fonction $\zeta$. Il a conjecturé que ces zéros sont tous alignés sur une même droite. Cette **hypothèse de Riemann** figure parmi les 23 problèmes proposés par Hilbert en 1900 et parmi les sept problèmes du millénaire de l'Institut Clay (un million de dollars). Elle n'est pas, à ce jour, démontrée de façon admise par la communauté&nbsp;; [une annonce de démonstration faite le 20 novembre 2026](#actualite) est en cours d'examen.
+Les nombres premiers $2, 3, 5, 7, 11, 13, \dots$ échappent à toute formule simple qui donnerait le suivant. Pourtant, vus de loin, ils sont très réguliers&nbsp;: il y en a environ $x/\ln x$ parmi les entiers inférieurs à $x$. En 1859, Bernhard Riemann a découvert que cette régularité, et surtout les écarts à cette régularité, se lisent dans les **zéros d'une fonction de variable complexe**, la fonction $\zeta$. Il a conjecturé que ces zéros sont tous alignés sur une même droite. Cette **hypothèse de Riemann** figure parmi les 23 problèmes proposés par Hilbert en 1900 et parmi les sept problèmes du millénaire de l'Institut Clay (un million de dollars). Depuis le 20 novembre 2026, plusieurs démonstrations obtenues avec l'aide d'une intelligence artificielle ont été publiées et [acceptées par des vérificateurs informatiques](#actualite)&nbsp;; les mathématiciens travaillent à les comprendre, et aucune n'a encore paru dans une revue à comité de lecture.
 
 Le chemin qui mène à l'énoncé passe par trois idées&nbsp;:
 <ol>
@@ -571,32 +588,80 @@ La taille $\sqrt{x}$ est celle des fluctuations d'une marche aléatoire de $x$ p
 <li><b>Une piste spectrale.</b> La conjecture de Hilbert et Pólya propose que les ordonnées $\gamma$ des zéros soient les valeurs propres d'un opérateur autoadjoint, ce qui imposerait qu'elles soient réelles, donc que les zéros soient sur la droite. Les espacements des zéros ressemblent à ceux des valeurs propres de grandes matrices aléatoires hermitiennes (Montgomery, Odlyzko). Aucun opérateur de ce genre n'est connu.</li>
 </ul>
 
-## Actualité&nbsp;: la démonstration annoncée le 20 novembre 2026 {#actualite}
+## Actualité&nbsp;: des démonstrations vérifiées par ordinateur {#actualite}
 
-*Situation au 13 décembre 2026, d'après la presse, les communiqués et les textes des chercheurs cités. Elle évolue rapidement.*
+*Situation au 26 décembre 2026, d'après la presse, les communiqués et les textes des chercheurs cités. Elle évolue rapidement.*
 
-**Un résultat partiel en août.** Le 10 août 2026, Anthropic a annoncé qu'une version de recherche de son modèle Claude faisait passer de 41,6&nbsp;% à 67,2&nbsp;% la proportion des zéros dont on sait qu'ils sont sur la droite critique, résultat relu par Brian Conrey et Dan Goldston. Les auteurs ne s'attendaient pas à ce que ces techniques conduisent à l'hypothèse de Riemann.
+**Où en est-on&nbsp;?** L'hypothèse de Riemann a reçu au moins deux démonstrations très différentes, l'une annoncée par un mathématicien d'Anthropic, l'autre par OpenAI. Toutes deux ont été obtenues avec une intelligence artificielle et acceptées par des vérificateurs informatiques indépendants. Aucune n'a encore été publiée dans une revue à comité de lecture, et leur compréhension par les mathématiciens est en cours.
 
-**L'annonce.** Le 20 novembre, Levent Alpöge, mathématicien chez Anthropic, a publié une note de quatre pages dans laquelle il dit avoir démontré avec Claude l'hypothèse de Riemann, et sa version généralisée aux fonctions $L$ de Dirichlet. Il n'y a pas d'article&nbsp;: la démonstration est publiée sous forme de code dans **Lean**, un assistant de preuve dont le vérificateur contrôle chaque étape logique. Ce code compte 17&nbsp;374&nbsp;215 lignes réparties en 175&nbsp;187 fichiers. Alpöge écrit qu'une version rédigée dépasserait 250&nbsp;000 pages, qu'il ne maîtrise pas encore toutes les mathématiques de l'argument, et qu'il le rédigera plus tard. D'après sa chronologie, le travail avec Claude s'est déroulé du 6 octobre au 16 novembre.
+<div class="tableau-large">
 
-**Ce qui est vérifié.**
+| Date (2026) | Événement |
+|:--|:--|
+| 10 août | Anthropic annonce que 67,2&nbsp;% des zéros au moins sont sur la droite critique. |
+| 6 octobre | OpenAI annonce qu'aucun zéro n'a une partie réelle supérieure à 7/8. |
+| 20 novembre | Levent Alpöge publie une démonstration de l'hypothèse de Riemann, écrite avec Claude. |
+| 25 novembre | Luke Sernau en publie une version plus de cent fois plus courte. |
+| 12 décembre | OpenAI publie une démonstration de l'hypothèse étendue à tous les corps de nombres. |
+| 14 décembre | Andrew Sutherland rend publique celle qu'Alpöge avait annoncée le 7. |
+| 23 décembre | L'Institut Clay fait le point sur le prix. |
+
+</div>
+
+### Ce qu'un ordinateur vérifie, et ce qu'il ne vérifie pas
+
+Ces démonstrations sont écrites dans **Lean**, un assistant de preuve dont le vérificateur contrôle chaque étape logique. Trois questions se posent alors.
+
 <ol>
-<li><b>Le vérificateur accepte-t-il la démonstration&nbsp;?</b> Oui. Andrew Sutherland (MIT) l'a compilée de façon indépendante, et deux vérificateurs écrits indépendamment du noyau de Lean (<i>nanoda</i> et <i>con-leche</i>) acceptent la démonstration complète. Elle n'utilise que les trois axiomes standard de Lean. D'autres chercheurs ont refait la compilation de leur côté, sans erreur.</li>
-<li><b>L'énoncé formalisé est-il bien l'hypothèse de Riemann&nbsp;?</b> Le 21 novembre, le Lean FRO et la Mathlib Initiative ont certifié dans un communiqué commun que l'énoncé et la démonstration sont corrects&nbsp;: le théorème démontré est l'hypothèse de Riemann telle que la définit la bibliothèque Mathlib.</li>
-<li><b>L'argument est-il compris&nbsp;?</b> Pas encore. Aucun texte rédigé n'a été relu par des pairs, et Terence Tao écrit que le comprendre prendra du temps. Luke Sernau (Anthropic) a publié, à partir du code d'Alpöge, une version condensée plus de cent fois plus courte, qui démontre les mêmes théorèmes, et une édition destinée à la lecture, avec un guide&nbsp;; aucun mathématicien ne l'a encore lue en entier. Le 5 décembre, William Banks (Institut Max-Planck de mathématiques, Bonn) a déposé sur arXiv un exposé de 39 pages qui décrit la démonstration pour les fonctions $L$ de Dirichlet.</li>
+<li><b>Le raisonnement est-il correct&nbsp;?</b> C'est ce que contrôle la machine. On se protège d'une erreur du vérificateur en faisant relire la preuve par d'autres, écrits indépendamment.</li>
+<li><b>L'énoncé démontré est-il le bon&nbsp;?</b> La machine ne sait pas ce que l'on voulait démontrer. Il faut qu'un humain relise l'énoncé et les définitions dont il dépend.</li>
+<li><b>Pourquoi est-ce vrai&nbsp;?</b> La machine ne le dit pas. Il faut que des mathématiciens lisent l'argument, le reformulent et l'enseignent.</li>
 </ol>
 
-**Une objection, discutée.** Une critique publiée par J.&nbsp;Nielsen soutient que la démonstration est invalide&nbsp;: le prédicat géométrique qu'emprunte le code est la constante «&nbsp;vrai&nbsp;», si bien que les témoins géométriques sont vides et que plusieurs égalités tiennent par définition. Le 27 novembre, Eryk Schiller a recompilé l'archive et analysé ses dépendances&nbsp;: un prédicat trivialement vrai, des égalités qui tiennent par définition ou des quantités fixées explicitement n'invalident pas, à eux seuls, un théorème accepté par une chaîne de vérification saine. Il précise que son analyse ne certifie pas la démonstration. L'objection porte sur la construction du code et sur ce qu'il faudra en comprendre, pas sur le verdict des vérificateurs.
+### La démonstration d'Alpöge et Claude
 
-**Les réactions.** Selon la revue *Nature*, James Maynard (Oxford) s'attend à ce que la démonstration se révèle correcte, tandis qu'Andrew Granville (Montréal) juge confus ce qui a été publié. Plusieurs mathématiciens estiment que plusieurs années pourraient être nécessaires avant que l'argument soit compris.
+Le 20 novembre, Levent Alpöge, mathématicien chez Anthropic, a publié une note de quatre pages et 17,4&nbsp;millions de lignes de code Lean, qui démontrent l'hypothèse de Riemann et sa version généralisée aux fonctions $L$ de Dirichlet. D'après sa chronologie, le travail avec Claude s'est déroulé du 6 octobre au 16 novembre.
 
-**Le prix du millénaire.** Le 4 décembre, l'Institut Clay a qualifié l'annonce de «&nbsp;moment d'une immense portée historique&nbsp;» et indiqué qu'il suivrait de près l'examen de la démonstration. Son règlement exige une publication dans une revue à comité de lecture, puis un délai d'au moins deux ans pendant lequel la solution doit être généralement acceptée. Il a été écrit avant l'essor de l'intelligence artificielle et ne parle que de personnes&nbsp;: son président, Martin Bridson, a indiqué que l'Institut n'avait pas encore décidé comment l'appliquer à une démonstration obtenue avec une IA.
+**Le raisonnement et l'énoncé.** Andrew Sutherland (MIT) a compilé le code de façon indépendante, et plusieurs vérificateurs l'ont accepté. La preuve n'utilise que les trois axiomes standard de Lean. Le 21 novembre, le Lean FRO et la Mathlib Initiative ont déclaré que l'énoncé démontré est bien l'hypothèse de Riemann. Le 26 novembre, Sutherland a aussi validé les versions raccourcies par Luke Sernau (Anthropic), dont la plus compacte compte 76&nbsp;000 lignes.
 
-**Une autre démonstration.** Le 20 novembre également, Ravi Vakil, président de l'American Mathematical Society, a publié le brouillon d'une démonstration de l'hypothèse de Riemann généralisée (aux fonctions $L$ de Hecke des corps de nombres) par Alessandro Masullo&nbsp;: 940 pages rédigées sans IA, que Brian Conrad (Stanford) relisait depuis des mois. Des problèmes y ont été signalés dans les heures qui ont suivi, et un projet de vérification en Lean a relevé des lacunes dans la démonstration d'une formule centrale ainsi que des énoncés intermédiaires faux tels qu'ils sont écrits. Brian Conrad a déclaré à *Scientific American* que le manuscrit est en cours de révision profonde, sans se prononcer sur la validité de la méthode.
+**L'idée.** L'hypothèse de Riemann interdit aux nombres premiers de s'accumuler anormalement quelque part. Alpöge et Claude considèrent le plus gros amas de premiers possible, et construisent un nombre divisible par tous les premiers de l'amas. Si ce nombre n'est pas trop grand, l'amas est forcément petit. Tchebychev employait déjà un argument de ce type en 1852&nbsp;; toute la difficulté est de construire ce nombre et de majorer sa taille, ce qui mobilise une grande partie de la théorie des nombres des soixante dernières années.
+
+**La compréhension.** Elle progresse. Pour Andrew Sutherland, on n'est pas dans le scénario redouté d'une preuve «&nbsp;complètement étrangère et incompréhensible&nbsp;». James Maynard (Oxford) s'est dit confiant dans la démonstration et convaincu de pouvoir la comprendre un jour. Paul Nelson (Aarhus) en a tiré une longue suite d'exercices, William Banks un exposé de 39&nbsp;pages, et Baiying Liu (Purdue) une rédaction complète de près de 700&nbsp;pages, faite avec l'aide d'une IA, qui se veut indépendante du code. Un projet de relecture collective, le *Riemann Proof Atlas*, a découpé la version lisible du code en 803 unités, chacune devant être approuvée par deux relecteurs&nbsp;: au 18 décembre, trois l'étaient, dont l'énoncé lui-même.
+
+**Une objection, discutée.** Une critique publiée par J.&nbsp;Nielsen soutient que la démonstration est invalide&nbsp;: un prédicat géométrique du code est la constante «&nbsp;vrai&nbsp;», si bien que certains objets intermédiaires sont vides. Eryk Schiller a recompilé l'archive et répondu qu'un prédicat trivialement vrai n'invalide pas, à lui seul, un théorème accepté par une chaîne de vérification saine. L'objection porte sur ce qu'il faudra comprendre du code, pas sur le verdict des vérificateurs.
+
+### La démonstration d'OpenAI
+
+Le 12 décembre, OpenAI a publié un article de 145&nbsp;pages, accompagné d'une preuve en Lean. Il démontre l'**hypothèse de Riemann étendue**&nbsp;: à chaque corps de nombres (une extension finie de $\mathbb{Q}$, comme les nombres $a + b\sqrt 2$ avec $a$ et $b$ rationnels) est associée une fonction analogue à $\zeta$, et les zéros de toutes ces fonctions dans la bande critique sont sur la droite $\operatorname{Re}(s) = \frac12$. Le corps $\mathbb{Q}$ redonne l'hypothèse de Riemann.
+
+Michael Rubinstein (Waterloo) a contrôlé la preuve le jour même&nbsp;: les 1&nbsp;083 fichiers dont elle dépend sont acceptés, avec les seuls axiomes standard, par plusieurs vérificateurs. Andrew Sutherland est arrivé au même résultat. Rubinstein rappelle que vérifier que les énoncés formels disent bien ce que l'on veut est une question distincte.
+
+L'article s'inspire d'une méthode que Stepanov avait inventée pour compter les points des courbes sur un corps fini, et la transpose aux nombres premiers à l'aide de **tenseurs**, des tableaux de nombres à plusieurs indices. Ces outils viennent de travaux d'OpenAI sur la complexité des algorithmes, et non de la théorie des nombres. Le mathématicien David Loeffler n'y reconnaît aucune des méthodes actuelles de sa discipline, et Abhishek Saha compare l'article à un «&nbsp;rêve psychédélique&nbsp;». Baiying Liu en a proposé des variantes les 14 et 16 décembre.
+
+### La seconde démonstration d'Alpöge
+
+Le 7 décembre, Alpöge avait annoncé qu'un collègue resté anonyme et lui avaient obtenu avec Claude 41 énoncés, dont l'hypothèse étendue, sans en donner les démonstrations. Le 12, il a transmis le code à Andrew Sutherland, qui l'a rendu public le 14&nbsp;: Lean accepte les preuves des 41 énoncés, en 14,6&nbsp;millions de lignes.
+
+Tous les noms y avaient été remplacés par des codes illisibles. Une lettre ouverte du mathématicien Álvaro Lozano-Robledo, signée par plusieurs centaines de personnes, dénonce ce brouillage, l'absence d'explications et la course entre les deux entreprises, et appelle à ne pas travailler sur ce code. Alpöge répond que ce remplacement automatique était le moyen le plus rapide de le publier. Sutherland en a diffusé une édition aux noms lisibles.
+
+### Le prix du millénaire
+
+Le règlement de l'Institut Clay exige une publication dans une revue à comité de lecture, puis un délai d'au moins deux ans pendant lequel la solution doit être généralement acceptée. Le 23 décembre, l'Institut a qualifié l'annonce du 20 novembre de «&nbsp;moment d'une immense portée historique&nbsp;». Il ajoute que le chemin jusqu'à «&nbsp;une compréhension humaine rigoureuse&nbsp;» sera ardu, et que le règlement, écrit à une époque où les preuves formelles étaient bien moins développées, garde des principes valables&nbsp;: l'exactitude, l'acceptation qui naît de la compréhension, et une évaluation sans hâte. Il ne dit pas à qui reviendrait le mérite d'une démonstration obtenue avec une intelligence artificielle.
+
+### Une tentative sans intelligence artificielle
+
+Le 20 novembre également, Ravi Vakil, président de l'American Mathematical Society, a publié le brouillon d'une démonstration de l'hypothèse généralisée aux fonctions $L$ de Hecke, par Alessandro Masullo&nbsp;: 940&nbsp;pages rédigées sans IA. Des problèmes y ont été signalés dans les heures qui ont suivi, et un projet de vérification en Lean a trouvé des lacunes dans une formule centrale ainsi que des énoncés intermédiaires faux tels qu'ils sont écrits. Le texte ne constitue donc pas une démonstration en l'état. Brian Conrad (Stanford), qui le relisait depuis des mois, a indiqué qu'il est en cours de révision profonde.
 
 > Le Lean FRO et la Mathlib Initiative, «&nbsp;Lean verification of the Riemann Hypothesis&nbsp;» (21 novembre 2026). [🌐](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)<br>
-Schiller, E. «&nbsp;Does a Trivially True Predicate Invalidate a Kernel-Checked Proof?&nbsp;», arXiv:2611.37492 (27 novembre 2026). [🌐](https://arxiv.org/abs/2611.37492)<br>
+Howlett, J. «&nbsp;No, the Riemann hypothesis proof is not 'alien math'&nbsp;», *Scientific American* (8 décembre 2026). [🌐](https://www.scientificamerican.com/article/no-the-riemann-hypothesis-proof-is-not-alien-math/)<br>
 Banks, W. D. «&nbsp;The Alpöge-Claude proof of the Riemann hypothesis&nbsp;», arXiv:2612.09198 (5 décembre 2026). [🌐](https://arxiv.org/abs/2612.09198)<br>
-«&nbsp;Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis&nbsp;», *Nature* (2026). [🌐](https://www.nature.com/articles/d41586-026-03812-7)
+Liu, B. «&nbsp;On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet L-Functions&nbsp;», arXiv:2611.38136 (1<sup>er</sup> décembre 2026). [🌐](https://arxiv.org/abs/2611.38136)<br>
+Hassanat, A. B. «&nbsp;The Riemann Proof Atlas&nbsp;», arXiv:2612.08225 (18 décembre 2026). [🌐](https://arxiv.org/abs/2612.08225)<br>
+Schiller, E. «&nbsp;Does a Trivially True Predicate Invalidate a Kernel-Checked Proof?&nbsp;», arXiv:2611.37492 (27 novembre 2026). [🌐](https://arxiv.org/abs/2611.37492)<br>
+OpenAI, «&nbsp;The extended Riemann hypothesis for Dedekind zeta functions&nbsp;» (11 décembre 2026). [🌐](https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026)<br>
+Rubinstein, M. «&nbsp;OpenAI's proof of the Extended Riemann Hypothesis&nbsp;», guide de lecture et vérification (14 décembre 2026). [🌐](https://www.math.uwaterloo.ca/~mrubinst/openai_erh/)<br>
+Sutherland, A. «&nbsp;Verification of the Alpöge–Anonymous–Claude Lean proofs&nbsp;» (16 décembre 2026). [🌐](https://math.mit.edu/~drew/alpoge-anon-claude/)<br>
+Howlett, J. «&nbsp;Math war erupts as OpenAI undercuts Anthropic proof claims&nbsp;», *Scientific American* (12 décembre 2026). [🌐](https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/)<br>
+Clay Mathematics Institute, «&nbsp;Millennium Prize Problems Update&nbsp;» (23 décembre 2026). [🌐](https://www.claymath.org/news/millennium-prize-problems-update-2/)
 
 <script src="/js/riemann.js"></script>
