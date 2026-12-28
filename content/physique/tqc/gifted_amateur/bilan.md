@@ -42,7 +42,7 @@ Ouvrons enfin un morceau de métal. Son vide est une mer d'électrons ([18](../t
 <div class="dyn-fig">
 <div class="fig-titre">La même idée, encore</div>
 <div class="tq-carte"></div>
-<p class="dyn-cap">Chaque rond est une partie. Choisissez une idée, et suivez ses réapparitions. Les liens mènent aux parties.</p>
+<p class="dyn-cap">Chaque rond est une partie. Choisissez une idée, et suivez ses réapparitions.<br>Les liens mènent aux parties.</p>
 </div>
 
 ### 1. Tout est ressort
