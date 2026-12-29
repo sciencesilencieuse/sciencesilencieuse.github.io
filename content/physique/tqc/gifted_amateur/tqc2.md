@@ -182,7 +182,7 @@ Comment coupler une particule de charge $q$ à un champ électromagnétique&nbsp
 
 <p>$$S = -m\int{\mathrm{d}}\tau-q\int A_\mu\,{\mathrm{d}} x^\mu$$</p>
 
-Le champ règle l'horloge de la particule&nbsp;: en traversant une région où $A\_\mu$ n'est pas nul, sa flèche prend de l'avance ou du retard. (Cette phrase est le germe de la théorie de jauge, partie&nbsp;5.) Le lagrangien correspondant est $L = -m/\gamma+q\boldsymbol{A}\cdot\boldsymbol{v}-qV$, d'où une impulsion inattendue&nbsp;:
+Le champ règle l'horloge de la particule&nbsp;: en traversant une région où $A\_\mu$ n'est pas nul, sa flèche prend de l'avance ou du retard. (Cette phrase est le germe de la théorie de jauge, [partie&nbsp;5](../tqc5/).) Le lagrangien correspondant est $L = -m/\gamma+q\boldsymbol{A}\cdot\boldsymbol{v}-qV$, d'où une impulsion inattendue&nbsp;:
 
 <p>$$\boldsymbol{p} = \gamma m\boldsymbol{v}+q\boldsymbol{A}$$</p>
 
