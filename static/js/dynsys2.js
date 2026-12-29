@@ -163,7 +163,7 @@
     var btns = el('p', 'dyn-btns'); ctl.appendChild(btns);
     var bb = D.bouton(btns, '▶ Faire croître r', function () { if (r >= RMAX - 0.01) r = RMIN; self.balayage = !self.balayage; bb.textContent = self.balayage ? '❚❚ Pause' : '▶ Faire croître r'; self.anime = self.balayage; D.lancer(); });
     D.bouton(btns, 'Fenêtre de période 3 (r = 3,83)', function () { r = 3.83; self.balayage = false; bb.textContent = '▶ Faire croître r'; sr.set(r); dessiner(); texte(); });
-    var info = el('p', 'fig-val dyn-info'); host.appendChild(info);
+    var info = el('p', 'fig-val dyn-info'); host.appendChild(info); D.reserver(info, 'r = <b>0,000</b> &nbsp;→&nbsp; <b>comportement apériodique</b> (chaos ou cycle de très longue période)');
     D.observer(host, function () { var a = A.mesurer(), b = B.mesurer(); if (a || b) { calculerDiagramme(); dessiner(); } });
     calculerDiagramme(); dessiner(); texte(); D.enregistrer(self);
   }

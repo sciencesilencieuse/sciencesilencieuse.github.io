@@ -9,7 +9,7 @@
 
   function Rutherford(host) {
     // unités : énergie cinétique = 1, distance minimale d'approche frontale = d
-    var d = 0.12, R = 1, S = T.cadre(host, 0.6, [-1.8, 1.8, -1.08, 1.08], 'Trajectoires de particules alpha près d\'un atome.', 600), P = T.cadre(host, 0.3, [0, 180, -0.4, 5], 'Histogramme des angles.', 600), info = T.infos(host), ctl = T.commandes(host);
+    var d = 0.12, R = 1, S = T.cadre(host, 0.6, [-1.8, 1.8, -1.08, 1.08], 'Trajectoires de particules alpha près d\'un atome.', 600), P = T.cadre(host, 0.3, [0, 180, -0.4, 5], 'Histogramme des angles.', 600), info = T.infos(host, 'Lancées : <b>00000</b>. Revenues en arrière : <b>0000</b>.'), ctl = T.commandes(host);
     var tr = [], H = new Float64Array(18), tot = 0, rev = 0, prochain = 0;
     T.etq(P, 'angle de déviation', 178, 4.7, 'e', C.doux); T.etq(P, 'nombre (échelle log)', 3, 4.7, 's', C.doux);
     function acc(x, y) { var r2 = x * x + y * y, r = Math.sqrt(r2), k = d / 2; return r > R ? [k * x / (r2 * r), k * y / (r2 * r)] : [k * x / (R * R * R), k * y / (R * R * R)]; }
@@ -25,14 +25,14 @@
       T.effacer(P); T.trait(P, 0, 0, 180, 0, C.gris, 1.2); var c = P.ctx; for (var k = 0; k < 18; k++) { if (!H[k]) continue; var v = 0.25 + Math.log(H[k]) / Math.LN10; c.fillStyle = k >= 9 ? C.rose : k > 0 ? C.ocre : C.bleu; c.fillRect(P.px(10 * k) + 1, P.py(v), P.px(10) - P.px(0) - 2, P.py(0) - P.py(v)); }
       info.innerHTML = 'Lancées : <b>' + tot + '</b>. Revenues en arrière : <b>' + rev + '</b>.';
     }
-    D.slider(ctl, 'taille de la charge positive', -2.2, 0, 0.02, 0, function (v) { return v > -0.01 ? 'tout l\'atome' : nf(100 * Math.pow(10, v), v < -1 ? 1 : 0) + ' % de l\'atome'; }, function (v) { R = Math.pow(10, v); reset(); dessiner(); });
+    D.slider(ctl, 'charge positive', -2.2, 0, 0.02, 0, function (v) { return v > -0.01 ? 'tout l\'atome' : nf(100 * Math.pow(10, v), v < -1 ? 1 : 0) + ' % de l\'atome'; }, function (v) { R = Math.pow(10, v); reset(); dessiner(); });
     var b = T.boutons(ctl); D.bouton(b, 'Lancer 2000 particules', function () { for (var i = 0; i < 2000; i++) lancer((Math.random() * 2 - 1), false); dessiner(); });
     T.animer(host, function (dt) { prochain -= dt; if (prochain < 0) { prochain = 0.16; var bi = Math.random() < 0.35, y = (Math.random() * 2 - 1) * (bi ? 0.12 : 1); tr.push(lancer(y, true, bi)); if (tr.length > 26) tr.shift(); } tr.forEach(function (q) { q.i += q.p.length * dt / 1.6; }); dessiner(); }, b);
     for (var i = 0; i < 14; i++) { var q = lancer(-0.95 + i * 0.146, true, true); q.i = 1e6; tr.push(q); } dessiner(); T.suivre([S, P], dessiner);
   }
 
   function Forme(host) {
-    var v = 0.2, qR = 0, S = T.cadre(host, 0.5, [0, 180, -5.6, 4.6], 'Section efficace en fonction de l\'angle.', 600), info = T.infos(host), ctl = T.commandes(host);
+    var v = 0.2, qR = 0, S = T.cadre(host, 0.5, [0, 180, -5.6, 4.6], 'Section efficace en fonction de l\'angle.', 600), info = T.infos(host, 'Demi-tour : <b>00,00 %</b> de ce que prévoit Rutherford.'), ctl = T.commandes(host);
     [30, 60, 90, 120, 150].forEach(function (a) { T.etq(S, a + '°', a, -5.2, 'c', C.doux); }); T.etq(S, 'probabilité (échelle log)', 176, 4.1, 'e', C.doux); T.etq(S, 'Rutherford, charge ponctuelle', 176, 3.3, 'e', C.gris);
     function F(x) { return x < 0.02 ? 1 : 3 * (Math.sin(x) - x * Math.cos(x)) / (x * x * x); }
     function l(x) { return Math.log(Math.max(x, 1e-12)) / Math.LN10; }
@@ -46,7 +46,7 @@
   }
 
   function Compton(host) {
-    var e = 1, S = T.cadre(host, 0.56, [-3.4, 3.4, -1.9, 1.9], 'Un photon rebondit sur un électron.', 600), info = T.infos(host), ctl = T.commandes(host), t = 0, th = 1, fini = [];
+    var e = 1, S = T.cadre(host, 0.56, [-3.4, 3.4, -1.9, 1.9], 'Un photon rebondit sur un électron.', 600), info = T.infos(host, 'Angle : <b>000°</b>. Le photon garde <b>000 %</b> de son énergie.'), ctl = T.commandes(host), t = 0, th = 1, fini = [];
     function rap(c) { return 1 / (1 + e * (1 - c)); } function kn(c) { var P = rap(c); return P * P * (P + 1 / P - 1 + c * c) / 2; }
     function tirer() { var c, k = 0; do { c = 2 * Math.random() - 1; } while (Math.random() > kn(c) && k++ < 500); th = Math.acos(c) * (Math.random() < 0.5 ? 1 : -1); }
     function coul(r) { return 'hsl(' + nf(260 - 260 * Math.pow(1 - r, 0.7), 0).replace(',', '.') + ',70%,42%)'; }
@@ -65,7 +65,7 @@
 
   function Mandelstam(host) {
     var d = document.createElement('div'); d.style.cssText = 'display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.6em;align-items:center'; host.appendChild(d); var h1 = d.appendChild(D.el('div')), h2 = d.appendChild(D.el('div'));
-    var S = T.cadre(h1, 0.94, [-1, 1, -0.94, 0.94], 'Plan de Mandelstam.', 380), P = T.cadre(h2, 1.1, [-1.2, 1.2, -1.32, 1.32], 'Le phénomène correspondant.', 260), info = T.infos(host), pt = [0.45, -0.42];
+    var S = T.cadre(h1, 0.94, [-1, 1, -0.94, 0.94], 'Plan de Mandelstam.', 380), P = T.cadre(h2, 1.1, [-1.2, 1.2, -1.32, 1.32], 'Le phénomène correspondant.', 260), info = T.infos(host, 's = <b>−0,00</b>, t = <b>−0,00</b>, u = <b>−0,00</b>. La formule vaut 000,0, mais aucun angle ne correspond.'), pt = [0.45, -0.42];
     // s, t, u : distances signées à trois droites concourantes
     var ns = [Math.cos(-Math.PI / 6), Math.sin(-Math.PI / 6)], nt = [0, 1], nu = [-Math.cos(Math.PI / 6), -0.5]; function dot(a, b) { return a[0] * b[0] + a[1] * b[1]; }
     var im = document.createElement('canvas'); im.width = im.height = 120; (function () { var g = im.getContext('2d'), I = g.createImageData(120, 120), i, j; for (j = 0; j < 120; j++) for (i = 0; i < 120; i++) { var p = [(i + 0.5) / 60 - 1, (1 - (j + 0.5) / 60) * 0.94], s = dot(p, ns), t = dot(p, nt), u = dot(p, nu), f = 2 * (t * t + u * u) / Math.max(1e-5, s * s), v = Math.min(1, Math.max(0, Math.log(f) / Math.LN10 / 2.4)), phy = (s > 0 && t < 0 && u < 0) || (t > 0 && s < 0 && u < 0) || (u > 0 && s < 0 && t < 0), k = 4 * (j * 120 + i), a = phy ? 1 : 0.28, w = 255; I.data[k] = w + a * (238 - 90 * v - w) ; I.data[k + 1] = w + a * (242 - 205 * v - w); I.data[k + 2] = w + a * (250 - 160 * v - w); I.data[k + 3] = 255; } g.putImageData(I, 0, 0); })();

@@ -195,7 +195,7 @@ Les racines $n$-ièmes de l'unité qui ne sont des racines $m$-ièmes pour aucun
 <div class="fig-titre">Les racines <i>n</i>-ièmes de l'unité</div>
 <p class="fig-ctl"><label for="ru-n">$n$ = <span id="ru-nv" class="badge"></span></label><input type="range" id="ru-n" min="1" max="24" step="1" value="12"></p>
 <svg id="ru-svg" viewBox="0 0 340 300" role="img" aria-label="Les racines n-ièmes de l'unité sur le cercle unité, et la ligne polygonale formée par les puissances de la racine choisie" style="max-width:380px;touch-action:manipulation;"></svg>
-<p class="fig-val" id="ru-val"></p>
+<div class="reserve"><p class="fig-val" id="ru-val"></p><p class="fig-val" aria-hidden="true"><b>ω<sup>0</sup></b> = e<sup>2iπ·0/00</sup> = −0,000 + 0,000 i &nbsp;·&nbsp; ordre 00 (racine primitive)<br>00 racines primitives (φ(00) = 00)</p></div>
 <p class="fig-val note">Cliquer sur une racine pour voir ses puissances successives (le polygone ou l'étoile qu'elles dessinent). Les racines primitives sont en rose.</p>
 </div>
 <script>
@@ -263,7 +263,7 @@ Dans la figure suivante, on choisit le degré $n$&nbsp;: sont tracées les racin
 <p class="fig-ctl"><label for="rp-n">Degré $n$ = <span id="rp-nv" class="badge"></span></label><input type="range" id="rp-n" min="1" max="16" step="1" value="10"></p>
 <canvas id="rp-cv" width="600" height="600" role="img" aria-label="Les racines de tous les polynômes de degré n dont les coefficients valent 1 ou −1, dans le plan complexe, que l'on peut déplacer et agrandir" style="touch-action:none;cursor:grab;width:min(100%,560px);max-width:none;"></canvas>
 <p class="fig-ctl"><button type="button" id="rp-go">Animer ▶</button><button type="button" id="rp-zp">Zoom +</button><button type="button" id="rp-zm">Zoom −</button><button type="button" id="rp-r">Vue initiale</button><button type="button" id="rp-z1">Près de 1</button><button type="button" id="rp-zi">Près de i</button></p>
-<p class="fig-val" id="rp-val"></p>
+<div class="reserve"><p class="fig-val" id="rp-val"></p><p class="fig-val" aria-hidden="true">Degré <b>16</b>&nbsp;: 65 536 polynômes, 1 048 576 racines &nbsp;·&nbsp; calcul en cours (00&nbsp;%)</p></div>
 <p class="fig-val note">Le calcul se fait dans la page, en arrière-plan. Glisser pour déplacer, molette ou boutons pour zoomer. Cercle en pointillés&nbsp;: le cercle unité.</p>
 </div>
 <script>
@@ -682,7 +682,7 @@ Le nombre $\frac{z^2}{|z|^2} = \mathrm{e}^{2\mathrm{i}\arg z}$ est le point du c
 <p class="fig-ctl"><label for="py-m">$m$ = <span id="py-mv" class="badge"></span></label><input type="range" id="py-m" min="2" max="12" step="1" value="4"></p>
 <p class="fig-ctl"><label for="py-n">$n$ = <span id="py-nv" class="badge"></span></label><input type="range" id="py-n" min="1" max="11" step="1" value="1"></p>
 <svg id="py-svg" viewBox="0 0 340 230" role="img" aria-label="Le carré du nombre complexe m + in et le triangle rectangle dont les côtés sont la partie réelle, la partie imaginaire et le module" style="max-width:400px;"></svg>
-<p class="fig-val" id="py-val"></p>
+<div class="reserve"><p class="fig-val" id="py-val"></p><p class="fig-val" aria-hidden="true">z = 00 + 0 i &nbsp;→&nbsp; z² = 000 + 00 i, |z²| = 000<br>000² + 00² = 00000 + 000 = 00000 = 000²<br>triplet non primitif&nbsp;: multiple de (00, 00, 00), angle 2θ où θ = arg z</p></div>
 </div>
 <script>
 (function () {

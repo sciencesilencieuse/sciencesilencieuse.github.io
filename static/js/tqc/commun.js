@@ -64,7 +64,7 @@
   function commandes(host) { var c = el('div', 'dyn-ctl'); host.appendChild(c); return c; }
   function grille(ctl) { var g = el('div', 'ctl-grid2'); ctl.appendChild(g); return g; }
   function boutons(ctl) { var p = el('p', 'dyn-btns'); ctl.appendChild(p); return p; }
-  function infos(host) { var p = el('p', 'fig-val dyn-info'); host.appendChild(p); return p; }
+  function infos(host, textes) { var p = el('p', 'fig-val dyn-info'); host.appendChild(p); return D.reserver(p, textes); }   // textes : voir Dyn.reserver
   function sous(host, html) { var p = el('p', 'tqc-sous', html); host.appendChild(p); return p; }
   function duo(host) { var d = el('div', 'tqc-duo'), a = el('div'), b = el('div'); d.appendChild(a); d.appendChild(b); host.appendChild(d); return [a, b]; }
   /* groupe de boutons exclusifs ; choix = [[valeur, texte], ...] */

@@ -129,9 +129,25 @@
     inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = val;
     var b = lab.querySelector('.badge');
     function maj() { b.textContent = fmt(+inp.value); }
+    // la pastille garde la largeur de sa plus longue valeur : l'étiquette ne passe pas à la ligne en cours de route
+    var long = ''; for (var k = 0; k <= 60; k++) { var x = '' + fmt(+min + (max - min) * k / 60); if (x.length > long.length) long = x; }
+    b.setAttribute('data-long', long);
     inp.addEventListener('input', function () { maj(); cb(+inp.value); });
     p.appendChild(lab); p.appendChild(inp); box.appendChild(p); maj();
     return { inp: inp, set: function (v) { inp.value = v; maj(); } };
+  }
+  /* Ligne de résultat de hauteur constante : textes = le ou les textes les plus longs qu'elle affichera. Ils sont
+     posés, invisibles, au même endroit que p et lui réservent sa place à toutes les largeurs. Si un texte plus long
+     survient quand même, la hauteur gagnée est conservée. */
+  function reserver(p, textes) {
+    var b = el('div', 'reserve'), larg = 0, haut = 0;
+    p.parentNode.insertBefore(b, p); b.appendChild(p);
+    [].concat(textes || []).forEach(function (t) { var f = el('p', p.className, t); f.setAttribute('aria-hidden', 'true'); b.appendChild(f); });
+    if (window.ResizeObserver) new ResizeObserver(function () {
+      if (b.clientWidth !== larg) { larg = b.clientWidth; haut = 0; b.style.minHeight = ''; }
+      if (b.offsetHeight > haut) { haut = b.offsetHeight; b.style.minHeight = haut + 'px'; }
+    }).observe(b);
+    return p;
   }
   function bouton(box, txt, cb) { var b = el('button', '', txt); b.type = 'button'; b.addEventListener('click', cb); box.appendChild(b); return b; }
 
@@ -381,7 +397,7 @@
     var R = [-4, 4, -1.5, 4.5];
     var A = scene(gauche, 0.95, ['τ', 'Δ'], R);
     var port = Portrait(droite, SYS.lineaire, { mini: true, aspect: 0.95, init: { t: tau, d: det }, seeds: seedsLin() });
-    var info = el('p', 'fig-val dyn-info'); host.appendChild(info);
+    var info = el('p', 'fig-val dyn-info'); host.appendChild(info); reserver(info, '<b>foyer instable (spirale sortante)</b><br>trace τ = −0,00, déterminant Δ = −0,00<br>valeurs propres complexes : λ = −0,00 ± 0,00 i');
     function seedsLin() { var s = [], k; for (k = 0; k < 10; k++) { var a = k / 10 * TAU; s.push([2.1 * Math.cos(a), 2.1 * Math.sin(a)]); } for (k = 0; k < 6; k++) { var b = k / 6 * TAU + 0.3; s.push([0.7 * Math.cos(b), 0.7 * Math.sin(b)]); } return s; }
     function type() {
       var disc = tau * tau - 4 * det;
@@ -551,6 +567,6 @@
     [].forEach.call(document.querySelectorAll('.dyn-td'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); TD(h); } });
     [].forEach.call(document.querySelectorAll('.dyn-poincare'), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); Poincare(h); } });
   }
-  window.Dyn = { Portrait: Portrait, SYS: SYS, rk4: rk4, el: el, nf: nf, slider: slider, bouton: bouton, scene: scene, observer: observer, enregistrer: enregistrer, lancer: lancer, TAU: TAU, COUL: COUL, clamp: clamp };
+  window.Dyn = { Portrait: Portrait, SYS: SYS, rk4: rk4, el: el, nf: nf, slider: slider, bouton: bouton, reserver: reserver, scene: scene, observer: observer, enregistrer: enregistrer, lancer: lancer, TAU: TAU, COUL: COUL, clamp: clamp };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

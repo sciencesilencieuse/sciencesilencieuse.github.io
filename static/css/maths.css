@@ -321,6 +321,22 @@ details.solution > summary
     color: #004D80;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
+    font-kerning: none;
+    text-align: center;
+}
+/* largeur constante : la plus longue valeur du curseur, invisible et sans hauteur, sous la valeur affichée */
+.fig-ctl .badge[data-long]
+{
+    display: inline-grid;
+    justify-items: center;
+}
+.badge[data-long]::after
+{
+    content: attr(data-long);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
 }
 .fig-ctl input[type="range"]
 {

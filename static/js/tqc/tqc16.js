@@ -26,7 +26,7 @@
   function lignes(S, X, Y, x0, x1, y0, y1) { X.forEach(function (x) { T.trait(S, x, y0, x, y1, C.pale, 1); }); Y.forEach(function (y) { T.trait(S, x0, y, x1, y, C.pale, 1); }); }
 
   function Course(host) {
-    var E = [['électron', 0.000511, 1], ['muon', 0.10566, 1], ['quarks légers', 0.97, 2], ['quark c', 1.4, 4 / 3], ['tau', 1.777, 1], ['quark b', 4.4, 1 / 3]], on = [true, false, false, false, false, false], x0 = Math.log(0.000511) / Math.LN10, S = T.cadre(host, 0.5, [x0 - 0.2, 2.6, 127, 138.2], 'Inverse de alpha en fonction de l\'énergie.', 600), info = T.infos(host), ctl = T.commandes(host);
+    var E = [['électron', 0.000511, 1], ['muon', 0.10566, 1], ['quarks légers', 0.97, 2], ['quark c', 1.4, 4 / 3], ['tau', 1.777, 1], ['quark b', 4.4, 1 / 3]], on = [true, false, false, false, false, false], x0 = Math.log(0.000511) / Math.LN10, S = T.cadre(host, 0.5, [x0 - 0.2, 2.6, 127, 138.2], 'Inverse de alpha en fonction de l\'énergie.', 600), info = T.infos(host, 'À 91 GeV : <b>1/000,0</b>. Le recensement est complet !'), ctl = T.commandes(host);
     var gx = [-3, -2, -1, 0, 1, 2], gy = [128, 130, 132, 134, 136]; ['1 MeV', '', '100 MeV', '1 GeV', '', '100 GeV'].forEach(function (t, i) { if (t) T.etq(S, t, gx[i], 127.35, 'c', C.doux); }); gy.forEach(function (y) { T.etq(S, '' + y, x0 - 0.15, y + 0.3, 's', C.doux); }); T.etq(S, '1/α', x0 - 0.15, 137.75, 's', C.encre); T.etq(S, 'mesuré', 1.82, 128.3, 'e', C.rose);
     function val(mu) { var s = 137.036; E.forEach(function (e, i) { if (on[i] && mu > e[1]) s -= 2 / (3 * Math.PI) * e[2] * Math.log(mu / e[1]); }); return s; }
     function dessiner() { T.effacer(S); lignes(S, gx, gy, x0 - 0.2, 2.6, 127, 138.2); E.forEach(function (e, i) { if (on[i]) { var l = Math.log(e[1]) / Math.LN10; T.trait(S, l, 127, l, val(e[1]), C.ocre, 1, [3, 4]); } }); T.trace(S, function (l) { return val(Math.pow(10, l)); }, x0 - 0.2, 2.6, 300, C.bleu, 2.8); T.rond(S, 1.96, 128.9, 6, C.rose, '#fff'); var v = val(91.19); info.innerHTML = 'À 91 GeV : <b>1/' + nf(v, 1) + '</b>. ' + (Math.abs(v - 128.9) < 0.15 ? 'Le recensement est complet !' : 'Il manque des habitants.'); }
@@ -34,7 +34,7 @@
   }
 
   function Gyro(host) {
-    var a = 0.05, ph = 0, S = T.cadre(host, 0.66, [-1.7, 1.7, -1.12, 1.12], 'Électron dans un champ magnétique, vitesse et spin.', 500), info = T.infos(host), ctl = T.commandes(host), acc = 1;
+    var a = 0.05, ph = 0, S = T.cadre(host, 0.66, [-1.7, 1.7, -1.12, 1.12], 'Électron dans un champ magnétique, vitesse et spin.', 500), info = T.infos(host, 'Tours : <b>0000</b>. Avance du spin : <b>0000°</b>, soit 00,00 tours.'), ctl = T.commandes(host), acc = 1;
     T.etq(S, 'champ vers vous', 0, 0, 'c', C.gris); T.etq(S, 'vitesse', -1.62, 0.98, 's', C.bleu); T.etq(S, 'spin', -1.62, 0.82, 's', C.vert);
     function dessiner() {
       T.effacer(S); var g = S.ctx, i, j; for (i = -3; i <= 3; i++) for (j = -2; j <= 2; j++) { if (j === 0 && Math.abs(i) < 2) continue; T.rond(S, i * 0.5, j * 0.45, 1.6, C.gris); g.strokeStyle = C.pale; g.lineWidth = 1; g.beginPath(); g.arc(S.px(i * 0.5), S.py(j * 0.45), 5, 0, TAU); g.stroke(); }

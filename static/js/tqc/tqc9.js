@@ -10,7 +10,7 @@
     var A = T.cadre(d[0], 1, [-L, L, -0.06, 1.06], 'Trajectoire fermée en temps imaginaire.', 330), P = T.cadre(d[1], 1, [-L, L, -0.1, 1.15], 'Histogramme des positions.', 330);
     T.etq(A, 'temps imaginaire ↑', -L + 0.1, 1.02, 's', C.doux); T.etq(A, 'position', L - 0.1, -0.02, 'e', C.doux);
     T.etq(P, 'quantique', L - 0.1, 1.08, 'e', C.rose); T.etq(P, 'classique', L - 0.1, 1.0, 'e', C.doux);
-    var info = T.infos(host), ctl = T.commandes(host);
+    var info = T.infos(host, 'Température : <b>00,00</b> (unité ħω/k<sub>B</sub>). Le tour du temps imaginaire mesure β = <b>00,0</b>.'), ctl = T.commandes(host);
     function V(x) { return pot === 'h' ? 0.5 * x * x : 0.4 * (x * x - 2) * (x * x - 2); }
     function raz() { H = new Float64Array(B); tot = 0; }
     function exact() { // matrice densité par élévations au carré, même découpage du temps
@@ -56,7 +56,7 @@
     var a = 0.6, b = 1.2, x = 0, y = 0, vx = 0, vy = 0, R = 1.25, t = 0, tr = [], CA = 0.5, SA = 0.87; // vue plongeante
     var S = T.cadre(host, 0.64, [-1.75, 1.75, -1.05, 1.19], 'Bille dans un potentiel en forme de chapeau.', 520), P = T.cadre(host, 0.24, [0, 10, -0.55, 0.55], 'Déplacements radial et angulaire.', 520);
     var e1 = T.etq(P, 'vers la paroi (massif)', 0.15, 0.48, 's', C.rose), e2 = T.etq(P, 'le long du creux (Goldstone)', 0.15, -0.36, 's', C.vert);
-    var info = T.infos(host), ctl = T.commandes(host);
+    var info = T.infos(host, 'Au-dessous de T<sub>c</sub> : un cercle de vides (en ocre).'), ctl = T.commandes(host);
     function U(r) { return 0.5 * a * r * r + 0.25 * b * r * r * r * r; }
     function r0() { return a < 0 ? Math.sqrt(-a / b) : 0; }
     function pr(X, Y) { var z = U(Math.hypot(X, Y)); return [X, Y * CA + 2.1 * z * SA - 0.05]; }

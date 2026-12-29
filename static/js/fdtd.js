@@ -124,7 +124,7 @@
     var lv = el('label', 'fd-cur', '<span>vitesse</span>'), rv = el('input'); rv.type = 'range'; rv.min = -1; rv.max = 1; rv.step = 0.01; rv.value = 0; lv.appendChild(rv); boite.appendChild(lv);
     rv.addEventListener('input', function () { vit = Math.pow(10, +rv.value); });
     var lect = el('div', 'jm-lect'), cT = el('div', 'jm-carte'), cI = el('div', 'jm-carte'), cP = el('div', 'jm-carte');
-    [[cT, 'Temps écoulé'], [cI, 'Courant dans l\'ampoule'], [cP, 'Puissance reçue']].forEach(function (c) { c[0].appendChild(el('span', 'jm-k', c[1])); c[0].appendChild(el('span', 'jm-v')); lect.appendChild(c[0]); });
+    [[cT, 'Temps écoulé'], [cI, 'Courant dans l\'ampoule'], [cP, 'Puissance reçue (% du nominal)']].forEach(function (c) { c[0].appendChild(el('span', 'jm-k', c[1])); c[0].appendChild(el('span', 'jm-v')); lect.appendChild(c[0]); });
     boite.appendChild(lect);
     function maj() { bJoue.textContent = joue ? '⏸ Pause' : '▶ Lecture'; }
     maj();
@@ -302,7 +302,7 @@
       dessinerCourbe(t, x);
       cT.querySelector('.jm-v').textContent = nf(t, 1) + ' d/c';
       cI.querySelector('.jm-v').textContent = pct(x) + ' du final';
-      cP.querySelector('.jm-v').textContent = pct(x * x) + ' du nominal';
+      cP.querySelector('.jm-v').textContent = pct(x * x) ;
       if (document.activeElement !== rg) rg.value = Math.round(pos / (M.nf - 1) * 1000);
     }
 

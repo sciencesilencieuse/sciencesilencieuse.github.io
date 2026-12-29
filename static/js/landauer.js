@@ -33,7 +33,7 @@
     return S;
   }
   function boutons(host) { var c = el('div', 'dyn-ctl'), p = el('p', 'dyn-btns'); c.appendChild(p); host.appendChild(c); return p; }
-  function infos(host) { var p = el('p', 'fig-val dyn-info'); host.appendChild(p); return p; }
+  function infos(host, textes) { var p = el('p', 'fig-val dyn-info'); host.appendChild(p); return D.reserver(p, textes); }
   function signe(v, d) { return (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d); }
 
   /* ================================================================ LE DÉMON DE MAXWELL
@@ -110,7 +110,7 @@
       etR.texte('<i>T</i>&nbsp;=&nbsp;' + Math.round(tD) + '&nbsp;K'); etR.e.style.color = tD < 300 ? BLEU : MAG;
       nL.texte(nG + '&nbsp;molécules'); nR.texte(nD + '&nbsp;molécules');
     }
-    var bt = boutons(host), info = infos(host);
+    var bt = boutons(host), info = infos(host, '<b>Le démon trie</b>&nbsp;: il laisse passer les rapides vers la droite et les lentes vers la gauche.<br>Molécules examinées par le démon&nbsp;: <b>000</b>');
     var bMode = D.bouton(bt, 'Congédier le démon (porte ouverte)', function () { demon = !demon; bMode.textContent = demon ? 'Congédier le démon (porte ouverte)' : 'Rappeler le démon'; texte(); dessiner(); });
     D.bouton(bt, '↺ Remélanger', function () { melanger(); texte(); dessiner(); });
     var bPause = D.bouton(bt, calme ? '▶ Lancer' : '❚❚ Pause', function () { self.anime = !self.anime; bPause.textContent = self.anime ? '❚❚ Pause' : '▶ Reprendre'; D.lancer(); });
@@ -272,7 +272,7 @@
       g.fillStyle = OCRE; g.beginPath(); g.arc(LW - 40, 26, 5.5, 0, TAU); g.fill();
       g.restore();
     }
-    var bt = boutons(host), info = infos(host);
+    var bt = boutons(host), info = infos(host, '<b>Sans démon</b>&nbsp;: la bille dévale la pente par à-coups. Marches gravies&nbsp;: <b>−000</b>, énergie gagnée&nbsp;: <b>−000,0&nbsp;<i>kT</i></b>.');
     var bMode = D.bouton(bt, 'Faire intervenir le démon', function () {
       demon = !demon; mur = -1e9; x0 = Math.round(x);
       bMode.textContent = demon ? 'Congédier le démon' : 'Faire intervenir le démon'; texte(); dessiner();

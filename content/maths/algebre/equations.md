@@ -76,7 +76,7 @@ Dans la figure suivante, on règle $a$ et $b$ et l'on choisit l'inégalité. La 
 <p class="fig-ctl"><label for="in-b">$b$ = <span id="in-bv" class="badge"></span></label><input type="range" id="in-b" min="-6" max="6" step="0.5" value="6"></p>
 <p class="fig-ctl"><label for="in-s">Inégalité&nbsp;:</label><select id="in-s" class="sel-seul"><option value="gt">a x + b &gt; 0</option><option value="ge" selected>a x + b ≥ 0</option><option value="lt">a x + b &lt; 0</option><option value="le">a x + b ≤ 0</option></select></p>
 <svg id="in-svg" viewBox="0 0 460 205" role="img" aria-label="Une droite et l'ensemble des x où elle est positive ou négative"></svg>
-<p class="fig-val" id="in-val"></p>
+<div class="reserve"><p class="fig-val" id="in-val"></p><p class="fig-val" aria-hidden="true">Solutions de −0,0x + 0,0 ≥ 0 : x ≤ −00,00, soit ]−∞ ; −00,00]</p></div>
 </div>
 <script>
 (function () {
@@ -372,7 +372,7 @@ La démonstration est la même, avec une racine carrée complexe quand $\Delta$ 
 <p class="fig-ctl"><label for="sd-b">$b$ = <span id="sd-bv" class="badge"></span></label><input type="range" id="sd-b" min="-6" max="6" step="0.1" value="1"></p>
 <p class="fig-ctl"><label for="sd-c">$c$ = <span id="sd-cv" class="badge"></span></label><input type="range" id="sd-c" min="-6" max="6" step="0.1" value="2"></p>
 <svg id="sd-svg" viewBox="0 0 460 250" role="img" aria-label="Une parabole et, à côté, les racines de l'équation dans le plan complexe"></svg>
-<p class="fig-val" id="sd-val"></p>
+<div class="reserve"><p class="fig-val" id="sd-val"></p><p class="fig-val" aria-hidden="true">Δ = −00,00 &lt; 0 : pas de racine réelle, deux racines complexes −0,000 ± 0,000 i</p></div>
 </div>
 <script>
 (function () {
@@ -479,7 +479,7 @@ Dans la scène suivante, le plan horizontal est le plan complexe (l'axe réel en
 <div class="scene3d" id="r3-scene"></div>
 <p class="fig-ctl"><button type="button" data-r3-vue="face">Vue de face</button><button type="button" data-r3-vue="cote">Vue de côté</button><button type="button" data-r3-vue="dessus">Vue de dessus</button><button type="button" data-r3-vue="depart">Vue de départ</button></p>
 <p class="fig-ctl"><label><input type="checkbox" id="r3-surf"> afficher la selle $y = \mathrm{Re}\,P(u + \mathrm{i}v)$</label></p>
-<p class="fig-val" id="r3-val"></p>
+<div class="reserve"><p class="fig-val" id="r3-val"></p><p class="fig-val" aria-hidden="true">Δ = 00,00 &gt; 0&nbsp;: la parabole coupe l'axe, aux deux racines réelles −0,00 et −0,00. La parabole cachée, d'équation y = −0,00 − 0,00 v², reste du même côté de l'axe que le sommet&nbsp;: elle ne donne pas d'autre racine.</p></div>
 <p class="fig-val note"><span style="color:#004D80">●</span> parabole réelle $y = P(x)$ &nbsp; <span style="color:#970E53">●</span> parabole cachée $y = P(x_0 + \mathrm{i}v)$ &nbsp; <span style="color:#C2770B">●</span> racines réelles &nbsp; <span style="color:#970E53">●</span> racines complexes. <span id="r3-note"></span></p>
 </div>
 {{< script "js/racines3d.js" "module" >}}

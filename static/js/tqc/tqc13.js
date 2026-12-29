@@ -9,7 +9,7 @@
     // réseau dont chaque pas est exactement un pas à la vitesse de la lumière
     var N = 800, L = 20, dx = 2 * L / N, m = 1.5, mode = 'd', t = 0, Tm = 16, xs = [], a = [], tr = [[0], [0]], i;
     for (i = 0; i < N; i++) xs.push(-L + (i + 0.5) * dx);
-    var S = T.cadre(host, 0.42, [-L, L, -0.06, 0.72], 'Probabilités des deux composantes.', 620), P = T.cadre(host, 0.3, [0, Tm, -10, 10], 'Position moyenne au cours du temps.', 620), info = T.infos(host), ctl = T.commandes(host);
+    var S = T.cadre(host, 0.42, [-L, L, -0.06, 0.72], 'Probabilités des deux composantes.', 620), P = T.cadre(host, 0.3, [0, Tm, -10, 10], 'Position moyenne au cours du temps.', 620), info = T.infos(host, 'Vers la droite : <b>000 %</b>. Vers la gauche : <b>00 %</b>. Vitesse moyenne : <b>−0,00 c</b>. En pointillés, la lumière.'), ctl = T.commandes(host);
     T.etq(S, 'va vers la droite', -19.4, 0.66, 's', C.rose); T.etq(S, 'va vers la gauche', -19.4, 0.58, 's', C.bleu); T.etq(P, 'position moyenne', 0.15, 8.6, 's', C.doux); T.etq(P, 'temps →', Tm - 0.1, -8.4, 'e', C.doux);
     function init() { a = [new Float64Array(N), new Float64Array(N), new Float64Array(N), new Float64Array(N)]; t = 0; tr = [[0], [0]]; var s = 0; for (i = 0; i < N; i++) { var g = Math.exp(-xs[i] * xs[i] / (2 * 0.9)); a[0][i] = g; if (mode === 'r') a[2][i] = g; s += a[0][i] * a[0][i] + a[2][i] * a[2][i]; } s = Math.sqrt(s * dx); for (i = 0; i < N; i++) { a[0][i] /= s; a[2][i] /= s; } }
     function melange(h) { var c = Math.cos(m * h), s = Math.sin(m * h), i; for (i = 0; i < N; i++) { var A = a[0][i], B = a[1][i], E = a[2][i], F = a[3][i]; a[0][i] = c * A + s * F; a[1][i] = c * B - s * E; a[2][i] = c * E + s * B; a[3][i] = c * F - s * A; } }
@@ -28,7 +28,7 @@
   }
 
   function Chiral(host) {
-    var v = 0.8, S = T.cadre(host, 0.36, [-5, 5, -1.8, 1.8], 'Électron, son impulsion et son spin.', 560), info = T.infos(host), ctl = T.commandes(host), ph = 0;
+    var v = 0.8, S = T.cadre(host, 0.36, [-5, 5, -1.8, 1.8], 'Électron, son impulsion et son spin.', 560), info = T.infos(host, 'Hélicité : <b>aucune, il est au repos</b>. Part gauche : <b>00,0 %</b>, part droite : <b>00,0 %</b>.'), ctl = T.commandes(host), ph = 0;
     var e1 = T.etq(S, 'vitesse', 0, 1.35, 'c', C.bleu); T.etq(S, 'spin', 0, -1.45, 'c', C.vert); T.etq(S, 'L', -4.35, -1.5, 'c', C.bleu); T.etq(S, 'R', 4.35, -1.5, 'c', C.rose);
     function dessiner() {
       T.effacer(S); var g = S.ctx, r = (1 + v) / 2;
@@ -49,7 +49,7 @@
 
   function Ceinture(host) {
     var th = 0, d = document.createElement('div'); d.style.cssText = 'display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:.6em;align-items:center'; host.appendChild(d); var h1 = d.appendChild(D.el('div')), h2 = d.appendChild(D.el('div'));
-    var S = T.cadre(h1, 0.86, [-2.25, 2.25, -1.93, 1.93], 'Cube retenu par six rubans.', 420), P = T.cadre(h2, 1.25, [-1.35, 1.35, -1.5, 1.87], 'Facteur du spineur.', 220), info = T.infos(host), ctl = T.commandes(host); T.etq(P, 'spineur', 0, 1.62, 'c', C.ocre);
+    var S = T.cadre(h1, 0.86, [-2.25, 2.25, -1.93, 1.93], 'Cube retenu par six rubans.', 420), P = T.cadre(h2, 1.25, [-1.35, 1.35, -1.5, 1.87], 'Facteur du spineur.', 220), info = T.infos(host, 'Angle : <b>000°</b>, le cube est revenu, les rubans non : le spineur vaut −1.'), ctl = T.commandes(host); T.etq(P, 'spineur', 0, 1.62, 'c', C.ocre);
     var vue = mul(Rx(-1.08), Rz(0.5)), dirs = [[[1, 0, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1]], [[0, 1, 0], [0, 0, 1]], [[0, -1, 0], [0, 0, 1]], [[0, 0, 1], [1, 0, 0]], [[0, 0, -1], [1, 0, 0]]];
     var cube = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 0], [1, 0, 0], [0, 0, 1]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [1, 0, 0], [0, 1, 0]]], cc = ['#f3c98b', '#c9dcf0', '#f0c3d2', '#cfe6d3', '#fff3dc', '#dcd6ef'];
     function g(s, t) { return mul(mul(mul(Rz(t), Rx(Math.PI * s)), Rz(t)), Rx(-Math.PI * s)); }

@@ -35,7 +35,7 @@
       var e = energies(), m = energies(cible);
       info.innerHTML = 'cinétique moyenne <b>' + nf(e[0], 3) + '</b> &nbsp;−&nbsp; potentielle moyenne <b>' + nf(e[1], 3) + '</b> &nbsp;=&nbsp; <b style="color:' + C.rose + '">' + nf(e[0] - e[1], 3) + '</b><br>trajectoire de Newton&nbsp;: <b>' + nf(m[0] - m[1], 3) + '</b>';
     }
-    var ctl = T.commandes(host), bt = T.boutons(ctl), info = T.infos(host);
+    var ctl = T.commandes(host), bt = T.boutons(ctl), info = T.infos(host, 'cinétique moyenne <b>00,000</b> &nbsp;−&nbsp; potentielle moyenne <b>00,000</b> &nbsp;=&nbsp; <b>−00,000</b><br>trajectoire de Newton&nbsp;: <b>−0,000</b>');
     var an = T.animer(host, function () {
       if (!detend) { an.anime = false; return; }
       var mx = 0;
@@ -87,7 +87,7 @@
       var f = Math.min(1, 1.25 / Math.sqrt(K));
       info.innerHTML = 'Histoires qui comptent&nbsp;: hauteur classique à <b>±&nbsp;' + nf(100 * f, 0) + '&nbsp;%</b> près. Longueur du total&nbsp;: <b>' + nf(100 * Math.hypot(X[m], Y[m]), 0) + '&nbsp;%</b> de ce que donneraient des flèches toutes alignées.';
     }
-    var ctl = T.commandes(host), info = T.infos(host);
+    var ctl = T.commandes(host), info = T.infos(host, 'Histoires qui comptent&nbsp;: hauteur classique à <b>±&nbsp;000&nbsp;%</b> près. Longueur du total&nbsp;: <b>000&nbsp;%</b> de ce que donneraient des flèches toutes alignées.');
     D.slider(ctl, 'taille de ħ', 0, 1, 0.01, 0.45, function (v) { return v < 0.3 ? 'petite' : v < 0.7 ? 'moyenne' : 'grande'; }, function (v) { K = 3 * Math.pow(100, 1 - v); dessiner(); });
     K = 3 * Math.pow(100, 0.55); dessiner(); T.suivre([G1, G2], dessiner);
   }

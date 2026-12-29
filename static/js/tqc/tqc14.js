@@ -6,7 +6,7 @@
   var C = T.C, nf = D.nf;
 
   function Signe(host) {
-    var n = 0, d = T.duo(host), A = T.cadre(d[0], 1, [0, 10, -10, 10.8], 'Fermions.', 300), B = T.cadre(d[1], 1, [0, 10, -10, 10.8], 'Bosons.', 300), info = T.infos(host), ctl = T.commandes(host), EN = [1, 1.6, 2.4, 3.3, 4.3, 5.4, 6.5, 7.6], anim = 0;
+    var n = 0, d = T.duo(host), A = T.cadre(d[0], 1, [0, 10, -10, 10.8], 'Fermions.', 300), B = T.cadre(d[1], 1, [0, 10, -10, 10.8], 'Bosons.', 300), info = T.infos(host, 'Énergie totale, à gauche : <b>00,0</b>. À droite : <b>−00,0</b>. À gauche, il faut maintenant monter plus haut. À droite, il n\'y a pas de fond.'), ctl = T.commandes(host), EN = [1, 1.6, 2.4, 3.3, 4.3, 5.4, 6.5, 7.6], anim = 0;
     T.etq(A, 'avec le signe', 5, 10, 'c', C.vert); T.etq(B, 'sans le signe', 5, 10, 'c', C.rose); T.etq(A, 'énergie', 9.8, -9.2, 'e', C.doux); T.etq(B, 'énergie', 9.8, -9.2, 'e', C.doux);
     function dessiner() {
       var k, x, e = 0; [A, B].forEach(function (S) { T.effacer(S); T.trait(S, 0, 0, 10, 0, C.gris, 1.4); });
@@ -20,7 +20,7 @@
   }
 
   function Mumu(host) {
-    var mode = 'm', B = 24, H = new Float64Array(B), tot = 0, tra = [], S = T.cadre(host, 0.42, [-5, 5, -2.1, 2.1], 'Collision et traces des muons.', 600), P = T.cadre(host, 0.36, [-1.08, 1.08, -0.12, 1.75], 'Histogramme des angles.', 600), info = T.infos(host), ctl = T.commandes(host);
+    var mode = 'm', B = 24, H = new Float64Array(B), tot = 0, tra = [], S = T.cadre(host, 0.42, [-5, 5, -2.1, 2.1], 'Collision et traces des muons.', 600), P = T.cadre(host, 0.36, [-1.08, 1.08, -0.12, 1.75], 'Histogramme des angles.', 600), info = T.infos(host, 'Collisions : <b>00 000</b>. En vert, les spins.'), ctl = T.commandes(host);
     var F = { m: function (c) { return 0.375 * (1 + c * c); }, a: function (c) { return 0.375 * (1 + c) * (1 + c); }, b: function (c) { return 0.375 * (1 - c) * (1 - c); } }, mx = { m: 0.75, a: 1.5, b: 1.5 }, dur = 0;
     T.etq(S, 'e⁻', -4.8, 0.3, 's', C.bleu); T.etq(S, 'e⁺', 4.8, 0.3, 'e', C.ocre); T.etq(P, 'cos θ', 1.05, -0.05, 'e', C.doux); T.etq(P, 'fréquence', -1.05, 1.62, 's', C.doux);
     function tirer() { var c, k = 0; do { c = 2 * Math.random() - 1; } while (Math.random() * mx[mode] > F[mode](c) && k++ < 200); H[Math.min(B - 1, ((c + 1) / 2 * B) | 0)]++; tot++; return c; }

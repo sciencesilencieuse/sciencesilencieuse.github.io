@@ -7,7 +7,7 @@
   var C = T.C, nf = D.nf, TAU = D.TAU;
 
   function Trou(host) {
-    var q = T.duo(host), S = T.cadre(q[0], 1, [-9, 9, -9, 9], 'Photos superposées des électrons autour de l\'un d\'eux.', 300), P = T.cadre(q[1], 1, [0, 9, -0.16, 1.3], 'Densité selon la distance.', 300), info = T.infos(host), ctl = T.commandes(host), n = 0, B = new Float64Array(18), O = new Float64Array(18), vu = 'haut';
+    var q = T.duo(host), S = T.cadre(q[0], 1, [-9, 9, -9, 9], 'Photos superposées des électrons autour de l\'un d\'eux.', 300), P = T.cadre(q[1], 1, [0, 9, -0.16, 1.3], 'Densité selon la distance.', 300), info = T.infos(host, 'Photos : <b>000</b>. Près du centre, aucun électron de même spin.'), ctl = T.commandes(host), n = 0, B = new Float64Array(18), O = new Float64Array(18), vu = 'haut';
     function g(x) { if (x < 0.05) return x * x / 5; var j = (Math.sin(x) - x * Math.cos(x)) / (x * x * x); return 1 - 9 * j * j; }
     T.etq(P, 'même spin', 6.3, 0.72, 'c', C.bleu); T.etq(P, 'spin opposé', 2.3, 1.17, 'c', C.ocre); T.etq(P, 'distance p<sub>F</sub>r', 8.8, -0.09, 'e', C.doux);
     function points(k) {
@@ -24,7 +24,7 @@
   }
 
   function Cohesion(host) {
-    var rs = 2, S = T.cadre(host, 0.56, [0.6, 9, -2, 3.2], 'Énergie par électron selon la densité.', 600), info = T.infos(host), ctl = T.commandes(host), Ry = 13.606;
+    var rs = 2, S = T.cadre(host, 0.56, [0.6, 9, -2, 3.2], 'Énergie par électron selon la densité.', 600), info = T.infos(host, 'Énergie : <b>−0,00 eV</b> par électron. Trop serré : les électrons, confinés, veulent s\'étaler.'), ctl = T.commandes(host), Ry = 13.606;
     function E(x) { return Ry * (2.21 / (x * x) - 0.916 / x); }
     [2, 4, 6, 8].forEach(function (x) { T.etq(S, String(x), x, -1.8, 'c', C.doux); }); T.etq(S, 'r<sub>s</sub>', 8.8, -1.8, 'c', C.doux); T.etq(S, 'énergie par électron (eV)', 0.75, 2.98, 's', C.doux); T.etq(S, 'serré', 1.15, -1.8, 'c', C.gris); T.etq(S, 'cinétique', 5.9, 1.25, 'c', C.ocre); T.etq(S, 'échange', 7.9, -1.2, 'c', C.vert);
     var M = [['Al', 2.07], ['Cu', 2.67], ['Li', 3.25], ['Na', 3.93], ['K', 4.86], ['Cs', 5.62]]; M.forEach(function (m) { T.etq(S, m[0], m[1], 0.28, 'c', C.violet); });
@@ -39,7 +39,7 @@
 
   function Friedel(host) {
     // densité autour d'une charge : n(r) = 1/(2π² r) ∫ q sin(qr) (1 - 1/ε(q)) dq ; q en 1/Å
-    var rs = 2.67, X = 14, N = 280, S = T.cadre(host, 0.62, [-X, X, -0.62 * X, 0.62 * X], 'Rides de densité autour d\'une charge.', 520), P = T.cadre(host, 0.34, [0, X, -1.25, 1.25], 'Densité multipliée par le cube de la distance.', 520), info = T.infos(host), ctl = T.commandes(host), tab = new Float64Array(N + 1), im = document.createElement('canvas'), kF; im.width = 280; im.height = 174;
+    var rs = 2.67, X = 14, N = 280, S = T.cadre(host, 0.62, [-X, X, -0.62 * X, 0.62 * X], 'Rides de densité autour d\'une charge.', 520), P = T.cadre(host, 0.34, [0, X, -1.25, 1.25], 'Densité multipliée par le cube de la distance.', 520), info = T.infos(host, 'Une ride tous les <b>00,00 Å</b> : la moitié de la longueur d\'onde des électrons de surface.'), ctl = T.commandes(host), tab = new Float64Array(N + 1), im = document.createElement('canvas'), kF; im.width = 280; im.height = 174;
     T.etq(P, 'r³ × densité', 0.3, 1.02, 's', C.doux); T.etq(P, '14 Å', X - 0.15, -1.02, 'e', C.doux);
     function F(x) { if (x < 1e-3) return 2; var d = Math.abs(1 - x); return d < 1e-9 ? 1 : 1 + (1 - x * x) / (2 * x) * Math.log((1 + x) / d); }
     function calc() {
@@ -55,7 +55,7 @@
   }
 
   function Plasmon(host) {
-    var x = 0.32, vx = 0, n = 1, S = T.cadre(host, 0.44, [-1.7, 1.7, -0.62, 0.876], 'Mer d\'électrons qui oscille dans une gelée positive.', 600), info = T.infos(host), ctl = T.commandes(host), E = [], pris = false, hx = [];
+    var x = 0.32, vx = 0, n = 1, S = T.cadre(host, 0.44, [-1.7, 1.7, -0.62, 0.876], 'Mer d\'électrons qui oscille dans une gelée positive.', 600), info = T.infos(host, 'Énergie d\'un plasmon : <b>00,0 eV</b> (aluminium).'), ctl = T.commandes(host), E = [], pris = false, hx = [];
     for (var i = 0; i < 240; i++) E.push([(Math.random() * 2 - 1) * 1.15, (Math.random() * 2 - 1) * 0.5, T.gauss() * 0.10, T.gauss() * 0.10]);
     T.etq(S, 'position de la mer', -1.62, 0.8, 's', C.doux);
     function dessiner() {
@@ -71,7 +71,7 @@
   }
 
   function Miroir(host) {
-    var wp = 5.9, w = 2.3, t = 0, S = T.cadre(host, 0.44, [-6, 6, -2.64, 2.64], 'Onde lumineuse arrivant sur un métal.', 600), info = T.infos(host), ctl = T.commandes(host);
+    var wp = 5.9, w = 2.3, t = 0, S = T.cadre(host, 0.44, [-6, 6, -2.64, 2.64], 'Onde lumineuse arrivant sur un métal.', 600), info = T.infos(host, 'Lumière renvoyée : <b>000 %</b>. Ultraviolet extrême : le métal est <b>transparent</b>.'), ctl = T.commandes(host);
     T.etq(S, 'vide', -5.8, 2.35, 's', C.doux); T.etq(S, 'métal', 5.8, 2.35, 'e', C.encre);
     function coul() { if (w < 1.65) return '#8E1B1B'; if (w > 3.26) return C.violet; var l = 1239.84 / w, h = l > 645 ? 0 : l > 580 ? 50 * (645 - l) / 65 : l > 500 ? 50 + 80 * (580 - l) / 80 : l > 440 ? 130 + 105 * (500 - l) / 60 : 235 + 40 * (440 - l) / 60; return 'hsl(' + nf(h, 0) + ',85%,42%)'; }
     function dessiner() {

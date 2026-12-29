@@ -42,7 +42,7 @@
   /* ---------- deux pelures de Fermi décalées ---------- */
   function Pelure(host) {
     var e = 0.09, P = 0, N = 300, H = 210, im = document.createElement('canvas'), ok = [], paire = null, tps = 0; im.width = N; im.height = H;
-    var S = T.cadre(host, 0.7, [-1.75, 1.75, -1.225, 1.225], 'Deux pelures de Fermi décalées et leur intersection.', 480), info = T.infos(host), ctl = T.commandes(host), part = 1;
+    var S = T.cadre(host, 0.7, [-1.75, 1.75, -1.225, 1.225], 'Deux pelures de Fermi décalées et leur intersection.', 480), info = T.infos(host, 'États accessibles à la paire : <b>00,0 %</b> de la pelure.'), ctl = T.commandes(host), part = 1;
     function calcul() {
       var c = im.getContext('2d'), I = c.createImageData(N, H), i, j, k, a = 0, b = 0; ok = [];
       for (j = 0; j < H; j++) for (i = 0; i < N; i++) {
@@ -74,7 +74,7 @@
   function second(la, d, Te) { var n = 400, h = 1 / n, s = 0; for (var i = 0; i < n; i++) { var x = (i + 0.5) * h, E = Math.sqrt(x * x + d * d); s += h * th(E / (2 * Te)) / E; } return la * d * s; }
   function gap(la, Te) { var a = 1e-4, b = 3; if (second(la, a, Te) < a) return 0; for (var i = 0; i < 40; i++) { var m = (a + b) / 2; if (second(la, m, Te) > m) a = m; else b = m; } return a; }
   function Fleches(host) {
-    var la = 0.6, Te = 0.01, d = 0.02, N = 25, Tc = 0, X = 1.35, etroit = host.clientWidth < 480, S = T.cadre(host, etroit ? 0.34 : 0.2, [-X - 0.05, X + 0.05, -0.29, 0.25], 'Rangée de flèches autour de la surface de Fermi.', 640), P = T.cadre(host, etroit ? 0.6 : 0.36, [-X - 0.05, X + 0.05, etroit ? -0.24 : -0.16, 1.45], 'Énergie d\'un électron isolé.', 640), info = T.infos(host), ctl = T.commandes(host);
+    var la = 0.6, Te = 0.01, d = 0.02, N = 25, Tc = 0, X = 1.35, etroit = host.clientWidth < 480, S = T.cadre(host, etroit ? 0.34 : 0.2, [-X - 0.05, X + 0.05, -0.29, 0.25], 'Rangée de flèches autour de la surface de Fermi.', 640), P = T.cadre(host, etroit ? 0.6 : 0.36, [-X - 0.05, X + 0.05, etroit ? -0.24 : -0.16, 1.45], 'Énergie d\'un électron isolé.', 640), info = T.infos(host, 'Δ = <b>0,000</b> ħω<sub>D</sub>. <b>Plus d\'accord possible</b> : le métal est redevenu ordinaire. Température critique : 0,000 ; rapport 2Δ(0)/k<sub>B</sub>T<sub>c</sub> = <b>0,00</b>.'), ctl = T.commandes(host);
     T.etq(S, 'places occupées', -X, -0.245, 's', C.doux); T.etq(S, 'places vides', X, -0.245, 'e', C.doux); T.etq(P, 'énergie <i>E</i>', 0.03, 1.38, 's', C.doux); T.etq(P, 'ξ, énergie depuis la surface de Fermi', X, etroit ? -0.12 : -0.085, 'e', C.doux); var ld = T.etq(P, 'Δ', 0.05, 0.1, 's', C.rose);
     function critique() { var a = 0.001, b = 1.5; for (var i = 0; i < 30; i++) { var m = (a + b) / 2; if (gap(la, m) > 0) a = m; else b = m; } Tc = a; }
     function dessiner() {
@@ -96,7 +96,7 @@
   function I1(x) { var s = x / 2, t = x / 2, k; for (k = 1; k < 60; k++) { t *= x * x / (4 * k * (k + 1)); s += t; if (t < 1e-12 * s) break; } return s; }
   function Meissner(host) {
     var sup = true, froid = false, chp = true, c = 0, be = 1, bf = 0, NX = 121, NY = 81, X = 3, Y = 2, F = new Float64Array(NX * NY);
-    var S = T.cadre(host, 0.667, [-X, X, -Y, Y], 'Lignes de champ magnétique autour d\'un cylindre.', 520), info = T.infos(host), ctl = T.commandes(host);
+    var S = T.cadre(host, 0.667, [-X, X, -Y, Y], 'Lignes de champ magnétique autour d\'un cylindre.', 520), info = T.infos(host, 'Le champ extérieur est coupé, mais <b>le conducteur parfait garde l\'ancien</b> : il est devenu un aimant.'), ctl = T.commandes(host);
     function calcul() {
       var x = 0.02 + 14 * c * c, i1 = I1(x), rho = x * I0(x) / i1 - 1, b = (1 - rho) / (1 + rho), al = (1 + b) / i1, bg = sup ? 0 : bf * c, e = be - bg, i, j;
       if (!sup) { x = c > 0 ? 40 : 0.02; b = c > 0 ? -c : 0; al = null; }
@@ -125,7 +125,7 @@
 
   /* ---------- Josephson : jonction amortie, δ'' = I − sin δ − γ δ' ---------- */
   function Josephson(host) {
-    var I = 0.6, d = 0, w = 0, t = 0, h = [], moy = 0, G = 1.1, du = T.duo(host), S = T.cadre(du[0], 0.92, [-1.45, 1.45, -1.38, 1.3], 'Pendule équivalent.', 300), Q = T.cadre(du[1], 0.92, [-2, 2, -1.75, 1.93], 'Les deux phases.', 300), P = T.cadre(host, 0.24, [0, 20, -0.7, 3.1], 'Tension en fonction du temps.', 600), info = T.infos(host), ctl = T.commandes(host);
+    var I = 0.6, d = 0, w = 0, t = 0, h = [], moy = 0, G = 1.1, du = T.duo(host), S = T.cadre(du[0], 0.92, [-1.45, 1.45, -1.38, 1.3], 'Pendule équivalent.', 300), Q = T.cadre(du[1], 0.92, [-2, 2, -1.75, 1.93], 'Les deux phases.', 300), P = T.cadre(host, 0.24, [0, 20, -0.7, 3.1], 'Tension en fonction du temps.', 600), info = T.infos(host, ['Courant : 0,00 <i>I<sub>c</sub></i>. L\'écart tourne sans fin : <b>une tension apparaît</b>, et elle oscille.', 'Courant : 0,00 <i>I<sub>c</sub></i>. L\'écart s\'arrête à <b>00°</b> : le courant passe, <b>sans tension</b>.']), ctl = T.commandes(host);
     T.etq(S, 'le pendule', -1.4, 1.2, 's', C.doux); T.etq(Q, 'θ₁', -1, -1.35, 'c', C.bleu); T.etq(Q, 'θ₂', 1, -1.35, 'c', C.rose); T.etq(Q, 'les deux phases', 0, 1.75, 'c', C.doux); T.etq(P, 'tension', 0.15, 2.85, 's', C.rose);
     function pas(dt) {
       var n = 8, k = dt * 2.6 / n; while (n--) { w += k * (I - Math.sin(d) - G * w); d += k * w; t += k; } h.push([t, w]); while (h.length && h[0][0] < t - 20) h.shift(); moy += (w - moy) * Math.min(1, dt * 0.7); dessiner();

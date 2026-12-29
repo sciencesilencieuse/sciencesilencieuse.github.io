@@ -102,7 +102,7 @@
     var self = { surveille: host, visible: true, anime: true };
     boutonPause(bt, self);
     D.bouton(bt, 'Aller au col', function () { M = 1; sl.set(1); texte(); dessinerS(); });
-    var info = el('p', 'fig-val dyn-info'); host.appendChild(info);
+    var info = el('p', 'fig-val dyn-info'); host.appendChild(info); D.reserver(info, '<i>M</i>&nbsp;=&nbsp;0,00&nbsp;: <i>ρ</i>/<i>ρ</i><sub>0</sub>&nbsp;=&nbsp;0,00, <i>v</i>/<i>v</i><sub>max</sub>&nbsp;=&nbsp;0,00, section nécessaire <i>A</i>/<i>A</i>*&nbsp;=&nbsp;0,00. 1&nbsp;% de vitesse en plus s\'accompagne de 0,00&nbsp;% de masse volumique en moins&nbsp;: <i>ρv</i> augmente, le canal doit se <b>resserrer</b>.');
 
     function texte() {
       var m2 = M * M, j = 1 / AR(M), h = '<i>M</i>&nbsp;=&nbsp;' + nf(M, 2) + '&nbsp;: <i>ρ</i>/<i>ρ</i><sub>0</sub>&nbsp;=&nbsp;' + nf(rR(M), 2) + ', <i>v</i>/<i>v</i><sub>max</sub>&nbsp;=&nbsp;' + nf(vC(M) / VMAX, 2) + ', section nécessaire <i>A</i>/<i>A</i>*&nbsp;=&nbsp;' + nf(1 / j, 2) + '. ';
@@ -204,7 +204,9 @@
       });
     }
     else D.bouton(bt, 'Pression critique', function () { xs = XS; sl.set(XS); calculer(); });
-    var info = el('p', 'fig-val dyn-info'); host.appendChild(info);
+    var info = el('p', 'fig-val dyn-info'); host.appendChild(info); D.reserver(info, laval
+      ? '<b>Choc droit dans le divergent</b>&nbsp;: le col est sonique et le débit maximal. Le gaz devient supersonique après le col (Mach 0,00 juste avant le choc), puis le choc le ramène brutalement en subsonique&nbsp;; il ralentit ensuite jusqu\'à la sortie. Plus la pression extérieure baisse, plus le choc recule vers la sortie.'
+      : '<b>Tuyère bloquée</b>&nbsp;: le gaz atteint la vitesse du son au col, le débit est maximal et ne dépend plus de la pression extérieure. La pression en sortie reste égale à 0,528&nbsp;<i>P</i><sub>0</sub>&nbsp;: le reste de la détente se fait dehors, dans le jet. Les ondes de pression venues de l\'aval s\'arrêtent au col.');
 
     /* ------------------------------------------------ état de l'écoulement pour la pression extérieure xs */
     function calculer() {
@@ -414,7 +416,7 @@
     var bG = GAZ.map(function (h) { return D.bouton(bg, h.nom, function () { z = h; maj(); }); });
     var self = { surveille: host, visible: true, anime: true };
     boutonPause(bt, self);
-    var info = el('p', 'fig-val dyn-info'); host.appendChild(info);
+    var info = el('p', 'fig-val dyn-info'); host.appendChild(info); D.reserver(info, '<i>T</i>/<i>T</i><sub>0</sub>&nbsp;=&nbsp;0,00, <i>ρ</i>/<i>ρ</i><sub>0</sub>&nbsp;=&nbsp;0,00, <i>P</i>/<i>P</i><sub>0</sub>&nbsp;=&nbsp;0,000.<br>Exemple (gaz de combustion, chambre à 3&nbsp;500&nbsp;K)&nbsp;: <span style="white-space:nowrap"><i>T</i>&nbsp;=&nbsp;0&nbsp;000&nbsp;K</span>, <span style="white-space:nowrap"><i>c</i>&nbsp;=&nbsp;0&nbsp;000&nbsp;m/s</span>, <span style="white-space:nowrap"><i>v</i>&nbsp;=&nbsp;<i>Mc</i>&nbsp;=&nbsp;0&nbsp;000&nbsp;m/s</span>.');
 
     function sig(x) { return nf(x, x < 0.0995 ? 3 : 2); }
     function mille(x) { return String(Math.round(x)).replace(/(\d)(\d{3})$/, '$1&nbsp;$2'); }

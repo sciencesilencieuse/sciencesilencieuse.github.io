@@ -362,7 +362,7 @@ window.FFTJS = (function () {
 </div>
 <svg id="ht-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="Les courbes de deux polynômes de degré 2 et de leur produit, avec cinq points d'échantillonnage"></svg>
 <div style="overflow-x:auto"><table class="tbl ht-tbl" id="ht-tbl"></table></div>
-<p class="fig-val" id="ht-val"></p>
+<div class="reserve fixe"><p class="fig-val" id="ht-val"></p><p class="fig-val" aria-hidden="true">Coefficients du produit (par la règle des diagonales)&nbsp;: $AB = -0,25 - 0,87x + 0,25x^2 + 1,25x^3 + 0,25x^4$.</p></div>
 <p class="fig-val note"><span style="color:#004D80">●</span> $A$ &nbsp; <span style="color:#C2770B">●</span> $B$ &nbsp; <span style="color:#970E53">●</span> $AB$. En chaque abscisse, la hauteur de $AB$ est le produit des hauteurs de $A$ et de $B$. Le produit est de degré $4$&nbsp;: cinq points suffisent à le déterminer.</p>
 </div>
 <script>
@@ -538,7 +538,7 @@ window.FFTJS = (function () {
 <p class="fig-ctl"><label for="fb-l">Niveau de découpage $\ell$&nbsp;: <span id="fb-lv" class="badge"></span></label><input type="range" id="fb-l" min="0" max="3" step="1" value="1"></p>
 <div id="fb-row" class="fb-row" aria-label="Indices regroupés par parité à chaque niveau"></div>
 <svg id="fb-svg" data-adapt="1" viewBox="0 0 400 200" role="img" aria-label="Schéma en papillons de la FFT"></svg>
-<p class="fig-val" id="fb-val"></p>
+<div class="reserve fixe"><p class="fig-val" id="fb-val"></p><p class="fig-val" aria-hidden="true">Niveau $1$&nbsp;: $2$ groupes de $8$ indices. Dans chaque groupe, les indices de rang pair passent à gauche, ceux de rang impair à droite. L'étape $4$ des papillons (en couleur) recompose des transformées de taille $8$ en transformées de taille $16$&nbsp;: chaque papillon calcule $u + \omega^{j} v$ et $u - \omega^{j} v$ à partir de deux valeurs $u$ et $v$, avec $\omega = \mathrm{e}^{2\mathrm{i}\pi/16}$ et $j$ le rang dans le bloc.</p></div>
 </div>
 <script>
 (function () {
@@ -812,7 +812,7 @@ print(multiplier([3, 2, 1], [6, 5, 4]))   # 123 x 456, coefficients de 3 + 2x + 
 <p class="fig-ctl"><label for="fd-c">Fréquence de coupure&nbsp;: <span id="fd-cv" class="badge"></span></label><input type="range" id="fd-c" min="1" max="64" step="1" value="24"></p>
 <svg id="fd-sig" data-adapt="1" viewBox="0 0 400 150" role="img" aria-label="Le signal bruité et le signal filtré"></svg>
 <svg id="fd-spec" data-adapt="1" viewBox="0 0 400 140" role="img" aria-label="Le spectre du signal" style="margin-top:0.5em"></svg>
-<p class="fig-val" id="fd-val"></p>
+<div class="reserve"><p class="fig-val" id="fd-val"></p><p class="fig-val" aria-hidden="true">Écart quadratique moyen au signal pur&nbsp;: <b>0,00</b> avant filtrage, <b>0,00</b> après. Une coupure sous $19$ supprime aussi la quatrième note&nbsp;: l'écart remonte.</p></div>
 <p class="fig-val note"><span class="la-sw" style="background:#CBD5E1"></span> signal bruité &nbsp; <span class="la-sw" style="background:#004D80"></span> signal filtré &nbsp; <span class="la-sw" style="background:#C2770B"></span> fréquences conservées du spectre. Le signal est échantillonné en $128$ points&nbsp;; le spectre s'arrête à la fréquence $64$.</p>
 </div>
 <script>

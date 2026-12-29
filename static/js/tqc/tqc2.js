@@ -11,7 +11,7 @@
     var d = T.duo(host);
     var R = T.cadre(d[0], 0.62, [-0.3, 5, -0.5, 5.4], 'Relation de dispersion : pulsation en fonction du vecteur d\'onde.', 300);
     T.etq(R, 'k', 4.85, 0.35, 'c', C.doux); T.etq(R, 'ω', 0.3, 5.0, 'c', C.doux); var em = T.etq(R, 'm', -0.02, 1, 'e', C.rose);
-    var info = T.infos(d[1]), ctl = T.commandes(d[1]);
+    var info = T.infos(d[1], 'énergie ω = <b>0,00</b><br>vitesse du paquet = <b>−0,00&nbsp;c</b>'), ctl = T.commandes(d[1]);
     var xs = [], ys = new Float64Array(NX + 1), i;
     for (i = 0; i <= NX; i++) xs.push(L * i / NX);
     function preparer() {
@@ -73,7 +73,7 @@
       }
       info.innerHTML = 'On voit <b style="color:' + C.bleu + '">' + ne + ' électron' + (ne > 1 ? 's' : '') + '</b>' + (na ? ' et <b style="color:' + C.rose + '">' + na + ' positron</b>' : '') + '. Charge totale&nbsp;: <b>' + (na - ne === -1 ? '−1' : na - ne) + '</b>.';
     }
-    var ctl = T.commandes(host), info = T.infos(host);
+    var ctl = T.commandes(host), info = T.infos(host, 'On voit <b>2 électrons</b> et <b>1 positron</b>. Charge totale&nbsp;: <b>−1</b>.');
     var sl = D.slider(ctl, 'temps', 0.02, 0.98, 0.005, now, function (v) { return nf(v, 2); }, function (v) { now = v; an.marche(false); dessiner(); });
     var bt = T.boutons(ctl);
     var an = T.animer(host, function (dt) { now += 0.11 * dt * sens; if (now > 0.98) { now = 0.02; } sl.set(now); dessiner(); }, bt);

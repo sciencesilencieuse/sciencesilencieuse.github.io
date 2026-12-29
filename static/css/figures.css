@@ -52,6 +52,38 @@
 {
     grid-column: 1 / -1;
 }
+/* chiffres tous de même largeur : une valeur ne pousse pas la ligne */
+.fig-val, .jm-carte
+{
+    font-variant-numeric: tabular-nums;
+    font-kerning: none;
+}
+/* Ligne de résultat de hauteur constante : les textes les plus longs sont posés, invisibles, sous le texte affiché */
+.reserve
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+.reserve > *
+{
+    grid-area: 1 / 1;
+}
+.reserve > [aria-hidden]
+{
+    visibility: hidden;
+}
+/* texte avec formules : la hauteur ne dépend que du texte réservé, pas de la formule brute affichée un instant */
+.reserve.fixe
+{
+    position: relative;
+}
+.reserve.fixe > :first-child
+{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+}
 /* Cadres de texte sous les graphes : toute la largeur du cadre */
 .fig .fig-val
 {

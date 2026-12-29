@@ -113,7 +113,7 @@
     D.slider(grid, 'taille de l\'embryon <i>L</i> (µm)', 200, 800, 50, L, function (v) { return nf(v, 0); }, function (v) { L = v; init(); });
     var btns = el('p', 'dyn-btns'); ctl.appendChild(btns);
     D.bouton(btns, '↺ Rallumer la source', init);
-    var info = el('p', 'fig-val dyn-info'); host.appendChild(info);
+    var info = el('p', 'fig-val dyn-info'); host.appendChild(info); D.reserver(info, 't = <b>00 h 00 min</b> &nbsp;·&nbsp; longueur de décroissance <i>λ</i> = √(<i>Dτ</i>) = <b>000</b> µm<br>état stationnaire : bleu 00 % de l\'embryon, blanc 00 %, rouge 00 %');
     D.observer(S.wrap, function () { if (S.mesurer()) dessiner(); });
     init(); dessiner(); D.enregistrer(self);
   }
@@ -235,7 +235,7 @@
     D.slider(grid, 'taille du domaine <i>L</i>', 10, 60, 2, L, function (x) { return nf(x, 0); }, function (x) { L = x; init(); });
     var btns = el('p', 'dyn-btns'); ctl.appendChild(btns);
     D.bouton(btns, '↺ Nouveau bruit', init);
-    var info = el('p', 'fig-val dyn-info'); host.appendChild(info);
+    var info = el('p', 'fig-val dyn-info'); host.appendChild(info); D.reserver(info, 'État uniforme <b>instable</b> : le mode le plus amplifié a <i>k</i>* = 0,00, soit une longueur d\'onde 2π/<i>k</i>* = <b>00,0</b>. Le domaine contient environ <b>00,0</b> motifs.');
     D.observer(host, function () { var a = A.mesurer(), b = B.mesurer(); if (a || b) dessiner(); });
     init(); D.enregistrer(self);
   }

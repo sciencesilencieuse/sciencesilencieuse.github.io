@@ -8,7 +8,7 @@
   function Jauge(host) {
     var th, ax, ay, flux, avec = true, E0;
     var S = T.cadre(host, 0.68, [-0.6, NX - 0.4, -0.55, NY - 0.45], 'Réseau de flèches de phase reliées par des liens colorés.', 560);
-    var info = T.infos(host), ctl = T.commandes(host);
+    var info = T.infos(host, 'Énergie du champ : <b>000,00</b> (au départ : 00,00). Flux dans la case : <b>−0,00</b>, inchangé par les brouillages.'), ctl = T.commandes(host);
     function id(i, j) { return j * NX + i; }
     function r(a) { return a - TAU * Math.round(a / TAU); }
     function init() {

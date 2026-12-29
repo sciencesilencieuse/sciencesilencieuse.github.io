@@ -8,7 +8,7 @@
   function Pas(host) {
     var N = 4, th = 2.2;
     var S = T.cadre(host, 0.62, [-3.1, 3.1, -1.75, 2.1], 'Rotation d\'une flèche obtenue par une suite de petits pas perpendiculaires.', 560);
-    var info = T.infos(host), ctl = T.commandes(host);
+    var info = T.infos(host, 'Longueur finale : <b>00,000</b> (il faudrait 1)'), ctl = T.commandes(host);
     function dessiner() {
       T.effacer(S); var g = S.ctx, i, x = 1, y = 0;
       g.strokeStyle = C.gris; g.lineWidth = 1.2; g.setLineDash([5, 4]); g.beginPath(); g.ellipse(S.px(0), S.py(0), Math.abs(S.px(1) - S.px(0)), Math.abs(S.py(1) - S.py(0)), 0, 0, TAU); g.stroke(); g.setLineDash([]);

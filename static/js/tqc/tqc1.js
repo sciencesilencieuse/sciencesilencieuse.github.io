@@ -71,9 +71,9 @@
       g.fillStyle = C.ocre; g.fillRect(P.px(6.5), P.py(1 + 5.3 * p), P.px(2) - P.px(0), P.py(1) - P.py(1 + 5.3 * p));
       T.trait(P, 0.6, 1, 9.4, 1, C.gris, 1.5);
       e1.texte('<b>' + nf(100 * (1 - p), 0) + '&nbsp;%</b>'); e2.texte('<b>' + nf(100 * p, 0) + '&nbsp;%</b>');
-      info.innerHTML = 'Gain des spins opposés&nbsp;: <b>' + nf(-E(U), 2) + '&nbsp;t</b>' + (U > 2 ? ' &nbsp;(l\'approximation 4t²/U, en pointillés, donne ' + nf(4 / U, 2) + '&nbsp;t)' : '');
+      info.innerHTML = 'Gain des spins opposés&nbsp;: <b>' + nf(-E(U), 2) + '&nbsp;t</b><br>' + (U > 2 ? 'L\'approximation 4t²/U, en pointillés, donne ' + nf(4 / U, 2) + '&nbsp;t.' : 'Répulsion trop faible pour l\'approximation 4t²/U.');
     }
-    var ctl = T.commandes(host), info = T.infos(host);
+    var ctl = T.commandes(host), info = T.infos(host, '<br>Répulsion trop faible pour l\'approximation 4t²/U.');
     D.slider(ctl, 'répulsion U / t', 0, 12, 0.1, U, function (v) { return nf(v, 1); }, function (v) { U = v; dessiner(); });
     dessiner(); T.suivre([S, P], dessiner);
   }

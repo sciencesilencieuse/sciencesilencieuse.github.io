@@ -42,6 +42,12 @@ csscommun = ["maths.css", "maths-matrices.css"]
     gap: 0.3em 0.6em;
     margin: 0.35em 0;
 }
+@media (max-width: 600px)
+{
+    .gj-row { flex-direction: column; }                      /* de 1 à 6 boutons : toujours une seule rangée */
+    .gj-row .gj-pills { flex-wrap: nowrap; }
+    .fig-ctl .gj-row .gj-pill, .gj-row .gj-pill { min-width: 0; padding-left: 0.4em; padding-right: 0.4em; }
+}
 .gj-lab
 {
     color: #475569;
@@ -504,7 +510,7 @@ le développement à l'ordre deux des exponentielles. **Faire un petit tour avan
 <p class="fig-ctl"><label for="gr-e">Angle $\varepsilon$&nbsp;: <span id="gr-ev" class="badge"></span></label><input type="range" id="gr-e" min="5" max="90" step="1" value="25"></p>
 </div>
 <svg id="gr-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="Orientation d'un cube après une suite de rotations"></svg>
-<p class="fig-val" id="gr-val"></p>
+<div class="reserve"><p class="fig-val" id="gr-val"></p><p class="fig-val" aria-hidden="true">Après les quatre rotations, il reste une rotation d'angle <b>000,0°</b> autour de l'axe (0,00 ; −0,00 ; −0,00), proche de l'axe <i>z</i> (exactement <i>z</i> à la limite ε → 0). Pour ε petit, l'angle vaut ε<sup>2</sup>&nbsp;: ici ε<sup>2</sup> = 000,0°. C'est la relation [<i>T</i><sub>x</sub>, <i>T</i><sub>y</sub>] = <i>T</i><sub>z</sub>.</p></div>
 </div>
 <script>
 (function () {
@@ -662,8 +668,8 @@ Les dimensions s'additionnent bien&nbsp;: $(2j\_1+1)(2j\_2+1) = \sum\_{J = |j\_1
 <p class="fig-ctl gj-row"><span class="gj-lab">Moment total $J$</span><span id="gj-Jb" class="gj-pills"></span></p>
 <p class="fig-ctl gj-row"><span class="gj-lab">Projection $M$</span><span id="gj-Mb" class="gj-pills"></span></p>
 <svg id="gj-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="À gauche, les états de la base produit dans le plan m1, m2 ; à droite, les multiplets de moment total J avec leurs projections M"></svg>
-<p class="fig-val" id="gj-val"></p>
-<p class="fig-val" id="gj-ket"></p>
+<div class="reserve fixe"><p class="fig-val" id="gj-val"></p><p class="fig-val" aria-hidden="true">$3/2 \otimes 1 = 1/2 \oplus 3/2 \oplus 5/2$&nbsp;: les dimensions s'additionnent, $4 \times 3 = 12 = 2 + 4 + 6$.</p></div>
+<div class="reserve fixe"><p class="fig-val" id="gj-ket"></p><p class="fig-val" aria-hidden="true">$|\tfrac{5}{2}, \tfrac{1}{2}\rangle = \sqrt{\tfrac{3}{10}}\,|-\tfrac{1}{2}, 1\rangle + \sqrt{\tfrac{3}{5}}\,|\tfrac{1}{2}, 0\rangle + \sqrt{\tfrac{1}{10}}\,|\tfrac{3}{2}, -1\rangle$ (somme des carrés&nbsp;: $1$).</p></div>
 <p class="fig-val note">Les deux schémas décrivent le même espace. À gauche, les $(2j_1+1)(2j_2+1)$ états $|m_1, m_2\rangle$&nbsp;; à droite, les mêmes états regroupés en multiplets de moment total $J$. La bande orange relie les états de même projection $M = m_1 + m_2$. Sur la diagonale choisie, la surface d'un disque est proportionnelle au carré du coefficient de Clebsch-Gordan (bleu pour un signe $+$, orange pour un signe $-$). Un clic sur un niveau ou sur un point change $(J, M)$.</p>
 </div>
 <script>

@@ -208,7 +208,7 @@ Dans la figure suivante, on fait tourner le point $M$ (avec le curseur ou en gli
 <p class="fig-ctl"><label for="tr-a">Angle&nbsp;: <span id="tr-ang"></span></label><input type="range" id="tr-a" min="0" max="360" step="1" value="30"></p>
 <p class="fig-ctl"><button type="button" data-d="0">0</button><button type="button" data-d="30">π/6</button><button type="button" data-d="45">π/4</button><button type="button" data-d="60">π/3</button><button type="button" data-d="90">π/2</button><button type="button" data-d="135">3π/4</button><button type="button" data-d="180">π</button><button type="button" data-d="270">3π/2</button></p>
 <svg id="tr-svg" data-adapt="1" style="cursor:crosshair" viewBox="0 0 420 300" role="img" aria-label="Le cercle trigonométrique, un point M, son cosinus, son sinus et sa tangente"></svg>
-<p class="fig-val" id="tr-val"></p>
+<div class="reserve"><p class="fig-val" id="tr-val"></p><p class="fig-val" aria-hidden="true">cos θ = −0,000 &nbsp; sin θ = −0,000 &nbsp; tan θ = non définie</p></div>
 </div>
 <script>
 (function () {

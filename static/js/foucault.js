@@ -29,7 +29,7 @@
   <button type="button" class="sec" data-k="reset">Recommencer</button>
   <span data-o="temps" style="font-variant-numeric:tabular-nums;"></span>
 </div>
-<p class="anim-info" aria-live="polite"></p>`;
+<div class="reserve"><p class="anim-info" aria-live="polite"></p><p class="anim-info" aria-hidden="true">Latitude −00,0° : sin λ ≈ −0,000. Le sol tourne sous le pendule à la vitesse Ω sin λ, et le plan d'oscillation fait un tour complet en 23 h 56 / 0,000 ≈ 00 h 00, dans le sens inverse des aiguilles d'une montre vu de dessus (hémisphère sud).</p></div>`;
 
   const $ = s => root.querySelector(s);
   const cvT = $('.anim-terre'), cvS = $('.anim-sol'), inLat = $('[data-k="lat"]');

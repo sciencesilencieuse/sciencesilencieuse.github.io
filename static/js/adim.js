@@ -60,7 +60,7 @@
     return S;
   }
   function commandes(host) { var c = el('div', 'dyn-ctl'); host.appendChild(c); return c; }
-  function infos(host) { var p = el('p', 'fig-val dyn-info'); host.appendChild(p); return p; }
+  function infos(host, textes) { var p = el('p', 'fig-val dyn-info'); host.appendChild(p); return D.reserver(p, textes); }   // textes : voir Dyn.reserver
   function horloge() {                       // pas de temps réel, borné (onglet en arrière-plan, images sautées)
     var t0 = null;
     return function () { var t = performance.now(), d = t0 === null ? 1 / 60 : (t - t0) / 1000; t0 = t; return clamp(d, 0, 0.05); };
@@ -193,7 +193,7 @@
       g.fillStyle = '#64748B'; g.beginPath(); g.arc((CX + 0.5) * sx, (CY + 0.5) * sy, RC * sx, 0, TAU); g.fill();
     }
 
-    var ctl = commandes(host), info = infos(host);
+    var ctl = commandes(host), info = infos(host, '<b>Vers la turbulence.</b> Dans la réalité, le sillage devient tridimensionnel au-delà de Re ≈ 190, ce qu\'une simulation plane ne montre pas, puis turbulent.<br>Même Re&nbsp;: un bâton de 1&nbsp;cm dans l\'eau à 0,0&nbsp;mm/s, ou un fil de 1&nbsp;mm dans l\'air à 0,0&nbsp;mm/s.<br>Fréquence de détachement mesurée&nbsp;: <i>f</i>&nbsp;<i>D</i>/<i>U</i> ≈ <b>0,00</b> (nombre de Strouhal).');
     curseurLog(ctl, 'nombre de Reynolds Re', 0, 2.4, Re, function (r) { regler(r); passages = []; texte(); });
     function texte() {
       var h;
@@ -319,7 +319,7 @@
     etAmont.e.style.textShadow = '0 0 3px rgba(11,79,124,.6)'; etAmont.e.style.fontSize = '0.85em';
     etAmont.pose(0.02, 1 - (1 - YMIN) / (YMAX - YMIN) + 0.075, 's');
 
-    var ctl = commandes(host), info = infos(host), tCaillou = 0;
+    var ctl = commandes(host), info = infos(host, '<b>Passage par le régime critique</b>&nbsp;: aucun écoulement régulier ne franchit la bosse sans changer de régime. L\'eau s\'accumule d\'un côté, bascule de l\'autre, et un <b>ressaut</b> (une marche d\'eau turbulente) apparaît ou remonte le courant.<br>■&nbsp;fluvial (Fr&nbsp;&lt;&nbsp;1)&ensp;■&nbsp;torrentiel (Fr&nbsp;&gt;&nbsp;1)'), tCaillou = 0;
     curseurLog(ctl, 'nombre de Froude Fr en amont', -0.7, 0.48, Fr, function (v) { Fr = v; });
     var bt = el('p', 'dyn-btns'); ctl.appendChild(bt);
     D.bouton(bt, 'Jeter un caillou', caillou);
@@ -412,7 +412,7 @@
     etObs.pose(OBS + 0.03, SOL - 0.05, 's'); etBande.pose(0.5, (SOL + BANDE0) / 2 - 0.006);
     etBande.e.style.fontSize = '0.85em'; etObs.e.style.fontSize = '0.9em'; etCone.e.style.fontSize = '0.9em';
 
-    var ctl = commandes(host), info = infos(host);
+    var ctl = commandes(host), info = infos(host, '<b>Supersonique</b>&nbsp;: l\'avion dépasse ses fronts, qui s\'appuient sur un cône de demi-angle arcsin(1/Ma)&nbsp;≈&nbsp;00°. L\'observateur n\'entend rien avant le passage du cône, puis reçoit d\'un coup de nombreux fronts&nbsp;: c\'est le <b>bang</b>. Les fronts suivants arrivent dans l\'ordre inverse de leur émission.');
     D.slider(ctl, 'nombre de Mach Ma', 0, 2.5, 0.01, Ma, function (v) { return nf(v, 2); }, function (v) { Ma = v; texte(); });
     var bt = el('p', 'dyn-btns'); ctl.appendChild(bt);
     D.bouton(bt, '↺ Relancer l\'avion', function () { xa = -0.08; fronts = []; tPassage = t; });
@@ -537,7 +537,7 @@
     var etRup = etiquette(S, 'longueur de rupture', '#970E53'), etRal = etiquette(S, 'ralenti ×' + RALENTI, '#64748B');
     etRal.pose(0.03, 0.04, 's'); etRal.e.style.fontSize = '0.85em';
     etRup.e.style.fontSize = '0.9em';
-    var ctl = commandes(host), info = infos(host);
+    var ctl = commandes(host), info = infos(host, '<b>Jet</b>&nbsp;: l\'inertie l\'emporte et l\'eau forme une colonne continue. Mais un cylindre liquide est instable (instabilité de Rayleigh-Plateau)&nbsp;: des renflements de longueur d\'onde ≈&nbsp;9 rayons grandissent jusqu\'à le couper en gouttes. Longueur de rupture&nbsp;: 0,0&nbsp;cm, soit 000&nbsp;diamètres&nbsp;; elle augmente avec We.<br>Robinet de 2&nbsp;mm de diamètre, vitesse de sortie 0,0&nbsp;cm/s.');
     curseurLog(ctl, 'nombre de Weber We', -1, 1.48, We, function (v) { regler(v); Vp = Math.min(Vp, 0.9 * VT); texte(); });
     function texte() {
       var h;
@@ -655,7 +655,7 @@
       b.setAttribute('aria-pressed', c[1] === 115 ? 'true' : 'false'); if (c[1] === 115) b.style.fontWeight = 'bold';
       boutons.push(b);
     });
-    var info = infos(host);
+    var info = infos(host, '<b>La pesanteur domine</b>&nbsp;: la goutte s\'étale en une flaque au sommet plat. Son épaisseur ne dépend plus du volume et tend vers 2&nbsp;<i>ℓ</i><sub>c</sub>&nbsp;sin(<i>θ</i>/2)&nbsp;≈&nbsp;0,00&nbsp;<i>ℓ</i><sub>c</sub>.<br>Hauteur&nbsp;: 0,00&nbsp;<i>ℓ</i><sub>c</sub>, contre 00,00&nbsp;<i>ℓ</i><sub>c</sub> sans pesanteur (rapport 0,00). Pour de l\'eau (<i>ℓ</i><sub>c</sub>&nbsp;≈&nbsp;2,7&nbsp;mm)&nbsp;: goutte de 000&nbsp;mL, large de 00,0&nbsp;cm.');
     function texte() {
       var R = Math.sqrt(Bo) * 2.7, vol = 4 / 3 * Math.PI * R * R * R, h;
       if (Bo < 0.1) h = '<b>La tension superficielle domine</b>&nbsp;: la goutte est une calotte de sphère, presque confondue avec la forme sans pesanteur (en pointillés).';
@@ -792,7 +792,7 @@
       g.beginPath(); g.moveTo(ax - 1, ay - 6); g.lineTo(ax - 6, ay + 3); g.lineTo(ax + 4, ay + 3); g.closePath(); g.fill();
     }
     var etT = etiquette(S, '', '#475569'); etT.pose(0.03, 0.05, 's'); etT.e.style.fontSize = '0.9em';
-    var ctl = commandes(host), info = infos(host);
+    var ctl = commandes(host), info = infos(host, '<b>L\'advection domine</b>&nbsp;: le cisaillement étire la goutte en une spirale de filaments de plus en plus fins. La diffusion n\'agit qu\'à l\'échelle de ces filaments, très efficacement puisqu\'ils sont minces&nbsp;: c\'est tout l\'intérêt de remuer.');
     curseurLog(ctl, 'nombre de Péclet Pe', 0, 5, Pe, function (v) { Pe = v; preparer(); verser(); texte(); });
     var bt = el('p', 'dyn-btns'); ctl.appendChild(bt);
     D.bouton(bt, '↺ Nouvelle goutte de lait', function () { verser(); });
@@ -895,7 +895,7 @@
       g.fillStyle = 'rgba(17,24,39,.75)'; var rp = Math.max(2, W / 260);
       for (var k = 0; k < NPART; k++) { g.beginPath(); g.arc(ppx[k] * sx, H - (BORD + ppy[k]) * sy, rp / 2, 0, TAU); g.fill(); }
     }
-    var ctl = commandes(host), info = infos(host), nuLisse = 1;
+    var ctl = commandes(host), info = infos(host, ['<b>Rouleaux de convection</b>&nbsp;: le fluide chaud monte, le froid descend, en rouleaux réguliers et stationnaires, à peu près aussi larges que la couche est épaisse. Près du seuil Ra&nbsp;≈&nbsp;1&nbsp;708, ils mettent longtemps à s\'installer.<br>Nombre de Nusselt (flux de chaleur divisé par celui de la conduction seule)&nbsp;: <b>0,00</b>.', '<b>Panaches instationnaires</b>&nbsp;: les couches chaude et froide collées aux plaques deviennent minces et lâchent des panaches qui montent et descendent irrégulièrement. À des Ra encore plus grands, la convection devient turbulente.<br>Nombre de Nusselt (flux de chaleur divisé par celui de la conduction seule)&nbsp;: <b>0,00</b>.']), nuLisse = 1;
     curseurLog(ctl, 'nombre de Rayleigh Ra', 2.5, 6, Ra, function (v) { regler(v); texte(); });
     var bt = el('p', 'dyn-btns'); ctl.appendChild(bt);
     D.bouton(bt, '↺ Fluide au repos', function () { for (var i = 0; i < N; i++) { F[0][i] = 4 / 9; for (var q = 1; q < 9; q++) F[q][i] = q < 5 ? 1 / 9 : 1 / 36; ux[i] = uy[i] = 0; } initT(); });
@@ -1046,7 +1046,7 @@
     function centre() { var s = 0, n = 0; for (var y = 0; y < NY; y++) if (Math.abs(y + 0.5 - Y0) < CORDE / 2) { s += moy[y] - U; n++; } return s / n / U; }
     var etP = etiquette(S, 'vitesse moyenne', '#334155'); etP.e.style.fontSize = '0.85em'; etP.pose(xs / NX + 0.015, 0.07, 's');
 
-    var ctl = commandes(host), info = infos(host);
+    var ctl = commandes(host), info = infos(host, ['<b>Battement lent</b>&nbsp;: le sillage ondule au rythme du battement, mais il reste disposé comme derrière un obstacle&nbsp;: tourbillons rouges (sens horaire) en haut, bleus en bas. En moyenne, le fluide est <b>ralenti</b> derrière l\'aile&nbsp;: elle freine.<br>Vitesse moyenne derrière l\'aile&nbsp;: −00&nbsp;% par rapport au courant (presque rien&nbsp;: poussée et traînée se compensent).']);
     D.slider(ctl, 'nombre de Strouhal St', 0.03, 0.5, 0.01, St, function (v) { return nf(v, 2); }, function (v) { regler(v); texte(); });
     function texte() {
       var c = centre(), etab = (t - tReglage) * w / TAU < 2.5, h;

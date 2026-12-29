@@ -7,7 +7,7 @@
 
   /* ---------- douze électrons, un siège par quantum de flux ; marches en B = 12/ν (largeurs schématiques) ---------- */
   function Hall(host) {
-    var N = 12, B = 6, d = T.duo(host), S = T.cadre(d[0], 1, [0, 1, 0, 1], 'Rangées de sièges occupées par douze électrons.', 330), P = T.cadre(d[1], 1, [-5, 42, -0.35, 3.75], 'Résistance de Hall en fonction du champ magnétique.', 330), info = T.infos(host), ctl = T.commandes(host);
+    var N = 12, B = 6, d = T.duo(host), S = T.cadre(d[0], 1, [0, 1, 0, 1], 'Rangées de sièges occupées par douze électrons.', 330), P = T.cadre(d[1], 1, [-5, 42, -0.35, 3.75], 'Résistance de Hall en fonction du champ magnétique.', 330), info = T.infos(host, '00 sièges par rangée. Remplissage ν = <b>0,00</b>, résistance <b>0,00</b> <i>h</i>/<i>e</i>².<br>Un siège sur trois est occupé. <b>Rien, dans ce dessin, n\'explique la marche.</b>'), ctl = T.commandes(host);
     var M = [[3, 0.35, 1 / 4], [4, 0.45, 1 / 3], [6, 0.95, 1 / 2], [12, 3, 1], [18, 1, 1.5], [30, 0.9, 2.5], [36, 3, 3]];
     T.etq(P, 'résistance (<i>h</i>/<i>e</i>²)', 0.8, 3.55, 's', C.doux); T.etq(P, 'champ →', 41.5, -0.18, 'e', C.doux); [1, 2, 3].forEach(function (q) { T.etq(P, String(q), -1, q, 'e', C.doux); });
     T.etq(P, 'ν = 1', 13.2, 0.78, 'c', C.bleu); T.etq(P, 'ν = ⅓', 37.4, 2.76, 'c', C.rose); T.etq(P, 'ν = 2', 8, 0.36, 's', C.bleu); T.etq(S, 'énergie ↑', 0.03, 0.96, 's', C.doux);
@@ -29,7 +29,7 @@
 
   /* ---------- tirage de Metropolis de |Ψ|² = Π r_ij^{2m} e^{−Σ r²/2} (× Π r_i² si trou) ; charge manquante = R_c²/2m − ⟨compte⟩, moyennée sur cinq cercles ---------- */
   function Danse(host) {
-    var N = 40, m = 3, trou = false, X = [], Y = [], R, H, nH, man, nM, K = 24, d = T.duo(host), S = T.cadre(d[0], 1, [-1.18, 1.18, -1.18, 1.18], 'Positions de quarante électrons dans le liquide.', 330), P = T.cadre(d[1], 1, [-0.32, 2.7, -0.28, 2.1], 'Fréquence des distances entre deux électrons.', 330), info = T.infos(host), ctl = T.commandes(host);
+    var N = 40, m = 3, trou = false, X = [], Y = [], R, H, nH, man, nM, K = 24, d = T.duo(host), S = T.cadre(d[0], 1, [-1.18, 1.18, -1.18, 1.18], 'Positions de quarante électrons dans le liquide.', 330), P = T.cadre(d[1], 1, [-0.32, 2.7, -0.28, 2.1], 'Fréquence des distances entre deux électrons.', 330), info = T.infos(host, ['Électrons manquants autour du trou : <b>0,33</b> (moyenne de 00 000 tirages)', 'Trois tours de flèche. Les électrons s\'évitent <b>beaucoup</b>.']), ctl = T.commandes(host);
     T.etq(P, 'distance →', 2.66, -0.14, 'e', C.doux); T.etq(P, 'fréquence', 0.06, 1.98, 's', C.doux); T.etq(P, '1', -0.08, 1, 'e', C.doux); var eT = T.etq(S, 'trou', 0, 0.14, 'c', C.rose);
     function zero() { H = []; for (var k = 0; k < K; k++) H.push(0); nH = 0; man = 0; nM = 0; }
     function depart() { R = Math.sqrt(2 * Math.max(1, m) * N); for (var i = 0; i < N; i++) { var r = R * Math.sqrt((i + 0.5) / N), f = 2.39996 * i; X[i] = r * Math.cos(f); Y[i] = r * Math.sin(f); } for (i = 0; i < 150; i++) balaie(); zero(); }
@@ -66,7 +66,7 @@
 
   /* ---------- chaises en anneau : un électron saute d'un siège si l'énergie de répulsion (en 1/distance) ne monte presque pas ---------- */
   function Chaises(host) {
-    var L, E, A, hor = 0, S = T.cadre(host, 0.86, [-1.55, 1.55, -1.333, 1.333], 'Anneau de sièges, un sur trois occupé par un électron.', 430), info = T.infos(host), ctl = T.commandes(host);
+    var L, E, A, hor = 0, S = T.cadre(host, 0.86, [-1.55, 1.55, -1.333, 1.333], 'Anneau de sièges, un sur trois occupé par un électron.', 430), info = T.infos(host, 'Un siège sur trois est occupé. Tout est régulier. <b>Cliquez sur un électron</b> pour le retirer.'), ctl = T.commandes(host);
     function neuf() { L = 33; E = []; A = []; for (var i = 0; i < 11; i++) { E.push(3 * i); A.push(3 * i); } }
     function vide(i) { var n = E.length; return ((E[(i + 1) % n] - E[i] + L) % L || L) - 3; } // sièges vides en trop après l'électron i
     function U(i, x) { var u = 0, j, h; for (j = 0; j < E.length; j++) if (j !== i) { h = Math.abs(E[j] - x) % L; h = Math.min(h, L - h); u += h ? 1 / h : 1e3; } return u; } // répulsion en 1/distance
@@ -91,7 +91,7 @@
 
   /* ---------- interféromètre : intensité 1 + cos(2π(φ − n/3)) ; n trous dans l'îlot ---------- */
   function Franges(host) {
-    var n = 0, t = 0, tr = [], ph = 0, V = 0.32, d = T.duo(host), S = T.cadre(d[0], 1, [-1.3, 1.3, -1.3, 1.3], 'Un courant fait le tour d\'un îlot de liquide.', 330), P = T.cadre(d[1], 1, [-0.5, 10.3, -0.45, 2.7], 'Courant transmis au cours du temps.', 330), info = T.infos(host), ctl = T.commandes(host), POS = [[-0.3, 0.12], [0.32, 0.28], [0.05, -0.36]];
+    var n = 0, t = 0, tr = [], ph = 0, V = 0.32, d = T.duo(host), S = T.cadre(d[0], 1, [-1.3, 1.3, -1.3, 1.3], 'Un courant fait le tour d\'un îlot de liquide.', 330), P = T.cadre(d[1], 1, [-0.5, 10.3, -0.45, 2.7], 'Courant transmis au cours du temps.', 330), info = T.infos(host, 'Trois trous valent un électron : l\'îlot en compte un de moins, et les franges <b>sont revenues</b>.'), ctl = T.commandes(host), POS = [[-0.3, 0.12], [0.32, 0.28], [0.05, -0.36]];
     T.etq(P, 'courant transmis', 0.2, 2.52, 's', C.doux); T.etq(P, 'champ →', 10.2, -0.22, 'e', C.doux);
     function I(x, k) { return 1 + Math.cos(TAU * (V * x - k / 3)); }
     function dessiner() {

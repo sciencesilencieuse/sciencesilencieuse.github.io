@@ -6,7 +6,7 @@
   var C = T.C, nf = D.nf, TAU = D.TAU;
 
   function Seculaire(host) {
-    var e = 0.15, X = 80, S = T.cadre(host, 0.46, [-2, X, -3.1, 3.1], 'Trois solutions de l\'oscillateur anharmonique.', 620), info = T.infos(host), ctl = T.commandes(host);
+    var e = 0.15, X = 80, S = T.cadre(host, 0.46, [-2, X, -3.1, 3.1], 'Trois solutions de l\'oscillateur anharmonique.', 620), info = T.infos(host, 'Fréquence nue : <b>1</b>. Fréquence physique, au premier ordre : <b>0,000</b>.'), ctl = T.commandes(host);
     T.etq(S, 'x', -1.4, 2.8, 's', C.doux); T.etq(S, 'temps →', X - 1, -2.8, 'e', C.doux);
     function dessiner() {
       T.effacer(S); T.trait(S, -2, 0, X, 0, C.pale, 1);
@@ -55,7 +55,7 @@
   }
 
   function XY(host) {
-    var W = 40, Hh = 24, a = new Float64Array(W * Hh), Tp = 0.5, i, S = T.cadre(host, Hh / W, [0, W, 0, Hh], 'Réseau de flèches avec ses vortex.', 640), info = T.infos(host), ctl = T.commandes(host), moy = 0;
+    var W = 40, Hh = 24, a = new Float64Array(W * Hh), Tp = 0.5, i, S = T.cadre(host, Hh / W, [0, W, 0, Hh], 'Réseau de flèches avec ses vortex.', 640), info = T.infos(host, 'Vortex et antivortex : <b>000</b> en moyenne, sur 0000 places.'), ctl = T.commandes(host), moy = 0;
     function hasard() { for (var i = 0; i < a.length; i++) a[i] = Math.random() * TAU; }
     function balaye(n) { while (n--) { var x = (Math.random() * W) | 0, y = (Math.random() * Hh) | 0, k = y * W + x, v = a[k], w = v + (Math.random() - 0.5) * 2 * Math.min(Math.PI, 1.6 * Math.sqrt(Tp) + 0.3), r = a[y * W + (x + 1) % W], l = a[y * W + (x + W - 1) % W], u = a[((y + 1) % Hh) * W + x], d = a[((y + Hh - 1) % Hh) * W + x], dE = Math.cos(v - r) + Math.cos(v - l) + Math.cos(v - u) + Math.cos(v - d) - Math.cos(w - r) - Math.cos(w - l) - Math.cos(w - u) - Math.cos(w - d); if (dE <= 0 || Math.random() < Math.exp(-dE / Tp)) a[k] = w; } }
     function pli(d) { return d - TAU * Math.round(d / TAU); }

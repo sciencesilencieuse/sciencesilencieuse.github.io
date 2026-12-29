@@ -113,7 +113,7 @@
     ctl.appendChild(bt);
     var self = { surveille: host, visible: false, anime: !calme };
     var b = D.bouton(bt, calme ? '▶ Lancer' : '❚❚ Pause', function () { self.anime = !self.anime; b.textContent = self.anime ? '❚❚ Pause' : '▶ Reprendre'; t0 = null; D.lancer(); });
-    var info = el('p', 'fig-val dyn-info', '&nbsp;'); host.appendChild(info);
+    var info = el('p', 'fig-val dyn-info', '&nbsp;'); host.appendChild(info); D.reserver(info, laval ? 'Part des billes qui vont vers l\'arrière&nbsp;: 00&nbsp;% dans le réservoir, 00&nbsp;% au col, moins de 1&nbsp;% à la sortie.' : 'Avant le col&nbsp;: 00&nbsp;% des billes vont vers l\'arrière. Dans le col&nbsp;: 00&nbsp;%, et la pression est plus basse de 00&nbsp;% qu\'avant le col.');
 
     function creer() { G = Gaz({ laval: laval, col: COL0, u: laval ? 0 : 0.4 }); G.memoire = 0.997; for (var i = 0; i < 450; i++) G.pas(0.4); }
     function suivre() {                                        // quelques trajectoires tracées

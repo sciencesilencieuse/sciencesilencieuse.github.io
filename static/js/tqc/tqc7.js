@@ -7,7 +7,7 @@
 
   function Wick(host) {
     var n = 4, groupe = false, L = [], k = 0, acc = 0;
-    var S = T.cadre(host, 0.6, [-1.75, 1.75, -1.05, 1.05], 'Points reliés deux à deux.', 480), info = T.infos(host), ctl = T.commandes(host);
+    var S = T.cadre(host, 0.6, [-1.75, 1.75, -1.05, 1.05], 'Points reliés deux à deux.', 480), info = T.infos(host, 'Câblage <b>000</b> sur <b>105</b> : deux boucles et deux lignes communes (72 câblages sur 105).'), ctl = T.commandes(host);
     function apparier(r) { if (!r.length) return [[]]; var a = r[0], o = [], i; for (i = 1; i < r.length; i++) { apparier(r.slice(1, i).concat(r.slice(i + 1))).forEach(function (q) { o.push([[a, r[i]]].concat(q)); }); } return o; }
     function init() { var r = []; for (var i = 0; i < n; i++) r.push(i); L = apparier(r); if (groupe) { // un représentant de chaque sorte d'abord
         L.sort(function () { return Math.random() - 0.5; }); } k = 0; }
@@ -41,7 +41,7 @@
     var E = 3, mu = 0.6, mode = 't', P = [], M = 1, cdf = [], d = T.duo(host);
     var A = T.cadre(d[0], 1, [-1, 1, -1, 1], 'Particules diffusées depuis une cible centrale.', 320), B = T.cadre(d[1], 1, [-18, 188, -0.16, 1.12], 'Section efficace différentielle en fonction de l\'angle.', 320);
     T.etq(B, 'angle θ', 186, -0.09, 'e', C.doux); T.etq(B, 'dσ/dΩ', -14, 1.05, 's', C.rose); T.etq(B, '90°', 90, -0.09, 'c', C.doux);
-    var info = T.infos(host), ctl = T.commandes(host);
+    var info = T.infos(host, 'Section efficace totale (unité arbitraire) : <b>0,000</b>. Cherchez E = μ.'), ctl = T.commandes(host);
     function m2(th) {
       var p2 = E * E / 4 - 1, c = Math.cos(th), t = -2 * p2 * (1 - c), u = -2 * p2 * (1 + c), s = E * E, re = 1 / (t - mu * mu), im = 0;
       if (mode === 'u') re += 1 / (u - mu * mu);
@@ -52,7 +52,7 @@
       var i, s = 0; M = 0; cdf = [0]; var th0 = 0.06;
       for (i = 0; i <= 180; i++) { var v = m2(Math.max(th0, i * Math.PI / 180)); if (v > M) M = v; s += v * Math.sin(i * Math.PI / 180); cdf.push(s); }
       var tot = s * TAU * Math.PI / 180 / (E * E); cdf = cdf.map(function (x) { return x / s; }); P = [];
-      info.innerHTML = 'Section efficace totale (unité arbitraire) : <b>' + nf(tot, tot < 1 ? 3 : 1) + '</b>' + (mode === 's' ? (Math.abs(E - mu) < 0.12 ? '. <b style="color:' + C.rose + '">Résonance&nbsp;!</b>' : mu > 2.05 ? '. Cherchez E = μ.' : '') : '') + '.';
+      info.innerHTML = 'Section efficace totale (unité arbitraire) : <b>' + nf(tot, tot < 1 ? 3 : 1) + '</b>.' + (mode === 's' ? (Math.abs(E - mu) < 0.12 ? ' <b style="color:' + C.rose + '">Résonance&nbsp;!</b>' : mu > 2.05 ? ' Cherchez E = μ.' : '') : '');
     }
     function tirer() { var r = Math.random(), i = 0; while (i < 180 && cdf[i + 1] < r) i++; return i * Math.PI / 180 * (Math.random() < 0.5 ? 1 : -1); }
     function dessiner() {

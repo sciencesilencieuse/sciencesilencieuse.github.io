@@ -46,6 +46,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 .dyn-btns button[aria-pressed="true"] { background: #004D80; color: #fff; }
 .tqc-duo { margin-top: 0.8em; display: flex; flex-wrap: wrap; gap: 0.8em; justify-content: center; }
 .tqc-duo > div { flex: 1 1 15rem; min-width: 0; }
+.dyn-info { max-width: none; }
 .tqc-sous { text-align: center; font-size: 0.88em; color: #475569; margin: 0.2em 0 0.3em; }
 @media (max-width: 480px)
 {

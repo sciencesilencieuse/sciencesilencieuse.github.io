@@ -36,7 +36,7 @@
 
   function Yukawa(host) {
     var m = 0.7, r = 2.4, S = T.cadre(host, 0.46, [-6, 6, -3.1, 0.9], 'Creux du champ autour de deux sources.', 620);
-    var er = T.etq(S, '', 0, 0.55, 'c', C.encre), info = T.infos(host), ctl = T.commandes(host);
+    var er = T.etq(S, '', 0, 0.55, 'c', C.encre), info = T.infos(host, 'Portée 1/m : <b>infinie</b>. Force : <b>000,0</b> (elle vaudrait 000,0 si m = 0).'), ctl = T.commandes(host);
     var P = T.cadre(host, 0.36, [0, 7, -1.7, 0.25], 'Énergie en fonction de la distance.', 420);
     T.etq(P, 'écart r', 6.9, 0.14, 'e', C.doux); T.etq(P, 'énergie V(r)', 6.9, -1.45, 'e', C.rose); var ep = T.etq(P, '1/m', 0, 0.14, 'c', C.ocre);
     function f(d) { d = Math.sqrt(d * d + 0.12); return Math.exp(-m * d) / d; }

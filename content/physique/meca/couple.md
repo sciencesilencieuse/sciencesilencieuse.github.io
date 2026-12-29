@@ -153,6 +153,7 @@ La figure rend la relation visible. Deux masses égales avec $r\_2 = 2r\_1$ et $
 <style>
 #cp-fig .sch-l { text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; }
 #cp-fig .cp-val { display: grid; grid-template-columns: max-content 1fr; gap: 0.3em 1.2em; text-align: left; max-width: 36rem; margin: 0.7em auto; font-size: 0.95em; color: #334155; line-height: 1.45; }
+#cp-av { display: inline-block; min-width: 6.4em; }
 #cp-fig .cp-val .k { color: #64748B; }
 #cp-fig .cp-val .ok { color: #006C65; font-weight: bold; }
 #cp-fig .cp-btns { margin: 0.5em 0 0.2em; }

@@ -150,7 +150,7 @@ Le second terme est la somme des termes d'indice pair&nbsp;: ils disparaissent, 
 <p class="fig-ctl"><label>premiers éliminés <i>k</i> <span class="badge" id="rz1-kv">0</span></label><input type="range" id="rz1-k" min="0" max="25" step="1" value="0"></p>
 <p class="dyn-btns"><button type="button" id="rz1-go"></button></p>
 </div>
-<p class="fig-val dyn-info" id="rz1-out"></p>
+<div class="reserve"><p class="fig-val dyn-info" id="rz1-out"></p><p class="fig-val dyn-info" aria-hidden="true">Premiers utilisés&nbsp;: 2, 3, 5, 7, …, 00.<br>Produit = <b>0,0000</b> (ζ(<i>s</i>) = 0,0000)<br>Somme restante ζ/produit = 0,0000 → 1</p></div>
 </div>
 <p class="dyn-cap">Le crible d'Euler. À gauche, les entiers de $1$ à $64$&nbsp;: à chaque étape, on barre les multiples d'un nouveau nombre premier (couleur de ce premier). À droite, le produit des $k$ premiers facteurs $\frac{1}{1 - p^{-s}}$, en fonction de $k$, se rapproche de la valeur de la série (en magenta). La somme restante $\zeta(s) / \text{produit}$ est ce qu'il reste des termes de la série&nbsp;: elle tend vers $1$. Plus $s$ est proche de $1$, plus la convergence est lente.</p>
 </div>
@@ -251,7 +251,7 @@ Cette série converge dans le disque de centre $c$ et de rayon $|1 - c|$, la dis
 <p class="fig-ctl"><label>termes de la série <span class="badge" id="rz2-nv">30</span></label><input type="range" id="rz2-n" min="1" max="80" step="1" value="30"></p>
 <p class="dyn-btns"><button type="button" id="rz2-ch">Prolonger de proche en proche</button> <button type="button" id="rz2-rs">↺ Recommencer</button></p>
 </div>
-<p class="fig-val dyn-info" id="rz2-out"></p>
+<div class="reserve"><p class="fig-val dyn-info" id="rz2-out"></p><p class="fig-val dyn-info" aria-hidden="true">centre <i>c</i> = −0,00 + 0,00 i, rayon = |1 − <i>c</i>| = 0,00<br>point <i>z</i> = −0,00 + 0,00 i, distance à <i>c</i> = 0,00 : <b>hors du disque, la série diverge</b><br>valeur de 1/(1 − <i>z</i>) = 0,000 + 0,000 i<br>somme de 00 termes de la série en <i>c</i> = −000,000 + 0000,000 i (écart 0000,000)<br>somme de 00 termes de la série en 0 (1 + <i>z</i> + <i>z</i><sup>2</sup> + …) = −000,000 + 0000,000 i (écart 0000,000)</p></div>
 </div>
 <p class="dyn-cap">Le disque de convergence de la série de Taylor de $\frac{1}{1 - z}$ en $c$ (en vert) a pour rayon la distance de $c$ au pôle $1$. Déplacez $c$ et le point $z$. Dans le disque, la somme partielle s'approche de $\frac{1}{1 - z}$&nbsp;; en dehors, elle diverge, alors que $\frac{1}{1 - z}$ reste définie. Le bouton fait avancer le centre de proche en proche autour du pôle&nbsp;: les disques (pointillés) se recouvrent et finissent par atteindre l'autre côté de $1$. Placez alors $z$ dans le dernier disque&nbsp;: la série en $0$ y diverge, la série en $c$ donne la bonne valeur.</p>
 </div>
@@ -292,7 +292,7 @@ Le crochet est nul&nbsp;: en $0$ parce que $\operatorname{Re}(s) > 0$, en $+\inf
 <p class="fig-ctl"><label>point <i>x</i> <span class="badge" id="rz3-xv">−0,50</span></label><input type="range" id="rz3-x" min="-4.3" max="4.3" step="0.01" value="-0.5"></p>
 <p class="dyn-btns"><button type="button" id="rz3-go"></button></p>
 </div>
-<p class="fig-val dyn-info" id="rz3-out"></p>
+<div class="reserve"><p class="fig-val dyn-info" id="rz3-out"></p><p class="fig-val dyn-info" aria-hidden="true">Γ(−4,30) = Γ(0,70) / [(−4,30) · (−3,30) · (−2,30) · (−1,30) · (−0,30)] = 0,0000 / −00,0000 = <b>−0,0000</b> (point pas encore atteint par le prolongement)</p></div>
 </div>
 <p class="dyn-cap">La fonction $\Gamma$ sur la droite réelle. Les points sont la factorielle. La courbe bleue est donnée par l'intégrale d'Euler ($x > 0$). Chaque étape de prolongement (curseur) utilise $\Gamma(x) = \Gamma(x + 1)/x$ pour passer à l'intervalle de gauche. Les verticales magenta sont les pôles. Le curseur $x$ affiche le calcul de $\Gamma(x)$ par cette relation.</p>
 </div>
@@ -334,7 +334,7 @@ Or $2 \sum (2n)^{-s} = 2 \cdot 2^{-s}\zeta(s) = 2^{1-s}\zeta(s)$. D'où $\bigl(1
 <p class="fig-ctl"><label>point <i>s</i> <span class="badge" id="rz4-sv">0,50</span></label><input type="range" id="rz4-s" min="-4.5" max="4.2" step="0.01" value="0.5"></p>
 <p class="dyn-btns"><button type="button" id="rz4-go"></button></p>
 </div>
-<p class="fig-val dyn-info" id="rz4-out"></p>
+<div class="reserve"><p class="fig-val dyn-info" id="rz4-out"></p><p class="fig-val dyn-info" aria-hidden="true">en <i>s</i> = −0,00 : <b>ζ(<i>s</i>) = −0,0000</b> ; somme partielle de la série = <b>0000000,000</b> ; série alternée / (1 − 2<sup>1−<i>s</i></sup>) = <b>(non définie)</b></p></div>
 </div>
 <p class="dyn-cap">La fonction $\zeta$ sur la droite réelle. À droite de $1$ (zone orange), la somme partielle de la série (orange) converge vers $\zeta(s)$ quand le nombre de termes augmente. Entre $0$ et $1$ (zone verte), elle diverge, mais la série alternée divisée par $1 - 2^{1-s}$ (verte) converge, lentement, vers la même courbe que celle que donne le prolongement (bleue). À gauche de $0$, aucune des deux séries ne marche&nbsp;: la courbe bleue vient de l'équation fonctionnelle ci-dessous. Les points sont les valeurs $\zeta(2) = \frac{\pi^2}{6}$, $\zeta(0) = -\frac{1}{2}$, $\zeta(-1) = -\frac{1}{12}$&nbsp;; les cercles sont les zéros en $-2$ et $-4$.</p>
 </div>
@@ -427,7 +427,7 @@ Une autre façon de voir les zéros&nbsp;: suivre la courbe décrite par $\zeta\
 <p class="fig-ctl"><label>hauteur <i>t</i> <span class="badge" id="rz6-tv">0,00</span></label><input type="range" id="rz6-t" min="0" max="52" step="0.02" value="0"></p>
 <p class="dyn-btns"><button type="button" id="rz6-go"></button></p>
 </div>
-<p class="fig-val dyn-info" id="rz6-out"></p>
+<div class="reserve"><p class="fig-val dyn-info" id="rz6-out"></p><p class="fig-val dyn-info" aria-hidden="true"><i>t</i> = 00,00 : ζ(½ + <i>it</i>) = −0,000 − 0,000 i, |ζ| = 0,000 — zéros déjà franchis : <b>00</b> <b>(la courbe passe près de l'origine)</b></p></div>
 </div>
 <p class="dyn-cap">À gauche, la courbe $t \mapsto \zeta\left(\frac{1}{2} + \mathrm{i}t\right)$ dans le plan complexe. Elle s'enroule en boucles, et chaque passage par l'origine est un zéro de $\zeta$ sur la droite critique. À droite, son module, qui s'annule aux zéros connus (traits magenta sur l'axe).</p>
 </div>
@@ -451,7 +451,7 @@ Cette approximation est le **théorème des nombres premiers**, démontré en 18
 <p class="fig-ctl"><label>jusqu'à <i>x</i> = <span class="badge" id="rz8-xv">3 162</span></label><input type="range" id="rz8-x" min="1.4" max="5" step="0.01" value="3.5"></p>
 <p class="dyn-btns"><button type="button" id="rz8-go"></button></p>
 </div>
-<p class="fig-val dyn-info" id="rz8-out"></p>
+<div class="reserve"><p class="fig-val dyn-info" id="rz8-out"></p><p class="fig-val dyn-info" aria-hidden="true"><i>x</i> = 000 000 : π(<i>x</i>) = <b>0 000</b>, li(<i>x</i>) = 0000,0, <i>x</i>/ln <i>x</i> = 0000,0 ; écart π − li = <b>−00,0</b>, enveloppe √<i>x</i> ln <i>x</i>/(8π) = 000,0</p></div>
 </div>
 <p class="dyn-cap">Le nombre de nombres premiers $\pi(x)$ (en noir, un escalier), comparé à $\frac{x}{\ln x}$ (en orange) et à $\mathrm{li}(x)$ (en vert, pointillés). Le logarithme intégral suit l'escalier de très près. En bas&nbsp;: l'écart $\pi(x) - \mathrm{li}(x)$. Il reste bien en dessous de $\pm\frac{\sqrt{x}\ln x}{8\pi}$ (pointillés bleus, tracés pour $x \ge 2657$), la borne que garantirait l'hypothèse de Riemann.</p>
 </div>
@@ -556,7 +556,7 @@ La figure suivante montre les deux formules à l'œuvre. Le bouton $\pi(x)$ ou $
 <p class="fig-ctl"><label>zéros utilisés <i>K</i> <span class="badge" id="rz7-kv">0</span></label><input type="range" id="rz7-k" min="0" max="79" step="1" value="0"></p>
 <p class="dyn-btns"><button type="button" id="rz7-go"></button></p>
 </div>
-<p class="fig-val dyn-info" id="rz7-out"></p>
+<div class="reserve"><p class="fig-val dyn-info" id="rz7-out"></p><p class="fig-val dyn-info" aria-hidden="true">écart quadratique moyen avec π(<i>x</i>) sur [3 ; 000] : <i>x</i>/ln <i>x</i> → <b>0,00</b> ; avec <b>00</b> zéros → <b>0,00</b><br>sans zéro : la fonction <i>R</i> de Riemann, déjà très proche de l'escalier</p></div>
 </div>
 <p class="dyn-cap">Reconstruction de l'escalier des nombres premiers à partir des zéros de $\zeta$. L'escalier noir est $\pi(x)$, le nombre de nombres premiers inférieurs ou égaux à $x$ (formule de Riemann), ou $\psi(x)$, la somme des $\ln p$ pour les puissances de nombres premiers $p^k \le x$ (formule explicite). Avec $K = 0$, la courbe orange est la tendance lisse&nbsp;: la fonction $R$ de Riemann pour $\pi$ (déjà plus proche de l'escalier que la courbe grise $\mathrm{li}(x)$), la courbe $x - \ln 2\pi - \frac{1}{2}\ln(1 - x^{-2})$ pour $\psi$. Chaque zéro ajouté apporte une onde (en vert, en bas)&nbsp;: les marches se dessinent de plus en plus nettement aux nombres premiers (pour $\pi$) ou à leurs puissances $2, 3, 4, 5, 7, 8, 9, \dots$ (pour $\psi$), et la courbe orange tend vers l'escalier.</p>
 </div>

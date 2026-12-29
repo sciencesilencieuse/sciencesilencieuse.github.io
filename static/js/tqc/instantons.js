@@ -24,7 +24,7 @@
   }
   function Gamow(host) {
     var n = 1, x = 0, sens = 1, petit = host.clientWidth < 480;
-    var S = T.cadre(host, petit ? 0.6 : 0.42, [-3, 80, -11, 34], 'Barrière électrique autour d\'un noyau.', 620), P = T.cadre(host, petit ? 0.85 : 0.5, [3.2, 9.6, -9, 20], 'Durée de vie selon l\'énergie de la particule alpha.', 620), info = T.infos(host), ctl = T.commandes(host);
+    var S = T.cadre(host, petit ? 0.6 : 0.42, [-3, 80, -11, 34], 'Barrière électrique autour d\'un noyau.', 620), P = T.cadre(host, petit ? 0.85 : 0.5, [3.2, 9.6, -9, 20], 'Durée de vie selon l\'énergie de la particule alpha.', 620), info = T.infos(host, '<b>Polonium 000</b>. À traverser : 00 fm. Probabilité à chaque essai : 10<sup>−00</sup>.<br>Durée de vie calculée : <b>000 milliards d\'années</b>. Mesurée : <b>0,16 milliseconde</b>.'), ctl = T.commandes(host);
     T.etq(S, 'énergie (MeV)', 14, 31, 's', C.doux); T.etq(S, 'distance au centre', 79, -2.6, 'e', C.doux); T.etq(P, 'énergie de l\'alpha (MeV)', 9.5, 18.6, 'e', C.doux);
     [[-5, '10 µs'], [0, '1 s'], [5, '1 jour'], [10, '300 ans'], [15, '30 millions d\'années']].forEach(function (q) { T.etq(P, q[1], 3.25, q[0] + 0.9, 's', C.doux); });
     [4, 5, 6, 7, 8, 9].forEach(function (e) { T.etq(P, e, e, -7.9 + (petit ? 1.6 : 0), 'c', C.doux); });
@@ -54,7 +54,7 @@
   /* ---------- double puits V = h (1 − q²/a²)², m = ħ = 1 ; instanton q = a tanh(√(2h) τ / a) ---------- */
   function Renverse(host) {
     var h = 2, a = 1.2, but = 1, s = 1, t = 0, d = T.duo(host);
-    var S = T.cadre(d[0], 0.95, [-3.4, 3.4, -7.2, 7.2], 'Paysage à deux vallées, à l\'endroit ou renversé.', 340), P = T.cadre(d[1], 0.95, [-4.4, 4.4, -3.1, 3.1], 'Position de la bille au cours du temps.', 340), info = T.infos(host), ctl = T.commandes(host);
+    var S = T.cadre(d[0], 0.95, [-3.4, 3.4, -7.2, 7.2], 'Paysage à deux vallées, à l\'endroit ou renversé.', 340), P = T.cadre(d[1], 0.95, [-4.4, 4.4, -3.1, 3.1], 'Position de la bille au cours du temps.', 340), info = T.infos(host, 'La bille n\'a pas l\'énergie de passer. <i>S</i>₀ = <b>00,0 ħ</b>, soit environ une chance sur <b>000 000</b>.'), ctl = T.commandes(host);
     var nom = T.etq(S, '', -3.25, 6.5, 's', C.bleu), tps = T.etq(P, '', 4.3, -2.75, 'e', C.doux); T.etq(P, 'position', -4.25, 2.75, 's', C.doux);
     function V(q) { var u = 1 - q * q / (a * a); return h * u * u; }
     function pos(u) { return but > 0 ? -a + 0.12 * a * Math.sin(5 * u) : a * Math.tanh(Math.sqrt(2 * h) * u / a); }
@@ -79,7 +79,7 @@
   /* ---------- foule : N rangées d'atomes à deux états, en temps imaginaire (Metropolis) ---------- */
   function Foule(host) {
     var N = 1, L = 240, KT = 0.9, KX = 0.4, A = [], age = 0, S = T.cadre(host, 0.34, [0, 1, 0, 1], 'Histoires d\'atomes qui choisissent entre deux états.', 640), info, ctl, im = document.createElement('canvas');
-    T.sous(host, 'temps imaginaire →'); info = T.infos(host); ctl = T.commandes(host);
+    T.sous(host, 'temps imaginaire →'); info = T.infos(host, '<b>00</b> atomes attachés : <b>aucune</b> traversée. Le choix est fait.'); ctl = T.commandes(host);
     function champ(i, j) { return KT * ((j ? A[i][j - 1] : 0) + (j < L - 1 ? A[i][j + 1] : 0)) + KX * ((i ? A[i - 1][j] : 0) + (i < N - 1 ? A[i + 1][j] : 0)); }
     function balayer() { for (var k = N * L; k--;) { var i = Math.random() * N | 0, j = Math.random() * L | 0; if (Math.random() < Math.exp(-2 * A[i][j] * champ(i, j))) A[i][j] = -A[i][j]; } }
     // bascule de tout ce qui suit une colonne : sert seulement à préparer une histoire typique
@@ -101,7 +101,7 @@
   /* ---------- bulle de vide : tension 1, gain e, rayon R = 3/e ; r² + τ² = R² puis r² − t² = R² ---------- */
   function Bulle(host) {
     var e = 1.2, R = 3 / e, y = -3.4, d = T.duo(host);
-    var S = T.cadre(d[0], 1.15, [-6, 6, -4.2, 9.6], 'Bulle dans l\'espace-temps : une demi-sphère, puis une hyperbole.', 380), P = T.cadre(d[1], 1.15, [-0.35, 5.2, -20, 26], 'Énergie d\'une bulle selon son rayon.', 380), info = T.infos(host), ctl = T.commandes(host);
+    var S = T.cadre(d[0], 1.15, [-6, 6, -4.2, 9.6], 'Bulle dans l\'espace-temps : une demi-sphère, puis une hyperbole.', 380), P = T.cadre(d[1], 1.15, [-0.35, 5.2, -20, 26], 'Énergie d\'une bulle selon son rayon.', 380), info = T.infos(host, 'La paroi va à <b>00 %</b> de la vitesse de la lumière.<br>Rayon à la naissance : <b>00,0</b>. Probabilité : 10<sup>−000</sup>.'), ctl = T.commandes(host);
     T.etq(S, 'vrai temps ↑', -5.85, 9.1, 's', C.encre); T.etq(S, 'temps imaginaire', -5.85, -3.7, 's', C.encre); T.etq(S, 'nouveau vide', 0, 7.2, 'c', '#7A4406'); T.etq(P, 'énergie', 0.1, 24, 's', C.doux); T.etq(P, 'rayon de la bulle', 5.1, -18.3, 'e', C.doux); var lr = T.etq(P, '<i>R</i>', 1, -4, 'c', C.rose);
     function rayon(t) { return t < 0 ? (t > -R ? Math.sqrt(R * R - t * t) : 0) : Math.sqrt(R * R + t * t); }
     function E(r) { return 4 * Math.PI * r * r * (1 - r * e / 3); }

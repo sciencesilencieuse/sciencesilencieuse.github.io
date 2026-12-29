@@ -9,7 +9,7 @@
 
   /* ---------- écho : envoi à 1, réception à k (montre de Bob), retour à k² ---------- */
   function Radar(host) {
-    var v = 0.6, t = 0, k, S = T.cadre(host, 1.05, [-1.1, 5, -0.35, 6.055], 'Diagramme d\'espace-temps : un éclair part d\'Alice, atteint Bob et revient.', 430), info = T.infos(host), ctl = T.commandes(host);
+    var v = 0.6, t = 0, k, S = T.cadre(host, 1.05, [-1.1, 5, -0.35, 6.055], 'Diagramme d\'espace-temps : un éclair part d\'Alice, atteint Bob et revient.', 430), info = T.infos(host, 'Pour Alice, Bob reçoit l\'éclair à la date <b>0,00 h</b>, à la distance <b>0,00</b>. La montre de Bob indique <b>0,00 h</b>.<br>0,00² − 0,00² = <b>0,00</b> = 0,00²'), ctl = T.commandes(host);
     var eA = T.etq(S, 'Alice', -0.15, 5.8, 'e', C.bleu), eB = T.etq(S, 'Bob', 0, 0, 's', C.rose), e1 = T.etq(S, '1 h', -0.2, 1, 'e', C.bleu), e2 = T.etq(S, '', 0, 0, 's', C.rose), e3 = T.etq(S, '', -0.2, 0, 'e', C.bleu), eM = T.etq(S, '', -0.2, 0, 'e', C.doux);
     T.etq(S, 'espace →', 4.95, -0.15, 'e', C.doux);
     function calc() { k = Math.sqrt((1 + v) / (1 - v)); }
@@ -35,7 +35,7 @@
 
   /* ---------- écraser la carte : t' − x' = k (t − x), t' + x' = (t + x)/k ; E est repéré par (a, b) = (t − x, t + x) pour Alice ---------- */
   function Ecrase(host) {
-    var v = 0, k = 1, a = 1, b = 3, R = 3.3, S = T.cadre(host, 1, [-R, R, -R, R], 'Carte de l\'espace-temps déformée par un changement d\'observateur.', 440), info = T.infos(host), ctl = T.commandes(host), pts = [], i, j;
+    var v = 0, k = 1, a = 1, b = 3, R = 3.3, S = T.cadre(host, 1, [-R, R, -R, R], 'Carte de l\'espace-temps déformée par un changement d\'observateur.', 440), info = T.infos(host, 'E : <i>t</i> = <b>−0,00</b>, <i>x</i> = <b>−0,00</b>. <i>t</i>² − <i>x</i>² = <b>−0,00</b>, toujours.<br>Pour cet observateur, E est <b>en même temps que O</b>. D\'autres diront le contraire.'), ctl = T.commandes(host), pts = [], i, j;
     for (i = -4; i <= 4; i++) for (j = -4; j <= 4; j++) pts.push([i, j]);
     T.etq(S, 'temps', 0.12, R - 0.2, 's', C.doux); T.etq(S, 'espace', R - 0.08, -0.22, 'e', C.doux); var eE = T.etq(S, '<b>E</b>', 0, 0, 's', C.rose); T.etq(S, '<b>O</b>', -0.14, -0.22, 'e', C.encre);
     function xt(p, q) { p *= k; q /= k; return [(q - p) / 2, (p + q) / 2]; }
@@ -65,7 +65,7 @@
 
   /* ---------- ligne d'univers à déformer entre (0, 0) et (0, 10) ; neuf points mobiles ---------- */
   function Detour(host) {
-    var N = 10, V = 0.999, X, S = T.cadre(host, 0.98, [-5.6, 5.6, -0.5, 10.476], 'Deux lignes d\'univers entre deux rendez-vous.', 430), info = T.infos(host), ctl = T.commandes(host), j = 5;
+    var N = 10, V = 0.999, X, S = T.cadre(host, 0.98, [-5.6, 5.6, -0.5, 10.476], 'Deux lignes d\'univers entre deux rendez-vous.', 430), info = T.infos(host, 'Alice a vieilli de <b>10 ans</b>, Bob de <b>10,0 ans</b>. On ne peut pas faire mieux.'), ctl = T.commandes(host), j = 5;
     T.etq(S, 'départ', 0.3, -0.12, 's', C.doux); T.etq(S, 'retrouvailles', 0.3, 10.15, 's', C.doux); T.etq(S, 'Alice', -0.2, 3.5, 'e', C.bleu); var eB = T.etq(S, 'Bob', 0, 0, 's', C.rose);
     function met(f) { X = []; for (var i = 0; i <= N; i++) X.push(f(i)); dessiner(); }
     function dessiner() {
@@ -87,7 +87,7 @@
 
   /* ---------- somme de deux flèches (p, E) ---------- */
   function Masse(host) {
-    var m = 0, p1 = 2, p2 = -1.5, S = T.cadre(host, 0.86, [-4.2, 4.2, -0.45, 6.774], 'Deux flèches énergie-impulsion mises bout à bout.', 460), info = T.infos(host), ctl = T.commandes(host);
+    var m = 0, p1 = 2, p2 = -1.5, S = T.cadre(host, 0.86, [-4.2, 4.2, -0.45, 6.774], 'Deux flèches énergie-impulsion mises bout à bout.', 460), info = T.infos(host, 'Masses séparées : <b>50</b> et <b>50</b>. Masse de l\'ensemble : √(100,00² − 00,00²) = <b>100,00</b>.'), ctl = T.commandes(host);
     T.etq(S, 'énergie', 0.15, 6.55, 's', C.doux); T.etq(S, 'impulsion', 4.15, -0.22, 'e', C.doux); var eM = T.etq(S, '', 0, 0, 'e', C.vert);
     function en(p) { return Math.sqrt(p * p + m * m); }
     function dessiner() {

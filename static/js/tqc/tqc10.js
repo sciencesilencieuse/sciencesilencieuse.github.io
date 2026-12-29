@@ -61,7 +61,7 @@
   }
 
   function Vortex(host) {
-    var V = [[-1.1, 0.2, 1], [1.1, -0.2, -1]], pris = -1, S = T.cadre(host, 0.62, [-3.2, 3.2, -1.98, 1.98], 'Champ de flèches autour de vortex déplaçables.', 560), info = T.infos(host), ctl = T.commandes(host), B = [0, 0, 1.7], img = document.createElement('canvas'); img.width = 128; img.height = 80;
+    var V = [[-1.1, 0.2, 1], [1.1, -0.2, -1]], pris = -1, S = T.cadre(host, 0.62, [-3.2, 3.2, -1.98, 1.98], 'Champ de flèches autour de vortex déplaçables.', 560), info = T.infos(host, 'Tours comptés par la boucle : <b>+0</b>. Énergie : <b>00,0</b> (unité v²).'), ctl = T.commandes(host), B = [0, 0, 1.7], img = document.createElement('canvas'); img.width = 128; img.height = 80;
     function ang(x, y) { var a = 0; V.forEach(function (v) { a += v[2] * Math.atan2(y - v[1], x - v[0]); }); return a; }
     function amp(x, y) { var a = 1; V.forEach(function (v) { var r = Math.hypot(x - v[0], y - v[1]); a *= Math.tanh(r / 0.28); }); return a; }
     function energie() { var e = 0, h = 0.08, x, y; for (x = -3.2; x < 3.2; x += h) for (y = -1.98; y < 1.98; y += h) { var gx = 0, gy = 0; V.forEach(function (v) { var X = x + h / 2 - v[0], Y = y + h / 2 - v[1], r2 = X * X + Y * Y + 0.01; gx += -v[2] * Y / r2; gy += v[2] * X / r2; }); var a = amp(x + h / 2, y + h / 2); e += (gx * gx + gy * gy) * a * a * h * h / 2; } return e; }
@@ -81,7 +81,7 @@
 
   function Tresse(host) {
     var eta = 1 / 3, n = 0, cible = 0, a = 0, S = null, d = T.duo(host); S = T.cadre(d[0], 1.15, [-1.5, 1.5, -0.35, 3.1], 'Lignes d\'univers de deux particules.', 300); var P = T.cadre(d[1], 1.15, [-1.4, 1.4, -1.5, 1.72], 'Phase accumulée.', 300);
-    T.etq(S, 'temps ↑', -1.42, 3, 's', C.doux); T.etq(P, 'phase', 0, 1.55, 'c', C.doux); var info = T.infos(host), ctl = T.commandes(host), pas = 0.42;
+    T.etq(S, 'temps ↑', -1.42, 3, 's', C.doux); T.etq(P, 'phase', 0, 1.55, 'c', C.doux); var info = T.infos(host, 'Échanges : <b>00</b>. Anyon : chaque échange tourne la phase de 000°.'), ctl = T.commandes(host), pas = 0.42;
     function dessiner() {
       T.effacer(S); var g = S.ctx, k, i, tours = Math.max(6, Math.abs(a) / Math.PI), H = 2.9, h = H / tours, m = Math.abs(a) / Math.PI, s = a < 0 ? -1 : 1, seg = [];
       for (i = 0; i < 160; i++) { var z = m * i / 160, z2 = m * (i + 1) / 160; for (k = 0; k < 2; k++) { var p = s * z * Math.PI + k * Math.PI, q = s * z2 * Math.PI + k * Math.PI; seg.push([Math.sin(p), 0.75 * Math.cos(p), z * h + 0.09 * Math.sin(p) * -1, 0.75 * Math.cos(q), z2 * h - 0.09 * Math.sin(q), k ? C.rose : C.bleu]); } }

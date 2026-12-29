@@ -108,7 +108,7 @@ est une fonction **affine** de $(x, y)$&nbsp;: les compositions pour lesquelles 
 <div class="duo"><svg id="s1-map" data-adapt="1" viewBox="0 0 300 290" role="img" aria-label="Carte des compositions pour lesquelles le taux global du premier groupe est supérieur ou inférieur à celui du second" style="cursor:crosshair"></svg>
 <svg id="s1-path" data-adapt="1" viewBox="0 0 300 245" role="img" aria-label="Effectifs et succès cumulés des deux groupes, strate par strate"></svg></div>
 <div style="overflow-x:auto"><table class="tbl s1-tbl" id="s1-tbl"></table></div>
-<p class="fig-val" id="s1-val"></p>
+<div class="reserve"><p class="fig-val" id="s1-val"></p><p class="fig-val" aria-hidden="true"><b>Inversion de Simpson</b>&nbsp;: Femmes font mieux dans chaque strate, mais moins bien sur l'ensemble. Les taux sont ceux de Berkeley en 1973 pour deux des six plus grands départements&nbsp;; les autres départements ne sont pas pris en compte.</p></div>
 <p class="fig-val note">Dans la carte, on clique ou l'on fait glisser le point (ou l'on utilise les curseurs). Les deux groupes comptent le même nombre d'individus dans le schéma du bas.</p>
 </div>
 <script>
@@ -293,7 +293,7 @@ Dans la figure suivante, on peut décocher la couleur des espèces pour voir le 
 <p class="fig-ctl"><label for="s2-bg">Pente entre les groupes&nbsp;: <span id="s2-bgv" class="badge"></span></label><input type="range" id="s2-bg" min="-1.5" max="1.5" step="0.05" value="-1"></p>
 </div>
 <svg id="s2-svg" data-adapt="1" viewBox="0 0 300 250" role="img" aria-label="Nuage de points, droites de régression globale et par groupe"></svg>
-<p class="fig-val" id="s2-val"></p>
+<div class="reserve fixe"><p class="fig-val" id="s2-val"></p><p class="fig-val" aria-hidden="true">Tous les points confondus&nbsp;: pente −0,00, corrélation $r = -0,00$.<br>Chinstrap&nbsp;: pente −0,00, $r = -0,00$<br>Chinstrap&nbsp;: pente −0,00, $r = -0,00$<br>Chinstrap&nbsp;: pente −0,00, $r = -0,00$</p></div>
 <p class="fig-val note" id="s2-note"></p>
 </div>
 <script>

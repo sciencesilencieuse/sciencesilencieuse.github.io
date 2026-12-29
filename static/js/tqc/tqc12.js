@@ -28,7 +28,7 @@
   }
 
   function Flot(host) {
-    var eps = 1, S = T.cadre(host, 0.62, [-0.62, 0.62, -0.1, 0.62], 'Flot dans le plan de la masse au carré et du couplage.', 600), info = T.infos(host), ctl = T.commandes(host), B = [], sep = [];
+    var eps = 1, S = T.cadre(host, 0.62, [-0.62, 0.62, -0.1, 0.62], 'Flot dans le plan de la masse au carré et du couplage.', 600), info = T.infos(host, 'Dimension : <b>0,00</b>. Le couplage s\'efface : la théorie sans fluctuations est exacte, ν = <b>0,5</b>.'), ctl = T.commandes(host), B = [], sep = [];
     T.etq(S, 'm²', 0.6, 0.03, 'e', C.doux); T.etq(S, 'λ / 16π²', 0.012, 0.59, 's', C.doux); T.etq(S, 'aimanté', -0.6, 0.02, 's', C.vert); T.etq(S, 'désordonné', 0.6, 0.59, 'e', C.vert); var w = T.etq(S, 'Wilson–Fisher', 0, 0, 's', C.ocre);
     function f(p) { return [2 * p[0] + p[1] * (1 - p[0]), eps * p[1] - 3 * p[1] * p[1]]; }
     function pas(p, h) { var k = f(p), q = [p[0] + h / 2 * k[0], p[1] + h / 2 * k[1]], m = f(q); return [p[0] + h * m[0], p[1] + h * m[1]]; }

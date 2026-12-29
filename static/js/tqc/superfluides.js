@@ -25,7 +25,7 @@
   (function () { var m = 1e9, p; for (p = 0.3; p < 2.8; p += 0.005) m = Math.min(m, helium(p) / (U * p)); LIQ.helium.vc = m; })();
   function Landau(host) {
     var L = LIQ.helium, v0 = 40, v = 40, x = 0, grains = [], reste = 0, i;
-    var S = T.cadre(host, 0.52, [-0.12, 2.85, -1.6, 21], 'Courbe des excitations et droite de l\'obstacle.', 600), B = T.cadre(host, 0.2, [0, 10, -1, 1], 'Un obstacle avance dans le liquide.', 600), info = T.infos(host), ctl = T.commandes(host);
+    var S = T.cadre(host, 0.52, [-0.12, 2.85, -1.6, 21], 'Courbe des excitations et droite de l\'obstacle.', 600), B = T.cadre(host, 0.2, [0, 10, -1, 1], 'Un obstacle avance dans le liquide.', 600), info = T.infos(host, 'Vitesse : <b>000 m/s</b>. La droite reste sous la courbe : <b>rien ne le freine</b>. Vitesse critique : 000 m/s.'), ctl = T.commandes(host);
     T.etq(S, 'énergie', 0.05, 20.3, 's', C.doux); T.etq(S, 'impulsion', 2.83, -0.95, 'e', C.doux);
     var lab = T.etq(S, 'E = <i>vp</i>', 2, 10, 's', C.ocre), fond = []; for (i = 0; i < 90; i++) fond.push([Math.random() * 10, Math.random() * 2 - 1]);
     function dessiner() {
@@ -60,7 +60,7 @@
   var TR = 0.2526;                                       // tours par seconde pour w = 1 (hélium, R = 0,1 mm)
   function Seau(host) {
     var w = 14 / TR, V = [], rot = 0, sale = 0, N = 120, im = document.createElement('canvas'); im.width = im.height = N;
-    var d = T.duo(host), S = T.cadre(d[0], 1, [-1.16, 1.16, -1.16, 1.16], 'Seau vu de dessus, avec ses tourbillons.', 320), P = T.cadre(d[1], 1, [-0.12, 1.08, -7, 84], 'Vitesse moyenne selon la distance au centre.', 320), info = T.infos(host), ctl = T.commandes(host);
+    var d = T.duo(host), S = T.cadre(d[0], 1, [-1.16, 1.16, -1.16, 1.16], 'Seau vu de dessus, avec ses tourbillons.', 320), P = T.cadre(d[1], 1, [-0.12, 1.08, -7, 84], 'Vitesse moyenne selon la distance au centre.', 320), info = T.infos(host, 'Le seau fait <b>0,0</b> tours par seconde. <b>Le liquide est immobile.</b> Premier tourbillon à 0,0 tours par seconde.'), ctl = T.commandes(host);
     T.etq(P, 'vitesse', 0.03, 80, 's', C.doux); T.etq(P, 'distance au centre', 1.05, -3.6, 'e', C.doux);
     function cible() { var n = 0; while (n < SEUIL.length && w >= SEUIL[n]) n++; return n; }
     function relaxer(k) {
@@ -99,7 +99,7 @@
   /* ---------- anneau : effacer un tour en faisant traverser un tourbillon ---------- */
   function Anneau(host) {
     var A = 0.62, B = 1.22, n = 5, sens = -1, V = [1.72, 0.55], t = 0, pris = false, NX = 190, NY = 150, im = document.createElement('canvas'); im.width = NX; im.height = NY;
-    var S = T.cadre(host, 0.79, [-1.9, 1.9, -1.5, 1.5], 'Anneau de superfluide et tourbillon déplaçable.', 460), info = T.infos(host), ctl = T.commandes(host);
+    var S = T.cadre(host, 0.79, [-1.9, 1.9, -1.5, 1.5], 'Anneau de superfluide et tourbillon déplaçable.', 460), info = T.infos(host, ['Le tourbillon est dans le liquide. Bord intérieur : <b>−0</b> tours ; bord extérieur : <b>−0</b>. Rien n\'est décidé.', 'Le tourbillon a traversé. Le liquide fait maintenant <b>−0</b> tours : son courant a changé d\'un cran.']), ctl = T.commandes(host);
     var tours = T.etq(S, '', 0, 0, 'c', C.encre);
     function dedans() { var r = Math.hypot(V[0], V[1]); return r < A ? -1 : r > B ? 1 : 0; }
     function peindre() {

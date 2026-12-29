@@ -7,7 +7,7 @@
 
   /* ---------- la particule va à v = 0,5 ; vue par l'observateur : u = (v − w)/(1 − v w) ; le spin reste vers la gauche ---------- */
   function Doubler(host) {
-    var type = 2, w = 0, x = -1, V = 0.5, d = T.duo(host), S = T.cadre(d[0], 1, [-1.5, 1.5, -1.5, 1.5], 'Une particule, son mouvement et son spin, vus par l\'observateur.', 330), P = T.cadre(d[1], 1, [0, 2, 0, 2], 'Les états possibles de la particule.', 330), info = T.infos(host), ctl = T.commandes(host);
+    var type = 2, w = 0, x = -1, V = 0.5, d = T.duo(host), S = T.cadre(d[0], 1, [-1.5, 1.5, -1.5, 1.5], 'Une particule, son mouvement et son spin, vus par l\'observateur.', 330), P = T.cadre(d[1], 1, [0, 2, 0, 2], 'Les états possibles de la particule.', 330), info = T.infos(host, ['Doublé, c\'est un neutre droitier. On l\'appelait <b>antineutrino</b>. C\'est la même particule.', 'Doublé, c\'est un neutrino droitier : <b>une particule que personne n\'a jamais vue</b>.']), ctl = T.commandes(host);
     var eN = T.etq(S, '', 0, -0.62, 'c', C.encre), eM = T.etq(S, 'mouvement', 0, 1.02, 'c', C.bleu), eS = T.etq(S, 'spin', 0, 0.5, 'c', C.vert); T.etq(P, 'gaucher', 0.58, 1.88, 'c', C.doux); T.etq(P, 'droitier', 1.45, 1.88, 'c', C.doux);
     var cases = [[0.58, 1.32], [1.45, 1.32], [0.58, 0.5], [1.45, 0.5]], et = cases.map(function (c) { return T.etq(P, '', c[0], c[1], 'c', C.encre); });
     et.forEach(function (e) { e.e.style.textAlign = 'center'; e.e.style.lineHeight = '1.25'; });
@@ -31,7 +31,7 @@
 
   /* ---------- double bêta du xénon 136 : dN/dK ∝ K (Q − K)^5 (1 + 2K + 4K²/3 + K³/3 + K⁴/30), K en unités de m_e ---------- */
   function Bbeta(host) {
-    var Q = 2.458, me = 0.511, maj = true, res = 2, f = 0.0015, NB = 60, NZ = 36, cdf = [], h, z0, z1, n, d = T.duo(host), S = T.cadre(d[0], 1, [-0.12, 3, -0.14, 1.15], 'Spectre complet de l\'énergie des deux électrons.', 330), P = T.cadre(d[1], 1, [1.76, 3, -0.14, 1.15], 'Fin du spectre, agrandie.', 330), info = T.infos(host), ctl = T.commandes(host);
+    var Q = 2.458, me = 0.511, maj = true, res = 2, f = 0.0015, NB = 60, NZ = 36, cdf = [], h, z0, z1, n, d = T.duo(host), S = T.cadre(d[0], 1, [-0.12, 3, -0.14, 1.15], 'Spectre complet de l\'énergie des deux électrons.', 330), P = T.cadre(d[1], 1, [1.76, 3, -0.14, 1.15], 'Fin du spectre, agrandie.', 330), info = T.infos(host, '<b>00 000</b> désintégrations. La bosse s\'éteint avant 2,46 MeV : les antineutrinos emportent toujours quelque chose.'), ctl = T.commandes(host);
     (function () { var s = 0, i, K, q = Q / me; for (i = 0; i <= 600; i++) { K = q * i / 600; s += K * Math.pow(q - K, 5) * (1 + 2 * K + 4 * K * K / 3 + K * K * K / 3 + Math.pow(K, 4) / 30); cdf.push(s); } for (i = 0; i <= 600; i++) cdf[i] /= s; })();
     T.etq(S, 'énergie (MeV)', 2.96, -0.08, 'e', C.doux); T.etq(P, 'énergie (MeV)', 2.98, -0.08, 'e', C.doux); T.etq(S, 'tout', 1.5, 1.06, 'c', C.encre); T.etq(P, 'la fin, agrandie', 2.4, 1.06, 'c', C.encre); T.etq(S, '1', 1, -0.08, 'c', C.doux); T.etq(P, '2', 2, -0.08, 'c', C.doux);
     function zero() { var i; h = []; z0 = []; z1 = []; n = 0; for (i = 0; i < NB; i++) h.push(0); for (i = 0; i < NZ; i++) { z0.push(0); z1.push(0); } }
@@ -51,7 +51,7 @@
 
   /* ---------- chaîne de Kitaev : lien r dans un siège, lien 1 entre voisins ; niveaux = valeurs singulières de la matrice bidiagonale ---------- */
   function Kitaev(host) {
-    var N = 14, r = 0.4, G = [], i, S = T.cadre(host, 0.17, [-1.7, 28.7, -2.58, 2.59], 'Une rangée de sièges, chacun coupé en deux perles.', 620), P = T.cadre(host, 0.5, [-0.2, 2.05, -3.2, 3.2], 'Niveaux d\'énergie en fonction du rapport des liens.', 620), info = T.infos(host), ctl = T.commandes(host);
+    var N = 14, r = 0.4, G = [], i, S = T.cadre(host, 0.17, [-1.7, 28.7, -2.58, 2.59], 'Une rangée de sièges, chacun coupé en deux perles.', 620), P = T.cadre(host, 0.5, [-0.2, 2.05, -3.2, 3.2], 'Niveaux d\'énergie en fonction du rapport des liens.', 620), info = T.infos(host, 'Chaque perle est mariée à sa jumelle. Plus rien au bout, plus rien à zéro : <b>0,00</b>.'), ctl = T.commandes(host);
     T.etq(P, 'énergie', -0.17, 2.95, 's', C.doux); T.etq(P, '0', -0.03, 0, 'e', C.doux); T.etq(P, 'rapport des liens →', 0.03, -2.95, 's', C.doux); T.etq(P, '1', 1.03, 2.95, 's', C.doux);
     /* nombre de valeurs propres de M Mᵀ inférieures à x (suite de Sturm) */
     function sous(r, x) { var c = 0, q = 1, i; for (i = 0; i < N; i++) { var a = r * r + (i ? 1 : 0) - x; q = i ? a - r * r / q : a; if (Math.abs(q) < 1e-300) q = 1e-300; if (q < 0) c++; } return c; }
@@ -76,7 +76,7 @@
 
   /* ---------- quatre moitiés, parité fixée : échanger 1-2 ou 3-4 = quart de tour autour de z, 2-3 = quart de tour autour de x ---------- */
   function Tresses(host) {
-    var A = [], file = [], etat, avant = null, tr, cours = null, MAX = 8, COUL = [C.bleu, C.rose, C.vert, C.ocre], d = T.duo(host), S = T.cadre(d[0], 1, [0.3, 4.7, -0.8, 8.4], 'Quatre fils que l\'on tresse, le temps allant vers le haut.', 330), P = T.cadre(d[1], 1, [-1.45, 1.45, -1.45, 1.45], 'État du système sur une sphère.', 330), info = T.infos(host), ctl = T.commandes(host);
+    var A = [], file = [], etat, avant = null, tr, cours = null, MAX = 8, COUL = [C.bleu, C.rose, C.vert, C.ocre], d = T.duo(host), S = T.cadre(d[0], 1, [0.3, 4.7, -0.8, 8.4], 'Quatre fils que l\'on tresse, le temps allant vers le haut.', 330), P = T.cadre(d[1], 1, [-1.45, 1.45, -1.45, 1.45], 'État du système sur une sphère.', 330), info = T.infos(host, 'Les deux sièges sont vides. Si l\'on regarde, on trouve les sièges occupés <b>000 %</b> du temps.'), ctl = T.commandes(host);
     [1, 2, 3, 4].forEach(function (k) { T.etq(S, String(k), k, -0.45, 'c', COUL[k - 1]); }); T.etq(P, 'vides', 0, 1.32, 'c', C.doux); T.etq(P, 'occupés', 0, -1.32, 'c', C.doux); var eP = T.etq(P, 'essai précédent', 0, 0, 'c', C.doux);
     function pr(v) { var a = -0.45, c = Math.cos(a), s = Math.sin(a), x = c * v[0] - s * v[1], y = s * v[0] + c * v[1], e = 0.32; return [x, Math.cos(e) * v[2] + Math.sin(e) * y, Math.cos(e) * y - Math.sin(e) * v[2]]; } // profondeur > 0 : derrière
     function tourne(v, k, f) { var c = Math.cos(f), s = Math.sin(f); return k === 2 ? [v[0], c * v[1] - s * v[2], s * v[1] + c * v[2]] : [c * v[0] - s * v[1], s * v[0] + c * v[1], v[2]]; }

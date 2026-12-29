@@ -554,7 +554,7 @@ Dans la figure suivante, on fait varier $n$ et $p$. La hauteur de chaque barre e
 <p class="fig-ctl"><label for="bi-s">Seuil de risque&nbsp;: <select id="bi-s"><option value="0.1">10 %</option><option value="0.05" selected>5 %</option><option value="0.01">1 %</option></select></label></p>
 <p class="fig-ctl"><label><input type="checkbox" id="bi-g"> Superposer la courbe en cloche de la loi normale de même espérance et de même écart-type</label></p>
 <svg id="bi-svg" viewBox="0 0 460 250" role="img" aria-label="Diagramme en bâtons de la loi binomiale"></svg>
-<p class="fig-val" id="bi-val"></p>
+<div class="reserve"><p class="fig-val" id="bi-val"></p><p class="fig-val" aria-hidden="true">E(X) = 00,00 &nbsp; σ(X) = 0,00<br>Intervalle de fluctuation à 95 % : <b>[00 ; 00]</b> succès, soit en fréquence [0,000 ; 0,000]</p></div>
 </div>
 <script>
 (function () {
@@ -1018,7 +1018,7 @@ Dans la figure suivante, on choisit la largeur $k$ de l'intervalle $[\mu - k\sig
 <p class="fig-ctl"><label for="no-k">Largeur $k$ (en écarts-types)&nbsp;: <span id="no-kv"></span></label><input type="range" id="no-k" min="0.1" max="4" step="0.01" value="1.96"></p>
 <p class="fig-ctl"><button type="button" data-k="1">1</button><button type="button" data-k="1.96">1,96</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button></p>
 <svg id="no-svg" viewBox="0 0 460 230" role="img" aria-label="La courbe en cloche de la loi normale centrée réduite avec l'aire entre moins k et plus k"></svg>
-<p class="fig-val" id="no-val"></p>
+<div class="reserve"><p class="fig-val" id="no-val"></p><p class="fig-val" aria-hidden="true">P(μ − 0,00σ ≤ X ≤ μ + 0,00σ) = <b>00,0 %</b> &nbsp; (chaque queue : 00,00 %)</p></div>
 </div>
 <script>
 (function () {
@@ -1255,7 +1255,7 @@ Dans la figure suivante, les barres sont la loi $\mathcal{P}(\lambda)$ et les po
 <p class="fig-ctl"><label for="po-l">Moyenne $\lambda$&nbsp;: <span id="po-lv"></span></label><input type="range" id="po-l" min="0.5" max="20" step="0.1" value="3"></p>
 <p class="fig-ctl"><label for="po-n">Nombre d'essais $n$ de la binomiale&nbsp;: <span id="po-nv"></span></label><input type="range" id="po-n" min="2" max="200" step="1" value="10"></p>
 <svg id="po-svg" viewBox="0 0 460 230" role="img" aria-label="Loi de Poisson en barres et loi binomiale de même moyenne en points"></svg>
-<p class="fig-val" id="po-val"></p>
+<div class="reserve"><p class="fig-val" id="po-val"></p><p class="fig-val" aria-hidden="true">barres : Poisson &nbsp; points : binomiale B(000 ; 0,000)<br>écart entre les deux lois (distance en variation) : <b>0,0000</b></p></div>
 </div>
 <script>
 (function () {
@@ -1375,7 +1375,7 @@ Dans la figure suivante, des événements sont tirés au hasard sur une durée $
 <p class="fig-ctl"><label for="tr-n">Nombre de tranches $n$&nbsp;: <span id="tr-nv"></span></label><input type="range" id="tr-n" min="3" max="120" step="1" value="8"></p>
 <p class="fig-ctl"><button type="button" id="tr-b">Nouveau tirage</button></p>
 <svg id="tr-svg" viewBox="0 0 460 120" role="img" aria-label="Une durée découpée en tranches : les tranches contenant un événement sont en vert, celles qui en contiennent plusieurs en rouge."></svg>
-<p class="fig-val" id="tr-val"></p>
+<div class="reserve"><p class="fig-val" id="tr-val"></p><p class="fig-val" aria-hidden="true">événements : <b>00</b> &nbsp; tranches occupées : <b>00</b> &nbsp; tranches doubles : <b>0</b></p></div>
 </div>
 <script>
 (function () {
@@ -1548,7 +1548,7 @@ Des événements indépendants ne se répartissent pas uniformément&nbsp;: le h
 <p class="fig-ctl"><label for="pp-n">Nombre de points $N$&nbsp;: <span id="pp-nv"></span></label><input type="range" id="pp-n" min="20" max="400" step="10" value="100"></p>
 <p class="fig-ctl"><button type="button" id="pp-b">Nouveau tirage</button></p>
 <svg id="pp-svg" viewBox="0 0 460 246" role="img" aria-label="Points répartis sur un carré de cent cases, et histogramme du nombre de points par case comparé à la loi de Poisson"></svg>
-<p class="fig-val" id="pp-val"></p>
+<div class="reserve"><p class="fig-val" id="pp-val"></p><p class="fig-val" aria-hidden="true">λ = 0,00 points par case en moyenne &nbsp; cases vides : 00 (attendu pour Poisson : 00,0) &nbsp; case la plus peuplée : 00 points<br>variance du nombre de points par case : 00,00 &nbsp; rapport variance / moyenne : <b>00,00</b> (1 pour une loi de Poisson)</p></div>
 </div>
 <script>
 (function () {

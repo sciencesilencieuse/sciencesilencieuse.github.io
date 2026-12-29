@@ -9,7 +9,7 @@
     var N = 41, c = 20, K = 1.1, A = [], B = [], sa, sb, n, i;
     var S = T.cadre(host, 0.2, [-1.5, N + 0.5, -2.1, 2.1], 'Deux rangées de spins.'), P = T.cadre(host, 0.4, [-1.5, N + 0.5, -0.3, 1.2], 'Réponse et corrélation selon la distance.');
     T.etq(P, 'réponse à la source', 0, 1.02, 's', C.rose); T.etq(P, 'accord spontané', 0, 0.84, 's', C.bleu);
-    var info = T.infos(host), ctl = T.commandes(host);
+    var info = T.infos(host, 'Moyenne sur <b>00000</b> instants. Longueur de corrélation : <b>00,0</b> sites.'), ctl = T.commandes(host);
     function raz() { sa = new Float64Array(N); sb = new Float64Array(N); n = 0; }
     function init() { A = []; B = []; for (i = 0; i < N; i++) { A.push(Math.random() < 0.5 ? 1 : -1); B.push(Math.random() < 0.5 ? 1 : -1); } A[c] = 1; for (i = 0; i < 300; i++) { balaye(A, true); balaye(B, false); } raz(); }
     function balaye(s, tenu) {

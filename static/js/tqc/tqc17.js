@@ -7,7 +7,7 @@
   var C = T.C, nf = D.nf, TAU = D.TAU;
 
   function Couleur(host) {
-    var n = 5, glu = true, S = T.cadre(host, 0.52, [-1.35, 3.1, -0.12, 1.08], 'Intensité de la force forte selon l\'énergie.', 600), info = T.infos(host), ctl = T.commandes(host);
+    var n = 5, glu = true, S = T.cadre(host, 0.52, [-1.35, 3.1, -0.12, 1.08], 'Intensité de la force forte selon l\'énergie.', 600), info = T.infos(host, ['11 − ⅔ × 00 = <b>−0,0</b>. La force <b>faiblit de loin</b>, comme en électromagnétisme : pas de protons.', '11 − ⅔ × 0 = <b>00,0</b>. La force <b>faiblit de près</b> ; dans la zone rose, elle emprisonne les quarks.']), ctl = T.commandes(host);
     [[-1, '0,1 GeV'], [0, '1 GeV'], [1, '10 GeV'], [2, '100 GeV'], [3, '1 TeV']].forEach(function (a) { T.etq(S, a[1], a[0] > 2 ? 3.08 : a[0], -0.06, a[0] > 2 ? 'e' : 'c', C.doux); });
     T.etq(S, 'intensité α<sub>s</sub>', -1.28, 1.03, 's', C.doux); T.etq(S, '← de loin', -0.62, 0.93, 'c', C.gris); T.etq(S, 'de près →', 2.6, 0.93, 'c', C.gris);
     function b() { return (glu ? 11 : 0) - 2 * n / 3; }
@@ -25,7 +25,7 @@
   }
 
   function Corde(host) {
-    var S = T.cadre(host, 0.62, [-1.7, 1.7, -1.55, 0.56], 'Deux quarks reliés par une corde de champ.', 600), info = T.infos(host), ctl = T.commandes(host);
+    var S = T.cadre(host, 0.62, [-1.7, 1.7, -1.55, 0.56], 'Deux quarks reliés par une corde de champ.', 600), info = T.infos(host, 'La corde a cassé. L\'énergie accumulée est devenue <b>deux quarks de plus</b> : deux paires, aucun quark seul.'), ctl = T.commandes(host);
     var L = 0.3, max = 1.35, casse = 0, tire = false, prise = 0, y0 = -1.4;
     T.etq(S, 'énergie', -1.62, -0.42, 's', C.doux); T.etq(S, 'distance', 1.62, -1.48, 'e', C.doux); T.etq(S, 'une force ordinaire', 1.62, -1.08, 'e', C.gris);
     var l1 = T.etq(S, 'quark', 0, 0.42, 'c', C.bleu), l2 = T.etq(S, 'antiquark', 0, 0.42, 'c', C.rose);
@@ -51,7 +51,7 @@
   }
 
   function Vallee(host) {
-    var th = 0.35, t = 0, S = T.cadre(host, 0.86, [-1.25, 1.25, -1.075, 1.075], 'Plan des champs W3 et B, avec une vallée oblique.', 430), info = T.infos(host), ctl = T.commandes(host), im = document.createElement('canvas'); im.width = im.height = 100;
+    var th = 0.35, t = 0, S = T.cadre(host, 0.86, [-1.25, 1.25, -1.075, 1.075], 'Plan des champs W3 et B, avec une vallée oblique.', 430), info = T.infos(host, 'Angle : <b>00,0°</b>. Pour un Z de 91,2 GeV, le W doit peser <b>00,0 GeV</b>. <b>C\'est la valeur mesurée.</b> Charge électrique : e = 0,00 g.'), ctl = T.commandes(host), im = document.createElement('canvas'); im.width = im.height = 100;
     T.etq(S, 'W³', 1.17, 0.09, 'c', C.encre); T.etq(S, 'B', 0.08, 1.0, 'c', C.encre); var lz = T.etq(S, '<b>Z</b>', 0, 0, 'c', C.rose), la = T.etq(S, '<b>photon</b>', 0, 0, 'c', C.vert);
     function fond() { var g = im.getContext('2d'), I = g.createImageData(100, 100), i, j; for (j = 0; j < 100; j++) for (i = 0; i < 100; i++) { var x = (i / 99 * 2 - 1) * 1.25, y = (1 - j / 99 * 2) * 1.075, z = x * Math.cos(th) - y * Math.sin(th), v = Math.min(1, z * z / 1.7), k = 4 * (j * 100 + i); I.data[k] = 250 - 110 * v; I.data[k + 1] = 251 - 175 * v; I.data[k + 2] = 253 - 120 * v; I.data[k + 3] = 255; } g.putImageData(I, 0, 0); }
     function dessiner() {
@@ -65,7 +65,7 @@
   }
 
   function Neutrino(host) {
-    var R = 6371, h = 15, dm = 2.5e-3, q = T.duo(host), S = T.cadre(q[0], 1, [-1.25, 1.25, -1.25, 1.25], 'La Terre, le détecteur et des neutrinos qui arrivent de partout.', 300), P = T.cadre(q[1], 1, [-1.12, 1.12, -0.24, 1.26], 'Nombre de neutrinos selon la direction.', 300), info = T.infos(host), ctl = T.commandes(host), N = [], acc = 0;
+    var R = 6371, h = 15, dm = 2.5e-3, q = T.duo(host), S = T.cadre(q[0], 1, [-1.25, 1.25, -1.25, 1.25], 'La Terre, le détecteur et des neutrinos qui arrivent de partout.', 300), P = T.cadre(q[1], 1, [-1.12, 1.12, -0.24, 1.26], 'Nombre de neutrinos selon la direction.', 300), info = T.infos(host, 'D\'en haut : <b>000 %</b>. D\'en bas : <b>000 %</b>. Personne ne manque : la Terre est trop petite pour voir l\'effet.'), ctl = T.commandes(host), N = [], acc = 0;
     T.etq(P, 'd\'en bas', -0.78, -0.1, 'c', C.doux); T.etq(P, 'de côté', 0, -0.1, 'c', C.doux); T.etq(P, 'd\'en haut', 0.78, -0.1, 'c', C.doux); T.etq(P, 'neutrinos muoniques reçus', 0, 1.19, 'c', C.doux); T.etq(P, 'attendus', -0.98, 1.05, 's', C.gris); T.etq(S, 'détecteur', 0, 1.16, 'c', C.encre);
     function Lg(c) { return Math.sqrt((R + h) * (R + h) - R * R * (1 - c * c)) - R * c; }   // c = 1 : d'en haut
     function survie(c, E) { return 1 - Math.pow(Math.sin(1.267 * dm * Lg(c) / E), 2); }
@@ -85,7 +85,7 @@
   }
 
   function Boite(host) {
-    var v = 0, t = 0, route = 0, S = T.cadre(host, 0.34, [-1.7, 1.7, -0.6, 0.556], 'Deux paquets de lumière dans une boîte à miroirs.', 600), P = T.cadre(host, 0.3, [-1.7, 1.7, -0.52, 0.5], 'Impulsions des deux paquets et total.', 600), info = T.infos(host), ctl = T.commandes(host);
+    var v = 0, t = 0, route = 0, S = T.cadre(host, 0.34, [-1.7, 1.7, -0.6, 0.556], 'Deux paquets de lumière dans une boîte à miroirs.', 600), P = T.cadre(host, 0.3, [-1.7, 1.7, -0.52, 0.5], 'Impulsions des deux paquets et total.', 600), info = T.infos(host, 'Impulsion totale : 0,000 − 0,000 = <b>0,000</b>. Une masse m = E lancée à cette vitesse : γv = <b>0,000</b>.'), ctl = T.commandes(host);
     T.etq(P, 'vers l\'arrière', -1.62, 0.36, 's', C.doux); T.etq(P, 'vers l\'avant', 1.62, 0.36, 'e', C.doux); T.etq(P, 'total', -1.62, -0.28, 's', C.encre);
     function coul(f) { var u = D.clamp(Math.log(f) / 1.5, -1, 1); return 'hsl(' + nf(120 + (u > 0 ? 140 : 115) * u, 0) + ',70%,38%)'; }
     function onde(x, sens, f, a, b) { var g = S.ctx, n = 90, l = 0.20, i; g.save(); g.beginPath(); g.rect(S.px(a), 0, S.px(b) - S.px(a), S.H); g.clip(); g.strokeStyle = coul(f); g.lineWidth = 2.4; g.beginPath(); for (i = 0; i <= n; i++) { var s = (i / n * 2 - 1) * l, y = (sens > 0 ? 0.13 : -0.13) + 0.13 * Math.cos(Math.PI / 2 * s / l) * Math.sin(s * 34 * Math.min(f, 3.2)); if (i) g.lineTo(S.px(x + s), S.py(y)); else g.moveTo(S.px(x + s), S.py(y)); } g.stroke(); g.restore(); }

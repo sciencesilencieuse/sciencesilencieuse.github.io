@@ -16,7 +16,7 @@
 
   /* ---------- charge et pôle : r'' = k v × r / r³, vitesse 1 ; J = r × v − k r̂ est constant ---------- */
   function Cone(host) {
-    var k = 1.5, b = 0.6, L = 6, r, v, tr, J, S = T.cadre(host, 0.62, [-6, 6, -3.72, 3.72], 'Trajectoire d\'une charge autour d\'un pôle magnétique, enroulée sur un cône.', 620), info = T.infos(host), ctl = T.commandes(host), cam = camera(S, 0.35, 0.35, dessiner);
+    var k = 1.5, b = 0.6, L = 6, r, v, tr, J, S = T.cadre(host, 0.62, [-6, 6, -3.72, 3.72], 'Trajectoire d\'une charge autour d\'un pôle magnétique, enroulée sur un cône.', 620), info = T.infos(host, 'Ouverture du cône : <b>000°</b>. Distance au pôle : <b>00,0</b>, au plus près <b>0,0</b>.'), ctl = T.commandes(host), cam = camera(S, 0.35, 0.35, dessiner);
     function acc(r, v) { var c = vect(v, r), q = k / Math.pow(norme(r), 3); return [q * c[0], q * c[1], q * c[2]]; }
     function plus(a, d, h) { return [a[0] + h * d[0], a[1] + h * d[1], a[2] + h * d[2]]; }
     function avance(h) { var a1 = acc(r, v), r2 = plus(r, v, h / 2), v2 = plus(v, a1, h / 2), a2 = acc(r2, v2), r3 = plus(r, v2, h / 2), v3 = plus(v, a2, h / 2), a3 = acc(r3, v3), r4 = plus(r, v3, h), v4 = plus(v, a3, h), a4 = acc(r4, v4), i; for (i = 0; i < 3; i++) { r[i] += h / 6 * (v[i] + 2 * v2[i] + 2 * v3[i] + v4[i]); v[i] += h / 6 * (a1[i] + 2 * a2[i] + 2 * a3[i] + a4[i]); } }
@@ -41,7 +41,7 @@
 
   /* ---------- deux calottes : phases 2πN(1 − cos θ)/2 et −2πN(1 + cos θ)/2 ---------- */
   function Boucle(host) {
-    var N = 1, th = 1, t = 0, d = T.duo(host), S = T.cadre(d[0], 1, [-1.35, 1.35, -1.35, 1.35], 'Sphère autour d\'un pôle, avec un parallèle parcouru par un électron.', 320), P = T.cadre(d[1], 1, [-2.1, 2.1, -2.1, 2.1], 'Angle de la flèche calculé avec chaque calotte.', 320), info = T.infos(host), ctl = T.commandes(host), cam = camera(S, 0.4, 0.42, dessiner);
+    var N = 1, th = 1, t = 0, d = T.duo(host), S = T.cadre(d[0], 1, [-1.35, 1.35, -1.35, 1.35], 'Sphère autour d\'un pôle, avec un parallèle parcouru par un électron.', 320), P = T.cadre(d[1], 1, [-2.1, 2.1, -2.1, 2.1], 'Angle de la flèche calculé avec chaque calotte.', 320), info = T.infos(host, 'Flux par le haut : <b>000 %</b>, par le bas : <b>00 %</b>. Écart entre les deux flèches : <b>0,00</b> tours.'), ctl = T.commandes(host), cam = camera(S, 0.4, 0.42, dessiner);
     T.etq(P, 'calotte du haut', -1, 1.45, 'c', C.bleu); T.etq(P, 'calotte du bas', 1, 1.45, 'c', C.ocre);
     function pt(a, f) { return cam.p([Math.sin(a) * Math.cos(f), Math.sin(a) * Math.sin(f), Math.cos(a)]); }
     function dessiner() {
@@ -65,7 +65,7 @@
 
   /* ---------- hérisson : n = r̂ (tours = 1), ou deux fois enroulé, ou vide ordinaire ; peigner = ajouter s ẑ puis normaliser ---------- */
   function Herisson(host) {
-    var type = 1, s = 0, S = T.cadre(host, 0.8, [-2, 2, -1.6, 1.6], 'Flèches du champ sur une sphère.', 460), info = T.infos(host), ctl = T.commandes(host), cam = camera(S, 0.5, -0.4, dessiner), pts = [], i;
+    var type = 1, s = 0, S = T.cadre(host, 0.8, [-2, 2, -1.6, 1.6], 'Flèches du champ sur une sphère.', 460), info = T.infos(host, 'Les flèches couvrent la sphère <b>−0,00</b> fois. Tournez l\'image : <b>une flèche résiste</b>, tout en bas.'), ctl = T.commandes(host), cam = camera(S, 0.5, -0.4, dessiner), pts = [], i;
     for (i = 0; i < 150; i++) { var z = 1 - 2 * (i + 0.5) / 150, f = i * Math.PI * (3 - Math.sqrt(5)); pts.push([Math.acos(z), f]); }
     pts.push([Math.PI, 0]);
     function champ(a, f) {

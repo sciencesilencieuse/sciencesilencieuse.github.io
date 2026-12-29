@@ -140,7 +140,7 @@ On retrouve plusieurs notions de l'algèbre linéaire. Le résidu appartient à 
 </div>
 <div class="scene3d" id="p3-scene"></div>
 <p class="fig-ctl"><button type="button" data-p3-vue="depart">Vue de départ</button><button type="button" data-p3-vue="profil">Plan de profil</button><button type="button" data-p3-vue="face">Plan de face</button></p>
-<p class="fig-val" id="p3-val"></p>
+<div class="reserve"><p class="fig-val" id="p3-val"></p><p class="fig-val" aria-hidden="true">Plan engendré par <i>a</i><sub>1</sub> = (1 ; 1 ; 1) et <i>a</i><sub>2</sub> = (1 ; 2 ; 3).<br>Équations normales&nbsp;: <i>x</i> = (−0,00 ; −0,00), <i>Ax</i> = (−0,00 ; −0,00 ; −0,00), résidu <i>b</i> − <i>Ax</i> = (−0,00 ; −0,00 ; −0,00), longueur 0,00.<br>Orthogonalité&nbsp;: <i>r</i>·<i>a</i><sub>1</sub> = 0,00 et <i>r</i>·<i>a</i><sub>2</sub> = 0,00.<br>Ajustement d'une droite <i>y</i> = <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub><i>t</i> à trois mesures (<i>t</i> = 1, 2, 3)&nbsp;: <i>y</i> = −0,00 + 0,00 <i>t</i>.</p></div>
 <p class="fig-val note"><span style="color:#004D80">●</span> <i>a</i><sub>1</sub> &nbsp; <span style="color:#006C65">●</span> <i>a</i><sub>2</sub> &nbsp; <span style="color:#C2770B">●</span> <i>b</i> &nbsp; <span style="color:#970E53">●</span> <i>Ax</i> et résidu. <span id="p3-note"></span> Vu de profil, le plan devient une droite et l'on voit le résidu perpendiculaire&nbsp;; vu de face, on voit le plan en vraie grandeur.</p>
 </div>
 {{< script "js/projection3d.js" "module" >}}
@@ -995,7 +995,7 @@ Dans la figure suivante, on réduit pas à pas une matrice, que l'on peut modifi
 <p class="fig-ctl"><label for="pd-t">Coefficient $t$ de $\vec{v}$&nbsp;: <span id="pd-tv" class="badge"></span></label><input type="range" id="pd-t" min="-1" max="1" step="0.1" value="0.5"></p>
 </div>
 <svg id="pd-svg" data-adapt="1" viewBox="0 0 480 300" role="img" aria-label="Un plan de l'espace engendré par deux vecteurs, et le vecteur normal qui lui est orthogonal ; on le fait tourner à la souris ou au doigt" style="touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none"></svg>
-<p class="fig-val" id="pd-val"></p>
+<div class="reserve fixe"><p class="fig-val" id="pd-val"></p><p class="fig-val" aria-hidden="true">$G = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 2 \end{pmatrix}, \qquad H = \begin{pmatrix} -1 & -2 & 1 \end{pmatrix}, \qquad HG = 0.$<br>Le point $x = s\vec{u} + t\vec{v} = (-0,0 ; -0,0 ; -0,0)$ vérifie $\vec{n} \cdot x = 0$ (équation du plan&nbsp;: $-x-2y+z = 0$).</p></div>
 <p class="fig-val note">On fait tourner la figure en la faisant glisser à la souris ou au doigt (un double clic rétablit la vue de départ). Les colonnes de $G$ ($\vec{u}$ en bleu, $\vec{v}$ en orange) <b>engendrent</b> le plan&nbsp;: tout point est $s\vec{u} + t\vec{v}$. La ligne de $H$ ($\vec{n}$ en vert) <b>définit</b> le plan par l'équation $\vec{n}\cdot x = 0$&nbsp;: c'est le vecteur orthogonal au plan. Ici $\vec{n} = \vec{u} \times \vec{v}$.</p>
 </div>
 <script>

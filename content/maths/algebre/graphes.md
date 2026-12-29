@@ -347,7 +347,7 @@ L'animation suivante permet de construire un graphe (cliquer sur deux sommets po
 <p class="fig-ctl"><button type="button" data-ma="cycle">cycle</button><button type="button" data-ma="complet">graphe complet</button><button type="button" data-ma="etoile">étoile</button><button type="button" data-ma="chemin">chemin</button><button type="button" data-ma="vide">sans arête</button></p>
 <p class="fig-ctl"><label for="ma-k">Puissance $k$ = <span id="ma-kv" class="badge"></span></label><input type="range" id="ma-k" min="1" max="6" step="1" value="2"></p>
 <div class="mat-wrap" id="ma-mat"></div>
-<p class="fig-val" id="ma-val"></p>
+<div class="reserve"><p class="fig-val" id="ma-val"></p><p class="fig-val" aria-hidden="true">Marches de longueur 4 de 1 vers 4 : <b>0</b><br>1 – 2 – 1 – 3 – 4 &nbsp;;&nbsp; 1 – 3 – 1 – 3 – 4 &nbsp;;&nbsp; 1 – 3 – 2 – 3 – 4 &nbsp;;&nbsp; 1 – 3 – 4 – 3 – 4 &nbsp;;&nbsp; 1 – 3 – 4 – 5 – 4 &nbsp;;&nbsp; 1 – 6 – 1 – 3 – 4</p></div>
 <p class="fig-val" id="ma-bilan"></p>
 <p class="fig-val note">Cliquer sur deux sommets pour relier ou séparer. Cliquer sur un coefficient de la matrice pour voir les marches qu'il compte.</p>
 </div>
