@@ -430,6 +430,7 @@ Au signe près, c'est le courant de Klein-Gordon qui nous avait tant embarrassé
 <a class="tqc-suiv" href="../tqc4/">Partie 4 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc3.js"></script>

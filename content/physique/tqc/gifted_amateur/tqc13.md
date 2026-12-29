@@ -410,6 +410,7 @@ L'interaction faible, elle, se contente de $\psi\_L$. C'est ce que madame Wu a v
 <a class="tqc-suiv" href="../tqc14/">Partie 15 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc13.js"></script>

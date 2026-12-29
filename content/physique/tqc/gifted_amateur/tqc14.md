@@ -470,6 +470,7 @@ $\xi=1$ est la jauge de Feynman, $\xi=0$ celle de Landau. Si un résultat physiq
 <a class="tqc-suiv" href="../tqc15/">Partie 16 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc14.js"></script>

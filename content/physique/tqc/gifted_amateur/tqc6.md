@@ -403,6 +403,7 @@ Plus $p^2$ s'éloigne de $m^2$, plus $\Delta(p)$ est petit&nbsp;: la nature tol�
 <a class="tqc-suiv" href="../tqc7/">Partie 7 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc6.js"></script>

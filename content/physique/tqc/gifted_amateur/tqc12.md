@@ -441,6 +441,7 @@ Cela explique, au passage, pourquoi la physique est **possible**. Si les détail
 <a class="tqc-suiv" href="../tqc13/">Partie 14 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc12.js"></script>

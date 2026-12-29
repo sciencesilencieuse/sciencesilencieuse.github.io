@@ -362,6 +362,7 @@ Voilà aussi pourquoi l'hélium freine plus tôt que ne le dit la courbe de Land
 <a class="tqc-suiv" href="../tqc11/">Partie 12 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/superfluides.js"></script>

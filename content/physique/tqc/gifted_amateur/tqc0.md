@@ -332,6 +332,7 @@ Pierre Louis de Maupertuis annonça en 1744 que la nature économise toujours so
 <a class="tqc-suiv" href="../tqc1/">Partie 1 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc0.js"></script>

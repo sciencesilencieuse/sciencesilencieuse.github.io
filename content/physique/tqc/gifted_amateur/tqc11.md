@@ -608,6 +608,7 @@ En 1971, Michael Kosterlitz est un jeune théoricien des particules, spécialist
 <a class="tqc-suiv" href="../tqc12/">Partie 13 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc11.js"></script>

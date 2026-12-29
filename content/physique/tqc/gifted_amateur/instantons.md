@@ -433,6 +433,7 @@ Dans chacun des cas suivants, dites ce qui passe sous la montagne, et ce que l'o
 <a class="tqc-suiv" href="../monopoles/">Partie 22 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/instantons.js"></script>

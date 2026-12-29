@@ -342,6 +342,7 @@ Les sources sont l'invention de Julian Schwinger, professeur à Harvard à 29&nb
 <a class="tqc-suiv" href="../tqc9/">Partie 9 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc8.js"></script>

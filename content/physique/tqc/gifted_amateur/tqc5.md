@@ -367,6 +367,7 @@ Un signe global ne se voit pas. Mais en séparant un faisceau de neutrons en deu
 <a class="tqc-suiv" href="../tqc6/">Partie 6 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc5.js"></script>

@@ -402,6 +402,7 @@ En 1986, à Zurich, Georg Bednorz et Alex Müller trouvent une céramique, donc 
 <a class="tqc-suiv" href="../tqc17/">Partie 20 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/supraconducteurs.js"></script>

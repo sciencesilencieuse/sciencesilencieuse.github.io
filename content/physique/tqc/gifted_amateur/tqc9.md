@@ -594,6 +594,7 @@ Hermann Grassmann enseignait au lycée de Stettin. En 1844, il publie un livre q
 <a class="tqc-suiv" href="../tqc10/">Partie 10 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc9.js"></script>

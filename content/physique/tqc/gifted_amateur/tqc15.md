@@ -348,6 +348,7 @@ L'amplitude se croise, mais pas la section efficace&nbsp;: celle-ci dépend auss
 <a class="tqc-suiv" href="../tqc16/">Partie 17 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc15.js"></script>

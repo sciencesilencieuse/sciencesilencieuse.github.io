@@ -292,6 +292,7 @@ Un échange est un quart de tour. Il en faut donc quatre, à une phase commune p
 <a class="tqc-suiv" href="../bilan/">Bilan ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/majorana.js"></script>

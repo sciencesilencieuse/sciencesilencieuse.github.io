@@ -572,5 +572,6 @@ L'énergie n'est pas la grandeur première. La grandeur première est un entier 
  
 
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/oh.js"></script>

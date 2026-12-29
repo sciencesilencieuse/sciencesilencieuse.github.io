@@ -398,6 +398,7 @@ Le muon est un électron deux cents fois plus lourd. Son anomalie est quarante m
 <a class="tqc-suiv" href="../tqc18/">Partie 18 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc16.js"></script>

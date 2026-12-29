@@ -602,6 +602,7 @@ C'est l'équation de **Dirac** sans masse de la [partie&nbsp;14](../tqc13/), en 
 <a class="tqc-suiv" href="../supraconducteurs/">Partie 19 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc18.js"></script>

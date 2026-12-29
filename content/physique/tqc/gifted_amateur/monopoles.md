@@ -354,6 +354,7 @@ Où en sommes-nous&nbsp;? Un argument de géométrie explique un fait vérifié 
 <a class="tqc-suiv" href="../hall/">Partie 23 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/monopoles.js"></script>

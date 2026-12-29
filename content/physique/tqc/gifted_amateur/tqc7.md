@@ -727,6 +727,7 @@ La force de Yukawa, avec son signe et sa portée. La première fois, nous l'avio
 <a class="tqc-suiv" href="../tqc8/">Partie 8 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc7.js"></script>

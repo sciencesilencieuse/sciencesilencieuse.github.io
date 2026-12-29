@@ -533,6 +533,7 @@ Relisons ce résultat, car il est extraordinaire. Nulle part nous n'avons mis de
 <a class="tqc-suiv" href="../espace-temps/">Intermède ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc1.js"></script>

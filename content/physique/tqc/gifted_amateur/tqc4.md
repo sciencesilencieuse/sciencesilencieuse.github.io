@@ -409,6 +409,7 @@ Quand la particule file à la vitesse de la lumière, ou quand sa masse tend ver
 <a class="tqc-suiv" href="../tqc5/">Partie 5 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc4.js"></script>

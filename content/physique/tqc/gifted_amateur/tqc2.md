@@ -462,6 +462,7 @@ Un champ complexe $\psi$ (particules et antiparticules de masse $m$) et un champ
 <a class="tqc-suiv" href="../tqc3/">Partie 3 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc2.js"></script>

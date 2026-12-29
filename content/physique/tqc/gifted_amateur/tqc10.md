@@ -361,6 +361,7 @@ Est-ce un jeu de l'esprit&nbsp;? Un gaz d'électrons coincé à l'interface de d
 <a class="tqc-suiv" href="../superfluides/">Partie 11 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc10.js"></script>

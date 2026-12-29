@@ -438,6 +438,7 @@ Le pour cent restant n'est pas inutile pour autant. C'est la masse de l'électro
 <a class="tqc-suiv" href="../instantons/">Partie 21 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc17.js"></script>

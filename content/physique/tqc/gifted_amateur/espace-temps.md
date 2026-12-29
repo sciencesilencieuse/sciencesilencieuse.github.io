@@ -389,6 +389,7 @@ Pour voir ces idées en mouvement, la page [Relativité restreinte](/physique/re
 <a class="tqc-suiv" href="../tqc2/">Partie 2 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/espace-temps.js"></script>

@@ -324,6 +324,7 @@ Et nous&nbsp;? Nos électrons sont tous identiques. Ils font deux tours pour en 
 <a class="tqc-suiv" href="../majorana/">Partie 24 ›</a>
 </nav>
 
+<script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/hall.js"></script>
