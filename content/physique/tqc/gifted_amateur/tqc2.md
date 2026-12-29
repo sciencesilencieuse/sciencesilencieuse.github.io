@@ -304,22 +304,91 @@ Le lagrangien est une somme sur l'espace d'une densité ${\mathcal{L}}$, et l'ac
 
 </div>
 
-<div class="bloc bloc-ex">
-<div class="bloc-titre">Maxwell en une ligne</div>
+### L'action de la lumière
 
-Cherchons l'action de la lumière. Il faut un nombre invariant, construit avec les variations du champ, au carré. Il n'y a guère de choix&nbsp;:
+Jusqu'ici, le champ $A\_\mu$ était donné d'avance, et la particule le subissait. Laissons-le maintenant vivre sa propre vie. Il lui faut une densité lagrangienne, et nous en savons déjà assez pour la deviner.
+
+Elle doit être bâtie sur $F\_{\mu\nu}$, et non directement sur $A\_\mu$&nbsp;: c'est le tour des petites boucles qui agit sur les charges, le reste ne se voit pas. Elle doit aussi donner la même action à tous les observateurs. Or les cases de $F\_{\mu\nu}$ se mélangent quand on change d'observateur. Pour en tirer un nombre sur lequel tous s'accordent, il faut contracter ses deux indices, comme on a contracté $A\_\mu$ avec ${\mathrm{d}} x^\mu$. Avec un seul $F$, on additionnerait les cases de la diagonale, qui sont toutes nulles. Il en faut donc deux, contractés l'un avec l'autre&nbsp;: c'est $F\_{\mu\nu}F^{\mu\nu}$, la version à quatre dimensions du carré d'une longueur.
+
+Pourquoi ne pas aller plus loin, jusqu'à la puissance quatre&nbsp;? Parce que dériver un carré donne une équation **linéaire**, comme $\frac12kx^2$ donne la force $-kx$. C'est ce que l'on observe&nbsp;: les champs s'additionnent, et deux faisceaux de lampe de poche se croisent sans se gêner.
 
 <p>$${\mathcal{L}} = -\tfrac14F_{\mu\nu}F^{\mu\nu} = \tfrac12\left(\boldsymbol{E}^2-\boldsymbol{B}^2\right)$$</p>
 
-C'est bien une énergie «&nbsp;cinétique&nbsp;» ($\boldsymbol{E}$ contient $\dot{\boldsymbol{A}}$) moins une énergie «&nbsp;potentielle&nbsp;» ($\boldsymbol{B}$ contient les pentes de $\boldsymbol{A}$ dans l'espace). Ajoutons un courant de charges $J^\mu = (\rho,\boldsymbol{J})$ par le terme $-J^\mu A\_\mu$. Les équations du champ donnent
+C'est bien une énergie «&nbsp;cinétique&nbsp;» ($\boldsymbol{E}$ contient $\dot{\boldsymbol{A}}$) moins une énergie «&nbsp;potentielle&nbsp;» ($\boldsymbol{B}$ contient les pentes de $\boldsymbol{A}$ dans l'espace). Le facteur est $\frac14$ et non $\frac12$, car la somme compte chaque petit rectangle deux fois, avec $\mu\nu$ et avec $\nu\mu$. (Il existe un second carré invariant, $\boldsymbol{E}\cdot\boldsymbol{B}$. Son intégrale ne dépend que des bords, et il n'ajoute rien aux équations. Il attendra les [instantons](../instantons/).)
+
+Reste à relier le champ aux charges. Ce terme-là, nous l'avons déjà&nbsp;: une particule apporte à l'action $-q\int(V-\boldsymbol{A}\cdot\boldsymbol{v})\\,{\mathrm{d}} t$. Pour un nuage de charges, on remplace $q$ par la charge $\rho\\,{\mathrm{d}}^3x$ de chaque petit volume, et on additionne. La charge en mouvement forme un courant $\boldsymbol{J}=\rho\boldsymbol{v}$, d'où la densité
+
+<p>$$-\rho V+\boldsymbol{J}\cdot\boldsymbol{A} = -J^\mu A_\mu,\qquad J^\mu = (\rho,\boldsymbol{J})$$</p>
+
+Il n'y a plus qu'à écrire les équations du champ, avec $A\_\nu$ dans le rôle de $\phi$. À droite, $\partial{\mathcal{L}}/\partial A\_\nu=-J^\nu$. À gauche, dériver le carré redonne $F$, et l'on trouve $\partial{\mathcal{L}}/\partial(\partial\_\mu A\_\nu)=-F^{\mu\nu}$. Donc
 
 <p>$$\partial_\mu F^{\mu\nu} = J^\nu$$</p>
 
-c'est-à-dire $\boldsymbol{\nabla}\cdot\boldsymbol{E}=\rho$ et $\boldsymbol{\nabla}\times\boldsymbol{B}=\boldsymbol{J}+\partial\_t\boldsymbol{E}$. Les deux autres équations de Maxwell sont automatiques, par construction de $F$ à partir de $A$. Le facteur $\frac14$ est choisi pour que les coefficients tombent juste.
+Il y a une équation pour chaque valeur de $\nu$. Le temps donne $\boldsymbol{\nabla}\cdot\boldsymbol{E}=\rho$, les trois directions de l'espace donnent $\boldsymbol{\nabla}\times\boldsymbol{B}=\boldsymbol{J}+\partial\_t\boldsymbol{E}$.
 
-Dérivons encore&nbsp;: $\partial\_\nu\partial\_\mu F^{\mu\nu}=0$, car $F$ est antisymétrique alors que les deux dérivées sont symétriques. Donc $\partial\_\nu J^\nu=0$&nbsp;: **la charge se conserve**, et la théorie l'exige d'elle-même.
+<details class="encadre calcul">
+<summary class="encadre-titre">Le calcul, sans rien sauter</summary>
+
+Où trouve-t-on $\partial\_\mu A\_\nu$ dans $F\_{\alpha\beta}F^{\alpha\beta}$&nbsp;? Dans la case $F\_{\mu\nu}$, avec un signe plus, et dans la case $F\_{\nu\mu}$, avec un signe moins. Chaque case est élevée au carré, sa dérivée apporte un facteur&nbsp;2&nbsp;:
+
+<p>$$\frac{\partial(F_{\alpha\beta}F^{\alpha\beta})}{\partial(\partial_\mu A_\nu)} = 2F^{\mu\nu}-2F^{\nu\mu} = 4F^{\mu\nu}$$</p>
+
+Le $\frac14$ est là pour absorber ce&nbsp;4.
+
+Traduisons. Monter un indice d'espace change le signe, monter l'indice de temps ne change rien. Du tableau de $F\_{\mu\nu}$, on tire donc $F^{i0}=E\_i$, $F^{0i}=-E\_i$, et les cases magnétiques restent les mêmes. Pour $\nu=0$, on lit
+
+<p>$$\partial_1E_1+\partial_2E_2+\partial_3E_3 = \rho$$</p>
+
+Pour $\nu=1$, on lit
+
+<p>$$-\partial_tE_1+\partial_2B_3-\partial_3B_2 = J_1$$</p>
+
+qui est la première composante de $\boldsymbol{\nabla}\times\boldsymbol{B}-\partial\_t\boldsymbol{E}=\boldsymbol{J}$. Les deux autres s'obtiennent de la même manière.
+
+</details>
+
+Maxwell a écrit deux autres équations. Celles-là ne demandent aucune action&nbsp;: elles sont vraies pour **n'importe quel** $A\_\mu$, simplement parce que $\boldsymbol{E}$ et $\boldsymbol{B}$ sont faits de petites boucles. Prenons un petit cube. Le flux de $\boldsymbol{B}$ à travers une face est le tour de $\boldsymbol{A}$ le long de son bord. Additionnons les six faces.
+
+<div class="schema">
+<svg viewBox="0 0 245 215" role="img" aria-label="Un petit cube. On fait le tour de la face avant et de la face de droite ; leur arête commune est parcourue vers le haut puis vers le bas." style="max-width:260px"><polygon points="20,200 150,200 150,70 20,70" fill="#EAF1F8" stroke="#94A3B8" stroke-width="1.5"/><polygon points="150,200 225,150 225,20 150,70" fill="#F8EAF1" stroke="#94A3B8" stroke-width="1.5"/><polygon points="20,70 150,70 225,20 95,20" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/><line x1="150" y1="200" x2="150" y2="70" stroke="#E0A21B" stroke-width="5" stroke-linecap="round"/><polygon points="39.5,180.5 130.5,180.5 130.5,89.5 39.5,89.5" fill="none" stroke="#0B4F7C" stroke-width="2.4"/><polygon points="92,180.5 80,185.5 80,175.5" fill="#0B4F7C"/><polygon points="130.5,128 135.5,140 125.5,140" fill="#0B4F7C"/><polygon points="78,89.5 90,84.5 90,94.5" fill="#0B4F7C"/><polygon points="39.5,142 34.5,130 44.5,130" fill="#0B4F7C"/><polygon points="161.25,173 213.75,138 213.75,47 161.25,82" fill="none" stroke="#970E53" stroke-width="2.4"/><polygon points="193.3,151.6 186.1,162.4 180.6,154.1" fill="#970E53"/><polygon points="213.8,85.5 218.8,97.5 208.8,97.5" fill="#970E53"/><polygon points="181.7,68.4 188.9,57.6 194.4,65.9" fill="#970E53"/><polygon points="161.2,134.5 156.2,122.5 166.2,122.5" fill="#970E53"/></svg>
+<p class="schema-cap">On fait le tour de chaque face dans le même sens, vu de l'extérieur. L'arête commune, en jaune, est parcourue une fois vers le haut, une fois vers le bas.</p>
+</div>
+
+Chaque arête appartient à deux faces, qui la parcourent en sens contraires. Tout se compense, et le flux total est nul&nbsp;: $\boldsymbol{\nabla}\cdot\boldsymbol{B}=0$. Le même cube, avec un côté dans le temps, donne $\boldsymbol{\nabla}\times\boldsymbol{E}=-\partial\_t\boldsymbol{B}$, la loi de l'induction de Faraday.
+
+<details class="encadre calcul">
+<summary class="encadre-titre">La même chose avec des dérivées</summary>
+
+Avec $\boldsymbol{B}=\boldsymbol{\nabla}\times\boldsymbol{A}$, la divergence s'écrit
+
+<p>$$\begin{aligned}
+\boldsymbol{\nabla}\cdot\boldsymbol{B} = {}&amp;\partial_x(\partial_yA_z-\partial_zA_y)\\
+&amp;+\partial_y(\partial_zA_x-\partial_xA_z)\\
+&amp;+\partial_z(\partial_xA_y-\partial_yA_x) = 0
+\end{aligned}$$</p>
+
+Chaque dérivée seconde y figure deux fois, avec des signes opposés, et l'ordre des dérivées ne compte pas.
+
+Pour l'autre, prenons le rotationnel de $\boldsymbol{E}=-\boldsymbol{\nabla} V-\partial\_t\boldsymbol{A}$. Le rotationnel d'un gradient est nul, pour la même raison. Il reste
+
+<p>$$\boldsymbol{\nabla}\times\boldsymbol{E} = -\partial_t(\boldsymbol{\nabla}\times\boldsymbol{A}) = -\partial_t\boldsymbol{B}$$</p>
+
+</details>
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">équations de Maxwell</div>
+
+Deux viennent de l'action&nbsp;:
+
+<p>$$\boldsymbol{\nabla}\cdot\boldsymbol{E} = \rho,\qquad\boldsymbol{\nabla}\times\boldsymbol{B} = \boldsymbol{J}+\partial_t\boldsymbol{E}$$</p>
+
+Deux viennent de ce que $F$ est construit à partir de $A$&nbsp;:
+
+<p>$$\boldsymbol{\nabla}\cdot\boldsymbol{B} = 0,\qquad\boldsymbol{\nabla}\times\boldsymbol{E} = -\partial_t\boldsymbol{B}$$</p>
 
 </div>
+
+Un cadeau pour finir. Dérivons encore une fois&nbsp;: $\partial\_\nu\partial\_\mu F^{\mu\nu}=0$, car échanger $\mu$ et $\nu$ change le signe de $F$ sans changer les deux dérivées. Donc $\partial\_\nu J^\nu=0$&nbsp;: **la charge se conserve**, et la théorie l'exige d'elle-même.
 
 ## Mécanique quantique relativiste, première tentative
 
