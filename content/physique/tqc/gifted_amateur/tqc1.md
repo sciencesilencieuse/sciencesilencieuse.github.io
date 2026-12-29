@@ -3,7 +3,7 @@ title = "TQC-1 : oscillateurs et particules"
 date = 2021-03-06T14:20:50+01:00
 weight = 2
 hidden = true
-csscommun = ["maths.css", "dyn.css", "dyn-libre.css", "tqc.css"]
+csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
@@ -194,84 +194,64 @@ Et nous savons quantifier un solitaire. Chaque mode a son échelle, son ${\hat{a
 <details class="encadre calcul">
 <summary class="encadre-titre">Le détail du passage aux modes</summary>
 
-Le but est de réécrire $\hat{H}$, où chaque masse est liée à ses voisines, comme une somme d'oscillateurs qui s'ignorent. Il n'y a qu'une idée&nbsp;: décrire le mouvement par ses ondes au lieu de le décrire masse par masse. Le reste se déroule en cinq étapes.
-
-**Le décor.** Refermons la chaîne en anneau, comme dans l'animation&nbsp;: après la masse $N$ revient la masse 1. Une onde doit alors se raccorder à elle-même après un tour, soit ${\mathrm{e}}^{{\mathrm{i}} kNa}=1$. Cela n'autorise que certains vecteurs d'onde, les multiples entiers de $2\pi/(Na)$. De plus, ajouter $2\pi/a$ à $k$ ne change rien, car l'onde prend les mêmes valeurs sur toutes les masses. Il reste exactement $N$ ondes différentes, autant que de masses&nbsp;: nous changeons de description sans rien perdre.
-
-**Étape 1&nbsp;: décomposer en ondes.** On écrit positions et impulsions comme des sommes de ces $N$ ondes&nbsp;:
+L'idée est de décrire le mouvement par ses ondes plutôt que masse par masse, et de voir ce que devient $\hat{H}$. Pour ne pas avoir à nous soucier des bouts de la chaîne, refermons-la en anneau, comme dans l'animation&nbsp;: après la masse $N$ revient la masse 1. Une onde doit alors se raccorder à elle-même après un tour, ${\mathrm{e}}^{{\mathrm{i}} kNa}=1$, ce qui n'autorise que les multiples entiers de $2\pi/(Na)$. Et comme ajouter $2\pi/a$ à $k$ redonne la même onde sur toutes les masses, il n'en reste que $N$ différentes, autant que de masses. Rien ne se perd donc à écrire les positions et les impulsions comme des sommes de ces $N$ ondes&nbsp;:
 
 <p>$$\begin{aligned}
 \hat{x}_j &amp;= \frac{1}{\sqrt N}\sum_k\hat{x}_k\,{\mathrm{e}}^{{\mathrm{i}} kja}\\
 \hat{p}_j &amp;= \frac1{\sqrt N}\sum_k\hat{p}_k\,{\mathrm{e}}^{{\mathrm{i}} kja}
 \end{aligned}$$</p>
 
-Attention à l'indice, qui change tout&nbsp;: $\hat{x}\_j$ est la position d'**une masse**, alors que $\hat{x}\_k$ est l'amplitude d'**une onde**, à laquelle toutes les masses participent. Le facteur $1/\sqrt N$ n'est qu'une convention, qui se révélera commode à l'étape 3.
+Seul l'indice distingue $\hat{x}\_j$, la position d'une masse, de $\hat{x}\_k$, l'amplitude d'une onde à laquelle toutes les masses participent. Remarquons aussi que les ondes $k$ et $-k$ vont par deux. Une position est un nombre réel, et il faut deux ondes complexes opposées pour faire une vraie oscillation, comme dans $\cos\theta = \frac12({\mathrm{e}}^{{\mathrm{i}}\theta}+{\mathrm{e}}^{-{\mathrm{i}}\theta})$. Leurs amplitudes sont donc conjuguées&nbsp;: $\hat{x}\_k^\dagger = \hat{x}\_{-k}$, et de même $\hat{p}\_k^\dagger = \hat{p}\_{-k}$.
 
-Les ondes $k$ et $-k$ sont inséparables. En effet, une position est un nombre réel, et il faut deux ondes complexes opposées pour faire une vraie oscillation, comme dans $\cos\theta = \frac12({\mathrm{e}}^{{\mathrm{i}}\theta}+{\mathrm{e}}^{-{\mathrm{i}}\theta})$. Leurs amplitudes sont donc conjuguées l'une de l'autre&nbsp;: $\hat{x}\_k^\dagger = \hat{x}\_{-k}$, et de même $\hat{p}\_k^\dagger = \hat{p}\_{-k}$.
+Portons ces sommes dans $\hat{H}$, en commençant par l'énergie cinétique. Le carré de $\hat{p}\_j$ est le produit de deux sommes, l'une sur $k$, l'autre sur $q$, et les deux exponentielles se regroupent en une seule. En additionnant sur toutes les masses, on trouve
 
-**Étape 2&nbsp;: constater que les ondes s'ignorent.** Dans $\hat{H}$, il y a des carrés, donc des produits de deux ondes, ${\mathrm{e}}^{{\mathrm{i}} kja}\times{\mathrm{e}}^{{\mathrm{i}} qja} = {\mathrm{e}}^{{\mathrm{i}}(k+q)ja}$, qu'il faudra additionner sur toutes les masses. Chaque terme est une petite flèche de longueur 1, et d'une masse à la suivante la flèche tourne toujours du même angle ${(k+q)a}$. Après un tour d'anneau, les flèches pointent régulièrement dans toutes les directions, comme les heures d'un cadran&nbsp;: leur somme est nulle. Il n'y a qu'une exception, $q=-k$. L'angle est alors nul, les $N$ flèches sont alignées, et leur somme vaut $N$&nbsp;:
+<p>$$\sum_j\hat{p}_j^2 = \frac1N\sum_{k,q}\hat{p}_k\,\hat{p}_q\,\sum_j{\mathrm{e}}^{{\mathrm{i}}(k+q)ja}$$</p>
 
-<p>$$\sum_j{\mathrm{e}}^{{\mathrm{i}}(k+q)ja} = \begin{cases} N &amp; \text{si } q=-k\\ 0 &amp; \text{sinon}\end{cases}$$</p>
-
-Tout le reste découle de cette ligne.
-
-**Étape 3&nbsp;: l'énergie cinétique.** Le carré de $\hat{p}\_j$ est le produit de deux sommes, une sur $k$ et une sur $q$. Additionnons sur les masses&nbsp;:
-
-<p>$$\sum_j\hat{p}_j^2 = \frac1N\sum_{k,q}\hat{p}_k\,\hat{p}_q\;\underbrace{\sum_j{\mathrm{e}}^{{\mathrm{i}}(k+q)ja}}_{N\text{ si }q=-k}$$</p>
-
-De la somme sur $q$, un seul terme survit, $q=-k$. Son facteur $N$ compense le $1/N$, et il reste
+Tout repose sur la dernière somme. Chacun de ses termes est une petite flèche de longueur 1, qui tourne toujours du même angle ${(k+q)a}$ quand on passe d'une masse à la suivante. Après un tour d'anneau, ces flèches se sont réparties régulièrement dans toutes les directions, comme les heures sur un cadran, et leur somme est nulle. La seule exception est $q=-k$&nbsp;: l'angle est alors nul, les $N$ flèches sont alignées et leur somme vaut $N$. De toute la somme sur $q$, il ne survit donc qu'un terme, dont le facteur $N$ compense le $1/N$&nbsp;:
 
 <p>$$\sum_j\hat{p}_j^2 = \sum_k\hat{p}_k\,\hat{p}_{-k}$$</p>
 
-**Étape 4&nbsp;: l'énergie des ressorts.** Ce qui compte ici est l'allongement $\hat{x}\_{j+1}-\hat{x}\_j$. Or, dans une onde, passer à la masse suivante revient à multiplier par ${\mathrm{e}}^{{\mathrm{i}} ka}$. Chaque onde de l'allongement est donc celle de la position, multipliée par un simple nombre&nbsp;:
+L'énergie des ressorts se traite de la même façon, à ceci près que c'est l'allongement $\hat{x}\_{j+1}-\hat{x}\_j$ qu'il faut élever au carré. Or passer à la masse suivante revient, pour une onde, à multiplier par ${\mathrm{e}}^{{\mathrm{i}} ka}$. L'allongement est donc fait des mêmes ondes que la position, chacune multipliée par un simple nombre&nbsp;:
 
 <p>$$\hat{x}_{j+1}-\hat{x}_j = \frac1{\sqrt N}\sum_k\left({\mathrm{e}}^{{\mathrm{i}} ka}-1\right)\hat{x}_k\,{\mathrm{e}}^{{\mathrm{i}} kja}$$</p>
 
-On élève au carré et on additionne sur les masses. Le calcul est celui de l'étape 3&nbsp;: seul survit le produit de l'onde $k$ par l'onde $-k$. Leurs deux facteurs, ${\mathrm{e}}^{{\mathrm{i}} ka}-1$ et ${\mathrm{e}}^{-{\mathrm{i}} ka}-1$, sont conjugués, et leur produit est donc un module au carré. Il se lit sur le cercle de rayon 1&nbsp;: $\vert{\mathrm{e}}^{{\mathrm{i}} ka}-1\vert$ est la longueur de la corde qui sous-tend l'angle $ka$, c'est-à-dire $2\left\vert\sin\frac{ka}2\right\vert$. Ainsi
+Dans le carré, l'onde $k$ ne rencontre à nouveau que l'onde $-k$. Leurs facteurs ${\mathrm{e}}^{{\mathrm{i}} ka}-1$ et ${\mathrm{e}}^{-{\mathrm{i}} ka}-1$ sont conjugués, si bien que leur produit est le carré d'une longueur&nbsp;: celle de la corde qui, sur le cercle de rayon 1, sous-tend l'angle $ka$. Cette corde mesure $2\left\vert\sin\frac{ka}2\right\vert$, d'où
 
 <p>$$\frac K2\sum_j(\hat{x}_{j+1}-\hat{x}_j)^2 = \frac K2\sum_k4\sin^2\frac{ka}2\;\hat{x}_k\,\hat{x}_{-k}$$</p>
 
-Le nombre $4K\sin^2\frac{ka}2$ est la raideur trouvée plus haut en calculant la force. C'est $m\omega\_k^2$. En réunissant les deux énergies&nbsp;:
+On reconnaît dans $4K\sin^2\frac{ka}2$ la raideur trouvée plus haut en calculant la force, c'est-à-dire $m\omega\_k^2$. L'énergie totale s'écrit donc
 
 <p>$$\hat{H} = \sum_k\left[\frac{\hat{p}_k\hat{p}_{-k}}{2m}+\frac12m\omega_k^2\,\hat{x}_k\hat{x}_{-k}\right]$$</p>
 
-Comparons avec le point de départ. Chaque masse était liée à ses voisines, elles-mêmes liées aux leurs, et ainsi de suite tout autour de l'anneau. Maintenant, chaque onde n'est plus liée qu'à une seule autre, son opposée. Il reste à dénouer ces couples.
-
-**Étape 5&nbsp;: séparer $k$ et $-k$.** Suivons la recette de l'oscillateur seul, mode par mode&nbsp;:
+C'est presque une somme d'oscillateurs indépendants. Chaque masse dépendait de ses voisines, qui dépendaient des leurs, et ainsi de suite tout autour de l'anneau&nbsp;; chaque onde ne dépend plus que de son opposée. Pour défaire ce dernier lien, suivons la recette de l'oscillateur seul, mode par mode, en nous souvenant que l'adjoint de $\hat{x}\_k$ est $\hat{x}\_{-k}$&nbsp;:
 
 <p>$$\begin{aligned}
 {\hat{a}}_k &amp;= \sqrt{\frac{m\omega_k}{2\hbar}}\left(\hat{x}_k+\frac{{\mathrm{i}}}{m\omega_k}\hat{p}_k\right)\\[1mm]
 {\hat{a}^\dagger}_k &amp;= \sqrt{\frac{m\omega_k}{2\hbar}}\left(\hat{x}_{-k}-\frac{{\mathrm{i}}}{m\omega_k}\hat{p}_{-k}\right)
 \end{aligned}$$</p>
 
-La seconde ligne est l'adjointe de la première&nbsp;: les indices $-k$ viennent de $\hat{x}\_k^\dagger = \hat{x}\_{-k}$. Ils tombent à point nommé. En effet, une masse ne refuse de commuter qu'avec sa propre impulsion, et la somme de flèches de l'étape 2 traduit cela pour les ondes&nbsp;: $\hat{x}\_k$ commute avec toutes les impulsions, sauf avec $\hat{p}\_{-k}$.
-
-<p>$$[\hat{x}_k,\hat{p}_{-k}] = {\mathrm{i}}\hbar$$</p>
-
-C'est exactement la règle de l'oscillateur seul, entre les deux grandeurs que contiennent ${\hat{a}}\_k$ et ${\hat{a}^\dagger}\_k$. Le même calcul donne donc le même résultat pour chaque mode, et zéro entre deux modes différents&nbsp;:
+Ces opérateurs forment-ils de vraies échelles&nbsp;? Une masse ne refuse de commuter qu'avec sa propre impulsion, et la même somme de flèches traduit cette règle pour les ondes&nbsp;: $\hat{x}\_k$ commute avec toutes les impulsions sauf $\hat{p}\_{-k}$, avec laquelle $\[\hat{x}\_k,\hat{p}\_{-k}\] = {\mathrm{i}}\hbar$. C'est la règle de l'oscillateur seul, et justement entre les grandeurs que réunissent ${\hat{a}}\_k$ et ${\hat{a}^\dagger}\_k$. Le calcul déjà fait pour lui donne donc $1$ pour chaque mode, et zéro entre deux modes différents&nbsp;:
 
 <p>$$[{\hat{a}}_k,{\hat{a}^\dagger}_{k'}] = \delta_{kk'}$$</p>
 
-Développons enfin ${\hat{a}^\dagger}\_k{\hat{a}}\_k$, comme pour l'oscillateur seul&nbsp;:
+Il ne reste qu'à développer ${\hat{a}^\dagger}\_k{\hat{a}}\_k$, là encore comme pour l'oscillateur seul&nbsp;:
 
 <p>$$\begin{aligned}
 \hbar\omega_k\,{\hat{a}^\dagger}_k{\hat{a}}_k = {}&amp;\frac{\hat{p}_{-k}\hat{p}_k}{2m}+\frac12m\omega_k^2\,\hat{x}_{-k}\hat{x}_k\\
 &amp;+\frac{{\mathrm{i}}\omega_k}2\left(\hat{x}_{-k}\hat{p}_k-\hat{p}_{-k}\hat{x}_k\right)
 \end{aligned}$$</p>
 
-La première ligne redonne $\hat{H}$ quand on additionne tous les modes. Pour la seconde, remarquons que la somme contient $k$ et $-k$, qui ont la même pulsation. On peut donc échanger leurs rôles dans le premier produit, qui devient $\hat{x}\_k\hat{p}\_{-k}$. La parenthèse est alors le commutateur $\[\hat{x}\_k,\hat{p}\_{-k}\] = {\mathrm{i}}\hbar$, et chaque mode laisse le même résidu que l'oscillateur seul, $-\frac12\hbar\omega\_k$. On obtient la formule des phonons&nbsp;:
+Quand on additionne tous les modes, la première ligne redonne $\hat{H}$. Dans la seconde, comme la somme contient $k$ et $-k$, de même pulsation, on peut échanger leurs rôles dans le premier produit, qui devient $\hat{x}\_k\hat{p}\_{-k}$. La parenthèse est alors le commutateur $\[\hat{x}\_k,\hat{p}\_{-k}\] = {\mathrm{i}}\hbar$, et chaque mode laisse le même résidu que l'oscillateur seul, $-\frac12\hbar\omega\_k$. C'est la formule des phonons&nbsp;:
 
 <p>$$\hat{H} = \sum_k\hbar\omega_k\left({\hat{a}^\dagger}_k{\hat{a}}_k+\tfrac12\right)$$</p>
 
-Les couples sont dénoués. L'onde qui court vers la droite et celle qui court vers la gauche ont chacune leur échelle, et l'on compte leurs paquets séparément.
+L'onde qui court vers la droite et celle qui court vers la gauche ont désormais chacune leur échelle, et l'on compte leurs paquets séparément. Une seule onde échappe à ce compte, $k=0$&nbsp;: toutes les masses s'y déplacent ensemble, aucun ressort ne s'allonge et $\omega\_0=0$. Ce n'est plus une vibration mais le cristal entier qui glisse, et on la laisse de côté.
 
-**Le chemin du retour.** Que vaut l'amplitude d'une onde en fonction des opérateurs d'échelle&nbsp;? Dans ${\hat{a}^\dagger}\_{-k}$ figurent $\hat{x}\_k$ et $\hat{p}\_k$, comme dans ${\hat{a}}\_k$, mais avec un signe moins devant $\hat{p}\_k$. En additionnant les deux, les impulsions s'en vont&nbsp;:
+On peut aussi faire le chemin en sens inverse et retrouver l'amplitude d'une onde à partir des échelles. ${\hat{a}^\dagger}\_{-k}$ contient $\hat{x}\_k$ et $\hat{p}\_k$, comme ${\hat{a}}\_k$, mais avec un signe moins devant $\hat{p}\_k$. En additionnant les deux, les impulsions s'en vont&nbsp;:
 
 <p>$$\hat{x}_k = \sqrt{\frac{\hbar}{2m\omega_k}}\left({\hat{a}}_k+{\hat{a}^\dagger}_{-k}\right)$$</p>
 
-Ce mélange a un sens&nbsp;: retirer un paquet qui va vers la droite ou en ajouter un qui va vers la gauche change l'impulsion totale de la même quantité, $-\hbar k$. Cette formule servira de modèle au premier champ quantique, dans la [partie&nbsp;4](../tqc4/).
-
-(Un mode est à part&nbsp;: $k=0$. Toutes les masses se déplacent ensemble, aucun ressort ne s'allonge, et $\omega\_0=0$. Ce n'est pas une vibration mais le cristal entier qui glisse. On le laisse de côté.)
+Ce mélange a un sens&nbsp;: retirer un paquet qui va vers la droite ou en ajouter un qui va vers la gauche change l'impulsion totale de la même quantité, $-\hbar k$. Le premier champ quantique, dans la [partie&nbsp;4](../tqc4/), sera bâti sur ce modèle.
 
 </details>
 
