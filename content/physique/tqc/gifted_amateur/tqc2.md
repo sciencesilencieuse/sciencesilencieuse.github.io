@@ -442,7 +442,11 @@ La solution ${\mathrm{e}}^{-{\mathrm{i}}(Et-\boldsymbol{p}\cdot\boldsymbol{x})}$
 
 <p>$$E = \pm\sqrt{\boldsymbol{p}^2+m^2}$$</p>
 
-Nous avons élevé au carré, et le carré a oublié le signe. À côté des énergies positives, l'équation admet des énergies **négatives**, sans limite vers le bas. Peut-on simplement les ignorer&nbsp;? En physique classique, oui&nbsp;: une particule d'énergie positive ne peut pas sauter le gap de $+m$ à $-m$. En mécanique quantique, non&nbsp;: dès qu'elle interagit, elle saute.
+Nous avons élevé au carré, et le carré a oublié le signe. À côté des énergies positives, l'équation admet des énergies **négatives**, sans limite vers le bas. Peut-on simplement les ignorer&nbsp;?
+
+En physique classique, oui. L'énergie y varie continûment. Pour descendre de $+m$ à $-m$, il faudrait passer par toutes les valeurs intermédiaires, et aucune n'est permise. Une particule qui part du bon côté y reste.
+
+En mécanique quantique, non. L'énergie peut y changer d'un coup&nbsp;: dans un atome, un électron tombe d'un niveau à un autre en émettant de la lumière, sans jamais avoir une énergie intermédiaire. Un intervalle interdit ne protège donc de rien. Seule au monde, la particule garderait son énergie, faute de pouvoir la céder. Mais dès qu'elle interagit, avec la lumière par exemple, elle peut lui abandonner une énergie d'au moins $2m$ et se retrouver du côté négatif. Là, il existe toujours un niveau plus bas&nbsp;: elle tomberait sans fin, en rayonnant une énergie infinie. Aucune matière ne serait stable.
 
 Il y a pire. Cherchons ce qui joue le rôle de la probabilité. Il faut une densité $\rho$ et un courant $\boldsymbol{j}$ qui vérifient la conservation $\partial\_t\rho+\boldsymbol{\nabla}\cdot\boldsymbol{j}=0$. L'équation de Klein-Gordon en fournit un seul candidat naturel&nbsp;:
 
