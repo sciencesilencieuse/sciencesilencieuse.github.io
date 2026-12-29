@@ -125,7 +125,7 @@ Cette façon de faire de la relativité, avec des échos et un facteur $k$, a é
 
 Prenons un évènement quelconque, disons plus loin que Bob (de l'autre côté, le raisonnement est le même). Alice le repère par ses deux heures de radar, $t\_1$ et $t\_2$. Que dira Bob, avec son propre radar&nbsp;?
 
-L'éclair qu'Alice envoie à $t\_1$ passe devant Bob, à l'heure $k\\,t\_1$ de sa montre. Pour Bob, c'est comme si l'éclair partait de lui. Au retour, il repasse devant Bob à une heure $t\_2\'$, puis arrive chez Alice à $k\\,t\_2\'=t\_2$. Donc
+L'éclair qu'Alice envoie à $t\_1$ passe devant Bob, à l'heure $t\_1\'=k\\,t\_1$ de sa montre. Pour Bob, c'est comme si l'éclair partait de lui. Au retour, il repasse devant Bob à une heure $t\_2\'$, puis arrive chez Alice à $k\\,t\_2\'=t\_2$. Donc
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">changement d'observateur</div>
