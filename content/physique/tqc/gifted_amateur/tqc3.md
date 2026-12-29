@@ -421,22 +421,36 @@ En 1915, Hilbert et Klein font venir Emmy Noether à Göttingen, pour les aider 
 
 ### Application&nbsp;: translations de l'espace-temps
 
-Appliquons la recette. Décaler un champ d'un petit $a^\nu$ donne $D\phi = a^\nu\partial\_\nu\phi$. Le lagrangien, qui est lui aussi une fonction du point, change de la même façon&nbsp;: $D{\mathcal{L}} = a^\nu\partial\_\nu{\mathcal{L}}$, qui est bien une divergence. Le courant s'écrit
+Faisons glisser tout le champ dans l'espace-temps, le long d'un quadrivecteur fixe $a^\nu$. Le bouton $\lambda$ règle la longueur du glissement&nbsp;: chaque point $x$ reçoit la valeur qui se trouvait en $x+\lambda a$. (C'est un glissement de $-\lambda a$. L'autre sens changerait seulement le signe du courant, et celui-ci donnera une énergie positive.) Quand on commence à tourner le bouton, le champ change selon sa pente dans la direction $a$&nbsp;:
 
-<p>$$J^\mu = a_\nu T^{\mu\nu}$$</p>
+<p>$$\phi(x)\to\phi(x+\lambda a)\quad\Longrightarrow\quad D\phi = a^\nu\,\partial_\nu\phi$$</p>
+
+Et le lagrangien&nbsp;? C'est ici qu'intervient la symétrie. Si les lois sont les mêmes partout et toujours, ${\mathcal{L}}$ ne dépend du point qu'à travers le champ et ses dérivées. Quand le champ glisse, ${\mathcal{L}}$ glisse donc avec lui, et change lui aussi selon sa pente&nbsp;:
+
+<p>$$D{\mathcal{L}} = a^\nu\,\partial_\nu{\mathcal{L}} = \partial_\mu\big(a^\mu{\mathcal{L}}\big)$$</p>
+
+La seconde égalité est immédiate, puisque $a$ est constant. En un point donné, ${\mathcal{L}}$ a donc changé, mais seulement d'une divergence&nbsp;: c'est le cas que le théorème tolère, avec $W^\mu=a^\mu{\mathcal{L}}$. Il ne reste qu'à reporter dans $J^\mu=\Pi^\mu D\phi-W^\mu$&nbsp;:
+
+<p>$$J^\mu = \Pi^\mu\,a^\nu\partial_\nu\phi-a^\mu{\mathcal{L}}$$</p>
+
+Mettons $a$ en facteur. Dans le premier terme, on échange la hauteur des indices, $a^\nu\partial\_\nu=a\_\nu\partial^\nu$. Dans le second, la métrique permet d'écrire $a^\mu=a\_\nu\eta^{\mu\nu}$. Alors
+
+<p>$$J^\mu = a_\nu\,\big(\Pi^\mu\,\partial^\nu\phi-\eta^{\mu\nu}{\mathcal{L}}\big)$$</p>
+
+La parenthèse ne dépend plus du glissement choisi. Elle mérite un nom.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Tenseur énergie-impulsion</div>
 
-<p>$$T^{\mu\nu} = \Pi^\mu\,\partial^\nu\phi-\eta^{\mu\nu}{\mathcal{L}}$$</p>
+<p>$$T^{\mu\nu} = \Pi^\mu\,\partial^\nu\phi-\eta^{\mu\nu}{\mathcal{L}},\qquad\partial_\mu T^{\mu\nu} = 0$$</p>
 
 </div>
 
-Quatre translations possibles, quatre charges conservées. Celle du temps est
+Pourquoi deux indices&nbsp;? Parce que $\nu$ dit **dans quelle direction on a fait glisser** le champ, et $\mu$ **dans quelle direction coule** le courant obtenu. Comme $a$ est quelconque, chaque valeur de $\nu$ donne son propre courant conservé. Il y a donc quatre translations possibles, et quatre charges conservées, $P^\nu=\int{\mathrm{d}}^3x\\,T^{0\nu}$. Celle du temps est
 
 <p>$$P^0 = \int{\mathrm{d}}^3x\,\big(\pi\dot\phi-{\mathcal{L}}\big) = \int{\mathrm{d}}^3x\;{\mathcal{H}}$$</p>
 
-On retrouve l'énergie. Les trois autres sont l'impulsion portée par le champ&nbsp;:
+On retrouve l'énergie, bâtie comme celle de la particule, $H=p\\,\dot q-L$. Les trois autres sont l'impulsion portée par le champ&nbsp;:
 
 <p>$$P^k = \int{\mathrm{d}}^3x\;\pi\,\partial^k\phi$$</p>
 
