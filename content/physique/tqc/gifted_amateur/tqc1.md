@@ -289,7 +289,7 @@ Une seule question reste ouverte, et elle va séparer le monde en deux.
 
 ### L'ordre des créations
 
-Créons une particule dans l'état&nbsp;1 puis une dans l'état&nbsp;2, ou l'inverse. Dans les deux cas, on obtient une particule dans chaque état&nbsp;: la même situation physique. Mais «&nbsp;même situation&nbsp;» autorise un facteur $\lambda$ devant le vecteur d'état&nbsp;:
+Créons une particule dans l'état&nbsp;1 puis une dans l'état&nbsp;2, ou l'inverse. Dans les deux cas, on obtient une particule dans chaque état&nbsp;: la même situation physique. Mais «&nbsp;même situation&nbsp;» ne veut pas dire «&nbsp;même vecteur d'état&nbsp;». En effet, l'expérience ne donne accès qu'à des probabilités, qui sont des modules au carré, $\vert\langle\varphi\vert\psi\rangle\vert^2$. Si l'on multiplie $\vert\psi\rangle$ par un nombre $\lambda$ de module 1, toutes ces probabilités restent les mêmes&nbsp;: aucune mesure ne distingue $\lambda\vert\psi\rangle$ de $\vert\psi\rangle$. Les deux ordres de création peuvent donc différer d'un tel facteur&nbsp;:
 
 <p>$${\hat{a}^\dagger}_1{\hat{a}^\dagger}_2 = \lambda\,{\hat{a}^\dagger}_2{\hat{a}^\dagger}_1$$</p>
 
