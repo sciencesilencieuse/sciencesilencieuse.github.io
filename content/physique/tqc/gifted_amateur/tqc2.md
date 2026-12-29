@@ -207,7 +207,13 @@ En dérivant par rapport à $\boldsymbol{v}$, on trouve une impulsion inattendue
 
 L'impulsion conjuguée n'est plus seulement «&nbsp;masse fois vitesse&nbsp;»&nbsp;; une part en est stockée dans le champ.
 
-Où sont les champs électrique et magnétique dans cette histoire&nbsp;? Demandons-nous ce que la particule ressent. Pour choisir son histoire, elle compare des chemins voisins, qui ont le même départ et la même arrivée. Si $A\_\mu$ est le même partout, $\int A\_\mu\\,{\mathrm{d}} x^\mu$ ne dépend que des deux extrémités. Tous les chemins reçoivent alors la même somme, et rien ne les départage&nbsp;: la particule ne sent rien. Ce qui agit sur elle, ce n'est donc pas $A\_\mu$, c'est la **différence entre deux chemins**.
+Où sont les champs électrique et magnétique dans cette histoire&nbsp;? Demandons-nous ce que la particule ressent. Pour choisir son histoire, elle compare des chemins voisins, qui ont le même départ et la même arrivée.
+
+Supposons d'abord que $A\_\mu$ soit le même partout. Il sort alors de l'intégrale&nbsp;:
+
+<p>$$\int A_\mu\,{\mathrm{d}} x^\mu = A_\mu\int{\mathrm{d}} x^\mu = A_\mu\,\Delta x^\mu$$</p>
+
+Il ne reste à additionner que les petits déplacements. Mis bout à bout, ils donnent toujours le déplacement total $\Delta x^\mu$, du départ à l'arrivée, quels que soient les détours&nbsp;: un pas de trop vers la droite se rattrape par un pas vers la gauche. Tous les chemins reçoivent donc la même somme, et rien ne les départage&nbsp;: la particule ne sent rien. Ce qui agit sur elle, ce n'est donc pas $A\_\mu$, c'est la **différence entre deux chemins**.
 
 Prenons les deux chemins les plus simples, autour d'un tout petit rectangle dont les côtés suivent deux directions $\mu$ et $\nu$ de l'espace-temps.
 
