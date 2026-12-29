@@ -310,13 +310,64 @@ Avec une rotation, $\delta q$ est perpendiculaire au rayon et proportionnel à l
 <p class="dyn-cap">Une bille roule au fond d'une cuvette. Quand la cuvette est ronde, on peut la tourner sans que rien ne change, et le moment cinétique (en rose) reste parfaitement constant. Ovalisez la cuvette&nbsp;: la symétrie est brisée, et la conservation avec elle. Quand la courbe rose passe sous l'axe, la bille tourne dans l'autre sens. L'énergie (en vert) reste constante dans les deux cas, car la cuvette ne change pas avec le temps.</p>
 </div>
 
-Pour un champ, l'argument est identique, à ceci près que le «&nbsp;bout&nbsp;» d'une région d'espace-temps est toute sa frontière. Une petite transformation change le champ de $\delta\phi=D\phi\\;\delta\lambda$, où $\delta\lambda$ est le petit paramètre. Posons
+Pour un champ, l'argument est identique, à ceci près que le «&nbsp;bout&nbsp;» d'une région d'espace-temps est toute sa frontière. Il nous faut seulement deux notations.
+
+La première dit comment le champ se transforme. Une transformation continue dépend d'un paramètre $\lambda$, que l'on tourne comme un bouton&nbsp;: une distance, un angle, une phase. À $\lambda=0$, on n'a rien fait. Notons $D\phi$ **la vitesse à laquelle le champ change, en un point donné, quand on commence à tourner ce bouton**&nbsp;:
+
+<p>$$D\phi = \left.\frac{\partial\phi}{\partial\lambda}\right|_{\lambda=0},\qquad\delta\phi = D\phi\;\delta\lambda$$</p>
+
+Pour la particule qui glissait, $q\to q+\lambda$, donc $Dq=1$ et $\delta\lambda=\varepsilon$. Pour un champ complexe dont on tourne la phase, $\psi\to{\mathrm{e}}^{{\mathrm{i}}\lambda}\psi$, donc $D\psi={\mathrm{i}}\psi$. De même, $D{\mathcal{L}}$ est la vitesse à laquelle change ${\mathcal{L}}$. (Ce $D$ est une dérivée. Il n'a rien à voir avec les matrices $D(\boldsymbol{\theta})$ de tout à l'heure.)
+
+La seconde généralise l'impulsion $p=\partial L/\partial\dot q$. Un champ varie dans le temps, mais aussi dans l'espace. Il y a donc une «&nbsp;impulsion&nbsp;» pour chacune des quatre directions&nbsp;:
 
 <p>$$\Pi^\mu = \frac{\partial{\mathcal{L}}}{\partial(\partial_\mu\phi)}$$</p>
 
-dont la composante temporelle est le moment conjugué $\pi$. Le même calcul donne, si le champ vérifie son équation,
+Sa composante temporelle est le moment conjugué $\pi$. Le calcul fait pour la particule se recopie alors presque mot pour mot&nbsp;:
 
-<p>$$\delta{\mathcal{L}} = \partial_\mu\left(\Pi^\mu D\phi\right)\delta\lambda$$</p>
+<p>$$\delta{\mathcal{L}} = \underbrace{\left(\frac{\partial{\mathcal{L}}}{\partial\phi}-\partial_\mu\Pi^\mu\right)}_{0\text{ si le champ obéit à son équation}}\delta\phi+\partial_\mu\big(\Pi^\mu\,\delta\phi\big)$$</p>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Les deux calculs, côte à côte</summary>
+
+Commençons par la particule. $L$ dépend de $q$ et de $\dot q$, et $p$ est sa dérivée par rapport à $\dot q$. Donc
+
+<p>$$\delta L = \frac{\partial L}{\partial q}\,\delta q+p\,\delta\dot q$$</p>
+
+La variation de la vitesse est la vitesse de la variation, $\delta\dot q=\frac{{\mathrm{d}}}{{\mathrm{d}} t}\delta q$. On fait alors passer la dérivée de $\delta q$ sur $p$, grâce à la dérivée d'un produit&nbsp;:
+
+<p>$$p\,\frac{{\mathrm{d}}}{{\mathrm{d}} t}\delta q = \frac{{\mathrm{d}}}{{\mathrm{d}} t}\big(p\,\delta q\big)-\frac{{\mathrm{d}} p}{{\mathrm{d}} t}\,\delta q$$</p>
+
+En regroupant les termes en $\delta q$, on obtient la formule de la particule.
+
+Passons au champ. ${\mathcal{L}}$ dépend de $\phi$ et de ses quatre dérivées $\partial\_\mu\phi$. Chacune apporte son terme, et la somme sur $\mu$ est sous-entendue&nbsp;:
+
+<p>$$\delta{\mathcal{L}} = \frac{\partial{\mathcal{L}}}{\partial\phi}\,\delta\phi+\Pi^\mu\,\delta(\partial_\mu\phi)$$</p>
+
+La variation de la pente est la pente de la variation, $\delta(\partial\_\mu\phi)=\partial\_\mu\delta\phi$. La dérivée d'un produit donne, dans chaque direction,
+
+<p>$$\Pi^\mu\,\partial_\mu\delta\phi = \partial_\mu\big(\Pi^\mu\,\delta\phi\big)-(\partial_\mu\Pi^\mu)\,\delta\phi$$</p>
+
+On regroupe les termes en $\delta\phi$, et c'est fini. Voici le dictionnaire&nbsp;:
+
+<div class="tableau-large">
+
+| particule | champ |
+|:--|:--|
+| le temps $t$ | les quatre coordonnées $x^\mu$ |
+| la position $q(t)$ | la valeur $\phi(x)$ |
+| l'impulsion $p=\partial L/\partial\dot q$ | $\Pi^\mu=\partial{\mathcal{L}}/\partial(\partial\_\mu\phi)$ |
+| l'équation $\dot p=\partial L/\partial q$ | l'équation $\partial\_\mu\Pi^\mu=\partial{\mathcal{L}}/\partial\phi$ |
+| ce qui reste&nbsp;: $p\\,\delta q$ aux deux bouts | ce qui reste&nbsp;: le flux de $\Pi^\mu\delta\phi$ à travers la frontière |
+
+</div>
+
+</details>
+
+Le premier terme disparaît. Divisons le second par $\delta\lambda$&nbsp;:
+
+<p>$$D{\mathcal{L}} = \partial_\mu\left(\Pi^\mu D\phi\right)$$</p>
+
+Si la transformation laisse ${\mathcal{L}}$ inchangé, le membre de gauche est nul, et $\Pi^\mu D\phi$ est un courant conservé. C'est l'équivalent de $p(t\_2)=p(t\_1)$. Il arrive aussi que ${\mathcal{L}}$ change, mais seulement d'une divergence $\partial\_\mu W^\mu$. Nous avons alors deux expressions du même $D{\mathcal{L}}$, et c'est leur différence qui se conserve.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Théorème de Noether</div>
