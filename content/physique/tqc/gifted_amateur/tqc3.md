@@ -475,6 +475,31 @@ Il est indifférent à un changement de phase, $\psi\to{\mathrm{e}}^{{\mathrm{i}
 
 <p>$$J^\mu = {\mathrm{i}}\left[(\partial^\mu\psi^\dagger)\,\psi-\psi^\dagger\,\partial^\mu\psi\right]$$</p>
 
+<details class="encadre calcul">
+<summary class="encadre-titre">Comment on obtient ce courant</summary>
+
+Commençons par $W^\mu$. Quand $\psi$ est multiplié par ${\mathrm{e}}^{{\mathrm{i}}\alpha}$, $\psi^\dagger$ l'est par ${\mathrm{e}}^{-{\mathrm{i}}\alpha}$. Comme $\alpha$ est le même partout, les dérivées $\partial\_\mu\psi$ et $\partial^\mu\psi^\dagger$ sont multipliées par ces mêmes facteurs. Or chaque terme de ${\mathcal{L}}$ contient une fois $\psi$ et une fois $\psi^\dagger$&nbsp;: les deux phases se compensent, et ${\mathcal{L}}$ ne change pas du tout. Donc $D{\mathcal{L}}=0$, et l'on peut prendre $W^\mu=0$.
+
+Il reste $\Pi^\mu D\phi$. Un champ complexe contient deux champs réels, donc deux façons indépendantes de varier. Il est commode de prendre $\psi$ et $\psi^\dagger$ comme ces deux variables. Chacune apporte sa contribution au courant&nbsp;:
+
+<p>$$J^\mu = \Pi^\mu_{\psi}\,D\psi+\Pi^\mu_{\psi^\dagger}\,D\psi^\dagger$$</p>
+
+Les deux «&nbsp;impulsions&nbsp;» se lisent sur le premier terme de ${\mathcal{L}}$, le seul qui contienne des dérivées. Ce qui multiplie $\partial\_\mu\psi$ est $\partial^\mu\psi^\dagger$, et réciproquement&nbsp;:
+
+<p>$$\Pi^\mu_{\psi} = \partial^\mu\psi^\dagger,\qquad\Pi^\mu_{\psi^\dagger} = \partial^\mu\psi$$</p>
+
+Enfin, pour un petit angle, ${\mathrm{e}}^{{\mathrm{i}}\alpha}\approx1+{\mathrm{i}}\alpha$, d'où $D\psi={\mathrm{i}}\psi$ et $D\psi^\dagger=-{\mathrm{i}}\psi^\dagger$. On reporte&nbsp;:
+
+<p>$$J^\mu = (\partial^\mu\psi^\dagger)({\mathrm{i}}\psi)+(\partial^\mu\psi)(-{\mathrm{i}}\psi^\dagger)$$</p>
+
+C'est le courant annoncé. Vérifions qu'il se conserve. Quand on calcule $\partial\_\mu J^\mu$, les produits de deux dérivées premières s'éliminent, et il reste
+
+<p>$$\partial_\mu J^\mu = {\mathrm{i}}\left[(\partial_\mu\partial^\mu\psi^\dagger)\,\psi-\psi^\dagger\,\partial_\mu\partial^\mu\psi\right]$$</p>
+
+L'équation de Klein-Gordon remplace $\partial\_\mu\partial^\mu$ par $-m^2$ dans les deux termes, qui deviennent égaux. Leur différence est nulle.
+
+</details>
+
 Au signe près, c'est le courant de Klein-Gordon qui nous avait tant embarrassés&nbsp;! Il avait refusé d'être une probabilité, et nous savons maintenant ce qu'il est&nbsp;: **la charge que Noether attache à la phase**. La liberté de choisir l'origine des angles dans un plan imaginaire et la conservation de la charge électrique sont une seule et même chose.
 
 ## À retenir
