@@ -36,7 +36,7 @@ Le chemin&nbsp;:
 La recette est rodée. On cherche le lagrangien qui redonne l'équation de Dirac&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">lagrangien de Dirac</div>
+<div class="bloc-titre">Lagrangien de Dirac</div>
 
 <p>$${\mathcal{L}} = \bar\psi\,({\mathrm{i}}\gamma^\mu\partial_\mu-m)\,\psi\qquad\qquad\bar\psi = \psi^\dagger\gamma^0$$</p>
 
@@ -63,7 +63,7 @@ Lisez bien. Chaque antiparticule créée **fait baisser** l'énergie. Le vide po
 Il faut un **second signe moins**. Il n'y a qu'un moyen de l'obtenir&nbsp;: que l'échange de deux opérateurs change le signe.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">anticommutation</div>
+<div class="bloc-titre">Anticommutation</div>
 
 <p>$$\hat{b}\,\hat{b}^\dagger+\hat{b}^\dagger\,\hat{b} = 1\qquad\qquad\hat{b}^\dagger\hat{b}^\dagger+\hat{b}^\dagger\hat{b}^\dagger = 0$$</p>
 
@@ -111,7 +111,7 @@ La constante $-1$ qui reste après la remise en ordre donne une énergie du vide
 Multiplions $\psi$ par une phase ${\mathrm{e}}^{{\mathrm{i}}\alpha}$, la même partout. Rien ne change dans ${\mathcal{L}}$. D'après Noether, un courant est conservé&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">courant de Dirac</div>
+<div class="bloc-titre">Courant de Dirac</div>
 
 <p>$$J^\mu = \bar\psi\gamma^\mu\psi$$</p>
 
@@ -128,7 +128,7 @@ Le propagateur est l'inverse de l'opérateur qui gouverne le champ. Ici, l'opér
 <p>$$({\not{p}}-m)({\not{p}}+m) = p^2-m^2$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">propagateur du fermion</div>
+<div class="bloc-titre">Propagateur du fermion</div>
 
 <p>$$\tilde G_0(p) = \frac{{\mathrm{i}}}{{\not{p}}-m+{\mathrm{i}}\epsilon} = \frac{{\mathrm{i}}\,({\not{p}}+m)}{p^2-m^2+{\mathrm{i}}\epsilon}$$</p>
 
@@ -155,7 +155,7 @@ Nous retrouvons l'électron de la [partie&nbsp;14](../tqc13/), qui clignote entr
 </div>
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">règles de Feynman des fermions</div>
+<div class="bloc-titre">Règles de Feynman des fermions</div>
 
 - Ligne interne&nbsp;: $\dfrac{{\mathrm{i}}({\not{p}}+m)}{p^2-m^2+{\mathrm{i}}\epsilon}$.
 - Particule qui entre&nbsp;: $u$. Qui sort&nbsp;: $\bar u$.
@@ -211,7 +211,7 @@ Un terme de plus, que personne n'avait demandé. Il relie le champ $A\_\mu$ au c
 En ajoutant le terme de Maxwell, qui donne une vie propre à $A\_\mu$, on obtient&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">lagrangien de l'électrodynamique quantique</div>
+<div class="bloc-titre">Lagrangien de l'électrodynamique quantique</div>
 
 <p>$${\mathcal{L}} = -\frac14F_{\mu\nu}F^{\mu\nu}+\bar\psi({\mathrm{i}}{\not{\partial}}-m)\psi-q\,\bar\psi\gamma^\mu\psi A_\mu$$</p>
 
@@ -248,7 +248,7 @@ Il nous manque le propagateur du photon. Partons de celui d'un champ vectoriel d
 et faisons tendre la masse vers zéro. Catastrophe&nbsp;: $k\_\mu k\_\nu/m^2$ explose. Contractons une dette, que nous rembourserons à la fin&nbsp;: ce terme n'a jamais aucun effet. Jetons-le.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">propagateur du photon</div>
+<div class="bloc-titre">Propagateur du photon</div>
 
 <p>$$\tilde D_{\mu\nu}(k) = \frac{-{\mathrm{i}} g_{\mu\nu}}{k^2+{\mathrm{i}}\epsilon}$$</p>
 
@@ -295,7 +295,7 @@ Toute l'interaction tient dans un point où se rencontrent trois lignes&nbsp;: u
 </div>
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">règles de Feynman de QED</div>
+<div class="bloc-titre">Règles de Feynman de QED</div>
 
 - Vertex&nbsp;: $-{\mathrm{i}} q\gamma^\mu$.
 - Photon interne&nbsp;: $\dfrac{-{\mathrm{i}} g\_{\mu\nu}}{k^2+{\mathrm{i}}\epsilon}$.
@@ -335,7 +335,7 @@ Dans quelle direction partent-ils&nbsp;? On peut le trouver avec un crayon et le
 C'est fini. Il ne reste que les constantes&nbsp;: $2e^2$, où chaque vertex apporte $e$, et où les énergies se simplifient avec le propagateur.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">annihilation en muons</div>
+<div class="bloc-titre">Annihilation en muons</div>
 
 <p>$$|{\mathcal{M}}| = 2e^2\cos^2\frac\theta2 = e^2(1+\cos\theta)$$</p>
 
@@ -382,7 +382,7 @@ Nous avons jeté $k\_\mu k\_\nu/m^2$. En avions-nous le droit&nbsp;? Dans un dia
 Or $k\_\mu J^\mu=0$ est la conservation de la charge, écrite en impulsion. Zéro divisé par $m^2$, aussi petite que soit $m$, c'est toujours zéro. La dette est remboursée.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">identité de Ward</div>
+<div class="bloc-titre">Identité de Ward</div>
 
 Pour toute amplitude ${\mathcal{M}}^\mu$ dont une patte est un photon d'impulsion $k$, les autres particules externes étant réelles,
 

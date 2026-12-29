@@ -6,11 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
-.bloc-sans-genre > .bloc-titre::before, .bloc-sans-genre > .bloc-titre::after { content: ""; }
 .tableau-large
 {
     overflow-x: auto;
@@ -154,7 +149,7 @@ $$\begin{aligned}V\_2 &= \int\_{\mathcal{C}\_2} \vec E\cdot\mathrm d\vec\ell\\\\
 
 C'est l'origine du signe opposé des deux lectures.
 
-<div class="bloc bloc-prop bloc-sans-genre">
+<div class="bloc bloc-prop">
 <div class="bloc-titre">Lectures des deux voltmètres</div>
 
 $$\begin{aligned}V\_1 &= \frac{R\_1}{R\_1 + R\_2}\\,\alpha,\\\\ V\_2 &= -\frac{R\_2}{R\_1 + R\_2}\\,\alpha.\end{aligned}$$

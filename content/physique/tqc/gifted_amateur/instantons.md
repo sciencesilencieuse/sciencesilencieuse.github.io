@@ -50,7 +50,7 @@ Si la barrière n'est pas plate, on ajoute les pertes de chaque tranche. L'ampli
 </details>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">traverser une barrière</div>
+<div class="bloc-titre">Traverser une barrière</div>
 
 <p>$$P\approx{\mathrm{e}}^{-2S/\hbar}\qquad S = \int\!\sqrt{2m\,(V-E)}\;{\mathrm{d}} x$$</p>
 
@@ -110,7 +110,7 @@ Et des nombres positifs ne se détruisent pas. La somme est dominée par la plus
 Quelle équation cette histoire vérifie-t-elle&nbsp;? Comparez avec l'action ordinaire, $\frac m2\dot q^2-V$. Une seule chose a changé&nbsp;: **le signe de $V$**. Or nous savons ce que fait une bille dont l'action est $\frac m2\dot q^2-V$&nbsp;: elle roule dans le paysage $V$. Celle-ci roule donc dans le paysage $-V$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">l'instanton</div>
+<div class="bloc-titre">L'instanton</div>
 
 En temps imaginaire, tout se passe comme si le paysage était **renversé**&nbsp;:
 
@@ -174,7 +174,7 @@ Pour finir dans la vallée de départ, $n$ doit être pair. Pour finir dans l'au
 </details>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">le dédoublement</div>
+<div class="bloc-titre">Le dédoublement</div>
 
 Deux vallées identiques n'ont pas deux états de même énergie, mais deux énergies voisines, séparées de
 
@@ -233,7 +233,7 @@ Une bulle de vrai vide, de rayon $R$, gagne une énergie $\varepsilon$ par unit�
 Voilà notre montagne. Elle monte tant que la bulle est petite, puis redescend. L'eau chaude passe par-dessus, en empruntant de l'agitation thermique. Mais au zéro absolu&nbsp;? Le vide passe **dessous**. Et de l'autre côté de la montagne, l'énergie est de nouveau nulle. On lit le rayon&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la bulle qui ne coûte rien</div>
+<div class="bloc-titre">La bulle qui ne coûte rien</div>
 
 La bulle apparaît avec le rayon
 
@@ -267,7 +267,7 @@ Ce chemin-là fait l'aller **et** le retour&nbsp;: la bulle grandit jusqu'à $\t
 Coupons la sphère en deux, à l'équateur. La moitié du bas est la traversée, invisible, en temps imaginaire. À l'équateur, la bulle est là, immobile, de rayon $R$. Que se passe-t-il ensuite, dans le vrai temps&nbsp;? L'équation de la sphère est $r^2+\tau^2=R^2$. Remettons $\tau={\mathrm{i}} t$&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la bulle dans le vrai temps</div>
+<div class="bloc-titre">La bulle dans le vrai temps</div>
 
 <p>$$r^2-t^2 = R^2$$</p>
 
@@ -350,7 +350,7 @@ Un vide est donc une façon d'enrouler une sphère sur une sphère. Un élastiqu
 Ou sans passer dessous.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">l'instanton de Yang et Mills</div>
+<div class="bloc-titre">L'instanton de Yang et Mills</div>
 
 Le passage le plus économique d'un vide numéroté au suivant a pour action
 

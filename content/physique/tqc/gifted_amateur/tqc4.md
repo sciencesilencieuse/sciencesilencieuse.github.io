@@ -30,7 +30,7 @@ Le chemin est une recette, suivie de quatre exemples. Chacun naît d'un manque d
 ## La recette de la quantification canonique des champs
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">cinq étapes</div>
+<div class="bloc-titre">Cinq étapes</div>
 
 1. **Écrire** la densité lagrangienne classique. C'est la seule étape qui demande de l'imagination.
 2. **Calculer** le moment conjugué $\pi=\partial{\mathcal{L}}/\partial\dot\phi$, puis le hamiltonien.
@@ -70,7 +70,7 @@ Trois termes, trois façons de dépenser de l'énergie&nbsp;: **bouger** (la cor
 En mécanique quantique, $\[\hat{x},\hat{p}\]={\mathrm{i}}$, et deux particules différentes s'ignorent. Un champ est une collection de degrés de liberté, un par point de l'espace. On impose donc, à un même instant&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">commutateurs à temps égaux</div>
+<div class="bloc-titre">Commutateurs à temps égaux</div>
 
 <p>$$\big[\hat{\phi}(t,\boldsymbol{x}),\hat{\pi}(t,\boldsymbol{y})\big] = {\mathrm{i}}\,\delta^{(3)}(\boldsymbol{x}-\boldsymbol{y})$$</p>
 
@@ -89,7 +89,7 @@ Tous ces oscillateurs couplés forment un écheveau. Nous connaissons le remède
 Passons au continu. Le numéro $j$ devient la position $\boldsymbol{x}$, la somme devient une intégrale, et la fréquence devient $E\_{\boldsymbol{p}} = \sqrt{\boldsymbol{p}^2+m^2}$. Dans la représentation d'Heisenberg, ${\hat{a}}\_{\boldsymbol{p}}$ tourne au rythme ${\mathrm{e}}^{-{\mathrm{i}} E\_{\boldsymbol{p}}t}$&nbsp;: enlever une particule d'énergie $E$, c'est retirer cette phase à l'état. Le temps et l'espace se rejoignent alors dans $p\cdot x = E\_{\boldsymbol{p}}t-\boldsymbol{p}\cdot\boldsymbol{x}$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">champ scalaire réel</div>
+<div class="bloc-titre">Champ scalaire réel</div>
 
 <p>$$\hat{\phi}(x) = \int\!\frac{{\mathrm{d}}^3p}{(2\pi)^{3/2}\sqrt{2E_{\boldsymbol{p}}}}\left({\hat{a}}_{\boldsymbol{p}}\,{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}+{\hat{a}^\dagger}_{\boldsymbol{p}}\,{\mathrm{e}}^{{\mathrm{i}} p\cdot x}\right)$$</p>
 
@@ -168,7 +168,7 @@ La gravitation, elle, se soucie de l'énergie totale, et non des différences. S
 Pour tous les calculs qui suivent, on décide une fois pour toutes que le vide est au niveau zéro.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">ordre normal</div>
+<div class="bloc-titre">Ordre normal</div>
 
 Dans un produit, écrire tous les opérateurs de création à gauche, ceux d'annihilation à droite&nbsp;:
 
@@ -209,7 +209,7 @@ Prenons deux champs réels de **même masse**, et réunissons-les&nbsp;:
 Rien de nouveau dans le contenu, mais une symétrie devenue visible&nbsp;: tourner la phase de $\psi$ ne change rien. Comme $\hat{\psi}$ n'est plus réel, rien n'oblige ses deux moitiés à être conjuguées. Il faut deux sortes d'opérateurs.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">champ scalaire complexe</div>
+<div class="bloc-titre">Champ scalaire complexe</div>
 
 <p>$$\hat{\psi}(x) = \int\!\frac{{\mathrm{d}}^3p}{(2\pi)^{3/2}\sqrt{2E_{\boldsymbol{p}}}}\left({\hat{a}}_{\boldsymbol{p}}\,{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}+\hat{b}^\dagger_{\boldsymbol{p}}\,{\mathrm{e}}^{{\mathrm{i}} p\cdot x}\right)$$</p>
 
@@ -224,7 +224,7 @@ Deux espèces de particules, exactement de même masse. Le hamiltonien ne voit a
 La phase est une symétrie&nbsp;; Noether nous doit une charge. Nous avons déjà trouvé le courant à la [partie&nbsp;3](../tqc3/). Injectons-y les modes. Les opérateurs $a$ et $b$ arrivent avec des **signes opposés**, car la phase tourne dans un sens pour $\psi$ et dans l'autre pour $\psi^\dagger$. En choisissant le signe global de façon à compter positivement les particules&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">charge conservée</div>
+<div class="bloc-titre">Charge conservée</div>
 
 <p>$$\hat{Q} = \int\!{\mathrm{d}}^3p\left(\hat{n}^{(a)}_{\boldsymbol{p}}-\hat{n}^{(b)}_{\boldsymbol{p}}\right)$$</p>
 
@@ -289,7 +289,7 @@ Un nombre complexe a un module et une phase. Écrivons
 où $\rho=\Psi^\dagger\Psi$ est la densité de particules. Dans le lagrangien, le terme ${\mathrm{i}}\Psi^\dagger\partial\_t\Psi$ devient $-\rho\\,\partial\_t\theta$, à une dérivée totale près. Le moment conjugué de $\theta$ se lit immédiatement&nbsp;: c'est $-\rho$. **La phase et le nombre de particules sont conjugués**, comme la position et l'impulsion.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">relation nombre-phase</div>
+<div class="bloc-titre">Relation nombre-phase</div>
 
 <p>$$[\hat{N},\hat{\theta}] = {\mathrm{i}}$$</p>
 
@@ -349,7 +349,7 @@ Donnons maintenant à notre champ quatre composantes $A^\mu$ qui pointent dans l
 <p>$${\mathcal{L}} = -\tfrac14F_{\mu\nu}F^{\mu\nu}+\tfrac12m^2A_\mu A^\mu$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équation de Proca</div>
+<div class="bloc-titre">Équation de Proca</div>
 
 <p>$$\partial_\mu F^{\mu\nu}+m^2A^\nu = 0$$</p>
 

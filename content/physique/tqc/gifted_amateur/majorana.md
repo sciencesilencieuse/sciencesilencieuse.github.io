@@ -43,7 +43,7 @@ Il donne deux sortes de particules, de même masse et de charges opposées. Qu'e
 Un champ réel, lui, n'a qu'une coordonnée. Il n'a nulle part où tourner. Il n'a donc pas de charge, et il n'y a pas de différence entre la particule et l'antiparticule.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">être son propre reflet</div>
+<div class="bloc-titre">Être son propre reflet</div>
 
 Une particule identique à son antiparticule est décrite par un champ réel. Elle ne porte aucune charge.
 
@@ -66,7 +66,7 @@ Pas un seul ${\mathrm{i}}$. Et pourtant tout y est. Appliquons $(\partial\_t-\pa
 C'est l'équation d'une particule de masse $m$. Si $a$ et $b$ sont réels au départ, ils le restent pour toujours. À trois dimensions, il faut quatre fonctions au lieu de deux, et la même chose arrive.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">le fermion de Majorana</div>
+<div class="bloc-titre">Le fermion de Majorana</div>
 
 L'équation de Dirac admet des solutions réelles. Une telle solution décrit une particule de spin $\frac12$, massive, sans charge, qui est **sa propre antiparticule**. L'électron de Dirac est fait de deux d'entre elles&nbsp;:
 
@@ -142,7 +142,7 @@ Cela arrive. C'est l'un des phénomènes les plus lents jamais mesurés&nbsp;: i
 Supposons maintenant que le neutrino soit son propre reflet. L'antineutrino émis par le premier neutron peut être **absorbé par le second**, comme un neutrino. Il ne sort plus rien d'autre que les deux électrons.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">la double bêta sans neutrinos</div>
+<div class="bloc-titre">La double bêta sans neutrinos</div>
 
 <p>$$\text{noyau}(Z)\ \longrightarrow\ \text{noyau}(Z+2)+e^-+e^-$$</p>
 
@@ -232,7 +232,7 @@ Regardez une moitié d'aussi près que vous voulez&nbsp;: vous ne saurez pas si 
 Il faut tout de même pouvoir agir sur cette information. Échangeons donc deux moitiés, en les promenant l'une autour de l'autre. La moitié&nbsp;1 prend la place de la moitié&nbsp;2. La moitié&nbsp;2 prend celle de la moitié&nbsp;1, **au signe près**. Pourquoi un signe&nbsp;? Parce que le contenu du siège est donné par le produit ${\mathrm{i}}\hat\gamma\_1\hat\gamma\_2$, et que l'échange ne doit pas le changer. Or deux fermions que l'on permute changent de signe. Il faut donc en remettre un&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">échanger deux moitiés</div>
+<div class="bloc-titre">Échanger deux moitiés</div>
 
 <p>$$\hat\gamma_1\to\hat\gamma_2\qquad\qquad\hat\gamma_2\to-\hat\gamma_1$$</p>
 

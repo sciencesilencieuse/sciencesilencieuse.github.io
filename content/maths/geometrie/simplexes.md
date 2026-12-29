@@ -368,7 +368,7 @@ Géométriquement, les trois plans $t\_1 = t\_2$, $t\_2 = t\_3$ et $t\_1 = t\_3$
 
 <div id="theo">
 
-<b>Théorème (Pavage de l'hypercube en simplexes de permutation).</b> L'hypercube unité $[0, 1]^k$ est partitionné (à des hyperplans diagonaux $t\_i = t\_j$ de volume nul près) en $k!$ simplexes isométriques $D\_\sigma$ indexés par les permutations $\sigma \in \mathfrak{S}\_k$&nbsp;:
+<b>Pavage de l'hypercube en simplexes de permutation.</b> L'hypercube unité $[0, 1]^k$ est partitionné (à des hyperplans diagonaux $t\_i = t\_j$ de volume nul près) en $k!$ simplexes isométriques $D\_\sigma$ indexés par les permutations $\sigma \in \mathfrak{S}\_k$&nbsp;:
 
 <p style="text-align:center;overflow-x:auto;">
 $\displaystyle D_\sigma = \left\{ (t_1, \dots, t_k) \in [0, 1]^k \;\middle|\; 0 \le t_{\sigma(1)} \le t_{\sigma(2)} \le \dots \le t_{\sigma(k)} \le 1 \right\}$
@@ -1151,7 +1151,7 @@ Le produit $T[\cdots]$ ne dépend plus de l'ordre dans lequel on écrit ses argu
 
 <div id="theo">
 
-<b>Théorème (Exponentielle ordonnée dans le temps).</b> Pour tout $n \ge 1$, l'intégrale sur le simplexe causal vaut $\frac{1}{n!}$ fois l'intégrale sur l'hypercube complet $[t', t]^n$ du produit chronologique&nbsp;:
+<b>Exponentielle ordonnée dans le temps.</b> Pour tout $n \ge 1$, l'intégrale sur le simplexe causal vaut $\frac{1}{n!}$ fois l'intégrale sur l'hypercube complet $[t', t]^n$ du produit chronologique&nbsp;:
 
 <div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 

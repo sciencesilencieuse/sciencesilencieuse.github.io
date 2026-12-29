@@ -519,7 +519,7 @@ On peut contourner cet obstacle par une astuce&nbsp;: **découpler la taille de 
 
 <div id="theo">
 
-<b>Théorème (Égalité de Bernoulli-Euler)</b> 
+<b>Égalité de Bernoulli-Euler</b> 
 
 La suite de Bernoulli et la série des inverses de factorielles convergent vers la même limite&nbsp;:
 

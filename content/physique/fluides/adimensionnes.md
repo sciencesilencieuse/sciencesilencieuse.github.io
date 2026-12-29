@@ -6,11 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
-.bloc-sans-genre > .bloc-titre::before, .bloc-sans-genre > .bloc-titre::after { content: ""; }
 .tableau-large
 {
     overflow-x: auto;
@@ -59,7 +54,7 @@ $$F = \rho\\,U^2 D^2\\, f\left(\frac{U D}{\nu}\right),$$
 où $f$ est une fonction d'une seule variable. Au lieu d'une fonction de quatre variables, il suffit de mesurer une fonction d'une variable, une fois pour toutes, pour toutes les sphères et tous les fluides. Ce raisonnement se généralise.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">Vaschy-Buckingham, énoncé informel</div>
+<div class="bloc-titre">Théorème de Vaschy-Buckingham, énoncé informel</div>
 
 Si une loi physique relie $n$ grandeurs qui s'expriment à l'aide de $k$ unités indépendantes, elle peut se réécrire comme une relation entre $n - k$ nombres sans dimension formés à partir de ces grandeurs.
 
@@ -167,7 +162,7 @@ Deux précautions accompagnent ce raisonnement.
 ## Reynolds&nbsp;: inertie contre viscosité
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombre de Reynolds</div>
+<div class="bloc-titre">Nombre de Reynolds</div>
 
 $$\mathrm{Re} = \frac{\rho\\, U L}{\eta} = \frac{U L}{\nu},$$
 
@@ -226,7 +221,7 @@ $$\rho\left(\frac{\partial \vec v}{\partial t} + (\vec v\cdot\vec\nabla)\\,\vec 
 ## Strouhal&nbsp;: instationnarité contre transport
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombre de Strouhal</div>
+<div class="bloc-titre">Nombre de Strouhal</div>
 
 $$\mathrm{St} = \frac{f L}{U},$$
 
@@ -259,7 +254,7 @@ $$\rho\\,\frac{\partial \vec v}{\partial t} = -\vec\nabla p + \eta\\,\Delta\vec 
 ## Froude&nbsp;: inertie contre pesanteur
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombre de Froude</div>
+<div class="bloc-titre">Nombre de Froude</div>
 
 $$\mathrm{Fr} = \frac{U}{\sqrt{g L}},$$
 
@@ -319,7 +314,7 @@ Le nombre de Froude s'applique aussi à la marche. Une jambe de longueur $L$ se 
 ## Mach&nbsp;: inertie contre compressibilité
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombre de Mach</div>
+<div class="bloc-titre">Nombre de Mach</div>
 
 $$\mathrm{Ma} = \frac{U}{c},$$
 
@@ -383,7 +378,7 @@ Le claquement d'un fouet est un petit bang&nbsp;: la boucle qui parcourt la lani
 ## Weber&nbsp;: inertie contre tension superficielle
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombre de Weber</div>
+<div class="bloc-titre">Nombre de Weber</div>
 
 $$\mathrm{We} = \frac{\rho\\, U^2 L}{\gamma},$$
 
@@ -424,7 +419,7 @@ Les imprimantes à jet d'encre continu exploitent cette instabilité&nbsp;: une 
 ## Bond&nbsp;: pesanteur contre tension superficielle
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombre de Bond et longueur capillaire</div>
+<div class="bloc-titre">Nombre de Bond et longueur capillaire</div>
 
 $$\begin{gathered}\mathrm{Bo} = \frac{\rho\\, g L^2}{\gamma} = \left(\frac{L}{\ell\_c}\right)^2,\\\\ \ell\_c = \sqrt{\frac{\gamma}{\rho\\, g}}.\end{gathered}$$
 
@@ -467,7 +462,7 @@ La longueur capillaire dépend de $g$. Sur la Lune, elle est $\sqrt 6 \approx 2{
 ## Péclet&nbsp;: transport contre diffusion
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombre de Péclet</div>
+<div class="bloc-titre">Nombre de Péclet</div>
 
 $$\mathrm{Pe} = \frac{U L}{D},$$
 
@@ -502,7 +497,7 @@ Le rapport $\mathrm{Pe}/\mathrm{Re} = \nu/D$ ne dépend que du fluide et de la s
 ## Rayleigh&nbsp;: poussée d'Archimède contre dissipation
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombre de Rayleigh</div>
+<div class="bloc-titre">Nombre de Rayleigh</div>
 
 $$\mathrm{Ra} = \frac{g\\,\beta\\,\Delta T\\, H^3}{\nu\\,\kappa},$$
 

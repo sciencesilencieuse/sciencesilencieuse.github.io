@@ -38,7 +38,7 @@ Dans la version habituelle, la fonction d'onde évolue et les opérateurs resten
 Avancer d'un instant $\delta t$, c'est donc multiplier l'état par $1-{\mathrm{i}}\hat{H}\\,\delta t$. Avancer d'une durée $t$, c'est recommencer un très grand nombre de fois. Le résultat est une exponentielle.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">opérateur d'évolution</div>
+<div class="bloc-titre">Opérateur d'évolution</div>
 
 <p>$$\vert \psi(t)\rangle = \hat{U}(t)\vert \psi(0)\rangle$$</p>
 
@@ -63,7 +63,7 @@ Tout ce que l'on mesure est une valeur moyenne. Écrivons-la, et déplaçons sim
 Première ligne&nbsp;: l'état bouge, l'instrument est fixe. Deuxième ligne&nbsp;: l'état est fixe, l'instrument bouge. Aucune expérience ne peut les départager. C'est la même querelle que celle du passager qui voit défiler le quai.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">opérateur d'Heisenberg</div>
+<div class="bloc-titre">Opérateur d'Heisenberg</div>
 
 <p>$$\hat{O}_{\mathrm{H}}(t) = \hat{U}^\dagger(t)\,\hat{O}\,\hat{U}(t)$$</p>
 
@@ -72,7 +72,7 @@ Première ligne&nbsp;: l'état bouge, l'instrument est fixe. Deuxième ligne&nbs
 En dérivant ce produit, chaque $\hat{U}$ fait descendre un $\hat{H}$, l'un à gauche, l'autre à droite, avec des signes opposés&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équation d'Heisenberg</div>
+<div class="bloc-titre">Équation d'Heisenberg</div>
 
 <p>$$\frac{{\mathrm{d}}\hat{O}_{\mathrm{H}}}{{\mathrm{d}} t} = \frac1{\mathrm{i}}\left[\hat{O}_{\mathrm{H}},\hat{H}\right]$$</p>
 
@@ -96,7 +96,7 @@ Pourquoi préférer Heisenberg&nbsp;? Parce que la fonction d'onde d'une particu
 La localisation d'**une** particule est donc une mauvaise question. La bonne&nbsp;: que se passe-t-il **en ce point** de l'espace-temps&nbsp;? L'objet adapté est un opérateur attaché à chaque point, $\hat{\phi}(\boldsymbol{x},t)$, un champ d'opérateurs à la Heisenberg. Et la causalité devient une condition simple à énoncer&nbsp;: si deux points sont hors d'atteinte l'un de l'autre, les mesures faites en l'un ne doivent rien changer en l'autre.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">causalité</div>
+<div class="bloc-titre">Causalité</div>
 
 <p>$$\big[\hat{\phi}(x),\hat{\phi}(y)\big] = 0\quad\text{si }(x-y)^2&lt;0$$</p>
 
@@ -136,7 +136,7 @@ Pour un grand déplacement $a$, on répète $N$ fois un déplacement $a/N$&nbsp;
 L'animation explique d'un coup la formule d'Euler et l'omniprésence des exponentielles en physique quantique. **Une transformation continue est l'exponentielle de son générateur.** Rassemblons l'espace et le temps&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">translation d'espace-temps</div>
+<div class="bloc-titre">Translation d'espace-temps</div>
 
 <p>$$\hat{U}(a) = {\mathrm{e}}^{{\mathrm{i}}\hat{p}\cdot a} = {\mathrm{e}}^{{\mathrm{i}}\hat{H}a^0-{\mathrm{i}}\hat{\boldsymbol{p}}\cdot\boldsymbol{a}}$$</p>
 
@@ -158,7 +158,7 @@ Quand une grandeur $\hat{O}$ ne remarque-t-elle pas une transformation&nbsp;? Qu
 Même histoire. Une petite rotation d'angle $\delta\theta$ autour de $z$ est $1-{\mathrm{i}}\hat{J}^z\delta\theta$, où $\hat{J}^z=-{\mathrm{i}}\\,\partial/\partial\theta$&nbsp;: **le moment cinétique est ce qui fait tourner**. Pour une rotation quelconque, dont l'axe et l'angle sont donnés par le vecteur $\boldsymbol{\theta}$&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">rotation</div>
+<div class="bloc-titre">Rotation</div>
 
 <p>$$\hat{U}(\boldsymbol{\theta}) = {\mathrm{e}}^{-{\mathrm{i}}\hat{\boldsymbol{J}}\cdot\boldsymbol{\theta}}$$</p>
 
@@ -175,7 +175,7 @@ Les fameuses relations de commutation du moment cinétique ne sont donc pas un m
 Un même geste, tourner de $\theta$, n'a pas le même effet sur tous les objets. Une température ne change pas. Une flèche tourne. Chaque sorte d'objet possède sa propre traduction du geste, sous forme d'une matrice $D(\boldsymbol{\theta})$. La seule exigence&nbsp;: si un geste suivi d'un autre en donne un troisième, les matrices doivent faire de même.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">représentation</div>
+<div class="bloc-titre">Représentation</div>
 
 Associer à chaque élément $g$ d'un groupe une matrice $D(g)$ telle que
 
@@ -202,7 +202,7 @@ Regardez la dernière ligne. Il existe des objets qui, après un tour complet, n
 Ce que partagent les trois lignes n'est pas la taille des matrices, c'est la façon dont leurs générateurs refusent de commuter.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">algèbre de Lie</div>
+<div class="bloc-titre">Algèbre de Lie</div>
 
 Au voisinage de «&nbsp;ne rien faire&nbsp;», tout élément d'un groupe continu s'écrit $1+{\mathrm{i}}\alpha^aT^a$. Ses générateurs $T^a$ vérifient
 
@@ -222,7 +222,7 @@ Transformer un champ, c'est faire deux choses à la fois&nbsp;: aller chercher l
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">transformation d'un champ</div>
+<div class="bloc-titre">Transformation d'un champ</div>
 
 Pour un champ scalaire translaté&nbsp;:
 
@@ -247,7 +247,7 @@ C'est la rotation d'un espace-temps qui conserve $t^2-x^2$ au lieu de $x^2+y^2$.
 Notons $K^i$ les générateurs des boosts, $D={\mathrm{e}}^{{\mathrm{i}}\boldsymbol{K}\cdot\boldsymbol{\varphi}}$. Que donne leur commutateur&nbsp;?
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">algèbre de Lorentz</div>
+<div class="bloc-titre">Algèbre de Lorentz</div>
 
 <p>$$[J^i,J^j] = {\mathrm{i}}\varepsilon^{ijk}J^k$$</p>
 
@@ -310,7 +310,7 @@ dont la composante temporelle est le moment conjugué $\pi$. Le même calcul don
 <p>$$\delta{\mathcal{L}} = \partial_\mu\left(\Pi^\mu D\phi\right)\delta\lambda$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">théorème de Noether</div>
+<div class="bloc-titre">Théorème de Noether</div>
 
 Si une transformation continue change ${\mathcal{L}}$ au plus d'une divergence, $D{\mathcal{L}} = \partial\_\mu W^\mu$, alors le **courant de Noether**
 
@@ -332,7 +332,7 @@ Pourquoi tolérer une divergence $\partial\_\mu W^\mu$&nbsp;? Parce que son int�
 La quantité conservée est la composante temporelle du courant, additionnée sur tout l'espace.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">charge conservée</div>
+<div class="bloc-titre">Charge conservée</div>
 
 <p>$$Q = \int{\mathrm{d}}^3x\,J^0,\qquad\frac{{\mathrm{d}} Q}{{\mathrm{d}} t} = 0$$</p>
 
@@ -366,7 +366,7 @@ Appliquons la recette. Décaler un champ d'un petit $a^\nu$ donne $D\phi = a^\nu
 <p>$$J^\mu = a_\nu T^{\mu\nu}$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">tenseur énergie-impulsion</div>
+<div class="bloc-titre">Tenseur énergie-impulsion</div>
 
 <p>$$T^{\mu\nu} = \Pi^\mu\,\partial^\nu\phi-\eta^{\mu\nu}{\mathcal{L}}$$</p>
 
@@ -381,7 +381,7 @@ On retrouve l'énergie. Les trois autres sont l'impulsion portée par le champ&n
 <p>$$P^k = \int{\mathrm{d}}^3x\;\pi\,\partial^k\phi$$</p>
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">l'espace-temps et ses charges</div>
+<div class="bloc-titre">L'espace-temps et ses charges</div>
 
 - les lois sont les mêmes hier et aujourd'hui ⟹ l'**énergie** se conserve&nbsp;;
 - les lois sont les mêmes ici et là ⟹ l'**impulsion** se conserve&nbsp;;

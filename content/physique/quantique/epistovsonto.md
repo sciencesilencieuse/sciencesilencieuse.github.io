@@ -206,7 +206,7 @@ Prenons alors deux états quantiques distincts, $|\psi\_1\rangle$ et $|\psi\_2\r
 
 <div id="def">
 
-**Définition (Harrigan et Spekkens, 2010).** Un modèle ontologique est **ψ-ontique** si, pour tous états quantiques distincts $|\psi\_1\rangle$ et $|\psi\_2\rangle$, les distributions $\mu\_1$ et $\mu\_2$ ne se recouvrent pas (leur recouvrement a une probabilité nulle). Il est **ψ-épistémique** sinon.
+**Modèles ψ-ontiques et ψ-épistémiques (Harrigan et Spekkens, 2010).** Un modèle ontologique est **ψ-ontique** si, pour tous états quantiques distincts $|\psi\_1\rangle$ et $|\psi\_2\rangle$, les distributions $\mu\_1$ et $\mu\_2$ ne se recouvrent pas (leur recouvrement a une probabilité nulle). Il est **ψ-épistémique** sinon.
 
 </div>
 
@@ -266,7 +266,7 @@ Les ψ-ontiques devaient passer pour de sacrés masochistes aux yeux des ψ-épi
 
 <div id="theo">
 
-**Théorème (Pusey, Barrett et Rudolph, 2012).** Considérons un modèle ontologique qui vérifie les trois hypothèses suivantes&nbsp;:
+**Théorème PBR (Pusey, Barrett et Rudolph, 2012).** Considérons un modèle ontologique qui vérifie les trois hypothèses suivantes&nbsp;:
 <ol>
 <li>tout système possède un état physique $\lambda$ (il existe une réalité sous-jacente)&nbsp;;</li>
 <li>deux systèmes préparés séparément ont des états physiques $\lambda_1$ et $\lambda_2$ statistiquement indépendants&nbsp;;</li>

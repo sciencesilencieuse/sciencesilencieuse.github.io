@@ -6,11 +6,6 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
-.bloc-sans-genre > .bloc-titre::before, .bloc-sans-genre > .bloc-titre::after, .bloc-preuve > .bloc-titre::after, .bloc-ex > .bloc-titre::after { content: ""; }
 mjx-container[display="true"]
 {
     max-width: 100%;
@@ -44,7 +39,7 @@ Un entier naturel sert à compter des éléments distincts mais que l'on traite 
 On passe d'un entier à son successeur en ajoutant une unité ($+1$). On forme alors l'ensemble infini des entiers naturels $\mathbb{N}=\\{0,1,2,\ldots\\}$.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">ensemble</div>
+<div class="bloc-titre">Ensemble</div>
 
 Un **ensemble** est une collection d'éléments $\\{\text{élément 1},\text{élément 2},\ldots\\}$.
 
@@ -55,7 +50,7 @@ Pourquoi aller plus loin&nbsp;?
 Pour rendre l'addition toujours réversible&nbsp;!
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">loi de composition interne</div>
+<div class="bloc-titre">Loi de composition interne</div>
 
 Une **loi de composition interne** $\star$ dans un ensemble $E$ est une opération entre deux éléments quelconques de $E$ donnant toujours un résultat dans $E$.
 
@@ -68,7 +63,7 @@ L'**addition** est une parfaite loi de composition interne dans $\mathbb{N}$&nbs
 Mais pour résoudre des équations, il faut pouvoir faire l'opération opposée&nbsp;: soustraire. Si l'équation $2+x = 5$ ne pose pas trop de problèmes puisque la solution appartient à $\mathbb{N}$, le système s'effondre avec l'équation $5+x = 2$. Il est impossible de retrancher $5$ à $2$ en restant dans les entiers naturels&nbsp;: l'équation n'a aucune solution dans $\mathbb{N}$.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">élément neutre</div>
+<div class="bloc-titre">Élément neutre</div>
 
 L'**élément neutre** $e_\star$ de la loi de composition interne $\star$ est tel que l'opération entre n'importe quel nombre et $e_\star$ laisse le nombre inchangé.
 
@@ -78,7 +73,7 @@ $$\forall x\in E,\quad x\star e_\star = e_\star \star x = x$$
 
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">symétrique</div>
+<div class="bloc-titre">Symétrique</div>
 
 Le **symétrique** $x'$ d'un élément $x$ pour une loi de composition $\star$ dotée d'un élément neutre $e_\star$ est tel que la composition entre $x$ et $x'$ donne l'élément neutre&nbsp;:
 
@@ -95,7 +90,7 @@ Dans $\mathbb{Z}$, on peut définir l'opération inverse de l'addition, la **sou
 Sa parfaite symétrie élève $\mathbb{Z}$  au rang de **groupe**.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">groupe</div>
+<div class="bloc-titre">Groupe</div>
 
 Un **groupe** $(G,\star)$ est un ensemble $G$ muni d'une loi de composition interne $\star$ tel que&nbsp;:
 <ul style="margin:-0.5em 0 1em 0;">
@@ -116,7 +111,7 @@ On peut continuer à enrichir notre structure en ajoutant une seconde opération
 Pour que les deux opérations s'entendent, il faut une règle de bonne conduite&nbsp;: la **distributivité**.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">anneau commutatif</div>
+<div class="bloc-titre">Anneau commutatif</div>
 
 $(\mathbb{A},\star_1,\star_2)$ est un **anneau commutatif** si&nbsp;:
 
@@ -135,7 +130,7 @@ L'élément neutre pour la multiplication est $e_\times = 1$.
 Vérifions que la simple distributivité de $\times$ par rapport à $+$ permet de retrouver l'opération familière de multiplication.
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">Exemple&nbsp;: retrouver 5 × 3 par la distributivité</div>
+<div class="bloc-titre">Retrouver 5 × 3 par la distributivité</div>
 
 $$
 \begin{aligned}
@@ -205,7 +200,7 @@ En ajoutant les symétriques des éléments de $\mathbb{Z} \backslash \\{0\\}$ v
 La présence des inverses permet maintenant de résoudre $a\times x = b$ en multipliant à gauche et à droite par l'inverse de $a$&nbsp;: $x=a^{-1}\times b$. Cette promotion au rang de corps permet de définir la nouvelle opération de **division** comme la multiplication par l'inverse.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">corps</div>
+<div class="bloc-titre">Corps</div>
 
 Dans un **corps** $(\mathbb{K},+,\times)$, les deux opérations sont (presque) symétriques&nbsp;:
 
@@ -220,7 +215,7 @@ Dans un **corps** $(\mathbb{K},+,\times)$, les deux opérations sont (presque) s
 ### Notion d'ordre
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">relation d'ordre total</div>
+<div class="bloc-titre">Relation d'ordre total</div>
 
 Une **relation d'ordre total** (notée $\leq$) sur un ensemble $E$ est une relation binaire qui permet de hiérarchiser ses éléments. Elle doit obligatoirement vérifier les trois axiomes suivants pour tous éléments $x$, $y$ et $z$ appartenant à $E$ :
 
@@ -236,7 +231,7 @@ Sans le premier axiome, mais avec la réflexivité ($x \leq x$ pour tout $x$), o
 
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">ensemble ordonné</div>
+<div class="bloc-titre">Ensemble ordonné</div>
 
 Un **ensemble ordonné** $(E,\leq)$ est un ensemble $E$ muni d'une relation d'ordre $\leq$.
 
@@ -248,7 +243,7 @@ Les ensembles de nombres qu'on a rencontrés jusqu'à maintenant ($\mathbb{N}$, 
 Pour obtenir un corps ordonné, il faut s'assurer que la relation d'ordre est bien compatible avec les opérations d'addition et de multiplication.
 
 <div class="bloc bloc-def" id="compat">
-<div class="bloc-titre">corps ordonné</div>
+<div class="bloc-titre">Corps ordonné</div>
 
 Un **corps ordonné** est un corps muni d'une relation d'ordre total qui vérifie les axiomes de compatibilité suivants&nbsp;:
 <ul style="margin:-0.5em 0 1em 0;">
@@ -272,7 +267,7 @@ Le corps $(\mathbb{Q},+,\times)$, muni de l'ordre usuel, est un corps ordonné.
 
 Que nous a apporté la symétrisation de nos ensembles de nombres&nbsp;? 
 
-<div class="bloc bloc-prop bloc-sans-genre">
+<div class="bloc bloc-prop">
 <div class="bloc-titre">Ce qu'apporte la symétrisation</div>
 
 <ul style="margin:1em 0 1em 0;">
@@ -318,7 +313,7 @@ L'idée pour compléter les rationnels est de leur conférer *la* propriété qu
 
 On va alors définir l'ensemble des réels $\mathbb{R}$, l'extension complète des rationnels (on se contente ici de supposer que cet ensemble existe, on verra plus loin comment le construire explicitement à partir de $\mathbb{Q}$), comme l'ensemble qui contient les rationnels (le contraire serait bizarre) et possède la propriété clé suivante&nbsp;:
 
-<div class="bloc bloc-theo bloc-sans-genre">
+<div class="bloc bloc-theo">
 <div class="bloc-titre">Propriété de la borne supérieure</div>
 
 Toute partie non vide et majorée de $\mathbb{R}$ admet une borne supérieure, c'est-à-dire un plus petit majorant.
@@ -350,7 +345,7 @@ Elle sera vide&nbsp;!<br>
 À l'inverse, grâce à l'existence d'un plus petit majorant, ce type d'intersection n'est jamais vide dans les réels. C'est un corollaire de la propriété de la borne supérieure qui rend encore plus transparente l'idée qu'il n'y a aucun trou dans les réels.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">segments emboîtés</div>
+<div class="bloc-titre">Segments emboîtés</div>
 
 Pour tout $n \in \mathbb{N}$, on considère un intervalle fermé $I_n = [a_n, b_n] = \\{x \in \mathbb{R} \mid a_n \leq x \leq b_n\\}$.
 Supposons que ces intervalles soient emboîtés les uns dans les autres, c'est-à-dire que $I_{n+1} \subseteq I_n$ pour tout $n$.
@@ -457,7 +452,7 @@ Montrons d'abord que $\mathbb{N}$ est une partie non majorée de $\mathbb{R}$ (o
 
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">propriété d'Archimède</div>
+<div class="bloc-titre">Propriété d'Archimède</div>
 
 <ul style="margin-bottom:1em;">
 <li style="list-style-type: '(i) ';">Pour tout nombre réel $x \in \mathbb{R}$, il existe un entier naturel $n \in \mathbb{N}$ tel que $n > x$.</li>
@@ -512,7 +507,7 @@ $$\frac{1}{n} < y$$
 Cette propriété d'allure anodine va nous permettre de prouver que $\mathbb{Q}$ est dense dans $\mathbb{R}$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">densité de $\mathbb{Q}$ dans $\mathbb{R}$</div>
+<div class="bloc-titre">Densité de $\mathbb{Q}$ dans $\mathbb{R}$</div>
 
 Pour tous nombres réels $a$ et $b$ tels que $a < b$, il existe un nombre rationnel $r \in \mathbb{Q}$ tel que $a < r < b$.
 
@@ -586,7 +581,7 @@ Le mathématicien allemand Dedekind a donné une recette de construction explici
 La recette repose sur un coup de ciseaux de la droite des rationnels, la coupure de Dedekind.  
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">coupure de Dedekind</div>
+<div class="bloc-titre">Coupure de Dedekind</div>
 
 On appelle **coupure de Dedekind** une partition de l'ensemble des rationnels $\mathbb{Q}$ en deux sous-ensembles $A$ et $B$ qui respecte les quatre conditions suivantes :
 
@@ -615,7 +610,7 @@ Une fois ces coupures définies dans $\mathbb{Q}$, on regarde le comportement de
 
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombres réels selon Dedekind</div>
+<div class="bloc-titre">Nombres réels selon Dedekind</div>
 
 L'ensemble des nombres réels $\mathbb{R}$ est alors défini comme l'**ensemble de toutes les coupures de Dedekind** possibles. 
 
@@ -626,7 +621,7 @@ Puisque l'ensemble $A$ détermine entièrement l'ensemble $B$ (car $B = \mathbb{
 Réexprimons les propriétés constitutives d'une coupure en termes uniquement d'ensembles $A$&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">coupure, décrite par sa partie gauche</div>
+<div class="bloc-titre">Coupure, décrite par sa partie gauche</div>
 
 Une **coupure de Dedekind** $A_x$ (alias un nombre réel) est une partie de $\mathbb{Q}$&nbsp;:
 
@@ -689,7 +684,7 @@ Et on montre que $A_x \subset A_{x+0}$ grâce à l'absence de maximum dans $A_x$
 La définition de Dedekind permet de démontrer simplement la propriété de la borne supérieure, qui n'était jusqu'ici qu'une hypothèse.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">borne supérieure dans $\mathbb{R}$</div>
+<div class="bloc-titre">Borne supérieure dans $\mathbb{R}$</div>
 
 Dans l'ensemble $\mathbb{R}$ des coupures de Dedekind, toute partie non vide et majorée admet une borne supérieure.
 
@@ -768,7 +763,7 @@ Cantor a bouché les trous des rationnels d'une toute autre façon que Dedekind.
 Il a utilisé des suites de Cauchy dont l'intérêt est de s'assurer d'une convergence vers une limite (un nombre) sans que ce nombre n'ait besoin d'être défini.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">suite de Cauchy</div>
+<div class="bloc-titre">Suite de Cauchy</div>
 
 Une **suite** $(u_n)$ est de **Cauchy** si, pour tout écart $\varepsilon$ strictement positif (aussi petit soit-il), il existe un rang $N$ à partir duquel la distance entre deux termes quelconques $u_p$ et $u_q$ est inférieure à cet écart.
 
@@ -787,7 +782,7 @@ Et ainsi, Cantor réussit à construire les nombres irrationnels (les "trous") e
 Petit problème cependant, certaines suites de Cauchy peuvent converger vers le même nombre. 
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">suites de Cauchy équivalentes</div>
+<div class="bloc-titre">Suites de Cauchy équivalentes</div>
 
 Deux suites de Cauchy $(u_n)$ et $(v_n)$ sont dites équivalentes si la limite de leur différence tend vers $0$&nbsp;:
 
@@ -798,7 +793,7 @@ $$\begin{gathered}(u\_n) \sim (v\_n)\\\\ \iff \lim\_{n \to +\infty} (u\_n - v\_n
 Cantor définit alors un nombre réel comme une classe d'équivalence de suites de Cauchy de rationnels.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombres réels selon Cantor</div>
+<div class="bloc-titre">Nombres réels selon Cantor</div>
 
 En appelant $\mathcal{C}$ l'ensemble de toutes les suites de Cauchy à valeurs dans $\mathbb{Q}$, le corps des nombres réels $\mathbb{R}$ est défini comme l'ensemble quotient&nbsp;:
 
@@ -837,7 +832,7 @@ Les mathématiciens manipulent des racines carrées de nombres négatifs depuis 
 Hamilton propose de changer de dimension&nbsp;! 
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombres complexes</div>
+<div class="bloc-titre">Nombres complexes</div>
 
 L'**ensemble des nombres complexes** $\mathbb{C}$ est défini comme l'ensemble des couples de nombres réels $\mathbb{R}^2 = \\{(a, b) \mid a \in \mathbb{R}, b \in \mathbb{R}\\}$, muni de deux lois de composition interne définies ainsi pour tous couples $(a,b)$ et $(c,d)$&nbsp;:
 
@@ -901,7 +896,7 @@ $$ a := (a, 0) $$
 Et où est $i$&nbsp;?
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">le nombre $i$</div>
+<div class="bloc-titre">Le nombre $i$</div>
 
 $$i := (0, 1)$$ 
 
@@ -911,7 +906,7 @@ On a bien ainsi&nbsp;:
 
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">carré de $i$</div>
+<div class="bloc-titre">Carré de $i$</div>
 
 $$i^2 = -1$$
 
@@ -945,7 +940,7 @@ $$(a, b) = (a, 0) + (b, 0) \times (0, 1)$$
 
 En remplaçant les couples par nos nouvelles notations ($(a,0)=a$, $(b,0)=b$ et $(0,1)=i$), on voit apparaître la forme&nbsp;:
 
-<div class="bloc bloc-prop bloc-sans-genre">
+<div class="bloc bloc-prop">
 <div class="bloc-titre">Forme algébrique d'un nombre complexe</div>
 
 $$(a, b) \equiv a + ib$$ 
@@ -981,7 +976,7 @@ Pourquoi s'arrête-t-on à $\mathbb{C}$&nbsp;? Pourquoi n'a-t-on pas besoin d'in
 C'est là qu'intervient le **théorème de d'Alembert-Gauss** (ou théorème fondamental de l'algèbre)&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">d'Alembert-Gauss</div>
+<div class="bloc-titre">Théorème de d'Alembert-Gauss</div>
 
 Tout polynôme de degré $n$ (avec $n ≥ 1$) à coefficients complexes possède exactement $n$ racines dans $\mathbb{C}$ (en comptant leurs multiplicités).
 

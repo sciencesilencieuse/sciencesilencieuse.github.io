@@ -41,7 +41,7 @@ La méthode est celle de la [partie&nbsp;12](../tqc11/). Les paramètres écrits
 Comptons-les. À grande impulsion $k$, chaque boucle apporte $k^4$, chaque électron intérieur $1/k$, chaque photon intérieur $1/k^2$. Un diagramme avec $N\_e$ pattes extérieures d'électron et $N\_\gamma$ de photon se comporte comme $k^D$, avec
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">comptage pour l'électrodynamique</div>
+<div class="bloc-titre">Comptage pour l'électrodynamique</div>
 
 <p>$$D = 4-\frac32N_e-N_\gamma$$</p>
 
@@ -105,7 +105,7 @@ Pour en tirer un nombre, on additionne tous les colliers possibles&nbsp;: le pho
 L'identité de Ward impose la forme de la perle&nbsp;: $\tilde\Pi^{\mu\nu}=(q^2g^{\mu\nu}-q^\mu q^\nu)\\,\tilde\Pi(q^2)$. Une seule fonction inconnue, donc, et le facteur $q^2$ devant a une conséquence immense.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">photon habillé</div>
+<div class="bloc-titre">Photon habillé</div>
 
 <p>$$\tilde D_{\mu\nu}(q) = \frac{-{\mathrm{i}} g_{\mu\nu}}{q^2\,[1-\tilde\Pi(q^2)]}$$</p>
 
@@ -125,7 +125,7 @@ $\tilde\Pi^{\mu\nu}$ ne dépend que de $q$, donc il ne peut être fait que de $g
 Un photon est toujours échangé entre deux charges. Dans tout calcul apparaît donc la combinaison $e\_0^2\times\frac1{q^2\[1-\tilde\Pi\]}$. Rangeons la correction **dans la charge**&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">charge effective</div>
+<div class="bloc-titre">Charge effective</div>
 
 <p>$$e^2(q) = \frac{e^2}{1-[\tilde\Pi(q^2)-\tilde\Pi(0)]}$$</p>
 
@@ -193,7 +193,7 @@ Juin 1947, Shelter Island, près de New York. Vingt-quatre physiciens dans une a
 À très haute énergie, la masse de l'électron ne compte plus et le logarithme domine. La force électrique $\alpha=e^2/4\pi$ varie alors ainsi&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">fonction bêta de l'électrodynamique</div>
+<div class="bloc-titre">Fonction bêta de l'électrodynamique</div>
 
 <p>$$\frac{{\mathrm{d}}\alpha}{{\mathrm{d}}\ln\mu} = \frac{2\alpha^2}{3\pi}$$</p>
 
@@ -259,7 +259,7 @@ D'où vient l'anomalie&nbsp;? Un électron qui rencontre un photon magnétique n
 Le calcul complet est long. Mais la symétrie en fait les trois quarts. Entre deux électrons réels, et en respectant la relativité, le miroir et l'identité de Ward, le vertex ne peut avoir que **deux** formes&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">facteurs de forme</div>
+<div class="bloc-titre">Facteurs de forme</div>
 
 <p>$$\tilde\Gamma^\mu = \gamma^\mu F_1(q^2)+\frac{{\mathrm{i}}\sigma^{\mu\nu}q_\nu}{2m}F_2(q^2)$$</p>
 
@@ -274,7 +274,7 @@ avec $\sigma^{\mu\nu}=\frac{\mathrm{i}}2(\gamma^\mu\gamma^\nu-\gamma^\nu\gamma^\
 $F\_1$ dit comment la charge est répartie. $F\_1(0)=1$ par définition&nbsp;: c'est ainsi qu'on a choisi de mesurer la charge. $F\_2$ est un aimant **supplémentaire**, qui n'existe pas dans le lagrangien. Rien ne le fixe&nbsp;: c'est une prédiction.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre"></div>
+<div class="bloc-titre">Moment magnétique et anomalie</div>
 
 <p>$$g = 2\,[1+F_2(0)]\qquad\text{donc}\qquad a = F_2(0)$$</p>
 

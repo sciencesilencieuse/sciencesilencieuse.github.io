@@ -119,7 +119,6 @@ Autrement dit, tout se passe comme si une molécule sur vingt mille environ éta
 <div class="schema">
 <svg viewBox="0 0 270 215" role="img" aria-label="Molécules d'eau toutes alignées sur le champ, comme dans les manuels" style="width:100%;max-width:270px;height:auto;">
 <defs><marker id="fd0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#970E53" stroke-width="1.6"/></marker></defs>
-<style></style>
 <text x="135.0" y="18.0" text-anchor="middle" font-size="14" fill="#334155" font-family="Georgia,'Times New Roman',serif" >Vision des manuels</text>
 <line x1="40.0" y1="38.0" x2="225.0" y2="38.0" stroke="#970E53" stroke-width="1.4" marker-end="url(#fd0)"/>
 <text x="230.0" y="42.0" text-anchor="start" font-size="14" fill="#970E53" font-family="Georgia,'Times New Roman',serif" font-style="italic" >E</text>

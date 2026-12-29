@@ -6,10 +6,6 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
 .svg-container {
     position: relative;
     margin-left: auto;
@@ -319,7 +315,7 @@ $$f(\vec r + \vec u) - f(\vec r) \simeq \mathrm{d}f\_P(\vec u).$$
 Le membre de droite est l'application linéaire de $\vec u$ qui approche le mieux la variation de $f$&nbsp;: c'est la différentielle de $f$ en $P$.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">différentielle d'une fonction</div>
+<div class="bloc-titre">Différentielle d'une fonction</div>
 
 La **différentielle** de $f$ en $P$ est l'application linéaire $\mathrm{d}f\_P$ qui à un déplacement $\vec u$ associe
 
@@ -406,7 +402,7 @@ Soit $E$ un espace vectoriel réel (ici, les petits déplacements à partir d'un
 **Le long d'un mouvement.** Un point mobile a pour vecteur position $\vec r(t)$ et pour vitesse $\vec v = \mathrm{d}\vec r/\mathrm{d}t$. Pendant la durée $\mathrm{d}t$, il se déplace de $\mathrm{d}\vec r = \vec v\\,\mathrm{d}t$, et la fonction varie de $\mathrm{d}f(\vec v\\,\mathrm{d}t) = \mathrm{d}f(\vec v)\\,\mathrm{d}t$. Un randonneur qui lit son altimètre en marchant voit donc l'indication $f\big(\vec r(t)\big)$ varier au rythme $\mathrm{d}f(\vec v)$, ce que résume la propriété suivante.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">dérivée le long d'un mouvement</div>
+<div class="bloc-titre">Dérivée le long d'un mouvement</div>
 
 Pour un point de position $\vec r(t)$ et de vitesse $\vec v = \mathrm{d}\vec r/\mathrm{d}t$,
 
@@ -524,7 +520,7 @@ A et B n'ont pas choisi les mêmes vecteurs de référence&nbsp;: A prend un mè
 **Repérer un mesureur.** Un mesureur $\alpha$ est linéaire&nbsp;: il est connu par ses valeurs sur les vecteurs de référence, $\alpha\_i = \alpha(\vec e\_i)$, le nombre de lignes franchies par $\vec e\_i$ (pour une altitude, la pente le long de l'axe $i$). Par linéarité, la valeur de $\alpha$ sur un vecteur quelconque s'en déduit.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">composantes</div>
+<div class="bloc-titre">Composantes</div>
 
 Dans une base $(\vec e\_i)$, un vecteur s'écrit $\vec v = v^i\\,\vec e\_i$&nbsp;: les $v^i$ sont ses **composantes**. Une 1-forme $\alpha$ a pour composantes $\alpha\_i = \alpha(\vec e\_i)$, et
 
@@ -615,7 +611,7 @@ Le produit ne change pas&nbsp;: $\alpha\_1 v^1 = 0{,}3 \times 10 = 300 \times 0{
 La figure illustre une propriété générale.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">contravariant et covariant</div>
+<div class="bloc-titre">Contravariant et covariant</div>
 
 Quand on change de base, les composantes d'un vecteur («&nbsp;combien de&nbsp;» vecteurs de base) varient à l'inverse de la base&nbsp;: elles sont **contravariantes** (indice en haut). Celles d'une 1-forme («&nbsp;combien par&nbsp;» vecteur de base) varient comme la base&nbsp;: elles sont **covariantes** (indice en bas). Leur rencontre $\alpha\_i\\,v^i$ est un nombre indépendant de la base.
 
@@ -626,7 +622,7 @@ Aucun «&nbsp;dictionnaire&nbsp;» entre indices hauts et bas n'est nécessaire&
 **Des mesureurs qui lisent les composantes.** Le mesureur $\varepsilon^1$ qui répond à «&nbsp;combien de $\vec e\_1$ contient ce vecteur&nbsp;?» est connu par ses valeurs sur la base&nbsp;: $\varepsilon^1(\vec e\_1) = 1$ et $\varepsilon^1(\vec e\_2) = 0$. De même pour $\varepsilon^2$.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">base duale</div>
+<div class="bloc-titre">Base duale</div>
 
 Les 1-formes $\varepsilon^i$ telles que
 
@@ -647,7 +643,7 @@ Ce vecteur est tangent à la courbe coordonnée (c'est le $\vec e\_i$ de la page
 Cette relation suffit à faire des $\vec e\_i$ une base. Si $c^i\\,\vec e\_i = \vec 0$, appliquer $\mathrm{d}q^j$ donne $c^j = 0$&nbsp;: les $n$ vecteurs sont indépendants, donc ils forment une base de l'espace de dimension $n$. Tout déplacement s'écrit ainsi $\vec u = u^i\\,\vec e\_i$, et appliquer $\mathrm{d}q^j$ aux deux membres donne $u^j = \mathrm{d}q^j(\vec u)$&nbsp;: les composantes d'un déplacement sont les variations des coordonnées.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">base d'un système de coordonnées</div>
+<div class="bloc-titre">Base d'un système de coordonnées</div>
 
 Pour des coordonnées $(q^i)$, les vecteurs $\vec e\_i = \partial\vec r/\partial q^i$ forment une base de vecteurs, dont la base duale est $(\mathrm{d}q^i)$&nbsp;:
 
@@ -735,7 +731,7 @@ La figure suivante dessine ces objets pour un système de coordonnées curvilign
 **Les composantes de $\mathrm{d}f$.** Pour une fonction $f$, la valeur de $\mathrm{d}f$ sur $\vec e\_i$ est la variation de $f$ quand $q^i$ augmente de $1$, les autres coordonnées étant fixées, c'est-à-dire la dérivée partielle $\partial f/\partial q^i$&nbsp;: c'est la pente le long de l'axe $i$, comme pour A et B. Comme $\alpha = \alpha\_i\\,\varepsilon^i$, on en déduit la propriété suivante.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">dérivation en chaîne</div>
+<div class="bloc-titre">Dérivation en chaîne</div>
 
 Dans tout système de coordonnées $(q^i)$,
 
@@ -814,7 +810,7 @@ Le facteur $1/r$ est donc dans l'objet $\mathrm{d}\theta$ lui-même&nbsp;: les r
 **Et le gradient&nbsp;?** Le $1/r$ des manuels apparaît dans $\vec\nabla f = \frac{\partial f}{\partial r}\\,\hat e\_r + \frac{1}{r}\frac{\partial f}{\partial\theta}\\,\hat e\_\theta$, car le gradient est un vecteur (la direction de plus forte pente) alors que $\mathrm{d}f$ est un mesureur. Pour passer de l'un à l'autre, il faut une **métrique** $g$, c'est-à-dire un produit scalaire $g(\vec u, \vec v)$ qui mesure longueurs et angles (pour la métrique euclidienne usuelle, $g(\vec u, \vec v) = \vec u\cdot\vec v$).
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">gradient</div>
+<div class="bloc-titre">Gradient</div>
 
 À chaque vecteur $\vec u$, la métrique associe la 1-forme $\vec u^\flat$ («&nbsp;$\vec u$ bémol&nbsp;») qui à un vecteur $\vec v$ associe le nombre $g(\vec u, \vec v)$. Le **gradient** de $f$ est le vecteur $\vec\nabla f$ dont la 1-forme associée est $\mathrm{d}f$, $(\vec\nabla f)^\flat = \mathrm{d}f$, c'est-à-dire
 
@@ -836,7 +832,7 @@ Il reste à exprimer ces deux vecteurs avec les vecteurs coordonnés.
 On obtient la formule des manuels.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">gradient en coordonnées</div>
+<div class="bloc-titre">Gradient en coordonnées</div>
 
 En coordonnées polaires,
 
@@ -880,7 +876,7 @@ $$\alpha\big(\vec v(t\_k)\\,\Delta t\big) = \alpha\big(\vec v(t\_k)\big)\\,\Delt
 par linéarité. La somme de ces nombres tend, quand les pas deviennent petits, vers l'intégrale de $\alpha$ le long de $\gamma$.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">intégrale d'une 1-forme</div>
+<div class="bloc-titre">Intégrale d'une 1-forme</div>
 
 L'**intégrale** d'une 1-forme $\alpha$ le long d'un chemin $\gamma$, parcouru par le point $\vec r(t)$ pour $t \in [a, b]$ avec la vitesse $\vec v(t)$, est
 
@@ -992,7 +988,7 @@ Le travail est positif sur les portions où la force pousse dans le sens du mouv
 **En coordonnées.** Les composantes de la vitesse sont $v^i = \mathrm{d}q^i/\mathrm{d}t$, donc $\alpha(\vec v) = \alpha\_i\\,v^i$, et l'on retrouve l'intégrale curviligne usuelle&nbsp;: $\int\_\gamma (P\\,\mathrm{d}x + Q\\,\mathrm{d}y) = \int\_a^b \big(P\\,\dot x + Q\\,\dot y\big)\\,\mathrm{d}t$. Pour le travail, les composantes sont les valeurs de $\omega\_F$ sur les vecteurs de base&nbsp;: $\omega\_F = F\_x\\,\mathrm{d}x + F\_y\\,\mathrm{d}y + F\_z\\,\mathrm{d}z$ en cartésiennes&nbsp;; en polaires, $\omega\_F(\vec e\_r) = F\_r$ et $\omega\_F(\vec e\_\theta) = \vec F\cdot r\hat e\_\theta = rF\_\theta$, donc $\omega\_F = F\_r\\,\mathrm{d}r + rF\_\theta\\,\mathrm{d}\theta$.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">invariance de l'intégrale</div>
+<div class="bloc-titre">Invariance de l'intégrale</div>
 
 L'intégrale $\int\_\gamma\alpha$ ne dépend ni du système de coordonnées, ni du paramétrage du chemin (pour un paramétrage croissant). Parcourir le chemin en sens inverse change son signe.
 
@@ -1003,14 +999,14 @@ En effet, le nombre $\alpha(\mathrm{d}\vec r)$ est défini sans coordonnées. Si
 **Quand la 1-forme est une différentielle.** Pour $\alpha = \mathrm{d}f$, le nombre $\alpha(\vec v)\\,\mathrm{d}t$ est la variation de $f$ pendant $\mathrm{d}t$&nbsp;: compter les lignes de niveau franchies revient à lire la différence d'altitude entre l'arrivée et le départ.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">forme exacte</div>
+<div class="bloc-titre">Forme exacte</div>
 
 Une 1-forme $\alpha$ est **exacte** si c'est la différentielle d'une fonction, $\alpha = \mathrm{d}f$ ($f$ est un potentiel de $\alpha$).
 
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">fondamental de l'analyse</div>
+<div class="bloc-titre">Théorème fondamental de l'analyse</div>
 
 Si $\alpha = \mathrm{d}f$ est exacte,
 
@@ -1151,7 +1147,7 @@ $$\mathrm{d}x\wedge\mathrm{d}y = \cos\theta\sin\theta\\,\mathrm{d}r\wedge\mathrm
 Les termes $\mathrm{d}r\wedge\mathrm{d}r$ et $\mathrm{d}\theta\wedge\mathrm{d}\theta$ sont nuls, et $\mathrm{d}\theta\wedge\mathrm{d}r = -\mathrm{d}r\wedge\mathrm{d}\theta$, d'où le résultat suivant.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">élément d'aire en polaires</div>
+<div class="bloc-titre">Élément d'aire en polaires</div>
 
 $$\mathrm{d}x\wedge\mathrm{d}y = r\left(\cos^2\theta + \sin^2\theta\right)\mathrm{d}r\wedge\mathrm{d}\theta = r\\,\mathrm{d}r\wedge\mathrm{d}\theta.$$
 
@@ -1224,7 +1220,7 @@ Le jacobien de la transformation, ici le facteur $r$, apparaît sans qu'on calcu
 **Intégrer une 2-forme.** Comme pour une 1-forme le long d'un chemin, on découpe une surface $D$ en petits parallélogrammes, construits sur des couples de petits déplacements $(\vec u\_k, \vec v\_k)$, et l'on additionne les nombres $\omega(\vec u\_k, \vec v\_k)$.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">intégrale d'une 2-forme</div>
+<div class="bloc-titre">Intégrale d'une 2-forme</div>
 
 L'**intégrale** $\int\_D\omega$ est la limite des sommes $\sum\_k \omega(\vec u\_k, \vec v\_k)$. Pour $\omega = h\\,\mathrm{d}x\wedge\mathrm{d}y$, on retrouve l'intégrale double usuelle $\iint h\\,\mathrm{d}x\\,\mathrm{d}y$&nbsp;; en polaires, $\omega = h\\,r\\,\mathrm{d}r\wedge\mathrm{d}\theta$ donne $\iint h\\,r\\,\mathrm{d}r\\,\mathrm{d}\theta$, avec le facteur $r$ de la figure.
 
@@ -1252,7 +1248,7 @@ En dimension $3$, une 2-forme mesure des petites surfaces orientées&nbsp;: on l
 Le théorème fondamental de l'analyse dit que l'intégrale de $\mathrm{d}f$ le long d'un chemin ne dépend que de son bord, ses deux extrémités&nbsp;: $\int\_\gamma\mathrm{d}f = f(B) - f(A)$. Existe-t-il un énoncé analogue pour une surface, dont le bord est une courbe fermée&nbsp;? Pour le formuler, il faut une opération qui prolonge $f \mapsto \mathrm{d}f$ aux formes de tout degré.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">différentielle extérieure</div>
+<div class="bloc-titre">Différentielle extérieure</div>
 
 La **différentielle extérieure** $\mathrm{d}$ prolonge $f \mapsto \mathrm{d}f$ aux formes de tout degré, en différentiant les coefficients. Sur une 1-forme $\alpha = P\\,\mathrm{d}x + Q\\,\mathrm{d}y$,
 
@@ -1286,7 +1282,7 @@ Pour toute forme $\alpha$, $\mathrm{d}(\mathrm{d}\alpha) = 0$, ce que l'on écri
 L'énoncé cherché est le suivant.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">Stokes</div>
+<div class="bloc-titre">Théorème de Stokes</div>
 
 Pour une région $D$ de bord $\partial D$ (muni de l'orientation induite) et une forme $\alpha$ de degré adapté,
 
@@ -1381,14 +1377,14 @@ Le $1/r$ est celui de l'élément d'aire, et le $r$ dans la dérivée vient de $
 ### Fermée ne veut pas dire exacte
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">forme fermée</div>
+<div class="bloc-titre">Forme fermée</div>
 
 Une forme $\alpha$ est **fermée** si $\mathrm{d}\alpha = 0$. Toute forme exacte (différentielle d'une fonction) est fermée, puisque $\mathrm{d}\circ\mathrm{d} = 0$.
 
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">lemme de Poincaré</div>
+<div class="bloc-titre">Lemme de Poincaré</div>
 
 Sur un domaine sans trou (un disque, un demi-plan, plus généralement un domaine étoilé), toute forme fermée est exacte.
 
@@ -1675,7 +1671,7 @@ C'est la dérivée d'une fonction par rapport à un vecteur, donc une 1-forme.
 Un point de l'espace des phases est un couple $(q, p)$&nbsp;: une position, et une 1-forme en cette position. Sur cet espace, les 1-formes $\mathrm{d}q^i$ et $\mathrm{d}p\_i$ ont un sens, et leur produit extérieur définit une 2-forme.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">forme symplectique</div>
+<div class="bloc-titre">Forme symplectique</div>
 
 La **forme symplectique** de l'espace des phases est la 2-forme
 
@@ -1690,7 +1686,7 @@ Pour un degré de liberté, c'est l'aire orientée $u\_q v\_p - u\_p v\_q$ du pl
 **Le problème.** L'énergie $H$ est une fonction de l'espace des phases, donc $\mathrm{d}H$ est un mesureur, une pile de lignes (les courbes de niveau de $H$). Le mouvement, lui, est un champ de vecteurs&nbsp;: en chaque point, la vitesse $(\dot q, \dot p)$. Comment passer de $\mathrm{d}H$ à un vecteur&nbsp;? Pour le gradient, il fallait une métrique. Ici, la 2-forme $\omega$ joue ce rôle&nbsp;: on cherche le vecteur $X\_H$, le **champ hamiltonien**, défini ainsi.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">champ hamiltonien</div>
+<div class="bloc-titre">Champ hamiltonien</div>
 
 Le **champ hamiltonien** de la fonction $H$ est le vecteur $X\_H$ tel que, pour tout vecteur $\vec Y$,
 
@@ -1763,7 +1759,7 @@ On écrit aussi $\iota\_{X\_H}\omega = \mathrm{d}H$, où $\iota\_X\omega$ est la
 **Les équations de Hamilton.** Pour un degré de liberté, écrivons $X\_H = (X\_q, X\_p)$ et $\vec Y = (Y\_q, Y\_p)$. Alors $\omega(X\_H, \vec Y) = X\_q Y\_p - X\_p Y\_q$ et $\mathrm{d}H(\vec Y) = \frac{\partial H}{\partial q}Y\_q + \frac{\partial H}{\partial p}Y\_p$. L'égalité doit être vraie pour tout $\vec Y$, ce qui identifie les coefficients de $Y\_p$ et de $Y\_q$&nbsp;:
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">équations de Hamilton</div>
+<div class="bloc-titre">Équations de Hamilton</div>
 
 $$X\_q = \frac{\partial H}{\partial p}, \qquad X\_p = -\frac{\partial H}{\partial q},$$
 
@@ -1782,7 +1778,7 @@ $$\mathcal{L}\_{X\_H}\omega = \mathrm{d}(\iota\_{X\_H}\omega) + \iota\_{X\_H}\ma
 car $\mathrm{d}\omega = 0$ et $\mathrm{d}\circ\mathrm{d} = 0$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">Liouville</div>
+<div class="bloc-titre">Théorème de Liouville</div>
 
 Le flot hamiltonien conserve la forme symplectique $\omega$&nbsp;: il conserve les aires de l'espace des phases (pour un degré de liberté) et, plus généralement, ses volumes.
 
@@ -1791,7 +1787,7 @@ Le flot hamiltonien conserve la forme symplectique $\omega$&nbsp;: il conserve l
 **Noether&nbsp;: symétrie et conservation.** Une autre fonction $G$ de l'espace des phases engendre un champ $X\_G$, donc un flot. La variation de $G$ le long du flot de $H$ est $\mathrm{d}G(X\_H) = \omega(X\_G, X\_H)$, notée $\\{G, H\\}$ (le **crochet de Poisson**, antisymétrique).
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">Noether, version hamiltonienne</div>
+<div class="bloc-titre">Théorème de Noether, version hamiltonienne</div>
 
 Pour deux fonctions $G$ et $H$ de l'espace des phases, $G$ est conservée le long du flot de $H$ si et seulement si $\\{G, H\\} = 0$, c'est-à-dire si $H$ est invariante le long du flot de $G$.
 
@@ -1824,7 +1820,7 @@ $$0 = \mathrm{d}T\wedge\mathrm{d}S - \mathrm{d}P\wedge\mathrm{d}V, \qquad\text{s
 En développant $\mathrm{d}T = \left(\frac{\partial T}{\partial S}\right)\_V\mathrm{d}S + \left(\frac{\partial T}{\partial V}\right)\_S\mathrm{d}V$ et de même $\mathrm{d}P$, l'identification des coefficients de $\mathrm{d}S\wedge\mathrm{d}V$ donne la relation de Maxwell.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">relation de Maxwell</div>
+<div class="bloc-titre">Relation de Maxwell</div>
 
 Pour une transformation réversible, $\mathrm{d}T\wedge\mathrm{d}S = \mathrm{d}P\wedge\mathrm{d}V$, c'est-à-dire
 
@@ -1929,7 +1925,7 @@ Les équations de Maxwell relient les champs à leurs sources, et pour les écri
 Il se définit d'abord en dimension $3$, dans des axes orthonormés et pour une orientation donnée.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">opérateur de Hodge</div>
+<div class="bloc-titre">Opérateur de Hodge</div>
 
 En dimension $3$,
 
@@ -1964,7 +1960,7 @@ La différentielle extérieure $\mathrm{d}$ n'utilise pas la métrique, alors qu
 Les équations de Maxwell s'écrivent alors sans aucune coordonnée.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">équations de Maxwell</div>
+<div class="bloc-titre">Équations de Maxwell</div>
 
 Avec un potentiel $A$ (une 1-forme), $B = \mathrm{d}A$, donc $\mathrm{d}B = 0$. La loi de Faraday s'écrit $\mathrm{d}E = -\partial\_t B$, et la loi de Gauss $\mathrm{d}\star E = \rho/\varepsilon\_0$. En relativité, avec la 2-forme $F$ de l'espace-temps,
 

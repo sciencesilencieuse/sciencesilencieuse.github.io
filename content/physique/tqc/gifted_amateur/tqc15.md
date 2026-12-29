@@ -62,7 +62,7 @@ Reste à relier $\boldsymbol{q}$ à l'angle. Un seul dessin suffit.
 Pour une charge ponctuelle $Z$, la transformée de Fourier du potentiel de Coulomb est, comme à la [partie&nbsp;6](../tqc6/), l'inverse d'un carré&nbsp;: $\tilde V=\mp4\pi Z\alpha/\boldsymbol{q}^2$. (Ici $\alpha=e^2/4\pi\approx1/137$ mesure la force électrique.) On élève au carré, ce qui donne $1/\boldsymbol{q}^4$&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">formule de Rutherford</div>
+<div class="bloc-titre">Formule de Rutherford</div>
 
 Pour des projectiles lents de masse $m$ et de vitesse $v$,
 
@@ -112,7 +112,7 @@ Le détecteur ne regarde pas le spin, donc on additionne les probabilités&nbsp;
 <p>$$4E^2\cos^2\frac\theta2+4m^2\sin^2\frac\theta2 = 4E^2\left(1-v^2\sin^2\frac\theta2\right)$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">formule de Mott</div>
+<div class="bloc-titre">Formule de Mott</div>
 
 <p>$$\frac{{\mathrm{d}}\sigma}{{\mathrm{d}}\Omega} = \frac{Z^2\alpha^2}{4\,|\boldsymbol{p}|^2v^2\sin^4(\theta/2)}\left(1-v^2\sin^2\frac\theta2\right)$$</p>
 
@@ -146,7 +146,7 @@ Une probabilité est une amplitude multipliée par sa conjuguée. En dessin, c'e
 où $\bar\Gamma=\gamma^0\Gamma^\dagger\gamma^0$ (et $\bar\gamma^\mu=\gamma^\mu$). Plus aucun spineur, plus aucun choix de matrices&nbsp;: seulement des produits scalaires.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">les règles des traces</div>
+<div class="bloc-titre">Les règles des traces</div>
 
 - $\mathrm{Tr}(1)=4$.
 - Un nombre **impair** de matrices $\gamma$ a une trace nulle.
@@ -183,7 +183,7 @@ Compton fait un calcul de billard. Une bille de lumière, d'énergie $\omega$ et
 Avec un électron au repos, $p\cdot k=m\omega$ et $k\cdot k\'=\omega\omega\'(1-\cos\theta)$. Il reste&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">décalage de Compton</div>
+<div class="bloc-titre">Décalage de Compton</div>
 
 <p>$$\frac1{\omega'}-\frac1\omega = \frac{1-\cos\theta}m$$</p>
 
@@ -283,7 +283,7 @@ Maintenant, tournez le dessin d'un quart de tour.
 C'est un autre phénomène&nbsp;: un électron qui rebondit sur un muon. Mais une antiparticule est une particule parcourue à l'envers. Le diagramme est le même, donc **la fonction est la même**. Seuls les rôles changent&nbsp;: ce qui était l'énergie, $s$, devient le transfert, $t$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">symétrie de croisement</div>
+<div class="bloc-titre">Symétrie de croisement</div>
 
 Faire passer une particule d'un côté à l'autre d'une réaction, en la changeant en son antiparticule et en changeant le signe de son quadrivecteur, ne change pas la fonction $|{\mathcal{M}}|^2$ (au signe près, si l'on déplace un nombre impair de fermions).
 

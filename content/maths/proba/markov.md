@@ -6,9 +6,6 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
 .svg-container
 {
     text-align: center;

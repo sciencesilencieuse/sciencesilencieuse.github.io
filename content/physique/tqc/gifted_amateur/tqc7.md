@@ -37,7 +37,7 @@ Au CERN, deux protons arrivent de très loin, quelque chose se passe sur une dis
 Toute la physique accessible tient donc dans un tableau&nbsp;: une ligne par sortie possible, une colonne par entrée possible, et dans chaque case une amplitude.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">matrice S</div>
+<div class="bloc-titre">Matrice S</div>
 
 <p>$$S_{fi} = \langle f\vert \,\hat{S}\,\vert i\rangle$$</p>
 
@@ -83,7 +83,7 @@ L'ordre est important&nbsp;: la collision la plus ancienne agit la première, do
 À l'ordre $n$, il y a $n!$ ordres possibles, d'où un facteur $1/n!$. C'est la série de l'exponentielle.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">série de Dyson</div>
+<div class="bloc-titre">Série de Dyson</div>
 
 <p>$$\hat{S} = T\exp\left(-{\mathrm{i}}\int\!{\mathrm{d}}^4x\;\hat{{\mathcal{H}}}_I(x)\right)$$</p>
 
@@ -125,7 +125,7 @@ Et nous connaissons sa valeur, c'est le propagateur de Feynman&nbsp;:
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">théorème de Wick</div>
+<div class="bloc-titre">Théorème de Wick</div>
 
 La valeur moyenne dans le vide d'un produit chronologique de champs libres est la somme, sur **toutes les façons de grouper les champs par paires**, des produits de propagateurs.
 
@@ -301,7 +301,7 @@ Le facteur $\frac12$ est $12/4!$. Le $\delta$ dit que l'impulsion est conservée
 Maintenant que nous savons d'où viennent les dessins, inversons le travail&nbsp;: on dessine d'abord, on traduit ensuite.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">règles de Feynman de la théorie $\phi^4$</div>
+<div class="bloc-titre">Règles de Feynman de la théorie $\phi^4$</div>
 
 - chaque vertex&nbsp;: $-{\mathrm{i}}\lambda$&nbsp;;
 - chaque ligne interne d'impulsion $q$&nbsp;: $\dfrac{{\mathrm{i}}}{q^2-m^2+{\mathrm{i}}\varepsilon}$&nbsp;;
@@ -316,7 +316,7 @@ Maintenant que nous savons d'où viennent les dessins, inversons le travail&nbsp
 Pourquoi l'impulsion est-elle conservée à chaque vertex&nbsp;? Parce que le vertex peut être n'importe où. Additionner des ondes ${\mathrm{e}}^{{\mathrm{i}}(\dots)\cdot x}$ sur tout l'espace donne zéro, sauf si le total des impulsions est nul. C'est encore Noether&nbsp;: pas d'endroit privilégié, donc impulsion conservée.
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">la boucle triple</div>
+<div class="bloc-titre">La boucle triple</div>
 
 Au deuxième ordre, le théorème de Wick produit toute une galerie&nbsp;:
 
@@ -455,7 +455,7 @@ $\phi^4$ n'a qu'une sorte de particules. Prenons une théorie avec deux personna
 Le champ $\hat{\psi}$ détruit un psion ou crée un antipsion&nbsp;; $\hat{\psi}^\dagger$ fait l'inverse. Les trois pattes du vertex sont toutes différentes, donc aucun morceau n'est interchangeable&nbsp;: **tous les facteurs de symétrie valent 1**.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">règles de Feynman de la théorie $\psi^\dagger\psi\phi$</div>
+<div class="bloc-titre">Règles de Feynman de la théorie $\psi^\dagger\psi\phi$</div>
 
 - chaque vertex&nbsp;: $-{\mathrm{i}} g$&nbsp;;
 - ligne interne de phion&nbsp;: $\dfrac{{\mathrm{i}}}{q^2-\mu^2+{\mathrm{i}}\varepsilon}$&nbsp;; de psion&nbsp;: $\dfrac{{\mathrm{i}}}{q^2-m^2+{\mathrm{i}}\varepsilon}$&nbsp;;
@@ -602,7 +602,7 @@ Dans les trois cas, l'impulsion du phion est entièrement fixée. Il n'y a rien 
 </div>
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">variables de Mandelstam</div>
+<div class="bloc-titre">Variables de Mandelstam</div>
 
 <p>$$t = (p'-p)^2,\qquad u = (p'-k)^2,\qquad s = (p+k)^2$$</p>
 
@@ -611,7 +611,7 @@ $t$ et $u$ mesurent l'impulsion transférée, $s$ le carré de l'énergie totale
 </div>
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">qui s'ajoute à qui</div>
+<div class="bloc-titre">Qui s'ajoute à qui</div>
 
 - psion + psion&nbsp;: $t+u$&nbsp;;
 - psion + antipsion&nbsp;: $t+s$.
@@ -627,7 +627,7 @@ Dans le canal $s$, quelque chose de spectaculaire se produit quand l'énergie de
 Toutes nos amplitudes traînent un $(2\pi)^4\delta^{(4)}$, et $\hat{S}$ contient un terme «&nbsp;rien ne se passe&nbsp;». Mettons-les de côté.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">amplitude invariante</div>
+<div class="bloc-titre">Amplitude invariante</div>
 
 <p>$$\langle f\vert \,\hat{S}-1\,\vert i\rangle = {\mathrm{i}}{\mathcal{M}}\;(2\pi)^4\,\delta^{(4)}\Big(\sum p_{\mathrm{f}}-\sum p_{\mathrm{i}}\Big)$$</p>
 
@@ -642,7 +642,7 @@ ${\mathrm{i}}{\mathcal{M}}$ est la somme des diagrammes **connexes** et **amput�
 Lancez des grains de sable sur une cible cachée derrière un rideau. En comptant les rebonds, vous en déduisez la surface de la cible. En physique des particules, la «&nbsp;surface&nbsp;» est celle qu'il **faudrait** à une cible opaque pour dévier autant de projectiles.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">section efficace</div>
+<div class="bloc-titre">Section efficace</div>
 
 <p>$$\text{évènements par seconde} = \sigma\times\text{luminosité}$$</p>
 
@@ -659,7 +659,7 @@ L'unité est le **barn**, $10^{-28}$&nbsp;m², la surface d'un gros noyau. (Des 
 Le passage de ${\mathcal{M}}$ à $\sigma$ est une comptabilité&nbsp;: on multiplie la probabilité $|{\mathcal{M}}|^2$ par le nombre d'états finals possibles, et l'on divise par le flux incident. Pour deux particules de même masse, dans le référentiel du centre de masse&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">section efficace différentielle</div>
+<div class="bloc-titre">Section efficace différentielle</div>
 
 <p>$$\frac{{\mathrm{d}}\sigma}{{\mathrm{d}}\Omega} = \frac{|{\mathcal{M}}|^2}{64\pi^2\,E_{\mathrm{CM}}^2}$$</p>
 
@@ -688,7 +688,7 @@ C'est l'**approximation de Born**&nbsp;: la figure de diffusion est la transform
 Nous avons déjà calculé la transformée inverse à la [partie&nbsp;6](../tqc6/)&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la force retrouvée</div>
+<div class="bloc-titre">La force retrouvée</div>
 
 <p>$$V(r) = -\frac{g^2}{4\pi}\,\frac{{\mathrm{e}}^{-\mu r}}{r}$$</p>
 

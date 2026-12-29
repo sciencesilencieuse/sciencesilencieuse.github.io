@@ -85,7 +85,7 @@ Voici le point. Si $\boldsymbol{P}=0$, les deux impulsions sont opposées, $\bol
 **Les électrons se marient donc avec leur opposé**, $\boldsymbol{p}$ avec $-\boldsymbol{p}$. Et ils prennent des spins contraires, ce qui les autorise à se trouver au même endroit.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">paire de Cooper</div>
+<div class="bloc-titre">Paire de Cooper</div>
 
 Au-dessus d'une mer de Fermi, une attraction aussi faible que l'on veut lie une paire, avec l'énergie
 
@@ -132,7 +132,7 @@ Que fait l'attraction&nbsp;? Elle fait passer les couples d'une place à une aut
 Elle s'aligne sur la somme des deux. Et la longueur de cette somme est l'hypoténuse d'un triangle rectangle.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">énergie d'un électron dans un supraconducteur</div>
+<div class="bloc-titre">Énergie d'un électron dans un supraconducteur</div>
 
 <p>$$E = \sqrt{\xi^2+\Delta^2}$$</p>
 
@@ -149,7 +149,7 @@ C'est le prix à payer pour casser un couple et mettre un électron tout seul à
 Tout se tient par les cheveux&nbsp;: les flèches s'inclinent à cause du champ, et le champ n'existe que parce que les flèches s'inclinent. Écrire cet accord donne la valeur de $\Delta$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">le gap de BCS</div>
+<div class="bloc-titre">Le gap de BCS</div>
 
 <p>$$\Delta\approx2\,\omega_D\,{\mathrm{e}}^{-1/\lambda}\qquad\qquad2\Delta = 3{,}53\;k_BT_c$$</p>
 
@@ -216,7 +216,7 @@ C'est celle de la [partie&nbsp;9](../tqc9/). Le son de l'hélium a disparu&nbsp;
 Que vaut le courant&nbsp;? Une vitesse est la variation de la phase, corrigée par le potentiel. En multipliant par la charge et la densité&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équation de London</div>
+<div class="bloc-titre">Équation de London</div>
 
 <p>$$\boldsymbol{j} = -\frac{ne^2}{m}\;\boldsymbol{C}$$</p>
 
@@ -240,7 +240,7 @@ Portons ce courant dans les équations de Maxwell. À l'équilibre, le champ mag
 <p>$$\nabla^2\boldsymbol{B} = \frac{1}{\lambda_L^2}\,\boldsymbol{B}\qquad\qquad\frac1{\lambda_L^2} = \frac{\mu_0ne^2}m$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">effet Meissner</div>
+<div class="bloc-titre">Effet Meissner</div>
 
 À l'intérieur d'un supraconducteur, le champ magnétique s'éteint comme
 
@@ -255,7 +255,7 @@ L'aimant n'entre pas. Il n'entre pas parce que son champ a une **portée**. Et �
 **Dans un supraconducteur, le photon est lourd.** Et combien pèse-t-il&nbsp;? Regardez bien&nbsp;: $\frac{\mu\_0ne^2}m$, c'est $\omega\_p^2/c^2$, avec la fréquence de plasma de la [partie&nbsp;18](../tqc18/).
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la masse du photon</div>
+<div class="bloc-titre">La masse du photon</div>
 
 <p>$$M_\gamma c^2 = \hbar\,\omega_p$$</p>
 
@@ -308,7 +308,7 @@ Un angle seul ne se voit pas. Mais **deux**&nbsp;? Séparez deux supraconducteur
 En 1962, Brian Josephson, étudiant à Cambridge, vingt-deux ans, calcule ce qui passe. Notons $\delta=\theta\_2-\theta\_1$ l'écart entre les deux phases et $U$ la tension entre les deux côtés.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">effet Josephson</div>
+<div class="bloc-titre">Effet Josephson</div>
 
 <p>$$I = I_c\,\sin\delta\qquad\qquad\frac{{\mathrm{d}}\delta}{{\mathrm{d}} t} = \frac{2e}{\hbar}\,U$$</p>
 

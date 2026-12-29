@@ -46,7 +46,7 @@ On fabrique des espaces en les multipliant&nbsp;: à chaque point du premier, on
 Comment détecter un trou sans le voir&nbsp;? En y promenant un lasso. Sur un plan, toute boucle de corde peut se resserrer jusqu'à un point. Si un piquet est planté au milieu, la boucle qui l'entoure reste coincée. Celle qui fait deux tours est coincée autrement, et on ne passe pas de l'une à l'autre sans couper la corde.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombre d'enroulement</div>
+<div class="bloc-titre">Nombre d'enroulement</div>
 
 Le nombre de tours, compté avec son signe, qu'une boucle fait autour d'un trou. C'est un entier, qu'aucune déformation ne change.
 
@@ -73,7 +73,7 @@ Les franges se décalent.
 Comment est-ce possible&nbsp;? À la [partie&nbsp;5](../tqc5/), nous avons vu que le potentiel $\boldsymbol{A}$ fait tourner la phase d'une particule chargée, de $\frac q\hbar\int\boldsymbol{A}\cdot{\mathrm{d}}\boldsymbol{r}$ le long d'un chemin. Autour du solénoïde, $\boldsymbol{B}$ est nul, mais $\boldsymbol{A}$ ne peut pas l'être&nbsp;: sa circulation sur une boucle est égale au flux enfermé. Pour un seul chemin, cette phase ne veut rien dire, puisqu'elle dépend de la jauge. Mais l'interférence compare deux chemins, et la **différence** de deux chemins est une boucle.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">effet Aharonov–Bohm</div>
+<div class="bloc-titre">Effet Aharonov–Bohm</div>
 
 <p>$$\Delta\delta = \frac q\hbar\oint\boldsymbol{A}\cdot{\mathrm{d}}\boldsymbol{r} = \frac{q\,\Phi}{\hbar}$$</p>
 
@@ -131,7 +131,7 @@ Le profil est $\phi(x)=v\tanh\big(\sqrt{\lambda/2}\\;v\\,x\big)$.
 </details>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">masse du kink</div>
+<div class="bloc-titre">Masse du kink</div>
 
 <p>$$M = \frac{m^3}{3\lambda}$$</p>
 
@@ -169,7 +169,7 @@ En août 1834, près d'Édimbourg, un ingénieur observe une péniche tirée par
 Donnons à cette stabilité la forme d'une charge.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">charge topologique</div>
+<div class="bloc-titre">Charge topologique</div>
 
 <p>$$Q = \frac{1}{2v}\int_{-\infty}^{\infty}\frac{\partial\phi}{\partial x}\,{\mathrm{d}} x = \frac{\phi(+\infty)-\phi(-\infty)}{2v}$$</p>
 
@@ -186,7 +186,7 @@ Remarquez aussi l'absente&nbsp;: la métrique $g\_{\mu\nu}$. Elle dit ce que mes
 Passons à deux dimensions d'espace, avec un champ complexe et le chapeau de la [partie&nbsp;9](../tqc9/). Les vides forment maintenant un **cercle**. Et l'horizon du plan, vu de très loin, est aussi un cercle. En faisant le tour de l'horizon, quel vide rencontre-t-on&nbsp;? Un cercle s'enroule sur un cercle&nbsp;: la réponse est un nombre de tours.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">vortex</div>
+<div class="bloc-titre">Vortex</div>
 
 <p>$$\phi\;\to\;v\,{\mathrm{e}}^{{\mathrm{i}} n\theta}\quad\text{loin du centre}$$</p>
 
@@ -231,7 +231,7 @@ pour que le gradient soit exactement annulé, et l'énergie finie. Et cela ne co
 Nul... loin du centre. Mais sa circulation sur un grand cercle ne l'est pas, et elle est égale au flux qui passe au milieu&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">quantification du flux</div>
+<div class="bloc-titre">Quantification du flux</div>
 
 <p>$$\Phi = \oint\boldsymbol{A}\cdot{\mathrm{d}}\boldsymbol{l} = \frac nq\oint\boldsymbol{\nabla}\theta\cdot{\mathrm{d}}\boldsymbol{l} = \frac{2\pi n}{q}\quad\left(\text{soit }\frac{nh}{q}\right)$$</p>
 
@@ -273,7 +273,7 @@ Mais dans un monde plat, il n'y a pas de par-dessus. La boucle est accrochée.
 L'histoire de deux particules planes est caractérisée par l'angle total $\vartheta$ dont l'une a tourné autour de l'autre. En enchaînant deux mouvements, les angles s'ajoutent et les facteurs se multiplient. Une seule sorte de fonction fait cela&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">statistique des anyons</div>
+<div class="bloc-titre">Statistique des anyons</div>
 
 <p>$$W(\vartheta) = {\mathrm{e}}^{{\mathrm{i}}\eta\vartheta}$$</p>
 
@@ -294,7 +294,7 @@ Frank Wilczek les a baptisés **anyons**, de l'anglais *any*&nbsp;: n'importe le
 Quel lagrangien peut produire de tels objets&nbsp;? Il doit ne rien savoir des distances, donc ne pas contenir la métrique. À deux dimensions d'espace et une de temps, avec un champ de jauge $a\_\mu$, il n'y a guère qu'un candidat&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">lagrangien de Chern–Simons</div>
+<div class="bloc-titre">Lagrangien de Chern–Simons</div>
 
 <p>$${\mathcal{L}} = -\frac\kappa2\,\epsilon^{\mu\nu\lambda}\,a_\mu\,\partial_\nu a_\lambda$$</p>
 
@@ -307,7 +307,7 @@ Seule, cette théorie paraît morte. Ses équations sont $f\_{\mu\nu}=0$&nbsp;: 
 <p>$$\rho = -\kappa\,b$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">le message de Chern–Simons</div>
+<div class="bloc-titre">Le message de Chern–Simons</div>
 
 **À chaque charge est attaché un flux.** Une particule de charge $q$ transporte partout avec elle un petit tube de flux $\Phi=-q/\kappa$.
 

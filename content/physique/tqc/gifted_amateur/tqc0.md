@@ -79,7 +79,7 @@ Pour une trajectoire $x(t)$ quelconque entre A et B, les deux énergies moyennes
 \end{aligned}$$</p>
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">fonctionnelle</div>
+<div class="bloc-titre">Fonctionnelle</div>
 
 Une **fonction** avale un nombre et rend un nombre. Une **fonctionnelle** avale une fonction entière et rend un nombre. On la note avec des crochets&nbsp;: $F\[f\]$.
 
@@ -113,7 +113,7 @@ puisque la différence entre la vitesse après et la vitesse avant est l'accél�
 C'est tout. Le **signe moins** vient de ce que les deux segments bougent en sens contraires&nbsp;; la **dérivée supplémentaire** (l'accélération au lieu de la vitesse) vient de ce qu'il ne reste que la différence entre deux voisins. Si la vitesse est la même des deux côtés, ce que l'on gagne à gauche est perdu à droite.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">coût d'un pincement</div>
+<div class="bloc-titre">Coût d'un pincement</div>
 
 Pincer la trajectoire à l'instant $t$ fait varier l'intégrale de $T$ de $-m\ddot x$ et l'intégrale de $V$ de $V\'(x)$, par unité d'aire $\epsilon\\,\delta x$ du pincement.
 
@@ -126,7 +126,7 @@ Newton affirme que $m\ddot x = -V\'(x)$. Autrement dit&nbsp;: **pour la vraie tr
 La différence $T-V$ mérite un nom, et son intégrale aussi.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">lagrangien et action</div>
+<div class="bloc-titre">Lagrangien et action</div>
 
 <p>$$L = T-V$$</p>
 
@@ -135,7 +135,7 @@ La différence $T-V$ mérite un nom, et son intégrale aussi.
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">principe de moindre action</div>
+<div class="bloc-titre">Principe de moindre action</div>
 
 Entre deux évènements fixés, la trajectoire réalisée rend l'action **stationnaire**&nbsp;: au premier ordre, aucune petite déformation ne change $S$.
 
@@ -162,7 +162,7 @@ L'argument du pincement ne dépend pas de la forme particulière de $T$ et de $V
 La trajectoire est la bonne si la somme est nulle à chaque instant.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équations d'Euler-Lagrange</div>
+<div class="bloc-titre">Équations d'Euler-Lagrange</div>
 
 <p>$$\frac{\partial L}{\partial x}-\frac{{\mathrm{d}}}{{\mathrm{d}} t}\frac{\partial L}{\partial\dot x} = 0$$</p>
 
@@ -210,7 +210,7 @@ Un champ est une grandeur définie en tout point de l'espace et à tout instant&
 Rien ne change dans le raisonnement. On découpe l'espace-temps en petites cases et l'on soulève la nappe en un seul point. La **valeur** change en ce point&nbsp;; les **pentes** changent de part et d'autre, mais cette fois dans chaque direction&nbsp;: avant et après dans le temps, à gauche et à droite dans l'espace. Chaque direction apporte donc son propre terme «&nbsp;moins une dérivée&nbsp;».
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">densité lagrangienne</div>
+<div class="bloc-titre">Densité lagrangienne</div>
 
 Le lagrangien d'un champ est une somme sur tout l'espace&nbsp;: $L = \int{\mathrm{d}}^3x\\,{\mathcal{L}}$. La fonction ${\mathcal{L}}$ est la **densité lagrangienne**, et l'action devient une intégrale sur l'espace-temps&nbsp;:
 
@@ -219,7 +219,7 @@ Le lagrangien d'un champ est une somme sur tout l'espace&nbsp;: $L = \int{\mathr
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équations d'Euler-Lagrange pour un champ</div>
+<div class="bloc-titre">Équations d'Euler-Lagrange pour un champ</div>
 
 <p>$$\frac{\partial{\mathcal{L}}}{\partial\phi}-\partial_\mu\left(\frac{\partial{\mathcal{L}}}{\partial(\partial_\mu\phi)}\right) = 0$$</p>
 
@@ -228,7 +228,7 @@ L'indice répété $\mu$ désigne une somme sur les quatre directions de l'espac
 </div>
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">une corde qui vibre</div>
+<div class="bloc-titre">Une corde qui vibre</div>
 
 Une corde de masse linéique $\rho$ et de tension $\mathcal T$ a une hauteur $\phi(t,x)$. Son énergie cinétique par unité de longueur est $\frac12\rho(\partial\_t\phi)^2$. Son énergie potentielle vient de son allongement&nbsp;: un petit bout incliné est plus long que sa projection, de $\frac12(\partial\_x\phi)^2$ par unité de longueur. D'où
 
@@ -249,7 +249,7 @@ Il reste un malaise. Comment la balle «&nbsp;sait&nbsp;»-elle quelle histoire 
 Entre A et B, une particule quantique n'a pas de trajectoire. La règle, énoncée par Feynman, est la suivante.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">règle des chemins</div>
+<div class="bloc-titre">Règle des chemins</div>
 
 À chaque histoire possible, même la plus saugrenue, on associe une flèche de longueur fixe, tournée de l'angle $S/\hbar$, c'est-à-dire le nombre complexe ${\mathrm{e}}^{{\mathrm{i}} S/\hbar}$. On met toutes les flèches bout à bout. Le carré de la longueur de la flèche totale donne la probabilité d'aller de A à B.
 

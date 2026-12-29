@@ -47,7 +47,7 @@ Choisissons bien les unités. Si le temps se compte en heures, comptons les dist
 ### Ce que l'on suppose
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">les deux règles du jeu</div>
+<div class="bloc-titre">Les deux règles du jeu</div>
 
 1. **Personne n'est spécial.** Deux observateurs qui s'éloignent l'un de l'autre sans accélérer ont exactement les mêmes lois.
 2. **La lumière a la même vitesse pour tous**, quelle que soit la vitesse de la lampe.
@@ -87,7 +87,7 @@ Sauf que la montre de Bob, elle, indiquait **2&nbsp;heures**. Pas 2,5.
 Où est passée la demi-heure&nbsp;? Regardons les trois nombres&nbsp;: envoi à 1, réception à 2, retour à 4. Celui du milieu est la **moyenne géométrique** des deux autres. C'est toujours vrai&nbsp;: si l'envoi a lieu à $t\_1$, Bob reçoit à $\tau=k\\,t\_1$, et le retour est à $t\_2=k\\,\tau$. Donc $\tau^2=t\_1t\_2$, et $k$ a disparu. Remplaçons $t\_1$ par $t-x$ et $t\_2$ par $t+x$&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">l'intervalle</div>
+<div class="bloc-titre">L'intervalle</div>
 
 Entre deux évènements séparés de $t$ dans le temps et de $x$ dans l'espace, une montre qui va de l'un à l'autre sans accélérer mesure la durée $\tau$ telle que
 
@@ -128,7 +128,7 @@ Prenons un évènement quelconque, disons plus loin que Bob (de l'autre côté, 
 L'éclair qu'Alice envoie à $t\_1$ passe devant Bob, à l'heure $t\_1\'=k\\,t\_1$ de sa montre. Pour Bob, c'est comme si l'éclair partait de lui. Au retour, il repasse devant Bob à une heure $t\_2\'$, puis arrive chez Alice à $k\\,t\_2\'=t\_2$. Donc
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">changement d'observateur</div>
+<div class="bloc-titre">Changement d'observateur</div>
 
 <p>$$t_1'=k\,t_1,\qquad t_2'=\frac{t_2}k$$</p>
 
@@ -232,7 +232,7 @@ Le signe moins a une conséquence que Pythagore n'aurait jamais imaginée&nbsp;:
 Reprenez l'animation, et placez E à droite de la diagonale. En changeant de vitesse, vous le faites passer sous l'horizontale&nbsp;: l'ordre s'inverse.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">causalité</div>
+<div class="bloc-titre">Causalité</div>
 
 Rien de ce qui se passe en O ne peut influencer un évènement situé ailleurs.
 
@@ -295,7 +295,7 @@ Cette géométrie est l'œuvre d'Hermann Minkowski, mathématicien, qui avait eu
 Il nous faut maintenant l'énergie et l'impulsion. Chez Newton, l'impulsion est $m\\,{\mathrm{d}}\boldsymbol{x}/{\mathrm{d}} t$&nbsp;: le déplacement divisé par la durée. Mais quelle durée&nbsp;? Celle d'Alice n'est pas celle de Carl. La seule qui mette tout le monde d'accord est celle de la montre que porte la particule. Et le déplacement, sur notre carte, a une composante de temps en plus. Prenons donc le petit déplacement complet $({\mathrm{d}} t,{\mathrm{d}}\boldsymbol{x})$, et divisons-le par ${\mathrm{d}}\tau$&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">énergie-impulsion</div>
+<div class="bloc-titre">Énergie-impulsion</div>
 
 <p>$$(E,\boldsymbol{p}) = m\left(\frac{{\mathrm{d}} t}{{\mathrm{d}}\tau},\frac{{\mathrm{d}}\boldsymbol{x}}{{\mathrm{d}}\tau}\right) = (\gamma m,\ \gamma m\boldsymbol{v})$$</p>
 
@@ -310,7 +310,7 @@ Nous reconnaissons l'énergie cinétique de Newton, posée sur une énergie que 
 Et la longueur de cette flèche&nbsp;? Le déplacement $({\mathrm{d}} t,{\mathrm{d}}\boldsymbol{x})$ a pour longueur ${\mathrm{d}}\tau$. Divisé par ${\mathrm{d}}\tau$, cela fait 1. Multiplié par $m$, cela fait $m$&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">couche de masse</div>
+<div class="bloc-titre">Couche de masse</div>
 
 <p>$$E^2-\boldsymbol{p}^2=m^2$$</p>
 
@@ -354,7 +354,7 @@ Ce n'est pas un jeu d'écriture.
 Écrire $t^2-x^2-y^2-z^2$ à chaque ligne est pénible, et l'on oublie les signes. On a donc inventé une notation qui s'en souvient à notre place. Une flèche de l'espace-temps se note avec un indice en haut, $x^\mu$, où $\mu$ vaut 0 pour le temps, puis 1, 2, 3 pour l'espace. On en fait une deuxième version, avec l'indice en bas, où les composantes d'espace ont changé de signe&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">haut et bas</div>
+<div class="bloc-titre">Haut et bas</div>
 
 <p>$$x^\mu=(t,\ \boldsymbol{x}),\qquad x_\mu=(t,-\boldsymbol{x})$$</p>
 

@@ -57,7 +57,7 @@ Le terme de masse s'en moque, car il ne compare rien&nbsp;: au point $x$, $\psi^
 Pour comparer correctement, il nous faut un taux de change. Introduisons un champ $A\_\mu(x)$, qui dit de combien l'origine des angles a tourné quand on fait un petit pas dans la direction $\mu$, et corrigeons la dérivée.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">dérivée covariante</div>
+<div class="bloc-titre">Dérivée covariante</div>
 
 <p>$$D_\mu = \partial_\mu+{\mathrm{i}} q\,A_\mu(x)$$</p>
 
@@ -66,7 +66,7 @@ Pour comparer correctement, il nous faut un taux de change. Introduisons un cham
 Si les origines changent de $\alpha(x)$, le tableau des taux doit être mis à jour&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">transformation de jauge</div>
+<div class="bloc-titre">Transformation de jauge</div>
 
 <p>$$\psi\to{\mathrm{e}}^{{\mathrm{i}}\alpha(x)}\,\psi$$</p>
 
@@ -110,7 +110,7 @@ Faisons le tour d'un petit carré avec notre champ. Avancer selon $\nu$ puis $\m
 <p>$$[D_\mu,D_\nu]\,\psi = {\mathrm{i}} q\,\big(\partial_\mu A_\nu-\partial_\nu A_\mu\big)\,\psi$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la courbure est le champ électromagnétique</div>
+<div class="bloc-titre">La courbure est le champ électromagnétique</div>
 
 <p>$$F_{\mu\nu} = \partial_\mu A_\nu-\partial_\nu A_\mu$$</p>
 
@@ -172,7 +172,7 @@ En dépliant $D=\partial+{\mathrm{i}} qA$, on retrouve les deux théories libres
 avec $j^\mu = {\mathrm{i}}\left\[\psi^\dagger\partial^\mu\psi-(\partial^\mu\psi^\dagger)\psi\right\]$, notre vieux courant de Noether. Le champ électromagnétique se couple à la charge conservée. La force de ce couplage, $q$, est la **charge électrique**.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">principe de jauge</div>
+<div class="bloc-titre">Principe de jauge</div>
 
 Exiger une symétrie locale **impose** l'existence d'un champ de force, sa propre dynamique et la façon dont il agit sur la matière.
 
@@ -203,7 +203,7 @@ La jauge de Lorenz est due à Ludvig Lorenz, physicien danois, en 1867. Les tran
 Il n'y a plus rien à inventer. Les modes, chacun avec ses deux polarisations transverses&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">le champ de photons</div>
+<div class="bloc-titre">Le champ de photons</div>
 
 <p>$$\hat{A}^\mu = \int\!\frac{{\mathrm{d}}^3p}{(2\pi)^{3/2}\sqrt{2E_{\boldsymbol{p}}}}\sum_{\lambda=1}^2\left(\epsilon^\mu_\lambda\,{\hat{a}}_{\boldsymbol{p}\lambda}{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}+\text{h.c.}\right)$$</p>
 
@@ -288,7 +288,7 @@ Si le hamiltonien est invariant par $T$, chaque niveau d'énergie d'un système 
 $P$ est violée par l'interaction faible, $C$ aussi. On crut un moment que leur produit $CP$ résistait&nbsp;: échanger matière et antimatière **et** regarder dans un miroir. En 1964, une poignée de désintégrations de kaons prouva le contraire. Et $T$ est violé lui aussi. Reste-t-il quelque chose&nbsp;?
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">théorème CPT</div>
+<div class="bloc-titre">Théorème CPT</div>
 
 Toute théorie quantique des champs locale, invariante de Lorentz et de hamiltonien hermitien est invariante sous le produit $CPT$.
 
@@ -330,7 +330,7 @@ Le spineur est l'objet mathématique qui se souvient de ce nombre de tours. Il t
 <p>$$U(\boldsymbol{n},\theta) = \cos\frac\theta2-{\mathrm{i}}\,\boldsymbol{n}\cdot\boldsymbol{\sigma}\,\sin\frac\theta2$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">le double recouvrement</div>
+<div class="bloc-titre">Le double recouvrement</div>
 
 <p>$$U(\boldsymbol{n},2\pi) = -1,\qquad U(\boldsymbol{n},4\pi) = +1$$</p>
 

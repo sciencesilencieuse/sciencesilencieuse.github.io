@@ -34,7 +34,7 @@ Le chemin&nbsp;:
 Soit une équation linéaire $\hat{L}\\,\phi=f$&nbsp;: une source $f$, une réponse $\phi$. Plutôt que de la résoudre pour chaque source, résolvons-la une seule fois, pour la source la plus simple, un coup unique en $x\'$.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">fonction de Green</div>
+<div class="bloc-titre">Fonction de Green</div>
 
 <p>$$\hat{L}\;G(x,x') = \delta(x-x')$$</p>
 
@@ -53,7 +53,7 @@ Si le milieu est le même partout, déplacer la source déplace la réponse d'au
 </div>
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">la loi de Coulomb</div>
+<div class="bloc-titre">La loi de Coulomb</div>
 
 Pour l'électrostatique, $-\boldsymbol{\nabla}^2V=\rho/\epsilon\_0$. La réponse à une charge ponctuelle unité est
 
@@ -72,7 +72,7 @@ La loi de Coulomb, que l'on apprend comme un point de départ, est la fonction d
 Comment trouver $G$&nbsp;? Une onde plane a une propriété merveilleuse&nbsp;: la dériver, c'est la multiplier par un nombre. Un opérateur à coefficients constants, appliqué à ${\mathrm{e}}^{{\mathrm{i}} kx}$, donne donc $L(k)\\,{\mathrm{e}}^{{\mathrm{i}} kx}$, où $L(k)$ est un simple polynôme. Or un coup bref contient toutes les ondes, à parts égales. L'équation devient $L(k)\\,G(k)=1$, d'où
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">en espace de Fourier</div>
+<div class="bloc-titre">En espace de Fourier</div>
 
 <p>$$G(k) = \frac1{L(k)}$$</p>
 
@@ -81,7 +81,7 @@ Comment trouver $G$&nbsp;? Une onde plane a une propriété merveilleuse&nbsp;: 
 Résoudre une équation différentielle est devenu diviser. Reste une question d'enfant&nbsp;: que se passe-t-il si $L(k)=0$&nbsp;? Cela veut dire que l'onde ${\mathrm{e}}^{{\mathrm{i}} kx}$ vérifie l'équation **sans source**&nbsp;: c'est un mode propre, une note que le système joue tout seul. Pousser un système sur sa propre note le fait répondre infiniment fort.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">les pôles sont les notes</div>
+<div class="bloc-titre">Les pôles sont les notes</div>
 
 Les pôles de la fonction de Green sont les modes propres du système.
 
@@ -94,7 +94,7 @@ Voilà pourquoi les physiciens frappent les choses&nbsp;: pour en connaître les
 Une particule est en $x\'$ à l'instant $t\'$. Quelle est l'amplitude de la trouver en $x$ à l'instant $t$&nbsp;?
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">propagateur retardé</div>
+<div class="bloc-titre">Propagateur retardé</div>
 
 <p>$$G^+(x,t;x',t') = -{\mathrm{i}}\,\theta(t-t')\,\langle x\vert {\mathrm{e}}^{-{\mathrm{i}}\hat{H}(t-t')}\vert x'\rangle$$</p>
 
@@ -121,7 +121,7 @@ Décomposons l'état de départ sur les états d'énergie bien définie $\phi\_n
 Écoutons maintenant ce signal note par note, avec une transformée de Fourier. Il y a un petit souci&nbsp;: l'oscillation ne s'arrête jamais, et l'intégrale $\int\_0^\infty{\mathrm{e}}^{{\mathrm{i}}(E-E\_n)\tau}{\mathrm{d}}\tau$ ne converge pas. Faisons comme avec une vraie cloche, qui finit par se taire&nbsp;: ajoutons un amortissement minuscule ${\mathrm{e}}^{-\varepsilon\tau}$, que l'on oubliera à la fin.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">le propagateur connaît le spectre</div>
+<div class="bloc-titre">Le propagateur connaît le spectre</div>
 
 <p>$$G^+(E) = \sum_n\frac{\phi_n(x)\,\phi_n^*(x')}{E-E_n+{\mathrm{i}}\varepsilon}$$</p>
 
@@ -164,7 +164,7 @@ La troisième ligne est celle de la section suivante. Vous devinez peut-être d�
 Ajoutons un obstacle, $\hat{H}=\hat{H}\_0+\hat{V}$. Le propagateur exact est $G=1/(E-\hat{H}\_0-\hat{V})$, le propagateur libre $G\_0=1/(E-\hat{H}\_0)$. On passe de l'un à l'autre par une identité que l'on vérifie en multipliant les deux côtés&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équation de Dyson</div>
+<div class="bloc-titre">Équation de Dyson</div>
 
 <p>$$G = G_0+G_0\,V\,G$$</p>
 
@@ -217,7 +217,7 @@ Demandons-nous ce qui serait vraiment scandaleux. Que deux mesures éloignées s
 Deux termes. Aller de $y$ à $x$, moins aller de $x$ à $y$. Si les deux points sont séparés d'un intervalle de genre espace, un observateur bien choisi les voit simultanés, et une simple rotation d'un demi-tour échange $x$ et $y$. Les deux termes sont donc égaux, et leur différence est nulle.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">micro-causalité</div>
+<div class="bloc-titre">Micro-causalité</div>
 
 <p>$$[\hat{\phi}(x),\hat{\phi}(y)] = 0\quad\text{hors du cône de lumière}$$</p>
 
@@ -239,7 +239,7 @@ Sans antiparticules, on pourrait envoyer des messages dans le passé. L'antimati
 Nous voulons un seul objet qui raconte les deux histoires. Quand $x$ est après $y$, une particule créée en $y$ meurt en $x$. Quand $y$ est après $x$, une antiparticule créée en $x$ meurt en $y$. Dans les deux cas, une charge $+1$ quitte $y$ et arrive en $x$&nbsp;: perdre $-1$ ici ou gagner $+1$ là, c'est la même chose.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">propagateur de Feynman</div>
+<div class="bloc-titre">Propagateur de Feynman</div>
 
 <p>$$\Delta(x-y) = \langle 0\vert T\,\hat{\psi}(x)\,\hat{\psi}^\dagger(y)\vert 0\rangle$$</p>
 
@@ -263,7 +263,7 @@ Une objection se présente. Hors du cône, l'ordre des dates dépend de l'observ
 En espace des impulsions, on obtient la formule la plus utile du livre. Sa recette tient en une ligne&nbsp;: c'est $1/L(k)$, avec l'opérateur de Klein-Gordon.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">propagateur de Feynman</div>
+<div class="bloc-titre">Propagateur de Feynman</div>
 
 <p>$$\Delta(p) = \frac{{\mathrm{i}}}{p^2-m^2+{\mathrm{i}}\varepsilon}$$</p>
 
@@ -320,7 +320,7 @@ On peut aussi se contenter de vérifier&nbsp;: pour $r\neq0$, $-\frac1r(r\phi)\'
 Une seconde bille, posée à la distance $r$ dans le creux de la première, y gagne de l'énergie&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">potentiel de Yukawa</div>
+<div class="bloc-titre">Potentiel de Yukawa</div>
 
 <p>$$V(r) = -\frac{g^2}{4\pi}\,\frac{{\mathrm{e}}^{-mr}}{r}$$</p>
 

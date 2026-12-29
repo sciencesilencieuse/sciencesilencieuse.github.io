@@ -51,7 +51,7 @@ Poussez le raisonnement jusqu'à une bulle. Sa masse propre est à peu près nul
 Autre exemple&nbsp;: plongez une charge positive dans un métal. Les électrons accourent, l'entourent, et de loin sa charge paraît plus petite. Son habit la masque.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">quasiparticule</div>
+<div class="bloc-titre">Quasiparticule</div>
 
 Une particule et le nuage de perturbations qu'elle entraîne. Elle se comporte comme une particule libre, mais avec une autre masse et une autre charge&nbsp;:
 
@@ -70,7 +70,7 @@ Notre théorie est faite d'opérateurs ${\hat{a}^\dagger}\_{\boldsymbol{p}}$ qui
 <p>$${\hat{a}^\dagger}_{\boldsymbol{p}}\vert \Omega\rangle = \sqrt{Z}\,\vert \boldsymbol{p}\rangle_{\text{habillée}} + \text{éclaboussures}$$</p>
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">poids de quasiparticule</div>
+<div class="bloc-titre">Poids de quasiparticule</div>
 
 $Z$ est la probabilité d'obtenir une seule particule habillée. Sans interaction, $Z=1$. Si $Z=0$, la notion de particule n'a plus de sens.
 
@@ -79,7 +79,7 @@ $Z$ est la probabilité d'obtenir une seule particule habillée. Sans interactio
 Cela se voit sur le propagateur. Il répond à la question «&nbsp;quelle est l'amplitude pour qu'une particule créée ici soit retrouvée là-bas&nbsp;?&nbsp;». Pour cela, il faut réussir la création (amplitude $\sqrt Z$) **et** la destruction (encore $\sqrt Z$). Entre les deux, l'objet voyage avec sa vraie masse.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">propagateur habillé</div>
+<div class="bloc-titre">Propagateur habillé</div>
 
 <p>$$\tilde G(p) = \frac{{\mathrm{i}} Z}{p^2-m_P^2+{\mathrm{i}}\Gamma} + \text{éclaboussures}$$</p>
 
@@ -119,7 +119,7 @@ Allumons les interactions. Des électrons sont projetés au-dessus de la surface
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">le saut de la surface de Fermi</div>
+<div class="bloc-titre">Le saut de la surface de Fermi</div>
 
 La hauteur de la marche est exactement le poids de quasiparticule $Z$.
 
@@ -167,7 +167,7 @@ Tant qu'aucune transition n'a lieu, il y a donc une correspondance un pour un en
 Encore faut-il qu'elle vive assez longtemps. Un électron d'énergie $E$ au-dessus de la surface peut en heurter un autre. Mais les deux doivent finir dans des places **libres**, donc au-dessus de la surface. Le partenaire doit alors être pris dans une mince tranche d'épaisseur $E$ juste sous la surface&nbsp;: premier facteur $E$. Et l'énergie à se partager est elle aussi au plus $E$&nbsp;: second facteur $E$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">durée de vie près de la surface</div>
+<div class="bloc-titre">Durée de vie près de la surface</div>
 
 <p>$$\Gamma\propto E^2$$</p>
 
@@ -229,7 +229,7 @@ Alors mesurons. Faisons une expérience, à une énergie choisie une fois pour t
 Et maintenant, prédisons une **autre** expérience, à une autre énergie. Soustrayons les deux lignes&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">prédiction finie</div>
+<div class="bloc-titre">Prédiction finie</div>
 
 <p>$${\mathcal{M}} = -\lambda_P-a\lambda_P^2\left(\ln\frac s{s_0}+\ln\frac t{t_0}+\ln\frac u{u_0}\right)$$</p>
 
@@ -269,7 +269,7 @@ Il est commode d'organiser ce changement de paramètres une fois pour toutes. No
 <p>$$Z = 1+\delta Z\qquad Zm_0^2 = m_P^2+\delta m^2\qquad Z^2\lambda_0 = \lambda_P+\delta\lambda$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">lagrangien renormalisé</div>
+<div class="bloc-titre">Lagrangien renormalisé</div>
 
 <p>$$\begin{aligned}{\mathcal{L}} =\;&amp;\tfrac12(\partial\phi)^2-\tfrac12m_P^2\phi^2-\tfrac{\lambda_P}{4!}\phi^4\\&amp;+\tfrac12\delta Z(\partial\phi)^2-\tfrac12\delta m^2\phi^2-\tfrac{\delta\lambda}{4!}\phi^4\end{aligned}$$</p>
 
@@ -303,7 +303,7 @@ Chaque dérivée par rapport à $p$ ajoute une puissance de $q$ au **dénominate
 Pour un diagramme quelconque, le degré de divergence est $D=4L-2I$, avec $L$ boucles et $I$ lignes internes. Un peu de géométrie élimine tout ce qui est intérieur&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">comptage des divergences</div>
+<div class="bloc-titre">Comptage des divergences</div>
 
 Pour $\phi^4$ dans l'espace-temps à quatre dimensions, un diagramme à $B$ pattes externes a
 
@@ -355,7 +355,7 @@ Paul Dirac n'a jamais accepté la renormalisation. Négliger une quantité parce
 Il faut maintenant calculer l'habit. Une particule traverse le bain, avec tout ce qui peut lui arriver en chemin&nbsp;: une infinité de diagrammes à deux pattes. Comment s'y retrouver&nbsp;? Avec des ciseaux.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">diagramme 1PI</div>
+<div class="bloc-titre">Diagramme 1PI</div>
 
 Un diagramme est **une-particule-irréductible** (1PI) si aucun coup de ciseaux sur une seule ligne interne ne le sépare en deux.
 
@@ -385,7 +385,7 @@ La particule peut rencontrer zéro perle, ou une, ou deux... Et tout collier se 
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">propagateur complet</div>
+<div class="bloc-titre">Propagateur complet</div>
 
 <p>$$\tilde G(p) = \frac{{\mathrm{i}}}{p^2-m^2-\tilde\Sigma(p)+{\mathrm{i}}\epsilon}$$</p>
 
@@ -449,7 +449,7 @@ Deux physiciens choisissent des échelles $\mu$ et $\mu\'$, et trouvent des coup
 Pour deux échelles très voisines, c'est une équation différentielle&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équation de flot</div>
+<div class="bloc-titre">Équation de flot</div>
 
 <p>$$\mu\,\frac{{\mathrm{d}}\lambda}{{\mathrm{d}}\mu} = \beta(\lambda)\qquad\text{ici}\quad\beta(\lambda) = \frac{3\lambda^2}{16\pi^2}$$</p>
 

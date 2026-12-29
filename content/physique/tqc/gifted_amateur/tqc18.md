@@ -134,7 +134,7 @@ Reste l'échange, qui n'a aucun équivalent classique. Que veut dire son signe m
 Deux électrons de même spin ne peuvent pas se trouver au même endroit&nbsp;: leur amplitude change de signe quand on les échange, donc elle s'annule quand ils coïncident. Autour de chaque électron, les autres électrons de même spin sont donc **plus rares**. Non parce qu'ils se repoussent, mais parce que ce sont des fermions. Chaque électron se promène avec un trou autour de lui.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">trou d'échange</div>
+<div class="bloc-titre">Trou d'échange</div>
 
 Autour d'un électron, la densité des électrons de même spin est multipliée par
 
@@ -177,7 +177,7 @@ Nous pouvons deviner toute la suite.
 Il ne reste que deux nombres à calculer.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">énergie d'un métal de gelée</div>
+<div class="bloc-titre">Énergie d'un métal de gelée</div>
 
 Par électron, en rydbergs (1&nbsp;Ry = 13,6&nbsp;eV)&nbsp;:
 
@@ -274,7 +274,7 @@ D'où vient l'infini&nbsp;? De l'échange entre électrons d'impulsions **presqu
 Mais c'est absurde&nbsp;! Quand un électron passe, les autres **s'écartent**. À quelque distance, on ne voit plus sa charge, mais la sienne moins ce qui s'est écarté&nbsp;: rien. Hartree–Fock traite les autres électrons comme une foule figée. Il faut la laisser bouger.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">électrons et trous</div>
+<div class="bloc-titre">Électrons et trous</div>
 
 Bouger, dans une mer pleine, c'est prendre un électron sous la surface et le porter au-dessus. Il reste une place vide, un **trou**, qui se comporte comme une particule de charge opposée. Déranger la mer, c'est créer des **paires électron–trou**.
 
@@ -349,7 +349,7 @@ Un tel diagramme, à lui seul, est encore **plus** infini que l'huître. Mais on
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">potentiel effectif</div>
+<div class="bloc-titre">Potentiel effectif</div>
 
 <p>$$\tilde V_{\text{eff}} = \frac{\tilde V_{\boldsymbol{q}}}{\tilde\epsilon(q)}\qquad\qquad\tilde\epsilon(q) = 1-\tilde V_{\boldsymbol{q}}\,\tilde\pi(q)$$</p>
 
@@ -398,7 +398,7 @@ Là où le potentiel électrique abaisse l'énergie de $U$, la mer se remplit d'
 <p>$$\nabla^2U = q_{TF}^2\,U\qquad\qquad q_{TF}^2 = \frac{3ne^2}{2\epsilon_0E_F}$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">écran de Thomas–Fermi</div>
+<div class="bloc-titre">Écran de Thomas–Fermi</div>
 
 <p>$$V(r)\propto\frac{{\mathrm{e}}^{-q_{TF}\,r}}r$$</p>
 
@@ -425,7 +425,7 @@ Les électrons sont des ondes. Pour entourer la charge parfaitement, il faudrait
 Quand on coupe net une gamme d'ondes, il reste des rides. (Les ingénieurs du son connaissent bien cela, les amateurs de photos trop compressées aussi.)
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">oscillations de Friedel</div>
+<div class="bloc-titre">Oscillations de Friedel</div>
 
 Loin de la charge, la densité d'électrons ondule&nbsp;:
 
@@ -463,7 +463,7 @@ Déplaçons d'un coup **tous** les électrons d'une petite distance $x$. D'un c�
 C'est un ressort. La mer entière oscille.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">plasmon</div>
+<div class="bloc-titre">Plasmon</div>
 
 <p>$$\omega_p^2 = \frac{ne^2}{m\epsilon_0}\qquad\qquad\tilde\epsilon(\omega) = 1-\frac{\omega_p^2}{\omega^2}$$</p>
 

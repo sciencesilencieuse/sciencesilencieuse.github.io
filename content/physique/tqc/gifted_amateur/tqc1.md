@@ -58,7 +58,7 @@ Les fonctions d'onde de gauche sont compliquées, et chacune est différente. L'
 Pour des nombres, $u^2+v^2 = (u-{\mathrm{i}} v)(u+{\mathrm{i}} v)$. Essayons avec l'énergie, qui est une somme de deux carrés. On pose
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">opérateurs d'échelle</div>
+<div class="bloc-titre">Opérateurs d'échelle</div>
 
 <p>$$\begin{aligned}
 {\hat{a}} &amp;= \sqrt{\frac{m\omega}{2\hbar}}\left(\hat{x}+\frac{{\mathrm{i}}}{m\omega}\,\hat{p}\right)\\[1mm]
@@ -77,7 +77,7 @@ La constante devant les parenthèses rend ${\hat{a}}$ et ${\hat{a}^\dagger}$ san
 Dans l'autre ordre, le résidu change de signe. La différence entre les deux donne le commutateur.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">tout l'oscillateur en deux lignes</div>
+<div class="bloc-titre">Tout l'oscillateur en deux lignes</div>
 
 <p>$$\hat{H} = \hbar\omega\left({\hat{a}^\dagger}{\hat{a}}+\tfrac12\right)$$</p>
 
@@ -109,7 +109,7 @@ Peut-on descendre indéfiniment&nbsp;? Non. La valeur de $\hat{n}$ est toujours 
 Il faut donc que la descente s'arrête, et elle ne peut s'arrêter que si ${\hat{a}}\vert n\rangle=0$, c'est-à-dire, d'après la même formule, exactement à $n=0$. En partant de n'importe quel état et en descendant de un en un, on doit tomber pile sur zéro. **Donc $n$ est un entier.** La même formule donne aussi la longueur des vecteurs obtenus.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">l'échelle</div>
+<div class="bloc-titre">L'échelle</div>
 
 <p>$${\hat{a}}\vert n\rangle = \sqrt n\,\vert n-1\rangle$$</p>
 
@@ -166,7 +166,7 @@ Vérifions-le. La masse $j$ est tirée par ses deux voisines&nbsp;: $m\ddot x\_j
 Elle est proportionnelle à $x\_j$ lui-même. Les voisines ont disparu de l'équation&nbsp;: chaque masse se croit seule au bout d'un ressort, dont la raideur dépend de $k$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">les modes</div>
+<div class="bloc-titre">Les modes</div>
 
 Chaque onde de vecteur d'onde $k$ est un oscillateur harmonique indépendant, de pulsation
 
@@ -185,7 +185,7 @@ L'animation montre l'essentiel. Dans l'espace ordinaire, tout le monde échange 
 Et nous savons quantifier un solitaire. Chaque mode a son échelle, son ${\hat{a}^\dagger}\_k$ et son ${\hat{a}}\_k$&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">phonons</div>
+<div class="bloc-titre">Phonons</div>
 
 <p>$$\hat{H} = \sum_k\hbar\omega_k\left({\hat{a}^\dagger}_k{\hat{a}}_k+\tfrac12\right)$$</p>
 
@@ -313,7 +313,7 @@ La règle des fermions a une conséquence spectaculaire. Prenons deux fois le m�
 <p>$${\hat{c}^\dagger}_i{\hat{c}^\dagger}_i = -\,{\hat{c}^\dagger}_i{\hat{c}^\dagger}_i\quad\Longrightarrow\quad{\hat{c}^\dagger}_i{\hat{c}^\dagger}_i = 0$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">principe de Pauli</div>
+<div class="bloc-titre">Principe de Pauli</div>
 
 On ne peut pas mettre deux fermions dans le même état. La tentative ne donne pas un état difficile ou coûteux&nbsp;: elle donne zéro.
 
@@ -395,7 +395,7 @@ C'est la fonction d'onde symétrisée ou antisymétrisée des manuels. On n'a pl
 L'opérateur ${\hat{a}^\dagger}\_{\boldsymbol{p}}$ crée une particule d'impulsion parfaitement définie, donc étalée partout. Pour créer une particule **en un point**, il faut superposer toutes les ondes, réglées pour être en phase en ce point et nulle part ailleurs. C'est une transformation de Fourier.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">opérateurs de champ</div>
+<div class="bloc-titre">Opérateurs de champ</div>
 
 Dans une boîte de volume $\mathcal V$&nbsp;:
 
@@ -422,7 +422,7 @@ Les règles de commutation se transmettent&nbsp;: $\[\hat{\psi}(\boldsymbol{x}),
 Comment écrire l'énergie, l'impulsion ou n'importe quelle grandeur dans ce langage&nbsp;? En mécanique quantique ordinaire, un opérateur à une particule est un tableau d'amplitudes $\mathcal A\_{\alpha\beta} = \langle \alpha\vert \hat{\mathcal A}\vert \beta\rangle$&nbsp;: l'amplitude de passer de l'état $\beta$ à l'état $\alpha$. Or passer de $\beta$ à $\alpha$, c'est disparaître de $\beta$ et apparaître en $\alpha$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">promotion d'un opérateur à une particule</div>
+<div class="bloc-titre">Promotion d'un opérateur à une particule</div>
 
 <p>$$\hat{A} = \sum_{\alpha\beta}\mathcal A_{\alpha\beta}\;{\hat{a}^\dagger}_\alpha{\hat{a}}_\beta$$</p>
 
@@ -436,7 +436,7 @@ Comment écrire l'énergie, l'impulsion ou n'importe quelle grandeur dans ce lan
 Les nombres $\mathcal A\_{\alpha\beta}$ sont les mêmes qu'avant. Mais l'opérateur agit désormais sur un système contenant **un nombre quelconque** de particules&nbsp;: il les fait passer une par une au guichet.
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">l'énergie cinétique</div>
+<div class="bloc-titre">L'énergie cinétique</div>
 
 L'impulsion ne change pas l'état d'impulsion&nbsp;: son tableau est diagonal, et la promotion ne fait que compter.
 
@@ -447,7 +447,7 @@ L'énergie totale est l'énergie de chaque état multipliée par le nombre de se
 </div>
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">un potentiel extérieur</div>
+<div class="bloc-titre">Un potentiel extérieur</div>
 
 En position, un potentiel est diagonal lui aussi&nbsp;: $\hat{V} = \int{\mathrm{d}}^3x\\,V(\boldsymbol{x})\\,\hat{\rho}(\boldsymbol{x})$. Mais réécrit avec les impulsions, il ne l'est plus&nbsp;:
 
@@ -458,7 +458,7 @@ où $\tilde V\_{\boldsymbol{q}}$ est la composante de Fourier du potentiel. Une 
 </div>
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">trois états et un potentiel qui les mélange</div>
+<div class="bloc-titre">Trois états et un potentiel qui les mélange</div>
 
 Prenons trois états de même énergie $E\_0$, et un potentiel qui fait passer de n'importe lequel à n'importe lequel avec la même amplitude $-V/2$. Dans la base $\vert 100\rangle$, $\vert 010\rangle$, $\vert 001\rangle$&nbsp;:
 
@@ -488,7 +488,7 @@ Des électrons vivent sur les sites d'un réseau d'atomes. Un électron cloué s
 (la somme porte sur les paires de voisins). C'est encore une chaîne d'objets couplés, et le même remède s'applique&nbsp;: les ondes. Sur un réseau carré de pas $a$, une onde de vecteur $\boldsymbol{k}$ retrouve chez ses quatre voisins les phases ${\mathrm{e}}^{\pm{\mathrm{i}} k\_xa}$ et ${\mathrm{e}}^{\pm{\mathrm{i}} k\_ya}$, d'où
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">énergie d'un électron sur un réseau carré</div>
+<div class="bloc-titre">Énergie d'un électron sur un réseau carré</div>
 
 <p>$$E_{\boldsymbol{k}} = -2t\,\big(\cos k_xa+\cos k_ya\big)$$</p>
 
@@ -525,7 +525,7 @@ Cette formule se dessine.
 Réunissons les deux effets. Les électrons veulent s'étaler (énergie $t$), mais répugnent à se trouver à deux sur le même site (énergie $U$). Pauli n'autorise la cohabitation qu'à des spins opposés, $\uparrow$ et $\downarrow$&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">modèle de Hubbard</div>
+<div class="bloc-titre">Modèle de Hubbard</div>
 
 <p>$$\hat{H} = -t\sum_{\langle i,j\rangle,\sigma}\left({\hat{c}^\dagger}_{i\sigma}{\hat{c}}_{j\sigma}+{\hat{c}^\dagger}_{j\sigma}{\hat{c}}_{i\sigma}\right)+U\sum_i\hat{n}_{i\uparrow}\hat{n}_{i\downarrow}$$</p>
 

@@ -36,7 +36,7 @@ Le chemin&nbsp;:
 Une particule part de $q\_a$ à l'instant $t\_a$. Quelle est l'amplitude de la trouver en $q\_b$ à l'instant $t\_b$&nbsp;?
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">intégrale de chemin</div>
+<div class="bloc-titre">Intégrale de chemin</div>
 
 <p>$$G(b\,;a) = \int{\mathcal{D}}[q(t)]\;{\mathrm{e}}^{{\mathrm{i}} S[q]/\hbar}$$</p>
 
@@ -110,7 +110,7 @@ Branchons une source, c'est-à-dire un terme $Jx$ dans l'exposant. Cela ne fait 
 la première partie donne la même intégrale qu'avant, la seconde sort. Avec plusieurs variables, $a$ devient une matrice $A$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la seule intégrale à connaître</div>
+<div class="bloc-titre">La seule intégrale à connaître</div>
 
 <p>$$\frac{\displaystyle\int{\mathrm{d}}^nx\;{\mathrm{e}}^{-\frac12x^TAx+J^Tx}}{\displaystyle\int{\mathrm{d}}^nx\;{\mathrm{e}}^{-\frac12x^TAx}} = {\mathrm{e}}^{\frac12J^TA^{-1}J}$$</p>
 
@@ -145,7 +145,7 @@ La leçon à garder&nbsp;: les intégrales de chemin fabriquent des infinis, et 
 Pour passer aux champs, il suffit de changer ce que l'on appelle une histoire. Ce n'est plus la trajectoire d'un point, mais le film complet d'un champ, $\phi(x)$ en tout point de l'espace-temps. On additionne sur tous les films&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">intégrale de champs</div>
+<div class="bloc-titre">Intégrale de champs</div>
 
 <p>$$Z[J] = \int{\mathcal{D}}\phi\;\exp\left[{\mathrm{i}}\int{\mathrm{d}}^4x\,\big({\mathcal{L}}+J\phi\big)\right]$$</p>
 
@@ -166,7 +166,7 @@ Pour le champ libre, une intégration par parties donne une forme quadratique&nb
 Une gaussienne&nbsp;! L'inverse de $\partial^2+m^2$ est ${\mathrm{i}}\Delta$, avec $\Delta$ le propagateur de Feynman. (Pour que l'intégrale converge, il faut un minuscule amortissement, $m^2\to m^2-{\mathrm{i}}\varepsilon$&nbsp;: c'est le fameux ${\mathrm{i}}\varepsilon$, qui n'était donc pas une ruse.)
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">toute la théorie libre en une ligne</div>
+<div class="bloc-titre">Toute la théorie libre en une ligne</div>
 
 <p>$$\mathcal{Z}_0[J] = \exp\left[-\frac12\iint{\mathrm{d}}^4x\,{\mathrm{d}}^4y\;J(x)\,\Delta(x-y)\,J(y)\right]$$</p>
 
@@ -202,7 +202,7 @@ Comparons deux formules que tout devrait opposer. La mécanique quantique pèse 
 La vitesse devient $\dot q={\mathrm{i}}\\,{\mathrm{d}} q/{\mathrm{d}}\tau$, son carré change de signe, et
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">rotation de Wick</div>
+<div class="bloc-titre">Rotation de Wick</div>
 
 <p>$${\mathrm{e}}^{{\mathrm{i}} S}\;\to\;{\mathrm{e}}^{-S_E}\qquad S_E = \int{\mathrm{d}}\tau\left[\frac m2\Big(\frac{{\mathrm{d}} q}{{\mathrm{d}}\tau}\Big)^2+V(q)\right]$$</p>
 
@@ -224,7 +224,7 @@ La géométrie aussi se simplifie. L'intervalle $t^2-\boldsymbol{x}^2$ devient $
 Poussons la ressemblance jusqu'au bout. L'opérateur d'évolution est ${\mathrm{e}}^{-{\mathrm{i}}\hat{H}t}$. L'opérateur de Boltzmann est ${\mathrm{e}}^{-\beta\hat{H}}$. Le second est le premier, pour un temps imaginaire $t=-{\mathrm{i}}\beta$. Et la fonction de partition est une trace, $\sum\_\alpha\langle \alpha\vert {\mathrm{e}}^{-\beta\hat{H}}\vert \alpha\rangle$&nbsp;: il faut **revenir à l'état de départ**.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">temps imaginaire périodique</div>
+<div class="bloc-titre">Temps imaginaire périodique</div>
 
 <p>$$Z = \mathrm{Tr}\;{\mathrm{e}}^{-\beta\hat{H}} = \oint{\mathcal{D}}\phi\;{\mathrm{e}}^{-S_E},\qquad\phi(\tau+\beta) = \phi(\tau)$$</p>
 
@@ -263,7 +263,7 @@ Une fonction périodique ne contient que des harmoniques. L'énergie imaginaire 
 Les règles de Feynman restent les mêmes, avec une somme à la place de l'intégrale sur l'énergie, $\int\frac{{\mathrm{d}} p^0}{2\pi}\to\frac1\beta\sum\_n$, un propagateur $1/(\omega\_n^2+\boldsymbol{p}^2+m^2)$ et un vertex $-\lambda$. Pour les fermions, les histoires changent de signe après un tour, et les fréquences sont les multiples impairs de $\pi/\beta$.
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">la température apparaît dans une boucle</div>
+<div class="bloc-titre">La température apparaît dans une boucle</div>
 
 Les deux diagrammes à une seule interaction contiennent la même boucle&nbsp;:
 
@@ -297,7 +297,7 @@ Appuyez sur une règle tenue verticalement. Elle reste droite, puis, au-delà d'
 </div>
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">brisure spontanée de symétrie</div>
+<div class="bloc-titre">Brisure spontanée de symétrie</div>
 
 Les lois ont une symétrie que l'état fondamental n'a pas.
 
@@ -348,7 +348,7 @@ Le système choisit un point du cercle. Quelles sont ses vibrations autour de ce
 - Le long du cercle, le fond est plat. Aucune courbure&nbsp;: une particule de **masse nulle**.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">théorème de Goldstone</div>
+<div class="bloc-titre">Théorème de Goldstone</div>
 
 Chaque direction de symétrie continue brisée par le vide donne une particule sans masse.
 
@@ -401,7 +401,7 @@ avec $M=q\\,\mu/\sqrt\lambda$.
 </details>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">mécanisme de Higgs</div>
+<div class="bloc-titre">Mécanisme de Higgs</div>
 
 Quand une symétrie locale est brisée, le mode de Goldstone disparaît, et le champ de jauge devient **massif**.
 
@@ -420,7 +420,7 @@ Un mode de Goldstone ne coûte presque rien, donc la chaleur en excite beaucoup.
 En dimension 3, aucun problème. Pour $d\leq2$, l'intégrale diverge vers les petites impulsions&nbsp;: les ondes de très grande longueur suffisent à brouiller toute direction commune.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">Mermin, Wagner, Coleman, Hohenberg</div>
+<div class="bloc-titre">Théorème de Mermin, Wagner, Coleman et Hohenberg</div>
 
 À une ou deux dimensions, l'agitation thermique empêche toute brisure d'une symétrie continue.
 
@@ -437,7 +437,7 @@ Un état $\vert n\rangle$ contient exactement $n$ quanta. Il est aussi loin que 
 Il doit pouvoir perdre un quantum sans que cela se remarque. Demandons donc un état que l'annihilation laisse inchangé.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">état cohérent</div>
+<div class="bloc-titre">État cohérent</div>
 
 <p>$${\hat{a}}\,\vert \alpha\rangle = \alpha\,\vert \alpha\rangle,\qquad\alpha\in\mathbb{C}$$</p>
 
@@ -489,7 +489,7 @@ Seule la composante de la force à la fréquence propre compte&nbsp;: c'est la r
 L'intégrale de chemin additionne des champs ordinaires, des nombres. Mais pour les fermions, échanger deux particules change le signe. Aucun nombre ordinaire ne vérifie $\eta\zeta=-\zeta\eta$. Tant pis&nbsp;: inventons-en.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">nombres de Grassmann</div>
+<div class="bloc-titre">Nombres de Grassmann</div>
 
 <p>$$\eta\,\zeta = -\zeta\,\eta\qquad\Longrightarrow\qquad\eta^2 = 0$$</p>
 
@@ -508,7 +508,7 @@ Que veut dire «&nbsp;intégrer&nbsp;» sur un tel nombre&nbsp;? Il n'y a pas de
 Or $f(\eta+\zeta)=f(\eta)+b\\,\zeta$. L'intégrale d'une constante doit donc être nulle, et tout est fixé&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">intégrale de Berezin</div>
+<div class="bloc-titre">Intégrale de Berezin</div>
 
 <p>$$\int{\mathrm{d}}\eta\;1 = 0\qquad\int{\mathrm{d}}\eta\;\eta = 1$$</p>
 
@@ -525,7 +525,7 @@ Faisons notre gaussienne. L'exponentielle s'arrête au premier terme&nbsp;:
 Une gaussienne ordinaire, à deux variables, donnerait quelque chose en $1/a$. Avec $N$ variables&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">gaussiennes</div>
+<div class="bloc-titre">Gaussiennes</div>
 
 <p>$$\text{bosons}:\;\frac{1}{\det A}\qquad\text{fermions}:\;\det A$$</p>
 

@@ -40,7 +40,7 @@ Dès qu'il y a de la matière, l'égalité est rompue. Il y a des charges, d'où
 Imaginons donc un pôle isolé, au repos. Son champ part dans toutes les directions et s'étale sur des sphères de plus en plus grandes&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">pôle magnétique</div>
+<div class="bloc-titre">Pôle magnétique</div>
 
 <p>$$B(r) = \frac{g}{4\pi r^2}$$</p>
 
@@ -78,7 +78,7 @@ Le moment cinétique se conserve. Si la particule en a gagné, quelqu'un en a pe
 Une charge et un pôle posés côte à côte, sans bouger, ont un champ $\boldsymbol{E}$ et un champ $\boldsymbol{B}$ qui se croisent. Et des champs croisés transportent de l'impulsion&nbsp;: c'est ainsi que la lumière pousse. Ici, cette impulsion tourne en rond autour de la ligne qui joint les deux objets. Tout est immobile, et pourtant il y a là une toupie.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la toupie immobile</div>
+<div class="bloc-titre">La toupie immobile</div>
 
 Une charge $q$ et un pôle $g$ au repos ont ensemble un moment cinétique
 
@@ -108,7 +108,7 @@ En 1896, à Christiania, Kristian Birkeland approche un fort aimant d'un tube o�
 Nous avons un moment cinétique. Or la mécanique quantique ne permet pas n'importe quel moment cinétique. À la [partie&nbsp;14](../tqc13/), nous avons vu pourquoi&nbsp;: un objet que l'on fait tourner doit revenir à lui-même au bout d'un tour, ou de deux. Un moment cinétique est toujours un multiple entier de $\hbar/2$. Donc $qg/4\pi=n\hbar/2$&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">condition de Dirac</div>
+<div class="bloc-titre">Condition de Dirac</div>
 
 <p>$$q\,g = n\,h\qquad n=0,\,\pm1,\,\pm2,\dots$$</p>
 
@@ -213,7 +213,7 @@ Pourquoi&nbsp;? Une flèche que l'on promène sur une sphère sans la faire tour
 Le messager qui n'a pas de masse, le photon de cette théorie, est la rotation autour de la flèche. Son flux compte donc l'angle solide que les flèches balaient. Sur tout l'horizon, elles couvrent la sphère entière, une fois&nbsp;: $4\pi$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">le pôle de 't Hooft et Poliakov</div>
+<div class="bloc-titre">Le pôle de 't Hooft et Poliakov</div>
 
 Dans une théorie où le vide est une sphère, et où les messagers lourds ont la charge $e$, le hérisson est un pôle de charge
 

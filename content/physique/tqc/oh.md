@@ -7,11 +7,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
-.bloc-sans-genre > .bloc-titre::before, .bloc-sans-genre > .bloc-titre::after, .bloc-preuve > .bloc-titre::after, .bloc-ex > .bloc-titre::after { content: ""; }
 mjx-container[display="true"]
 {
     max-width: 100%;
@@ -48,7 +43,7 @@ table
 ## Point de départ
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">variables réduites</div>
+<div class="bloc-titre">Variables réduites</div>
 
 On pose, pour travailler avec des grandeurs sans dimension&nbsp;:
 
@@ -63,14 +58,14 @@ On pose, pour travailler avec des grandeurs sans dimension&nbsp;:
 Dans ces variables, le hamiltonien s'écrit&nbsp;:
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">hamiltonien</div>
+<div class="bloc-titre">Hamiltonien</div>
 <p>$$\hat H = \frac{\hbar\omega}{2}\left(\hat X^2+\hat P^2\right)$$</p>
 </div>
 
 Les opérateurs d'échelle sont&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">opérateurs d'échelle</div>
+<div class="bloc-titre">Opérateurs d'échelle</div>
 <p>$$\hat a = \frac{\hat X+\mathrm{i}\hat P}{\sqrt 2}$$</p>
 
 <p>$$\hat a^\dagger = \frac{\hat X-\mathrm{i}\hat P}{\sqrt 2}$$</p>
@@ -82,7 +77,7 @@ Les opérateurs d'échelle sont&nbsp;:
 Action sur le hamiltonien&nbsp;:
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">opérateur nombre</div>
+<div class="bloc-titre">Opérateur nombre</div>
 En posant $\hat N = \hat a^\dagger \hat a$&nbsp;:
 
 <p>$$\hat H = \hbar\omega\left(\hat N+\frac12\right)$$</p>
@@ -106,7 +101,7 @@ Pour s'y repérer dans le va-et-vient entre classique et quantique, les **opéra
 Les équations de Hamilton $\\dot x = p/m$ et $\\dot p = -m\\omega^2 x$, traduites dans les variables réduites classiques, donnent&nbsp;:
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">équations du mouvement</div>
+<div class="bloc-titre">Équations du mouvement</div>
 
 <p>$$\begin{cases}
 \dot X = \omega P\\
@@ -147,7 +142,7 @@ soit, dans la base $(X,P)$&nbsp;:
 La condition de découplage $\\dot f = \\lambda f$ s'écrit alors $\\mathcal D f = \\lambda f$.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">découplage</div>
+<div class="bloc-titre">Découplage</div>
 
 Une combinaison découplée est un **vecteur propre** de $\\mathcal D$, et $\\lambda$ est sa valeur propre. Découpler un système différentiel linéaire et diagonaliser sa matrice sont la même opération&nbsp;: les termes hors diagonale sont exactement ceux qui font intervenir une coordonnée dans l'équation d'une autre.
 
@@ -167,7 +162,7 @@ d'où $\\lambda^2 = -\\omega^2$, soit $\\lambda = \\mp\\,\\mathrm{i}\\omega$. Po
 
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">modes propres de la rotation</div>
+<div class="bloc-titre">Modes propres de la rotation</div>
 
 Les seules fonctions linéaires dont l'évolution est une multiplication par un nombre sont, à un facteur près, $X+\\mathrm{i}P$ et $X-\\mathrm{i}P$&nbsp;:
 
@@ -199,7 +194,7 @@ Si $\\lambda$ est **quelconque**, les deux effets se composent en une spirale.
 Le découplage ne suffit donc pas à produire une rotation. Ici, c'est l'énergie qui l'impose&nbsp;:
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">conservation de l'énergie</div>
+<div class="bloc-titre">Conservation de l'énergie</div>
 
 Le long du mouvement,
 
@@ -235,7 +230,7 @@ Visuellement&nbsp;: $\\mathrm{Re}\\left(X-\\mathrm{i}P\\right) = X$, donc la val
 ## Le poids, et pourquoi il est entier
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">poids</div>
+<div class="bloc-titre">Poids</div>
 
 Une fonction $f$ non nulle sur le plan de phase a le **poids** $k$ si, le long du mouvement classique,
 
@@ -250,7 +245,7 @@ Les modes propres de la rotation donnent immédiatement&nbsp;:
 <p>$$\begin{gathered} k\left(X-\mathrm{i}P\right) = +1 \\ k\left(X+\mathrm{i}P\right) = -1 \\ k(1) = 0 \end{gathered}$$</p>
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">additivité des poids</div>
+<div class="bloc-titre">Additivité des poids</div>
 
 Si $f$ a le poids $k_1$ et $g$ le poids $k_2$, alors $fg$ a le poids $k_1+k_2$.
 
@@ -267,7 +262,7 @@ $(fg)(t) = \\mathrm{e}^{\\mathrm{i}k_1\\omega t}f(0)\\cdot\\mathrm{e}^{\\mathrm{
 En particulier $\\left(X-\\mathrm{i}P\\right)^n$ a le poids $n$&nbsp;: chaque facteur ajoute un tour.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">quantification du poids</div>
+<div class="bloc-titre">Quantification du poids</div>
 
 Toute fonction de poids $k$ bien définie sur le plan de phase vérifie $k \\in \\mathbb Z$.
 
@@ -301,7 +296,7 @@ Le verbe «&nbsp;quantifier&nbsp;» a deux sens&nbsp;: passer du classique au qu
 Il reste à transporter le poids côté quantique. Les opérateurs que nous manipulerons sont les quantifications de polynômes en $X$ et $P$, c'est-à-dire en $X+\\mathrm{i}P$ et $X-\\mathrm{i}P$&nbsp;: chaque monôme $(X-\\mathrm{i}P)^j\\,(X+\\mathrm{i}P)^l$ a le poids entier $j-l$.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">traduction quantique du poids</div>
+<div class="bloc-titre">Traduction quantique du poids</div>
 
 Un opérateur $\\hat O$ vérifie $\\hat O(t) = \\mathrm{e}^{\\mathrm{i}k\\omega t}\\hat O$ en représentation de Heisenberg si et seulement si
 
@@ -334,7 +329,7 @@ Enfin $\\frac12$ commute avec tout, donc $\\left[\\hat H,\\hat O\\right] = \\hba
 Pour $\\hat O = \\hat a^\\dagger$ on retrouve $[\\hat N,\\hat a^\\dagger] = +\\hat a^\\dagger$, donc $k=+1$&nbsp;; pour $\\hat O = \\hat a$, $k=-1$. **Les commutateurs de départ ne sont rien d'autre que l'énoncé des poids.**
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">règle de sélection</div>
+<div class="bloc-titre">Règle de sélection</div>
 
 Si $\\hat N|\\nu\\rangle = \\nu|\\nu\\rangle$ et si $\\hat O$ a le poids $k$, alors $\\hat O|\\nu\\rangle$ est nul ou vecteur propre de $\\hat N$ pour la valeur propre $\\nu+k$.
 
@@ -353,7 +348,7 @@ $\\hat N\\hat O = \\hat O\\hat N + [\\hat N,\\hat O] = \\hat O\\hat N + k\\hat O
 Les poids étant entiers, les valeurs propres de $\\hat N$ ne peuvent se relier que par des sauts entiers. Reste à savoir lesquelles sont atteintes.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">spectre de $\hat N$</div>
+<div class="bloc-titre">Spectre de $\hat N$</div>
 
 Le spectre de $\\hat N$ est $\\mathbb N$&nbsp;: les valeurs propres de $\\hat N$ sont exactement les entiers naturels.
 
@@ -385,7 +380,7 @@ En descendant $\\nu$ fois on obtient un vecteur propre pour la valeur $0$, et la
 Avec $\\hat H = \\hbar\\omega\\left(\\hat N+\\frac12\\right)$&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">niveaux d'énergie</div>
+<div class="bloc-titre">Niveaux d'énergie</div>
 
 <p>$$E_n = \hbar\omega\left(n+\frac12\right), \qquad n\in\mathbb N$$</p>
 
@@ -407,7 +402,7 @@ Le plan de phase, lui, tourne à $\\omega$ pour tous les états sans exception.
 
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">horloge interne</div>
+<div class="bloc-titre">Horloge interne</div>
 
 Pendant que le plan de phase fait un tour, la phase de $|n\\rangle$ en fait $n+\\frac12$. $\\hat a^\\dagger$ n'accélère pas le plan&nbsp;: il ajoute **un tour d'horloge par tour de plan**.
 
@@ -428,7 +423,7 @@ Un point du plan de phase est un couple de réels, donc un nombre complexe. Sa c
 <p>$$\alpha = \frac{X+\mathrm{i}P}{\sqrt2}, \qquad \bar\alpha = \frac{X-\mathrm{i}P}{\sqrt2}$$</p>
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">coordonnée complexe</div>
+<div class="bloc-titre">Coordonnée complexe</div>
 
 $\\hat a$ est la quantification de la **coordonnée complexe du plan de phase**, et $\\hat a^\\dagger$ celle de sa conjuguée.
 
@@ -443,7 +438,7 @@ Notons $z$ la coordonnée de poids $+1$, c'est-à-dire $z = \\bar\\alpha \\propt
 Ce n'est qu'un changement de nom, sans aucune hypothèse. Voyons ce que deviennent les opérateurs.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">représentation de Bargmann</div>
+<div class="bloc-titre">Représentation de Bargmann</div>
 
 <p>$$\begin{gathered} \hat a^\dagger = \times\,z \qquad \hat a = \frac{\partial}{\partial z} \\ \hat N = z\,\frac{\partial}{\partial z} \end{gathered}$$</p>
 
@@ -481,7 +476,7 @@ $\\hat N = z\\partial_z$ est l'opérateur d'Euler&nbsp;: il rend le degré. Degr
 Les fonctions ainsi obtenues ne comportent que des puissances positives ou nulles de $z$. Ce n'est pas une restriction arbitraire&nbsp;: un terme en $z^{-1}$ exploserait à l'origine, qui est un point parfaitement ordinaire du plan de phase.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">plancher</div>
+<div class="bloc-titre">Plancher</div>
 
 L'enroulement d'un état est son degré, donc positif ou nul&nbsp;: **aucun état ne peut avoir un poids négatif.**
 
@@ -505,7 +500,7 @@ Corollaire&nbsp;: $\\hat a$ et $\\hat a^\\dagger$ ne peuvent pas être unitaires
 Comparons enfin le niveau $n$ à l'orbite classique de même énergie.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">action d'une période</div>
+<div class="bloc-titre">Action d'une période</div>
 
 Pour l'oscillateur harmonique, $\\displaystyle\\oint p\\,\\mathrm{d}x = E\\,T$.
 
@@ -540,7 +535,7 @@ C'est la même intégrale. Le trajet spatial aller-retour entre les points de re
 soit le rapport de la vitesse de l'horloge interne à celle du plan.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">trois décomptes</div>
+<div class="bloc-titre">Trois décomptes</div>
 
 Les trois décomptes coïncident et valent $\\dfrac{E_n}{\\hbar\\omega} = n+\\dfrac12$. Chaque niveau ajoute une cellule d'aire $h$ à l'orbite, une longueur d'onde de de Broglie au trajet spatial, et un tour d'horloge par tour de plan&nbsp;: trois énoncés d'un seul fait.
 

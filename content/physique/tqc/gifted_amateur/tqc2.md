@@ -41,7 +41,7 @@ Appelons $p = \partial L/\partial\dot q$ l'**impulsion conjuguée**. L'équation
 <p>$$\frac{{\mathrm{d}}}{{\mathrm{d}} t}\big(p\,\dot q-L\big) = 0$$</p>
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">hamiltonien</div>
+<div class="bloc-titre">Hamiltonien</div>
 
 <p>$$H = p\,\dot q-L$$</p>
 
@@ -68,7 +68,7 @@ L'aire de gauche se remplit elle aussi, par bandes horizontales de longueur $v$ 
 $L$ se nourrit de positions et de vitesses, $H$ de positions et d'impulsions. Modifions un peu $q$ et $p$. La vitesse change aussi, mais sa variation $\delta\dot q$ se compense entre $p\\,\dot q$ et $L$, et il reste $\delta H = \dot q\\,\delta p-\dot p\\,\delta q$. Les facteurs de $\delta p$ et de $\delta q$ sont les dérivées partielles de $H$&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équations de Hamilton</div>
+<div class="bloc-titre">Équations de Hamilton</div>
 
 <p>$$\dot q = \frac{\partial H}{\partial p},\qquad\dot p = -\frac{\partial H}{\partial q}$$</p>
 
@@ -113,7 +113,7 @@ La page [Bypass vers Hamilton](/physique/meca/hamilton/) développe cette géom�
 C'est la même phrase, dans une autre langue.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">le pont vers le quantique</div>
+<div class="bloc-titre">Le pont vers le quantique</div>
 
 Pour quantifier une théorie classique, on remplace ses crochets de Poisson par des commutateurs&nbsp;:
 
@@ -137,7 +137,7 @@ Quelle est l'action d'une particule libre, si l'on prend la relativité au séri
 Reste à trouver le coefficient. Une montre en mouvement retarde&nbsp;: ${\mathrm{d}}\tau = \sqrt{1-v^2/c^2}\\;{\mathrm{d}} t\approx\left(1-\frac{v^2}{2c^2}\right){\mathrm{d}} t$. Pour retrouver l'énergie cinétique $\frac12mv^2$ aux petites vitesses, il faut multiplier par $-mc^2$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">action d'une particule libre</div>
+<div class="bloc-titre">Action d'une particule libre</div>
 
 <p>$$S = -mc^2\int{\mathrm{d}}\tau$$</p>
 
@@ -225,7 +225,7 @@ Prenons les deux chemins les plus simples, autour d'un tout petit rectangle dont
 Le chemin bleu moins le chemin rose, c'est un tour complet de la boucle. Les côtés opposés y sont parcourus en sens contraires, et leurs contributions se compensent presque. Les côtés verticaux laissent $+\partial\_\mu A\_\nu$, les côtés horizontaux laissent $-\partial\_\nu A\_\mu$, le tout multiplié par l'aire ${\mathrm{d}} x^\mu\\,{\mathrm{d}} x^\nu$ du rectangle. Voilà d'où vient la combinaison antisymétrique que l'on trouve dans tous les livres&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">tenseur électromagnétique</div>
+<div class="bloc-titre">Tenseur électromagnétique</div>
 
 <p>$$F_{\mu\nu} = \partial_\mu A_\nu-\partial_\nu A_\mu$$</p>
 
@@ -289,7 +289,7 @@ Le plus simple des champs est déjà connu&nbsp;: c'est la chaîne de masses et 
 Le lagrangien est une somme sur l'espace d'une densité ${\mathcal{L}}$, et l'action $S = \int{\mathrm{d}}^4x\\,{\mathcal{L}}$ traite enfin le temps et l'espace de la même manière. Tout ce que nous avons fait pour une particule se transpose, en chaque point.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">moment conjugué et densité hamiltonienne</div>
+<div class="bloc-titre">Moment conjugué et densité hamiltonienne</div>
 
 <p>$$\pi(x) = \frac{\partial{\mathcal{L}}}{\partial\dot\phi}$$</p>
 
@@ -298,7 +298,7 @@ Le lagrangien est une somme sur l'espace d'une densité ${\mathcal{L}}$, et l'ac
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équations du champ</div>
+<div class="bloc-titre">Équations du champ</div>
 
 <p>$$\partial_\mu\left(\frac{\partial{\mathcal{L}}}{\partial(\partial_\mu\phi)}\right) = \frac{\partial{\mathcal{L}}}{\partial\phi}$$</p>
 
@@ -376,7 +376,7 @@ Pour l'autre, prenons le rotationnel de $\boldsymbol{E}=-\boldsymbol{\nabla} V-\
 </details>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équations de Maxwell</div>
+<div class="bloc-titre">Équations de Maxwell</div>
 
 Deux viennent de l'action&nbsp;:
 
@@ -405,7 +405,7 @@ et la relation $E=\boldsymbol{p}^2/2m$ devient l'équation de Schrödinger. Appl
 Que faire de la racine carrée d'une dérivée&nbsp;? On peut essayer de l'extraire pour de bon&nbsp;; Dirac y parviendra, et ce sera la [partie&nbsp;14](../tqc13/). Pour l'instant, esquivons, en partant du carré, $E^2=\boldsymbol{p}^2+m^2$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équation de Klein-Gordon</div>
+<div class="bloc-titre">Équation de Klein-Gordon</div>
 
 <p>$$\left(\partial_t^2-\boldsymbol{\nabla}^2+m^2\right)\phi = 0$$</p>
 
@@ -491,7 +491,7 @@ La comptabilité confirme cette lecture. Recevoir une particule d'énergie $-E$ 
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">lecture d'une solution</div>
+<div class="bloc-titre">Lecture d'une solution</div>
 
 Dans une solution de l'équation de Klein-Gordon, pour une énergie $E\gt 0$&nbsp;:
 

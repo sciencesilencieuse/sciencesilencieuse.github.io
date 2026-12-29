@@ -6,10 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
 .tableau-large
 {
     overflow-x: auto;

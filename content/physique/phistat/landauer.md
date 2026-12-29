@@ -6,11 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
-.bloc-sans-genre > .bloc-titre::before, .bloc-sans-genre > .bloc-titre::after { content: ""; }
 .tableau-large
 {
     overflow-x: auto;
@@ -98,7 +93,7 @@ mjx-container[display="true"]
 
 Peut-on tirer du travail d'un système simplement parce qu'on **sait** dans quel état il se trouve&nbsp;? Et, à l'inverse, que coûte le fait d'**oublier**&nbsp;? Ces deux questions ont la même réponse, étonnamment simple&nbsp;:
 
-<div class="bloc bloc-prop bloc-sans-genre">
+<div class="bloc bloc-prop">
 <div class="bloc-titre">Un bit, en énergie</div>
 
 
@@ -129,7 +124,7 @@ Les physiciens préfèrent le logarithme népérien&nbsp;: $H=-\sum p\ln p$, et 
 
 Quatre-vingts ans plus tôt, en 1865, Rudolf Clausius avait introduit une tout autre entropie. Le point de départ est une observation banale&nbsp;: une tasse de thé chaud refroidit dans la pièce, jamais l'inverse. Les phénomènes spontanés ont un sens. Clausius le traduit par une grandeur $S$, l'**entropie thermodynamique**, qui varie de $\frac{Q}{T}$ lorsqu'un corps reçoit réversiblement la chaleur $Q$ à la température $T$, et qui, contrairement à l'énergie, n'est pas conservée&nbsp;:
 
-<div class="bloc bloc-theo bloc-sans-genre">
+<div class="bloc bloc-theo">
 <div class="bloc-titre">Second principe</div>
 
 L'entropie d'un système isolé ne peut pas diminuer. Elle ne peut diminuer quelque part que si elle augmente au moins autant ailleurs.
@@ -210,7 +205,7 @@ La molécule ne perd pas d'énergie (sa température reste $T$)&nbsp;: ce travai
 
 Le « 2 » du logarithme est celui des deux compartiments, c'est-à-dire celui du bit. Voilà, historiquement, le premier lien quantitatif entre information et énergie&nbsp;:
 
-<div class="bloc bloc-prop bloc-sans-genre">
+<div class="bloc bloc-prop">
 <div class="bloc-titre">Ce que vaut un bit</div>
 
 
@@ -269,7 +264,7 @@ Or la mécanique, classique comme quantique, est réversible au niveau microscop
 
 <div class="schema"><div class="sch-wrap"><div class="sch-card" style="--w:262px"><p class="sch-h"><b>Avant&nbsp;: bit inconnu</b></p><div class="sch-fig" style="--w:262px"><svg viewBox="14 34 262 210" role="img" aria-label="Avant : bit inconnu"><defs><marker id="phaf0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#334155"/></marker></defs><line x1="50" y1="210" x2="265" y2="210" stroke="#94a3b8" stroke-width="1.2"/><line x1="50" y1="210" x2="50" y2="40" stroke="#94a3b8" stroke-width="1.2"/><rect x="65" y="130" width="80" height="70" fill="#004D80" fill-opacity="0.55"/><rect x="160" y="130" width="80" height="70" fill="#970E53" fill-opacity="0.55"/></svg><span class="sch-l" style="left:53.82%;top:92.20%;color:#64748b">état du bit</span><span class="sch-l" style="left:9.16%;top:41.25%;color:#64748b;transform:translate(-50%,-50%) rotate(-90deg)">états de l'environnement</span><span class="sch-l" style="left:34.73%;top:61.43%;color:#fff;font-size:1.35em">0</span><span class="sch-l" style="left:70.99%;top:61.43%;color:#fff;font-size:1.35em">1</span></div></div><div class="sch-card" style="--w:262px"><p class="sch-h"><b>Après&nbsp;: bit effacé</b></p><div class="sch-fig" style="--w:262px"><svg viewBox="324 34 262 210" role="img" aria-label="Après : bit effacé"><defs><marker id="phaf1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#334155"/></marker></defs><line x1="360" y1="210" x2="575" y2="210" stroke="#94a3b8" stroke-width="1.2"/><line x1="360" y1="210" x2="360" y2="40" stroke="#94a3b8" stroke-width="1.2"/><rect x="375" y="60" width="80" height="70" fill="#970E53" fill-opacity="0.55"/><rect x="375" y="130" width="80" height="70" fill="#004D80" fill-opacity="0.55"/><rect x="470" y="130" width="80" height="70" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/></svg><span class="sch-l" style="left:53.82%;top:92.20%;color:#64748b">état du bit</span><span class="sch-l" style="left:9.16%;top:41.25%;color:#64748b;transform:translate(-50%,-50%) rotate(-90deg)">états de l'environnement</span><span class="sch-l" style="left:34.73%;top:47.14%;color:#fff;font-size:1.35em">0</span><span class="sch-l" style="left:70.99%;top:62.68%;color:#64748b">vide</span></div></div></div><p class="schema-cap">L'effacement vu dans l'espace des états. Les régions colorées représentent l'ensemble des états possibles du bit et de son environnement. Leur surface totale est conservée par les lois de la mécanique (théorème de Liouville). Si le bit n'occupe plus qu'un état au lieu de deux, l'environnement doit en occuper deux fois plus&nbsp;: son entropie augmente de $k_B\ln 2$.</p></div>
 
-<div class="bloc bloc-theo bloc-sans-genre">
+<div class="bloc bloc-theo">
 <div class="bloc-titre">Principe de Landauer</div>
 
 L'effacement d'un bit d'information dans un environnement à la température $T$ s'accompagne d'un dégagement de chaleur d'au moins $k\_B T\ln 2$.
@@ -393,7 +388,7 @@ Ajoutées à l'expérience de Lyon, ces réalisations donnent à la physique de 
 
 Ces expériences ont accompagné un renouveau théorique. En 2008, Sagawa et Ueda intègrent l'information au second principe lui-même. Pour un système à la température $T$ sur lequel on effectue des mesures, le travail maximal extractible devient
 
-<div class="bloc bloc-theo bloc-sans-genre">
+<div class="bloc bloc-theo">
 <div class="bloc-titre">Second principe avec mesure et rétroaction (Sagawa et Ueda)</div>
 
 
@@ -479,7 +474,7 @@ $$T\_H=\frac{\hbar c^3}{8\pi G M k\_B},$$
 
 ce qui fixe le coefficient de proportionnalité de Bekenstein&nbsp;:
 
-<div class="bloc bloc-theo bloc-sans-genre">
+<div class="bloc bloc-theo">
 <div class="bloc-titre">Entropie d'un trou noir (Bekenstein et Hawking)</div>
 
 

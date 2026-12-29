@@ -39,7 +39,7 @@ Prenons un système à la température $T$. Il peut se trouver dans différents 
 Un état d'énergie élevée est rare, et l'est d'autant plus qu'il fait froid. Le nombre $Z$ est là pour que la somme des probabilités soit égale à 1&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">fonction de partition</div>
+<div class="bloc-titre">Fonction de partition</div>
 
 <p>$$Z = \sum_\alpha{\mathrm{e}}^{-\beta E_\alpha} = \mathrm{Tr}\;{\mathrm{e}}^{-\beta\hat{H}}$$</p>
 
@@ -63,7 +63,7 @@ Quelle est la valeur moyenne du spin numéro 7&nbsp;? Voici comment la demander 
 Dérivons par rapport à $J\_7$&nbsp;: l'exponentielle laisse tomber un $\hat{\phi}\_7$. Éteignons ensuite toutes les sources, et divisons par $Z$&nbsp;: c'est exactement la moyenne cherchée.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">brancher, dériver, débrancher</div>
+<div class="bloc-titre">Brancher, dériver, débrancher</div>
 
 <p>$$\langle\hat{\phi}_i\rangle = \frac{1}{Z}\left.\frac{\partial Z}{\partial J_i}\right|_{J=0}\qquad\langle\hat{\phi}_i\hat{\phi}_j\rangle = \frac{1}{Z}\left.\frac{\partial^2Z}{\partial J_i\,\partial J_j}\right|_{J=0}$$</p>
 
@@ -80,7 +80,7 @@ La quantité $\langle\hat{\phi}\_i\hat{\phi}\_j\rangle$ répond à la question&n
 Si l'aimant est ordonné, tous les spins sont plutôt vers le haut, et $\langle\hat{\phi}\_i\hat{\phi}\_j\rangle$ est grand sans qu'aucun ne «&nbsp;parle&nbsp;» à l'autre. Pour ne garder que l'information utile, on soustrait cette banalité.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">corrélation connexe</div>
+<div class="bloc-titre">Corrélation connexe</div>
 
 <p>$$G^c_{ij} = \langle\hat{\phi}_i\hat{\phi}_j\rangle-\langle\hat{\phi}_i\rangle\langle\hat{\phi}_j\rangle = \left.\frac{\partial^2\ln Z}{\partial J_i\,\partial J_j}\right|_{J=0}$$</p>
 
@@ -115,7 +115,7 @@ Ce modèle fut le sujet de thèse d'Ernst Ising, à Hambourg, en 1924. Il démon
 Et si l'on pousse à un instant donné&nbsp;? Prenons un oscillateur, poussé par une force $f(t)$&nbsp;: $\hat{H}\'=-f(t)\\,\hat{x}$. Au premier ordre de la série de Dyson, l'état a reçu un $+{\mathrm{i}}\int f\\,\hat{x}\\,{\mathrm{d}} t\'$. Calculons la moyenne de $\hat{x}(t)$&nbsp;: le terme $\hat{x}(t)\hat{x}(t\')$ vient du ket, le terme $-\hat{x}(t\')\hat{x}(t)$ vient du bra.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">formule de Kubo</div>
+<div class="bloc-titre">Formule de Kubo</div>
 
 <p>$$\delta\langle\hat{x}(t)\rangle = \int\chi(t-t')\,f(t')\,{\mathrm{d}} t'$$</p>
 
@@ -126,7 +126,7 @@ Et si l'on pousse à un instant donné&nbsp;? Prenons un oscillateur, poussé pa
 La réponse est un **commutateur**, et seulement vers le futur. C'est exactement ce que nous disait la [partie&nbsp;6](../tqc6/)&nbsp;: deux grandeurs qui commutent ne s'influencent pas.
 
 <div class="bloc bloc-ex">
-<div class="bloc-titre">l'oscillateur se moque de la température</div>
+<div class="bloc-titre">L'oscillateur se moque de la température</div>
 
 Avec $\hat{x}(t)\propto{\hat{a}}\\,{\mathrm{e}}^{-{\mathrm{i}}\omega t}+{\hat{a}^\dagger}{\mathrm{e}}^{{\mathrm{i}}\omega t}$, on trouve
 
@@ -184,7 +184,7 @@ Ajoutons une source au lagrangien&nbsp;:
 Le mot «&nbsp;source&nbsp;» est à prendre au sens propre. $\hat{\phi}$ crée des particules, donc $J$ en fabrique là où on l'allume. On part du vide, on agite $J$, et l'on demande l'amplitude pour qu'à la fin il ne reste **rien**.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">fonctionnelle génératrice</div>
+<div class="bloc-titre">Fonctionnelle génératrice</div>
 
 <p>$$Z[J] = \text{amplitude de rester dans le vide malgré }J$$</p>
 
@@ -205,7 +205,7 @@ Il faut dériver par rapport à une fonction. La **dérivée fonctionnelle** dem
 Chaque dérivée fait tomber un ${\mathrm{i}}\hat{\phi}$ de l'exponentielle. D'où&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">fonctions de Green</div>
+<div class="bloc-titre">Fonctions de Green</div>
 
 <p>$$\begin{aligned}
 G^{(n)}(x_1,\dots,x_n) &amp;= \langle \Omega\vert  T\,\hat{\phi}(x_1)\cdots\hat{\phi}(x_n)\vert \Omega\rangle\\
@@ -255,7 +255,7 @@ Soit $V$ la valeur d'un diagramme du vide. Des morceaux séparés s'ignorent, do
 Une exponentielle, sans que personne ne l'ait demandée&nbsp;! La même au numérateur et au dénominateur&nbsp;: elle se simplifie **exactement**.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">amas liés</div>
+<div class="bloc-titre">Amas liés</div>
 
 <p>$$\sum\text{tous les diagrammes} = \exp\Big(\sum\text{connexes}\Big)$$</p>
 
@@ -296,7 +296,7 @@ L'intégrale est celle de la [partie&nbsp;6](../tqc6/).
 </details>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">l'énergie du vide entre deux clous</div>
+<div class="bloc-titre">L'énergie du vide entre deux clous</div>
 
 <p>$$E = -\frac{g^2}{4\pi}\,\frac{{\mathrm{e}}^{-mr}}{r}$$</p>
 

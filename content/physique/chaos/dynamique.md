@@ -6,10 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
 mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 @media (max-width: 480px)
 {
@@ -103,7 +99,7 @@ La figure suivante réunit ces critères dans le plan $(\tau, \Delta)$&nbsp;: d�
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">Hartman-Grobman</div>
+<div class="bloc-titre">Théorème de Hartman-Grobman</div>
 
 Si aucune valeur propre de $A = \mathrm{D}F(X^\*)$ n'a une partie réelle nulle (l'équilibre est dit **hyperbolique**), le portrait de phase de $\dot X = F(X)$ au voisinage de $X^\*$ se déduit de celui du linéarisé $\dot\xi = A\xi$ par un homéomorphisme (une déformation continue et réversible) qui envoie trajectoires sur trajectoires.
 

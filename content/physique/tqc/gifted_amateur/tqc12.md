@@ -45,7 +45,7 @@ Un aimant est une foule de petites flèches (les spins des électrons) qui aimen
 Ce dernier point se voit à l'œil nu dans la bouteille de gaz carbonique. Tout près du point critique, le fluide transparent devient soudain laiteux. Des gouttelettes de toutes tailles se forment et se défont, et celles qui ont la taille d'une longueur d'onde diffusent la lumière. On appelle cela l'**opalescence critique**.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">longueur de corrélation</div>
+<div class="bloc-titre">Longueur de corrélation</div>
 
 $\xi$ est la distance jusqu'à laquelle les flèches se tiennent au courant les unes des autres. Au point critique, $\xi\to\infty$.
 
@@ -97,7 +97,7 @@ et $\xi(1)$ est un simple nombre. **On vient de démontrer la loi de puissance**
 Le même tour, appliqué à l'énergie, donne tous les autres.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">les relations de Widom</div>
+<div class="bloc-titre">Les relations de Widom</div>
 
 <p>$$\begin{aligned}\nu&amp;=\frac1{y_t} &amp; \alpha&amp;=2-\frac d{y_t} &amp; \beta&amp;=\frac{d-y_h}{y_t}\\\gamma&amp;=\frac{2y_h-d}{y_t} &amp; \delta&amp;=\frac{y_h}{d-y_h} &amp; \eta&amp;=d+2-2y_h\end{aligned}$$</p>
 
@@ -145,7 +145,7 @@ Prenons trois flèches de suite, et sommons sur celle du milieu&nbsp;:
 (Les termes contenant un seul $s$ s'annulent, et $s^2=1$.) Le résultat a **exactement la même forme**. Le flot complet tient en trois symboles&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la chaîne d'Ising</div>
+<div class="bloc-titre">La chaîne d'Ising</div>
 
 <p>$$v' = v^2$$</p>
 
@@ -171,7 +171,7 @@ En 1924, dans sa thèse, Ernst Ising montre que cette chaîne n'a pas de transit
 - L'aimantation ne doit pas filer à l'infini&nbsp;: un terme $\phi^4$ positif.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">modèle de Landau–Ginzburg</div>
+<div class="bloc-titre">Modèle de Landau–Ginzburg</div>
 
 <p>$$S_E = \int{\mathrm{d}}^dx\left[\frac12(\nabla\phi)^2+\frac{m^2}2\phi^2+\frac\lambda{4!}\phi^4\right]$$</p>
 
@@ -225,7 +225,7 @@ Prenons d'abord $\lambda=0$. Les modes rapides et les modes lents s'ignorent&nbs
 Remplaçons $x$ par $bx\'$. Le volume apporte $b^d$, chaque gradient $b^{-1}$. Le champ doit être rééchelonné pour que $\frac12(\nabla\phi)^2$ garde son $\frac12$&nbsp;: il lui faut un facteur $b^{-(d-2)/2}$. Un terme qui contient $n$ champs voit alors son coefficient multiplié par $b^{y\_n}$, avec
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">comptage de puissances</div>
+<div class="bloc-titre">Comptage de puissances</div>
 
 <p>$$y_n = d-n\,\frac{d-2}2$$</p>
 
@@ -281,7 +281,7 @@ Ce sont les deux contretermes utiles de la [partie&nbsp;12](../tqc11/), vus autr
 Reculons par petits pas, $b=1+{\mathrm{d}}\ell$. Avec $\Lambda=1$ et près de quatre dimensions, on obtient
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équations de flot du ferromagnétique</div>
+<div class="bloc-titre">Équations de flot du ferromagnétique</div>
 
 <p>$$\frac{{\mathrm{d}} m^2}{{\mathrm{d}}\ell} = 2m^2+\frac\lambda{16\pi^2}(1-m^2)$$</p>
 
@@ -326,7 +326,7 @@ En 1972, Kenneth Wilson et Michael Fisher publient leur calcul dans une revue tr
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">point fixe de Wilson–Fisher</div>
+<div class="bloc-titre">Point fixe de Wilson–Fisher</div>
 
 <p>$$m^{2*} = -\frac\varepsilon6\qquad\qquad\lambda^* = \frac{16\pi^2}3\varepsilon$$</p>
 
@@ -400,7 +400,7 @@ C'est un pari. La série en $\varepsilon$ ne converge pas, et rien ne garantissa
 Relisons le calcul. Où est entrée la structure du fer&nbsp;? La force entre deux spins&nbsp;? La forme du cristal&nbsp;? **Nulle part.** Nous n'avons utilisé que deux informations&nbsp;: la dimension de l'espace, et le fait que retourner le champ ne change rien.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">universalité</div>
+<div class="bloc-titre">Universalité</div>
 
 Les exposants critiques ne dépendent que de la dimension de l'espace et de la symétrie du paramètre d'ordre.
 

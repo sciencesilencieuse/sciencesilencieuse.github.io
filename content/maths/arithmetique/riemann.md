@@ -6,11 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.bloc-def > .bloc-titre::before { content: "Définition ("; }
-.bloc-prop > .bloc-titre::before { content: "Propriété ("; }
-.bloc-theo > .bloc-titre::before { content: "Théorème ("; }
-.bloc-titre::after { content: ")"; }
-.bloc-sans-genre > .bloc-titre::before, .bloc-sans-genre > .bloc-titre::after { content: ""; }
 mjx-container[display="true"]
 {
     max-width: 100%;
@@ -116,7 +111,7 @@ Le chemin qui mène à l'énoncé passe par trois idées&nbsp;:
 Le point de départ est la somme des inverses des puissances des entiers. Pour $s = 1$, c'est la série harmonique, qui diverge. Pour $s = 2$, Euler a montré en 1735 qu'elle vaut $\pi^2/6$. Pour un nombre complexe $s = \sigma + \mathrm{i}t$ (avec $\sigma$ et $t$ réels), on pose $n^{-s} = n^{-\sigma}\\,\mathrm{e}^{-\mathrm{i}t\ln n}$&nbsp;: c'est un nombre complexe de module $n^{-\sigma}$ dont l'argument $-t\ln n$ tourne quand $n$ varie. Le module ne dépend que de la partie réelle $\sigma$. Comme la série $\sum n^{-\sigma}$ converge pour $\sigma > 1$, la série converge absolument dans tout le demi-plan $\operatorname{Re}(s) > 1$.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">fonction zêta de Riemann</div>
+<div class="bloc-titre">Fonction zêta de Riemann</div>
 
 Pour $\operatorname{Re}(s) > 1$,
 
@@ -127,7 +122,7 @@ $$\zeta(s) = \sum\_{n=1}^{+\infty} \frac{1}{n^s}.$$
 Euler a remarqué en 1737 que cette somme sur *tous les entiers* est aussi un produit sur *tous les nombres premiers*&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">produit d'Euler</div>
+<div class="bloc-titre">Produit d'Euler</div>
 
 Pour $\operatorname{Re}(s) > 1$,
 
@@ -230,7 +225,7 @@ La série $1 + z + z^2 + \cdots$ converge pour $|z| < 1$, et vaut alors $\frac{1
 Une fonction est **analytique** (ou holomorphe) sur un ouvert si, autour de chaque point, elle est somme d'une série entière. Ces fonctions sont rigides&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">unicité du prolongement analytique</div>
+<div class="bloc-titre">Unicité du prolongement analytique</div>
 
 Soit $U$ un ouvert connexe du plan complexe, et soient $f$ et $g$ deux fonctions analytiques sur $U$. Si $f = g$ sur un petit disque contenu dans $U$ (ou plus généralement sur un ensemble ayant un point d'accumulation dans $U$), alors $f = g$ sur tout $U$.
 
@@ -344,7 +339,7 @@ Or $2 \sum (2n)^{-s} = 2 \cdot 2^{-s}\zeta(s) = 2^{1-s}\zeta(s)$. D'où $\bigl(1
 Pour $\operatorname{Re}(s) \le 0$, Riemann utilise une symétrie cachée.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équation fonctionnelle de Riemann</div>
+<div class="bloc-titre">Équation fonctionnelle de Riemann</div>
 
 La fonction $\zeta$ se prolonge en une fonction analytique sur $\mathbb{C} \setminus \\{1\\}$, avec un pôle simple en $1$, et la fonction $\Lambda(s) = \pi^{-s/2}\\,\Gamma\\!\left(\frac{s}{2}\right)\zeta(s)$ vérifie
 
@@ -395,7 +390,7 @@ Que sait-on, sans effort, sur les zéros de $\zeta$&nbsp;?
 
 Les autres zéros, appelés **zéros non triviaux**, sont donc dans la bande $0 < \operatorname{Re}(s) < 1$, la **bande critique**. Ils ont deux symétries. Comme $\zeta(\bar{s}) = \overline{\zeta(s)}$, si $\rho$ est un zéro, $\bar{\rho}$ l'est aussi (symétrie par rapport à l'axe réel). Et d'après l'équation fonctionnelle, $1 - \rho$ en est un autre (symétrie par rapport à la droite $\operatorname{Re}(s) = \frac{1}{2}$, la **droite critique**). Les zéros viennent donc par quadruplets $\rho, \bar{\rho}, 1 - \rho, 1 - \bar{\rho}$, sauf ceux de la droite critique, qui viennent par paires $\frac{1}{2} \pm \mathrm{i}\gamma$.
 
-<div class="bloc bloc-theo bloc-sans-genre">
+<div class="bloc bloc-theo">
 <div class="bloc-titre">Hypothèse de Riemann</div>
 
 Tous les zéros non triviaux de la fonction $\zeta$ ont pour partie réelle $\frac{1}{2}$.
@@ -465,7 +460,7 @@ $$\psi(x) = \sum\_{n \le x} \Lambda(n) = \sum\_{p^k \le x} \ln p.$$
 C'est un escalier qui monte de $\ln p$ à chaque puissance d'un nombre premier $p$. Le lien avec $\zeta$ vient du produit d'Euler&nbsp;:
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">dérivée logarithmique de ζ</div>
+<div class="bloc-titre">Dérivée logarithmique de ζ</div>
 
 Pour $\operatorname{Re}(s) > 1$,
 
@@ -498,7 +493,7 @@ où l'on a développé $\frac{p^{-s}}{1 - p^{-s}} = \sum\_{k \ge 1} p^{-ks}$ (s�
 On obtient la formule suivante, due à von Mangoldt (1895) à partir des idées de Riemann.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">formule explicite de von Mangoldt</div>
+<div class="bloc-titre">Formule explicite de von Mangoldt</div>
 
 Pour $x > 1$ qui n'est pas une puissance de nombre premier,
 
@@ -518,7 +513,7 @@ La reconstruction de cet escalier, zéro après zéro, est animée [plus bas](#r
 La fonction qu'on cherche vraiment à reconstruire est $\pi(x)$, le nombre de premiers inférieurs ou égaux à $x$. Riemann a donné une formule directe pour elle. Il compte chaque puissance $p^k$ d'un nombre premier avec le poids $\frac{1}{k}$, ce qui définit $J(x) = \sum\_{k \ge 1} \frac{1}{k}\\,\pi\bigl(x^{1/k}\bigr)$, et il obtient
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">formule de Riemann</div>
+<div class="bloc-titre">Formule de Riemann</div>
 
 Pour $x > 1$,
 
@@ -565,7 +560,7 @@ La figure suivante montre les deux formules à l'œuvre. Le bouton $\pi(x)$ ou $
 
 Si un zéro avait une partie réelle $\beta > \frac{1}{2}$, le terme $x^\rho$ aurait pour amplitude $x^\beta$, plus grande que $\sqrt{x}$&nbsp;: les nombres premiers s'écarteraient de leur répartition moyenne de plus que $\sqrt{x}$. L'hypothèse de Riemann dit que ce n'arrive jamais&nbsp;: les oscillations sont partout de taille $\sqrt{x}$. Précisément&nbsp;:
 
-<div class="bloc bloc-prop bloc-sans-genre">
+<div class="bloc bloc-prop">
 <div class="bloc-titre">Une reformulation de l'hypothèse de Riemann (Koch, 1901)</div>
 
 L'hypothèse de Riemann est équivalente à l'estimation suivante, quand $x \to +\infty$&nbsp;:

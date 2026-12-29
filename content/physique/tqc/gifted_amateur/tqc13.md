@@ -98,7 +98,7 @@ Il en manque une. Mais refaisons le coup du va-et-vient, en remplaçant chaque n
 Voilà quatre matrices $4\times4$. **La fonction d'onde de l'électron a quatre composantes**, que l'on range en deux paires, $\psi\_L$ («&nbsp;gauche&nbsp;») et $\psi\_R$ («&nbsp;droite&nbsp;»).
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équation de Dirac</div>
+<div class="bloc-titre">Équation de Dirac</div>
 
 <p>$$(E-\boldsymbol{\sigma}\cdot\boldsymbol{p})\,\psi_R = m\,\psi_L\qquad\qquad(E+\boldsymbol{\sigma}\cdot\boldsymbol{p})\,\psi_L = m\,\psi_R$$</p>
 
@@ -136,7 +136,7 @@ Que veulent dire «&nbsp;gauche&nbsp;» et «&nbsp;droite&nbsp;»&nbsp;? Sans ma
 Or $\boldsymbol{\sigma}$ mesure le spin (en unités de $\hbar/2$). Donc $\psi\_R$ a son spin **dans le sens** du mouvement, comme un tire-bouchon ordinaire qui avance en vissant. $\psi\_L$ a son spin en sens contraire&nbsp;: un tire-bouchon pour gaucher.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">hélicité et chiralité</div>
+<div class="bloc-titre">Hélicité et chiralité</div>
 
 L'**hélicité** est l'orientation du spin par rapport au mouvement&nbsp;: $+1$ s'ils sont dans le même sens, $-1$ sinon.
 
@@ -201,7 +201,7 @@ Dirac n'avait pas ce remède. Il imagina que tous les états d'énergie négativ
 </div>
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">spineurs d'impulsion</div>
+<div class="bloc-titre">Spineurs d'impulsion</div>
 
 On écrit les ondes planes avec $E\gt 0$ dans tous les cas&nbsp;:
 
@@ -230,7 +230,7 @@ Plaçons-le dans un champ magnétique. D'après la recette de jauge de la [parti
 Pour un vecteur ordinaire, $\boldsymbol{\pi}\times\boldsymbol{\pi}=0$, et il ne resterait que l'énergie cinétique. Mais $\boldsymbol{p}$ est une dérivée&nbsp;: elle ne commute pas avec $\boldsymbol{A}$, qui dépend de la position. On trouve $\boldsymbol{\pi}\times\boldsymbol{\pi}={\mathrm{i}} q\boldsymbol{B}$, et
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">équation de Pauli</div>
+<div class="bloc-titre">Équation de Pauli</div>
 
 <p>$$\varepsilon = \frac{(\boldsymbol{p}-q\boldsymbol{A})^2}{2m}-\frac q{2m}\,\boldsymbol{\sigma}\cdot\boldsymbol{B}$$</p>
 
@@ -264,7 +264,7 @@ Revenons à la tasse et au bras. D'où vient ce besoin de deux tours&nbsp;? D'un
 Regardez-vous dans un miroir, puis regardez cette image dans un second miroir qui fait un angle avec le premier. Deux réflexions de suite donnent une **rotation**. Et l'angle de cette rotation est le **double** de l'angle entre les miroirs.
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">deux miroirs</div>
+<div class="bloc-titre">Deux miroirs</div>
 
 La réflexion sur deux miroirs dont les normales $\boldsymbol{a}$ et $\boldsymbol{b}$ font un angle $\theta/2$ est une rotation d'angle $\theta$.
 
@@ -279,7 +279,7 @@ Or les matrices de Pauli sont le langage des miroirs. Représentons un vecteur $
 où $\boldsymbol{n}$ est l'axe de la rotation. Pour un tour, $\theta=2\pi$ et $U=-1$.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">spineur</div>
+<div class="bloc-titre">Spineur</div>
 
 Un vecteur se transforme avec $U$ des deux côtés, $\boldsymbol{\sigma}\cdot\boldsymbol{v}\to U(\boldsymbol{\sigma}\cdot\boldsymbol{v})U^\dagger$&nbsp;: le signe de $U$ disparaît. Un **spineur** se transforme avec un seul&nbsp;:
 
@@ -309,7 +309,7 @@ Comment mesurer un signe qui disparaît dès qu'on prend un carré&nbsp;? Par in
 Que devient un spineur quand on change de vitesse&nbsp;? En relativité, un changement de vitesse est une sorte de rotation entre l'espace et le temps, dont l'«&nbsp;angle&nbsp;» est la rapidité $\varphi$, avec $\tanh\varphi=v$. On s'attend donc à voir apparaître une moitié de rapidité, et une exponentielle réelle. C'est bien le cas, mais il y a **deux** solutions&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">transformation des spineurs</div>
+<div class="bloc-titre">Transformation des spineurs</div>
 
 Pour une rotation, $\psi\_L$ et $\psi\_R$ se transforment de la même façon. Pour un changement de vitesse selon $\boldsymbol{n}$,
 

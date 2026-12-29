@@ -56,7 +56,7 @@ Avec $m=6{,}65\cdot10^{-27}$&nbsp;kg et $n=2{,}18\cdot10^{28}$ atomes par mètre
 Si tant d'atomes partagent la même onde, inutile de les suivre un par un. Il suffit de cette onde. En chaque point du liquide, elle est une flèche, avec une longueur et un angle.
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">champ du superfluide</div>
+<div class="bloc-titre">Champ du superfluide</div>
 
 <p>$$\phi(\boldsymbol{x}) = \sqrt{n(\boldsymbol{x})}\;{\mathrm{e}}^{{\mathrm{i}}\theta(\boldsymbol{x})}$$</p>
 
@@ -93,7 +93,7 @@ Si la symétrie qui conserve les atomes est brisée, est-ce que des atomes dispa
 Un angle, cela paraît abstrait. Voici ce qu'il fait. Une onde d'impulsion $\boldsymbol{p}$ a pour phase $\boldsymbol{p}\cdot\boldsymbol{x}/\hbar$&nbsp;: son angle augmente régulièrement quand on avance, d'autant plus vite que l'impulsion est grande. Lisons cette phrase à l'envers. **Là où l'angle varie, le liquide coule.**
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">vitesse d'un superfluide</div>
+<div class="bloc-titre">Vitesse d'un superfluide</div>
 
 <p>$$\boldsymbol{v} = \frac\hbar m\,\boldsymbol{\nabla}\theta$$</p>
 
@@ -123,7 +123,7 @@ Pour un obstacle lourd, le dernier terme est négligeable. Si l'excitation part 
 Il faut donc trouver une excitation telle que $E(p)=vp$, ou moins si elle part de travers. Dessinons. En abscisse, l'impulsion&nbsp;; en ordonnée, l'énergie. Ce que le liquide sait faire est une courbe. Ce que l'obstacle peut payer est une droite, de pente $v$. **Si la droite passe sous la courbe partout, l'obstacle n'a pas les moyens. Il ne peut rien créer. Il ne ralentit pas.**
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">critère de Landau</div>
+<div class="bloc-titre">Critère de Landau</div>
 
 Un superfluide s'écoule sans frottement tant que sa vitesse est inférieure à
 
@@ -168,7 +168,7 @@ Pourquoi les excitations d'un superfluide sont-elles des sons, et pas des atomes
 Chacun fait bouger l'autre. C'est exactement ce que font la position et l'impulsion d'un ressort. Les deux directions du chapeau ne sont pas deux oscillateurs, elles sont **les deux moitiés d'un seul**. Et cet oscillateur, une densité trop forte qui pousse le liquide voisin, nous l'appelons d'ordinaire un son.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">excitations de Bogolioubov</div>
+<div class="bloc-titre">Excitations de Bogolioubov</div>
 
 <p>$$E(p) = \sqrt{\frac{p^2}{2m}\left(\frac{p^2}{2m}+2gn\right)}$$</p>
 
@@ -241,7 +241,7 @@ Posez un seau d'eau sur un tourne-disque. L'eau finit par tourner avec le seau. 
 La raison est dans la petite formule $\boldsymbol{v}=\frac\hbar m\boldsymbol{\nabla}\theta$. Suivons un cercle dans le liquide et additionnons la vitesse le long du chemin. Cela revient à additionner les variations de l'angle. Or, quand on a fait le tour, la flèche doit être revenue à son point de départ. Elle a pu tourner sur elle-même zéro fois, une fois, deux fois. **Jamais une demi-fois.**
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">quantification de la circulation</div>
+<div class="bloc-titre">Quantification de la circulation</div>
 
 <p>$$\oint\boldsymbol{v}\cdot{\mathrm{d}}\boldsymbol{l} = n\,\frac hm\qquad n\in\mathbb Z$$</p>
 
@@ -256,7 +256,7 @@ Un nombre entier, encore, et pour la même raison qu'à la [partie&nbsp;10](../t
 Que se passe-t-il si l'on insiste&nbsp;? Si $n=1$ sur un grand cercle, alors, en resserrant le cercle, on trouve encore 1, et encore 1. Au centre, la flèche devrait pointer partout à la fois. Le liquide n'a qu'une issue&nbsp;: s'effacer. Au cœur du tourbillon, il n'y a plus de superfluide. C'est le **vortex** de la [partie&nbsp;10](../tqc10/), et celui-ci mouille.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">un tourbillon</div>
+<div class="bloc-titre">Un tourbillon</div>
 
 <p>$$v(r) = \frac{\hbar}{m\,r}$$</p>
 

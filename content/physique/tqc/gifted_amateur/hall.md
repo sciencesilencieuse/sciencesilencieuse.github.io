@@ -39,7 +39,7 @@ En 1879, Edwin Hall, étudiant à Baltimore, fait passer un courant dans une feu
 L'explication tient en deux lignes. Les électrons avancent à la vitesse $v$. Le champ magnétique $B$ les pousse de côté. Ils s'accumulent sur un bord, jusqu'à ce que le champ électrique de cette accumulation compense la poussée&nbsp;: $E=vB$. Pour une bande de largeur $W$, la tension en travers est $V=vBW$. Et le courant est le nombre d'électrons par unité de surface $n$, multiplié par leur charge, leur vitesse et la largeur&nbsp;: $I=nevW$. Divisons&nbsp;:
 
 <div class="bloc bloc-prop">
-<div class="bloc-titre">résistance de Hall</div>
+<div class="bloc-titre">Résistance de Hall</div>
 
 <p>$$R_H=\frac VI=\frac{B}{ne}$$</p>
 
@@ -73,7 +73,7 @@ Mais combien d'électrons tiennent sur le même échelon&nbsp;? Une onde qui s'e
 <p>$$\frac{\hbar m}r=\frac{eBr}2\qquad\Longleftrightarrow\qquad \pi r^2B = m\,\frac he$$</p>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la taille d'un siège</div>
+<div class="bloc-titre">La taille d'un siège</div>
 
 L'anneau numéro $m$ entoure exactement $m$ quanta de flux $h/e$. D'un anneau au suivant, il y a toujours la même surface. **Dans un niveau de Landau, il y a un siège par quantum de flux.**
 
@@ -102,7 +102,7 @@ Pendant que le flux augmente, il crée une tension le long de tout cercle autour
 Et maintenant, regardons l'état final. Il y a un quantum de flux dans le trou. Un électron qui en fait le tour voit sa flèche tourner d'un tour complet (c'est l'effet Aharonov–Bohm, [partie&nbsp;10](../tqc10/)). Autant dire qu'il ne voit rien. **Un quantum entier de flux est invisible.** L'intérieur de la rondelle est donc exactement comme au départ. Si quelque chose a changé, c'est que des électrons sont passés d'un bord à l'autre. Et si les électrons sont entiers, il en est passé un nombre entier&nbsp;: $Q=\nu e$. Donc $R\_H=\frac1\nu\frac h{e^2}$.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la pompe de Laughlin</div>
+<div class="bloc-titre">La pompe de Laughlin</div>
 
 La résistance de Hall dit combien de charge est poussée par un quantum de flux&nbsp;:
 
@@ -148,7 +148,7 @@ Tous les nombres sont-ils permis&nbsp;? Non. Un demi-tour échange les deux éle
 La plus simple des danses est alors celle-ci&nbsp;: **chaque électron est un tourbillon à $m$ tours pour chacun des autres**. Avec $z=x+{\mathrm{i}} y$ pour repérer un point du plan, un tourbillon à $m$ tours s'écrit $z^m$, et l'on obtient
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">l'état de Laughlin</div>
+<div class="bloc-titre">L'état de Laughlin</div>
 
 <p>$$\Psi = \prod_{i&lt;j}(z_i-z_j)^m\ \times\ {\mathrm{e}}^{-\sum_i|z_i|^2/4\ell^2}$$</p>
 
@@ -226,7 +226,7 @@ Un trou est un tourbillon à un tour pour chaque électron. Vu de l'électron, c
 Plaçons maintenant un second trou dans la région. Rien d'autre ne change, mais il y a en moyenne **un tiers d'électron de moins** à l'intérieur. Donc un tiers de tour de moins&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">la statistique des trous</div>
+<div class="bloc-titre">La statistique des trous</div>
 
 Quand un trou fait le tour d'un autre, la flèche tourne de
 

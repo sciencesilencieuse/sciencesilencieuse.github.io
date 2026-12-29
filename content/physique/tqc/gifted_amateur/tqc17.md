@@ -51,7 +51,7 @@ En 1954, Chen Ning Yang et Robert Mills posent la question du physicien d'Androm
 On connaît la suite&nbsp;: il faut un champ qui dise de combien la convention tourne d'un point au voisin. Mais une rotation demande trois nombres (un axe et un angle), donc il faut **trois** champs, $\boldsymbol{W}\_\mu=(W^1\_\mu,W^2\_\mu,W^3\_\mu)$&nbsp;:
 
 <div class="bloc bloc-def">
-<div class="bloc-titre">dérivée covariante</div>
+<div class="bloc-titre">Dérivée covariante</div>
 
 <p>$$D_\mu = \partial_\mu-\frac{{\mathrm{i}} g}2\,\boldsymbol{\tau}\cdot\boldsymbol{W}_\mu$$</p>
 
@@ -66,7 +66,7 @@ En électromagnétisme, le champ $F\_{\mu\nu}$ mesure ce qui reste quand on tran
 Avancer le long de $\mu$ puis de $\nu$, ou l'inverse&nbsp;: la différence est le commutateur $\[D\_\mu,D\_\nu\]$. En électromagnétisme, il ne contient que des dérivées de $A$. Mais ici, les rotations rencontrées sur les côtés du carré **ne commutent pas**. Même avec un champ parfaitement uniforme, le tour du carré laisse un résidu&nbsp;:
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">tenseur de Yang–Mills</div>
+<div class="bloc-titre">Tenseur de Yang–Mills</div>
 
 <p>$$\boldsymbol{G}_{\mu\nu} = \partial_\mu\boldsymbol{W}_\nu-\partial_\nu\boldsymbol{W}_\mu+g\,\boldsymbol{W}_\mu\times\boldsymbol{W}_\nu$$</p>
 
@@ -114,7 +114,7 @@ Février 1954, Princeton. Yang commence son séminaire. Pauli est au premier ran
 À la [partie&nbsp;17](../tqc16/), le vide masquait la charge électrique. Ici, il y a deux effets contraires. Les paires de quarks masquent la couleur, comme les électrons. Mais les gluons, colorés eux-mêmes, **répandent** la couleur autour d'eux. Lequel l'emporte&nbsp;?
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">liberté asymptotique</div>
+<div class="bloc-titre">Liberté asymptotique</div>
 
 Pour la force forte, avec $n$ espèces de quarks,
 
@@ -220,7 +220,7 @@ En se refroidissant, l'Univers tombe dans la rigole. Le champ prend une valeur, 
 Le vide n'est plus vide de tout. Il a une direction.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">ce qui survit</div>
+<div class="bloc-titre">Ce qui survit</div>
 
 Le vide $\begin{pmatrix}0\\\\v\end{pmatrix}$ change sous toutes les transformations, **sauf une** combinaison&nbsp;: tourner autour de l'axe 3, en compensant par une phase. Son générateur est
 
@@ -239,7 +239,7 @@ Le terme interdit devient possible si le Higgs y participe, car il porte exactem
 Remplaçons $\phi$ par sa valeur dans le vide. Il reste $-G\_ev\\,(\bar e\_Le\_R+\bar e\_Re\_L)$, qui est un terme de masse.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">masse des fermions</div>
+<div class="bloc-titre">Masse des fermions</div>
 
 <p>$$m_e = G_e\,v$$</p>
 
@@ -275,7 +275,7 @@ Dans le plan $(W^3,B)$, c'est une **vallée**. Une direction monte&nbsp;: c'est 
 </div>
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">masses des messagers</div>
+<div class="bloc-titre">Masses des messagers</div>
 
 <p>$$\tan\theta_W = \frac{g'}g\quad M_W = \frac{gv}{\sqrt2}\quad M_Z = \frac{M_W}{\cos\theta_W}\quad M_\gamma = 0$$</p>
 
@@ -352,7 +352,7 @@ Or cela prouve qu'ils ont une masse. Une particule sans masse va à la vitesse d
 La sorte qui est produite (électronique) n'est pas un état de masse définie, mais un mélange. Chaque composante bat à son propre rythme. Elles se déphasent, et le mélange change de nature&nbsp;: ce sont des battements, comme entre deux cordes presque accordées.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">oscillation des neutrinos</div>
+<div class="bloc-titre">Oscillation des neutrinos</div>
 
 Après une distance $L$, un neutrino d'énergie $E$ a changé de sorte avec la probabilité
 
