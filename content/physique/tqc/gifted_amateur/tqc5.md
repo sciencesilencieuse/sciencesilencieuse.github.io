@@ -118,13 +118,13 @@ Faisons le tour d'un petit carré avec notre champ. Avancer selon $\nu$ puis $\m
 
 </div>
 
-C'est le tenseur de la partie&nbsp;2. Un champ magnétique est une phase qui ne revient pas à sa valeur de départ quand on fait un petit tour dans l'espace&nbsp;; un champ électrique, quand on fait un petit tour dans un plan contenant le temps.
+C'est le tenseur de la [partie&nbsp;2](../tqc2/). Un champ magnétique est une phase qui ne revient pas à sa valeur de départ quand on fait un petit tour dans l'espace&nbsp;; un champ électrique, quand on fait un petit tour dans un plan contenant le temps.
 
 Pour le lagrangien, il faut un nombre invariant par changement de référentiel&nbsp;: le plus simple est le carré de cette courbure.
 
 <p>$${\mathcal{L}} = -\tfrac14F_{\mu\nu}F^{\mu\nu}-J^\mu A_\mu$$</p>
 
-Ses équations du mouvement sont celles de Maxwell (partie&nbsp;2). Récapitulons ce qui vient de se passer. Nous n'avons fait aucune expérience d'électricité. Nous avons demandé que chacun puisse choisir l'origine de ses angles. **La lumière est ce qu'il a fallu inventer pour que ce soit possible.**
+Ses équations du mouvement sont celles de Maxwell ([partie&nbsp;2](../tqc2/)). Récapitulons ce qui vient de se passer. Nous n'avons fait aucune expérience d'électricité. Nous avons demandé que chacun puisse choisir l'origine de ses angles. **La lumière est ce qu'il a fallu inventer pour que ce soit possible.**
 
 <div class="encadre">
 <div class="encadre-titre">Pourquoi le photon n'a pas de masse</div>
@@ -138,7 +138,7 @@ La masse nulle du photon n'est pas un heureux hasard que l'on aurait mesuré, el
 <details class="encadre calcul">
 <summary class="encadre-titre">Pourquoi ce terme-là, et pas un autre&nbsp;?</summary>
 
-Le signe moins garantit que l'énergie $\frac12(\boldsymbol{E}^2+\boldsymbol{B}^2)$ est positive. Le $\frac14$ compense les doubles comptes de la somme sur $\mu$ et $\nu$. D'autres expressions sont invariantes, comme $(F\_{\mu\nu}F^{\mu\nu})^2$&nbsp;; la partie&nbsp;12 montrera que leurs effets s'effacent aux basses énergies. $F^2$ est le seul qui survive.
+Le signe moins garantit que l'énergie $\frac12(\boldsymbol{E}^2+\boldsymbol{B}^2)$ est positive. Le $\frac14$ compense les doubles comptes de la somme sur $\mu$ et $\nu$. D'autres expressions sont invariantes, comme $(F\_{\mu\nu}F^{\mu\nu})^2$&nbsp;; la [partie&nbsp;12](../tqc11/) montrera que leurs effets s'effacent aux basses énergies. $F^2$ est le seul qui survive.
 
 </details>
 
@@ -178,7 +178,7 @@ Exiger une symétrie locale **impose** l'existence d'un champ de force, sa propr
 
 </div>
 
-Les forces faible et forte seront construites de la même manière, avec des rotations plus riches qu'une phase (partie&nbsp;20). Et la gravitation n'est pas loin&nbsp;: là aussi, on compare des flèches en des points différents, là aussi, ce qui compte est ce qui a tourné quand on revient au départ.
+Les forces faible et forte seront construites de la même manière, avec des rotations plus riches qu'une phase ([partie&nbsp;20](../tqc17/)). Et la gravitation n'est pas loin&nbsp;: là aussi, on compare des flèches en des points différents, là aussi, ce qui compte est ce qui a tourné quand on revient au départ.
 
 ### Combien de polarisations&nbsp;?
 
@@ -189,7 +189,7 @@ $A^\mu$ a quatre composantes. Combien sont réelles&nbsp;? Utilisons notre liber
 
 Pour une onde plane, $\boldsymbol{\nabla}\cdot\boldsymbol{A}=0$ s'écrit $\boldsymbol{p}\cdot\boldsymbol{\epsilon}=0$&nbsp;: la polarisation est perpendiculaire à la direction de propagation. La lumière est **transverse**, comme Fresnel l'avait deviné avec des cristaux de calcite.
 
-La partie&nbsp;4 nous avait laissés sur une énigme&nbsp;: un champ vectoriel massif a trois polarisations, dont une qui explose quand la masse s'annule. Voici la réponse. Cette polarisation se colle à $p^\mu$&nbsp;; or ajouter à $A^\mu$ quelque chose de proportionnel à $p^\mu$ est un pur changement de jauge. **La polarisation manquante était un changement de monnaie.**
+La [partie&nbsp;4](../tqc4/) nous avait laissés sur une énigme&nbsp;: un champ vectoriel massif a trois polarisations, dont une qui explose quand la masse s'annule. Voici la réponse. Cette polarisation se colle à $p^\mu$&nbsp;; or ajouter à $A^\mu$ quelque chose de proportionnel à $p^\mu$ est un pur changement de jauge. **La polarisation manquante était un changement de monnaie.**
 
 <div class="encadre anecdote">
 <div class="encadre-titre">Lorenz sans t</div>
@@ -294,7 +294,7 @@ Toute théorie quantique des champs locale, invariante de Lorentz et de hamilton
 
 </div>
 
-Passez le film à l'envers, dans un miroir, en remplaçant la matière par l'antimatière&nbsp;: ce que vous voyez est toujours un film possible. On reconnaît la vision de Feynman de la partie&nbsp;2, l'antiparticule comme particule renversée dans l'espace-temps. Conséquence vérifiable&nbsp;: particule et antiparticule ont exactement la même masse et la même durée de vie. Pour le proton et l'antiproton, l'égalité du rapport charge sur masse est vérifiée à une dizaine de chiffres.
+Passez le film à l'envers, dans un miroir, en remplaçant la matière par l'antimatière&nbsp;: ce que vous voyez est toujours un film possible. On reconnaît la vision de Feynman de la [partie&nbsp;2](../tqc2/), l'antiparticule comme particule renversée dans l'espace-temps. Conséquence vérifiable&nbsp;: particule et antiparticule ont exactement la même masse et la même durée de vie. Pour le proton et l'antiproton, l'égalité du rapport charge sur masse est vérifiée à une dizaine de chiffres.
 
 ### Combinaisons de transformations discrètes et continues
 

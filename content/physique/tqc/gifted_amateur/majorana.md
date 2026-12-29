@@ -110,7 +110,7 @@ La réponse de Majorana est plus économe&nbsp;: deux états au lieu de quatre. 
 
 ### Une masse d'une autre sorte
 
-À la partie&nbsp;14, la masse changeait un électron gauche en électron droit. Pour un neutrino de Majorana, elle change un **neutrino en antineutrino**. Il existe un nombre que l'on croyait conservé, le nombre de leptons moins le nombre d'antileptons. Cette masse ne le respecte pas. Elle laisse apparaître de la matière sans antimatière.
+À la [partie&nbsp;14](../tqc13/), la masse changeait un électron gauche en électron droit. Pour un neutrino de Majorana, elle change un **neutrino en antineutrino**. Il existe un nombre que l'on croyait conservé, le nombre de leptons moins le nombre d'antileptons. Cette masse ne le respecte pas. Elle laisse apparaître de la matière sans antimatière.
 
 <div class="encadre">
 <div class="encadre-titre">Pourquoi y a-t-il quelque chose&nbsp;?</div>

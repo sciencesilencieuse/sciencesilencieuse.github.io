@@ -40,7 +40,7 @@ Le chemin est une recette, suivie de quatre exemples. Chacun naît d'un manque d
 
 </div>
 
-Nous avons déjà suivi cette recette sans le dire, avec la chaîne de ressorts de la partie&nbsp;1. Il ne reste qu'à rapprocher les masses jusqu'à ne plus les voir.
+Nous avons déjà suivi cette recette sans le dire, avec la chaîne de ressorts de la [partie&nbsp;1](../tqc1/). Il ne reste qu'à rapprocher les masses jusqu'à ne plus les voir.
 
 La quatrième étape n'est pas toujours possible. Elle réussit tant que le lagrangien est **quadratique**. Les termes d'interaction mélangent les modes&nbsp;; il faudra alors ruser.
 
@@ -82,7 +82,7 @@ Le $\delta$ dit&nbsp;: chaque point de l'espace est un petit oscillateur quantiq
 
 ### La décomposition en modes
 
-Tous ces oscillateurs couplés forment un écheveau. Nous connaissons le remède depuis la partie&nbsp;1&nbsp;: ne plus regarder les points, mais les **ondes**. Pour la chaîne, on avait trouvé (section [N oscillateurs couplés](../tqc1/#n-oscillateurs-couplés))
+Tous ces oscillateurs couplés forment un écheveau. Nous connaissons le remède depuis la [partie&nbsp;1](../tqc1/)&nbsp;: ne plus regarder les points, mais les **ondes**. Pour la chaîne, on avait trouvé (section [N oscillateurs couplés](../tqc1/#n-oscillateurs-couplés))
 
 <p>$$\hat{x}_j = \sum_k\sqrt{\frac{\hbar}{2m\omega_kN}}\left({\hat{a}}_k{\mathrm{e}}^{{\mathrm{i}} kja}+{\hat{a}^\dagger}_k{\mathrm{e}}^{-{\mathrm{i}} kja}\right)$$</p>
 
@@ -101,7 +101,7 @@ Cette formule est le cœur du chapitre. Prenons le temps de la lire.
 
 - Le champ est une somme d'ondes, une par impulsion possible.
 - Chaque onde vient en deux morceaux&nbsp;: l'un **détruit** une particule, l'autre en **crée** une.
-- Le facteur $1/\sqrt{2E}$ est l'amplitude naturelle d'un oscillateur de fréquence $E$, celle-là même de la partie&nbsp;1. Un ressort raide bouge peu.
+- Le facteur $1/\sqrt{2E}$ est l'amplitude naturelle d'un oscillateur de fréquence $E$, celle-là même de la [partie&nbsp;1](../tqc1/). Un ressort raide bouge peu.
 
 <details class="encadre calcul">
 <summary class="encadre-titre">Vérifier que tout s'emboîte</summary>
@@ -192,7 +192,7 @@ Que fait $\hat{\phi}(x)$ quand il agit sur le vide&nbsp;? Seuls les ${\hat{a}^\d
 
 C'est une superposition de toutes les impulsions&nbsp;: **le champ crée une particule au point $x$**. Et l'amplitude d'y trouver l'impulsion $\boldsymbol{p}$ est l'onde plane ${\mathrm{e}}^{{\mathrm{i}} p\cdot x}$. La fonction d'onde des débutants n'a pas disparu&nbsp;; elle est devenue une question que l'on pose au champ.
 
-Comparons enfin avec la règle de Feynman de la partie&nbsp;2. Le terme en ${\mathrm{e}}^{-{\mathrm{i}} p\cdot x}$ détruit une particule qui entre&nbsp;; le terme en ${\mathrm{e}}^{+{\mathrm{i}} p\cdot x}$ devrait créer une **antiparticule** qui sort. Or ici, il crée... la même particule. C'est inévitable&nbsp;: $\hat{\phi}$ est réel, ses deux moitiés sont conjuguées l'une de l'autre. Dans cette théorie, chaque particule est sa propre antiparticule.
+Comparons enfin avec la règle de Feynman de la [partie&nbsp;2](../tqc2/). Le terme en ${\mathrm{e}}^{-{\mathrm{i}} p\cdot x}$ détruit une particule qui entre&nbsp;; le terme en ${\mathrm{e}}^{+{\mathrm{i}} p\cdot x}$ devrait créer une **antiparticule** qui sort. Or ici, il crée... la même particule. C'est inévitable&nbsp;: $\hat{\phi}$ est réel, ses deux moitiés sont conjuguées l'une de l'autre. Dans cette théorie, chaque particule est sa propre antiparticule.
 
 Pour les distinguer, il faut que quelque chose les oppose. Il nous manque une **charge**.
 
@@ -221,7 +221,7 @@ Deux espèces de particules, exactement de même masse. Le hamiltonien ne voit a
 
 ### La charge de Noether, ou pourquoi les antiparticules existent
 
-La phase est une symétrie&nbsp;; Noether nous doit une charge. Nous avons déjà trouvé le courant à la partie&nbsp;3. Injectons-y les modes. Les opérateurs $a$ et $b$ arrivent avec des **signes opposés**, car la phase tourne dans un sens pour $\psi$ et dans l'autre pour $\psi^\dagger$. En choisissant le signe global de façon à compter positivement les particules&nbsp;:
+La phase est une symétrie&nbsp;; Noether nous doit une charge. Nous avons déjà trouvé le courant à la [partie&nbsp;3](../tqc3/). Injectons-y les modes. Les opérateurs $a$ et $b$ arrivent avec des **signes opposés**, car la phase tourne dans un sens pour $\psi$ et dans l'autre pour $\psi^\dagger$. En choisissant le signe global de façon à compter positivement les particules&nbsp;:
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">charge conservée</div>
@@ -379,7 +379,7 @@ Pour une particule au repos, $p=(m,\boldsymbol{0})$, c'est simple. Les flèches 
 <p class="dyn-cap">L'impulsion $p/m$ (en bleu) et la polarisation longitudinale $\epsilon_3$ (en rose) dans le plan $(z,t)$. Elles restent perpendiculaires au sens de Minkowski, c'est-à-dire symétriques par rapport au cône de lumière. Quand la vitesse augmente, elles s'allongent sans limite et finissent par se confondre. Les deux autres polarisations ne bougent pas.</p>
 </div>
 
-Quand la particule file à la vitesse de la lumière, ou quand sa masse tend vers zéro, $\epsilon\_3$ devient infinie et se colle à $p$. Le passage à la masse nulle n'est donc pas une limite tranquille. Et de fait, le photon n'a que **deux** polarisations. Où est passée la troisième&nbsp;? La partie suivante montre pourquoi elle n'a pas le droit d'exister, et la partie&nbsp;20 comment les bosons $W$ et $Z$ s'en procurent une.
+Quand la particule file à la vitesse de la lumière, ou quand sa masse tend vers zéro, $\epsilon\_3$ devient infinie et se colle à $p$. Le passage à la masse nulle n'est donc pas une limite tranquille. Et de fait, le photon n'a que **deux** polarisations. Où est passée la troisième&nbsp;? La [partie suivante](../tqc5/) montre pourquoi elle n'a pas le droit d'exister, et la [partie&nbsp;20](../tqc17/) comment les bosons $W$ et $Z$ s'en procurent une.
 
 ## À retenir
 

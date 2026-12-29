@@ -20,7 +20,7 @@ Prenez une pièce de cuivre. Elle brille, elle est froide au toucher, elle condu
 
 Pourquoi brille-t-elle&nbsp;? Pourquoi ne se défait-elle pas&nbsp;? Pourquoi un électron, au milieu de cette foule, se comporte-t-il comme s'il était seul&nbsp;?
 
-Ce sont des questions de théorie des champs. Le vide, ici, est une mer pleine d'électrons&nbsp;; les antiparticules sont des places vides&nbsp;; et les paires qui masquent les charges, dans le vide de la partie&nbsp;17, masquent aussi celles du cuivre. **Toutes les idées de ces notes vont resservir, mais cette fois le vide se tient dans la main.**
+Ce sont des questions de théorie des champs. Le vide, ici, est une mer pleine d'électrons&nbsp;; les antiparticules sont des places vides&nbsp;; et les paires qui masquent les charges, dans le vide de la [partie&nbsp;17](../tqc16/), masquent aussi celles du cuivre. **Toutes les idées de ces notes vont resservir, mais cette fois le vide se tient dans la main.**
 
 Le chemin&nbsp;:
 
@@ -327,7 +327,7 @@ Et pour un électron, les diagrammes que l'on ne peut pas couper en deux, additi
 
 ### Des bulles
 
-Vous reconnaissez la situation. À la partie&nbsp;17, le photon créait en chemin une paire électron–positron, et le vide masquait la charge. Ici, l'interaction crée en chemin une paire électron–trou.
+Vous reconnaissez la situation. À la [partie&nbsp;17](../tqc16/), le photon créait en chemin une paire électron–positron, et le vide masquait la charge. Ici, l'interaction crée en chemin une paire électron–trou.
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:380px"><img src="/tqc18polarisation.png" alt="L&#x27;interaction crée une paire électron-trou en chemin"></div>
@@ -529,7 +529,7 @@ La force n'a plus une portée infinie, la pente n'est plus verticale, et la mass
 
 <p>$$\frac m{m^*} = 1-0{,}083\,r_s\,(\ln r_s+0{,}203)$$</p>
 
-La quasiparticule de la partie&nbsp;12 est donc un électron entouré de son écran. Ce qui se déplace dans un fil de cuivre, ce ne sont pas des charges nues, mais de petits objets presque neutres, qui n'ont presque plus rien à se dire.
+La quasiparticule de la [partie&nbsp;12](../tqc11/) est donc un électron entouré de son écran. Ce qui se déplace dans un fil de cuivre, ce ne sont pas des charges nues, mais de petits objets presque neutres, qui n'ont presque plus rien à se dire.
 
 ### La carte complète
 

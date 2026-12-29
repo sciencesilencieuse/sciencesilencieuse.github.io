@@ -508,7 +508,7 @@ Le premier temps est le plus subtil. On ne se contente pas d'effacer les modes r
 <p class="schema-cap">(a) Le champ d'origine. (b) Flouté. (c) Réduit. Il faut comparer (a) et (c), qui ont la même finesse. S'ils se ressemblent, le système est à un point fixe. Si (c) est plus lisse, il va vers l'ordre. S'il est plus haché, vers le désordre.</p>
 </div>
 
-Une remarque sur le nom. Ce n'est pas un groupe, parce qu'on ne peut pas revenir en arrière&nbsp;: d'une photo floue, on ne reconstruit pas la nette. Cette perte n'est pas un défaut. Si l'on oublie les détails, alors des systèmes très différents peuvent finir par se ressembler. Toute la partie&nbsp;13 est là.
+Une remarque sur le nom. Ce n'est pas un groupe, parce qu'on ne peut pas revenir en arrière&nbsp;: d'une photo floue, on ne reconstruit pas la nette. Cette perte n'est pas un défaut. Si l'on oublie les détails, alors des systèmes très différents peuvent finir par se ressembler. Toute la [partie&nbsp;13](../tqc12/) est là.
 
 <div class="encadre anecdote">
 <div class="encadre-titre">Le professeur qui ne publiait rien</div>
@@ -521,7 +521,7 @@ Kenneth Wilson, à l'université Cornell, travaillait depuis des années sur des
 
 En électrodynamique, $\beta\gt 0$. Une charge polarise le vide autour d'elle, et cet habit la masque. Plus on approche, plus on traverse le nuage, **plus la charge paraît grande**. C'est l'écrantage, celui du métal.
 
-On croyait que c'était une loi générale. En 1973, David Gross, Frank Wilczek et David Politzer calculent la fonction $\beta$ de la force qui lie les quarks. Elle est **négative**. Plus on approche, plus la force faiblit. La raison, que nous verrons à la partie&nbsp;20, est que les gluons portent eux-mêmes la charge à laquelle ils sont sensibles&nbsp;: l'habit, au lieu de masquer, amplifie.
+On croyait que c'était une loi générale. En 1973, David Gross, Frank Wilczek et David Politzer calculent la fonction $\beta$ de la force qui lie les quarks. Elle est **négative**. Plus on approche, plus la force faiblit. La raison, que nous verrons à la [partie&nbsp;20](../tqc17/), est que les gluons portent eux-mêmes la charge à laquelle ils sont sensibles&nbsp;: l'habit, au lieu de masquer, amplifie.
 
 Les deux visages des quarks s'expliquent d'un coup. Frappés très fort, ils semblent presque libres. Mais si l'on essaie d'en écarter deux, la force ne lâche jamais prise, et l'on n'a jamais vu un quark seul.
 
@@ -596,7 +596,7 @@ En 1971, Michael Kosterlitz est un jeune théoricien des particules, spécialist
 - 1PI ne veut pas dire «&nbsp;connexe&nbsp;»&nbsp;: un collier est connexe, mais on peut le couper.
 - $D\lt 0$ ne garantit pas la convergence si un sous-diagramme diverge. D'où le nom de degré «&nbsp;superficiel&nbsp;».
 - Attention au sens du flot. En physique des particules, on monte en énergie. En matière condensée, on va vers les grandes distances. Les signes de $\beta$ s'inversent.
-- La transition de Kosterlitz–Thouless ne brise aucune symétrie. Elle ne contredit pas la partie&nbsp;9.
+- La transition de Kosterlitz–Thouless ne brise aucune symétrie. Elle ne contredit pas la [partie&nbsp;9](../tqc9/).
 
 </div>
 

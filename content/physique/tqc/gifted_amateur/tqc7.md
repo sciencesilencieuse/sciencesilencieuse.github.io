@@ -51,7 +51,7 @@ $\hat{S}$ est **unitaire**&nbsp;: quelque chose sort toujours. La somme des prob
 
 Séparons le hamiltonien en une partie libre, que nous savons résoudre, et une interaction&nbsp;: $\hat{H}=\hat{H}\_0+\hat{H}\'$.
 
-À la partie&nbsp;3, nous avions hésité entre faire tourner les états ou les opérateurs. Dirac propose un partage. Montons sur un manège qui tourne au rythme de l'évolution libre. Vu du manège, une particule libre est immobile, et si un état bouge, l'interaction est seule responsable.
+À la [partie&nbsp;3](../tqc3/), nous avions hésité entre faire tourner les états ou les opérateurs. Dirac propose un partage. Montons sur un manège qui tourne au rythme de l'évolution libre. Vu du manège, une particule libre est immobile, et si un état bouge, l'interaction est seule responsable.
 
 <div class="tableau-large">
 
@@ -89,7 +89,7 @@ L'ordre est important&nbsp;: la collision la plus ancienne agit la première, do
 
 </div>
 
-Elle est relativiste, malgré le $T$&nbsp;: quand l'ordre des dates dépend de l'observateur, les opérateurs commutent, et l'ordre ne compte plus (partie&nbsp;6).
+Elle est relativiste, malgré le $T$&nbsp;: quand l'ordre des dates dépend de l'observateur, les opérateurs commutent, et l'ordre ne compte plus ([partie&nbsp;6](../tqc6/)).
 
 <div class="encadre anecdote">
 <div class="encadre-titre">Dans un autocar, quelque part au Nebraska</div>
@@ -178,7 +178,7 @@ Le temps monte le long de la page. Une ligne est un propagateur. Sa flèche suit
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:520px"><img src="/diaghist.png" alt="Une ligne en zigzag : création d&#x27;une paire puis annihilation"></div>
-<p class="schema-cap">Le zigzag de la partie&nbsp;2, commenté. Une paire naît en $t_1$, l'antiparticule rencontre en $t_2$ la particule du début. Celle qui sort n'est pas «&nbsp;la même&nbsp;» que celle qui est entrée&nbsp;; mais comme elles sont identiques, la question n'a pas de sens.</p>
+<p class="schema-cap">Le zigzag de la <a href="../tqc2/">partie&nbsp;2</a>, commenté. Une paire naît en $t_1$, l'antiparticule rencontre en $t_2$ la particule du début. Celle qui sort n'est pas «&nbsp;la même&nbsp;» que celle qui est entrée&nbsp;; mais comme elles sont identiques, la question n'a pas de sens.</p>
 </div>
 
 ### Le bestiaire des interactions
@@ -283,7 +283,7 @@ La famille B vaut
 
 <p>$$\frac{-{\mathrm{i}}\lambda}{2}\,(2\pi)^4\delta^{(4)}(q-p)\int\!\frac{{\mathrm{d}}^4k}{(2\pi)^4}\,\frac{{\mathrm{i}}}{k^2-m^2+{\mathrm{i}}\varepsilon}$$</p>
 
-Le facteur $\frac12$ est $12/4!$. Le $\delta$ dit que l'impulsion est conservée. Quant à l'intégrale, elle additionne toutes les impulsions $k$ qui peuvent circuler dans la boucle, et elle est **infinie**. Rangeons ce problème dans un tiroir&nbsp;; nous l'ouvrirons à la partie&nbsp;12.
+Le facteur $\frac12$ est $12/4!$. Le $\delta$ dit que l'impulsion est conservée. Quant à l'intégrale, elle additionne toutes les impulsions $k$ qui peuvent circuler dans la boucle, et elle est **infinie**. Rangeons ce problème dans un tiroir&nbsp;; nous l'ouvrirons à la [partie&nbsp;12](../tqc11/).
 
 ### Anatomie d'un diagramme
 
@@ -635,7 +635,7 @@ ${\mathrm{i}}{\mathcal{M}}$ est la somme des diagrammes **connexes** et **amput�
 
 </div>
 
-«&nbsp;Amputés&nbsp;»&nbsp;: on coupe les huîtres qui poussent sur les lignes externes. Elles ne disent rien de la collision, seulement de ce qu'est une particule bien habillée. La partie&nbsp;12 s'en occupe.
+«&nbsp;Amputés&nbsp;»&nbsp;: on coupe les huîtres qui poussent sur les lignes externes. Elles ne disent rien de la collision, seulement de ce qu'est une particule bien habillée. La [partie&nbsp;12](../tqc11/) s'en occupe.
 
 #### La section efficace
 
@@ -685,7 +685,7 @@ C'est l'**approximation de Born**&nbsp;: la figure de diffusion est la transform
 
 <p>$$\tilde V(\boldsymbol{q}) = -\frac{g^2}{|\boldsymbol{q}|^2+\mu^2}$$</p>
 
-Nous avons déjà calculé la transformée inverse à la partie&nbsp;6&nbsp;:
+Nous avons déjà calculé la transformée inverse à la [partie&nbsp;6](../tqc6/)&nbsp;:
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">la force retrouvée</div>

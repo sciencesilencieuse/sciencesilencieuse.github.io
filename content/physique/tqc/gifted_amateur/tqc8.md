@@ -123,7 +123,7 @@ Et si l'on pousse à un instant donné&nbsp;? Prenons un oscillateur, poussé pa
 
 </div>
 
-La réponse est un **commutateur**, et seulement vers le futur. C'est exactement ce que nous disait la partie&nbsp;6&nbsp;: deux grandeurs qui commutent ne s'influencent pas.
+La réponse est un **commutateur**, et seulement vers le futur. C'est exactement ce que nous disait la [partie&nbsp;6](../tqc6/)&nbsp;: deux grandeurs qui commutent ne s'influencent pas.
 
 <div class="bloc bloc-ex">
 <div class="bloc-titre">l'oscillateur se moque de la température</div>
@@ -171,7 +171,7 @@ Transportons tout cela dans le vide quantique. Le numéro du site devient un poi
 
 </div>
 
-La ressemblance n'est pas une coïncidence. Il y a derrière elle une identité profonde, que la partie&nbsp;9 révélera&nbsp;: la température est un temps imaginaire.
+La ressemblance n'est pas une coïncidence. Il y a derrière elle une identité profonde, que la [partie&nbsp;9](../tqc9/) révélera&nbsp;: la température est un temps imaginaire.
 
 ## La fonctionnelle génératrice
 
@@ -291,7 +291,7 @@ On garde les deux termes croisés, qui compensent le $\frac12$ (les autres sont 
 
 <p>$$-{\mathrm{i}} ET = {\mathrm{i}} g^2\,T\int\!\frac{{\mathrm{d}}^3p}{(2\pi)^3}\,\frac{{\mathrm{e}}^{{\mathrm{i}}\boldsymbol{p}\cdot(\boldsymbol{x}_1-\boldsymbol{x}_2)}}{\boldsymbol{p}^2+m^2}$$</p>
 
-L'intégrale est celle de la partie&nbsp;6.
+L'intégrale est celle de la [partie&nbsp;6](../tqc6/).
 
 </details>
 
@@ -334,7 +334,7 @@ Les sources sont l'invention de Julian Schwinger, professeur à Harvard à 29&nb
 
 </div>
 
-**Et maintenant&nbsp;?** Nous savons ce que $Z\[J\]$ contient, mais nous l'avons calculé en passant par les opérateurs. Il existe une route directe, sans aucun opérateur&nbsp;: additionner toutes les histoires. C'est l'intégrale de chemin de Feynman, et la [partie&nbsp;9](../tqc9/) l'attend depuis la partie&nbsp;0.
+**Et maintenant&nbsp;?** Nous savons ce que $Z\[J\]$ contient, mais nous l'avons calculé en passant par les opérateurs. Il existe une route directe, sans aucun opérateur&nbsp;: additionner toutes les histoires. C'est l'intégrale de chemin de Feynman, et la [partie&nbsp;9](../tqc9/) l'attend depuis la [partie&nbsp;0](../tqc0/).
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../tqc7/">‹ Partie 7</a>

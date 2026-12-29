@@ -78,7 +78,7 @@ En dérivant ce produit, chaque $\hat{U}$ fait descendre un $\hat{H}$, l'un à g
 
 </div>
 
-C'est mot pour mot ${\mathrm{d}} F/{\mathrm{d}} t=\\{F,H\\}$, une fois franchi le pont de la partie&nbsp;2. Dans cette représentation, position et impulsion redeviennent des grandeurs qui évoluent, comme chez Newton. Et une conséquence saute aux yeux&nbsp;: **une grandeur qui commute avec $\hat{H}$ ne change jamais**. Gardez cette phrase en réserve.
+C'est mot pour mot ${\mathrm{d}} F/{\mathrm{d}} t=\\{F,H\\}$, une fois franchi le pont de la [partie&nbsp;2](../tqc2/). Dans cette représentation, position et impulsion redeviennent des grandeurs qui évoluent, comme chez Newton. Et une conséquence saute aux yeux&nbsp;: **une grandeur qui commute avec $\hat{H}$ ne change jamais**. Gardez cette phrase en réserve.
 
 ### Les limites de la description du monde par la mécanique quantique
 
@@ -197,7 +197,7 @@ Voici trois traductions d'une rotation d'angle $\theta$ autour de l'axe $z$&nbsp
 
 </div>
 
-Regardez la dernière ligne. Il existe des objets qui, après un tour complet, ne sont pas revenus à leur point de départ&nbsp;: il leur en faut deux. L'électron en fait partie. La partie&nbsp;5 montrera que cela n'a rien d'absurde, avec une assiette et un bras.
+Regardez la dernière ligne. Il existe des objets qui, après un tour complet, ne sont pas revenus à leur point de départ&nbsp;: il leur en faut deux. L'électron en fait partie. La [partie&nbsp;5](../tqc5/) montrera que cela n'a rien d'absurde, avec une assiette et un bras.
 
 Ce que partagent les trois lignes n'est pas la taille des matrices, c'est la façon dont leurs générateurs refusent de commuter.
 
@@ -393,7 +393,7 @@ Et si l'on trouvait un jour que l'énergie n'est pas conservée&nbsp;? C'est le 
 
 ### Symétries internes
 
-Reprenons le champ complexe de la partie&nbsp;2&nbsp;:
+Reprenons le champ complexe de la [partie&nbsp;2](../tqc2/)&nbsp;:
 
 <p>$${\mathcal{L}} = \partial^\mu\psi^\dagger\partial_\mu\psi-m^2\psi^\dagger\psi$$</p>
 
@@ -417,7 +417,7 @@ Au signe près, c'est le courant de Klein-Gordon qui nous avait tant embarrassé
 - Il n'y a pas d'opérateur «&nbsp;temps&nbsp;»&nbsp;: $t$ est une étiquette, pas une chose que l'on mesure sur la particule.
 - Une fonction translatée de $a$ vers la droite s'écrit $\psi(x-a)$, avec un signe moins.
 - La symétrie fournit l'**existence** du courant&nbsp;; les équations du mouvement fournissent sa **conservation**. Il faut les deux.
-- Noether concerne les symétries **continues**. La réflexion dans un miroir, que l'on ne peut pas faire par petits pas, ne donne pas de courant (partie&nbsp;5).
+- Noether concerne les symétries **continues**. La réflexion dans un miroir, que l'on ne peut pas faire par petits pas, ne donne pas de courant ([partie&nbsp;5](../tqc5/)).
 - Les boosts seuls ne forment pas un groupe&nbsp;: il faut leur adjoindre les rotations.
 
 </div>

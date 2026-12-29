@@ -76,7 +76,7 @@ Le premier terme dit qu'un atome gagne de l'énergie $\mu$ à entrer dans le liq
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:520px"><img src="/symbris.png" alt="Potentiel en forme de fond de bouteille, et vue de dessus avec le cercle des minima"></div>
-<p class="schema-cap">Le même dessin qu'à la partie&nbsp;9. Le rayon du creux donne la densité, $n=\mu/g$. L'angle est libre, et le liquide en choisit un.</p>
+<p class="schema-cap">Le même dessin qu'à la <a href="../tqc9/">partie&nbsp;9</a>. Le rayon du creux donne la densité, $n=\mu/g$. L'angle est libre, et le liquide en choisit un.</p>
 </div>
 
 **Un liquide superfluide est un liquide qui s'est mis d'accord sur un angle.**
@@ -160,7 +160,7 @@ Hiver 1937. À Moscou, Piotr Kapitsa découvre que l'hélium coule sans viscosit
 
 Pourquoi les excitations d'un superfluide sont-elles des sons, et pas des atomes qui sautent&nbsp;? Regardons le chapeau. Autour du vide choisi, il y a deux directions&nbsp;: vers la paroi, on change la **longueur** de la flèche, donc la densité&nbsp;; le long du creux, on change son **angle**.
 
-À la partie&nbsp;9, cela faisait deux particules&nbsp;: une lourde et une sans masse. Ici, il n'y en a qu'une. Regardez ce que font la densité et l'angle.
+À la [partie&nbsp;9](../tqc9/), cela faisait deux particules&nbsp;: une lourde et une sans masse. Ici, il n'y en a qu'une. Regardez ce que font la densité et l'angle.
 
 - Si l'angle varie d'un point à l'autre, le liquide coule, donc la **densité** change.
 - Si la densité est trop forte quelque part, les atomes s'y repoussent, leur énergie est plus élevée. Or une énergie est une vitesse de rotation de la phase&nbsp;: l'**angle** change.
@@ -253,7 +253,7 @@ Un nombre entier, encore, et pour la même raison qu'à la [partie&nbsp;10](../t
 
 ### Les tourbillons
 
-Que se passe-t-il si l'on insiste&nbsp;? Si $n=1$ sur un grand cercle, alors, en resserrant le cercle, on trouve encore 1, et encore 1. Au centre, la flèche devrait pointer partout à la fois. Le liquide n'a qu'une issue&nbsp;: s'effacer. Au cœur du tourbillon, il n'y a plus de superfluide. C'est le **vortex** de la partie&nbsp;10, et celui-ci mouille.
+Que se passe-t-il si l'on insiste&nbsp;? Si $n=1$ sur un grand cercle, alors, en resserrant le cercle, on trouve encore 1, et encore 1. Au centre, la flèche devrait pointer partout à la fois. Le liquide n'a qu'une issue&nbsp;: s'effacer. Au cœur du tourbillon, il n'y a plus de superfluide. C'est le **vortex** de la [partie&nbsp;10](../tqc10/), et celui-ci mouille.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">un tourbillon</div>
@@ -266,10 +266,10 @@ Son cœur a la largeur d'un atome. Sa longueur est celle du seau.
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:420px"><img src="/vortexenroulements.png" alt="Quatre champs de flèches d&#x27;enroulement 1, 1, moins 1 et 2"></div>
-<p class="schema-cap">Les nœuds de la partie&nbsp;10. Les flèches donnent maintenant l'angle de l'hélium. Un superfluide préfère toujours deux tourbillons simples (a) à un tourbillon double (d).</p>
+<p class="schema-cap">Les nœuds de la <a href="../tqc10/">partie&nbsp;10</a>. Les flèches donnent maintenant l'angle de l'hélium. Un superfluide préfère toujours deux tourbillons simples (a) à un tourbillon double (d).</p>
 </div>
 
-À la partie&nbsp;10, nous avions buté sur un problème&nbsp;: l'énergie d'un tel vortex grandit sans limite avec la taille du système, comme un logarithme. Un champ de jauge venait le sauver. L'hélium n'a pas de charge, donc pas de champ de jauge. Rien ne vient le sauver, sauf... le bord du seau. L'énergie est grande mais finie, et il faut que la rotation la paie.
+À la [partie&nbsp;10](../tqc10/), nous avions buté sur un problème&nbsp;: l'énergie d'un tel vortex grandit sans limite avec la taille du système, comme un logarithme. Un champ de jauge venait le sauver. L'hélium n'a pas de charge, donc pas de champ de jauge. Rien ne vient le sauver, sauf... le bord du seau. L'énergie est grande mais finie, et il faut que la rotation la paie.
 
 <details class="encadre calcul">
 <summary class="encadre-titre">Le prix d'un tourbillon</summary>

@@ -32,7 +32,7 @@ Le chemin&nbsp;:
 
 ### Du lagrangien au hamiltonien
 
-La partie&nbsp;0 a tout construit sur l'action. Où est passée l'énergie&nbsp;? Cherchons ce qui se conserve quand les lois ne changent pas avec le temps, c'est-à-dire quand $L(q,\dot q)$ ne contient pas $t$ explicitement. Le lagrangien varie parce que $q$ et $\dot q$ varient&nbsp;:
+La [partie&nbsp;0](../tqc0/) a tout construit sur l'action. Où est passée l'énergie&nbsp;? Cherchons ce qui se conserve quand les lois ne changent pas avec le temps, c'est-à-dire quand $L(q,\dot q)$ ne contient pas $t$ explicitement. Le lagrangien varie parce que $q$ et $\dot q$ varient&nbsp;:
 
 <p>$$\frac{{\mathrm{d}} L}{{\mathrm{d}} t} = \frac{\partial L}{\partial q}\,\dot q+\frac{\partial L}{\partial\dot q}\,\ddot q$$</p>
 
@@ -155,7 +155,7 @@ La loi d'inertie de Galilée et le paradoxe des jumeaux sont donc le même énon
 <div class="encadre">
 <div class="encadre-titre">Chaque particule est une horloge</div>
 
-Mettons bout à bout deux choses que nous savons. Une histoire porte une flèche d'angle $S/\hbar$ (partie&nbsp;0). L'action vaut $-mc^2\tau$. Donc la flèche d'une particule **tourne à un rythme constant dans son temps propre**, de $mc^2/h$ tours par seconde. Pour un électron, cela fait $1{,}2\times10^{20}$ tours par seconde. La masse d'une particule est la fréquence de son horloge interne&nbsp;: c'est l'idée d'où partit de Broglie en 1923. Cette lecture resservira tout au long de ces notes.
+Mettons bout à bout deux choses que nous savons. Une histoire porte une flèche d'angle $S/\hbar$ ([partie&nbsp;0](../tqc0/)). L'action vaut $-mc^2\tau$. Donc la flèche d'une particule **tourne à un rythme constant dans son temps propre**, de $mc^2/h$ tours par seconde. Pour un électron, cela fait $1{,}2\times10^{20}$ tours par seconde. La masse d'une particule est la fréquence de son horloge interne&nbsp;: c'est l'idée d'où partit de Broglie en 1923. Cette lecture resservira tout au long de ces notes.
 
 </div>
 
@@ -221,7 +221,7 @@ Pour l'instant, l'image est un simple décor. Elle deviendra essentielle quand n
 
 ### Densité lagrangienne et hamiltonienne
 
-Le plus simple des champs est déjà connu&nbsp;: c'est la chaîne de masses et de ressorts de la partie&nbsp;1, vue de si loin que l'on ne distingue plus les masses. La position $q\_j$ de la masse $j$ devient la hauteur $\phi(x)$ d'une corde continue, et la différence entre voisines devient une pente&nbsp;:
+Le plus simple des champs est déjà connu&nbsp;: c'est la chaîne de masses et de ressorts de la [partie&nbsp;1](../tqc1/), vue de si loin que l'on ne distingue plus les masses. La position $q\_j$ de la masse $j$ devient la hauteur $\phi(x)$ d'une corde continue, et la différence entre voisines devient une pente&nbsp;:
 
 <p>$$L = \int{\mathrm{d}} x\left[\tfrac12\rho\,(\partial_t\phi)^2-\tfrac12\mathcal T\,(\partial_x\phi)^2\right]$$</p>
 
@@ -272,7 +272,7 @@ et la relation $E=\boldsymbol{p}^2/2m$ devient l'équation de Schrödinger. Appl
 
 <p>$${\mathrm{i}}\,\partial_t\phi = \sqrt{-\boldsymbol{\nabla}^2+m^2}\;\phi$$</p>
 
-Que faire de la racine carrée d'une dérivée&nbsp;? On peut essayer de l'extraire pour de bon&nbsp;; Dirac y parviendra, et ce sera la partie&nbsp;14. Pour l'instant, esquivons, en partant du carré, $E^2=\boldsymbol{p}^2+m^2$.
+Que faire de la racine carrée d'une dérivée&nbsp;? On peut essayer de l'extraire pour de bon&nbsp;; Dirac y parviendra, et ce sera la [partie&nbsp;14](../tqc13/). Pour l'instant, esquivons, en partant du carré, $E^2=\boldsymbol{p}^2+m^2$.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">équation de Klein-Gordon</div>
@@ -376,7 +376,7 @@ L'image qui en résulte est saisissante. Une seule ligne qui zigzague dans l'esp
 
 La densité $\rho$ retrouve elle aussi un sens&nbsp;: ce n'est pas une probabilité, c'est une densité de **charge**, qui a parfaitement le droit d'être négative.
 
-Mais voyez ce qu'il a fallu abandonner. Le nombre de particules n'est plus fixé&nbsp;: des paires naissent et meurent. Aucune fonction d'onde «&nbsp;d'une particule&nbsp;» ne peut raconter cela. Il faut un langage où l'on crée et détruit&nbsp;: celui de la partie&nbsp;1.
+Mais voyez ce qu'il a fallu abandonner. Le nombre de particules n'est plus fixé&nbsp;: des paires naissent et meurent. Aucune fonction d'onde «&nbsp;d'une particule&nbsp;» ne peut raconter cela. Il faut un langage où l'on crée et détruit&nbsp;: celui de la [partie&nbsp;1](../tqc1/).
 
 <div class="encadre anecdote">
 <div class="encadre-titre">«&nbsp;C'est toujours le même électron&nbsp;!&nbsp;»</div>
@@ -412,7 +412,7 @@ On a ajouté les ressorts au sol&nbsp;: un coût à être non nul, au carré. L'
 
 <p>$${\mathcal{L}} = \tfrac12(\partial_\mu\phi)^2-\tfrac12m^2\phi^2+J(x)\,\phi$$</p>
 
-La fonction $J(x)$ est une main qui appuie sur la corde. L'équation devient $(\partial^2+m^2)\phi = J$. C'est ainsi que l'on crée des ondes, et nous en ferons un outil redoutable&nbsp;: pour interroger un champ, on le touche et l'on regarde comment il réagit (partie&nbsp;8).
+La fonction $J(x)$ est une main qui appuie sur la corde. L'équation devient $(\partial^2+m^2)\phi = J$. C'est ainsi que l'on crée des ondes, et nous en ferons un outil redoutable&nbsp;: pour interroger un champ, on le touche et l'on regarde comment il réagit ([partie&nbsp;8](../tqc8/)).
 
 ### La théorie $\phi^4$
 
@@ -422,7 +422,7 @@ Les ressorts au sol ne sont plus parfaits&nbsp;: ils durcissent quand on les ét
 
 <p>$$(\partial^2+m^2)\,\phi = -\frac{\lambda}{3!}\,\phi^3$$</p>
 
-n'est plus linéaire. Deux ondes qui se croisent se gênent&nbsp;: là où l'une est déjà passée, la corde est plus raide pour l'autre. **Une interaction est tout ce qui dépasse le carré.** Le prix est qu'on ne sait plus résoudre exactement&nbsp;; les parties&nbsp;6 et&nbsp;7 apprendront à le faire par approximations successives. Le $4!$ est une politesse, qui simplifiera les comptes.
+n'est plus linéaire. Deux ondes qui se croisent se gênent&nbsp;: là où l'une est déjà passée, la corde est plus raide pour l'autre. **Une interaction est tout ce qui dépasse le carré.** Le prix est qu'on ne sait plus résoudre exactement&nbsp;; les [parties&nbsp;6](../tqc6/) et&nbsp;[7](../tqc7/) apprendront à le faire par approximations successives. Le $4!$ est une politesse, qui simplifiera les comptes.
 
 ### Deux champs scalaires
 
@@ -433,7 +433,7 @@ n'est plus linéaire. Deux ondes qui se croisent se gênent&nbsp;: là où l'une
 
 Deux cordes de même masse, qui interagissent. Remarquez que $\phi\_1$ et $\phi\_2$ n'apparaissent que par $\phi\_1^2+\phi\_2^2$, le carré d'une longueur. Dessinons un plan imaginaire, d'axes $\phi\_1$ et $\phi\_2$&nbsp;: on peut le faire tourner sans que rien ne change.
 
-Cette rotation n'a pas lieu dans l'espace où nous vivons. Elle a lieu dans la fibre, dans l'espace des valeurs du champ. C'est une **symétrie interne**. La partie&nbsp;3 montrera qu'une telle symétrie impose l'existence d'une quantité conservée.
+Cette rotation n'a pas lieu dans l'espace où nous vivons. Elle a lieu dans la fibre, dans l'espace des valeurs du champ. C'est une **symétrie interne**. La [partie&nbsp;3](../tqc3/) montrera qu'une telle symétrie impose l'existence d'une quantité conservée.
 
 ### Champ scalaire complexe
 
@@ -457,7 +457,7 @@ La rotation est devenue une multiplication par une phase, $\psi\to{\mathrm{e}}^{
 &amp;\quad+\tfrac12(\partial_\mu\phi)^2-\tfrac12\mu^2\phi^2-g\,\psi^\dagger\psi\,\phi
 \end{aligned}$$</p>
 
-Un champ complexe $\psi$ (particules et antiparticules de masse $m$) et un champ réel $\phi$ (masse $\mu$), couplés. Comparez le dernier terme avec $J\phi$&nbsp;: ici, c'est $\psi^\dagger\psi$, la présence de particules $\psi$, qui appuie sur la corde $\phi$. Une particule en remue une autre par l'intermédiaire d'un champ. C'est une maquette de l'électrodynamique, avec des électrons sans spin et une lumière simplifiée&nbsp;; elle nous servira de terrain d'entraînement dans la partie&nbsp;7.
+Un champ complexe $\psi$ (particules et antiparticules de masse $m$) et un champ réel $\phi$ (masse $\mu$), couplés. Comparez le dernier terme avec $J\phi$&nbsp;: ici, c'est $\psi^\dagger\psi$, la présence de particules $\psi$, qui appuie sur la corde $\phi$. Une particule en remue une autre par l'intermédiaire d'un champ. C'est une maquette de l'électrodynamique, avec des électrons sans spin et une lumière simplifiée&nbsp;; elle nous servira de terrain d'entraînement dans la [partie&nbsp;7](../tqc7/).
 
 ## À retenir
 

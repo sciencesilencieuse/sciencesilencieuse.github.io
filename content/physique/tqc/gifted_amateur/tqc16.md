@@ -99,7 +99,7 @@ Pour en tirer un nombre, on additionne tous les colliers possibles&nbsp;: le pho
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:340px"><img src="/dysonphoton.png" alt="Somme géométrique des insertions dans une ligne de photon"></div>
-<p class="schema-cap">Une série géométrique, comme à la partie&nbsp;12.</p>
+<p class="schema-cap">Une série géométrique, comme à la <a href="../tqc11/">partie&nbsp;12</a>.</p>
 </div>
 
 L'identité de Ward impose la forme de la perle&nbsp;: $\tilde\Pi^{\mu\nu}=(q^2g^{\mu\nu}-q^\mu q^\nu)\\,\tilde\Pi(q^2)$. Une seule fonction inconnue, donc, et le facteur $q^2$ devant a une conséquence immense.
@@ -156,7 +156,7 @@ Une boucle de fermions apporte un signe moins et une trace&nbsp;:
 
 <p>$${\mathrm{i}}\tilde\Pi^{\mu\nu} = -(-{\mathrm{i}} e)^2\!\int\!\frac{{\mathrm{d}}^4p}{(2\pi)^4}\,\mathrm{Tr}\left[\gamma^\mu\frac{{\mathrm{i}}}{{\not{p}}-m}\gamma^\nu\frac{{\mathrm{i}}}{{\not{p}}+{\not{q}}-m}\right]$$</p>
 
-On réunit les deux dénominateurs avec un paramètre $x$ (l'astuce de Feynman, partie&nbsp;12), on décale $p$, et on trouve un logarithme de la coupure&nbsp;: $\ln\Lambda^2/(m^2-x(1-x)q^2)$. La soustraction en $q=0$ élimine $\Lambda$.
+On réunit les deux dénominateurs avec un paramètre $x$ (l'astuce de Feynman, [partie&nbsp;12](../tqc11/)), on décale $p$, et on trouve un logarithme de la coupure&nbsp;: $\ln\Lambda^2/(m^2-x(1-x)q^2)$. La soustraction en $q=0$ élimine $\Lambda$.
 
 </details>
 

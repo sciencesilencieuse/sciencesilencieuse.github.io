@@ -276,7 +276,7 @@ Allumons $\lambda$. Les modes rapides influencent maintenant les lents. À une b
 <p class="schema-cap">À gauche, la correction de $m^2$. À droite, celle de $\lambda$.</p>
 </div>
 
-Ce sont les deux contretermes utiles de la partie&nbsp;12, vus autrement. Ce n'est pas un hasard&nbsp;: un couplage «&nbsp;pertinent&nbsp;» et un diagramme «&nbsp;divergent&nbsp;» sont une seule et même chose.
+Ce sont les deux contretermes utiles de la [partie&nbsp;12](../tqc11/), vus autrement. Ce n'est pas un hasard&nbsp;: un couplage «&nbsp;pertinent&nbsp;» et un diagramme «&nbsp;divergent&nbsp;» sont une seule et même chose.
 
 Reculons par petits pas, $b=1+{\mathrm{d}}\ell$. Avec $\Lambda=1$ et près de quatre dimensions, on obtient
 

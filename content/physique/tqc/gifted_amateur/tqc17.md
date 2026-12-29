@@ -178,7 +178,7 @@ Trois faits, apparemment sans rapport&nbsp;:
 - l'électron a une masse&nbsp;;
 - le photon n'en a pas.
 
-Les deux premiers se contredisent. À la partie&nbsp;14, nous avons vu que la masse est ce qui change un électron gauche en électron droit. Si une symétrie fait tourner les électrons gauches avec les neutrinos, et laisse les droits tranquilles, alors gauche et droit ne sont pas de même nature. Un terme qui change l'un en l'autre est interdit. **La symétrie de l'interaction faible interdit à l'électron d'avoir une masse.**
+Les deux premiers se contredisent. À la [partie&nbsp;14](../tqc13/), nous avons vu que la masse est ce qui change un électron gauche en électron droit. Si une symétrie fait tourner les électrons gauches avec les neutrinos, et laisse les droits tranquilles, alors gauche et droit ne sont pas de même nature. Un terme qui change l'un en l'autre est interdit. **La symétrie de l'interaction faible interdit à l'électron d'avoir une masse.**
 
 Et pourtant, nous connaissons un endroit où une symétrie semble interdire une masse, et où la masse est là quand même&nbsp;: un morceau de plomb froid, à la [partie&nbsp;19](../supraconducteurs/). Le photon y est lourd parce que le métal s'est choisi un angle.
 
@@ -249,7 +249,7 @@ Le neutrino, qui n'a pas de partenaire droit, reste sans masse.
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:240px"><img src="/couplagefermionhiggs.png" alt="L&#x27;électron alterne entre gauche et droite en rebondissant sur le champ de Higgs du vide"></div>
-<p class="schema-cap">Le zigzag de la partie&nbsp;14, enfin expliqué&nbsp;: à chaque virage, l'électron rencontre le champ de Higgs.</p>
+<p class="schema-cap">Le zigzag de la <a href="../tqc13/">partie&nbsp;14</a>, enfin expliqué&nbsp;: à chaque virage, l'électron rencontre le champ de Higgs.</p>
 </div>
 
 Il y a là une prédiction. Les vibrations du champ, qui sont la particule de Higgs, se couplent à chaque particule **en proportion de sa masse**. On l'a vérifié depuis, du muon au quark top, sur trois ordres de grandeur. Et le quark top, avec ses 173&nbsp;GeV, a un couplage $G=0{,}99$. C'est la seule masse «&nbsp;naturelle&nbsp;» de la liste. Pourquoi celle de l'électron est trois cent mille fois plus petite, personne ne le sait.

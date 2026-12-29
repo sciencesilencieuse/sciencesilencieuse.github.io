@@ -215,7 +215,7 @@ Pour connaître la probabilité de chaque angle, il faut la dynamique. Il y a de
 
 Oui, le second dit que l'électron émet la lumière avant de l'avoir reçue. Ce n'est pas plus choquant que l'oncle de la [partie&nbsp;7](../tqc7/)&nbsp;: ces diagrammes n'ont pas d'horloge, et il faut les deux.
 
-La ligne intérieure porte $p\_1+p\_2$ dans le premier, $p\_1-p\_4$ dans le second. Avec les notations de la partie&nbsp;7,
+La ligne intérieure porte $p\_1+p\_2$ dans le premier, $p\_1-p\_4$ dans le second. Avec les notations de la [partie&nbsp;7](../tqc7/),
 
 <p>$$s = (p_1+p_2)^2\qquad t = (p_1-p_3)^2\qquad u = (p_1-p_4)^2$$</p>
 
@@ -340,7 +340,7 @@ L'amplitude se croise, mais pas la section efficace&nbsp;: celle-ci dépend auss
 
 </div>
 
-**Et maintenant&nbsp;?** Tous ces calculs utilisent les diagrammes les plus simples. Le suivant contient une boucle, et il est infini. Mais nous avons appris à la partie&nbsp;12 à ne plus avoir peur. La [partie&nbsp;17](../tqc16/) ose, et obtient en récompense le nombre le plus précis de toute la science.
+**Et maintenant&nbsp;?** Tous ces calculs utilisent les diagrammes les plus simples. Le suivant contient une boucle, et il est infini. Mais nous avons appris à la [partie&nbsp;12](../tqc11/) à ne plus avoir peur. La [partie&nbsp;17](../tqc16/) ose, et obtient en récompense le nombre le plus précis de toute la science.
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
 <a class="tqc-prec" href="../tqc14/">‹ Partie 15</a>

@@ -98,7 +98,7 @@ Yakir Aharonov et David Bohm publient leur prédiction en 1959, sans savoir que 
 
 ### Les kinks
 
-Un ruban traverse une vallée, puis une autre. Reprenons le potentiel de la partie&nbsp;9, à une dimension d'espace, avec deux vides, $\phi=+v$ et $\phi=-v$&nbsp;:
+Un ruban traverse une vallée, puis une autre. Reprenons le potentiel de la [partie&nbsp;9](../tqc9/), à une dimension d'espace, avec deux vides, $\phi=+v$ et $\phi=-v$&nbsp;:
 
 <p>$$U(\phi) = \frac\lambda4\,(v^2-\phi^2)^2$$</p>
 
@@ -183,7 +183,7 @@ Remarquez aussi l'absente&nbsp;: la métrique $g\_{\mu\nu}$. Elle dit ce que mes
 
 ### Les vortex
 
-Passons à deux dimensions d'espace, avec un champ complexe et le chapeau de la partie&nbsp;9. Les vides forment maintenant un **cercle**. Et l'horizon du plan, vu de très loin, est aussi un cercle. En faisant le tour de l'horizon, quel vide rencontre-t-on&nbsp;? Un cercle s'enroule sur un cercle&nbsp;: la réponse est un nombre de tours.
+Passons à deux dimensions d'espace, avec un champ complexe et le chapeau de la [partie&nbsp;9](../tqc9/). Les vides forment maintenant un **cercle**. Et l'horizon du plan, vu de très loin, est aussi un cercle. En faisant le tour de l'horizon, quel vide rencontre-t-on&nbsp;? Un cercle s'enroule sur un cercle&nbsp;: la réponse est un nombre de tours.
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">vortex</div>
@@ -251,7 +251,7 @@ En 1953, Alexei Abrikosov montre à son maître Lev Landau qu'un supraconducteur
 <div class="encadre">
 <div class="encadre-titre">Une transition que personne n'attendait</div>
 
-La partie&nbsp;9 affirme qu'aucun ordre n'est possible à deux dimensions. C'est vrai, et pourtant il se passe quelque chose. À basse température, les vortex sont liés en paires $(+1,-1)$, et le système est presque ordonné. Un vortex seul coûte une énergie $\pi v^2\ln(L/a)$, mais il a $(L/a)^2$ places possibles, donc une entropie $2k\_B\ln(L/a)$. Les deux grandissent de la même façon&nbsp;! Au-dessus d'une température précise, $k\_BT=\pi v^2/2$, l'entropie l'emporte, et les paires se brisent toutes ensemble. Berezinskii, Kosterlitz et Thouless ont découvert cette transition au début des années 1970. Nobel 2016.
+La [partie&nbsp;9](../tqc9/) affirme qu'aucun ordre n'est possible à deux dimensions. C'est vrai, et pourtant il se passe quelque chose. À basse température, les vortex sont liés en paires $(+1,-1)$, et le système est presque ordonné. Un vortex seul coûte une énergie $\pi v^2\ln(L/a)$, mais il a $(L/a)^2$ places possibles, donc une entropie $2k\_B\ln(L/a)$. Les deux grandissent de la même façon&nbsp;! Au-dessus d'une température précise, $k\_BT=\pi v^2/2$, l'entropie l'emporte, et les paires se brisent toutes ensemble. Berezinskii, Kosterlitz et Thouless ont découvert cette transition au début des années 1970. Nobel 2016.
 
 </div>
 

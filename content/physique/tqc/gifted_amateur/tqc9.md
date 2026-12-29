@@ -95,7 +95,7 @@ Pour une balle, $S/\hbar$ vaut environ $10^{34}$. Déformez un chemin d'un cheve
 <p class="schema-cap">Seuls les voisins immédiats du chemin classique s'entraident. Les chemins lointains (en pointillés) se neutralisent entre eux.</p>
 </div>
 
-$\delta S=0$, ce sont les équations de Lagrange. Le principe de moindre action, si mystérieux à la partie&nbsp;0, n'est que la règle de survie dans une foule de flèches.
+$\delta S=0$, ce sont les équations de Lagrange. Le principe de moindre action, si mystérieux à la [partie&nbsp;0](../tqc0/), n'est que la règle de survie dans une foule de flèches.
 
 ### L'arsenal gaussien
 
@@ -172,7 +172,7 @@ Une gaussienne&nbsp;! L'inverse de $\partial^2+m^2$ est ${\mathrm{i}}\Delta$, av
 
 </div>
 
-L'exposant est l'haltère de la partie&nbsp;8&nbsp;: deux sources reliées par un propagateur.
+L'exposant est l'haltère de la [partie&nbsp;8](../tqc8/)&nbsp;: deux sources reliées par un propagateur.
 
 ### Les règles de Feynman, gratuitement
 
@@ -409,7 +409,7 @@ Quand une symétrie locale est brisée, le mode de Goldstone disparaît, et le c
 
 Faisons les comptes. Avant&nbsp;: deux champs scalaires, et un photon sans masse avec deux polarisations, soit quatre. Après&nbsp;: un scalaire massif, et un vecteur massif avec trois polarisations, soit quatre. Le compte est bon&nbsp;: le Goldstone est devenu la troisième polarisation, celle qui manquait au photon pour avoir une masse. Comme disait Sidney Coleman, **le photon a mangé le boson de Goldstone, et il a grossi**.
 
-Cela se produit dans tout supraconducteur&nbsp;: le photon y devient massif, donc de courte portée, et le champ magnétique est expulsé. L'aimant qui lévite au-dessus d'une céramique refroidie est une démonstration du mécanisme de Higgs. À la partie&nbsp;20, le même mécanisme donnera leur masse au $W$ et au $Z$. Le scalaire qui reste, $\chi$, est le boson de Higgs, trouvé au CERN en juillet 2012, quarante-huit ans après sa prédiction.
+Cela se produit dans tout supraconducteur&nbsp;: le photon y devient massif, donc de courte portée, et le champ magnétique est expulsé. L'aimant qui lévite au-dessus d'une céramique refroidie est une démonstration du mécanisme de Higgs. À la [partie&nbsp;20](../tqc17/), le même mécanisme donnera leur masse au $W$ et au $Z$. Le scalaire qui reste, $\chi$, est le boson de Higgs, trouvé au CERN en juillet 2012, quarante-huit ans après sa prédiction.
 
 ### L'ordre en basse dimension
 

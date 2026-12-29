@@ -20,7 +20,7 @@ Leyde, 8 avril 1911. Heike Kamerlingh Onnes est le seul homme au monde à possé
 
 Il a fallu quarante-six ans pour comprendre. Einstein, Bohr, Heisenberg, Landau et Feynman s'y sont cassé les dents. C'est que la réponse demandait plusieurs miracles à la fois&nbsp;: que des électrons s'attirent, que des fermions se comportent en bosons, et que **la lumière devienne lourde**.
 
-Ce dernier miracle n'est pas une façon de parler. Dans un morceau de plomb froid, le photon a une masse, au sens exact de la partie&nbsp;4. Il l'acquiert par le mécanisme de Higgs, inventé là, dans un métal, avant que l'on songe à l'appliquer à l'Univers.
+Ce dernier miracle n'est pas une façon de parler. Dans un morceau de plomb froid, le photon a une masse, au sens exact de la [partie&nbsp;4](../tqc4/). Il l'acquiert par le mécanisme de Higgs, inventé là, dans un métal, avant que l'on songe à l'appliquer à l'Univers.
 
 Le chemin&nbsp;:
 
@@ -209,7 +209,7 @@ Dans l'hélium, la phase pouvait onduler d'un point à l'autre, et cela donnait 
 
 <p>$$\boldsymbol{C} = \boldsymbol{A}-\frac\hbar q\,\boldsymbol{\nabla}\theta$$</p>
 
-C'est celle de la partie&nbsp;9. Le son de l'hélium a disparu&nbsp;: il est devenu un morceau du champ électromagnétique.
+C'est celle de la [partie&nbsp;9](../tqc9/). Le son de l'hélium a disparu&nbsp;: il est devenu un morceau du champ électromagnétique.
 
 ### Le courant sans pile
 
@@ -252,7 +252,7 @@ avec $\lambda\_L$ de l'ordre de quelques dizaines de nanomètres.
 
 L'aimant n'entre pas. Il n'entre pas parce que son champ a une **portée**. Et à la [partie&nbsp;6](../tqc6/), nous avons appris à lire une portée&nbsp;: c'est l'inverse d'une masse. Une force portée par une particule sans masse va à l'infini&nbsp;; par une particule de masse $M$, elle s'éteint sur la distance $1/M$.
 
-**Dans un supraconducteur, le photon est lourd.** Et combien pèse-t-il&nbsp;? Regardez bien&nbsp;: $\frac{\mu\_0ne^2}m$, c'est $\omega\_p^2/c^2$, avec la fréquence de plasma de la partie&nbsp;18.
+**Dans un supraconducteur, le photon est lourd.** Et combien pèse-t-il&nbsp;? Regardez bien&nbsp;: $\frac{\mu\_0ne^2}m$, c'est $\omega\_p^2/c^2$, avec la fréquence de plasma de la [partie&nbsp;18](../tqc18/).
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">la masse du photon</div>
@@ -261,7 +261,7 @@ L'aimant n'entre pas. Il n'entre pas parce que son champ a une **portée**. Et �
 
 </div>
 
-Pour l'aluminium, 15 électronvolts. La boucle est magnifique. À la partie&nbsp;4, un photon massif avait **trois** façons de vibrer, au lieu de deux pour la lumière ordinaire&nbsp;: la troisième dans le sens de sa marche. D'où vient-elle&nbsp;? C'est le son de l'hélium, avalé. Et nous la connaissions déjà sous un autre nom&nbsp;: c'est le plasmon.
+Pour l'aluminium, 15 électronvolts. La boucle est magnifique. À la [partie&nbsp;4](../tqc4/), un photon massif avait **trois** façons de vibrer, au lieu de deux pour la lumière ordinaire&nbsp;: la troisième dans le sens de sa marche. D'où vient-elle&nbsp;? C'est le son de l'hélium, avalé. Et nous la connaissions déjà sous un autre nom&nbsp;: c'est le plasmon.
 
 <div class="encadre">
 <div class="encadre-titre">Un métal ordinaire ne le fait-il pas déjà&nbsp;?</div>
@@ -297,7 +297,7 @@ Fin 1962, Philip Anderson explique dans un article que, dans un supraconducteur,
 
 ### Faire un tour
 
-Si le métal a la forme d'un anneau, la phase doit se raccorder après un tour. Nous avons fait ce calcul à la partie&nbsp;10&nbsp;: le flux magnétique dans le trou est un multiple entier de $h/q$. En 1961, deux équipes, à Stanford et à Munich, le mesurent dans de minuscules tubes d'étain et de plomb. Les entiers sont là. Et le quantum est $h/2e$, pas $h/e$&nbsp;: **la nature écrit elle-même que les électrons vont par deux.**
+Si le métal a la forme d'un anneau, la phase doit se raccorder après un tour. Nous avons fait ce calcul à la [partie&nbsp;10](../tqc10/)&nbsp;: le flux magnétique dans le trou est un multiple entier de $h/q$. En 1961, deux équipes, à Stanford et à Munich, le mesurent dans de minuscules tubes d'étain et de plomb. Les entiers sont là. Et le quantum est $h/2e$, pas $h/e$&nbsp;: **la nature écrit elle-même que les électrons vont par deux.**
 
 C'est aussi pourquoi le courant de l'anneau de plomb ne s'use pas. Pour perdre un quantum, un tourbillon de flux doit traverser tout le fil. À basse température, il faudrait l'attendre bien plus longtemps que l'âge de l'Univers.
 

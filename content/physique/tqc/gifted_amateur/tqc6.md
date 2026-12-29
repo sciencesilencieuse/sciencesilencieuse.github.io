@@ -110,7 +110,7 @@ Pour aller de $x\'$ à $x$, la particule passe forcément quelque part à mi-par
 
 <p>$$G^+(x,x') = {\mathrm{i}}\int{\mathrm{d}} x''\,G^+(x,x'')\,G^+(x'',x')$$</p>
 
-On retrouve les deux règles de la partie&nbsp;0. Des étapes **successives**&nbsp;: on multiplie. Des chemins **indiscernables**&nbsp;: on additionne. C'est aussi le principe de Huygens, où chaque point atteint devient une nouvelle source.
+On retrouve les deux règles de la [partie&nbsp;0](../tqc0/). Des étapes **successives**&nbsp;: on multiplie. Des chemins **indiscernables**&nbsp;: on additionne. C'est aussi le principe de Huygens, où chaque point atteint devient une nouvelle source.
 
 ### Représentation spectrale
 
@@ -190,7 +190,7 @@ C'est une série géométrique, comme $1+x+x^2+\dots=\frac1{1-x}$. On peut donc 
 <p class="schema-cap">La même somme, en images. Une infinité de chocs ne fait finalement que <b>déplacer le pôle</b>.</p>
 </div>
 
-Retenez cette dernière observation. Traverser un milieu où l'on se cogne sans arrêt ne change pas la nature de la particule, mais sa note, c'est-à-dire sa masse. La partie&nbsp;12 en fera la **renormalisation**.
+Retenez cette dernière observation. Traverser un milieu où l'on se cogne sans arrêt ne change pas la nature de la particule, mais sa note, c'est-à-dire sa masse. La [partie&nbsp;12](../tqc11/) en fera la **renormalisation**.
 
 ## Propagateurs et champs
 
@@ -208,7 +208,7 @@ Notez d'où vient ce résultat&nbsp;: du commutateur $\[{\hat{a}},{\hat{a}^\dagg
 
 ### Causalité
 
-Regardons $D$ pour deux points hors d'atteinte, à un même instant, séparés de $r$. On trouve $D\sim{\mathrm{e}}^{-mr}$. Petit, mais pas nul. Notre vieille inquiétude de la partie&nbsp;3 est revenue&nbsp;: le champ franchit-il le cône de lumière&nbsp;?
+Regardons $D$ pour deux points hors d'atteinte, à un même instant, séparés de $r$. On trouve $D\sim{\mathrm{e}}^{-mr}$. Petit, mais pas nul. Notre vieille inquiétude de la [partie&nbsp;3](../tqc3/) est revenue&nbsp;: le champ franchit-il le cône de lumière&nbsp;?
 
 Demandons-nous ce qui serait vraiment scandaleux. Que deux mesures éloignées soient **corrélées** n'a rien de choquant&nbsp;: deux gants séparés le sont aussi. Ce qui ruinerait la relativité, c'est que faire quelque chose en $y$ **change** ce que l'on peut observer en $x$. Une mesure en $y$ ignore une mesure en $x$ si, et seulement si, leur ordre n'importe pas. La bonne question porte donc sur le commutateur&nbsp;:
 
@@ -361,7 +361,7 @@ En 1935, à Osaka, Hideki Yukawa a 27&nbsp;ans et dort mal. La force nucléaire 
 
 </div>
 
-L'interaction faible n'est donc pas faible en elle-même. Elle est **courte**. Quant à la dernière ligne, elle rappelle que notre raisonnement suppose un couplage modéré. Les gluons, qui interagissent entre eux, jouent un autre jeu (partie&nbsp;20).
+L'interaction faible n'est donc pas faible en elle-même. Elle est **courte**. Quant à la dernière ligne, elle rappelle que notre raisonnement suppose un couplage modéré. Les gluons, qui interagissent entre eux, jouent un autre jeu ([partie&nbsp;20](../tqc17/)).
 
 ### Particules réelles, particules virtuelles
 

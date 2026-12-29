@@ -156,7 +156,7 @@ La chiralité, elle, a le même sens pour tous. Mais un électron massif n'en a 
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:420px"><img src="/helchir.png" alt="Hélicité des électrons et des positrons gauches et droits ultrarelativistes"></div>
-<p class="schema-cap">À très grande vitesse. Notez l'inversion pour les positrons&nbsp;: un positron «&nbsp;gauche&nbsp;» a l'hélicité $+1$. Nous verrons pourquoi à la partie&nbsp;15.</p>
+<p class="schema-cap">À très grande vitesse. Notez l'inversion pour les positrons&nbsp;: un positron «&nbsp;gauche&nbsp;» a l'hélicité $+1$. Nous verrons pourquoi à la <a href="../tqc14/">partie&nbsp;15</a>.</p>
 </div>
 
 ### La nature est gauchère

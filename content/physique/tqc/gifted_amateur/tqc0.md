@@ -168,7 +168,7 @@ La trajectoire est la bonne si la somme est nulle à chaque instant.
 
 </div>
 
-Avec $L = \frac12m\dot x^2-V(x)$, on relit $-V\'(x)-m\ddot x=0$, c'est-à-dire Newton. La quantité $\partial L/\partial\dot x$, ici $m\dot x$, est l'impulsion. L'équation dit que l'impulsion change au rythme $\partial L/\partial x$. Notons dès maintenant une conséquence qui deviendra immense dans la partie&nbsp;3&nbsp;: **si $L$ ne dépend pas de $x$, l'impulsion se conserve**.
+Avec $L = \frac12m\dot x^2-V(x)$, on relit $-V\'(x)-m\ddot x=0$, c'est-à-dire Newton. La quantité $\partial L/\partial\dot x$, ici $m\dot x$, est l'impulsion. L'équation dit que l'impulsion change au rythme $\partial L/\partial x$. Notons dès maintenant une conséquence qui deviendra immense dans la [partie&nbsp;3](../tqc3/)&nbsp;: **si $L$ ne dépend pas de $x$, l'impulsion se conserve**.
 
 <details class="encadre calcul">
 <summary class="encadre-titre">La même chose avec un pic de Dirac&nbsp;: la dérivée fonctionnelle</summary>
@@ -318,10 +318,10 @@ Pierre Louis de Maupertuis annonça en 1744 que la nature économise toujours so
 <div class="encadre-titre">Pièges</div>
 
 - «&nbsp;Moindre&nbsp;» action est un abus de langage&nbsp;: l'action est **stationnaire**, pas toujours minimale. Un ressort observé pendant plus d'une demi-période en donne un contre-exemple.
-- $L = T-V$ n'est pas l'énergie. L'énergie est $H=T+V$, qui entre en scène dans la partie&nbsp;2.
+- $L = T-V$ n'est pas l'énergie. L'énergie est $H=T+V$, qui entre en scène dans la [partie&nbsp;2](../tqc2/).
 - On compare des histoires de **même durée** et de mêmes extrémités. Le principe de Maupertuis, lui, fixe l'énergie et laisse la durée libre&nbsp;: les deux ne sont pas interchangeables.
 - Si une extrémité est libre, le terme de bord ne disparaît plus. Le principe impose alors de lui-même une condition au bord, $\partial L/\partial\dot x=0$&nbsp;: l'extrémité libre d'une corde arrive horizontalement.
-- Le pic de Dirac dans la dérivée fonctionnelle est une notation commode, pas une vraie fonction. Multiplier deux pics au même point n'a pas de sens, et c'est de là que viendront les infinis de la partie&nbsp;12.
+- Le pic de Dirac dans la dérivée fonctionnelle est une notation commode, pas une vraie fonction. Multiplier deux pics au même point n'a pas de sens, et c'est de là que viendront les infinis de la [partie&nbsp;12](../tqc11/).
 
 </div>
 
