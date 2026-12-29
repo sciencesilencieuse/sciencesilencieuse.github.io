@@ -508,7 +508,9 @@ L'image qui en résulte est saisissante. Une seule ligne qui zigzague dans l'esp
 <p class="dyn-cap">Le temps va vers le haut. La barre horizontale est le «&nbsp;présent&nbsp;». Une seule ligne d'univers fait demi-tour deux fois&nbsp;; l'observateur, lui, voit une particule seule, puis la naissance d'une paire, puis l'annihilation de l'antiparticule avec la première particule. La charge totale ne change jamais.</p>
 </div>
 
-La densité $\rho$ retrouve elle aussi un sens&nbsp;: ce n'est pas une probabilité, c'est une densité de **charge**, qui a parfaitement le droit d'être négative.
+La densité $\rho$ retrouve elle aussi un sens. Revenons à ce que nous savions d'elle&nbsp;: elle se conserve, et pour une onde plane elle vaut $2|N|^2E$, donc elle a le signe de $E$. Ce signe interdisait d'y voir une probabilité. Or nous venons d'apprendre à le lire&nbsp;: les solutions d'énergie négative décrivent des antiparticules, de charge opposée. **Le signe de $\rho$ distingue donc les deux charges**&nbsp;: positif pour une particule, négatif pour une antiparticule.
+
+Une quantité qui se conserve, et que particules et antiparticules portent avec des signes contraires, c'est exactement ce que l'on demande à une densité de **charge**. Il suffit de multiplier $\rho$ par $q$, la charge d'une particule ($-1$ pour l'électron de l'animation). La densité $\rho$ ne dit donc pas combien il y a de particules, mais combien il y a de particules **moins** combien il y a d'antiparticules. La naissance d'une paire n'y change rien. La [partie&nbsp;3](../tqc3/) confirmera cette lecture par un tout autre chemin, celui des symétries.
 
 Mais voyez ce qu'il a fallu abandonner. Le nombre de particules n'est plus fixé&nbsp;: des paires naissent et meurent. Aucune fonction d'onde «&nbsp;d'une particule&nbsp;» ne peut raconter cela. Il faut un langage où l'on crée et détruit&nbsp;: celui de la [partie&nbsp;1](../tqc1/).
 
