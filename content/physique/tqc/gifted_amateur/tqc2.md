@@ -51,14 +51,16 @@ C'est la quantité conservée lorsque les lois ne dépendent pas du temps&nbsp;:
 
 Pour $L = \frac12m\dot q^2-V$, on a $p=m\dot q$ et $H = \frac12m\dot q^2+V = T+V$, comme il se doit.
 
-L'opération qui fait passer de $L$ à $H$ est géométrique. Traçons $p$ en fonction de la vitesse $v$. Comme $p$ est la pente de $L$, l'aire **sous** la courbe est $L(v)$. L'aire **à gauche** de la courbe est $H(p)$. Ensemble, elles remplissent le rectangle $p\times v$.
+L'opération qui fait passer de $L$ à $H$ est géométrique. Fixons la position et traçons $p$ en fonction de la vitesse $v$. Comme $p$ est la pente de $L$, une fine bande verticale de largeur ${\mathrm{d}} v$ a pour aire $p\\,{\mathrm{d}} v$, c'est-à-dire ${\mathrm{d}} L$. En les ajoutant toutes, on trouve que l'aire **sous** la courbe est $L(v)$. Avec l'aire **à gauche** de la courbe, elle remplit le rectangle de côtés $p$ et $v$. L'aire à gauche vaut donc $pv-L$&nbsp;: c'est $H$, par définition.
+
+On peut aussi découper cette aire de gauche en fines bandes horizontales, de longueur $v$ et d'épaisseur ${\mathrm{d}} p$. On lit alors ${\mathrm{d}} H=v\\,{\mathrm{d}} p$&nbsp;: la vitesse est la pente de $H$, comme l'impulsion est celle de $L$. (Les aires comptent $L$ et $H$ à partir de leur valeur à l'arrêt. Un potentiel $V$, qui ne dépend pas de la vitesse, abaisse simplement $L$ et relève $H$ de la même quantité.)
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:640px"><img src="/tqclegendre.png" alt="L&#x27;aire sous la courbe p(v) est L, l&#x27;aire complémentaire est H, leur somme est le rectangle pv"></div>
 <p class="schema-cap">La transformation de Legendre&nbsp;: $L(v)+H(p) = pv$. La même courbe, regardée depuis l'axe des vitesses ou depuis l'axe des impulsions. Il faut seulement que la courbe monte sans cesse, pour qu'à chaque $v$ corresponde un seul $p$.</p>
 </div>
 
-$L$ se nourrit de positions et de vitesses, $H$ de positions et d'impulsions. En faisant varier $H = p\dot q-L$, les termes en $\delta\dot q$ s'annulent (c'est la définition de $p$), et il reste $\delta H = \dot q\\,\delta p-\dot p\\,\delta q$. On lit&nbsp;:
+$L$ se nourrit de positions et de vitesses, $H$ de positions et d'impulsions. Modifions un peu $q$ et $p$. La vitesse change aussi, mais sa variation $\delta\dot q$ se compense entre $p\\,\dot q$ et $L$, et il reste $\delta H = \dot q\\,\delta p-\dot p\\,\delta q$. Les facteurs de $\delta p$ et de $\delta q$ sont les dérivées partielles de $H$&nbsp;:
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">équations de Hamilton</div>
@@ -66,6 +68,23 @@ $L$ se nourrit de positions et de vitesses, $H$ de positions et d'impulsions. En
 <p>$$\dot q = \frac{\partial H}{\partial p},\qquad\dot p = -\frac{\partial H}{\partial q}$$</p>
 
 </div>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Où est passée la variation de la vitesse&nbsp;?</summary>
+
+Faisons varier séparément les deux morceaux de $H=p\\,\dot q-L$. Le produit donne
+
+<p>$$\delta(p\,\dot q) = \dot q\,\delta p+p\,\delta\dot q$$</p>
+
+et le lagrangien, qui dépend de $q$ et de $\dot q$,
+
+<p>$$\delta L = \frac{\partial L}{\partial q}\,\delta q+\frac{\partial L}{\partial\dot q}\,\delta\dot q = \dot p\,\delta q+p\,\delta\dot q$$</p>
+
+On a utilisé l'équation d'Euler-Lagrange pour le premier terme et la définition de $p$ pour le second. Le même $p\\,\delta\dot q$ figure dans les deux lignes&nbsp;: il disparaît dans la différence.
+
+Cela se voit sur le dessin. Un peu de vitesse en plus élargit le rectangle d'une bande d'aire $p\\,\delta v$, mais cette bande est tout entière sous la courbe. L'aire à gauche, $H$, ne la voit pas&nbsp;: elle ne grandit que si $p$ augmente.
+
+</details>
 
 Une grandeur quelconque $F(q,p)$ évolue alors selon
 
