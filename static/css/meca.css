@@ -7,19 +7,12 @@
 .anim
 {
     max-width: 780px;
-    margin: 1.5em auto;
-    padding: 0.9em 1em 0.6em 1em;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    background: #F8FAFC;
+    margin: 2.2em auto;
 }
 .anim canvas
 {
     display: block;
     width: 100%;
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
 }
 .anim-ctrl
 {
@@ -121,7 +114,6 @@
 }
 @media (max-width: 600px)
 {
-    .anim { padding: 0.7em 0.6em 0.4em 0.6em; }
     .anim-duo { grid-template-columns: 1fr; }
 }
 

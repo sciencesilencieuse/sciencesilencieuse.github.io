@@ -1,28 +1,25 @@
-/* Systèmes dynamiques : cadres des figures et commandes (chargé avec maths.css par csscommun). */
+/* Systèmes dynamiques : figures animées et commandes (chargé avec maths.css par csscommun).
+   Les animations sont intégrées à la page, sans cadre ni fond. Quand le premier dessin est une fenêtre
+   découpée dans quelque chose de plus grand, ajouter la classe « filet » au conteneur de l'animation
+   pour en marquer le bord : <div class="tq-xxx filet"></div>. */
 .dyn-fig
 {
     max-width: 46rem;
-    margin: 1.5em auto;
-    padding: 0.7em 1em 0.5em;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
-    background: #FBFCFE;
+    margin: 2.2em auto;
 }
 .dyn-fig > .fig-titre
 {
     text-align: center;
     font-weight: bold;
     color: #004D80;
-    margin: 0 0 0.5em;
-    padding-bottom: 0.4em;
-    border-bottom: 1px solid #E8EEF4;
+    margin: 0 0 0.6em;
 }
 .dyn-fig > .dyn-cap
 {
     font-size: 0.88em;
     color: #64748B;
     text-align: center;
-    margin: 0.3em auto 0.2em;
+    margin: 0.6em auto 0.2em;
     max-width: 38rem;
 }
 .dyn-stage
@@ -34,10 +31,17 @@
 .dyn-stage canvas
 {
     display: block;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    background: #fff;
     touch-action: manipulation;
+}
+.dyn-stage + .dyn-stage
+{
+    margin-top: 0.8em;
+}
+.filet > .dyn-stage:first-child canvas,
+.filet > .tqc-duo:first-child > div:first-child canvas
+{
+    outline: 1px solid #DDE4EC;
+    outline-offset: -1px;
 }
 .dyn-etq
 {

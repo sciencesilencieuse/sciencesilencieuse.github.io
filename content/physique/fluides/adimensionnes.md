@@ -219,7 +219,7 @@ $$\rho\left(\frac{\partial \vec v}{\partial t} + (\vec v\cdot\vec\nabla)\\,\vec 
 
 <div class="dyn-fig">
 <div class="fig-titre">Écoulement autour d'un cylindre</div>
-<div class="ad-re"></div>
+<div class="ad-re filet"></div>
 <p class="dyn-cap">Le fluide arrive par la gauche. Les points sont des traceurs injectés en continu par un peigne à gauche, comme de la fumée dans une soufflerie&nbsp;; la couleur de fond indique le sens de rotation local du fluide (rouge&nbsp;: rotation dans le sens des aiguilles d'une montre, bleu&nbsp;: dans l'autre sens). Après un changement de Re, l'écoulement met quelques secondes à s'adapter. Simulation par la méthode de Boltzmann sur réseau.</p>
 </div>
 
@@ -252,7 +252,7 @@ $$\rho\\,\frac{\partial \vec v}{\partial t} = -\vec\nabla p + \eta\\,\Delta\vec 
 
 <div class="dyn-fig">
 <div class="fig-titre">Une aile qui bat dans un courant</div>
-<div class="ad-st"></div>
+<div class="ad-st filet"></div>
 <p class="dyn-cap">Coupe d'une aile mince, ou d'une nageoire, qui monte et descend sans tourner dans un courant venant de la gauche&nbsp;; l'amplitude crête à crête vaut une demi-corde, et le curseur règle la fréquence du battement. Couleurs et traceurs comme pour le cylindre. La courbe à droite est le profil de la vitesse horizontale moyenne, trois cordes derrière l'aile&nbsp;: à gauche du pointillé, le fluide est ralenti (sillage&nbsp;: l'aile freine)&nbsp;; à droite, il est accéléré (jet&nbsp;: l'aile propulse). Re&nbsp;=&nbsp;150, simulation par la méthode de Boltzmann sur réseau dans le référentiel de l'aile.</p>
 </div>
 
@@ -376,7 +376,7 @@ Le claquement d'un fouet est un petit bang&nbsp;: la boucle qui parcourt la lani
 
 <div class="dyn-fig">
 <div class="fig-titre">Fronts sonores d'un avion</div>
-<div class="ad-ma"></div>
+<div class="ad-ma filet"></div>
 <p class="dyn-cap">L'avion émet un front d'onde à intervalles réguliers&nbsp;; chaque front s'étend à la vitesse du son autour du point où il a été émis. Le bandeau du bas enregistre l'arrivée des fronts chez l'observateur au sol, le présent étant à droite&nbsp;: les traits rapprochés traduisent un son plus aigu, les traits rouges un bang (plusieurs fronts reçus presque en même temps).</p>
 </div>
 
@@ -417,7 +417,7 @@ Les imprimantes à jet d'encre continu exploitent cette instabilité&nbsp;: une 
 
 <div class="dyn-fig">
 <div class="fig-titre">Un robinet qui goutte ou qui coule</div>
-<div class="ad-we"></div>
+<div class="ad-we filet"></div>
 <p class="dyn-cap">Robinet de 2&nbsp;mm de diamètre, eau, au ralenti&nbsp;; le cadre mesure 5&nbsp;cm de large. Le nombre de Weber est réglé par la vitesse de sortie de l'eau. Le jet est modélisé par l'instabilité de Rayleigh-Plateau, compte tenu de son accélération et de son amincissement sous l'effet de la pesanteur&nbsp;; la goutte pendante se détache quand son poids dépasse la force de tension superficielle (loi de Tate). La transition entre les deux régimes, placée ici vers We&nbsp;=&nbsp;3, dépend en réalité aussi du nombre de Bond.</p>
 </div>
 

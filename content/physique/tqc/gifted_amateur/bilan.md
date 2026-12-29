@@ -3,7 +3,7 @@ title = "TQC : bilan"
 date = 2026-12-23T10:00:00+01:00
 weight = 26
 hidden = true
-csscommun = ["maths.css", "dyn.css", "dyn-libre.css", "tqc.css"]
+csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">

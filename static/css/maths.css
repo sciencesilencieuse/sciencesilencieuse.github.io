@@ -139,9 +139,6 @@ details.solution > summary
     width: 100%;
     max-width: none;
     margin: 0.4em auto;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    background: #fff;
 }
 .scene3d-erreur
 {
@@ -296,11 +293,7 @@ details.solution > summary
 }
 .fig
 {
-    background: #FAFCFE;
-    border: 1px solid #D5DFEA;
-    border-radius: 14px;
-    padding: 0.7em 0.9em 0.8em;
-    box-shadow: 0 1px 3px rgba(15, 40, 80, 0.08);
+    margin: 2.2em auto;
 }
 .fig-titre
 {
@@ -308,20 +301,10 @@ details.solution > summary
     color: #004D80;
     font-size: 0.95em;
     letter-spacing: 0.01em;
-    margin: 0 0 0.35em;
-    padding-bottom: 0.3em;
-    border-bottom: 1px solid #E3EAF2;
+    margin: 0 0 0.6em;
 }
-.fig > svg
+.fig > svg, .fig canvas
 {
-    background: #fff;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    box-sizing: border-box;
-}
-.fig canvas
-{
-    border: 1px solid #E2E8F0;
     box-sizing: border-box;
 }
 .fig-ctl label
@@ -386,10 +369,6 @@ details.solution > summary
 }
 .fig-val
 {
-    background: #fff;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    padding: 0.4em 0.8em;
     margin: 0.55em auto 0.2em;
     max-width: 34rem;
 }

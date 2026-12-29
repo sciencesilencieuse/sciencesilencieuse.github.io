@@ -191,7 +191,7 @@ $$\begin{aligned}\frac{\partial u}{\partial t} &= D\_u\\,\nabla^2 u - uv^2 + f\\
 
 <div class="dyn-fig">
 <div class="fig-titre">Réaction-diffusion en deux dimensions</div>
-<div class="mo-gs"></div>
+<div class="mo-gs filet"></div>
 <p class="dyn-cap">La couleur donne la concentration de <i>V</i> (blanc&nbsp;: nulle, bleu puis magenta&nbsp;: de plus en plus forte). Les boutons règlent les deux paramètres <i>f</i> et <i>k</i> sur des valeurs qui donnent chacune un type de motif&nbsp;; les curseurs permettent d'explorer les valeurs voisines. Cliquez dans la grille pour y déposer de la substance <i>V</i>.</p>
 </div>
 

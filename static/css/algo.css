@@ -953,7 +953,7 @@ table.ax-gains td.ax-g5 { background: #FEE2E2 !important; } table.ax-gains td.ax
 .ax-bienv { color: #DB2777; margin-left: 0.35em; font-size: 0.95em; }
 .ax-bienv.ax-vide { display: inline-block; width: 0.8em; }
 .anim p.ax-note { margin: 0.7em 0 0 !important; font-size: 0.84em; line-height: 1.5; color: #475569; }
-.ax-courbes { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; }
+.ax-courbes { display: block; width: 100%; height: auto; }
 .ax-grille { stroke: #e2e8f0; stroke-width: 1; }
 .ax-grad { font: 11px system-ui, sans-serif; fill: #64748b; }
 .ax-aire { stroke: #fff; stroke-width: 0.8; opacity: 0.92; }
@@ -1157,7 +1157,7 @@ mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: aut
 .i6-curseur::before { content: ""; position: absolute; left: 16px; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 4px rgba(0, 0, 0, 0.5); }
 .i6-curseur span { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
 .i6-curseur span::before { content: "‹ ›"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 15px system-ui, sans-serif; color: #334155; letter-spacing: 2px; }
-.i6-schema { display: block; width: 100%; max-width: 330px; height: auto; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; }
+.i6-schema { display: block; width: 100%; max-width: 330px; height: auto; margin: 0 auto; }
 .i6-axe { font: 700 11px system-ui, sans-serif; fill: #475569; text-anchor: middle; text-transform: uppercase; letter-spacing: 0.04em; }
 .i6-grad { font: 9.5px ui-monospace, monospace; fill: #64748b; }
 .i6-grad.i6-dans { fill: #1e293b; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: rgba(255,255,255,0.85); stroke-width: 2.5px; }
@@ -1188,7 +1188,7 @@ table.i6-table td.i6-b { font-family: ui-monospace, monospace; color: #64748b; }
 @media (max-width: 640px) { .i6-grille { grid-template-columns: 1fr; } }
 
 /* ---------- Format flottant jouet : règles empilées et vraie droite ------------------------ */
-.df-cadre { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.3em 0; }
+.df-cadre { padding: 0.3em 0; }
 .df-svg { display: block; width: 100%; height: auto; }
 .df-titre { font: 600 10.5px system-ui, sans-serif; fill: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
 .df-regle { stroke-width: 1.2; }
@@ -1368,7 +1368,7 @@ table.nb-tab td:first-child { text-align: left; font-weight: 700; }
 .kd-carte.kd-flash { background: #FFFBEB; box-shadow: 0 0 0 2px #F59E0B; }
 .kd-carte.kd-zero { background: #FEF2F2; }
 .kd-carte.kd-zero b { color: #DC2626; }
-.kd-cadre { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.3em 0; }
+.kd-cadre { padding: 0.3em 0; }
 .kd-svg { display: block; width: 100%; height: auto; }
 .kd-zbest { fill: rgba(245, 158, 11, 0.08); stroke: #F59E0B; stroke-width: 2; stroke-dasharray: 6 4; }
 .kd-lbest { font: 700 10.5px system-ui, sans-serif; fill: #B45309; text-anchor: middle; }
@@ -1398,7 +1398,7 @@ table.nb-tab td:first-child { text-align: left; font-weight: 700; }
 .fl-leg { display: flex; gap: 0.5em; font-size: 0.82em; }
 .fl-leg span { padding: 0.15em 0.6em; border-radius: 999px; }
 .fl-jt { background: #CCFBF1; color: #0F766E; } .fl-jl { background: #FCE7F3; color: #BE185D; }
-.fl-cadre { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.3em 0; }
+.fl-cadre { padding: 0.3em 0; }
 .fl-svg { display: block; width: 100%; height: auto; }
 .fl-idx { font: 10px ui-monospace, monospace; fill: #94a3b8; text-anchor: middle; }
 .fl-case { fill: #fff; stroke: #e2e8f0; stroke-width: 1.2; }
@@ -1479,7 +1479,7 @@ table.nb-tab td:first-child { text-align: left; font-weight: 700; }
 @media (max-width: 560px) { .rc-anat { grid-template-columns: 1fr; } }
 
 /* ---------- Arbre couvrant (Kruskal, Prim) ------------------------------------------ */
-.ac-cadre { border: 1px solid #e2e8f0; border-radius: 12px; background: linear-gradient(180deg, #ffffff, #f8fafc); padding: 6px; }
+.ac-cadre { padding: 0.3em 0; }
 .anim canvas.ac-scene { display: block; width: 100%; border: none; background: transparent; }
 .ac-compteurs { display: flex; flex-wrap: wrap; gap: 0.4em 0.6em; margin: 0.6em 0 0.2em; font-size: 0.82em; color: #475569; }
 .ac-compteurs span:empty { display: none; }
