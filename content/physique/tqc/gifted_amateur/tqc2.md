@@ -51,14 +51,19 @@ C'est la quantité conservée lorsque les lois ne dépendent pas du temps&nbsp;:
 
 Pour $L = \frac12m\dot q^2-V$, on a $p=m\dot q$ et $H = \frac12m\dot q^2+V = T+V$, comme il se doit.
 
-L'opération qui fait passer de $L$ à $H$ est géométrique. Fixons la position et traçons $p$ en fonction de la vitesse $v$. Comme $p$ est la pente de $L$, une fine bande verticale de largeur ${\mathrm{d}} v$ a pour aire $p\\,{\mathrm{d}} v$, c'est-à-dire ${\mathrm{d}} L$. En les ajoutant toutes, on trouve que l'aire **sous** la courbe est $L(v)$. Avec l'aire **à gauche** de la courbe, elle remplit le rectangle de côtés $p$ et $v$. L'aire à gauche vaut donc $pv-L$&nbsp;: c'est $H$, par définition.
+L'opération qui fait passer de $L$ à $H$ est géométrique. Fixons la position, notons $v=\dot q$ la vitesse, et augmentons-la par petits pas à partir de zéro. Comme $p$ est la pente de $L$, un pas ${\mathrm{d}} v$ augmente $L$ de $p\\,{\mathrm{d}} v$. Sur le graphique de $p$ en fonction de $v$, c'est l'aire d'une fine bande verticale, de hauteur $p$. Toutes ces bandes réunies remplissent l'aire **sous** la courbe&nbsp;: cette aire est $L$.
 
-On peut aussi découper cette aire de gauche en fines bandes horizontales, de longueur $v$ et d'épaisseur ${\mathrm{d}} p$. On lit alors ${\mathrm{d}} H=v\\,{\mathrm{d}} p$&nbsp;: la vitesse est la pente de $H$, comme l'impulsion est celle de $L$. (Les aires comptent $L$ et $H$ à partir de leur valeur à l'arrêt. Un potentiel $V$, qui ne dépend pas de la vitesse, abaisse simplement $L$ et relève $H$ de la même quantité.)
+Traçons maintenant le rectangle de côtés $v$ et $p$. Il reste, **à gauche** de la courbe, une aire $pv-L$. C'est $H$, par définition.
 
-<div class="schema">
-<div class="tqc-fig" style="max-width:640px"><img src="/tqclegendre.png" alt="L&#x27;aire sous la courbe p(v) est L, l&#x27;aire complémentaire est H, leur somme est le rectangle pv"></div>
-<p class="schema-cap">La transformation de Legendre&nbsp;: $L(v)+H(p) = pv$. La même courbe, regardée depuis l'axe des vitesses ou depuis l'axe des impulsions. Il faut seulement que la courbe monte sans cesse, pour qu'à chaque $v$ corresponde un seul $p$.</p>
+<div class="dyn-fig">
+<div class="fig-titre">Un rectangle, deux aires</div>
+<div class="tq-legendre"></div>
+<p class="dyn-cap">À chaque pas, le rectangle gagne une bande verticale d'aire $p\,{\mathrm{d}} v$, qui revient à $L$, et une bande horizontale d'aire $v\,{\mathrm{d}} p$, qui revient à $H$. Avec $p=mv$, la courbe est une droite, et les deux aires sont égales à $\frac12mv^2$.</p>
 </div>
+
+L'aire de gauche se remplit elle aussi, par bandes horizontales de longueur $v$ et d'épaisseur ${\mathrm{d}} p$. On lit ${\mathrm{d}} H=v\\,{\mathrm{d}} p$&nbsp;: la vitesse est la pente de $H$, comme l'impulsion est celle de $L$. Passer de $L$ à $H$, c'est donc regarder la même courbe depuis l'axe des impulsions au lieu de l'axe des vitesses. Cette opération s'appelle la **transformation de Legendre**. Elle demande seulement que la courbe monte sans cesse, pour qu'à chaque $p$ corresponde une seule vitesse.
+
+(Les aires comptent $L$ et $H$ à partir de leur valeur à l'arrêt. Un potentiel $V$, qui ne dépend pas de la vitesse, abaisse simplement $L$ et relève $H$ de la même quantité.)
 
 $L$ se nourrit de positions et de vitesses, $H$ de positions et d'impulsions. Modifions un peu $q$ et $p$. La vitesse change aussi, mais sa variation $\delta\dot q$ se compense entre $p\\,\dot q$ et $L$, et il reste $\delta H = \dot q\\,\delta p-\dot p\\,\delta q$. Les facteurs de $\delta p$ et de $\delta q$ sont les dérivées partielles de $H$&nbsp;:
 
@@ -82,7 +87,7 @@ et le lagrangien, qui dépend de $q$ et de $\dot q$,
 
 On a utilisé l'équation d'Euler-Lagrange pour le premier terme et la définition de $p$ pour le second. Le même $p\\,\delta\dot q$ figure dans les deux lignes&nbsp;: il disparaît dans la différence.
 
-Cela se voit sur le dessin. Un peu de vitesse en plus élargit le rectangle d'une bande d'aire $p\\,\delta v$, mais cette bande est tout entière sous la courbe. L'aire à gauche, $H$, ne la voit pas&nbsp;: elle ne grandit que si $p$ augmente.
+L'animation le montrait déjà. Quand le rectangle s'élargit, la bande gagnée, d'aire $p\\,\delta v$, est tout entière sous la courbe&nbsp;: elle revient à $L$. L'aire à gauche, $H$, ne reçoit que la bande horizontale $v\\,\delta p$.
 
 </details>
 

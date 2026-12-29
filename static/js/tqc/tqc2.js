@@ -1,9 +1,65 @@
-/* TQC, partie 2 : paquet d'ondes de Klein-Gordon (tq-kg), ligne d'univers en zigzag (tq-zigzag). Nécessite dynsys.js et commun.js. */
+/* TQC, partie 2 : transformation de Legendre par bandes (tq-legendre), paquet d'ondes de Klein-Gordon (tq-kg), ligne d'univers en zigzag (tq-zigzag). Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
   if (!T) return;
   var C = T.C, nf = D.nf, TAU = D.TAU;
+
+  /* p en fonction de v : à chaque pas, une bande verticale p dv s'ajoute à L et une bande horizontale v dp à H */
+  function Legendre(host) {
+    var N = 16, w3 = 3 * Math.PI, loi = 'libre', k = T.calme ? 11 : 0, f = 1, repos = 0;   // k bandes posées, la dernière sur une fraction f de sa largeur
+    var LOIS = {
+      libre: { p: function (v) { return 0.25 * v + 0.7 * v * v + 0.045 * Math.sin(w3 * v); }, L: function (v) { return 0.125 * v * v + 0.7 / 3 * v * v * v + 0.045 * (1 - Math.cos(w3 * v)) / w3; } },
+      newton: { p: function (v) { return 0.95 * v; }, L: function (v) { return 0.475 * v * v; } }
+    };
+    var S = T.cadre(host, 0.95, [-0.17, 1.17, -0.16, 1.113], 'Courbe de l\'impulsion en fonction de la vitesse. L\'aire sous la courbe, L, se remplit de bandes verticales ; l\'aire à gauche, H, de bandes horizontales.', 440);
+    T.etq(S, 'vitesse', 1.16, -0.125, 'e', C.doux); T.etq(S, 'impulsion', -0.15, 1.075, 's', C.doux);
+    var ev = T.etq(S, '<i>v</i>', 0, 0, 'c', C.bleu), ep = T.etq(S, '<i>p</i>', 0, 0, 'c', C.ocre), edv = T.etq(S, 'd<i>v</i>', 0, 0, 'c', C.ocre), edp = T.etq(S, 'd<i>p</i>', 0, 0, 'e', C.bleu),
+      eL = T.etq(S, '<b><i>L</i></b>', 0, 0, 'c', '#8A4B00'), eH = T.etq(S, '<b><i>H</i></b>', 0, 0, 'c', C.bleu);
+    function vit() { return k ? (k - 1 + f) / N : 0; }
+    /* bande entre les vitesses a et b : verticale (sous la courbe) ou horizontale (à sa gauche) */
+    function bande(a, b, verticale, coul) {
+      var g = S.ctx, p = LOIS[loi].p, i, v;
+      g.beginPath(); g.moveTo(S.px(verticale ? a : 0), S.py(verticale ? 0 : p(a)));
+      for (i = 0; i <= 8; i++) { v = a + (b - a) * i / 8; g.lineTo(S.px(v), S.py(p(v))); }
+      g.lineTo(S.px(verticale ? b : 0), S.py(verticale ? 0 : p(b))); g.closePath(); g.fillStyle = coul; g.fill();
+    }
+    function dessiner() {
+      var q = LOIS[loi], v = vit(), p = q.p(v), i, a = k ? (k - 1) / N : 0;
+      T.effacer(S);
+      for (i = 1; i <= k; i++) {
+        var fin = i === k ? v : i / N, der = i === k;
+        bande((i - 1) / N, fin, true, der ? '#E9B13A' : '#FBE9B0'); bande((i - 1) / N, fin, false, der ? '#5C9BC9' : '#CFE3F4');
+      }
+      for (i = 1; i < k; i++) { T.trait(S, i / N, 0, i / N, q.p(i / N), '#fff', 1.2); T.trait(S, 0, q.p(i / N), i / N, q.p(i / N), '#fff', 1.2); }
+      T.fleche(S, -0.02, 0, 1.15, 0, C.gris, 1.3, 8); T.fleche(S, 0, -0.02, 0, 1.03, C.gris, 1.3, 8);
+      T.trace(S, q.p, 0, 1.04, 80, '#E3B5C9', 2); T.trace(S, q.p, 0, v, 80, C.rose, 2.6);
+      if (k) { T.trait(S, 0, p, v, p, C.bleu, 1.4, [5, 4]); T.trait(S, v, 0, v, p, C.ocre, 1.4, [5, 4]); }
+      T.rond(S, v, p, 5, C.rose, '#fff');
+      var grand = v > 0.2;
+      ev.voir(grand); ep.voir(grand); edv.voir(k > 0); edp.voir(k > 0); eL.voir(v > 0.42); eH.voir(v > 0.42);
+      ev.pose(v / 2, p + 0.045); ep.pose(v + 0.045, p / 2); edv.pose((a + v) / 2, -0.05); edp.pose(-0.02, (q.p(a) + p) / 2);
+      eL.pose(0.7 * v, 0.42 * q.p(0.7 * v)); eH.pose(0.3 * v, (q.p(0.3 * v) + p) / 2);
+    }
+    function phrase(L, H) {   // le total est celui des valeurs affichées, pour que la somme tombe juste
+      L = Math.round(100 * L) / 100; H = Math.round(100 * H) / 100;
+      return '<b style="color:' + C.ocre + '"><i>L</i> = ' + nf(L, 2) + '</b> &nbsp; <b style="color:' + C.bleu + '"><i>H</i> = ' + nf(H, 2) + '</b> &nbsp; <i>L</i> + <i>H</i> = <i>pv</i> = <b>' + nf(L + H, 2) + '</b>';
+    }
+    function texte() { var v = vit(), P = v * LOIS[loi].p(v), L = LOIS[loi].L(v); info.innerHTML = phrase(L, P - L); }
+    function tout() { dessiner(); texte(); }
+    var info = T.infos(host, phrase(0, 0)), ctl = T.commandes(host);
+    var sl = D.slider(ctl, 'vitesse <i>v</i>', 0, 1, 1 / N, k / N, function (v) { return nf(v, 2); }, function (v) { k = Math.round(v * N); f = 1; repos = 0; an.marche(false); tout(); });
+    var bt = T.boutons(ctl);
+    T.choix(bt, [['libre', 'Courbe quelconque'], ['newton', '<i>p</i> = <i>mv</i>']], loi, function (c) { loi = c; tout(); });
+    var an = T.animer(host, function (dt) {
+      if (repos > 0) { repos -= dt; return; }                 // la bande posée reste un instant en évidence
+      if (f >= 1) { if (k >= N) k = 0; k++; f = 0; sl.set(k / N); }
+      f = Math.min(1, f + dt / 0.45);
+      if (f >= 1) repos = k >= N ? 3 : 0.35;
+      tout();
+    }, bt);
+    tout(); T.suivre(S, dessiner);
+  }
 
   function KG(host) {
     var L = 60, NX = 300, m = 1, k0 = 2, t = 0, modes = [];
@@ -79,5 +135,5 @@
     var an = T.animer(host, function (dt) { now += 0.11 * dt * sens; if (now > 0.98) { now = 0.02; } sl.set(now); dessiner(); }, bt);
     dessiner(); T.suivre(S, dessiner);
   }
-  T.poser({ 'tq-kg': KG, 'tq-zigzag': Zigzag });
+  T.poser({ 'tq-legendre': Legendre, 'tq-kg': KG, 'tq-zigzag': Zigzag });
 })();
