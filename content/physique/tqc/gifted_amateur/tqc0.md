@@ -94,7 +94,7 @@ Comment varie un tel nombre quand on déforme un peu la trajectoire&nbsp;? Inuti
 Découpons le temps en petits intervalles de durée $\epsilon$, et la trajectoire en segments. Soulevons un seul nœud, celui de l'instant $t$, d'une hauteur minuscule $\delta x$.
 
 <div class="schema">
-<div class="tqc-fig" style="max-width:480px"><img src="/pincerpt.png" alt="Trois nœuds aux instants t − ε, t et t + ε. Le nœud central est soulevé de δx : le segment de gauche devient plus raide, celui de droite moins raide"></div>
+<div class="tqc-fig" style="max-width:540px"><img src="/pincerpt.png" alt="Trois nœuds aux instants t − ε, t et t + ε. Le nœud central est soulevé de δx : le segment de gauche devient plus raide, celui de droite moins raide"></div>
 <p class="schema-cap">La pente d'un segment est sa vitesse. Soulever le nœud de l'instant $t$ redresse le segment de gauche et couche celui de droite, d'autant. En tirets, la trajectoire de départ, avec les vitesses $v_{\text{g}}$ à gauche et $v_{\text{d}}$ à droite&nbsp;; l'aire colorée vaut $\epsilon\,\delta x$.</p>
 </div>
 
