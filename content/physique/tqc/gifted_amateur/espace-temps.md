@@ -153,7 +153,19 @@ On revient à $t\'=\frac12(t\_1\'+t\_2\')$, avec $t\_1=t-x$ et $t\_2=t+x$&nbsp;:
 
 <p>$$t'=\tfrac12\left(k+\tfrac1k\right)t-\tfrac12\left(k-\tfrac1k\right)x$$</p>
 
-Avec l'éclair de tout à l'heure, envoyé à $1$ et revenu à $k^2$, on a $v=\frac{k^2-1}{k^2+1}$, donc $\frac12(k+\frac1k)=\gamma$ et $\frac12(k-\frac1k)=\gamma v$. D'où
+Reste à remplacer $k$ par la vitesse $v$ de Bob. Reprenons pour cela l'éclair de tout à l'heure&nbsp;: Alice l'envoie à $t\_1=1$, il atteint Bob quand la montre de celui-ci indique $\tau=k$, et il revient chez Alice à $t\_2=k^2$. Pour Alice, l'éclair a donc touché Bob à la date $t$, moyenne des deux heures, et à la distance $x$, moitié de l'aller-retour&nbsp;:
+
+<p>$$t=\frac{k^2+1}2,\qquad x=\frac{k^2-1}2$$</p>
+
+Bob a croisé Alice à l'heure zéro. Sa vitesse est la distance parcourue divisée par la durée du trajet, et les deux moitiés se simplifient&nbsp;:
+
+<p>$$v=\frac xt=\frac{k^2-1}{k^2+1}$$</p>
+
+Avec $k=2$, on retrouve bien $v=\frac35$. Et comme $\gamma$ est le rapport $t/\tau$, il suffit de diviser $t$ et $x=vt$ par $\tau=k$ pour voir apparaître les deux coefficients de la formule&nbsp;:
+
+<p>$$\gamma=\frac t\tau=\tfrac12\left(k+\tfrac1k\right),\qquad \gamma v=\frac x\tau=\tfrac12\left(k-\tfrac1k\right)$$</p>
+
+La première formule devient donc $t\'=\gamma\\,(t-vx)$. Le même calcul avec $x\'=\frac12(t\_2\'-t\_1\')$ donne la seconde&nbsp;:
 
 <p>$$t'=\gamma\,(t-vx),\qquad x'=\gamma\,(x-vt)$$</p>
 
