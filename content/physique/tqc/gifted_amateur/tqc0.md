@@ -31,9 +31,13 @@ Le chemin comporte trois étapes&nbsp;:
 
 ### L'expérience de la balle
 
-La balle part de la main à $t=0$ et y revient à $t=\tau$. Faisons semblant d'ignorer la loi de la chute des corps. Tout ce que nous savons est que la balle monte à une certaine hauteur $h$, puis redescend. Imaginons pour cela une famille d'histoires, des paraboles de hauteur $h$ quelconque&nbsp;:
+La balle part de la main à $t=0$ et y revient à $t=\tau$. Faisons semblant d'ignorer la loi de la chute des corps. Tout ce que nous savons est que la balle monte à une certaine hauteur $h$, puis redescend.
 
-<p>$$x(t) = 4h\,\frac{t\,(\tau-t)}{\tau^2}$$</p>
+Cherchons la formule la plus simple qui raconte cela. La hauteur $x$ au-dessus de la main doit s'annuler deux fois, à $t=0$ et à $t=\tau$&nbsp;: il suffit de multiplier la fraction du temps déjà écoulée, $t/\tau$, par la fraction qui reste, $(\tau-t)/\tau$. La somme de ces deux fractions vaut toujours 1, et leur produit est donc le plus grand quand elles sont égales, à mi-vol. Il vaut alors $\frac12\times\frac12=\frac14$. Pour que le sommet soit à la hauteur $h$, on multiplie par $4h$&nbsp;:
+
+<p>$$x(t) = 4h\;\underbrace{\frac{t}{\tau}}_{\text{écoulé}}\;\underbrace{\frac{\tau-t}{\tau}}_{\text{restant}} = 4h\,\frac{t\,(\tau-t)}{\tau^2}$$</p>
+
+C'est une parabole, et à chaque valeur de $h$ correspond une histoire possible.
 
 Laquelle est la vraie&nbsp;? Deux envies s'opposent. Monter haut donne beaucoup d'énergie potentielle, mais oblige à aller vite pour être de retour à l'heure, donc coûte de l'énergie cinétique. Calculons les deux énergies, moyennées sur toute la durée du vol.
 
