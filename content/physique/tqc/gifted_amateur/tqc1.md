@@ -180,7 +180,7 @@ Chaque onde de vecteur d'onde $k$ est un oscillateur harmonique indépendant, de
 <p class="dyn-cap">En haut, un anneau de 24&nbsp;masses déroulé, vu de côté. En dessous à gauche, l'énergie de chaque masse, qui change sans cesse&nbsp;; à droite, l'énergie de chaque mode, rangé par longueur d'onde. Pincez une seule masse&nbsp;: l'énergie se promène partout entre les masses, mais les barres de droite ne bougent plus jamais.</p>
 </div>
 
-L'animation montre l'essentiel. Dans l'espace ordinaire, tout le monde échange de l'énergie avec tout le monde. Dans l'espace des ondes, personne n'en échange avec personne. Changer de point de vue a transformé une foule en une collection de solitaires.
+L'animation montre l'essentiel. Dans l'espace ordinaire, tout le monde échange de l'énergie avec tout le monde. Dans l'espace des ondes, personne n'en échange avec personne. Changer de point de vue a transformé une foule bavarde en une collection de solitaires.
 
 Et nous savons quantifier un solitaire. Chaque mode a son échelle, son ${\hat{a}^\dagger}\_k$ et son ${\hat{a}}\_k$&nbsp;:
 
