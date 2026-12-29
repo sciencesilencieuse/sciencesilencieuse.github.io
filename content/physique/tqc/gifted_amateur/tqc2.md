@@ -182,13 +182,41 @@ Comment coupler une particule de charge $q$ à un champ électromagnétique&nbsp
 
 <p>$$S = -m\int{\mathrm{d}}\tau-q\int A_\mu\,{\mathrm{d}} x^\mu$$</p>
 
-Le champ règle l'horloge de la particule&nbsp;: en traversant une région où $A\_\mu$ n'est pas nul, sa flèche prend de l'avance ou du retard. (Cette phrase est le germe de la théorie de jauge, [partie&nbsp;5](../tqc5/).) Le lagrangien correspondant est $L = -m/\gamma+q\boldsymbol{A}\cdot\boldsymbol{v}-qV$, d'où une impulsion inattendue&nbsp;:
+Le champ règle l'horloge de la particule&nbsp;: en traversant une région où $A\_\mu$ n'est pas nul, sa flèche prend de l'avance ou du retard. (Cette phrase est le germe de la théorie de jauge, [partie&nbsp;5](../tqc5/).)
+
+Le lagrangien se lit directement dans l'action. Rapportons tout au temps $t$ d'un observateur&nbsp;: $L$ est ce que l'action gagne par unité de temps, ${\mathrm{d}} S=L\\,{\mathrm{d}} t$. Pendant la durée ${\mathrm{d}} t$, la montre de la particule avance de ${\mathrm{d}} t/\gamma$, et la particule se déplace de $\boldsymbol{v}\\,{\mathrm{d}} t$. On obtient
+
+<p>$$L = -\frac m\gamma-qV+q\boldsymbol{A}\cdot\boldsymbol{v}$$</p>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">De l'action au lagrangien, terme à terme</summary>
+
+Le premier terme vient de ${\mathrm{d}}\tau={\mathrm{d}} t/\gamma$&nbsp;: la montre en mouvement retarde, et $-m\\,{\mathrm{d}}\tau=-\frac m\gamma\\,{\mathrm{d}} t$.
+
+Pour le second, le petit déplacement dans l'espace-temps est ${\mathrm{d}} x^\mu=({\mathrm{d}} t,\boldsymbol{v}\\,{\mathrm{d}} t)$. On le contracte avec $A\_\mu=(V,-\boldsymbol{A})$, case par case&nbsp;:
+
+<p>$$-q\,A_\mu\,{\mathrm{d}} x^\mu = -q\left(V-\boldsymbol{A}\cdot\boldsymbol{v}\right){\mathrm{d}} t$$</p>
+
+Vérifions sur ce que nous connaissons. Aux petites vitesses, $\frac1\gamma\approx1-\frac12v^2$, donc $L\approx\frac12mv^2-qV+q\boldsymbol{A}\cdot\boldsymbol{v}-m$. La constante $-m$ est sans effet. On reconnaît l'énergie cinétique moins l'énergie potentielle $qV$. Le terme $q\boldsymbol{A}\cdot\boldsymbol{v}$ est le compagnon que la relativité impose à $qV$&nbsp;: là où il y a un pas dans le temps, il y a aussi un pas dans l'espace.
+
+</details>
+
+En dérivant par rapport à $\boldsymbol{v}$, on trouve une impulsion inattendue&nbsp;:
 
 <p>$$\boldsymbol{p} = \gamma m\boldsymbol{v}+q\boldsymbol{A}$$</p>
 
 L'impulsion conjuguée n'est plus seulement «&nbsp;masse fois vitesse&nbsp;»&nbsp;; une part en est stockée dans le champ.
 
-Les champs électrique et magnétique sont les variations de $A\_\mu$ d'un point à l'autre, combinées de façon antisymétrique&nbsp;:
+Où sont les champs électrique et magnétique dans cette histoire&nbsp;? Demandons-nous ce que la particule ressent. Pour choisir son histoire, elle compare des chemins voisins, qui ont le même départ et la même arrivée. Si $A\_\mu$ est le même partout, $\int A\_\mu\\,{\mathrm{d}} x^\mu$ ne dépend que des deux extrémités. Tous les chemins reçoivent alors la même somme, et rien ne les départage&nbsp;: la particule ne sent rien. Ce qui agit sur elle, ce n'est donc pas $A\_\mu$, c'est la **différence entre deux chemins**.
+
+Prenons les deux chemins les plus simples, autour d'un tout petit rectangle dont les côtés suivent deux directions $\mu$ et $\nu$ de l'espace-temps.
+
+<div class="schema">
+<svg viewBox="0 0 410 232" role="img" aria-label="Un petit rectangle et deux chemins entre deux coins opposés : à droite puis en haut, ou en haut puis à droite. Chaque côté porte la valeur du champ A à cet endroit." style="max-width:470px" font-size="17"><rect x="80" y="60" width="180" height="130" fill="#F1F5F9"/><line x1="80" y1="190" x2="260" y2="190" stroke="#0B4F7C" stroke-width="2.6"/><polygon points="178,190 164,196 164,184" fill="#0B4F7C"/><line x1="260" y1="190" x2="260" y2="60" stroke="#0B4F7C" stroke-width="2.6"/><polygon points="260,117 266,131 254,131" fill="#0B4F7C"/><line x1="80" y1="190" x2="80" y2="60" stroke="#970E53" stroke-width="2.6"/><polygon points="80,117 86,131 74,131" fill="#970E53"/><line x1="80" y1="60" x2="260" y2="60" stroke="#970E53" stroke-width="2.6"/><polygon points="178,60 164,66 164,54" fill="#970E53"/><circle cx="80" cy="190" r="5" fill="#334155"/><circle cx="260" cy="60" r="5" fill="#334155"/><text x="170" y="217" fill="#0B4F7C" text-anchor="middle">A<tspan dy="5" font-size="12">μ</tspan><tspan dy="-5">&#8203;</tspan></text><text x="276" y="131" fill="#0B4F7C" text-anchor="start">A<tspan dy="5" font-size="12">ν</tspan><tspan dy="-5">&#8203;</tspan> + ∂<tspan dy="5" font-size="12">μ</tspan><tspan dy="-5">&#8203;</tspan>A<tspan dy="5" font-size="12">ν</tspan><tspan dy="-5">&#8203;</tspan> dx<tspan dy="-7" font-size="12">μ</tspan><tspan dy="7">&#8203;</tspan></text><text x="64" y="131" fill="#970E53" text-anchor="end">A<tspan dy="5" font-size="12">ν</tspan><tspan dy="-5">&#8203;</tspan></text><text x="170" y="43" fill="#970E53" text-anchor="middle">A<tspan dy="5" font-size="12">μ</tspan><tspan dy="-5">&#8203;</tspan> + ∂<tspan dy="5" font-size="12">ν</tspan><tspan dy="-5">&#8203;</tspan>A<tspan dy="5" font-size="12">μ</tspan><tspan dy="-5">&#8203;</tspan> dx<tspan dy="-7" font-size="12">ν</tspan><tspan dy="7">&#8203;</tspan></text><text x="170" y="178" fill="#64748B" text-anchor="middle">dx<tspan dy="-7" font-size="12">μ</tspan><tspan dy="7">&#8203;</tspan></text><text x="94" y="131" fill="#64748B" text-anchor="start">dx<tspan dy="-7" font-size="12">ν</tspan><tspan dy="7">&#8203;</tspan></text><text x="70" y="212" fill="#334155" text-anchor="middle">départ</text><text x="272" y="52" fill="#334155" text-anchor="start">arrivée</text></svg>
+<p class="schema-cap">Deux chemins entre les mêmes coins. Chaque côté rapporte sa longueur, multipliée par la valeur de $A$ qui y règne. Deux côtés opposés ne diffèrent que par la variation de $A$ de l'un à l'autre.</p>
+</div>
+
+Le chemin bleu moins le chemin rose, c'est un tour complet de la boucle. Les côtés opposés y sont parcourus en sens contraires, et leurs contributions se compensent presque. Les côtés verticaux laissent $+\partial\_\mu A\_\nu$, les côtés horizontaux laissent $-\partial\_\nu A\_\mu$, le tout multiplié par l'aire ${\mathrm{d}} x^\mu\\,{\mathrm{d}} x^\nu$ du rectangle. Voilà d'où vient la combinaison antisymétrique que l'on trouve dans tous les livres&nbsp;:
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">tenseur électromagnétique</div>
@@ -204,7 +232,34 @@ Les champs électrique et magnétique sont les variations de $A\_\mu$ d'un point
 
 </div>
 
-Champ électrique et champ magnétique ne sont pas deux entités, mais six cases d'un même tableau. Un observateur en mouvement mélange les cases, comme une rotation mélange les composantes d'un vecteur&nbsp;: ce qui est purement électrique pour l'un est en partie magnétique pour l'autre.
+Il y a six façons de choisir deux directions parmi quatre, donc six petits rectangles, et six nombres. Quand le rectangle a un côté dans le temps, le tour donne une composante du **champ électrique**. Quand il est tout entier dans l'espace, il donne, au signe près, une composante du **champ magnétique**. En traduisant les cases, on retrouve les formules habituelles&nbsp;:
+
+<p>$$\boldsymbol{E} = -\boldsymbol{\nabla} V-\partial_t\boldsymbol{A},\qquad\boldsymbol{B} = \boldsymbol{\nabla}\times\boldsymbol{A}$$</p>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Est-ce bien le champ qui pousse les charges&nbsp;?</summary>
+
+Vérifions-le avec le lagrangien. L'équation d'Euler-Lagrange dans la direction $x$ est
+
+<p>$$\frac{{\mathrm{d}}}{{\mathrm{d}} t}\big(\gamma mv_x+qA_x\big) = -q\,\partial_xV+q\,\boldsymbol{v}\cdot\partial_x\boldsymbol{A}$$</p>
+
+La particule se déplace, donc le $A\_x$ qu'elle rencontre change pour deux raisons&nbsp;: le champ varie avec le temps, et elle change d'endroit. Cela fait $\partial\_tA\_x+v\_x\\,\partial\_xA\_x+v\_y\\,\partial\_yA\_x+v\_z\\,\partial\_zA\_x$. Passons ces termes à droite. Ceux en $v\_x$ se compensent, et il reste
+
+<p>$$\begin{aligned}
+\frac{{\mathrm{d}}(\gamma mv_x)}{{\mathrm{d}} t} = {}&amp;q\,(-\partial_xV-\partial_tA_x)\\
+&amp;+q\,v_y\,(\partial_xA_y-\partial_yA_x)\\
+&amp;-q\,v_z\,(\partial_zA_x-\partial_xA_z)
+\end{aligned}$$</p>
+
+Les parenthèses sont $E\_x$, $B\_z$ et $B\_y$. Les différences croisées sont apparues d'elles-mêmes, comme autour du rectangle. En réunissant les trois directions,
+
+<p>$$\frac{{\mathrm{d}}(\gamma m\boldsymbol{v})}{{\mathrm{d}} t} = q\left(\boldsymbol{E}+\boldsymbol{v}\times\boldsymbol{B}\right)$$</p>
+
+C'est la **force de Lorentz**, celle que l'on mesure au laboratoire. $\boldsymbol{E}$ est la force sur une charge unité immobile, $\boldsymbol{B}$ ce qui s'y ajoute quand elle bouge.
+
+</details>
+
+Champ électrique et champ magnétique ne sont donc pas deux entités, mais six cases d'un même tableau. Un observateur en mouvement mélange les cases, comme une rotation mélange les composantes d'un vecteur&nbsp;: ce qui est purement électrique pour l'un est en partie magnétique pour l'autre.
 
 ### Champs classiques
 
