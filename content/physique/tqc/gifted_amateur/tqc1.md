@@ -341,9 +341,17 @@ Prenons trois places et deux particules, $\vert 110\rangle$, et échangeons-les 
 
 <p>$${\hat{c}^\dagger}_1{\hat{c}}_3\;{\hat{c}^\dagger}_2{\hat{c}}_1\;{\hat{c}^\dagger}_3{\hat{c}}_2\,\vert 110\rangle$$</p>
 
-Regroupons les opérateurs par place. Pour des bosons, tout commute d'une place à l'autre, et l'on obtient $({\hat{a}}\_3{\hat{a}^\dagger}\_3)({\hat{a}^\dagger}\_1{\hat{a}}\_1)({\hat{a}^\dagger}\_2{\hat{a}}\_2)\vert 110\rangle = +\vert 110\rangle$.
+Pour lire le résultat, regroupons les opérateurs par place. Avec des bosons, c'est permis sans précaution, car deux opérateurs de places différentes commutent&nbsp;:
 
-Pour des fermions, chaque croisement coûte un signe. Il faut un nombre impair de croisements pour ranger les six opérateurs dans le même ordre, donc le résultat est $-\vert 110\rangle$. Les deux particules ont échangé leurs places, rien n'a changé en apparence, et pourtant l'état a changé de signe.
+<p>$$({\hat{a}}_3{\hat{a}^\dagger}_3)\,({\hat{a}^\dagger}_1{\hat{a}}_1)\,({\hat{a}^\dagger}_2{\hat{a}}_2)\,\vert 110\rangle$$</p>
+
+Chaque parenthèse n'agit plus que sur sa place, et la laisse comme elle l'a trouvée. À la place&nbsp;2, ${\hat{a}^\dagger}\_2{\hat{a}}\_2$ retire la particule puis la remet&nbsp;: c'est l'opérateur qui compte les particules, et il en trouve une, d'où un facteur 1. Il en va de même à la place&nbsp;1. La place&nbsp;3 est vide, et l'ordre y est inverse&nbsp;: ${\hat{a}^\dagger}\_3$ y dépose une particule, ${\hat{a}}\_3$ la reprend. Monter du barreau 0 au barreau 1 puis en redescendre donne $\sqrt1\times\sqrt1 = 1$. Le produit des trois parenthèses n'est donc pas égal à 1 en général, mais il vaut 1 sur cet état, et l'on retrouve $+\vert 110\rangle$.
+
+Avec des fermions, les trois parenthèses valent encore 1, pour les mêmes raisons&nbsp;: une place occupée que l'on vide puis remplit, une place vide que l'on remplit puis vide. Mais il faut d'abord former ces parenthèses, et chaque croisement de deux opérateurs coûte maintenant un signe. Amener ${\hat{c}}\_3$ en tête demande un croisement, avec ${\hat{c}^\dagger}\_1$. Ramener ${\hat{c}^\dagger}\_3$ juste derrière lui en demande trois, avec ${\hat{c}}\_1$, ${\hat{c}^\dagger}\_2$ et ${\hat{c}^\dagger}\_1$. Il reste à croiser ${\hat{c}^\dagger}\_2$ et ${\hat{c}}\_1$. Cela fait cinq croisements, donc $(-1)^5 = -1$&nbsp;:
+
+<p>$${\hat{c}^\dagger}_1{\hat{c}}_3\;{\hat{c}^\dagger}_2{\hat{c}}_1\;{\hat{c}^\dagger}_3{\hat{c}}_2\,\vert 110\rangle = -\,\vert 110\rangle$$</p>
+
+Les deux particules ont échangé leurs places, rien n'a changé en apparence, et pourtant l'état a changé de signe.
 
 </details>
 
