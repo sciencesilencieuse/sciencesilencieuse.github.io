@@ -51,7 +51,7 @@ C'est la quantité conservée lorsque les lois ne dépendent pas du temps&nbsp;:
 
 Pour $L = \frac12m\dot q^2-V$, on a $p=m\dot q$ et $H = \frac12m\dot q^2+V = T+V$, comme il se doit.
 
-L'opération qui fait passer de $L$ à $H$ est géométrique. Fixons la position, notons $v=\dot q$ la vitesse, et augmentons-la par petits pas à partir de zéro. Comme $p$ est la pente de $L$, un pas ${\mathrm{d}} v$ augmente $L$ de $p\\,{\mathrm{d}} v$. Sur le graphique de $p$ en fonction de $v$, c'est l'aire d'une fine bande verticale, de hauteur $p$. Toutes ces bandes réunies remplissent l'aire **sous** la courbe&nbsp;: cette aire est $L$.
+L'opération qui fait passer de $L$ à $H$ est géométrique. Fixons la position, notons $v=\dot q$ la vitesse, et augmentons-la par petits pas à partir de zéro. À position fixée, $L$ ne dépend plus que de $v$, et sa pente par rapport à $v$ est justement l'impulsion (par définition, $p=\partial L/\partial v$). Un pas ${\mathrm{d}} v$ augmente donc $L$ de $p\\,{\mathrm{d}} v$. Sur le graphique de $p$ en fonction de $v$, c'est l'aire d'une fine bande verticale, de hauteur $p$. Toutes ces bandes réunies remplissent l'aire **sous** la courbe&nbsp;: cette aire est $L$.
 
 Traçons maintenant le rectangle de côtés $v$ et $p$. Il reste, **à gauche** de la courbe, une aire $pv-L$. C'est $H$, par définition.
 
@@ -61,7 +61,7 @@ Traçons maintenant le rectangle de côtés $v$ et $p$. Il reste, **à gauche** 
 <p class="dyn-cap">À chaque pas, le rectangle gagne une bande verticale d'aire $p\,{\mathrm{d}} v$, qui revient à $L$, et une bande horizontale d'aire $v\,{\mathrm{d}} p$, qui revient à $H$. Avec $p=mv$, la courbe est une droite, et les deux aires sont égales à $\frac12mv^2$.</p>
 </div>
 
-L'aire de gauche se remplit elle aussi, par bandes horizontales de longueur $v$ et d'épaisseur ${\mathrm{d}} p$. On lit ${\mathrm{d}} H=v\\,{\mathrm{d}} p$&nbsp;: la vitesse est la pente de $H$, comme l'impulsion est celle de $L$. Passer de $L$ à $H$, c'est donc regarder la même courbe depuis l'axe des impulsions au lieu de l'axe des vitesses. Cette opération s'appelle la **transformation de Legendre**. Elle demande seulement que la courbe monte sans cesse, pour qu'à chaque $p$ corresponde une seule vitesse.
+L'aire de gauche se remplit elle aussi, par bandes horizontales de longueur $v$ et d'épaisseur ${\mathrm{d}} p$. On lit ${\mathrm{d}} H=v\\,{\mathrm{d}} p$&nbsp;: la vitesse est la pente de $H$ par rapport à $p$, comme l'impulsion est la pente de $L$ par rapport à $v$. Passer de $L$ à $H$, c'est donc regarder la même courbe depuis l'axe des impulsions au lieu de l'axe des vitesses. Cette opération s'appelle la **transformation de Legendre**. Elle demande seulement que la courbe monte sans cesse, pour qu'à chaque $p$ corresponde une seule vitesse.
 
 (Les aires comptent $L$ et $H$ à partir de leur valeur à l'arrêt. Un potentiel $V$, qui ne dépend pas de la vitesse, abaisse simplement $L$ et relève $H$ de la même quantité.)
 
