@@ -307,7 +307,7 @@ Avec une rotation, $\delta q$ est perpendiculaire au rayon et proportionnel à l
 <div class="dyn-fig">
 <div class="fig-titre">Casser une symétrie, perdre une loi</div>
 <div class="tq-noether"></div>
-<p class="dyn-cap">Une bille roule au fond d'une cuvette. Quand la cuvette est ronde, on peut la tourner sans que rien ne change, et le moment cinétique (en rose) reste parfaitement constant. Ovalisez la cuvette&nbsp;: la symétrie est brisée, et la conservation avec elle. L'énergie (en vert) reste constante dans les deux cas, car la cuvette ne change pas avec le temps.</p>
+<p class="dyn-cap">Une bille roule au fond d'une cuvette. Quand la cuvette est ronde, on peut la tourner sans que rien ne change, et le moment cinétique (en rose) reste parfaitement constant. Ovalisez la cuvette&nbsp;: la symétrie est brisée, et la conservation avec elle. Quand la courbe rose passe sous l'axe, la bille tourne dans l'autre sens. L'énergie (en vert) reste constante dans les deux cas, car la cuvette ne change pas avec le temps.</p>
 </div>
 
 Pour un champ, l'argument est identique, à ceci près que le «&nbsp;bout&nbsp;» d'une région d'espace-temps est toute sa frontière. Une petite transformation change le champ de $\delta\phi=D\phi\\;\delta\lambda$, où $\delta\lambda$ est le petit paramètre. Posons

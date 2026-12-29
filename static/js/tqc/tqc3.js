@@ -31,8 +31,8 @@
     var e = 0, s, tr, h, t;
     var d = T.duo(host);
     var A = T.cadre(d[0], 1, [-1.6, 1.6, -1.6, 1.6], 'Bille roulant dans une cuvette vue de dessus.', 320);
-    var B = T.cadre(d[1], 0.8, [0, 30, -0.35, 1.6], 'Moment cinétique et énergie en fonction du temps.', 380);
-    T.etq(B, 'temps', 29.6, 0.12, 'e', C.doux); T.etq(B, 'moment cinétique', 0.6, 1.45, 's', C.rose); T.etq(B, 'énergie', 29.4, 1.45, 'e', C.vert);
+    var B = T.cadre(d[1], 0.95, [0, 30, -0.95, 1.65], 'Moment cinétique et énergie en fonction du temps.', 380);
+    T.etq(B, 'temps', 29.6, -0.88, 'e', C.doux); T.etq(B, 'moment cinétique', 0.6, 1.54, 's', C.rose); T.etq(B, 'énergie', 29.4, 1.54, 'e', C.vert);   // le moment cinétique reste entre −0,78 et 1,2 à tous les réglages
     var ctl = T.commandes(host);
     function init() { s = [1.25, 0, 0, 0.62]; tr = []; h = []; t = 0; }
     function acc(x, y) { var a = 1 - 0.6 * e, b = 1 + 0.6 * e, r2 = a * x * x + b * y * y; return [-a * x * (1 + 0.6 * r2), -b * y * (1 + 0.6 * r2)]; }
