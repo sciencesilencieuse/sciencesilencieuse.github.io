@@ -3,7 +3,7 @@ title = "TQC-10 : nœuds dans les champs"
 date = 2026-07-28T10:00:00+01:00
 weight = 11
 hidden = true
-csscommun = ["maths.css", "dyn.css", "tqc.css"]
+csscommun = ["maths.css", "dyn.css", "dyn-libre.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
@@ -85,7 +85,7 @@ Déplacez le solénoïde, écartez les fentes, tordez les trajectoires&nbsp;: le
 
 <div class="dyn-fig">
 <div class="fig-titre">Le champ que l'on ne touche pas</div>
-<div class="tq-ab"></div>
+<div class="tq-ab filet"></div>
 <p class="dyn-cap">En haut, les ondes issues des deux fentes, et le solénoïde entre les deux. En bas, la figure d'interférence. Augmentez le flux&nbsp;: les franges glissent sous une enveloppe immobile. Pour un nombre entier de quanta de flux, tout redevient comme si le solénoïde n'existait pas.</p>
 </div>
 

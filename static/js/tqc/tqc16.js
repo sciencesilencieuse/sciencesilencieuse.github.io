@@ -10,7 +10,7 @@
 
   function Ecran(host) {
     var lr = 0.6, S = T.cadre(host, 0.62, [-1.61, 1.61, -1, 1], 'Charge entourée de paires du vide.', 480), P = T.cadre(host, 0.36, [-9, 1.4, -0.4, 3.9], 'Charge apparente en fonction de la distance.', 560), info = T.infos(host), ctl = T.commandes(host), pr = [], i;
-    T.etq(P, 'supplément de charge (%)', -8.9, 3.55, 's', C.doux); T.etq(P, 'distance (longueur de Compton = 1, échelle log)', 1.3, -0.2, 'e', C.doux);
+    T.etq(P, 'supplément de charge (%)', -8.9, 3.55, 's', C.doux); T.etq(P, 'distance (longueur de Compton = 1, log)', 1.3, -0.2, 'e', C.doux);
     function naitre(q) { q.a = Math.random() * TAU; q.r = 0.12 + 0.8 * Math.pow(Math.random(), 1.2); q.t = 0; q.T = 0.7 + 1.1 * Math.random(); q.b = (Math.random() - 0.5) * 1.1; } for (i = 0; i < 90; i++) { var q = {}; naitre(q); q.t = Math.random() * q.T; pr.push(q); }
     var X = [], Y = []; for (i = 0; i <= 90; i++) { X.push(-9 + 10.4 * i / 90); Y.push(100 * uehling(Math.pow(10, X[i]))); }
     function dessiner() {
@@ -27,7 +27,7 @@
 
   function Course(host) {
     var E = [['électron', 0.000511, 1], ['muon', 0.10566, 1], ['quarks légers', 0.97, 2], ['quark c', 1.4, 4 / 3], ['tau', 1.777, 1], ['quark b', 4.4, 1 / 3]], on = [true, false, false, false, false, false], x0 = Math.log(0.000511) / Math.LN10, S = T.cadre(host, 0.5, [x0 - 0.2, 2.6, 127, 138.2], 'Inverse de alpha en fonction de l\'énergie.', 600), info = T.infos(host), ctl = T.commandes(host);
-    var gx = [-3, -2, -1, 0, 1, 2], gy = [128, 130, 132, 134, 136]; ['1 MeV', '', '100 MeV', '1 GeV', '', '100 GeV'].forEach(function (t, i) { if (t) T.etq(S, t, gx[i], 127.35, 'c', C.doux); }); gy.forEach(function (y) { T.etq(S, '' + y, x0 - 0.15, y + 0.3, 's', C.doux); }); T.etq(S, '1/α', x0 - 0.15, 137.75, 's', C.encre); T.etq(S, 'mesuré', 2.02, 128.3, 's', C.rose);
+    var gx = [-3, -2, -1, 0, 1, 2], gy = [128, 130, 132, 134, 136]; ['1 MeV', '', '100 MeV', '1 GeV', '', '100 GeV'].forEach(function (t, i) { if (t) T.etq(S, t, gx[i], 127.35, 'c', C.doux); }); gy.forEach(function (y) { T.etq(S, '' + y, x0 - 0.15, y + 0.3, 's', C.doux); }); T.etq(S, '1/α', x0 - 0.15, 137.75, 's', C.encre); T.etq(S, 'mesuré', 1.82, 128.3, 'e', C.rose);
     function val(mu) { var s = 137.036; E.forEach(function (e, i) { if (on[i] && mu > e[1]) s -= 2 / (3 * Math.PI) * e[2] * Math.log(mu / e[1]); }); return s; }
     function dessiner() { T.effacer(S); lignes(S, gx, gy, x0 - 0.2, 2.6, 127, 138.2); E.forEach(function (e, i) { if (on[i]) { var l = Math.log(e[1]) / Math.LN10; T.trait(S, l, 127, l, val(e[1]), C.ocre, 1, [3, 4]); } }); T.trace(S, function (l) { return val(Math.pow(10, l)); }, x0 - 0.2, 2.6, 300, C.bleu, 2.8); T.rond(S, 1.96, 128.9, 6, C.rose, '#fff'); var v = val(91.19); info.innerHTML = 'À 91 GeV : <b>1/' + nf(v, 1) + '</b>. ' + (Math.abs(v - 128.9) < 0.15 ? 'Le recensement est complet !' : 'Il manque des habitants.'); }
     var b = T.boutons(ctl); E.forEach(function (e, i) { var B = D.bouton(b, e[0], function () { on[i] = !on[i]; B.classList.toggle('actif', on[i]); B.setAttribute('aria-pressed', on[i]); dessiner(); }); if (B && on[i]) { B.classList.add('actif'); B.setAttribute('aria-pressed', true); } }); dessiner(); T.suivre(S, dessiner);

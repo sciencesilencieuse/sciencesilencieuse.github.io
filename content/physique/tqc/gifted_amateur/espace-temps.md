@@ -3,7 +3,7 @@ title = "TQC, intermède : l'espace-temps"
 date = 2026-12-23T10:00:00+01:00
 weight = 2
 hidden = true
-csscommun = ["maths.css", "dyn.css", "tqc.css"]
+csscommun = ["maths.css", "dyn.css", "dyn-libre.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
@@ -142,7 +142,7 @@ Sur la carte, $t\_1$ et $t\_2$ se lisent le long des deux directions de la lumi�
 
 <div class="dyn-fig">
 <div class="fig-titre">Écraser la carte</div>
-<div class="tq-ecrase"></div>
+<div class="tq-ecrase filet"></div>
 <p class="dyn-cap">Tous les évènements glissent sur des hyperboles, et les deux diagonales de la lumière ne bougent pas. En bleu, les axes d'Alice vus par l'autre observateur. Le rectangle coloré change de forme, jamais d'aire. Faites glisser l'évènement E, et cherchez où un changement d'observateur peut inverser l'ordre de O et de E.</p>
 </div>
 

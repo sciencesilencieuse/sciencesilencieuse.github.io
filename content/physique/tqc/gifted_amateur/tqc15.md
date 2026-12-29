@@ -3,7 +3,7 @@ title = "TQC-16 : Rutherford, Mott, Compton"
 date = 2026-07-30T10:00:00+01:00
 weight = 17
 hidden = true
-csscommun = ["maths.css", "dyn.css", "tqc.css"]
+csscommun = ["maths.css", "dyn.css", "dyn-libre.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
@@ -80,7 +80,7 @@ Pour un atome entier, $R\approx10^{-10}$&nbsp;m, et $|\boldsymbol{q}|R$ se compt
 
 <div class="dyn-fig">
 <div class="fig-titre">De la brioche au noyau</div>
-<div class="tq-rutherford"></div>
+<div class="tq-rutherford filet"></div>
 <p class="dyn-cap">Des particules alpha sont lancées sur un atome. Réglez la taille de la charge positive, en gardant sa valeur totale. Tant qu'elle est étalée, les trajectoires se courbent à peine. Concentrez-la, et quelques-unes font demi-tour. L'histogramme compte les angles, sur une échelle logarithmique. (Quelques tirs visent volontairement le centre, pour le plaisir des yeux&nbsp;: ils ne sont pas comptés.)</p>
 </div>
 
@@ -306,7 +306,7 @@ On peut même dessiner cette unité. Il faut une carte où $s$, $t$ et $u$ jouen
 
 <div class="dyn-fig">
 <div class="fig-titre">Une formule, trois phénomènes</div>
-<div class="tq-mandelstam"></div>
+<div class="tq-mandelstam filet"></div>
 <p class="dyn-cap">Déplacez le point. La couleur est la valeur de l'unique fonction $2(t^2+u^2)/s^2$. À côté, le phénomène que cela représente. (Les masses sont négligées, si bien que le triangle se réduit à un point.)</p>
 </div>
 

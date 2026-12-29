@@ -3,7 +3,7 @@ title = "TQC-18 : les électrons d'un métal"
 date = 2021-03-06T14:20:50+01:00
 weight = 19
 hidden = true
-csscommun = ["maths.css", "dyn.css", "tqc.css"]
+csscommun = ["maths.css", "dyn.css", "dyn-libre.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
@@ -146,7 +146,7 @@ En tout, il manque dans ce trou exactement **un** électron.
 
 <div class="dyn-fig">
 <div class="fig-titre">Mille photos superposées</div>
-<div class="tq-trou"></div>
+<div class="tq-trou filet"></div>
 <p class="dyn-cap">On photographie un gaz d'électrons sans aucune répulsion, et on superpose les clichés en centrant toujours sur un électron de spin «&nbsp;haut&nbsp;». Ceux de spin opposé (en ocre) sont partout. Ceux de même spin (en bleu) évitent le centre. Affichez les uns, les autres, ou les deux.</p>
 </div>
 

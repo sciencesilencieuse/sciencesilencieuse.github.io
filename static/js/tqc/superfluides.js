@@ -36,7 +36,7 @@
       function retour(u, w) { for (var q = w; q >= u; q -= 0.01) g.lineTo(S.px(q), S.py(Math.min(L.f(q), 24))); g.closePath(); }
       g.fill(); T.trace(S, L.f, 0, 2.8, 260, C.bleu, 2.6);
       T.trait(S, 0, 0, 2.85, U * v * 2.85, C.ocre, 2.4);
-      var pl = Math.min(2.45, 18.5 / Math.max(0.1, U * v)); lab.pose(pl + 0.05, U * v * pl - 0.9);
+      var pl = Math.min(2.15, 18.5 / Math.max(0.1, U * v)); lab.pose(pl + 0.05, U * v * pl - 0.9);
       T.effacer(B); g = B.ctx; g.fillStyle = '#EAF2F8'; g.fillRect(0, 0, B.W, B.H);
       fond.forEach(function (q) { T.rond(B, q[0], q[1], 1.6, '#B9CFE0'); });
       grains.forEach(function (q) { g.globalAlpha = Math.max(0, 1 - q[4] / 1.6); T.fleche(B, q[0], q[1], q[0] + 0.32 * q[2], q[1] + 0.32 * q[3], C.rose, 2, 6); }); g.globalAlpha = 1;

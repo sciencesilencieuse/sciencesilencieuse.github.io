@@ -3,7 +3,7 @@ title = "TQC-3 : symétries et lois de conservation"
 date = 2021-03-06T14:20:50+01:00
 weight = 4
 hidden = true
-csscommun = ["maths.css", "dyn.css", "tqc.css"]
+csscommun = ["maths.css", "dyn.css", "dyn-libre.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">

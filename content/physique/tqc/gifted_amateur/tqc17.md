@@ -3,7 +3,7 @@ title = "TQC-20 : Yang–Mills, Weinberg–Salam"
 date = 2026-08-02T10:00:00+01:00
 weight = 21
 hidden = true
-csscommun = ["maths.css", "dyn.css", "tqc.css"]
+csscommun = ["maths.css", "dyn.css", "dyn-libre.css", "tqc.css"]
 +++
 
 <nav class="tqc-nav" aria-label="Navigation entre les parties">
@@ -287,7 +287,7 @@ et la charge électrique n'est plus une constante première&nbsp;:
 
 <div class="dyn-fig">
 <div class="fig-titre">La direction qui ne coûte rien</div>
-<div class="tq-vallee"></div>
+<div class="tq-vallee filet"></div>
 <p class="dyn-cap">Le plan des champs $W^3$ et $B$&nbsp;; plus c'est foncé, plus c'est coûteux. Faites varier le rapport des deux forces&nbsp;: la vallée tourne, et la masse du $W$ avec elle. Cherchez l'angle qui donne la valeur mesurée, 80,4 GeV.</p>
 </div>
 

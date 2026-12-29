@@ -1,0 +1,39 @@
+/* Animations intégrées à la page, sans cadre ni fond : à charger après maths.css et dyn.css (csscommun).
+   Quand le premier dessin est une fenêtre découpée dans quelque chose de plus grand, ajouter la classe
+   « filet » au conteneur de l'animation pour en marquer le bord : <div class="tq-xxx filet"></div>. */
+.dyn-fig
+{
+    padding: 0;
+    margin: 2.2em auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+.dyn-fig > .fig-titre
+{
+    margin-bottom: 0.6em;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+.dyn-fig .dyn-stage canvas
+{
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+.dyn-fig .filet > .dyn-stage:first-child canvas,
+.dyn-fig .filet > .tqc-duo:first-child > div:first-child canvas
+{
+    outline: 1px solid #DDE4EC;
+    outline-offset: -1px;
+}
+.dyn-fig .fig-val
+{
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+.dyn-fig > .dyn-cap { margin-top: 0.6em; }
+/* deux dessins l'un sous l'autre : sans cadres, il faut un peu d'air entre eux */
+.dyn-fig .dyn-stage + .dyn-stage { margin-top: 0.8em; }

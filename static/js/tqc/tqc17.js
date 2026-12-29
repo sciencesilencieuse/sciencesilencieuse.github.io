@@ -8,7 +8,7 @@
 
   function Couleur(host) {
     var n = 5, glu = true, S = T.cadre(host, 0.52, [-1.35, 3.1, -0.12, 1.08], 'Intensité de la force forte selon l\'énergie.', 600), info = T.infos(host), ctl = T.commandes(host);
-    [[-1, '0,1 GeV'], [0, '1 GeV'], [1, '10 GeV'], [2, '100 GeV'], [3, '1000 GeV']].forEach(function (a) { T.etq(S, a[1], Math.min(a[0], 2.88), -0.06, 'c', C.doux); });
+    [[-1, '0,1 GeV'], [0, '1 GeV'], [1, '10 GeV'], [2, '100 GeV'], [3, '1 TeV']].forEach(function (a) { T.etq(S, a[1], a[0] > 2 ? 3.08 : a[0], -0.06, a[0] > 2 ? 'e' : 'c', C.doux); });
     T.etq(S, 'intensité α<sub>s</sub>', -1.28, 1.03, 's', C.doux); T.etq(S, '← de loin', -0.62, 0.93, 'c', C.gris); T.etq(S, 'de près →', 2.6, 0.93, 'c', C.gris);
     function b() { return (glu ? 11 : 0) - 2 * n / 3; }
     function al(x) { var i = 1 / 0.118 + b() / TAU * Math.LN10 * (x - Math.log(91.2) / Math.LN10); return i > 0 ? 1 / i : NaN; }
