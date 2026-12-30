@@ -208,11 +208,17 @@ Prenons deux champs réels de **même masse**, et réunissons-les&nbsp;:
 
 Rien de nouveau dans le contenu, mais une symétrie devenue visible&nbsp;: tourner la phase de $\psi$ ne change rien.
 
-Que devient la décomposition en modes&nbsp;? Pour un champ réel, une seule sorte d'opérateurs suffisait. Conjuguer le champ échange en effet ses deux moitiés, ${\mathrm{e}}^{-{\mathrm{i}} p\cdot x}$ et ${\mathrm{e}}^{+{\mathrm{i}} p\cdot x}$. Comme le champ doit rester le même, ce qui accompagne la seconde est forcément le conjugué de ce qui accompagne la première&nbsp;: $\hat{a}$ d'un côté, $\hat{a}^\dagger$ de l'autre. Le champ $\hat{\psi}$, lui, n'est pas égal à son conjugué, et cette contrainte disparaît. Voyons-le sur ses deux composantes, qui ont chacune leurs opérateurs, $\hat{a}\_1$ et $\hat{a}\_2$. Dans $\hat{\psi}$, les deux ondes sont accompagnées de
+Que devient la décomposition en modes&nbsp;? Repartons de $\hat{\phi}\_1$ et $\hat{\phi}\_2$. Ce sont deux champs réels ordinaires, comme celui de notre laboratoire. Chacun a donc sa propre décomposition, avec ses propres opérateurs&nbsp;: $\hat{a}\_1$ détruit une particule du champ $\hat{\phi}\_1$, et $\hat{a}\_2$ une particule du champ $\hat{\phi}\_2$. Pour une impulsion donnée, et en sous-entendant l'intégrale et ses facteurs,
 
-<p>$$\underbrace{\frac{\hat{a}_1+{\mathrm{i}}\hat{a}_2}{\sqrt2}}_{\text{devant }{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}}\qquad\text{et}\qquad\underbrace{\frac{\hat{a}_1^\dagger+{\mathrm{i}}\hat{a}_2^\dagger}{\sqrt2}}_{\text{devant }{\mathrm{e}}^{+{\mathrm{i}} p\cdot x}}$$</p>
+<p>$$\begin{aligned}\hat{\phi}_1&amp;\to\hat{a}_1\,{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}+\hat{a}_1^\dagger\,{\mathrm{e}}^{{\mathrm{i}} p\cdot x}\\ \hat{\phi}_2&amp;\to\hat{a}_2\,{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}+\hat{a}_2^\dagger\,{\mathrm{e}}^{{\mathrm{i}} p\cdot x}\end{aligned}$$</p>
 
-Le premier détruit une particule&nbsp;: appelons-le $\hat{a}$. Le second en crée une, mais ce n'est pas $\hat{a}^\dagger$. Conjuguer $\hat{a}$ change aussi ${\mathrm{i}}$ en $-{\mathrm{i}}$, et donne $(\hat{a}\_1^\dagger-{\mathrm{i}}\hat{a}\_2^\dagger)/\sqrt2$. Il lui faut donc un autre nom, $\hat{b}^\dagger$. Et c'est bien une autre espèce de particule, car $\hat{a}$ et $\hat{b}^\dagger$ commutent&nbsp;: les contributions des deux composantes, $1$ et ${\mathrm{i}}^2=-1$, se compensent. Deux champs réels au départ, deux espèces à l'arrivée&nbsp;: le compte est bon.
+Dans chaque ligne, les deux opérateurs sont conjugués l'un de l'autre, parce que le champ est réel. Formons maintenant $\hat{\psi}$&nbsp;: on ajoute à la première ligne ${\mathrm{i}}$ fois la seconde, on divise par $\sqrt2$, et on regroupe ce qui accompagne chaque onde.
+
+<p>$$\hat{\psi}\to\underbrace{\frac{\hat{a}_1+{\mathrm{i}}\hat{a}_2}{\sqrt2}}_{\hat{a}}\;{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}+\underbrace{\frac{\hat{a}_1^\dagger+{\mathrm{i}}\hat{a}_2^\dagger}{\sqrt2}}_{\hat{b}^\dagger}\;{\mathrm{e}}^{{\mathrm{i}} p\cdot x}$$</p>
+
+Le premier groupe détruit une particule&nbsp;: appelons-le $\hat{a}$. Le second en crée une, et l'on voudrait l'appeler $\hat{a}^\dagger$. Mais conjuguer $\hat{a}$ change aussi ${\mathrm{i}}$ en $-{\mathrm{i}}$, et donne $(\hat{a}\_1^\dagger-{\mathrm{i}}\hat{a}\_2^\dagger)/\sqrt2$. Ce n'est pas le même opérateur. Il lui faut un autre nom, $\hat{b}^\dagger$. Rien d'étonnant&nbsp;: $\hat{\psi}$ n'est pas réel, ses deux moitiés n'ont plus de raison d'être conjuguées.
+
+Il s'agit bien de deux espèces distinctes, car $\hat{a}$ et $\hat{b}^\dagger$ commutent. Le champ $\hat{\phi}\_1$ apporte $1$ à leur commutateur, $\hat{\phi}\_2$ apporte ${\mathrm{i}}^2=-1$, et le total est nul. Deux champs réels au départ, deux espèces à l'arrivée&nbsp;: le compte est bon. Nous avons seulement changé de façon de les trier.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Champ scalaire complexe</div>
