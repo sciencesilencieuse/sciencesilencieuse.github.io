@@ -98,7 +98,7 @@ Le premier terme dit d'où vient l'énergie&nbsp;: **tout désaccord entre deux 
 <div class="dyn-fig">
 <div class="fig-titre">Chacun choisit son origine</div>
 <div class="tq-jauge"></div>
-<p class="dyn-cap">Chaque flèche est la phase du champ en un point. Quand deux voisines sont en désaccord, leur lien devient rose et s'épaissit&nbsp;: c'est là qu'est l'énergie. La pastille, à côté, est le taux de change $A$ du lien. À la loupe&nbsp;: la première flèche en bleu, la seconde en gris, puis convertie par $A$ en violet, et le désaccord qui reste en rose. Brouillez&nbsp;: sans $A$, tout devient rose&nbsp;; avec $A$, les pastilles se remplissent et aucun désaccord ne change. Percez un flux&nbsp;: autour de la case jaune, il reste un désaccord qu'aucun brouillage n'efface. Touchez un lien pour le mettre à la loupe, une flèche pour la tourner.</p>
+<p class="dyn-cap">Chaque flèche est la phase du champ en un point. Quand deux voisines sont en désaccord, leur lien devient rose et s'épaissit&nbsp;: c'est là qu'est l'énergie. La pastille, à côté, est le taux de change $A$ du lien. À la loupe&nbsp;: la première flèche en bleu, la seconde en gris, puis convertie par $A$ en violet, et le désaccord qui reste en rose. Brouillez&nbsp;: sans $A$, tout devient rose&nbsp;; avec $A$, les pastilles se remplissent et aucun désaccord ne change. Touchez un lien pour le mettre à la loupe, une flèche pour la tourner.</p>
 </div>
 
 ### Théorie de jauge la plus simple&nbsp;: l'électromagnétisme
@@ -107,9 +107,39 @@ Notre champ réparateur n'est pour l'instant qu'un tableau de correction. Peut-i
 
 Retournons aux villes et à leurs monnaies. Les taux eux-mêmes sont arbitraires. Mais prenez 100 pièces, faites le tour de quatre villes en les changeant à chaque frontière, et revenez chez vous. S'il vous en reste 105, vous avez découvert quelque chose que **personne ne peut nier**, quelle que soit la monnaie de chacun. Les financiers appellent cela un arbitrage, les géomètres une **courbure**.
 
-Faisons le tour d'un petit carré avec notre champ. Avancer selon $\nu$ puis $\mu$, et comparer avec $\mu$ puis $\nu$, c'est calculer un commutateur&nbsp;:
+Refaisons ce voyage avec un angle. Une flèche part d'une ville, et chaque route la tourne du taux qui y est affiché. Une ville change son origine&nbsp;? Les deux routes qui la touchent ajustent leur taux, et l'une gagne exactement ce que l'autre perd. La voyageuse emprunte les deux&nbsp;: au bout du tour, elle ne s'est aperçue de rien.
+
+<div class="dyn-fig">
+<div class="fig-titre">Le tour des quatre villes</div>
+<div class="tq-tour"></div>
+<p class="dyn-cap">La flèche part en bleu et revient en rose. Chaque pastille violette dit de combien sa route la fait tourner. À droite, les quatre rotations sont mises bout à bout. La case est d'autant plus jaune que le tour fait tourner la flèche. Tournez une ville avec le doigt, ou brouillez tout&nbsp;: les arcs violets changent, l'écart entre le départ et le retour ne change pas. Essayez maintenant de vider les quatre pastilles, à la main ou avec le bouton. Puis recommencez avec un tour qui ne tourne rien (0°).</p>
+</div>
+
+Voilà ce que $A$ sait faire, et ce qu'il ne sait pas faire. Si la flèche revient comme elle était partie, on peut choisir les origines pour que toutes les pastilles se vident. $A$ n'était qu'un déguisement, et l'on pouvait s'en passer. Mais si elle revient tournée de 60°, on ne peut que chasser ces 60° d'une route à l'autre. Ils ne sortent jamais du circuit.
+
+Le champ $\psi$ s'en aperçoit. Pour que rien ne coûte d'énergie, chaque flèche devrait être d'accord avec sa voisine. De proche en proche, la première devrait alors être d'accord avec elle-même tournée de 60°. C'est impossible&nbsp;: **il reste un désaccord que personne ne peut effacer**, quelles que soient les origines. Cette rotation-là n'est plus une convention. C'est quelque chose qui existe.
+
+Donnons-lui son nom, en faisant le tour d'un tout petit carré. Avancer selon $\nu$ puis $\mu$, et comparer avec $\mu$ puis $\nu$, c'est calculer un commutateur&nbsp;:
 
 <p>$$[D_\mu,D_\nu]\,\psi = {\mathrm{i}} q\,\big(\partial_\mu A_\nu-\partial_\nu A_\mu\big)\,\psi$$</p>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">La même chose en additionnant les quatre routes</summary>
+
+Prenons un carré de côtés $a$ (selon $x$) et $b$ (selon $y$), dont le premier coin est en $(x,y)$. Une flèche transportée sans rien lui faire vérifie $D\_\mu\psi=0$, donc $\partial\_\mu\psi=-{\mathrm{i}} qA\_\mu\psi$&nbsp;: un pas ${\mathrm{d}}x^\mu$ la tourne de $-qA\_\mu\\,{\mathrm{d}}x^\mu$. On fait le tour, et les deux dernières routes sont parcourues à l'envers&nbsp;:
+
+<p>$$\begin{aligned}
+\text{rotation}=-q\big[&amp;A_x(y)\,a+A_y(x+a)\,b\\
+&amp;-A_x(y+b)\,a-A_y(x)\,b\big]
+\end{aligned}$$</p>
+
+Les routes opposées se compensent presque. Il ne reste que ce dont $A\_y$ a changé d'un côté à l'autre, $a\\,\partial\_xA\_y$, et ce dont $A\_x$ a changé de bas en haut, $b\\,\partial\_yA\_x$&nbsp;:
+
+<p>$$\text{rotation}=-q\,\big(\partial_xA_y-\partial_yA_x\big)\,ab$$</p>
+
+C'est la parenthèse du commutateur, multipliée par l'aire du carré. Un taux $A$ uniforme ne fait donc rien tourner&nbsp;: seules comptent ses variations.
+
+</details>
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">La courbure est le champ électromagnétique</div>
