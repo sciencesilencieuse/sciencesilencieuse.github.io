@@ -231,9 +231,13 @@ Deux espèces de particules, exactement de même masse. Le hamiltonien ne voit a
 
 ### La charge de Noether, ou pourquoi les antiparticules existent
 
-La phase est une symétrie&nbsp;; Noether nous doit une charge. On peut deviner sa forme sans calcul. Quand on tourne la phase, un opérateur qui retire une unité de charge est multiplié par un certain facteur, et un opérateur qui en ajoute une, par le facteur inverse. Or $\hat{\psi}$ est multiplié **tout entier** par le même facteur. Ses deux moitiés changent donc la charge de la même façon.
+La phase est une symétrie&nbsp;; Noether nous doit une charge. On peut deviner sa forme presque sans calcul.
 
-La première, $\hat{a}$, détruit une particule&nbsp;: elle retire $1$. La seconde, $\hat{b}^\dagger$, doit elle aussi retirer $1$, alors qu'elle **crée** quelque chose. Ce qu'elle crée porte donc la charge $-1$. Voilà l'antiparticule&nbsp;:
+Souvenons-nous de la [partie&nbsp;3](../tqc3/)&nbsp;: l'impulsion est ce qui déplace, l'énergie ce qui fait passer le temps. De même, la charge est **ce qui fait tourner la phase**. Quand on tourne la phase d'un angle $\alpha$, un état de charge $q$ tourne de $q\alpha$&nbsp;: deux fois plus de charge, deux fois plus de rotation. Prenons alors un opérateur qui retire une unité de charge. Il part d'un état qui a tourné de $q\alpha$, et arrive à un état qui n'a tourné que de $(q-1)\alpha$. Il y a un décalage de $\alpha$ entre les deux, toujours le même, quel que soit $q$. C'est l'opérateur qui le porte&nbsp;: il est multiplié par ${\mathrm{e}}^{{\mathrm{i}}\alpha}$. Pour un opérateur qui ajoute une unité, le décalage est dans l'autre sens, et le facteur est ${\mathrm{e}}^{-{\mathrm{i}}\alpha}$.
+
+**Le facteur que prend un opérateur dit donc de combien il change la charge.** Or $\hat{\psi}$ devient ${\mathrm{e}}^{{\mathrm{i}}\alpha}\hat{\psi}$, **tout entier**. Ses deux moitiés prennent le même facteur&nbsp;: toutes les deux retirent une unité de charge.
+
+Pour $\hat{a}$, rien d'étonnant&nbsp;: il détruit une particule, de charge $+1$. Mais $\hat{b}^\dagger$ retire lui aussi une unité, alors qu'il **crée** quelque chose. Ce qu'il crée porte donc la charge $-1$. Voilà l'antiparticule&nbsp;:
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Charge conservée</div>
