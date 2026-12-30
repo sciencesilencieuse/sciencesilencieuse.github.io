@@ -206,7 +206,13 @@ Prenons deux champs réels de **même masse**, et réunissons-les&nbsp;:
 
 <p>$${\mathcal{L}} = \partial^\mu\psi^\dagger\partial_\mu\psi-m^2\psi^\dagger\psi$$</p>
 
-Rien de nouveau dans le contenu, mais une symétrie devenue visible&nbsp;: tourner la phase de $\psi$ ne change rien. Comme $\hat{\psi}$ n'est plus réel, rien n'oblige ses deux moitiés à être conjuguées. Il faut deux sortes d'opérateurs.
+Rien de nouveau dans le contenu, mais une symétrie devenue visible&nbsp;: tourner la phase de $\psi$ ne change rien.
+
+Que devient la décomposition en modes&nbsp;? Pour un champ réel, une seule sorte d'opérateurs suffisait. Conjuguer le champ échange en effet ses deux moitiés, ${\mathrm{e}}^{-{\mathrm{i}} p\cdot x}$ et ${\mathrm{e}}^{+{\mathrm{i}} p\cdot x}$. Comme le champ doit rester le même, ce qui accompagne la seconde est forcément le conjugué de ce qui accompagne la première&nbsp;: $\hat{a}$ d'un côté, $\hat{a}^\dagger$ de l'autre. Le champ $\hat{\psi}$, lui, n'est pas égal à son conjugué, et cette contrainte disparaît. Voyons-le sur ses deux composantes, qui ont chacune leurs opérateurs, $\hat{a}\_1$ et $\hat{a}\_2$. Dans $\hat{\psi}$, les deux ondes sont accompagnées de
+
+<p>$$\underbrace{\frac{\hat{a}_1+{\mathrm{i}}\hat{a}_2}{\sqrt2}}_{\text{devant }{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}}\qquad\text{et}\qquad\underbrace{\frac{\hat{a}_1^\dagger+{\mathrm{i}}\hat{a}_2^\dagger}{\sqrt2}}_{\text{devant }{\mathrm{e}}^{+{\mathrm{i}} p\cdot x}}$$</p>
+
+Le premier détruit une particule&nbsp;: appelons-le $\hat{a}$. Le second en crée une, mais ce n'est pas $\hat{a}^\dagger$. Conjuguer $\hat{a}$ change aussi ${\mathrm{i}}$ en $-{\mathrm{i}}$, et donne $(\hat{a}\_1^\dagger-{\mathrm{i}}\hat{a}\_2^\dagger)/\sqrt2$. Il lui faut donc un autre nom, $\hat{b}^\dagger$. Et c'est bien une autre espèce de particule, car $\hat{a}$ et $\hat{b}^\dagger$ commutent&nbsp;: les contributions des deux composantes, $1$ et ${\mathrm{i}}^2=-1$, se compensent. Deux champs réels au départ, deux espèces à l'arrivée&nbsp;: le compte est bon.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Champ scalaire complexe</div>
@@ -221,7 +227,7 @@ Deux espèces de particules, exactement de même masse. Le hamiltonien ne voit a
 
 ### La charge de Noether, ou pourquoi les antiparticules existent
 
-La phase est une symétrie&nbsp;; Noether nous doit une charge. Nous avons déjà trouvé le courant à la [partie&nbsp;3](../tqc3/). Injectons-y les modes. Les opérateurs $a$ et $b$ arrivent avec des **signes opposés**, car la phase tourne dans un sens pour $\psi$ et dans l'autre pour $\psi^\dagger$. En choisissant le signe global de façon à compter positivement les particules&nbsp;:
+La phase est une symétrie&nbsp;; Noether nous doit une charge. Nous avons déjà trouvé le courant à la [partie&nbsp;3](../tqc3/). Injectons-y les modes. Les opérateurs $a$ et $b$ arrivent avec des **signes opposés**, car la charge contient une dérivée par rapport au temps, et les deux moitiés de $\hat{\psi}$ tournent en sens contraires. En choisissant le signe global de façon à compter positivement les particules&nbsp;:
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Charge conservée</div>
@@ -229,6 +235,31 @@ La phase est une symétrie&nbsp;; Noether nous doit une charge. Nous avons déj�
 <p>$$\hat{Q} = \int\!{\mathrm{d}}^3p\left(\hat{n}^{(a)}_{\boldsymbol{p}}-\hat{n}^{(b)}_{\boldsymbol{p}}\right)$$</p>
 
 </div>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Du courant à la charge</summary>
+
+La charge est la composante temporelle du courant, additionnée sur tout l'espace&nbsp;:
+
+<p>$$\hat{Q} = \int\!{\mathrm{d}}^3x\;{\mathrm{i}}\left[(\partial_t\hat{\psi}^\dagger)\,\hat{\psi}-\hat{\psi}^\dagger\,\partial_t\hat{\psi}\right]$$</p>
+
+Il nous faut les dérivées. Dériver par rapport au temps multiplie la moitié ${\mathrm{e}}^{-{\mathrm{i}} p\cdot x}$ par $-{\mathrm{i}} E$, et l'autre par $+{\mathrm{i}} E$. Pour un mode, en sous-entendant les ondes planes et le facteur $1/\sqrt{2E}$, on a donc
+
+<p>$$\begin{aligned}\hat{\psi}&amp;\to\hat{a}+\hat{b}^\dagger,&amp;\partial_t\hat{\psi}&amp;\to-{\mathrm{i}} E\,(\hat{a}-\hat{b}^\dagger)\\ \hat{\psi}^\dagger&amp;\to\hat{a}^\dagger+\hat{b},&amp;\partial_t\hat{\psi}^\dagger&amp;\to{\mathrm{i}} E\,(\hat{a}^\dagger-\hat{b})\end{aligned}$$</p>
+
+Comme pour l'énergie, l'intégrale sur l'espace ne marie que des modes de même énergie. Le crochet, avec son facteur ${\mathrm{i}}$, devient
+
+<p>$$-E\left[(\hat{a}^\dagger-\hat{b})(\hat{a}+\hat{b}^\dagger)+(\hat{a}^\dagger+\hat{b})(\hat{a}-\hat{b}^\dagger)\right]$$</p>
+
+Développons. Les termes $\hat{a}^\dagger\hat{b}^\dagger$ et $\hat{b}\hat{a}$ apparaissent deux fois, avec des signes opposés, et s'en vont. C'est heureux&nbsp;: ils oscillent dans le temps, et la charge n'aurait pas été constante. Il reste
+
+<p>$$-2E\left(\hat{a}^\dagger\hat{a}-\hat{b}\,\hat{b}^\dagger\right)$$</p>
+
+Le $2E$ est compensé par les deux facteurs $1/\sqrt{2E}$. Le signe moins global est affaire de convention, puisqu'un courant conservé le reste quand on le change de signe&nbsp;: retirons-le. Enfin, l'ordre normal remplace $\hat{b}\\,\hat{b}^\dagger$ par $\hat{b}^\dagger\hat{b}$, et le vide n'a pas de charge. On reconnaît $\hat{n}^{(a)}-\hat{n}^{(b)}$.
+
+Pourquoi un signe moins ici, alors que les énergies s'ajoutent&nbsp;? La charge ne contient qu'**une** dérivée par rapport au temps. Elle voit dans quel sens tourne chaque moitié du champ. L'énergie contient le produit de deux dérivées, et ce signe disparaît.
+
+</details>
 
 Ce qui se conserve n'est ni le nombre de particules, ni celui des antiparticules&nbsp;: c'est leur **différence**. On peut donc créer une particule, à condition de créer une antiparticule en même temps.
 
