@@ -83,7 +83,7 @@
   };
 
   /* ---------------------------------------------------------------- scène (canvas + étiquettes) */
-  function scene(host, aspect, labels, range, maxW) {
+  function scene(host, aspect, labels, range, maxW) {   // aspect : hauteur / largeur, ou une fonction de la largeur
     var wrap = el('div', 'dyn-stage'), cv = el('canvas');
     if (maxW) wrap.style.maxWidth = maxW + 'px';
     wrap.appendChild(cv); host.appendChild(wrap);
@@ -93,7 +93,7 @@
     S.ix = function (px) { return S.r[0] + px / S.W * (S.r[1] - S.r[0]); };
     S.iy = function (py) { return S.r[2] + (S.H - py) / S.H * (S.r[3] - S.r[2]); };
     S.mesurer = function () {
-      var w = Math.max(120, wrap.clientWidth || 300), h = Math.round(w * aspect), d = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+      var w = Math.max(120, wrap.clientWidth || 300), h = Math.round(w * (typeof aspect === 'function' ? aspect(w) : aspect)), d = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
       if (w === S.W && h === S.H) return false;
       S.W = w; S.H = h; cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.width = w + 'px'; cv.style.height = h + 'px';
       S.ctx.setTransform(d, 0, 0, d, 0, 0);

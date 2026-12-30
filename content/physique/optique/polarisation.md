@@ -93,7 +93,7 @@ Envoyons dans le cristal une lumière qui vibre à 45° des axes. À l'entrée, 
 <div class="dyn-fig">
 <div class="fig-titre">Un cristal d'épaisseur réglable</div>
 <div class="po-retard"></div>
-<p class="dyn-cap">En bleu et en magenta, les deux composantes&nbsp;; en orangé, le champ total. En bas, le trajet de sa pointe, vu par quelqu'un qui reçoit la lumière. On peut faire tourner la figure à la souris ou au doigt.</p>
+<p class="dyn-cap">En bleu et en magenta, les deux composantes&nbsp;; en orangé, le champ total. En bas, le trajet de sa pointe, vu par quelqu'un qui reçoit la lumière. À la souris ou au doigt, on peut faire tout le tour de la figure&nbsp;; la flèche grise donne le sens de propagation. Un double-clic ramène la vue de départ.</p>
 </div>
 
 - **Un quart d'onde de retard** ($\Gamma = \lambda/4$)&nbsp;: quand une composante est maximale, l'autre est nulle. Le champ garde la même longueur et tourne. La polarisation est **circulaire**.
@@ -119,7 +119,7 @@ Une **lame à retard** est une tranche de matériau biréfringent dont l'épaiss
 <div class="dyn-fig">
 <div class="fig-titre">Un polariseur et deux lames</div>
 <div class="po-lames"></div>
-<p class="dyn-cap">Sur chaque lame, l'axe rapide est la double flèche bleue, l'axe lent le tireté magenta. Les angles sont comptés depuis la verticale, vers la droite pour qui reçoit la lumière.</p>
+<p class="dyn-cap">Sur chaque lame, l'axe rapide est la double flèche bleue, l'axe lent le tireté magenta. Les angles sont comptés depuis la verticale, vers la droite pour qui reçoit la lumière. On peut faire tout le tour de la figure à la souris ou au doigt&nbsp;; un double-clic ramène la vue de départ.</p>
 </div>
 
 À essayer&nbsp;:

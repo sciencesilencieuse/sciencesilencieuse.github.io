@@ -532,3 +532,40 @@
         grid-template-columns: 1fr;
     }
 }
+/* Curseurs en une seule rangée, chacun centré sous sa colonne de la figure (--n colonnes) : nom, valeur, curseur */
+.ctl-grid2.ctl-rang
+{
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    column-gap: 0;
+}
+.ctl-rang > .fig-ctl
+{
+    padding: 0 0.6em;
+}
+.ctl-rang > .fig-ctl label
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    white-space: nowrap;
+}
+.ctl-rang .long
+{
+    display: none;
+}
+@media (max-width: 600px)
+{
+    .ctl-grid2.ctl-rang
+    {
+        grid-template-columns: 1fr;
+    }
+    .ctl-rang > .fig-ctl label
+    {
+        display: inline;
+    }
+    .ctl-rang .long
+    {
+        display: inline;
+    }
+}
