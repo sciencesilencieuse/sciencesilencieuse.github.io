@@ -6,14 +6,16 @@
   var C = T.C, nf = D.nf, TAU = D.TAU;
 
   function Vide(host) {
-    var L = 20, m = 0.6, KM = 90, K = 8, coh = false, t = 0, NX = 420, A = [], n, i;
-    var S = T.cadre(host, 0.36, [0, L, -2.4, 2.4], 'Champ fluctuant dans le vide.');
+    var L = 20, m = 0.6, KM = 90, K = 8, coh = false, t = 0, NX = 420, A = [], n, i, H = 6.5;   // H : demi-hauteur affichée, assez grande pour les pics à presque tous les tirages
+    var S = T.cadre(host, 0.52, [0, L, -H, H], 'Champ fluctuant dans le vide.');
     for (n = -KM; n <= KM; n++) { var k = TAU * n / L, w = Math.sqrt(k * k + m * m), s = Math.sqrt(1 / (2 * w * L)) * 1.5; A.push([n, k, w, s * T.gauss(), s * T.gauss()]); }
     var xs = [], ys = [], yc = []; for (i = 0; i <= NX; i++) { xs.push(L * i / NX); ys.push(0); yc.push(0); }
     function dessiner() {
       var act = A.filter(function (q) { return Math.abs(q[0]) <= K; }), j, k0 = TAU * 3 / L, w0 = Math.sqrt(k0 * k0 + m * m), v = 0;
       act.forEach(function (q) { v += q[2] ? 2.25 / (2 * q[2] * L) * 1 : 0; });
       for (i = 0; i <= NX; i++) { var s = 0, x = xs[i]; for (j = 0; j < act.length; j++) { var q = act[j], ph = q[1] * x - q[2] * t; s += q[3] * Math.cos(ph) + q[4] * Math.sin(ph); } yc[i] = coh ? 1.1 * Math.cos(k0 * x - w0 * t) : 0; ys[i] = s + yc[i]; }
+      var pic = 0; for (i = 0; i <= NX; i++) pic = Math.max(pic, Math.abs(ys[i]));
+      if (pic * 1.03 > S.r[3]) { S.r[3] = pic * 1.03; S.r[2] = -S.r[3]; }   // pic exceptionnel : l'échelle s'élargit au lieu de couper
       T.effacer(S); var g = S.ctx, e = Math.sqrt(v), y;
       g.fillStyle = 'rgba(11,79,124,.09)'; g.beginPath(); for (i = 0; i <= NX; i++) g.lineTo(S.px(xs[i]), S.py(yc[i] + e)); for (i = NX; i >= 0; i--) g.lineTo(S.px(xs[i]), S.py(yc[i] - e)); g.closePath(); g.fill();
       T.trait(S, 0, 0, L, 0, C.gris, 1); if (coh) T.courbe(S, xs, yc, C.rose, 1.6, [5, 4]);
@@ -21,8 +23,8 @@
       info.innerHTML = 'Modes pris en compte : <b>' + (2 * K + 1) + '</b>. Agitation typique (bande bleutée) : <b>' + nf(e, 2) + '</b>. Énergie du vide : <b>' + nf(act.reduce(function (a, q) { return a + q[2] / 2; }, 0), 0) + '</b>.';
     }
     var info = T.infos(host, 'Modes pris en compte : <b>000</b>. Agitation typique (bande bleutée) : <b>0,00</b>. Énergie du vide : <b>0000</b>.'), ctl = T.commandes(host);
-    D.slider(ctl, 'ondes de plus en plus courtes', 1, KM, 1, K, function (v) { return 'jusqu\'à ' + v; }, function (v) { K = v; dessiner(); });
-    var bt = T.boutons(ctl); T.choix(bt, [[false, 'Vide'], [true, 'Vide + une onde']], false, function (v) { coh = v; dessiner(); });
+    D.slider(ctl, 'ondes de plus en plus courtes', 1, KM, 1, K, function (v) { return 'jusqu\'à ' + v; }, function (v) { K = v; S.r[2] = -H; S.r[3] = H; dessiner(); });
+    var bt = T.boutons(ctl); T.choix(bt, [[false, 'Vide'], [true, 'Vide + une onde']], false, function (v) { coh = v; S.r[2] = -H; S.r[3] = H; dessiner(); });
     T.animer(host, function (dt) { t += 0.7 * dt; dessiner(); }, bt); dessiner(); T.suivre(S, dessiner);
   }
 
