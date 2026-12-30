@@ -59,9 +59,9 @@ chapter = true
 <div class="carte-texte">La lumière qui se courbe, se disperse et vibre&nbsp;: arcs-en-ciel, lentilles et polarisation.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./optique/#arcs-en-ciel" class="math-btn">Arcs-en-ciel</a>
-  <a href="./optique/#lentilles" class="math-btn">Lentilles</a>
-  <a href="./optique/#polarisation" class="math-btn">Polarisation</a>
+  <a href="./optique/arcs-en-ciel/" class="math-btn">Arcs-en-ciel</a>
+  <a href="./optique/lentilles/" class="math-btn">Lentilles</a>
+  <a href="./optique/polarisation/" class="math-btn">Polarisation</a>
 </div>
 </div>
 </div>
