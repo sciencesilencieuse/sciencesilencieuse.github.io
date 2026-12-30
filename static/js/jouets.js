@@ -1,6 +1,7 @@
 /* Curiosités (physique/jeux) : les jouets en 3D (three.js, socle scene3d.js).
    Conteneurs (remplis par ce script) :
      <div class="jo-gyro"></div>       roue suspendue par un bout de son axe : elle tombe, ou elle tourne
+     <div class="jo-orbites"></div>    satellites poussés en un point : le plan de l'orbite pivote ; puis la roue
      <div class="jo-tippe"></div>      toupie tippe-top : solide en contact glissant avec la table
      <div class="jo-anagyre"></div>    anagyre : ellipsoïde qui roule sans glisser, axes d'inertie décalés
      <div class="jo-euler"></div>      disque d'Euler : roulement stationnaire, inclinaison en (t0 − t)^(1/3)
@@ -189,6 +190,94 @@ function Gyro(hote) {
     const M = v3(-e[1], e[0], 0).multiplyScalar(0.42); fM.poser(fL.bout.clone(), M); eM.voir = fM.g.visible;
   };
   lancer(); F.pret(); if (calme) { F.marche = false; F.bp.textContent = '▶ Reprendre'; }
+}
+
+/* ================================================================ SATELLITES
+   Une poussée perpendiculaire à la vitesse, au point P, fait tourner la vitesse sans l'allonger : le plan de l'orbite
+   pivote autour de la droite OP. Un satellite est donc repéré par son angle phi depuis P et l'inclinaison be de son plan.
+   Troisième vue : la même scène redressée, P en haut, où l'anneau devient la jante d'une roue.                          */
+function Orbites(hote) {
+  const F = figure(hote, { label: 'Un satellite poussé vers le haut à chaque passage au même point : le plan de son orbite pivote autour de la droite qui joint ce point au centre de la planète.', min: [-1.15, -0.6, -0.95], max: [1.15, 0.6, 1.05], cible: [0, 0, 0.02], elev: 34, azim: 0, ratio: 0.7 });
+  if (!F) return;
+  const A = 35 * Math.PI / 180, P = v3(-Math.sin(A), -Math.cos(A), 0), U0 = v3(Math.cos(A), -Math.sin(A), 0), ZONE = 0.17, N = 24, BMAX = 40;
+  const U = be => U0.clone().multiplyScalar(Math.cos(be)).addScaledVector(Z, Math.sin(be));
+  const orb = new THREE.Group(); F.monde.add(orb);
+  // redressement : P vers le haut, l'axe de la roue à l'horizontale
+  const e0 = v3(Math.cos(0.5), -Math.sin(0.5), 0), base = (a, b, c) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(a, b, c));
+  const QR = base(Z.clone(), e0.clone().cross(Z), e0).multiply(base(P, U0, Z).invert()), Q0 = new THREE.Quaternion();
+  const plan = be => { const u = U(be); return base(P, u, P.clone().cross(u)); };
+  const cercle = (c, r, op) => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, r, 8, 120), mat(c, { transparent: op < 1, opacity: op })); orb.add(m); return m; };
+
+  const planete = new THREE.Mesh(new THREE.SphereGeometry(0.36, 48, 32), mat('#5B8FBC', { roughness: 0.9 })); orb.add(planete);
+  const anciens = []; for (let k = 0; k < 16; k++) anciens.push(cercle('#A9B4C2', 0.006, 0.6));
+  const courant = cercle(BLEU, 0.011, 1);
+  const disque = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.MeshBasicMaterial({ color: '#5B9BD0', transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })); orb.add(disque);
+  const pivot = barre(orb, P.clone().multiplyScalar(-1.4), P.clone().multiplyScalar(1.4), 0.011, MAG); pivot.castShadow = false;
+  const sat = new THREE.Group(); orb.add(sat);
+  { const c = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.1), mat('#E9BE6B')); c.castShadow = true; sat.add(c);
+    for (const k of [-1, 1]) { const q = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.07, 0.012), mat('#475569')); q.position.x = k * 0.14; q.castShadow = true; sat.add(q); } }
+  const billes = []; for (let k = 0; k < N; k++) { const b = bille(orb, 0.042, k ? '#E9BE6B' : ROUGE); b.castShadow = true; billes.push(b); }
+  const roue = new THREE.Group(); orb.add(roue);       // axe de la roue : z du groupe
+  const jante = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 12, 96), mat('#475569')); jante.castShadow = true; roue.add(jante);
+  const rayons = new THREE.Group(); roue.add(rayons);
+  for (let k = 0; k < 8; k++) barre(rayons, v3(0, 0, 0), v3(Math.cos(k * TAU / 8), Math.sin(k * TAU / 8), 0), 0.009, PALE);
+  barre(roue, v3(0, 0, -0.75), v3(0, 0, 0.4), 0.028, '#475569');
+
+  const fAv = new Fleche(orb, PALE, 0.018), fAp = new Fleche(orb, BLEU, 0.022), fP = new Fleche(orb, VERT, 0.024), fQ = new Fleche(orb, VERT, 0.024), fH = new Fleche(orb, ORANGE, 0.016);
+  const lieu = x => x.clone().applyQuaternion(orb.quaternion);
+  const eP = F.etiquette('poussée', VERT, () => lieu(fP.bout), 0, -12), eQ = F.etiquette('poussée', VERT, () => lieu(fQ.bout), 0, 14);
+  const eV = F.etiquette('vitesse', BLEU, () => lieu(fAp.bout), 0, 16), eH = F.etiquette('le plus haut', ORANGE, () => lieu(fH.bout), 14, -18);
+  const ePi = F.etiquette('pivot', MAG, () => lieu(P.clone().multiplyScalar(-1.4)), 0, -12);
+  const eA = F.etiquette('bout attaché', GRIS, () => lieu(P.clone().cross(U(be0)).multiplyScalar(-0.75)), 0, 16);
+
+  let mode = 1, de = 12, t = 0, sats = [], be0 = 0, avant = 0, fin = 0, redresse = 0;
+  const c = F.controles();
+  const sl = D.slider(c, 'la vitesse tourne de', 3, 20, 1, de, v => v + '° par passage', v => { de = v; raz(); });
+  const b1 = F.boutons(c), b2 = F.boutons(c), bm = [['Un satellite', 1], ['Un anneau', 2], ['Une roue', 3]].map(([n, m]) => D.bouton(b1, n, () => choisir(m)));
+  D.bouton(b2, 'Relancer', () => { raz(); F.reprendre(); }); F.pause(b2);
+  const info = F.info('Chaque satellite, en passant au même point, voit son orbite pivoter autour de la même droite&nbsp;: l\'anneau entier s\'incline.');
+  function raz() { t = 0; be0 = 0; avant = 0; fin = 0; sats = []; for (let k = 0; k < (mode === 1 ? 1 : N); k++) sats.push({ phi: -1.3 - k * TAU / N, be: 0, n: 0, dans: false }); }
+  function choisir(m) { mode = m; de = m === 2 ? 8 : 12; sl.set(de); bm.forEach((b, k) => b.setAttribute('aria-pressed', k + 1 === m)); raz(); F.reprendre(); }
+
+  const W = () => mode === 1 ? 1.25 : mode === 2 ? 2.4 : 3.2;
+  F.pas = dt => {
+    const d = de * Math.PI / 180, nMax = Math.max(1, Math.floor(BMAX / de)), w = W();
+    redresse = clamp(redresse + (mode === 3 ? 1 : -1) * dt / 1.4, 0, 1);
+    const pret = mode !== 3 || redresse >= 1;
+    for (let i = 0; i < 10 && dt && pret; i++) {
+      const h = dt / 10; t += h;
+      if (mode === 3) { be0 += 2 * d * w / TAU * h; sats[0].phi += w * h; continue; }     // poussée en haut et en bas, sans arrêt
+      for (const q of sats) {
+        q.phi += w * h; if (q.phi > Math.PI) q.phi -= TAU;
+        const dans = Math.abs(q.phi) < ZONE;
+        if (dans && !q.dans && q.n < nMax) { q.n++; q.debut = q.be; if (mode === 1) avant = q.be; }
+        q.dans = dans;
+        // la vitesse tourne pendant la traversée de la zone de poussée
+        if (q.n) q.be = dans ? Math.max(q.be, q.debut + (q.n * d - q.debut) * clamp((q.phi + ZONE) / (2 * ZONE), 0, 1)) : q.n * d;
+      }
+      if (sats.every(q => q.n >= nMax && !q.dans)) { fin += h; if (fin > 1.4 * TAU / w) { raz(); break; } }
+    }
+    const q0 = sats[0]; if (mode !== 3) be0 = q0.be;
+    orb.quaternion.slerpQuaternions(Q0, QR, redresse * redresse * (3 - 2 * redresse));
+    const u = U(be0), n = P.clone().cross(u), qp = plan(be0), un = mode === 1, wh = mode === 3;
+    planete.visible = !wh; sat.visible = un; courant.visible = disque.visible = un; roue.visible = wh;
+    courant.quaternion.copy(qp); disque.quaternion.copy(qp);
+    anciens.forEach((m, k) => { m.visible = un ? k < q0.n || k === 0 : !wh && k === 0; m.quaternion.copy(plan(k * d)); });
+    const pos = (phi, uu) => P.clone().multiplyScalar(Math.cos(phi)).addScaledVector(uu, Math.sin(phi));
+    if (un) { sat.position.copy(pos(q0.phi, u)); sat.quaternion.copy(qp).multiply(new THREE.Quaternion().setFromAxisAngle(Z, q0.phi)); }
+    billes.forEach((b, k) => { b.visible = !un; if (!un) b.position.copy(wh ? pos(q0.phi - k * TAU / N, u) : pos(sats[k].phi, U(sats[k].be))); });
+    if (wh) { roue.quaternion.copy(qp); rayons.rotation.z = q0.phi; }
+    // flèches : la poussée en P (et son opposée en bas de la roue), la vitesse en P avant et après
+    const pousse = wh || sats.some(q => q.dans && q.n <= nMax && q.be < nMax * d - 1e-6);
+    fP.poser(P, n.clone().multiplyScalar(wh ? 0.5 : pousse ? 0.62 : 0.4)); fQ.poser(P.clone().negate(), n.clone().multiplyScalar(wh ? -0.5 : 0)); eQ.voir = wh;
+    fAp.poser(P, u.clone().multiplyScalar(un ? 0.75 : 0)); fAv.poser(P, U(avant).multiplyScalar(un && be0 > avant ? 0.75 : 0)); eV.voir = un;
+    fH.poser(U0, u.clone().sub(U0).multiplyScalar(un ? 1 : 0)); eH.voir = un && fH.g.visible; eA.voir = wh; ePi.dx = wh ? 30 : 0; ePi.dy = wh ? -4 : -12;
+    const deg = Math.round(be0 * 180 / Math.PI);
+    info.innerHTML = un ? (q0.n ? 'Le plan de l\'orbite a pivoté de ' + deg + '°. Le satellite passe toujours au point où on l\'a poussé.' : 'Le satellite tourne dans un plan horizontal. Il arrive au point où on va le pousser.')
+      : wh ? 'Le pivot est vertical&nbsp;: poussée en haut et en bas, la roue ne tombe pas, elle tourne autour de la verticale.' : 'Chaque satellite, en passant au même point, voit son orbite pivoter autour de la même droite&nbsp;: l\'anneau entier s\'incline.';
+  };
+  orb.traverse(m => { m.castShadow = false; });     // pas de sol sous un satellite
+  choisir(1); if (calme) { F.marche = false; F.bp.textContent = '▶ Reprendre'; } F.pret();
 }
 
 /* ================================================================ TIPPE-TOP
@@ -458,5 +547,5 @@ function Powerball(hote) {
   Om = 2000 / 60 * TAU / RAP; mode(true); F.pret();
 }
 
-for (const [cl, f] of [['jo-gyro', Gyro], ['jo-tippe', Tippe], ['jo-anagyre', Anagyre], ['jo-euler', Euler], ['jo-powerball', Powerball]])
+for (const [cl, f] of [['jo-gyro', Gyro], ['jo-orbites', Orbites], ['jo-tippe', Tippe], ['jo-anagyre', Anagyre], ['jo-euler', Euler], ['jo-powerball', Powerball]])
   document.querySelectorAll('.' + cl).forEach(h => { if (!h.dataset.pret) { h.dataset.pret = '1'; f(h); } });

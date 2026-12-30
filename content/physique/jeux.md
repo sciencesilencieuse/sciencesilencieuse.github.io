@@ -51,9 +51,29 @@ Une roue de vélo pend au bout d'une ficelle, attachée à une seule extrémité
 <p class="dyn-cap">Le poids tire vers le bas (en gris), et l'axe part de côté. En bleu, le moment cinétique $\vec L$ de la roue&nbsp;; en magenta, le moment du poids $\vec{\mathcal M}$. La rotation de la roue est ralentie quatre fois à l'affichage. On tourne la scène à la souris ou au doigt.</p>
 </div>
 
-Suivons un petit morceau de la jante. Le poids cherche à faire basculer la roue, donc à pousser le haut de la jante d'un côté et le bas de l'autre. Sur une roue arrêtée, le haut part de ce côté et la roue tombe. Sur une roue lancée, le morceau poussé en haut ne reste pas en haut. Il emporte la vitesse qu'il vient de recevoir, et c'est un quart de tour plus loin qu'il s'est le plus écarté. **La roue penche bien, mais un quart de tour après l'endroit où on la pousse.**
+### Une roue faite de satellites
 
-Le moment cinétique résume cela en une flèche. Pour un objet qui tourne vite, $\vec L$ est couché le long de l'axe de rotation, et il est d'autant plus long que l'objet tourne vite et que sa masse est loin de l'axe.
+Oublions la roue un instant. Un satellite tourne autour d'une planète. Son orbite est dans un plan, fixé par deux choses&nbsp;: le centre de la planète et la vitesse du satellite.
+
+Au moment où il passe devant nous, donnons-lui un petit coup vers le haut. Ce coup est perpendiculaire à sa vitesse&nbsp;: il ne l'allonge presque pas, il la fait **tourner**. Le satellite est encore au même endroit, mais il part dans une autre direction. Sa nouvelle orbite passe donc par ce point, et elle entoure toujours le centre de la planète. Ces deux points n'ont pas bougé, et la droite qui les joint non plus. **Le plan de l'orbite a pivoté autour de cette droite.**
+
+<div class="dyn-fig">
+<div class="fig-titre">Pousser un satellite, puis une roue</div>
+<div class="jo-orbites"></div>
+<p class="dyn-cap">À chaque passage, une poussée (en vert) fait tourner la vitesse, de la flèche grise à la flèche bleue. Le plan de l'orbite pivote autour de la droite magenta. En gris, les orbites précédentes. Les poussées sont très exagérées. «&nbsp;Une roue&nbsp;» redresse la même scène, le point poussé en haut.</p>
+</div>
+
+Où le satellite monte-t-il le plus&nbsp;? Pas là où on l'a poussé, puisque ce point est sur le pivot. Il monte le plus à l'endroit le plus éloigné du pivot, donc **un quart de tour plus loin**.
+
+Remplaçons ce satellite par tout un anneau, et poussons vers le haut chacun de ceux qui passent devant nous. Toutes les orbites pivotent autour de la même droite, et l'anneau s'incline d'un bloc. On peut aussi pousser vers le bas ceux qui passent derrière la planète. Ils vont dans l'autre sens, donc cette poussée opposée fait pivoter l'anneau du même côté.
+
+Une roue est un anneau de ce genre. Les rayons y jouent le rôle de la gravité&nbsp;: ils retiennent chaque morceau de jante autour du centre. Pour la roue pendue à sa ficelle, le poids cherche à la faire basculer&nbsp;: il pousse le haut de la jante vers l'extérieur, et le bas du côté de la ficelle. Le pivot est la droite qui joint le haut et le bas de la roue. Il est **vertical**. La roue ne tombe donc pas, elle tourne autour de la verticale.
+
+La vitesse explique aussi le reste. Si la roue tourne vite, la même poussée dévie à peine une grande vitesse, et l'axe tourne lentement. Si la roue est arrêtée, il n'y a aucune vitesse à dévier&nbsp;: le haut de la jante part simplement là où on le pousse, et la roue tombe.
+
+### La même histoire en une flèche
+
+Suivre tous les morceaux de la jante est vite pénible. Le moment cinétique $\vec L$ les résume. Pour un satellite, c'est une flèche perpendiculaire au plan de l'orbite&nbsp;: quand le plan pivote, elle pivote avec lui. Pour un objet qui tourne vite, $\vec L$ est couché le long de l'axe de rotation, et il est d'autant plus long que l'objet tourne vite et que sa masse est loin de l'axe.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Moment cinétique et moment d'une force</div>
@@ -68,7 +88,7 @@ Pendant une petite durée $\mathrm dt$, un moment $\vec{\mathcal M}$ ajoute au m
 
 Une longue flèche se dévie lentement&nbsp;: plus la roue tourne vite, plus son axe pivote doucement. Ce mouvement lent de l'axe s'appelle la **précession**. Il servira pour les quatre jouets, avec une seule question à chaque fois&nbsp;: quelle force pousse, et où&nbsp;? (Le moment d'une force est expliqué dans [L'origine du moment d'une force](../meca/couple/).)
 
-VSauce en fait une très belle démonstration&nbsp;:
+L'image des satellites est celle de VSauce, qui en fait une très belle démonstration&nbsp;:
 
 {{< youtube-plus id="XHGKIzCcVa0" ratio="16x9" width="600px" rounded=true shadow=true >}}
 
