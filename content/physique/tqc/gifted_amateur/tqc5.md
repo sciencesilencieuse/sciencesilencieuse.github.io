@@ -93,10 +93,12 @@ Il suffit donc de remplacer $\partial$ par $D$ dans le lagrangien pour le rendre
 
 <p>$${\mathcal{L}} = (D^\mu\psi)^\dagger(D_\mu\psi)-m^2\psi^\dagger\psi$$</p>
 
+Le premier terme dit d'où vient l'énergie&nbsp;: **tout désaccord entre deux points voisins se paie**. Mais on ne juge du désaccord qu'après conversion par $A$.
+
 <div class="dyn-fig">
 <div class="fig-titre">Chacun choisit son origine</div>
 <div class="tq-jauge"></div>
-<p class="dyn-cap">Chaque flèche est la phase du champ en un point, chaque trait entre deux points porte un taux de change $A$ (gris quand il est nul, coloré sinon). Tournez tout d'un coup&nbsp;: l'énergie ne bouge pas. Brouillez les flèches au hasard&nbsp;: sans $A$, l'énergie explose&nbsp;; avec un $A$ qui s'ajuste, elle ne change pas d'un iota, alors que le dessin est méconnaissable. Vous pouvez aussi toucher une flèche pour la tourner. Percez enfin un flux&nbsp;: la case colorée est la seule chose qu'aucun brouillage ne peut effacer.</p>
+<p class="dyn-cap">Chaque flèche est la phase du champ en un point. Quand deux voisines sont en désaccord, leur lien devient rose et s'épaissit&nbsp;: c'est là qu'est l'énergie. La pastille, à côté, est le taux de change $A$ du lien. À la loupe&nbsp;: la première flèche en bleu, la seconde en gris, puis convertie par $A$ en violet, et le désaccord qui reste en rose. Brouillez&nbsp;: sans $A$, tout devient rose&nbsp;; avec $A$, les pastilles se remplissent et aucun désaccord ne change. Percez un flux&nbsp;: autour de la case jaune, il reste un désaccord qu'aucun brouillage n'efface. Touchez un lien pour le mettre à la loupe, une flèche pour la tourner.</p>
 </div>
 
 ### Théorie de jauge la plus simple&nbsp;: l'électromagnétisme
