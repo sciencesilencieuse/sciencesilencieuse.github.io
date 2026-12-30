@@ -103,3 +103,16 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 .tqc-carte { max-width: 34rem; margin: 0.4em auto 0.6em; font-size: 0.95em; }
 #body .tqc-carte li { margin: 0.15em 0; }
 #body .tqc-carte a { font-weight: 600; }
+
+/* « À retenir » : la liste qui suit ce titre porte de vrais jalons, reliés par un fil, comme la frise du sommaire */
+#body-inner h2[id="à-retenir"] + ol { list-style: none; counter-reset: retenir; margin: 1.6em 0 2.2em; padding: 0; }
+#body-inner h2[id="à-retenir"] + ol > li { counter-increment: retenir; position: relative; margin: 0; padding: 0.15em 0 1.15em 3.3em; min-height: 3.3em; }
+#body-inner h2[id="à-retenir"] + ol > li:last-child { padding-bottom: 0; }
+#body-inner h2[id="à-retenir"] + ol > li::before { content: counter(retenir); position: absolute; z-index: 1; left: 0; top: 0; width: 2.1em; height: 2.1em; line-height: 2.1em; border-radius: 50%; background: #970E53; color: #fff; font-weight: 600; text-align: center; box-shadow: 0 0 0 5px #fff; }
+#body-inner h2[id="à-retenir"] + ol > li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.05em - 1px); top: 0; bottom: 0; width: 2px; background: #EBD3DF; }
+@media (max-width: 480px)
+{
+    #body-inner h2[id="à-retenir"] + ol > li { padding-left: 2.8em; }
+    #body-inner h2[id="à-retenir"] + ol > li::before { width: 1.9em; height: 1.9em; line-height: 1.9em; }
+    #body-inner h2[id="à-retenir"] + ol > li:not(:last-child)::after { left: calc(0.95em - 1px); }
+}
