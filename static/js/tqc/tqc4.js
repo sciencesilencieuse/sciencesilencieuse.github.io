@@ -1,4 +1,4 @@
-/* TQC, partie 4 : fluctuations du vide (tq-vide), nombre et phase (tq-nombre), polarisation longitudinale (tq-polar). Nécessite dynsys.js et commun.js. */
+/* TQC, partie 4 : fluctuations du vide (tq-vide), limite non relativiste (tq-horloge), nombre et phase (tq-nombre), polarisation longitudinale (tq-polar). Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
@@ -26,6 +26,30 @@
     D.slider(ctl, 'ondes de plus en plus courtes', 1, KM, 1, K, function (v) { return 'jusqu\'à ' + v; }, function (v) { K = v; S.r[2] = -H; S.r[3] = H; dessiner(); });
     var bt = T.boutons(ctl); T.choix(bt, [[false, 'Vide'], [true, 'Vide + une onde']], false, function (v) { coh = v; S.r[2] = -H; S.r[3] = H; dessiner(); });
     T.animer(host, function (dt) { t += 0.7 * dt; dessiner(); }, bt); dessiner(); T.suivre(S, dessiner);
+  }
+
+  /* limite non relativiste : dispersion (hyperbole et parabole) et phases de ψ et de Ψ ; m = 1, l'horloge fait W radians par seconde */
+  function Horloge(host) {
+    var p = 0.5, t = 0, W = 5, d = T.duo(host);
+    var A = T.cadre(d[0], 0.8, [-1.75, 1.75, -0.3, 2.5], 'Énergie en fonction de l\'impulsion : hyperbole relativiste et parabole de Schrödinger.', 360);
+    var B = T.cadre(d[1], 0.8, [-2.4, 2.4, -2.1, 1.74], 'Deux cadrans : la phase rapide de ψ, la phase lente de Ψ.', 360);
+    T.etq(A, 'impulsion', 1.7, -0.16, 'e', C.doux); T.etq(A, 'énergie', 0.07, 2.36, 's', C.doux); T.etq(A, '<i>m</i>', -0.07, 0.82, 'e', C.doux);
+    T.etq(B, 'ψ, rapide', -1.2, -1.45, 'c', C.encre); T.etq(B, 'Ψ, lente', 1.2, -1.45, 'c', C.encre);
+    var info = T.infos(host, 'Énergie cinétique : <b>0,000&nbsp;m</b>. Pour Schrödinger : <b>0,000&nbsp;m</b> (+<b>00,0&nbsp;%</b>).'), ctl = T.commandes(host);
+    function cadran(x) { var g = B.ctx; g.strokeStyle = C.gris; g.lineWidth = 1.4; g.beginPath(); g.arc(B.px(x), B.py(0), Math.abs(B.px(1.05) - B.px(0)), 0, TAU); g.stroke(); T.rond(B, x, 0, 3, C.gris); }
+    function aiguille(x, a, coul, ep, r) { T.fleche(B, x, 0, x + r * Math.cos(a), r * Math.sin(a), coul, ep, 9); }
+    function dessiner() {
+      var E = Math.sqrt(1 + p * p), k = p * p / 2, haut = Math.PI / 2;
+      T.effacer(A); T.trait(A, -1.75, 0, 1.75, 0, C.gris, 1); T.trait(A, 0, -0.3, 0, 2.5, C.gris, 1); T.trait(A, -1.75, 1, 1.75, 1, C.gris, 1, [3, 4]);
+      T.trace(A, function (x) { return 1 + x * x / 2; }, -1.75, 1.75, 80, C.rose, 2, [6, 4]); T.trace(A, function (x) { return Math.sqrt(1 + x * x); }, -1.75, 1.75, 80, C.bleu, 2.4);
+      T.trait(A, p, 0, p, 1, C.gris, 5); T.trait(A, p, 1, p, E, C.bleu, 5); T.rond(A, p, 1 + k, 4.5, C.rose, '#fff'); T.rond(A, p, E, 5.5, C.bleu, '#fff');
+      T.effacer(B); cadran(-1.2); cadran(1.2);
+      aiguille(-1.2, haut - E * W * t, C.bleu, 2.6, 0.95); aiguille(1.2, haut - k * W * t, C.rose, 2.4, 0.7); aiguille(1.2, haut - (E - 1) * W * t, C.bleu, 2.6, 0.95);
+      info.innerHTML = 'Énergie cinétique : <b>' + nf(E - 1, 3) + '&nbsp;m</b>. Pour Schrödinger : <b>' + nf(k, 3) + '&nbsp;m</b> (+<b>' + nf(100 * (k / (E - 1) - 1), 1) + '&nbsp;%</b>).';
+    }
+    D.slider(ctl, 'impulsion', 0.1, 1.5, 0.05, p, function (v) { return nf(v, 2) + ' m'; }, function (v) { p = v; t = 0; dessiner(); });
+    var bt = T.boutons(ctl); D.bouton(bt, '↺ Remettre à l\'heure', function () { t = 0; dessiner(); });
+    T.animer(host, function (dt) { t += dt; dessiner(); }, bt); dessiner(); T.suivre([A, B], dessiner);
   }
 
   function Nombre(host) {
@@ -66,5 +90,5 @@
     D.slider(ctl, 'élan (rapidité)', 0, 2, 0.02, f, function (v) { return nf(v, 2); }, function (v) { f = v; dessiner(); });
     dessiner(); T.suivre(S, dessiner);
   }
-  T.poser({ 'tq-vide': Vide, 'tq-nombre': Nombre, 'tq-polar': Polar });
+  T.poser({ 'tq-vide': Vide, 'tq-horloge': Horloge, 'tq-nombre': Nombre, 'tq-polar': Polar });
 })();

@@ -286,15 +286,61 @@ En août 1932, Carl Anderson photographie, dans une chambre à brouillard soumis
 
 ### Limite non relativiste&nbsp;: le prix de la covariance
 
-Comment retrouve-t-on la bonne vieille équation de Schrödinger&nbsp;? Une particule lente a une énergie $m$ plus un petit quelque chose. Son horloge interne tourne à une vitesse folle, sans intérêt, sur laquelle se greffe une évolution lente. Mettons l'horloge de côté&nbsp;:
+Où se cache, dans tout cela, la bonne vieille équation de Schrödinger&nbsp;? Regardons une particule lente. Sa phase tourne au rythme de son énergie,
+
+<p>$$E = \sqrt{m^2+\boldsymbol{p}^2} \approx m+\frac{\boldsymbol{p}^2}{2m}$$</p>
+
+Le premier morceau est énorme, et ne dépend pas du mouvement. C'est une horloge interne, qui bat à une vitesse folle sans rien nous apprendre. Toute la mécanique des débutants tient dans le petit reste. Mettons donc l'horloge de côté&nbsp;:
 
 <p>$$\psi(\boldsymbol{x},t) = \frac{1}{\sqrt{2m}}\,{\mathrm{e}}^{-{\mathrm{i}} mt}\,\Psi(\boldsymbol{x},t)$$</p>
 
-En dérivant deux fois par rapport au temps, trois termes apparaissent. Le plus gros, $-m^2\Psi$, annule exactement le terme de masse de l'équation de Klein-Gordon. Le plus petit, $\partial\_t^2\Psi$, est négligeable. Reste celui du milieu&nbsp;:
+Tout ce qui tourne vite est dans l'exponentielle. $\Psi$ ne garde que l'évolution lente.
+
+<div class="dyn-fig">
+<div class="fig-titre">Mettre l'horloge de côté</div>
+<div class="tq-horloge"></div>
+<p class="dyn-cap">À gauche, l'énergie selon l'impulsion&nbsp;: la relativité donne une hyperbole (en bleu), Schrödinger une parabole (en rose). Le trait gris est l'horloge $m$, le trait bleu ce qui reste quand on l'enlève. À droite, la phase de $\psi$, qui s'affole, et celle de $\Psi$, qui se promène. Tant que l'impulsion est petite, l'aiguille rose suit la bleue. Augmentez-la, et Schrödinger prend de l'avance.</p>
+</div>
+
+Reportons cette forme dans l'équation de Klein-Gordon. L'horloge emporte avec elle le terme de masse, et il reste, sans aucune approximation,
+
+<p>$${\mathrm{i}}\,\partial_t\Psi = -\frac{1}{2m}\boldsymbol{\nabla}^2\Psi+\frac{1}{2m}\,\partial_t^2\Psi$$</p>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Le calcul, et la taille du dernier terme</summary>
+
+Quand on dérive $\psi$ par rapport au temps, la dérivée agit sur l'exponentielle, qui donne $-{\mathrm{i}} m$, et sur $\Psi$&nbsp;:
+
+<p>$$\partial_t\psi = \frac{{\mathrm{e}}^{-{\mathrm{i}} mt}}{\sqrt{2m}}\,\big(\partial_t-{\mathrm{i}} m\big)\Psi$$</p>
+
+Dériver une seconde fois, c'est appliquer la même parenthèse encore une fois. On la développe comme un carré ordinaire&nbsp;:
+
+<p>$$\big(\partial_t-{\mathrm{i}} m\big)^2\Psi = \partial_t^2\Psi-2{\mathrm{i}} m\,\partial_t\Psi-m^2\Psi$$</p>
+
+L'équation de Klein-Gordon s'écrit $\partial\_t^2\psi=\boldsymbol{\nabla}^2\psi-m^2\psi$. Le facteur ${\mathrm{e}}^{-{\mathrm{i}} mt}/\sqrt{2m}$ est commun à tous les termes, et se simplifie&nbsp;:
+
+<p>$$\partial_t^2\Psi-2{\mathrm{i}} m\,\partial_t\Psi-m^2\Psi = \boldsymbol{\nabla}^2\Psi-m^2\Psi$$</p>
+
+Le terme $-m^2\Psi$ est présent des deux côtés&nbsp;: il s'en va. C'est pour cela que l'on a choisi cette horloge, et pas une autre. Il ne reste qu'à isoler $\partial\_t\Psi$ et à diviser par $2m$ pour trouver l'équation annoncée.
+
+Pesons maintenant le dernier terme. Débarrassée de son horloge, une particule d'énergie cinétique $T$ tourne au rythme $T$, et chaque dérivée par rapport au temps apporte un facteur $T$. Le membre de gauche est donc de l'ordre de $T$, et le terme de trop, de l'ordre de $T^2/2m$. Leur rapport vaut $T/2m$. Pour l'électron de l'atome d'hydrogène, $T$ vaut 13,6&nbsp;eV et $m$ vaut 511&nbsp;000&nbsp;eV&nbsp;: le terme négligé est environ 75&nbsp;000&nbsp;fois plus petit que les autres.
+
+Quant au facteur $1/\sqrt{2m}$, il ne joue aucun rôle ici, puisqu'il se simplifie. Il servira à alléger le lagrangien.
+
+</details>
+
+Pour une particule lente, le dernier terme est minuscule. Rayons-le&nbsp;:
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Équation de Schrödinger</div>
 
 <p>$${\mathrm{i}}\,\partial_t\Psi = -\frac{1}{2m}\boldsymbol{\nabla}^2\Psi$$</p>
 
-Voilà Schrödinger, et l'on voit ce qui a été jeté&nbsp;: une dérivée seconde, celle-là même qui traitait le temps comme l'espace. Avec elle sont parties les solutions qui tournent dans l'autre sens, c'est-à-dire les antiparticules. En écrivant ${\mathrm{e}}^{-{\mathrm{i}} mt}$ plutôt que ${\mathrm{e}}^{+{\mathrm{i}} mt}$, nous avons choisi la matière.
+</div>
+
+La voilà. Elle était un postulat, tombé du ciel en 1926. Elle est maintenant **ce qui reste de la relativité quand on va trop lentement pour la remarquer**.
+
+Qu'avons-nous rayé, au juste&nbsp;? Une dérivée seconde, celle qui traitait le temps comme l'espace. Avec elle est partie la moitié des solutions, celles qui tournent dans l'autre sens&nbsp;: les antiparticules. Pour elles, notre horloge est réglée à l'envers. La retirer ne les ralentit pas, elle les fait tourner deux fois plus vite, et le terme rayé n'a plus rien de petit. En écrivant ${\mathrm{e}}^{-{\mathrm{i}} mt}$ plutôt que ${\mathrm{e}}^{+{\mathrm{i}} mt}$, nous avons choisi la matière.
 
 Le même traitement appliqué au lagrangien, avec une interaction de contact $\lambda(\psi^\dagger\psi)^2$, donne le point de départ d'une grande partie de la matière condensée&nbsp;:
 
