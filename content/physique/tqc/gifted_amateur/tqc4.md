@@ -392,7 +392,13 @@ Donc plus on sait combien il y a de particules, moins on connaît la phase, et i
 <p class="dyn-cap">À gauche, les probabilités de trouver $N$ particules. À droite, la probabilité de chaque phase, dessinée autour d'un cadran. Avec un nombre exact de particules, toutes les phases se valent. Acceptez une incertitude sur $N$, et une direction se dessine.</p>
 </div>
 
-La conséquence est à l'échelle humaine. Un laser, un supraconducteur ou un condensat ont une phase bien définie, donc un nombre de quanta mal défini. En échange de cette ignorance, ils se comportent comme une seule grande onde. Le courant qui les parcourt est $\boldsymbol{J}=\frac\rho m\boldsymbol{\nabla}\theta$&nbsp;: la matière coule parce que la phase tourne d'un endroit à l'autre, sans que rien ne pousse.
+La conséquence est à l'échelle humaine. Un laser, un supraconducteur ou un condensat ont une phase bien définie, donc un nombre de quanta mal défini. En échange de cette ignorance, ils se comportent comme une seule grande onde.
+
+Et cette onde peut couler. Pensons à l'onde plane ${\mathrm{e}}^{{\mathrm{i}}\boldsymbol{p}\cdot\boldsymbol{x}}$. Quand on avance le long d'elle, sa phase tourne, comme un tire-bouchon. Plus les spires sont serrées, plus l'impulsion est grande. La variation de la phase d'un point au suivant, $\boldsymbol{\nabla}\theta$, **est** donc l'impulsion de chaque particule, et $\boldsymbol{\nabla}\theta/m$ sa vitesse. Le courant est la densité multipliée par cette vitesse&nbsp;:
+
+<p>$$\boldsymbol{J} = \rho\,\frac{\boldsymbol{\nabla}\theta}{m}$$</p>
+
+Si la phase est la même partout, tout est au repos. Si elle s'enroule d'un endroit à l'autre, la matière coule. Et cet enroulement n'a pas besoin d'être entretenu. Dans un fil ordinaire, chaque électron perd son élan de choc en choc, et il faut une pile pour le relancer sans cesse. Ici, toutes les particules suivent le même enroulement, et aucune ne peut guère ralentir seule. Le courant continue de lui-même, sans que rien ne pousse. C'est le secret des superfluides ([partie&nbsp;11](../superfluides/)) et des supraconducteurs ([partie&nbsp;19](../supraconducteurs/)).
 
 ## Champ à plusieurs composantes&nbsp;: généraliser la charge
 
