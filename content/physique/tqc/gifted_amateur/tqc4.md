@@ -208,17 +208,15 @@ Prenons deux champs réels de **même masse**, et réunissons-les&nbsp;:
 
 Rien de nouveau dans le contenu, mais une symétrie devenue visible&nbsp;: tourner la phase de $\psi$ ne change rien.
 
-Que devient la décomposition en modes&nbsp;? Repartons de $\hat{\phi}\_1$ et $\hat{\phi}\_2$. Ce sont deux champs réels ordinaires, comme celui de notre laboratoire. Chacun a donc sa propre décomposition, avec ses propres opérateurs&nbsp;: $\hat{a}\_1$ détruit une particule du champ $\hat{\phi}\_1$, et $\hat{a}\_2$ une particule du champ $\hat{\phi}\_2$. Pour une impulsion donnée, et en sous-entendant l'intégrale et ses facteurs,
+Chacun des deux champs réels garde ses propres opérateurs, $\hat{a}\_1$ pour l'un, $\hat{a}\_2$ pour l'autre. Pour une impulsion donnée, et en sous-entendant l'intégrale et ses facteurs,
 
-<p>$$\begin{aligned}\hat{\phi}_1&amp;\to\hat{a}_1\,{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}+\hat{a}_1^\dagger\,{\mathrm{e}}^{{\mathrm{i}} p\cdot x}\\ \hat{\phi}_2&amp;\to\hat{a}_2\,{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}+\hat{a}_2^\dagger\,{\mathrm{e}}^{{\mathrm{i}} p\cdot x}\end{aligned}$$</p>
+<p>$$\hat{\phi}_j\to\hat{a}_j\,{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}+\hat{a}_j^\dagger\,{\mathrm{e}}^{{\mathrm{i}} p\cdot x}\qquad(j=1,2)$$</p>
 
-Dans chaque ligne, les deux opérateurs sont conjugués l'un de l'autre, parce que le champ est réel. Formons maintenant $\hat{\psi}$&nbsp;: on ajoute à la première ligne ${\mathrm{i}}$ fois la seconde, on divise par $\sqrt2$, et on regroupe ce qui accompagne chaque onde.
+Ajoutons au premier champ ${\mathrm{i}}$ fois le second, et regroupons ce qui accompagne chaque onde&nbsp;:
 
 <p>$$\hat{\psi}\to\underbrace{\frac{\hat{a}_1+{\mathrm{i}}\hat{a}_2}{\sqrt2}}_{\hat{a}}\;{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}+\underbrace{\frac{\hat{a}_1^\dagger+{\mathrm{i}}\hat{a}_2^\dagger}{\sqrt2}}_{\hat{b}^\dagger}\;{\mathrm{e}}^{{\mathrm{i}} p\cdot x}$$</p>
 
-Le premier groupe détruit une particule&nbsp;: appelons-le $\hat{a}$. Le second en crée une, et l'on voudrait l'appeler $\hat{a}^\dagger$. Mais conjuguer $\hat{a}$ change aussi ${\mathrm{i}}$ en $-{\mathrm{i}}$, et donne $(\hat{a}\_1^\dagger-{\mathrm{i}}\hat{a}\_2^\dagger)/\sqrt2$. Ce n'est pas le même opérateur. Il lui faut un autre nom, $\hat{b}^\dagger$. Rien d'étonnant&nbsp;: $\hat{\psi}$ n'est pas réel, ses deux moitiés n'ont plus de raison d'être conjuguées.
-
-Il s'agit bien de deux espèces distinctes, car $\hat{a}$ et $\hat{b}^\dagger$ commutent. Le champ $\hat{\phi}\_1$ apporte $1$ à leur commutateur, $\hat{\phi}\_2$ apporte ${\mathrm{i}}^2=-1$, et le total est nul. Deux champs réels au départ, deux espèces à l'arrivée&nbsp;: le compte est bon. Nous avons seulement changé de façon de les trier.
+Le premier groupe détruit une particule, le second en crée une. Dans un champ réel, ils seraient conjugués l'un de l'autre. Ici, non&nbsp;: conjuguer le premier changerait aussi ${\mathrm{i}}$ en $-{\mathrm{i}}$. Il faut donc deux noms, $\hat{a}$ et $\hat{b}^\dagger$, pour deux espèces de particules indépendantes. (Ils commutent en effet&nbsp;: l'un des champs apporte $1$ à leur commutateur, l'autre ${\mathrm{i}}^2=-1$.) Deux champs réels au départ, deux espèces à l'arrivée&nbsp;: le compte est bon.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Champ scalaire complexe</div>
@@ -233,7 +231,9 @@ Deux espèces de particules, exactement de même masse. Le hamiltonien ne voit a
 
 ### La charge de Noether, ou pourquoi les antiparticules existent
 
-La phase est une symétrie&nbsp;; Noether nous doit une charge. Nous avons déjà trouvé le courant à la [partie&nbsp;3](../tqc3/). Injectons-y les modes. Les opérateurs $a$ et $b$ arrivent avec des **signes opposés**, car la charge contient une dérivée par rapport au temps, et les deux moitiés de $\hat{\psi}$ tournent en sens contraires. En choisissant le signe global de façon à compter positivement les particules&nbsp;:
+La phase est une symétrie&nbsp;; Noether nous doit une charge. On peut deviner sa forme sans calcul. Quand on tourne la phase, un opérateur qui retire une unité de charge est multiplié par un certain facteur, et un opérateur qui en ajoute une, par le facteur inverse. Or $\hat{\psi}$ est multiplié **tout entier** par le même facteur. Ses deux moitiés changent donc la charge de la même façon.
+
+La première, $\hat{a}$, détruit une particule&nbsp;: elle retire $1$. La seconde, $\hat{b}^\dagger$, doit elle aussi retirer $1$, alors qu'elle **crée** quelque chose. Ce qu'elle crée porte donc la charge $-1$. Voilà l'antiparticule&nbsp;:
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Charge conservée</div>
@@ -245,7 +245,7 @@ La phase est une symétrie&nbsp;; Noether nous doit une charge. Nous avons déj�
 <details class="encadre calcul">
 <summary class="encadre-titre">Du courant à la charge</summary>
 
-La charge est la composante temporelle du courant, additionnée sur tout l'espace&nbsp;:
+Vérifions-le sur le courant de Noether, trouvé à la [partie&nbsp;3](../tqc3/). La charge est sa composante temporelle, additionnée sur tout l'espace&nbsp;:
 
 <p>$$\hat{Q} = \int\!{\mathrm{d}}^3x\;{\mathrm{i}}\left[(\partial_t\hat{\psi}^\dagger)\,\hat{\psi}-\hat{\psi}^\dagger\,\partial_t\hat{\psi}\right]$$</p>
 
@@ -269,23 +269,9 @@ Pourquoi un signe moins ici, alors que les énergies s'ajoutent&nbsp;? La charge
 
 Ce qui se conserve n'est ni le nombre de particules, ni celui des antiparticules&nbsp;: c'est leur **différence**. On peut donc créer une particule, à condition de créer une antiparticule en même temps.
 
-Retournons l'argument, car il est profond. Pourrait-on se passer des antiparticules, et écrire un champ complexe relativiste avec les seuls $\hat{a}$&nbsp;? Essayons. Ne gardons que la moitié ${\mathrm{e}}^{-{\mathrm{i}} p\cdot x}$, et regardons ce qui casse.
+Pourrait-on se passer de $\hat{b}^\dagger$, et n'écrire le champ qu'avec les $\hat{a}$&nbsp;? Deux choses casseraient. L'équation de Klein-Gordon est du second ordre en temps&nbsp;: comme pour une bille, on doit pouvoir choisir au départ la position **et** la vitesse. Si toutes les ondes tournaient dans le même sens, le champ imposerait sa propre vitesse, et la moitié des mouvements disparaîtrait. Surtout, deux points éloignés cesseraient de s'ignorer&nbsp;: ce que l'on fait ici changerait aussitôt ce que l'on trouve là-bas. L'antiparticule efface exactement cette influence interdite, à condition d'avoir la même masse que la particule.
 
-L'équation, d'abord. Celle de Klein-Gordon est du second ordre en temps. On doit donc pouvoir choisir librement, au départ, le champ **et** sa vitesse, comme on choisit la position et la vitesse d'une bille. Mais si toutes les ondes tournent dans le même sens, chacune au rythme $E=\sqrt{\boldsymbol{p}^2+m^2}$, la vitesse est imposée par le champ&nbsp;:
-
-<p>$${\mathrm{i}}\,\partial_t\hat{\psi} = \sqrt{m^2-\boldsymbol{\nabla}^2}\;\hat{\psi}$$</p>
-
-La moitié des mouvements possibles a disparu. Et cette racine est inquiétante. Une dérivée ne regarde que le voisinage immédiat d'un point. La racine d'une dérivée, elle, a besoin de connaître le champ **partout**. Ce qui se passe ici dépendrait, à l'instant même, de ce qui se trouve au loin.
-
-Les commutateurs confirment le désastre. Prenons deux points différents, au même instant. Deux oscillateurs différents devraient s'ignorer. Or les seuls $\hat{a}$ donnent
-
-<p>$$\big[\hat{\psi}(\boldsymbol{x}),\hat{\psi}^\dagger(\boldsymbol{y})\big] = \int\!\frac{{\mathrm{d}}^3p}{(2\pi)^3\,2E_{\boldsymbol{p}}}\;{\mathrm{e}}^{{\mathrm{i}}\boldsymbol{p}\cdot(\boldsymbol{x}-\boldsymbol{y})} \neq 0$$</p>
-
-À une distance $r$, il reste quelque chose de l'ordre de ${\mathrm{e}}^{-mr}$. C'est minuscule, mais cela suffit&nbsp;: une mesure faite ici modifierait aussitôt ce que l'on trouve là-bas. La causalité est perdue. Remettons maintenant l'autre moitié du champ. Comme $\hat{b}^\dagger$ et $\hat{b}$ s'y présentent dans l'ordre inverse, elle apporte exactement la même intégrale, avec un signe moins. Le total est nul. **L'antiparticule efface, au loin, la trace interdite de la particule.** Il faut pour cela que les deux intégrales soient égales, donc que les deux masses le soient aussi. (La [partie&nbsp;6](../tqc6/) reprend cette histoire en détail.)
-
-La seconde moitié est donc obligatoire. Quelle charge porte-t-elle&nbsp;? Tourner la phase multiplie tout le champ par le même facteur, donc ses deux moitiés doivent modifier la charge de la même façon. La première détruit une particule, et retire une unité de charge. La seconde doit elle aussi en retirer une, alors qu'elle **crée** quelque chose&nbsp;: ce qu'elle crée porte forcément la charge $-1$.
-
-**Relativité plus mécanique quantique plus charge&nbsp;: l'antimatière n'est pas une option.**
+Ce dernier point est affirmé, pas encore démontré. Il nous manque un outil, l'amplitude pour aller d'un point à un autre. Nous la calculerons à la [partie&nbsp;6](../tqc6/), et la compensation se fera sous nos yeux. Gardons déjà la conclusion&nbsp;: **relativité plus mécanique quantique plus charge, l'antimatière n'est pas une option.**
 
 <div class="encadre anecdote">
 <div class="encadre-titre">Une trace qui tourne du mauvais côté</div>
