@@ -142,7 +142,7 @@ Posez un cristal de calcite sur une page&nbsp;: tout ce qui est écrit dessous e
 <div class="dyn-fig">
 <div class="fig-titre">Une page sous un cristal de calcite</div>
 <div class="po-calcite"></div>
-<p class="dyn-cap">Le losange est le cristal vu de dessus. Avec un polariseur posé dessus (le cercle magenta, dont les deux repères donnent la direction transmise), chaque image s'éteint tour à tour, à 90° l'une de l'autre&nbsp;: les deux images sont polarisées, perpendiculairement.</p>
+<p class="dyn-cap">Faites glisser le cristal sur la page, et tournez-le par sa poignée blanche. Le polariseur tourne par les deux repères de son cercle magenta, qui donnent la direction transmise&nbsp;: chaque image s'éteint tour à tour, à 90° l'une de l'autre. Les deux images sont donc polarisées, perpendiculairement. Le décalage est à l'échelle de l'épaisseur du cristal.</p>
 </div>
 
 La surprise est que le rayon extraordinaire est dévié **même quand il arrive droit sur la face**. La loi de Descartes l'interdit, puisqu'elle donne un angle de réfraction nul pour une incidence nulle.

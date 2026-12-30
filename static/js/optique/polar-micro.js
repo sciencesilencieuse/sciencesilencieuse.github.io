@@ -158,36 +158,120 @@
     O.animer(host, [S], dessiner, p);
   });
 
-  /* ================================================================ 4. l'image double */
+  /* ================================================================ 4. l'image double
+     Rhomboèdre de clivage d'arête a, vu de dessus : ses faces sont des losanges d'angle obtus 101,9°, de demi-diagonales 0,630a et 0,777a.
+     Le sommet A, où se rejoignent trois angles obtus, est en haut ; l'arête qui en descend penche vers l'extérieur de 0,327a, pour une
+     hauteur de 0,945a. L'axe optique, à 45° de la face, se projette sur la petite diagonale. Le rayon extraordinaire s'écarte de
+     l'axe de 6,2° : son image est décalée de tan(6,2°)·0,945a = 0,103a, à l'opposé de A. Elle est polarisée selon la petite
+     diagonale, l'image ordinaire perpendiculairement. */
   O.figure('po-calcite', function (host) {
-    var S = carre(host, 0.44, 'Un texte vu à travers un cristal de calcite : il est dédoublé, et l\'une des images tourne autour de l\'autre avec le cristal.'), P = { r: 20, pol: false, p: 0 };
-    function dessiner() {
-      var c = S.ctx, W = S.W, H = S.H, cx = W / 2, cy = H / 2, T = Math.round(W * 0.062), d = T * 0.62, s = Math.sin(P.r * RAD), co = Math.cos(P.r * RAD);
-      c.clearRect(0, 0, W, H);
-      function texte(ox, oy, al) {
-        c.globalAlpha = al; c.fillStyle = '#1E293B'; c.font = '600 ' + T + 'px Georgia, "Times New Roman", serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        ['La lumière passe', 'par deux chemins', 'dans ce cristal'].forEach(function (l, i) { c.fillText(l, cx + ox, cy + oy + (i - 1) * T * 1.5); });
-        c.globalAlpha = 1;
-      }
-      // rhomboèdre : losange tourné, vu de dessus
-      var a = H * 0.42, pts = [[-1.2, -0.75], [0.75, -0.75], [1.2, 0.75], [-0.75, 0.75]].map(function (q) { return [cx + a * (q[0] * co - q[1] * s), cy + a * (q[0] * s + q[1] * co)]; });
-      function losange() { c.beginPath(); pts.forEach(function (q, i) { if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.closePath(); }
-      c.save(); c.beginPath(); c.rect(0, 0, W, H); pts.slice().forEach(function (q, i) { if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.closePath(); c.clip('evenodd'); texte(0, 0, 1); c.restore();
-      c.save(); losange(); c.fillStyle = P.pol ? '#E6EAEE' : '#F3FAFC'; c.fill(); c.clip();
-      // section principale selon la grande diagonale du losange ; extraordinaire polarisé dans la section, ordinaire perpendiculairement
-      var dir = P.r + Math.atan2(0.75, 1.2) / RAD, ie = 0.5, io = 0.5;
-      if (P.pol) { ie = Math.pow(Math.sin((P.p - dir) * RAD), 2); io = 1 - ie; }
-      texte(0, 0, io); texte(d * Math.cos(dir * RAD), d * Math.sin(dir * RAD), ie);
-      c.restore();
-      losange(); c.strokeStyle = '#0E7490'; c.lineWidth = 1.8; c.stroke();
-      if (P.pol) { var R = H * 0.47, ps = Math.sin(P.p * RAD), pc = Math.cos(P.p * RAD); c.strokeStyle = MA; c.lineWidth = 1.6; c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.stroke(); [1, -1].forEach(function (k) { trait(c, cx + k * R * ps, cy - k * R * pc, cx + k * 0.86 * R * ps, cy - k * 0.86 * R * pc, MA, 4); }); }
+    var etroit = (host.clientWidth || 600) < 480;
+    var S = carre(host, etroit ? 1 : 0.64, 'Une page imprimée, sur laquelle est posé un cristal de calcite en forme de losange : le texte est dédoublé sous le cristal. On déplace et on tourne le cristal à la main.');
+    var P = { r: 28, pol: false, p: 75, x: 0.53, y: 0.5 }, page = null, M = 60, tire = null;
+    S.cv.style.borderRadius = '14px'; S.cv.style.boxShadow = '0 8px 26px rgba(15,23,42,.22)';
+    function imprimer() {                 // la page, avec une marge M tout autour
+      var k = S.cv.width / S.W, W = S.W, H = S.H, T = W * (etroit ? 0.046 : 0.035), L = T * (etroit ? 1.62 : 1.58), i;
+      page = document.createElement('canvas'); page.width = Math.round((W + 2 * M) * k); page.height = Math.round((H + 2 * M) * k);
+      var c = page.getContext('2d'), g; c.scale(k, k); g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#FDFAF2'); g.addColorStop(1, '#F4ECDA'); c.fillStyle = g; c.fillRect(0, 0, W + 2 * M, H + 2 * M);
+      c.translate(M, M); c.textBaseline = 'middle'; c.fillStyle = '#970E53'; c.textAlign = 'center'; c.font = 'italic 600 ' + (1.25 * T).toFixed(1) + 'px Georgia, "Times New Roman", serif';
+      var lignes = ['Un rayon entre dans ce cristal, et il en sort', 'deux. L\'un suit la règle que suivent tous', 'les verres. L\'autre s\'en écarte, même', 'quand il arrive tout droit sur la face.', 'Posez la pierre sur un point : vous en', 'verrez deux. Tournez-la : l\'un reste en', 'place, l\'autre tourne autour de lui.'];
+      var y = (H - (lignes.length - 1) * L - 4.6 * T) / 2 + 0.6 * T; c.fillText('Le cristal d\'Islande', W / 2, y);
+      c.strokeStyle = 'rgba(151,14,83,.4)'; c.lineWidth = 1; c.beginPath(); c.moveTo(W / 2 - 3 * T, y + 1.15 * T); c.lineTo(W / 2 + 3 * T, y + 1.15 * T); c.stroke();
+      c.fillStyle = '#1F2937'; c.textAlign = 'left'; c.font = T.toFixed(1) + 'px Georgia, "Times New Roman", serif';
+      var larg = Math.max.apply(null, lignes.map(function (l) { return c.measureText(l).width; })), x = (W - larg) / 2; y += 2.35 * T;
+      for (i = 0; i < lignes.length; i++) c.fillText(lignes[i], x, y + i * L);
+      y += lignes.length * L - 0.1 * T; [-3, 0, 3].forEach(function (q) { c.beginPath(); c.arc(W / 2 + q * T, y, 0.19 * T, 0, TAU); c.fill(); });
     }
-    var g = O.grille(host);
-    D.slider(g, 'rotation du cristal', 0, 360, 1, P.r, deg, function (v) { P.r = v; dessiner(); });
+    function geo() {
+      var a = S.W * (etroit ? 0.33 : 0.25), s = Math.sin(P.r * RAD), co = Math.cos(P.r * RAD), cx = P.x * S.W, cy = P.y * S.H;
+      function pt(u, v) { return [cx + a * (u * co - v * s), cy + a * (u * s + v * co)]; }          // u selon la petite diagonale, v selon la grande
+      return { a: a, cx: cx, cy: cy, A: pt(-0.63, 0), B: pt(0, 0.777), C: pt(0.63, 0), D: pt(0, -0.777), A1: pt(-0.957, 0), B1: pt(-0.327, 0.777), C1: pt(0.303, 0), D1: pt(-0.327, -0.777), dx: 0.103 * a * co, dy: 0.103 * a * s,
+        h: [cx + (0.777 * a + 20) * s, cy - (0.777 * a + 20) * co], R: a };
+    }
+    function marque(G, k) { return [G.cx + k * G.R * Math.sin(P.p * RAD), G.cy - k * G.R * Math.cos(P.p * RAD)]; }
+    function borner() {                   // tout reste dans la figure : le cristal, sa poignée et le polariseur
+      var G = geo(), q = [G.A, G.B, G.C, G.D, G.A1, G.B1, G.D1].map(function (p) { return [p[0], p[1], 6]; }), W = S.W, H = S.H, x0 = 0, x1 = 0, y0 = 0, y1 = 0; q.push([G.h[0], G.h[1], 15]);
+      if (P.pol) q.push([G.cx, G.cy, G.R + 12]);
+      q.forEach(function (p) { x0 = Math.max(x0, p[2] - p[0]); x1 = Math.max(x1, p[0] + p[2] - W); y0 = Math.max(y0, p[2] - p[1]); y1 = Math.max(y1, p[1] + p[2] - H); });
+      P.x += (x0 - x1) / W; P.y += (y0 - y1) / H;
+    }
+    function chemin(c, q) { c.beginPath(); q.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.closePath(); }
+    function poignee(c, p, col, sens) {
+      c.save(); c.shadowColor = 'rgba(15,23,42,.4)'; c.shadowBlur = 6; c.shadowOffsetY = 1; c.fillStyle = '#fff'; c.beginPath(); c.arc(p[0], p[1], 11, 0, TAU); c.fill(); c.restore();
+      c.strokeStyle = col; c.lineWidth = 1.9; c.lineCap = 'round'; c.beginPath(); c.arc(p[0], p[1], 5.2, sens - 2.2, sens + 1.7); c.stroke();
+      var t = sens + 1.7, x = p[0] + 5.2 * Math.cos(t), y = p[1] + 5.2 * Math.sin(t), ux = -Math.sin(t), uy = Math.cos(t);
+      c.fillStyle = col; c.beginPath(); c.moveTo(x + 4 * ux, y + 4 * uy); c.lineTo(x - 1.2 * ux - 3.2 * uy, y - 1.2 * uy + 3.2 * ux); c.lineTo(x - 1.2 * ux + 3.2 * uy, y - 1.2 * uy - 3.2 * ux); c.fill();
+    }
+    function dessiner() {
+      if (!page) imprimer();
+      borner();
+      var c = S.ctx, W = S.W, H = S.H, G = geo(), a = G.a, ie = 0.5, io = 0.5, g;
+      function feuille(x, y, al) { c.globalAlpha = al; c.drawImage(page, x - M, y - M, W + 2 * M, H + 2 * M); c.globalAlpha = 1; }
+      if (P.pol) { ie = Math.pow(Math.sin((P.p - P.r) * RAD), 2); io = 1 - ie; }
+      feuille(0, 0, 1);
+      // l'ombre portée, du côté opposé à la lampe
+      c.save(); c.shadowColor = 'rgba(30,41,59,.42)'; c.shadowBlur = 0.16 * a * S.cv.width / W; c.shadowOffsetX = 0.07 * a * S.cv.width / W; c.shadowOffsetY = 0.1 * a * S.cv.width / W; c.fillStyle = '#8FA3B0'; chemin(c, [G.A1, G.B1, G.B, G.C, G.D, G.D1]); c.fill(); c.restore();
+      // ce que l'on voit à travers : deux images dont les lumières s'ajoutent
+      c.save(); chemin(c, [G.A1, G.B1, G.B, G.C, G.D, G.D1]); c.clip(); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; feuille(0, 0, io); feuille(G.dx, G.dy, ie); c.restore();
+      // les deux faces latérales visibles, qui partent du sommet A
+      [[G.A, G.B, G.B1, G.A1], [G.A, G.D, G.D1, G.A1]].forEach(function (q) {
+        var nx = q[1][1] - q[0][1], ny = q[0][0] - q[1][0], n = Math.hypot(nx, ny), mx = q[3][0] - q[0][0], my = q[3][1] - q[0][1]; if (nx * mx + ny * my < 0) n = -n;
+        var l = 0.5 - 0.5 * (nx * 0.55 + ny * 0.83) / n; l = l * l * (3 - 2 * l);   // éclairage venu d'en haut à gauche : 0 à l'ombre, 1 en pleine lumière, sans saut
+        var t = [150 + 105 * l, 186 + 69 * l, 202 + 53 * l].map(Math.round).join(',');
+        chemin(c, q); g = c.createLinearGradient(q[0][0], q[0][1], q[0][0] + mx, q[0][1] + my); g.addColorStop(0, 'rgba(' + t + ',' + (0.44 + 0.2 * l) + ')'); g.addColorStop(1, 'rgba(150,186,202,' + (0.5 - 0.22 * l) + ')'); c.fillStyle = g; c.fill();
+      });
+      // les arêtes du fond, vues à travers la pierre
+      c.strokeStyle = 'rgba(14,116,144,.22)'; c.lineWidth = 1; c.beginPath(); c.moveTo(G.B1[0], G.B1[1]); c.lineTo(G.C1[0], G.C1[1]); c.lineTo(G.D1[0], G.D1[1]); c.moveTo(G.C1[0], G.C1[1]); c.lineTo(G.C[0], G.C[1]); c.stroke();
+      // la face du dessus : teinte légère, reflets fixes par rapport à la lampe
+      c.save(); chemin(c, [G.A, G.B, G.C, G.D]); c.clip();
+      c.fillStyle = 'rgba(190,226,238,.12)'; c.fillRect(0, 0, W, H);
+      g = c.createLinearGradient(G.cx - 0.7 * a, G.cy - 0.7 * a, G.cx + 0.7 * a, G.cy + 0.7 * a); g.addColorStop(0, 'rgba(255,255,255,.38)'); g.addColorStop(0.22, 'rgba(255,255,255,.06)'); g.addColorStop(0.36, 'rgba(255,255,255,0)'); g.addColorStop(0.44, 'rgba(255,255,255,.13)'); g.addColorStop(0.5, 'rgba(255,255,255,.13)'); g.addColorStop(0.505, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(15,80,110,.13)');
+      c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+      c.lineJoin = 'round'; c.strokeStyle = 'rgba(12,84,110,.6)'; c.lineWidth = 1.3; chemin(c, [G.A1, G.B1, G.B, G.C, G.D, G.D1]); c.stroke(); c.beginPath(); c.moveTo(G.A[0], G.A[1]); c.lineTo(G.A1[0], G.A1[1]); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 2; chemin(c, [G.A, G.B, G.C, G.D]); c.stroke(); c.strokeStyle = 'rgba(12,84,110,.5)'; c.lineWidth = 0.8; c.stroke();
+      if (P.pol) {
+        c.save(); c.beginPath(); c.arc(G.cx, G.cy, G.R, 0, TAU); c.clip(); c.fillStyle = 'rgba(51,58,74,.34)'; c.fillRect(0, 0, W, H);
+        c.translate(G.cx, G.cy); c.rotate(P.p * RAD); c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 1; for (var i = -12; i <= 12; i++) { c.beginPath(); c.moveTo(i * G.R / 12, -G.R); c.lineTo(i * G.R / 12, G.R); c.stroke(); } c.restore();
+        c.strokeStyle = MA; c.lineWidth = 3; c.beginPath(); c.arc(G.cx, G.cy, G.R, 0, TAU); c.stroke();
+        [1, -1].forEach(function (k) { poignee(c, marque(G, k), MA, (P.p - 90) * RAD + (k < 0 ? Math.PI : 0)); });
+      }
+      poignee(c, G.h, BL, (P.r - 90) * RAD);
+      info.innerHTML = P.pol ? 'Image ordinaire&nbsp;: <b>' + nf(100 * io, 0) + '&nbsp;%</b> · image extraordinaire&nbsp;: <b>' + nf(100 * ie, 0) + '&nbsp;%</b>' : 'L\'image extraordinaire est décalée selon la <b>petite diagonale</b> du losange.';
+    }
+    function ou(ev) { var r = S.cv.getBoundingClientRect(); return [(ev.clientX - r.left) * S.W / r.width, (ev.clientY - r.top) * S.H / r.height]; }
+    function touche(q) {                  // ce qui se trouve sous le pointeur
+      var G = geo(), u = [G.A1, G.B1, G.B, G.C, G.D, G.D1], d = false, i, j;
+      function pres(p) { return Math.hypot(q[0] - p[0], q[1] - p[1]) < 20; }
+      if (pres(G.h)) return 'tour';
+      if (P.pol) { if (pres(marque(G, 1))) return 'pol1'; if (pres(marque(G, -1))) return 'pol-1'; if (Math.hypot(q[0] - G.cx, q[1] - G.cy) < G.R) return 'bouge'; }
+      for (i = 0, j = 5; i < 6; j = i++) if ((u[i][1] > q[1]) !== (u[j][1] > q[1]) && q[0] < (u[j][0] - u[i][0]) * (q[1] - u[i][1]) / (u[j][1] - u[i][1]) + u[i][0]) d = !d;
+      return d ? 'bouge' : '';
+    }
+    function curseur(t, actif) { S.cv.style.cursor = !t ? 'default' : actif ? 'grabbing' : 'grab'; }
+    S.cv.style.touchAction = 'pan-y';     // hors du cristal, le doigt fait défiler la page
+    S.cv.addEventListener('touchstart', function (ev) { if (ev.touches.length === 1 && touche(ou(ev.touches[0]))) ev.preventDefault(); }, { passive: false });
+    S.cv.addEventListener('pointerdown', function (ev) {
+      var q = ou(ev), t = touche(q); if (!t) return;
+      tire = { t: t, x: P.x - q[0] / S.W, y: P.y - q[1] / S.H }; curseur(t, true);
+      try { S.cv.setPointerCapture(ev.pointerId); } catch (x) { /* pointeur déjà relâché */ }
+    });
+    S.cv.addEventListener('pointermove', function (ev) {
+      var q = ou(ev);
+      if (!tire || !ev.buttons) { curseur(touche(q)); return; }
+      var ang = Math.atan2(q[1] - P.y * S.H, q[0] - P.x * S.W) / RAD + 90;
+      if (tire.t === 'bouge') { P.x = q[0] / S.W + tire.x; P.y = q[1] / S.H + tire.y; }
+      else if (tire.t === 'tour') { P.r = (Math.round(ang) + 720) % 360; sr.set(P.r); }
+      else { P.p = (Math.round(ang) + 720) % 180; sp.set(P.p); }
+      dessiner();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { S.cv.addEventListener(n, function () { if (tire) curseur(tire.t); tire = null; }); });
+    var g = O.grille(host), info = el('p', 'fig-val dyn-info');
+    var sr = D.slider(g, 'rotation du cristal', 0, 360, 1, P.r, deg, function (v) { P.r = v; dessiner(); });
     var sp = D.slider(g, 'rotation du polariseur', 0, 180, 1, P.p, deg, function (v) { P.p = v; dessiner(); }); sp.inp.parentNode.style.visibility = 'hidden';
-    var p = el('p', 'dyn-btns'); g.parentNode.appendChild(p);
+    var p = el('p', 'dyn-btns'); g.parentNode.appendChild(p); host.appendChild(info);
     var b = D.bouton(p, 'Poser un polariseur sur le cristal', function () { P.pol = !P.pol; b.textContent = P.pol ? 'Retirer le polariseur' : 'Poser un polariseur sur le cristal'; sp.inp.parentNode.style.visibility = P.pol ? '' : 'hidden'; dessiner(); });
-    D.observer(host, function () { if (S.mesurer()) dessiner(); }); dessiner();
+    D.observer(host, function () { if (S.mesurer()) { page = null; dessiner(); } });
+    dessiner(); D.reserver(info, 'L\'image extraordinaire est décalée selon la <b>petite diagonale</b> du losange.');
   });
 
   /* ================================================================ 5. la grille de fils */
