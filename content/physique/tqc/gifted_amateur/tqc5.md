@@ -98,7 +98,7 @@ Le premier terme dit d'où vient l'énergie&nbsp;: **tout désaccord entre deux 
 <div class="dyn-fig">
 <div class="fig-titre">Chacun choisit son origine</div>
 <div class="tq-jauge"></div>
-<p class="dyn-cap">Chaque flèche est la phase du champ en un point. Quand deux voisines sont en désaccord, leur lien devient rose et s'épaissit&nbsp;: c'est là qu'est l'énergie. La pastille, à côté, est le taux de change $A$ du lien. À la loupe&nbsp;: la première flèche en bleu, la seconde en gris, puis convertie par $A$ en violet, et le désaccord qui reste en rose. Brouillez&nbsp;: sans $A$, tout devient rose&nbsp;; avec $A$, les pastilles se remplissent et aucun désaccord ne change. Touchez un lien pour le mettre à la loupe, une flèche pour la tourner.</p>
+<p class="dyn-cap">Chaque flèche est la phase du champ en un point. Quand deux voisines sont en désaccord, leur lien devient rose et s'épaissit&nbsp;: c'est là qu'est l'énergie. Brouillez les flèches&nbsp;: sans $A$, tout devient rose. Laissez maintenant $A$ s'ajuster&nbsp;: aucune flèche ne bouge, mais les pastilles violettes, les taux de change des liens, se remplissent, et le rose s'efface. Brouillez encore&nbsp;: les pastilles suivent, et l'énergie ne bouge plus. À la loupe&nbsp;: la première flèche en bleu, la seconde en gris, puis convertie par $A$ en violet, et le désaccord qui reste en rose. Touchez un lien pour le mettre à la loupe, une flèche pour la tourner.</p>
 </div>
 
 ### Théorie de jauge la plus simple&nbsp;: l'électromagnétisme

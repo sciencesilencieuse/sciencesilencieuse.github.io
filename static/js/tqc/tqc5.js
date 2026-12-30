@@ -7,7 +7,7 @@
   var C = T.C, nf = D.nf, TAU = D.TAU, NX = 5, NY = 4;
 
   function Jauge(host) {
-    var th, ax, ay, avec = true, E0, sel = [1, 1, 0], file = null, d = T.duo(host);
+    var th, be, part = 0, but = 0, E0, sel = [1, 1, 0], file = null, d = T.duo(host);
     d[0].style.flex = '2 1 18rem'; d[1].style.flex = '1 1 11rem'; d[1].style.alignSelf = 'center';
     var S = T.cadre(d[0], 3.8 / 4.8, [-0.4, NX - 0.6, -0.4, NY - 0.6], 'Réseau de flèches de phase ; les liens deviennent roses quand deux voisines sont en désaccord.', 460);
     var L = T.cadre(d[1], 1, [-1.06, 1.06, -1.06, 1.06], 'Le lien choisi, à la loupe : deux flèches voisines et leur désaccord.', 200);
@@ -15,20 +15,17 @@
     function id(i, j) { return j * NX + i; }
     function r(a) { return a - TAU * Math.round(a / TAU); }
     function init() {
-      th = []; ax = []; ay = []; file = null;
-      for (var j = 0; j < NY; j++) for (var i = 0; i < NX; i++) { th[id(i, j)] = 0.7 + 0.25 * i + 0.15 * j; ax[id(i, j)] = 0; ay[id(i, j)] = 0; }
+      th = []; be = []; file = null;
+      for (var j = 0; j < NY; j++) for (var i = 0; i < NX; i++) { th[id(i, j)] = 0.7 + 0.25 * i + 0.15 * j; be[id(i, j)] = 0; }
       E0 = energie();
     }
     function liens(f) { for (var j = 0; j < NY; j++) for (var i = 0; i < NX; i++) { if (i < NX - 1) f(i, j, 0); if (j < NY - 1) f(i, j, 1); } }
-    function taux(i, j, v) { return (v ? ay : ax)[id(i, j)]; }
+    // be = angle dont chaque flèche a été tournée ; A le compense, en entier (part = 1), pas du tout (0) ou en train de s'installer
+    function taux(i, j, v) { return part * part * (3 - 2 * part) * r(be[id(i, j)] - be[v ? id(i, j + 1) : id(i + 1, j)]); }
     // désaccord d'un lien : la seconde flèche, convertie par A, moins la première
     function ecart(i, j, v) { return r(th[v ? id(i, j + 1) : id(i + 1, j)] + taux(i, j, v) - th[id(i, j)]); }
     function energie() { var e = 0; liens(function (i, j, v) { e += 1 - Math.cos(ecart(i, j, v)); }); return e; }
-    function tourner(i, j, al) {
-      th[id(i, j)] += al; if (!avec) return;
-      if (i < NX - 1) ax[id(i, j)] += al; if (i > 0) ax[id(i - 1, j)] -= al;
-      if (j < NY - 1) ay[id(i, j)] += al; if (j > 0) ay[id(i, j - 1)] -= al;
-    }
+    function tourner(i, j, al) { th[id(i, j)] += al; be[id(i, j)] += al; }
     function secteur(S, x, y, R, a, da, coul) { var g = S.ctx; g.fillStyle = coul; g.beginPath(); g.moveTo(S.px(x), S.py(y)); g.arc(S.px(x), S.py(y), R, -a, -(a + da), da > 0); g.closePath(); g.fill(); }
     function dessiner() {
       T.effacer(S); var g = S.ctx, i, j, u = Math.abs(S.px(1) - S.px(0));
@@ -41,8 +38,8 @@
         var a = th[id(i, j)]; T.fleche(S, i - 0.22 * Math.cos(a), j - 0.22 * Math.sin(a), i + 0.25 * Math.cos(a), j + 0.25 * Math.sin(a), C.bleu, 2.2, 7);
       }
       liens(function (i, j, v) {
-        var x = i + (v ? 0.17 : 0.5), y = j + (v ? 0.5 : 0.17), A = r(taux(i, j, v)), ici = sel[0] === i && sel[1] === j && sel[2] === v, dec = avec ? 0.09 : 0;
-        if (avec) { T.rond(S, x, y, 0.105 * u, '#fff', C.gris); if (Math.abs(A) > 0.01) secteur(S, x, y, 0.105 * u - 1, Math.PI / 2, A, C.violet); }
+        var x = i + (v ? 0.17 : 0.5), y = j + (v ? 0.5 : 0.17), A = r(taux(i, j, v)), ici = sel[0] === i && sel[1] === j && sel[2] === v, dec = 0.09 * Math.min(1, 4 * part);
+        if (part > 0) { g.globalAlpha = Math.min(1, 4 * part); T.rond(S, x, y, 0.105 * u, '#fff', C.gris); if (Math.abs(A) > 0.01) secteur(S, x, y, 0.105 * u - 1, Math.PI / 2, A, C.violet); g.globalAlpha = 1; }
         if (ici) { g.strokeStyle = C.encre; g.lineWidth = 2; g.beginPath(); g.arc(S.px(i + (v ? dec : 0.5)), S.py(j + (v ? 0.5 : dec)), 0.215 * u, 0, TAU); g.stroke(); }
       });
       loupe();
@@ -54,21 +51,20 @@
         T.fleche(L, 0, 0, 0.85 * Math.cos(a2), 0.85 * Math.sin(a2), C.gris, 2, 9);
         var g = L.ctx; g.strokeStyle = C.violet; g.lineWidth = 2; g.setLineDash([4, 4]); g.beginPath(); g.arc(L.px(0), L.py(0), 0.5 * u, -a2, -(a2 + A), A > 0); g.stroke(); g.setLineDash([]);
       }
-      T.fleche(L, 0, 0, 0.92 * Math.cos(a2 + A), 0.92 * Math.sin(a2 + A), avec ? C.violet : C.gris, 2.8, 11); T.fleche(L, 0, 0, 0.92 * Math.cos(a1), 0.92 * Math.sin(a1), C.bleu, 2.8, 11);
+      T.fleche(L, 0, 0, 0.92 * Math.cos(a2 + A), 0.92 * Math.sin(a2 + A), part > 0 ? C.violet : C.gris, 2.8, 11); T.fleche(L, 0, 0, 0.92 * Math.cos(a1), 0.92 * Math.sin(a1), C.bleu, 2.8, 11);
       var E = energie(), deg = 180 / Math.PI;
-      info.innerHTML = 'Énergie, somme de tous les désaccords : <b style="color:' + (E > E0 + 0.5 ? C.rose : C.vert) + '">' + nf(E, 2) + '</b> (avant brouillage : ' + nf(E0, 2) + ').<br>Lien à la loupe : ' + (avec ? 'A = <b>' + nf(A * deg, 0).replace('-', '−') + '°</b>, ' : '') + 'désaccord <b>' + nf(Math.abs(e) * deg, 0) + '°</b>, énergie <b>' + nf(1 - Math.cos(e), 2) + '</b>.';
+      info.innerHTML = 'Énergie, somme de tous les désaccords : <b style="color:' + (E > E0 + 0.5 ? C.rose : C.vert) + '">' + nf(E, 2) + '</b> (avant brouillage : ' + nf(E0, 2) + ').<br>Lien à la loupe : ' + (part > 0 ? 'A = <b>' + nf(A * deg, 0).replace('-', '−') + '°</b>, ' : '') + 'désaccord <b>' + nf(Math.abs(e) * deg, 0) + '°</b>, énergie <b>' + nf(1 - Math.cos(e), 2) + '</b>.';
     }
     // chaque flèche i tourne de als[i] en une seconde
     function lancer(als) {
-      if (file) avancer(file.reste);
-      file = { als: als, reste: 1 }; if (T.calme) avancer(1);
+      file = { als: als, reste: 1 }; if (T.calme) { part = but; avancer(1); }
     }
     function avancer(q) {
       q = Math.min(q, file.reste); for (var j = 0; j < NY; j++) for (var i = 0; i < NX; i++) tourner(i, j, q * file.als[id(i, j)]);
       file.reste -= q; if (file.reste < 1e-6) file = null; dessiner();
     }
     var b1 = T.boutons(ctl), b2 = T.boutons(ctl);
-    T.choix(b1, [[false, 'Sans champ A'], [true, 'A s\'ajuste']], true, function (v) { avec = v; init(); dessiner(); });
+    T.choix(b1, [[false, 'Sans champ A'], [true, 'A s\'ajuste']], false, function (v) { file = null; but = v ? 1 : 0; if (T.calme) part = but; dessiner(); });
     D.bouton(b2, 'Tout tourner', function () { lancer(th.map(function () { return 0.9; })); });
     D.bouton(b2, 'Brouiller', function () { lancer(th.map(function () { return (Math.random() - 0.5) * TAU; })); });
     D.bouton(b2, '↺', function () { init(); dessiner(); });
@@ -79,7 +75,9 @@
       var m = 0.4; liens(function (i, j, v) { var q = Math.hypot(x - i - (v ? 0 : 0.5), y - j - (v ? 0.5 : 0)); if (q < m) { m = q; sel = [i, j, v]; } }); dessiner(); return false;
     }, function (x, y) { var a = Math.atan2(y - der[1], x - der[0]); tourner(der[0], der[1], r(a - der[2])); der[2] = a; dessiner(); });
     init(); dessiner(); T.suivre([S, L], dessiner);
-    T.animer(host, function (dt) { if (file) avancer(dt); }, null, true);
+    T.animer(host, function (dt) {
+      if (part !== but) { part = but > part ? Math.min(1, part + dt / 2.2) : Math.max(0, part - dt / 2.2); dessiner(); } else if (file) avancer(dt);
+    }, null, true);
   }
   /* Quatre villes en carré : une flèche fait le tour, chaque route la tourne de son taux a[k].
      Changer l'origine de la ville k (angle al[k]) ajoute à la route qui y arrive ce qu'il retire à celle qui en part. */
