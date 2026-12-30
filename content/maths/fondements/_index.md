@@ -7,7 +7,7 @@ chapter = true
 
 # Fondements
 
-Où l'on parle du langage de la logique (et des ensembles), des infinis dénombrables et indénombrables et des différents ensembles de nombres.
+Où l'on parle du langage de la logique (et des ensembles), des portes qui le font calculer, des infinis dénombrables et indénombrables et des différents ensembles de nombres.
 
 <div class="math-container">
 <div class="math-grid">
@@ -15,9 +15,17 @@ Où l'on parle du langage de la logique (et des ensembles), des infinis dénombr
 <div class="math-card c-orange">
 <div class="math-card-head">
 <span class="math-illus" aria-hidden="true"><img src="/illus/illlog.svg" alt=""></span>
-<h3><a href="./boole/">Langage logique</a></h3>
+<h3><a href="./boole/">De Boole aux portes quantiques</a></h3>
 </div>
-<div class="carte-texte">L'algèbre de Boole, brique élémentaire de la pensée mathématique&nbsp;: le «&nbsp;et&nbsp;» et le «&nbsp;ou&nbsp;» de la logique sont l'intersection et l'union des ensembles.</div>
+<div class="carte-texte">L'algèbre de Boole, brique élémentaire de la pensée mathématique, et les portes qui la mettent en œuvre&nbsp;: logiques, réversibles, puis quantiques.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./boole/#calculer-avec-le-vrai-et-le-faux" class="math-btn">Algèbre de Boole</a>
+  <a href="./boole/#une-seule-brique-pour-tout-construire" class="math-btn">Universalité</a>
+  <a href="./boole/#calculer-sans-rien-oublier" class="math-btn">Réversibilité</a>
+  <a href="./boole/#les-portes-quantiques" class="math-btn">Portes quantiques</a>
+</div>
+</div>
 </div>
 
 <div class="math-card c-canard">

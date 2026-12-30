@@ -39,7 +39,7 @@ td, th {
 </div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./fondements/boole/" class="math-btn">Algèbre de Boole</a>
+  <a href="./fondements/boole/" class="math-btn">De Boole aux portes quantiques</a>
   <a href="./fondements/ensembles/" class="math-btn">Échafaudage des nombres</a>
   <a href="./fondements/infinis/" class="math-btn">Les Infinis (Cantor)</a>
 

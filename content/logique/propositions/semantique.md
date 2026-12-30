@@ -530,7 +530,7 @@ On peut faire encore mieux, avec un seul connecteur&nbsp;!
 Le connecteur $\downarrow$ est appelé flèche de Peirce, et $\uparrow$ (parfois noté $\mid$) barre de Sheffer.
 
 {{%notice type="note" round="true"%}}
-C'est ainsi qu'un ordinateur peut être construit entièrement avec des portes logiques NAND ou NOR, dites universelles&nbsp;: elles réalisent électroniquement les opérations $\uparrow$ et $\downarrow$, qui suffisent à construire toutes les formules de la logique des propositions.<br>
+C'est ainsi qu'un ordinateur peut être construit entièrement avec des portes logiques NAND ou NOR, dites [universelles](/maths/fondements/boole/#luniversalité)&nbsp;: elles réalisent électroniquement les opérations $\uparrow$ et $\downarrow$, qui suffisent à construire toutes les formules de la logique des propositions.<br>
 L'exemple le plus spectaculaire est l'Apollo Guidance Computer, qui a posé les astronautes sur la Lune&nbsp;: dans sa version embarquée, toute sa logique reposait sur un unique composant, une porte NOR à trois entrées, reproduit à quelques milliers d'exemplaires.<br>
 Le résultat, lui, est bien antérieur aux ordinateurs&nbsp;: Charles Peirce l'avait remarqué vers 1880 dans des notes restées inédites, et c'est Henry Sheffer qui le publie en 1913.
 {{%/notice%}}
