@@ -192,11 +192,13 @@ chapter = true
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><ellipse cx="24" cy="44" rx="10" ry="2" style="fill:#E3E7EC"/><path d="M24 42L10 21a14 6.5 0 0 1 28 0z" style="fill:var(--acc2)"/><path d="M11.5 23.5c4 3.5 21 3.5 25 0l-2.4 3.6c-4 2.6-16 2.6-20.2 0z" style="fill:var(--acc)"/><rect x="22.5" y="3" width="3" height="13" rx="1.5" style="fill:#4B5563"/></svg></span>
 <h3><a href="./jeux/">Curiosités</a></h3>
 </div>
-<div class="carte-texte">Des jouets qui défient l'intuition&nbsp;: la toupie tippe-top, l'anagyre, l'oiseau buveur.</div>
+<div class="carte-texte">Des jouets qui défient l'intuition&nbsp;: la toupie tippe-top, l'anagyre, le disque d'Euler, la Powerball, l'oiseau buveur.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./jeux/#la-toupie-tippe-top" class="math-btn">Toupie tippe-top</a>
   <a href="./jeux/#lanagyre" class="math-btn">Anagyre</a>
+  <a href="./jeux/#le-disque-deuler" class="math-btn">Disque d'Euler</a>
+  <a href="./jeux/#la-powerball" class="math-btn">Powerball</a>
   <a href="./jeux/#loiseau-buveur" class="math-btn">Oiseau buveur</a>
 </div>
 </div>
