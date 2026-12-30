@@ -263,7 +263,23 @@ Pourquoi un signe moins ici, alors que les énergies s'ajoutent&nbsp;? La charge
 
 Ce qui se conserve n'est ni le nombre de particules, ni celui des antiparticules&nbsp;: c'est leur **différence**. On peut donc créer une particule, à condition de créer une antiparticule en même temps.
 
-Retournons l'argument, car il est profond. On ne sait pas écrire un champ complexe relativiste avec les seuls ${\hat{a}}$&nbsp;: la moitié ${\mathrm{e}}^{+{\mathrm{i}} p\cdot x}$ est nécessaire, sinon l'équation, la causalité ou les commutateurs s'effondrent. Et si cette moitié porte une charge, elle ne peut être que l'opposée. **Relativité plus mécanique quantique plus charge&nbsp;: l'antimatière n'est pas une option.**
+Retournons l'argument, car il est profond. Pourrait-on se passer des antiparticules, et écrire un champ complexe relativiste avec les seuls $\hat{a}$&nbsp;? Essayons. Ne gardons que la moitié ${\mathrm{e}}^{-{\mathrm{i}} p\cdot x}$, et regardons ce qui casse.
+
+L'équation, d'abord. Celle de Klein-Gordon est du second ordre en temps. On doit donc pouvoir choisir librement, au départ, le champ **et** sa vitesse, comme on choisit la position et la vitesse d'une bille. Mais si toutes les ondes tournent dans le même sens, chacune au rythme $E=\sqrt{\boldsymbol{p}^2+m^2}$, la vitesse est imposée par le champ&nbsp;:
+
+<p>$${\mathrm{i}}\,\partial_t\hat{\psi} = \sqrt{m^2-\boldsymbol{\nabla}^2}\;\hat{\psi}$$</p>
+
+La moitié des mouvements possibles a disparu. Et cette racine est inquiétante. Une dérivée ne regarde que le voisinage immédiat d'un point. La racine d'une dérivée, elle, a besoin de connaître le champ **partout**. Ce qui se passe ici dépendrait, à l'instant même, de ce qui se trouve au loin.
+
+Les commutateurs confirment le désastre. Prenons deux points différents, au même instant. Deux oscillateurs différents devraient s'ignorer. Or les seuls $\hat{a}$ donnent
+
+<p>$$\big[\hat{\psi}(\boldsymbol{x}),\hat{\psi}^\dagger(\boldsymbol{y})\big] = \int\!\frac{{\mathrm{d}}^3p}{(2\pi)^3\,2E_{\boldsymbol{p}}}\;{\mathrm{e}}^{{\mathrm{i}}\boldsymbol{p}\cdot(\boldsymbol{x}-\boldsymbol{y})} \neq 0$$</p>
+
+À une distance $r$, il reste quelque chose de l'ordre de ${\mathrm{e}}^{-mr}$. C'est minuscule, mais cela suffit&nbsp;: une mesure faite ici modifierait aussitôt ce que l'on trouve là-bas. La causalité est perdue. Remettons maintenant l'autre moitié du champ. Comme $\hat{b}^\dagger$ et $\hat{b}$ s'y présentent dans l'ordre inverse, elle apporte exactement la même intégrale, avec un signe moins. Le total est nul. **L'antiparticule efface, au loin, la trace interdite de la particule.** Il faut pour cela que les deux intégrales soient égales, donc que les deux masses le soient aussi. (La [partie&nbsp;6](../tqc6/) reprend cette histoire en détail.)
+
+La seconde moitié est donc obligatoire. Quelle charge porte-t-elle&nbsp;? Tourner la phase multiplie tout le champ par le même facteur, donc ses deux moitiés doivent modifier la charge de la même façon. La première détruit une particule, et retire une unité de charge. La seconde doit elle aussi en retirer une, alors qu'elle **crée** quelque chose&nbsp;: ce qu'elle crée porte forcément la charge $-1$.
+
+**Relativité plus mécanique quantique plus charge&nbsp;: l'antimatière n'est pas une option.**
 
 <div class="encadre anecdote">
 <div class="encadre-titre">Une trace qui tourne du mauvais côté</div>
