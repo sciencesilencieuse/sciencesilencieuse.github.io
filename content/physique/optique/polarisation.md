@@ -316,7 +316,7 @@ Sans vidéoprojecteur ni lanterne, un écran d'ordinateur blanc remplace la lamp
 <div class="dyn-fig">
 <div class="fig-titre">Coller des scotchs entre deux polariseurs</div>
 <div class="po-scotch"></div>
-<p class="dyn-cap">Les couleurs sont calculées, longueur d'onde par longueur d'onde. Faites glisser une bande pour la déplacer, touchez un point pour lire son spectre. En haut, les directions du polariseur et de l'analyseur.</p>
+<p class="dyn-cap">Les couleurs sont calculées, longueur d'onde par longueur d'onde. Touchez une bande pour la choisir, puis faites-la glisser, ou tournez-la par sa poignée blanche. Le petit cercle vise le point dont on lit le spectre.</p>
 </div>
 
 Une couche de scotch est une lame à retard. Son retard $\Gamma$, de l'ordre de quelques centaines de nanomètres, est à peu près le même pour toutes les couleurs, mais il ne représente pas la même fraction de leur longueur d'onde. Prenons deux couches de 330&nbsp;nm, soit 660&nbsp;nm de retard, entre deux polariseurs croisés. C'est une onde entière pour le rouge de 660&nbsp;nm&nbsp;: il sort comme il est entré, et l'analyseur l'arrête. C'est une onde et demie pour le bleu de 440&nbsp;nm&nbsp;: sa polarisation a tourné, et il passe. La zone paraît **bleue**, parce qu'on a retiré le rouge du blanc.
@@ -334,17 +334,69 @@ Avec une lame de retard $\Gamma$ dont les axes sont à l'angle $\theta$ du polar
 - **Superposez deux bandes parallèles**&nbsp;: les retards s'ajoutent, et la couleur change. Croisez-les à 90°&nbsp;: ils se compensent.
 - **Alignez une bande sur l'un des polariseurs**&nbsp;: elle devient invisible, car la lumière n'a qu'une composante.
 
-**Dans le film, la grande plage du haut passe par toutes les teintes**&nbsp;: magenta, violet, bleu, vert, jaune, orange, puis de nouveau magenta. Une lame seule en est incapable. La formule de l'encadré, étendue à toutes les directions de l'analyseur, ne donne que deux teintes complémentaires, plus ou moins pâles. Il faut au moins deux lames **dont les axes ne sont pas alignés**. La première donne à chaque couleur sa propre ellipse, et la seconde en change l'orientation, différemment pour chaque couleur. À la sortie, chaque couleur a donc sa direction préférée, et l'analyseur les sélectionne l'une après l'autre. Le bouton *Comme dans le film* le reproduit&nbsp;: en haut, deux couches de plus, tournées de 30°, et les teintes défilent. En bas, sans elles, la plage passe d'une couleur à sa complémentaire, et rien d'autre.
+**Dans le film de l'écran, la grande plage du haut passe par toutes les teintes**&nbsp;: magenta, violet, bleu, vert, jaune, orange, puis de nouveau magenta. Une lame seule en est incapable. La formule de l'encadré, étendue à toutes les directions de l'analyseur, ne donne que deux teintes complémentaires, plus ou moins pâles. Il faut au moins deux lames **dont les axes ne sont pas alignés**. La première donne à chaque couleur sa propre ellipse, et la seconde en change l'orientation, différemment pour chaque couleur. À la sortie, chaque couleur a donc sa direction préférée, et l'analyseur les sélectionne l'une après l'autre. Le bouton *Comme dans le film* le reproduit&nbsp;: en haut, deux couches de plus, tournées de 30°, et les teintes défilent. En bas, sans elles, la plage passe d'une couleur à sa complémentaire, et rien d'autre.
 
 François Arago découvre ces couleurs en 1811, avec une lame de mica et la lumière du ciel. Leur explication par Fresnel, une dizaine d'années plus tard, imposera l'idée que la lumière est une vibration transversale.
 
+Avec des ciseaux et de la patience, on en fait des tableaux. Il suffit d'un écran, de lunettes de soleil polarisées et de ruban adhésif transparent. Le physicien Aaron Slepkov montre comment s'y prendre (4&nbsp;min, en anglais)&nbsp;:
+
+{{< youtube-plus id="t3slsxLNCa4" ratio="16x9" width="800" shadow="true" rounded="true" >}}
+
+Un autre de ses tableaux, inspiré de Kandinsky, est filmé dans [un article de la revue *Physics*](https://physics.aps.org/articles/v15/147). Quand il incline la feuille, les couleurs changent encore&nbsp;: la lumière traverse le ruban en biais, et le retard n'est plus le même.
+
+### Un rapporteur qui raconte sa fabrication
+
+Remplacez les scotchs par un objet en plastique transparent, un rapporteur, une règle ou un couvert jetable. Personne n'y a collé de lame à retard, et pourtant il se couvre de couleurs.
+
+<div class="schema po-photo"><div style="position: relative"><img src="/rapporteur-polarise.jpg" alt="Un rapporteur en plastique tenu entre deux polariseurs croisés : fond noir, arc gris-bleu, franges jaunes, magenta et bleues autour du centre et un trait coloré entre les graduations 40 et 45." loading="lazy"><svg viewBox="0 0 1024 768" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><rect x="480" y="38" width="200" height="160" rx="12" fill="none" stroke="#fff" stroke-width="4"/></svg></div><p class="schema-cap">Un rapporteur entre deux polariseurs croisés. Le cadre blanc est agrandi ci-dessous.</p></div>
+
+Le plastique est injecté fondu dans un moule froid. L'écoulement étire ses longues molécules, et le refroidissement les fige avant qu'elles aient pu se détendre. Il reste dans la matière des alignements et des tensions, donc de la biréfringence&nbsp;: **chaque point du rapporteur est une petite lame**, avec son retard et ses axes.
+
+- **Les teintes mesurent le retard.** Quand il augmente, on passe du noir au gris, puis au blanc (vers 250&nbsp;nm), au jaune (400), au magenta (500) et au bleu (600). Les franges serrées autour du centre signalent donc une matière très contrainte, l'arc gris-bleu une matière plus tranquille.
+- **Le noir a deux sens.** Le retard est nul, ou les axes sont alignés sur les polariseurs&nbsp;: c'est le facteur $\sin^2(2\theta)$ de l'encadré, nul à 0° et à 90°, maximal à 45°. Pour trancher, on tourne le rapporteur&nbsp;: les plages sombres du second genre se déplacent.
+
+**Reste ce trait coloré, près de la graduation 45.** Il n'a rien à voir avec l'angle de 45° de la formule, car il reste à la même graduation quand on tourne le rapporteur. Il est donc inscrit dans la matière. Le rapporteur a un trou, et le plastique fondu a dû le contourner des deux côtés. Les deux courants, déjà refroidis en surface, se sont rejoints là, et se sont soudés sans bien se mélanger. C'est une **ligne de soudure**. On en voit une semblable sur un [rapporteur photographié à Cambridge](https://www.doitpoms.ac.uk/miclib/full_record.php?id=575).
+
+<div class="schema"><div class="sch-wrap"><div class="sch-card" style="--w:300px"><p class="sch-h">la rencontre, agrandie</p><img src="/rapporteur-soudure.jpg" alt="Détail : du blanc au jaune, puis au magenta et au bleu, en quelques millimètres." loading="lazy" style="display: block; width: 100%; height: auto; margin: 0; border-radius: 8px"></div><div class="sch-card" style="--w:300px"><p class="sch-h">le trajet du plastique</p><svg viewBox="0 0 300 200" role="img" aria-label="Le plastique fondu entre près de l'extrémité 180, contourne le vide central par l'arc et par la base, et les deux courants se rejoignent vers 43 degrés."><defs><marker id="po-fl" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0B4F7C"/></marker></defs><path d="M30 150A120 120 0 0 1 270 150V178H30ZM62 150H238A88 88 0 0 0 62 150Z" fill="#DDEAF3" fill-rule="evenodd" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/><path d="M254 146A104 104 0 0 0 84 69.600" fill="none" stroke="#0B4F7C" stroke-width="4" marker-end="url(#po-fl)"/><path d="M240 164H60Q46 164 46 148A104 104 0 0 1 64 90.500" fill="none" stroke="#0B4F7C" stroke-width="4" marker-end="url(#po-fl)"/><path d="M59 65L88 92.300" stroke="#970E53" stroke-width="4.500" stroke-linecap="round"/><circle cx="254" cy="163" r="7" fill="#B8680A"/><g font-family="Work Sans,Helvetica,Arial,sans-serif" font-size="13" fill="#64748B" text-anchor="middle"><text x="16" y="154">0</text><text x="150" y="22">90</text><text x="285" y="154">180</text><text x="42" y="56" fill="#970E53" font-weight="600">43</text></g></svg></div></div><p class="schema-cap">Dans le détail, on va du blanc au bleu en passant par le jaune et le magenta&nbsp;: le retard passe d'environ 250 à 600&nbsp;nm en quelques millimètres. Dans le schéma, les deux courants (en bleu) et leur soudure (en magenta). Le point d'entrée du plastique (en orangé) est supposé&nbsp;: il doit se trouver à peu près à l'opposé de la soudure.</p></div>
+
+Une ligne de soudure est un point faible&nbsp;: si ce rapporteur casse un jour, ce sera sans doute là. Les fabricants cherchent donc ces lignes, et déplacent les points d'injection pour les éloigner des zones qui travaillent.
+
+### Le sirop en enseigne de barbier
+
+Remplissez un long tube transparent d'eau très sucrée ou de sirop de glucose. Dans le noir, éclairez-le par un bout avec une lampe blanche, à travers un polariseur, et regardez-le **de côté**. Des bandes de couleur obliques apparaissent dans le liquide. Tournez le polariseur&nbsp;: elles défilent le long du tube, comme sur l'enseigne d'un barbier. Grant Sanderson (3Blue1Brown) en a fait une belle énigme, à partir d'une expérience de Steve Mould.
+
+{{< youtube-plus id="QCX62YJCmGk" ratio="16x9" width="800" shadow="true" rounded="true" >}}
+
+**Le sucre fait tourner la polarisation.** La molécule de glucose n'est pas superposable à son image dans un miroir, comme une vis. Une vis reste une vis à droite quand on la retourne&nbsp;: même en désordre, les molécules distinguent donc les deux sens de rotation de la lumière, et l'une des deux polarisations circulaires va un peu moins vite que l'autre. Or une polarisation rectiligne est la somme de ces deux circulaires. Quand l'une prend du retard, leur somme reste rectiligne, mais sa direction tourne.
+
+<div class="bloc bloc-prop">
+<div class="bloc-titre">Loi de Biot</div>
+
+Après une longueur $\ell$ dans une solution de concentration $c$, la polarisation a tourné de
+
+<p>$$\alpha = [\alpha]\,\ell\,c.$$</p>
+
+Pour le glucose et la lumière jaune, $[\alpha] = 52{,}7°$ par décimètre et par g/cm³, vers la droite pour qui reçoit la lumière.
+
+</div>
+
+Il n'y a ici aucun axe, contrairement au scotch&nbsp;: tourner le tube sur lui-même ne change rien. En revanche, **le bleu tourne environ deux fois plus que le rouge**. Les couleurs parties ensemble s'ouvrent en éventail.
+
+<div class="dyn-fig">
+<div class="fig-titre">La lumière tourne dans le sirop</div>
+<div class="po-sucre"></div>
+<p class="dyn-cap">Sous le tube, la direction de vibration du rouge, du vert et du bleu, vue par quelqu'un qui reçoit la lumière, à la distance indiquée. Les couleurs sont calculées, sans la teinte propre du sirop. La dispersion est celle du saccharose, très voisine.</p>
+</div>
+
+**Pourquoi voit-on des couleurs de côté, sans analyseur&nbsp;?** Le liquide diffuse un peu de lumière, et un électron n'émet rien dans la direction de son oscillation. Là où le rouge vibre vers vous, il ne vous envoie rien&nbsp;; là où il vibre en travers de votre regard, il est au plus fort. Votre position joue le rôle de l'analyseur. Comme chaque couleur a sa direction, chaque endroit du tube a sa teinte.
+
+**Pourquoi des bandes obliques&nbsp;?** À une distance donnée de l'entrée, le champ a la même direction en haut et en bas du tube, et l'on attendrait des bandes verticales. Mais le tube rempli se comporte comme une lentille&nbsp;: les rayons qui viennent à votre œil du haut et du bas n'ont pas traversé le liquide sous le même angle. Vous regardez donc le haut et le bas de deux directions un peu différentes, et la même teinte s'y trouve un peu plus loin ou un peu plus près.
+
 ### D'autres surprises, sans matériel ou presque
 
-- **Des couverts en plastique transparent** devant un écran blanc, regardés avec des lunettes polarisées, se couvrent de franges colorées&nbsp;: les contraintes figées pendant le moulage rendent le plastique biréfringent.
 - **Le ciel bleu est polarisé**, surtout à 90° du Soleil. Tournez vos lunettes&nbsp;: il s'assombrit et s'éclaircit. L'air diffuse la lumière comme le verre la réfléchit, par des électrons qui n'émettent pas le long de leur oscillation (voir [le bleu du ciel](../../electromag/rayonnement/)).
 - **L'arc-en-ciel aussi est polarisé**, et des lunettes peuvent en [effacer une partie](../arcs-en-ciel/#dans-le-ciel).
 - **Votre œil voit un peu la polarisation.** Fixez une zone blanche d'un écran d'ordinateur en penchant la tête d'un côté puis de l'autre&nbsp;: beaucoup de gens distinguent au centre du regard un petit nœud papillon jaunâtre, qui tourne avec la tête. Ce sont les **houppes de Haidinger**, dues à des pigments orientés de la rétine. Les abeilles, elles, s'en servent pour s'orienter même quand le Soleil est caché.
-- **L'eau sucrée fait tourner la polarisation**, sans axe particulier&nbsp;: ses molécules, qui ne sont pas superposables à leur image dans un miroir, ralentissent différemment les deux polarisations circulaires.
 
 
 ## À quoi cela sert
@@ -357,12 +409,12 @@ François Arago découvre ces couleurs en 1811, avec une lame de mica et la lumi
 
 **Les écrans OLED** brillent d'eux-mêmes, mais leurs électrodes métalliques refléteraient la pièce comme un miroir. Un polariseur circulaire collé devant éteint ce reflet&nbsp;: c'est l'expérience de la pièce de monnaie, sur chaque téléphone.
 
-**Voir les contraintes.** Un matériau transparent que l'on comprime ou que l'on étire devient biréfringent. Entre polariseurs croisés, une maquette en plastique d'une pièce mécanique dessine en couleurs la carte de ses contraintes&nbsp;: c'est la **photoélasticimétrie**. On contrôle de la même façon les verres trempés, les bouteilles et les lentilles moulées.
+**Voir les contraintes.** Un matériau transparent que l'on comprime ou que l'on étire devient biréfringent. Entre polariseurs croisés, une maquette en plastique d'une pièce mécanique dessine en couleurs la carte de ses contraintes&nbsp;: c'est la **photoélasticimétrie**, et l'expérience du [rapporteur](#un-rapporteur-qui-raconte-sa-fabrication). On contrôle de la même façon les verres trempés, les bouteilles et les lentilles moulées.
 
 **Mesurer et transmettre.**
 
 - **L'ellipsométrie** analyse la polarisation d'un reflet pour mesurer l'épaisseur d'une couche mince, à une fraction de nanomètre près. Elle est utilisée à toutes les étapes de la fabrication des puces.
-- **La saccharimétrie** déduit la concentration d'un sirop de l'angle dont il fait tourner la polarisation.
+- **La saccharimétrie** déduit la concentration d'un sirop de l'angle dont il [fait tourner la polarisation](#le-sirop-en-enseigne-de-barbier).
 - **Les fibres optiques** à longue distance transportent deux signaux à la fois à la même longueur d'onde, un par polarisation.
 - **Les isolateurs optiques** protègent les lasers de leurs propres reflets. Un champ magnétique y fait tourner la polarisation de 45° à l'aller, et encore de 45° dans le même sens au retour&nbsp;: la lumière qui revient est à 90°, et un polariseur l'arrête.
 - **Les radars météorologiques** comparent les échos de deux polarisations. Une grosse goutte de pluie, aplatie par sa chute, renvoie mieux l'horizontale&nbsp;; un grêlon qui tournoie renvoie autant les deux.
@@ -386,7 +438,11 @@ François Arago découvre ces couleurs en 1811, avec une lame de mica et la lumi
  Événement M87\* en lumière polarisée&nbsp;: communiqué de l'ESO, mars 2021. [🌐](https://www.eso.org/public/news/eso2105/)<br>
  BICEP2/Keck et Planck, «&nbsp;Joint Analysis of BICEP2/Keck Array and Planck Data&nbsp;» (2015). [🌐](https://arxiv.org/abs/1502.00612)<br>
  L'invention du Polaroid&nbsp;: Harvard Business School, Baker Library. [🌐](https://www.library.hbs.edu/hc/polaroid/emergence-of-a-new-technology/invention-of-the-polarizer)<br>
- Biréfringence des films ménagers&nbsp;: [🌐](https://arxiv.org/abs/2206.06983)
+ Slepkov, A. «&nbsp;Painting in polarization&nbsp;», *American Journal of Physics* 90, 617 (2022). [🌐](https://pubs.aip.org/aapt/ajp/article-abstract/90/8/617/2820216/Painting-in-polarization)<br>
+ «&nbsp;Surprising Colors with Scotch Tape&nbsp;», *Physics* 15, 147 (2022). [🌐](https://physics.aps.org/articles/v15/147)<br>
+ Biréfringence des films ménagers&nbsp;: [🌐](https://arxiv.org/abs/2206.06983)<br>
+ Curran, J. A. Un rapporteur moulé et sa ligne de soudure, DoITPoMS, université de Cambridge. [🌐](https://www.doitpoms.ac.uk/miclib/full_record.php?id=575)<br>
+ Sanderson, G. (3Blue1Brown). «&nbsp;The barber pole effect&nbsp;» (2023), et sa suite, «&nbsp;How wiggling charges give rise to light&nbsp;». [🌐](https://www.3blue1brown.com/lessons/barber-pole-1) [🌐](https://www.youtube.com/watch?v=aXRTczANuIs)
 
 <script src="/js/dynsys.js"></script>
 {{< script "js/optique/commun.js" >}}

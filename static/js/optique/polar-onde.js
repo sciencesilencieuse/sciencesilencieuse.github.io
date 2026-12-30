@@ -127,7 +127,7 @@
       etats();
     }
     function etats() {                  // l'ellipse décrite à chaque étape
-      var c = S2.ctx, n = etapes.length, w = S2.W / n, r = Math.min(w * 0.3, (S2.H - 40) / 2), cy = 22 + r + 2;
+      var c = S2.ctx, n = etapes.length, w = S2.W / n, r = Math.max(1, Math.min(w * 0.3, (S2.H - 40) / 2)), cy = 22 + r + 2;
       c.clearRect(0, 0, S2.W, S2.H);
       etapes.forEach(function (q, i) {
         var cx = w * (i + 0.5), k, f;
