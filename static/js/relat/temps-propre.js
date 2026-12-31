@@ -1,5 +1,5 @@
 /* Relativité restreinte, diagrammes d'espace et de temps propre d'Epstein (physique/relatres/temps-propre). Nécessite outils.js.
-   ep-compteur, ep-deux, ep-regle, ep-symetrie, ep-jumeaux, ep-croisement, ep-trois, ep-fourmis, ep-voiture, ep-cone */
+   ep-compteur, ep-deux, ep-regle, ep-symetrie, ep-jumeaux, ep-croisement, ep-message, ep-temoins, ep-trois, ep-lumiere, ep-fusee, ep-fourmis, ep-voiture, ep-cone */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn, R = window.Rel;
@@ -99,11 +99,32 @@
     var an = T.animer(host, function (dt) { t += 1.9 * dt; if (t > 14) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = 10; dessiner(); T.suivre([A, B], dessiner);
   }
 
+  /* ---------- lecture par étapes ----------
+     o.arrets() : les instants où l'on s'arrête (le premier est 0) ; o.fin : l'instant où la lecture continue reprend au début ;
+     o.dessiner(t). Renvoie maj(), qui redessine, et recaler(), à appeler quand les arrêts changent. */
+  var EPS = 1e-6;
+  function etapes(host, ctl, o) {
+    var t = 0, e = 0, continu = false, pause = 0, an = T.animer(host, pas, null, false), box = T.boutons(ctl);
+    var bP = D.bouton(box, '‹ Étape précédente', function () { var q = o.arrets(), k = q.length - 1; while (k > 0 && q[k] > t - EPS) k--; aller(k); });
+    var bS = D.bouton(box, '', function () { var q = o.arrets(), k = 0; while (k < q.length && q[k] < t + EPS) k++; aller(k % q.length); });
+    var bC = D.bouton(box, '', function () { continu = !continu; e = null; pause = 0; an.marche(continu); maj(); });
+    function maj() { var q = o.arrets(); o.dessiner(t); bP.disabled = t < EPS; bS.textContent = t >= q[q.length - 1] - EPS ? '↺ Recommencer' : 'Étape suivante ›'; bC.textContent = continu ? '❚❚ Pause' : '▶ En continu'; }
+    function aller(k) { continu = false; e = k; if (T.calme || k === 0) { t = o.arrets()[k]; an.marche(false); maj(); } else an.marche(true); }
+    function pas(dt) {
+      var q = o.arrets(), k, t0 = t;
+      if (!continu) { t += D.clamp(q[e] - t, -3 * dt, dt); if (Math.abs(q[e] - t) < EPS) { t = q[e]; an.marche(false); } }
+      else if (pause > 0) pause -= dt;
+      else { t += 0.8 * dt; for (k = 1; k < q.length; k++) if (t0 < q[k] - EPS && t >= q[k] - EPS) { t = q[k]; pause = 2.5; break; } if (t > o.fin) { t = 0; pause = 1; } }
+      maj();
+    }
+    return { maj: maj, recaler: function () { if (e !== null && !an.anime) t = o.arrets()[e]; maj(); } };
+  }
+
   /* ---------- deux lignes qui se croisent ne se rencontrent pas ---------- */
   function Croisement(host) {      // trois arrêts : le départ, Bob au croisement des lignes, la rencontre
-    var v = 0.6, t = 0, d = 2, e = 0, continu = false, pause = 0, EPS = 1e-6, z = T.duo(host), A = R.cad(z[0], [-0.5, 5.2, -0.6, 5.4], 'Minkowski : le croisement des lignes est la rencontre.', 330), B = R.cad(z[1], [-0.5, 5.2, -0.6, 5.4], 'Epstein : le croisement des lignes n\'est pas la rencontre.', 330), info = T.infos(host, 'Chez Epstein, Bob franchit le point où les lignes se croisent. Alice est encore à la distance <b>0,0</b> de lui : <b>il ne s\'y passe rien</b>.'), ctl = T.commandes(host);
+    var v = 0.6, d = 2, z = T.duo(host), A = R.cad(z[0], [-0.5, 5.2, -0.6, 5.4], 'Minkowski : le croisement des lignes est la rencontre.', 330), B = R.cad(z[1], [-0.5, 5.2, -0.6, 5.4], 'Epstein : le croisement des lignes n\'est pas la rencontre.', 330), info = T.infos(host, 'Chez Epstein, Bob franchit le point où les lignes se croisent. Alice est encore à la distance <b>0,0</b> de lui : <b>il ne s\'y passe rien</b>.'), ctl = T.commandes(host);
     T.sous(z[0], 'Minkowski'); T.sous(z[1], 'Epstein'); T.etq(A, 'notre temps', 0.12, 5.2, 's', C.doux); T.etq(B, 'temps propre', 0.12, 5.2, 's', C.doux);[A, B].forEach(function (S) { T.etq(S, 'espace', 5.1, -0.33, 'e', C.doux); T.etq(S, 'Bob', 1.85, 4.9, 'e', C.bleu); }); var a1 = T.etq(A, 'Alice', 0, 0, 's', C.rose), a2 = T.etq(B, 'Alice', 0, 0, 's', C.rose);
-    function dessiner() {
+    function dessiner(t) {
       T.effacer(A); T.effacer(B); var w = lent(v), u = Math.min(t, 5), m = d / v;
       [A, B].forEach(function (S, n) { var f = n ? w : 1; R.quadrillage(S, 0, 5, 0, 5); T.trait(S, 0, 0, 5.2, 0, C.gris, 1.2); T.trait(S, 0, 0, 0, 5.4, C.gris, 1.2); T.trait(S, d, 0, d, 5, '#CBDCE8', 2.4); T.trait(S, 0, 0, 5 * v, 5 * f, '#E9CFDC', 2.4); T.trait(S, d, 0, d, u, C.bleu, 4); T.trait(S, 0, 0, u * v, u * f, C.rose, 4); });
       var bob = u >= m * w - EPS, vu = u >= m - EPS; if (bob && !vu) { T.rond(B, d, m * w, 13, 'rgba(184,104,10,.15)', C.ocre); [A, B].forEach(function (S, n) { T.trait(S, u * v, n ? u * w : u, d, u, C.ocre, 2, [4, 4]); }); }
@@ -111,20 +132,53 @@
       T.rond(A, d, u, 6.5, C.bleu, '#fff'); T.rond(B, d, u, 6.5, C.bleu, '#fff'); T.rond(A, u * v, u, 6.5, C.rose, '#fff'); T.rond(B, u * v, u * w, 6.5, C.rose, '#fff');
       a1.pose(Math.min(4.1, 4.6 * v + 0.25), 4.45); a2.pose(Math.min(4.1, 4.6 * v + 0.2), 4.6 * w - 0.35);
       info.innerHTML = bob && !vu ? 'Chez Epstein, Bob ' + (u > m * w + 0.02 ? 'a franchi' : 'franchit') + ' le point où les lignes se croisent. Alice est encore à la distance ' + b(nf(d - u * v, 1)) + ' de lui : <b>il ne s\'y passe rien</b>.' : vu ? '<b>Alice passe devant Bob.</b> Un seul point chez Minkowski, mais deux points chez Epstein, à des hauteurs différentes.' : 'Bob est immobile à la distance 2. Alice vient vers lui.';
-      bP.disabled = t < EPS; bS.textContent = vu ? '↺ Recommencer' : 'Étape suivante ›'; bC.textContent = continu ? '❚❚ Pause' : '▶ En continu';
     }
-    function arrets() { return [0, d / v * lent(v), d / v]; }
-    function aller(k) { continu = false; e = k; if (T.calme || k === 0) { t = arrets()[k]; an.marche(false); dessiner(); } else an.marche(true); }
-    function pas(dt) {
-      var q = arrets(), k, t0 = t;
-      if (!continu) { t += D.clamp(q[e] - t, -3 * dt, dt); if (Math.abs(q[e] - t) < EPS) { t = q[e]; an.marche(false); } }
-      else if (pause > 0) pause -= dt;
-      else { t += 0.8 * dt; for (k = 1; k < 3; k++) if (t0 < q[k] - EPS && t >= q[k] - EPS) { t = q[k]; pause = 2.5; } if (t > 6) { t = 0; pause = 1; } }
-      dessiner();
+    var et = etapes(host, ctl, { arrets: function () { return [0, d / v * lent(v), d / v]; }, fin: 6, dessiner: dessiner });
+    D.slider(ctl, 'vitesse d\'Alice', 0.45, 0.95, 0.01, v, R.txt, function (x) { v = x; et.recaler(); }); et.maj(); T.suivre([A, B], et.maj);
+  }
+
+  /* ---------- un message rattrape Alice : le problème le plus simple ----------
+     La Terre émet à l'instant Q. Réception : t = Q/(1 − v). Sur le dessin d'Epstein, le message est horizontal, à la hauteur Q. */
+  function Message(host) {
+    var v = 0.6, Q = 2, M = 7, z = T.duo(host), A = R.cad(z[0], [-0.6, 7.3, -0.8, 7.6], 'Minkowski : le message et Alice se croisent là où Alice reçoit le message.', 340), B = R.cad(z[1], [-0.6, 7.3, -0.8, 7.6], 'Epstein : le message croise la ligne d\'Alice à un endroit où elle n\'est plus.', 340), info = T.infos(host, 'Chez Epstein, le message coupe la ligne d\'Alice à la distance <b>0,0</b>. Mais Alice n\'y est plus, elle est déjà à <b>0,0</b>. <b>Fausse réponse.</b>'), ctl = T.commandes(host);
+    T.sous(z[0], 'Minkowski'); T.sous(z[1], 'Epstein'); T.etq(A, 'notre temps', 0.15, 7.35, 's', C.doux); T.etq(B, 'temps propre', 0.15, 7.35, 's', C.doux);
+    var al = [], me = [], fx = T.etq(B, '✗', 0, 0, null, C.rouge); [A, B].forEach(function (S) { T.etq(S, 'espace', 7.2, -0.45, 'e', C.doux); al.push(T.etq(S, 'Alice', 0, 0, 's', C.rose)); me.push(T.etq(S, 'message', 0, 0, 's', C.ocre)); });
+    function dessiner(t) {
+      T.effacer(A); T.effacer(B); var w = lent(v), tr = Q / (1 - v), u = Math.min(t, M), xf = v * Q / w, tf = Q + xf, xm = D.clamp(t - Q, 0, tr - Q), parti = t >= Q - EPS, faux = t >= tf - EPS, recu = t >= tr - EPS;
+      [A, B].forEach(function (S, n) {
+        var f = n ? w : 1; R.quadrillage(S, 0, 7, 0, 7); T.trait(S, 0, 0, 7.3, 0, C.gris, 1.2); T.trait(S, 0, 0, 0, 7.5, C.gris, 1.2); T.trait(S, 0, 0, M * v, M * f, '#E9CFDC', 2.4);
+        if (parti) { T.trait(S, 0, Q, xm, n ? Q : Q + xm, R.LUM, 4); T.rond(S, 0, Q, 5, '#fff', R.LUM); }
+        T.trait(S, 0, 0, 0, u, C.bleu, 4); T.trait(S, 0, 0, u * v, u * f, C.rose, 4);
+        if (n && faux) { T.rond(S, xf, Q, 12, 'rgba(179,38,30,.12)', C.rouge); }
+        if (recu) { T.rond(S, v * tr, tr * f, 12, 'rgba(0,108,101,.25)', C.vert); if (n) { T.rond(S, v * tr, Q, 12, 'rgba(0,108,101,.25)', C.vert); T.trait(S, v * tr, Q, v * tr, tr * f, C.vert, 2, [4, 4]); } }
+        T.rond(S, 0, u, 6.5, C.bleu, '#fff'); T.rond(S, u * v, u * f, 6.5, C.rose, '#fff'); if (parti) T.rond(S, xm, n ? Q : Q + xm, 6, R.LUM, '#fff');
+        al[n].pose(Math.min(5.9, 6.4 * v + 0.35), 6.4 * f - 0.25); me[n].voir(parti); me[n].pose(n ? xm + 0.4 : 0.2, n ? Q : Q + 1.9);
+      });
+      fx.voir(faux); fx.pose(xf + 0.35, Q - 0.6);
+      info.innerHTML = recu ? '<b>Alice reçoit le message</b> à la distance ' + b(nf(v * tr, 1)) + ', et sa montre indique ' + b(nf(w * tr, 1)) + ' ans. Chez Epstein, ils y arrivent à deux hauteurs différentes.' : faux ? 'Chez Epstein, le message coupe la ligne d\'Alice à la distance ' + b(nf(xf, 1)) + '. Mais Alice n\'y est plus, elle est déjà à ' + b(nf(v * t, 1)) + '. <b>Fausse réponse.</b>' : parti ? 'La Terre a 2 ans, le message part. <b>Quand Alice le recevra-t-elle&nbsp;?</b>' : 'Alice s\'éloigne à ' + b(nf(v, 2) + ' <i>c</i>') + '. Dans 2 ans, la Terre lui enverra un message.';
     }
-    var bts = T.boutons(ctl), bP = D.bouton(bts, '‹ Étape précédente', function () { var q = arrets(), k = 2; while (k > 0 && q[k] > t - EPS) k--; aller(k); }), bS = D.bouton(bts, '', function () { var q = arrets(), k = 0; while (k < 3 && q[k] < t + EPS) k++; aller(k % 3); }), bC = D.bouton(bts, '', function () { continu = !continu; e = null; pause = 0; an.marche(continu); dessiner(); });
-    D.slider(ctl, 'vitesse d\'Alice', 0.45, 0.95, 0.01, v, R.txt, function (x) { v = x; if (e !== null && !an.anime) t = arrets()[e]; dessiner(); });
-    var an = T.animer(host, pas, null, false); dessiner(); T.suivre([A, B], dessiner);
+    var et = etapes(host, ctl, { arrets: function () { var x = v * Q / lent(v); return [0, Q, Q + x, Q / (1 - v)]; }, fin: 8.5, dessiner: dessiner });
+    D.slider(ctl, 'vitesse d\'Alice', 0.3, 0.7, 0.01, v, R.txt, function (x) { v = x; et.recaler(); }); et.maj(); T.suivre([A, B], et.maj);
+  }
+
+  /* ---------- où placer un éclair ? un évènement, autant de hauteurs que de témoins ---------- */
+  function Temoins(host) {
+    var v = 0.6, t = 0, X = 3, Y = 4, V = [-0.95, -0.8, -0.6, 0, 0.3, 0.6, 0.8, 0.95], z = T.duo(host), r = [-1.3, 7.3, -0.8, 5.4], A = R.cad(z[0], r, 'Minkowski : tous les témoins passent par le même point.', 360), B = R.cad(z[1], r, 'Epstein : chaque témoin place l\'éclair à une hauteur différente.', 360), info = T.infos(host, 'Pour ce témoin, l\'éclair tombe quand sa montre indique <b>0,00</b>. Chez Minkowski, le point n\'a pas bougé.'), ctl = T.commandes(host), eH = T.etq(B, '', 0, 0, 'e', C.rose);
+    T.sous(z[0], 'Minkowski'); T.sous(z[1], 'Epstein'); T.etq(A, 'notre temps', 0.12, 5.15, 's', C.doux); T.etq(B, 'temps propre', 0.12, 5.15, 's', C.doux);[A, B].forEach(function (S) { T.etq(S, 'espace', 7.25, -0.45, 'e', C.doux); });
+    function eclair(S, x, y, h) { var g = S.ctx, a = S.px(x), c = S.py(y); g.beginPath(); [[0.15, -1], [-0.32, 0.1], [0, 0.1], [-0.15, 1], [0.34, -0.2], [0.02, -0.2]].forEach(function (q, k) { g[k ? 'lineTo' : 'moveTo'](a + q[0] * h, c + q[1] * h); }); g.closePath(); g.fillStyle = R.LUM; g.fill(); g.strokeStyle = '#8A5F0A'; g.lineWidth = 1.2; g.stroke(); }
+    function dessiner() {
+      T.effacer(A); T.effacer(B); var u = Math.min(t, Y), w = lent(v), la = t >= Y - EPS;
+      [A, B].forEach(function (S, n) {
+        R.quadrillage(S, -1, 7, 0, 5); T.trait(S, -1.3, 0, 7.3, 0, C.gris, 1.2); T.trait(S, 0, 0, 0, 5.4, C.gris, 1.2);
+        V.forEach(function (q) { var f = n ? lent(q) : 1; T.trait(S, X - q * Y, 0, X, Y * f, '#E4E9EF', 1.6); T.trait(S, X - q * Y, 0, X - q * (Y - u), u * f, '#C3CCD8', 2); T.rond(S, X - q * (Y - u), u * f, 4, '#A7B3C2', '#fff'); });
+        var f = n ? w : 1; T.trait(S, X - v * Y, 0, X - v * (Y - u), u * f, C.rose, 4); T.rond(S, X - v * (Y - u), u * f, 6.5, C.rose, '#fff');
+        if (la) { if (n) V.forEach(function (q) { S.ctx.globalAlpha = 0.4; eclair(S, X, Y * lent(q), 10); S.ctx.globalAlpha = 1; }); eclair(S, X, Y * f, 15); }
+      });
+      eH.voir(la); eH.texte(b(nf(Y * w, 1))); eH.pose(X - 0.35, Y * w + 0.02);
+      info.innerHTML = la ? 'Pour ce témoin, l\'éclair tombe quand sa montre indique ' + b(nf(Y * w, 2)) + '. Chez Minkowski, le point n\'a pas bougé.' : 'Tous les témoins ont rendez-vous au même endroit, au même instant. L\'éclair y tombera.';
+    }
+    D.slider(ctl, 'vitesse du témoin', -0.95, 0.95, 0.01, v, function (x) { return (x < -0.001 ? '−' : '') + nf(Math.abs(x), 2) + ' c'; }, function (x) { v = x; dessiner(); });
+    var an = T.animer(host, function (dt) { t += 1.1 * dt; if (t > 11) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = Y; dessiner(); T.suivre([A, B], dessiner);
   }
 
   /* ---------- trois observateurs : les angles ne s'ajoutent pas ---------- */
@@ -139,6 +193,54 @@
     }
     var g = T.grille(ctl); D.slider(g, 'vitesse de A, vers la gauche', 0, 0.95, 0.01, v, R.txt, function (x) { v = x; dessiner(); }); D.slider(g, 'vitesse de B, vers la droite', 0, 0.95, 0.01, w, R.txt, function (x) { w = x; dessiner(); });
     dessiner(); T.suivre(S, dessiner);
+  }
+
+  /* ---------- la lumière tombe, donc le bas du faisceau traîne ----------
+     Le faisceau tourne autour d'un centre situé à 1/k sous la lampe ; ses fronts restent perpendiculaires au chemin. */
+  function Lumiere(host) {
+    var k = 0.09, t = 0, E = 1.4, L = 6.6, z = T.duo(host), A = R.cad(z[0], [-1.95, 7.4, -3.7, 1.3], 'Un large faisceau de lumière se courbe vers le bas ; son bord inférieur prend la corde.', 420), B = R.cad(z[1], [-2.1, 2.6, -2.5, 2.1], 'Une maison, avec une horloge au grenier et une horloge à la cave.', 270), info = T.infos(host, 'Dans le même temps, la lumière a parcouru <b>0,0</b> en haut et <b>0,0</b> en bas.<br>Or chacun, chez soi, mesure la même vitesse <i>c</i>. C\'est donc que <b>l\'horloge du bas retarde</b>.'), ctl = T.commandes(host);
+    var h1 = T.etq(A, 'haut', 0, 0, 'e', C.violet), h2 = T.etq(A, 'bas', 0, 0, 'e', C.ocre); h1.pose(-0.95, E / 2 + 0.05); h2.pose(-0.95, -E / 2 - 0.05); T.etq(B, 'grenier', 1.05, 1.1, 's', C.violet); T.etq(B, 'cave', 0.62, -1.62, 's', C.ocre);
+    function pt(e, s) { if (k < 1e-4) return [s, -e]; var r0 = 1 / k, r = r0 - e, a = s / (r0 + E / 2); return [r * Math.sin(a), r * Math.cos(a) - r0]; }      // e : écart vers le bas ; s : chemin du bord du haut
+    function bord(e, s, coul, ep) { var xs = [], ys = [], i, q; for (i = 0; i <= 40; i++) { q = pt(e, s * i / 40); xs.push(q[0]); ys.push(q[1]); } T.courbe(A, xs, ys, coul, ep); }
+    function dessiner() {
+      T.effacer(A); T.effacer(B); var u = Math.min(t, L), q = (1 - k * E / 2) / (1 + k * E / 2), i, P = [], a, c, g = B.ctx;
+      for (i = 0; i <= 40; i++) P.push(pt(-E / 2, u * i / 40)); for (i = 40; i >= 0; i--) P.push(pt(E / 2, u * i / 40)); R.poly(A, P, 'rgba(224,162,27,.22)');
+      for (i = 0; i <= u + 1e-6; i += 0.6) { a = pt(-E / 2, i); c = pt(E / 2, i); T.trait(A, a[0], a[1], c[0], c[1], 'rgba(224,162,27,.75)', 1.6); }
+      bord(-E / 2, u, C.violet, 3.4); bord(E / 2, u, C.ocre, 3.4); a = pt(-E / 2, u); c = pt(E / 2, u); T.trait(A, a[0], a[1], c[0], c[1], R.LUM, 5); T.rond(A, a[0], a[1], 5.5, C.violet, '#fff'); T.rond(A, c[0], c[1], 5.5, C.ocre, '#fff');
+      R.poly(A, [[-0.8, -0.35], [-0.35, -0.35], [0, -E / 2 - 0.12], [0, E / 2 + 0.12], [-0.35, 0.35], [-0.8, 0.35]], C.encre);
+      g.fillStyle = '#F1ECE4'; g.fillRect(0, B.py(-0.75), B.W, B.H); R.poly(B, [[-1.3, -0.75], [1.3, -0.75], [1.3, 0.05], [-1.3, 0.05]], '#FBF8F3', '#8A5A3B', 2); R.poly(B, [[-1.65, 0.05], [0, 1.95], [1.65, 0.05]], '#FBF8F3', '#8A5A3B', 2); R.poly(B, [[-1.3, -0.75], [1.3, -0.75], [1.3, -2.25], [-1.3, -2.25]], '#FFFFFF', '#8A5A3B', 2);
+      var ry = B.W * 0.095; R.horloge(B, 0, 0.72, ry, u, L, C.violet); R.horloge(B, 0, -1.5, ry, u * q, L, C.ocre);
+      info.innerHTML = 'Dans le même temps, la lumière a parcouru ' + b(nf(u, 1)) + ' en haut et ' + b(nf(u * q, 1)) + ' en bas.<br>' + (k < 0.003 ? 'Sans gravité, les deux bords avancent <b>de front</b>, et les horloges sont d\'accord.' : 'Or chacun, chez soi, mesure la même vitesse <i>c</i>. C\'est donc que <b>l\'horloge du bas retarde</b>.');
+    }
+    D.slider(ctl, 'gravité (énormément exagérée)', 0, 0.14, 0.005, k, function (x) { return x < 0.003 ? 'aucune' : nf(x * 100, 0); }, function (x) { k = x; dessiner(); });
+    var an = T.animer(host, function (dt) { t += 1.1 * dt; if (t > L + 2.5) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = L; dessiner(); T.suivre([A, B], dessiner);
+  }
+
+  /* ---------- la fusée d'Einstein : des éclairs du plafond vers le plancher ----------
+     Calcul exact (plancher et plafond à X et X + H de l'horizon de Rindler, X = 1/g, c = 1).
+     L'éclair émis à l'heure k du plafond est reçu à l'heure X (k/(X + H) + ln(1 + H/X)) du plancher. */
+  function Fusee(host) {
+    var g = 0.1, t = 0, H = 2.4, FIN = 9.2, z = T.duo(host), A = R.cad(z[0], [-2.3, 2.3, -1.2, 7.4], 'Une fusée accélère vers le haut ; des éclairs descendent du plafond vers le plancher.', 250), B = R.cad(z[1], [-0.6, 7.2, -2.7, 2.3], 'Les éclairs envoyés par le plafond et reçus par le plancher, sur deux lignes de temps.', 400), info = T.infos(host, 'Le plancher fonce à la rencontre des éclairs. Le plafond en envoie un toutes les <b>1,00</b> s, le plancher en reçoit un toutes les <b>0,00</b> s.'), ctl = T.commandes(host);
+    T.sous(z[0], 'la fusée, vue de l\'extérieur'); T.sous(z[1], 'les éclairs, chacun à sa montre'); T.etq(B, 'envoyés, au plafond', 0, 1.85, 's', C.violet); T.etq(B, 'reçus, au plancher', 0, -0.45, 's', C.ocre); var e1 = T.etq(B, b('1,00 s'), 0.5, 0.35, null, C.violet), e2 = T.etq(B, '', 0, 0, null, C.ocre);
+    function haut(X, q) { return g < 1e-4 ? 0 : q * q / (Math.sqrt(X * X + q * q) + X); }                  // chemin parcouru à l'instant q
+    function envoi(k) { return g < 1e-4 ? k : (1 / g + H) * Math.sinh(k / (1 / g + H)); }
+    function recu(k) { if (g < 1e-4) return [k + H, k + H]; var X = 1 / g, m = X * (k / (X + H) + Math.log(1 + H / X)); return [m, X * Math.sinh(m / X)]; }   // [heure du plancher, instant vu de l'extérieur]
+    function dessiner() {
+      T.effacer(A); T.effacer(B); var u = Math.min(t, FIN), X = g < 1e-4 ? 1 : 1 / g, bas = haut(X, u), pl = H + haut(X + H, u), c = A.ctx, k, y, m, r = 1 / (1 + g * H), n1 = 0, n2 = 0, l = 0.85;
+      for (k = 0; k <= 14; k++) T.trait(A, -2.3, k / 2 - 0.5, k % 2 ? -2.05 : -1.9, k / 2 - 0.5, C.gris, 1.2);
+      if (g > 1e-4) { var f = 0.35 + 5 * g + 0.12 * Math.sin(23 * t); R.poly(A, [[-0.42, bas - 0.16], [0, bas - 0.16 - f], [0.42, bas - 0.16]], '#E9A13B'); R.poly(A, [[-0.2, bas - 0.16], [0, bas - 0.16 - 0.55 * f], [0.2, bas - 0.16]], '#F8DC9A'); }
+      R.poly(A, [[-l, bas + 0.5], [-l - 0.5, bas - 0.25], [-l, bas - 0.1]], '#94A3B8'); R.poly(A, [[l, bas + 0.5], [l + 0.5, bas - 0.25], [l, bas - 0.1]], '#94A3B8'); R.poly(A, [[-l, pl], [0, pl + 0.95], [l, pl]], '#CBD5E1', C.encre, 1.6); R.poly(A, [[-l, bas - 0.12], [l, bas - 0.12], [l, pl], [-l, pl]], '#fff', C.encre, 1.8);
+      T.trait(B, 0, 1.2, 7.1, 1.2, '#D5DEE8', 7); T.trait(B, 0, -1.1, 7.1, -1.1, '#D5DEE8', 7); var deb = recu(0)[0];
+      for (k = 0; k < 14; k++) {
+        var te = envoi(k), q = recu(k); if (te > u + EPS) break; y = H + haut(X + H, te) - (u - te); if (k <= 7) { T.trait(B, k, 0.95, k, 1.45, R.LUM, 5); n1 = k; }
+        if (u >= q[1]) { m = q[0] - deb; if (m <= 7.1) { T.trait(B, m, -1.35, m, -0.85, R.LUM, 5); n2 = k; } if (u - q[1] < 0.22) T.trait(A, -l, bas, l, bas, R.LUM, 9); } else { c.globalAlpha = 0.35; T.trait(A, -l + 0.08, y, l - 0.08, y, R.LUM, 9); c.globalAlpha = 1; T.trait(A, -l + 0.08, y, l - 0.08, y, R.LUM, 3); }
+      }
+      T.trait(A, -l, pl, l, pl, C.violet, 5); T.trait(A, -l, bas - 0.05, l, bas - 0.05, C.ocre, 5);
+      e1.voir(n1 >= 1); if (n1 >= 1) T.trait(B, 0.06, 0.75, 0.94, 0.75, C.violet, 2); e2.voir(n2 >= 1); if (n2 >= 1) { T.trait(B, 0.06, -1.6, r - 0.06, -1.6, C.ocre, 2); e2.texte(b(nf(r, 2) + ' s')); e2.pose(r / 2, -2); }
+      info.innerHTML = g < 0.003 ? 'La fusée n\'accélère pas. Les éclairs arrivent au rythme où ils partent, <b>un par seconde</b>.' : 'Le plancher fonce à la rencontre des éclairs. Le plafond en envoie un toutes les ' + b('1,00') + ' s, le plancher en reçoit un toutes les ' + b(nf(r, 2)) + ' s.';
+    }
+    D.slider(ctl, 'accélération (énormément exagérée)', 0, 0.12, 0.005, g, function (x) { return x < 0.003 ? 'aucune' : nf(x * 100, 0); }, function (x) { g = x; dessiner(); });
+    var an = T.animer(host, function (dt) { t += dt; if (t > FIN + 2) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = FIN; dessiner(); T.suivre([A, B], dessiner);
   }
 
   /* ---------- deux fourmis de même vitesse : pourquoi un cône ----------
@@ -237,5 +339,5 @@
     var an = T.animer(host, function (dt) { s += 1.5 * dt; if (s > N.duree(N.H) + 2.5) s = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) s = 9; dessiner(); T.suivre([A, B], dessiner);
   }
 
-  T.poser({ 'ep-compteur': Compteur, 'ep-deux': Deux, 'ep-regle': Regle, 'ep-symetrie': Symetrie, 'ep-jumeaux': Jumeaux, 'ep-croisement': Croisement, 'ep-trois': Trois, 'ep-fourmis': Fourmis, 'ep-voiture': Voiture, 'ep-cone': Cone });
+  T.poser({ 'ep-compteur': Compteur, 'ep-deux': Deux, 'ep-regle': Regle, 'ep-symetrie': Symetrie, 'ep-jumeaux': Jumeaux, 'ep-croisement': Croisement, 'ep-message': Message, 'ep-temoins': Temoins, 'ep-lumiere': Lumiere, 'ep-fusee': Fusee, 'ep-trois': Trois, 'ep-fourmis': Fourmis, 'ep-voiture': Voiture, 'ep-cone': Cone });
 })();

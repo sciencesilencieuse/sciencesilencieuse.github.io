@@ -100,6 +100,47 @@ La page sur [le paradoxe des jumeaux](../jumeaux/) raconte la même histoire ave
 
 C'est la plus belle page du livre, et elle dépasse la relativité restreinte. Près du sol, le temps passe un peu moins vite qu'en altitude. L'effet est infime&nbsp;: de la tête aux pieds, un dix-millionième de milliardième. Epstein montre que **cela suffit à faire tomber les pommes**.
 
+Mais d'abord, pourquoi le temps traînerait-il à la cave&nbsp;? Voici deux réponses. La première est celle d'Epstein, la seconde vient d'Einstein.
+
+### Parce que la lumière tombe
+
+La lumière porte de l'énergie, donc elle [pèse](../masse-photon/#peser-de-l-energie), donc elle tombe. Prenons un faisceau bien large et regardons-le se courber vers le bas. Son bord inférieur est à l'intérieur du virage&nbsp;: **il a moins de chemin à faire**. Pourtant les deux bords arrivent ensemble. Une colonne de soldats qui tourne fait de même&nbsp;: ceux de l'intérieur piétinent.
+
+<div class="dyn-fig">
+<div class="fig-titre">Le bas du faisceau traîne</div>
+<div class="ep-lumiere"></div>
+<p class="dyn-cap">Les traits jaunes sont les fronts de l'onde, toujours perpendiculaires au chemin. Vue d'ici, la lumière du bas va moins vite que celle du haut.</p>
+</div>
+
+Catastrophe&nbsp;: la lumière irait donc moins vite à la cave&nbsp;? Toute la relativité repose sur l'idée que chacun mesure la même vitesse *c*. Einstein s'en sort par une pirouette. Si la lumière traîne, et que l'habitant de la cave ne remarque rien, c'est que **sa montre traîne d'autant**. Et avec elle son cœur, ses pensées, tout. Ce n'est pas la lumière qui ralentit, c'est le temps.
+
+### Parce que le plancher vient à la rencontre des éclairs
+
+On peut se demander si ce n'est pas un simple tour de passe-passe. La fusée d'Einstein montre que non. Dans une fusée qui accélère, on est plaqué au sol, et rien ne distingue cette poussée [du poids](../jumeaux/#de-l-acceleration-a-la-gravite). Ce qui arrive entre son plafond et son plancher doit donc arriver aussi entre un grenier et une cave.
+
+Au plafond, une lampe lance un éclair par seconde. Pendant qu'un éclair descend, la fusée prend de la vitesse. Le plancher fonce à sa rencontre, un peu plus vite que la lampe ne le faisait au départ de l'éclair.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un éclair par seconde, vraiment&nbsp;?</div>
+<div class="ep-fusee"></div>
+<p class="dyn-cap">Les deux lignes de droite sont graduées chacune par la montre de l'endroit. Au plancher, les éclairs arrivent plus serrés. Sans accélération, l'écart est le même en haut et en bas.</p>
+</div>
+
+Est-ce une illusion, comme la sirène qui monte dans les aigus quand l'ambulance approche&nbsp;? Non, car ici la lampe **ne se rapproche pas**&nbsp;: pour les passagers, le plafond reste toujours à la même distance. Les éclairs ne peuvent ni s'accumuler en route, ni se perdre. Si le plafond en a lancé cent et que le plancher les a tous reçus, c'est cent éclairs des deux côtés. Mais cent secondes ont passé en haut, et moins de cent en bas. **Les deux montres ne battent pas au même rythme.**
+
+<details class="encadre calcul">
+<summary class="encadre-titre">De combien&nbsp;? Trois lignes de calcul</summary>
+
+Entre un plafond et un plancher distants de $h$, la lumière met environ $h/c$. Pendant ce temps, le plancher gagne la vitesse $gh/c$. Les éclairs se resserrent donc dans la proportion
+
+<p>$$\frac{\Delta T}{T}\approx\frac{v}{c}=\frac{gh}{c^2}$$</p>
+
+Pour dix mètres, c'est $10^{-15}$, soit une seconde en trente millions d'années. Cela se mesure&nbsp;: Pound et Rebka l'ont fait dès 1960, avec des rayons gamma, dans une tour de 22,5 mètres à Harvard. Des horloges atomiques ont ensuite vu l'écart entre deux étagères séparées de 33 centimètres.
+
+</details>
+
+Le bas traîne, voilà le fait. Reste à le dessiner.
+
 ### Pourquoi un cône&nbsp;: deux fourmis font la course
 
 Enroulons le diagramme, avec le temps qui tourne et l'espace le long de l'axe. On obtient un cylindre. Un objet immobile en fait le tour, sans fin, et chaque tour le vieillit d'autant.
@@ -153,7 +194,7 @@ Un vrai cône correspond à une pesanteur uniforme. Autour de la Terre, elle fai
 
 <h2 id="la-ou-le-dessin-casse" class="rel-num">Là où le dessin casse</h2>
 
-Tant d'intuitions pour si peu d'encre&nbsp;: où est le piège&nbsp;? Les diagrammes d'Epstein ne peuvent pas remplacer ceux de Minkowski comme outil de travail. Ce ne sont même pas vraiment des diagrammes d'espace-temps. Voici trois endroits où ils cèdent.
+Tant d'intuitions pour si peu d'encre&nbsp;: où est le piège&nbsp;? Pour le trouver, il suffit d'**essayer de s'en servir**. Prenons des exercices de première semaine, ceux qu'un diagramme de Minkowski règle en traçant une droite, et posons-les à Epstein.
 
 ### Un point n'est pas un évènement
 
@@ -167,13 +208,43 @@ Sur une carte de Minkowski, un point est un évènement, un endroit et un instan
 
 C'était déjà vrai des retrouvailles des jumeaux, plus haut&nbsp;: un seul point à gauche, deux points distants de 2 ans à droite.
 
-### On ne peut pas dessiner la causalité
+Tous les ennuis qui suivent viennent de là.
 
-Puisqu'un point n'est pas un évènement, il n'y a ni cône de lumière, ni avant, ni ailleurs. Deux évènements séparés par un intervalle de type espace n'ont même pas de place sur la page&nbsp;: aucune montre ne va de l'un à l'autre, donc il n'y a pas de temps propre à porter sur l'axe. Toute la discussion [«&nbsp;Qui peut causer quoi&nbsp;? »](../geometrie/#ce-que-protege-la-limite) est impossible ici.
+### Premier problème&nbsp;: quand Alice reçoit-elle le message&nbsp;?
 
-### Tourner la page ne marche qu'à deux
+Alice quitte la Terre à 0,6 c. Deux ans plus tard, la Terre lui envoie un message radio. Qu'indique la montre d'Alice quand elle le reçoit&nbsp;?
 
-Nous avons tourné la page pour passer d'Alice à Bob. Est-ce une vraie transformation, comme celle de Lorentz&nbsp;? Essayons avec deux fusées qui partent en sens contraires, et demandons la vitesse de l'une vue de l'autre.
+Chez Minkowski, on trace une droite à 45° et on regarde où elle coupe la ligne d'Alice. Chez Epstein, la lumière ne vieillit pas, donc le message est une ligne horizontale. Elle aussi coupe la ligne d'Alice. **C'est la mauvaise réponse.**
+
+<div class="dyn-fig">
+<div class="fig-titre">Le message et la voyageuse</div>
+<div class="ep-message"></div>
+<p class="dyn-cap">Avancez étape par étape. La croix rouge marque la réponse qu'on lirait sur le dessin d'Epstein, les ronds verts la vraie.</p>
+</div>
+
+Le dessin contient pourtant la solution, mais bien cachée. Tous les chemins ont la même longueur, à condition de compter depuis le même départ&nbsp;: 2 ans d'attente sur Terre, puis le trajet du message, doivent égaler la flèche d'Alice. Il faut donc chercher la distance $x$ telle que $2+x=x/0{,}6$. On trouve $x=3$, une flèche de longueur 5, et 4 ans à la montre d'Alice. Mais c'est l'équation qui a travaillé. **Le dessin, lui, montrait du doigt le mauvais endroit.**
+
+Compliquons à peine&nbsp;: Alice répond aussitôt, et l'on demande quand la Terre reçoit sa réponse. Chez Minkowski, une seconde droite à 45° donne 8 ans. Chez Epstein, la réponse repart à l'horizontale depuis la hauteur 4 et touche l'axe de la Terre à la hauteur 4. La Terre, à cet instant, est à la hauteur 8.
+
+### Deuxième problème&nbsp;: où placer un éclair&nbsp;?
+
+Deux éclairs frappent les deux bouts d'un quai. Sont-ils simultanés pour les voyageurs d'un train&nbsp;? C'est l'exercice le plus célèbre de la relativité. Chez Minkowski, on place deux points, on trace la ligne de présent du train, et l'on regarde.
+
+Chez Epstein, on est bloqué avant d'avoir commencé. La hauteur est un âge, et un éclair n'a pas d'âge. Il faut demander à quelqu'un qui se trouvait là. Mais à qui&nbsp;?
+
+<div class="dyn-fig">
+<div class="fig-titre">Un éclair, et tous ses témoins</div>
+<div class="ep-temoins"></div>
+<p class="dyn-cap">Tous les témoins ont mis leur montre à zéro à notre instant 0, et tous assistent à l'éclair, sur place. Chez Minkowski, il occupe un point. Chez Epstein, il peut être n'importe où sur une verticale.</p>
+</div>
+
+Plus haut, la fusée penchée nous montrait pourtant très bien des montres décalées. C'est qu'elle les transportait&nbsp;: chaque point du dessin appartenait à un voyageur. Un éclair n'appartient à personne.
+
+La causalité disparaît du même coup. Pour savoir si un évènement a pu en provoquer un autre, on regarde chez Minkowski s'il est dans son cône de lumière. Ici, il n'y a ni cône de lumière, ni avant, ni ailleurs. Toute la discussion [«&nbsp;Qui peut causer quoi&nbsp;? »](../geometrie/#ce-que-protege-la-limite) est impossible.
+
+### Troisième problème&nbsp;: à quelle vitesse se fuient-elles&nbsp;?
+
+Deux fusées partent en sens contraires, chacune à 0,6 c. Quelle est la vitesse de l'une vue de l'autre&nbsp;? Nous avions tourné la page pour passer d'Alice à Bob. Faisons pareil&nbsp;: mettons une fusée à la verticale, et lisons l'inclinaison de l'autre. Le dessin répond 0,96 c. La bonne réponse est 0,88 c.
 
 <div class="dyn-fig">
 <div class="fig-titre">Un observateur de trop</div>
@@ -215,7 +286,8 @@ Un bon mythe ne prétend pas être vrai. Epstein cite l'argument des premiers co
 2. Ce n'est que $c^2\tau^2=c^2t^2-x^2$, écrit sans signe moins.
 3. Contraction des longueurs et décalage des montres sont les deux ombres d'une même règle penchée.
 4. Un temps qui ralentit vers le bas suffit à faire tomber les objets.
-5. Mais un point du dessin n'est pas un évènement&nbsp;: pas de rencontres, pas de causalité, et **un seul observateur par page**.
+5. Si le temps traîne à la cave, c'est que la lumière y traîne aussi, alors que chacun mesure la même vitesse *c*.
+6. Mais un point du dessin n'est pas un évènement. Dès qu'un problème demande **où et quand** deux choses se rencontrent, il faut revenir à Minkowski.
 
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
