@@ -50,7 +50,7 @@ On peut lire dans l'ordre. On peut aussi commencer par [la pomme d'Epstein](../r
 
 <div class="math-card c-rouge">
 <div class="math-card-head">
-<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><ellipse cx="27" cy="24" rx="18" ry="10" style="fill:none;stroke:#9AA3AE;stroke-width:1.3;stroke-linecap:round"/><ellipse cx="27" cy="24" rx="18" ry="10" transform="rotate(24 14 24)" style="fill:none;stroke:#9AA3AE;stroke-width:1.3;stroke-linecap:round"/><ellipse cx="27" cy="24" rx="18" ry="10" transform="rotate(48 14 24)" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="14" cy="24" r="4.500" style="fill:var(--acc)"/></svg></span>
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><ellipse cx="24.6" cy="24" rx="17" ry="12" transform="rotate(-32 12.6 24)" style="fill:none;stroke:#9AA3AE;stroke-width:1.3;stroke-linecap:round"/><ellipse cx="24.6" cy="24" rx="17" ry="12" transform="rotate(0 12.6 24)" style="fill:none;stroke:#9AA3AE;stroke-width:1.3;stroke-linecap:round"/><ellipse cx="24.6" cy="24" rx="17" ry="12" transform="rotate(32 12.6 24)" style="fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="12.6" cy="24" r="3.6" style="fill:var(--acc)"/></svg></span>
 <h3><a href="./tests/">Les trois tests</a></h3>
 </div>
 <div class="carte-texte">L'ellipse de Mercure qui tourne, l'étoile déplacée de 1919, la lumière qui rougit en grimpant. Et ce que le GPS de votre téléphone doit à tout cela.</div>
