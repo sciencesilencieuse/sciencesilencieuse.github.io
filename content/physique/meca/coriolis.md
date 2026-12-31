@@ -132,8 +132,8 @@ On peut comprendre la force de Coriolis sans calcul&nbsp;: c'est la part de la f
 
 Dans tous les cas, dans l'hémisphère Nord, la déviation est à droite.
 
-<details>
-<summary>Que vaut ce raisonnement en chiffres&nbsp;?</summary>
+<details class="encadre">
+<summary class="encadre-titre">En chiffres&nbsp;: l'axe penché n'explique que la moitié de la déviation</summary>
 
 Vers l'est, à la distance $d$ de l'axe, la force centrifuge par kilogramme passe de $\Omega^2 d$ à ${(\Omega d + v)^2/d = \Omega^2 d + 2\Omega v + v^2/d}$. Le terme en trop est bien celui de Coriolis, $2\Omega v$, dont la part le long du sol est ${2\Omega v\sin\varphi}$. Le dernier terme est négligeable tant que $v$ est petit devant la vitesse du sol.
 

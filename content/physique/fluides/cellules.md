@@ -66,8 +66,8 @@ $$u = \Omega a\\,\frac{\sin^2\varphi}{\cos\varphi}.$$
 
 </div>
 
-<details>
-<summary>D'où vient cette formule</summary>
+<details class="encadre">
+<summary class="encadre-titre">D'où vient cette formule</summary>
 
 À l'équateur, l'air immobile par rapport au sol tourne à la vitesse $\Omega a$, à la distance $a$ de l'axe&nbsp;: son moment cinétique par kilogramme vaut $\Omega a^2$. À la latitude $\varphi$, il vaut $(\Omega a\cos\varphi + u)\\,a\cos\varphi$. L'égalité des deux donne
 
