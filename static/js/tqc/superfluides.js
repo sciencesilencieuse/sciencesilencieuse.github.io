@@ -27,7 +27,7 @@
     var L = LIQ.helium, v0 = 40, v = 40, x = 0, grains = [], reste = 0, i;
     var S = T.cadre(host, 0.52, [-0.12, 2.85, -1.6, 21], 'Courbe des excitations et droite de l\'obstacle.', 600), B = T.cadre(host, 0.2, [0, 10, -1, 1], 'Un obstacle avance dans le liquide.', 600), info = T.infos(host, 'Vitesse : <b>000 m/s</b>. La droite reste sous la courbe : <b>rien ne le freine</b>. Vitesse critique : 000 m/s.'), ctl = T.commandes(host);
     T.etq(S, 'énergie', 0.05, 20.3, 's', C.doux); T.etq(S, 'impulsion', 2.83, -0.95, 'e', C.doux);
-    var lab = T.etq(S, 'E = <i>vp</i>', 2, 10, 's', C.ocre), fond = []; for (i = 0; i < 90; i++) fond.push([Math.random() * 10, Math.random() * 2 - 1]);
+    var lab = T.etq(S, '<span class="sym"><i>E</i> = <i>vp</i></span>', 2, 10, 's', C.ocre), fond = []; for (i = 0; i < 90; i++) fond.push([Math.random() * 10, Math.random() * 2 - 1]);
     function dessiner() {
       T.effacer(S); T.trait(S, 0, 0, 2.85, 0, C.gris, 1); T.trait(S, 0, 0, 0, 21, C.gris, 1);
       var g = S.ctx, p, a = null; g.fillStyle = 'rgba(151,14,83,.14)'; g.beginPath(); // zone payable : entre la courbe et la droite

@@ -21,15 +21,15 @@
     function peindre(c, a, l) { var g = c.getContext('2d'), d = g.createImageData(V, V), o = (l - V) / 2, x, y; for (y = 0; y < V; y++) for (x = 0; x < V; x++) { var u = a[(y + o) * l + x + o] > 0, k = 4 * (y * V + x); d.data[k] = u ? 250 : 11; d.data[k + 1] = u ? 251 : 79; d.data[k + 2] = u ? 253 : 124; d.data[k + 3] = 255; } g.putImageData(d, 0, 0); }
     function dessiner() { var a = bloc(s, L), b = bloc(a, L / 2), m = 0; peindre(cv[0], s, L); peindre(cv[1], a, L / 2); peindre(cv[2], b, L / 4); for (var i = 0; i < s.length; i++) m += s[i]; info.innerHTML = 'Aimantation moyenne : <b>' + nf(Math.abs(m) / s.length, 2) + '</b>.'; }
     var pret = false, an, b1 = T.boutons(ctl);
-    var sl = D.slider(ctl, 'écart à T<sub>c</sub>', -0.2, 0.4, 0.005, 0, function (v) { return (v > 0 ? '+' : '') + nf(100 * v, 1) + ' %'; }, function (v) { tr = v; if (pret) { equilibre(2); dessiner(); } });
+    var sl = D.slider(ctl, 'écart à <span class="sym"><i>T</i><sub><i>c</i></sub></span>', -0.2, 0.4, 0.005, 0, function (v) { return (v > 0 ? '+' : '') + nf(100 * v, 1) + ' %'; }, function (v) { tr = v; if (pret) { equilibre(2); dessiner(); } });
     D.bouton(b1, 'Un peu trop froid', function () { sl.set(-0.03); }); D.bouton(b1, 'Exactement critique', function () { sl.set(0); equilibre(6); dessiner(); }); D.bouton(b1, 'Un peu trop chaud', function () { sl.set(0.15); });
     for (i = 0; i < s.length; i++) s[i] = Math.random() < 0.5 ? 1 : -1; equilibre(14); pret = true; dessiner();
     var att = 0; an = T.animer(host, function (dt) { att += dt; if (att < 0.12) return; att = 0; metro(26000); amas(); dessiner(); }, T.boutons(ctl));
   }
 
   function Flot(host) {
-    var eps = 1, S = T.cadre(host, 0.62, [-0.62, 0.62, -0.1, 0.62], 'Flot dans le plan de la masse au carré et du couplage.', 600), info = T.infos(host, 'Dimension : <b>0,00</b>. Le couplage s\'efface : la théorie sans fluctuations est exacte, ν = <b>0,5</b>.'), ctl = T.commandes(host), B = [], sep = [];
-    T.etq(S, 'm²', 0.6, 0.03, 'e', C.doux); T.etq(S, 'λ / 16π²', 0.012, 0.59, 's', C.doux); T.etq(S, 'aimanté', -0.6, 0.02, 's', C.vert); T.etq(S, 'désordonné', 0.6, 0.59, 'e', C.vert); var w = T.etq(S, 'Wilson–Fisher', 0, 0, 's', C.ocre);
+    var eps = 1, S = T.cadre(host, 0.62, [-0.62, 0.62, -0.1, 0.62], 'Flot dans le plan de la masse au carré et du couplage.', 600), info = T.infos(host, 'Dimension : <b>0,00</b>. Le couplage s\'efface : la théorie sans fluctuations est exacte, <span class="sym"><i>ν</i></span> = <b>0,5</b>.'), ctl = T.commandes(host), B = [], sep = [];
+    T.etq(S, '<span class="sym"><i>m</i>²</span>', 0.6, 0.03, 'e', C.doux); T.etq(S, '<span class="sym"><i>λ</i>/16<i>π</i>²</span>', 0.012, 0.59, 's', C.doux); T.etq(S, 'aimanté', -0.6, 0.02, 's', C.vert); T.etq(S, 'désordonné', 0.6, 0.59, 'e', C.vert); var w = T.etq(S, 'Wilson–Fisher', 0, 0, 's', C.ocre);
     function f(p) { return [2 * p[0] + p[1] * (1 - p[0]), eps * p[1] - 3 * p[1] * p[1]]; }
     function pas(p, h) { var k = f(p), q = [p[0] + h / 2 * k[0], p[1] + h / 2 * k[1]], m = f(q); return [p[0] + h * m[0], p[1] + h * m[1]]; }
     // séparatrice : u(v) avec du/dv = f/g, construite en remontant le temps depuis le col
@@ -44,11 +44,11 @@
       T.courbe(S, sep.map(function (p) { return p[0]; }), sep.map(function (p) { return p[1]; }), C.ocre, 2.6);
       B.forEach(function (b) { T.courbe(S, b.t.map(function (p) { return p[0]; }), b.t.map(function (p) { return p[1]; }), b.c, 1.8); var p = b.t[b.t.length - 1]; if (Math.abs(p[0]) < 0.62) T.rond(S, p[0], p[1], 5, b.c, '#fff'); });
       T.rond(S, 0, 0, 7, '#fff', C.ocre); var v = eps / 3, u = -v / (2 - v); w.voir(v > 0.03); if (v > -0.03) { T.rond(S, u, v, 7, C.ocre, '#fff'); w.pose(u + 0.025, v + 0.03); }
-      info.innerHTML = eps > 0.004 ? 'Dimension : <b>' + nf(4 - eps, 2) + '</b>. ν ≈ <b>' + nf(0.5 + eps / 12, 3) + '</b> au point de Wilson–Fisher.' : 'Dimension : <b>' + nf(4 - eps, 2) + '</b>. Le couplage s\'efface : la théorie sans fluctuations est exacte, ν = <b>0,5</b>.';
+      info.innerHTML = eps > 0.004 ? 'Dimension : <b>' + nf(4 - eps, 2) + '</b>. <span class="sym"><i>ν</i></span> ≈ <b>' + nf(0.5 + eps / 12, 3) + '</b> au point de Wilson–Fisher.' : 'Dimension : <b>' + nf(4 - eps, 2) + '</b>. Le couplage s\'efface : la théorie sans fluctuations est exacte, <span class="sym"><i>ν</i></span> = <b>0,5</b>.';
     }
     function lacher(x, y) { var c = [C.bleu, C.rose, C.violet, C.vert][B.length % 4]; B.push({ t: [[x, Math.max(0.002, y)]], c: c }); if (B.length > 12) B.shift(); if (an) an.marche(true); }
     function avance(dt) { B.forEach(function (b) { var p = b.t[b.t.length - 1], k; if (Math.abs(p[0]) > 0.75 || b.t.length > 5000) return; for (k = 0; k < 4; k++) p = pas(p, dt * 0.2); b.t.push(p); }); dessiner(); }
-    D.slider(ctl, 'ε = 4 − d', -0.6, 1.5, 0.01, eps, function (v) { return nf(v, 2); }, function (v) { eps = v; B = []; separatrice(); dessiner(); });
+    D.slider(ctl, '<span class="sym"><i>ε</i> = 4 − <i>d</i></span>', -0.6, 1.5, 0.01, eps, function (v) { return nf(v, 2); }, function (v) { eps = v; B = []; separatrice(); dessiner(); });
     var an, b = T.boutons(ctl); D.bouton(b, 'Lâcher une rangée', function () { for (var i = 0; i < 9; i++) { var v = 0.55 - (i % 3) * 0.02; lacher(-0.42 + i * 0.05, v); } }); D.bouton(b, 'Effacer', function () { B = []; dessiner(); });
     T.glisser(S, function (x, y) { lacher(x, y); return false; }, function () {}); separatrice(); lacher(-0.1, 0.03); lacher(-0.02, 0.03); lacher(-0.3, 0.5); lacher(-0.2, 0.5); an = T.animer(host, avance, b); dessiner(); T.suivre(S, dessiner);
   }

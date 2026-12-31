@@ -22,14 +22,14 @@
       for (i = -40; i <= 40; i++) { var y = i / 40 * 2.2, v = I(y / 2.2 * 10); g.fillStyle = 'rgba(160,40,90,' + v + ')'; g.fillRect(S.px(X) + 3, S.py(y), 12, S.py(-0.06) - S.py(0)); }
       T.effacer(P); T.trait(P, -10, 0, 10, 0, C.gris, 1); T.trace(P, function (y) { var s = 0.42 * y, e = Math.abs(s) < 1e-6 ? 1 : Math.sin(s) / s; return e * e; }, -10, 10, 120, C.gris, 1.2, [5, 4]); T.trace(P, I, -10, 10, 400, C.rose, 2.2);
     }
-    D.slider(ctl, 'flux (en quanta h/q)', 0, 2, 0.01, 0, function (v) { return nf(v, 2); }, function (v) { fl = v; dessiner(); });
+    D.slider(ctl, 'flux (en quanta <span class="sym"><i>h</i>/<i>q</i></span>)', 0, 2, 0.01, 0, function (v) { return nf(v, 2); }, function (v) { fl = v; dessiner(); });
     T.animer(host, function (dt) { t += dt; dessiner(); }, T.boutons(ctl)); dessiner(); T.suivre([S, P], dessiner);
   }
 
   function Kink(host) {
     var N = 600, L = 30, dx = 2 * L / N, u = new Float64Array(N + 1), w = new Float64Array(N + 1), mode = 'p', vit = 0.3, t = 0, xs = [], i;
     var S = T.cadre(host, 0.46, [-L * 0.72, L * 0.72, -1.95, 1.95], 'Champ en fonction de la position.', 620), info = T.infos(host), ctl = T.commandes(host);
-    T.etq(S, '+v', -21, 1.18, 's', C.doux); T.etq(S, '−v', -21, -1.25, 's', C.doux); for (i = 0; i <= N; i++) xs.push(-L + i * dx);
+    T.etq(S, '<span class="sym">+<i>v</i></span>', -21, 1.18, 's', C.doux); T.etq(S, '<span class="sym">−<i>v</i></span>', -21, -1.25, 's', C.doux); for (i = 0; i <= N; i++) xs.push(-L + i * dx);
     // unités où U = (1 − φ²)²/2·½ : φ'' = −φ(1−φ²)·... profil tanh(x/√2)
     function init() {
       var g = 1 / Math.sqrt(1 - vit * vit), i, k = g / Math.SQRT2, x0 = 9; t = 0;
@@ -54,14 +54,14 @@
       info.innerHTML = 'Charge topologique : <b>' + Math.round((u[N - 20] - u[20]) / 2) + '</b>. En ocre, la densité d\'énergie.';
     }
     var b1 = T.boutons(ctl), an; T.choix(b1, [['p', 'Kink et antikink'], ['k', 'Kink seul']], 'p', function (v) { mode = v; init(); an.marche(true); dessiner(); });
-    D.slider(ctl, 'vitesse (en c)', 0.1, 0.7, 0.005, vit, function (v) { return nf(v, 3); }, function (v) { vit = v; init(); dessiner(); });
+    D.slider(ctl, 'vitesse (en <span class="sym"><i>c</i></span>)', 0.1, 0.7, 0.005, vit, function (v) { return nf(v, 3); }, function (v) { vit = v; init(); dessiner(); });
     var b2 = T.boutons(ctl); D.bouton(b2, 'Relancer', function () { init(); an.marche(true); dessiner(); });
     D.bouton(b2, 'Secouer', function () { var c = (Math.random() - 0.5) * 16, s = Math.random() < 0.5 ? 1 : -1; for (var i = 1; i < N; i++) w[i] += 0.9 * s * Math.exp(-(xs[i] - c) * (xs[i] - c) / 3); an.marche(true); });
     init(); an = T.animer(host, pas, b2); for (i = 0; i < 40; i++) pas(1 / 60); dessiner(); T.suivre(S, dessiner);
   }
 
   function Vortex(host) {
-    var V = [[-1.1, 0.2, 1], [1.1, -0.2, -1]], pris = -1, S = T.cadre(host, 0.62, [-3.2, 3.2, -1.98, 1.98], 'Champ de flèches autour de vortex déplaçables.', 560), info = T.infos(host, 'Tours comptés par la boucle : <b>+0</b>. Énergie : <b>00,0</b> (unité v²).'), ctl = T.commandes(host), B = [0, 0, 1.7], img = document.createElement('canvas'); img.width = 128; img.height = 80;
+    var V = [[-1.1, 0.2, 1], [1.1, -0.2, -1]], pris = -1, S = T.cadre(host, 0.62, [-3.2, 3.2, -1.98, 1.98], 'Champ de flèches autour de vortex déplaçables.', 560), info = T.infos(host, 'Tours comptés par la boucle : <b>+0</b>. Énergie : <b>00,0</b> (unité <span class="sym"><i>v</i>²</span>).'), ctl = T.commandes(host), B = [0, 0, 1.7], img = document.createElement('canvas'); img.width = 128; img.height = 80;
     function ang(x, y) { var a = 0; V.forEach(function (v) { a += v[2] * Math.atan2(y - v[1], x - v[0]); }); return a; }
     function amp(x, y) { var a = 1; V.forEach(function (v) { var r = Math.hypot(x - v[0], y - v[1]); a *= Math.tanh(r / 0.28); }); return a; }
     function energie() { var e = 0, h = 0.08, x, y; for (x = -3.2; x < 3.2; x += h) for (y = -1.98; y < 1.98; y += h) { var gx = 0, gy = 0; V.forEach(function (v) { var X = x + h / 2 - v[0], Y = y + h / 2 - v[1], r2 = X * X + Y * Y + 0.01; gx += -v[2] * Y / r2; gy += v[2] * X / r2; }); var a = amp(x + h / 2, y + h / 2); e += (gx * gx + gy * gy) * a * a * h * h / 2; } return e; }
@@ -72,7 +72,7 @@
       for (x = -3; x <= 3.01; x += 0.375) for (y = -1.8; y <= 1.81; y += 0.36) { h = ang(x, y); a = 0.15 * amp(x, y); if (a > 0.03) T.fleche(S, x - a * Math.cos(h), y - a * Math.sin(h), x + a * Math.cos(h), y + a * Math.sin(h), 'rgba(30,40,60,.8)', 1.4, 4.5); }
       g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.setLineDash([7, 5]); g.beginPath(); g.arc(S.px(B[0]), S.py(B[1]), Math.abs(S.px(B[2]) - S.px(0)), 0, TAU); g.stroke(); g.setLineDash([]);
       var n = 0; V.forEach(function (v) { T.rond(S, v[0], v[1], 10, v[2] > 0 ? C.rose : C.vert, '#fff'); if (Math.hypot(v[0] - B[0], v[1] - B[1]) < B[2]) n += v[2]; });
-      info.innerHTML = 'Tours comptés par la boucle : <b>' + (n > 0 ? '+' : '') + n + '</b>. Énergie : <b>' + nf(energie(), 1) + '</b> (unité v²).';
+      info.innerHTML = 'Tours comptés par la boucle : <b>' + (n > 0 ? '+' : '') + n + '</b>. Énergie : <b>' + nf(energie(), 1) + '</b> (unité <span class="sym"><i>v</i>²</span>).';
     }
     var bt = T.boutons(ctl); T.choix(bt, [['pm', 'Paire (+1, −1)'], ['pp', 'Deux +1'], ['p', 'Un seul']], 'pm', function (m) { V = m === 'pm' ? [[-1.1, 0.2, 1], [1.1, -0.2, -1]] : m === 'pp' ? [[-0.8, 0, 1], [0.8, 0, 1]] : [[0, 0, 1]]; dessiner(); });
     T.glisser(S, function (x, y) { var m = 0.45; pris = -1; V.forEach(function (v, i) { var r = Math.hypot(x - v[0], y - v[1]); if (r < m) { m = r; pris = i; } }); return pris >= 0; }, function (x, y) { if (pris < 0 || !V[pris]) return; V[pris][0] = D.clamp(x, -3, 3); V[pris][1] = D.clamp(y, -1.8, 1.8); if (V.length === 2 && V[0][2] !== V[1][2] && Math.hypot(V[0][0] - V[1][0], V[0][1] - V[1][1]) < 0.22) { V = []; pris = -1; } dessiner(); });

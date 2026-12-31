@@ -7,7 +7,7 @@
 
   function Seculaire(host) {
     var e = 0.15, X = 80, S = T.cadre(host, 0.46, [-2, X, -3.1, 3.1], 'Trois solutions de l\'oscillateur anharmonique.', 620), info = T.infos(host, 'Fréquence nue : <b>1</b>. Fréquence physique, au premier ordre : <b>0,000</b>.'), ctl = T.commandes(host);
-    T.etq(S, 'x', -1.4, 2.8, 's', C.doux); T.etq(S, 'temps →', X - 1, -2.8, 'e', C.doux);
+    T.etq(S, '<span class="sym"><i>x</i></span>', -1.4, 2.8, 's', C.doux); T.etq(S, 'temps →', X - 1, -2.8, 'e', C.doux);
     function dessiner() {
       T.effacer(S); T.trait(S, -2, 0, X, 0, C.pale, 1);
       var xs = [], ys = [], s = [1, 0], h = 0.02, i, n = Math.round(X / h), f = function (t, u) { return [u[1], -u[0] - e * u[0] * u[0] * u[0]]; }, t;
@@ -18,12 +18,12 @@
       var w = 1 + 0.375 * e; T.trace(S, function (t) { return Math.cos(w * t) + e * (Math.cos(3 * w * t) - Math.cos(w * t)) / 32; }, 0, X, 900, C.bleu, 1.8); g.restore();
       info.innerHTML = 'Fréquence nue : <b>1</b>. Fréquence physique, au premier ordre : <b>' + nf(w, 3) + '</b>.';
     }
-    D.slider(ctl, 'raideur ε', 0, 0.3, 0.005, e, function (v) { return nf(v, 3); }, function (v) { e = v; dessiner(); }); dessiner(); T.suivre(S, dessiner);
+    D.slider(ctl, 'raideur <span class="sym"><i>ε</i></span>', 0, 0.3, 0.005, e, function (v) { return nf(v, 3); }, function (v) { e = v; dessiner(); }); dessiner(); T.suivre(S, dessiner);
   }
 
   function Pole(host) {
     var N = 3, s = 0.5, S = T.cadre(host, 0.55, [-1.2, 4.2, -8, 8], 'Somme partielle et somme complète du propagateur.', 600), ctl = T.commandes(host), e2;
-    T.etq(S, 'ancienne masse', 0.93, -7.2, 'e', C.rose); e2 = T.etq(S, 'masse physique', 1.6, 7.2, 's', C.bleu); T.etq(S, 'p²', 4.1, -0.8, 'e', C.doux);
+    T.etq(S, 'ancienne masse', 0.93, -7.2, 'e', C.rose); e2 = T.etq(S, 'masse physique', 1.6, 7.2, 's', C.bleu); T.etq(S, '<span class="sym"><i>p</i>²</span>', 4.1, -0.8, 'e', C.doux);
     function dessiner() {
       T.effacer(S); T.trait(S, -1.2, 0, 4.2, 0, C.gris, 1); T.trait(S, 1, -8, 1, 8, C.rose, 1.2, [5, 5]); T.trait(S, 1 + s, -8, 1 + s, 8, C.bleu, 1.2, [5, 5]); e2.pose(1 + s + 0.08, 7.2);
       var g = S.ctx; g.save(); g.beginPath(); g.rect(S.px(-1.2), S.py(8), S.px(4.2) - S.px(-1.2), S.py(-8) - S.py(8)); g.clip();
@@ -31,14 +31,14 @@
       T.trace(S, ex, -1.2, 1 + s - 0.004, 400, C.bleu, 2.6); T.trace(S, ex, 1 + s + 0.004, 4.2, 400, C.bleu, 2.6);
       T.trace(S, pa, -1.2, 0.996, 500, C.rose, 2); T.trace(S, pa, 1.004, 4.2, 700, C.rose, 2); g.restore();
     }
-    D.slider(ctl, 'nombre de colliers N', 1, 40, 1, N, function (v) { return nf(v, 0); }, function (v) { N = v; dessiner(); });
-    D.slider(ctl, 'self-énergie Σ', 0.1, 1.2, 0.01, s, function (v) { return nf(v, 2); }, function (v) { s = v; dessiner(); }); dessiner(); T.suivre(S, dessiner);
+    D.slider(ctl, 'nombre de colliers <span class="sym"><i>N</i></span>', 1, 40, 1, N, function (v) { return nf(v, 0); }, function (v) { N = v; dessiner(); });
+    D.slider(ctl, 'self-énergie <span class="sym">Σ</span>', 0.1, 1.2, 0.01, s, function (v) { return nf(v, 2); }, function (v) { s = v; dessiner(); }); dessiner(); T.suivre(S, dessiner);
   }
 
   function Flot(host) {
     var F = { r: function (g) { return 1.1 * (g - 0.5) * g * 1.6; }, a: function (g) { return -1.6 * 1.1 * (g - 0.5) * g; }, p: function (g) { return 0.55 * g * g; }, m: function (g) { return -0.55 * g * g - 0.02 * g; } }, mode = 'p', L = 0, Lm = 6, pts = [], H = [];
     var A = T.cadre(host, 0.36, [-0.03, 1.06, -0.62, 0.62], 'Fonction bêta.', 600), B = T.cadre(host, 0.42, [-0.15, Lm, -0.04, 1.08], 'Couplage en fonction de l\'échelle.', 600), ctl = T.commandes(host);
-    T.etq(A, 'β(g)', 0.012, 0.52, 's', C.doux); T.etq(A, 'g', 1.045, -0.08, 'c', C.doux); T.etq(B, 'g', -0.06, 1.0, 's', C.doux); T.etq(B, 'ln(échelle) →', Lm - 0.08, 0.02, 'e', C.doux);
+    T.etq(A, '<span class="sym"><i>β</i>(<i>g</i>)</span>', 0.012, 0.52, 's', C.doux); T.etq(A, '<span class="sym"><i>g</i></span>', 1.045, -0.08, 'c', C.doux); T.etq(B, '<span class="sym"><i>g</i></span>', -0.06, 1.0, 's', C.doux); T.etq(B, 'ln(échelle) →', Lm - 0.08, 0.02, 'e', C.doux);
     function semer(c) { L = 0; pts = []; H = []; for (var i = 0; i < 9; i++) pts.push(c === undefined ? 0.06 + i * 0.11 : D.clamp(c + (i - 4) * 0.025, 0.004, 1.04)); H = pts.map(function (p) { return [[0], [p]]; }); }
     function coul(i) { return 'hsl(' + (205 + i * 16) + ',62%,42%)'; }
     function dessiner() {
@@ -66,7 +66,7 @@
       for (y = 0; y < Hh - 1; y++) for (x = 0; x < W - 1; x++) { var A = a[y * W + x], B = a[y * W + x + 1], c = a[(y + 1) * W + x + 1], d = a[(y + 1) * W + x], q = Math.round((pli(B - A) + pli(c - B) + pli(d - c) + pli(A - d)) / TAU); if (q) { n++; T.rond(S, x + 1, y + 1, 5.5, q > 0 ? C.rose : C.vert, '#fff'); } }
       moy = moy ? moy * 0.95 + n * 0.05 : n; info.innerHTML = 'Vortex et antivortex : <b>' + nf(moy, 0) + '</b> en moyenne, sur ' + (W - 1) * (Hh - 1) + ' places.';
     }
-    D.slider(ctl, 'température (en J/k<sub>B</sub>)', 0.1, 2, 0.01, Tp, function (v) { return nf(v, 2); }, function (v) { Tp = v; });
+    D.slider(ctl, 'température (en <span class="sym"><i>J</i>/<i>k</i><sub>B</sub></span>)', 0.1, 2, 0.01, Tp, function (v) { return nf(v, 2); }, function (v) { Tp = v; });
     var b = T.boutons(ctl); D.bouton(b, 'Tremper (tout mélanger)', function () { hasard(); moy = 0; an.marche(true); dessiner(); }); var an = T.animer(host, function () { balaye(1500); dessiner(); }, b);
     for (i = 0; i < a.length; i++) a[i] = 0.6; balaye(300000); dessiner(); T.suivre(S, dessiner);
   }

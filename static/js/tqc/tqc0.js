@@ -88,7 +88,7 @@
       info.innerHTML = 'Histoires qui comptent&nbsp;: hauteur classique à <b>±&nbsp;' + nf(100 * f, 0) + '&nbsp;%</b> près. Longueur du total&nbsp;: <b>' + nf(100 * Math.hypot(X[m], Y[m]), 0) + '&nbsp;%</b> de ce que donneraient des flèches toutes alignées.';
     }
     var ctl = T.commandes(host), info = T.infos(host, 'Histoires qui comptent&nbsp;: hauteur classique à <b>±&nbsp;000&nbsp;%</b> près. Longueur du total&nbsp;: <b>000&nbsp;%</b> de ce que donneraient des flèches toutes alignées.');
-    D.slider(ctl, 'taille de ħ', 0, 1, 0.01, 0.45, function (v) { return v < 0.3 ? 'petite' : v < 0.7 ? 'moyenne' : 'grande'; }, function (v) { K = 3 * Math.pow(100, 1 - v); dessiner(); });
+    D.slider(ctl, 'taille de <span class="sym"><i>ħ</i></span>', 0, 1, 0.01, 0.45, function (v) { return v < 0.3 ? 'petite' : v < 0.7 ? 'moyenne' : 'grande'; }, function (v) { K = 3 * Math.pow(100, 1 - v); dessiner(); });
     K = 3 * Math.pow(100, 0.55); dessiner(); T.suivre([G1, G2], dessiner);
   }
   T.poser({ 'tq-action': Action, 'tq-fleches': Fleches });

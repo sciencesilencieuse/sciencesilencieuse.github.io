@@ -9,7 +9,7 @@
   function Couleur(host) {
     var n = 5, glu = true, S = T.cadre(host, 0.52, [-1.35, 3.1, -0.12, 1.08], 'Intensité de la force forte selon l\'énergie.', 600), info = T.infos(host, ['11 − ⅔ × 00 = <b>−0,0</b>. La force <b>faiblit de loin</b>, comme en électromagnétisme : pas de protons.', '11 − ⅔ × 0 = <b>00,0</b>. La force <b>faiblit de près</b> ; dans la zone rose, elle emprisonne les quarks.']), ctl = T.commandes(host);
     [[-1, '0,1 GeV'], [0, '1 GeV'], [1, '10 GeV'], [2, '100 GeV'], [3, '1 TeV']].forEach(function (a) { T.etq(S, a[1], a[0] > 2 ? 3.08 : a[0], -0.06, a[0] > 2 ? 'e' : 'c', C.doux); });
-    T.etq(S, 'intensité α<sub>s</sub>', -1.28, 1.03, 's', C.doux); T.etq(S, '← de loin', -0.62, 0.93, 'c', C.gris); T.etq(S, 'de près →', 2.6, 0.93, 'c', C.gris);
+    T.etq(S, 'intensité <span class="sym"><i>α</i><sub><i>s</i></sub></span>', -1.28, 1.03, 's', C.doux); T.etq(S, '← de loin', -0.62, 0.93, 'c', C.gris); T.etq(S, 'de près →', 2.6, 0.93, 'c', C.gris);
     function b() { return (glu ? 11 : 0) - 2 * n / 3; }
     function al(x) { var i = 1 / 0.118 + b() / TAU * Math.LN10 * (x - Math.log(91.2) / Math.LN10); return i > 0 ? 1 / i : NaN; }
     function dessiner() {
@@ -51,16 +51,16 @@
   }
 
   function Vallee(host) {
-    var th = 0.35, t = 0, S = T.cadre(host, 0.86, [-1.25, 1.25, -1.075, 1.075], 'Plan des champs W3 et B, avec une vallée oblique.', 430), info = T.infos(host, 'Angle : <b>00,0°</b>. Pour un Z de 91,2 GeV, le W doit peser <b>00,0 GeV</b>. <b>C\'est la valeur mesurée.</b> Charge électrique : e = 0,00 g.'), ctl = T.commandes(host), im = document.createElement('canvas'); im.width = im.height = 100;
-    T.etq(S, 'W³', 1.17, 0.09, 'c', C.encre); T.etq(S, 'B', 0.08, 1.0, 'c', C.encre); var lz = T.etq(S, '<b>Z</b>', 0, 0, 'c', C.rose), la = T.etq(S, '<b>photon</b>', 0, 0, 'c', C.vert);
+    var th = 0.35, t = 0, S = T.cadre(host, 0.86, [-1.25, 1.25, -1.075, 1.075], 'Plan des champs W3 et B, avec une vallée oblique.', 430), info = T.infos(host, 'Angle : <b>00,0°</b>. Pour un Z de 91,2 GeV, le W doit peser <b>00,0 GeV</b>. <b>C\'est la valeur mesurée.</b> Charge électrique : <span class="sym"><i>e</i></span> = 0,00 <span class="sym"><i>g</i></span>.'), ctl = T.commandes(host), im = document.createElement('canvas'); im.width = im.height = 100;
+    T.etq(S, '<span class="sym"><i>W</i>³</span>', 1.17, 0.09, 'c', C.encre); T.etq(S, '<span class="sym"><i>B</i></span>', 0.08, 1.0, 'c', C.encre); var lz = T.etq(S, '<b>Z</b>', 0, 0, 'c', C.rose), la = T.etq(S, '<b>photon</b>', 0, 0, 'c', C.vert);
     function fond() { var g = im.getContext('2d'), I = g.createImageData(100, 100), i, j; for (j = 0; j < 100; j++) for (i = 0; i < 100; i++) { var x = (i / 99 * 2 - 1) * 1.25, y = (1 - j / 99 * 2) * 1.075, z = x * Math.cos(th) - y * Math.sin(th), v = Math.min(1, z * z / 1.7), k = 4 * (j * 100 + i); I.data[k] = 250 - 110 * v; I.data[k + 1] = 251 - 175 * v; I.data[k + 2] = 253 - 120 * v; I.data[k + 3] = 255; } g.putImageData(I, 0, 0); }
     function dessiner() {
       T.effacer(S); var g = S.ctx, c = Math.cos(th), s = Math.sin(th); g.imageSmoothingEnabled = true; g.drawImage(im, 0, 0, S.W, S.H); T.trait(S, -1.25, 0, 1.25, 0, C.gris, 1); T.trait(S, 0, -1.075, 0, 1.075, C.gris, 1);
       T.trait(S, -1.6 * s, -1.6 * c, 1.6 * s, 1.6 * c, C.vert, 1.4, [6, 5]); T.fleche(S, 0, 0, 0.75 * s, 0.75 * c, C.vert, 3, 11); T.fleche(S, 0, 0, 0.75 * c, -0.75 * s, C.rose, 3, 11); la.pose(0.75 * s + 0.24, 0.75 * c - 0.02); lz.pose(0.86 * c, -0.86 * s);
       var a = 0.8 * (Math.abs(((t * 0.22 + 0.5) % 2) - 1) * 2 - 1), z = 0.42 * Math.cos(5 * t); T.rond(S, a * s + z * c, a * c - z * s, 7, C.ocre, '#fff');
-      var M = 91.19 * c, ok = Math.abs(M - 80.4) < 0.35; info.innerHTML = 'Angle : <b>' + nf(th * 180 / Math.PI, 1) + '°</b>. Pour un Z de 91,2 GeV, le W doit peser <b>' + nf(M, 1) + ' GeV</b>' + (ok ? '. <b>C\'est la valeur mesurée.</b>' : '.') + ' Charge électrique : e = ' + nf(s, 2) + ' g.';
+      var M = 91.19 * c, ok = Math.abs(M - 80.4) < 0.35; info.innerHTML = 'Angle : <b>' + nf(th * 180 / Math.PI, 1) + '°</b>. Pour un Z de 91,2 GeV, le W doit peser <b>' + nf(M, 1) + ' GeV</b>' + (ok ? '. <b>C\'est la valeur mesurée.</b>' : '.') + ' Charge électrique : <span class="sym"><i>e</i></span> = ' + nf(s, 2) + ' <span class="sym"><i>g</i></span>.';
     }
-    D.slider(ctl, 'rapport des forces g′/g', 0, 1.5, 0.005, Math.tan(th), function (v) { return nf(v, 2); }, function (v) { th = Math.atan(v); fond(); dessiner(); });
+    D.slider(ctl, 'rapport des forces <span class="sym"><i>g</i>′/<i>g</i></span>', 0, 1.5, 0.005, Math.tan(th), function (v) { return nf(v, 2); }, function (v) { th = Math.atan(v); fond(); dessiner(); });
     T.animer(host, function (dt) { t += dt; dessiner(); }, T.boutons(ctl)); fond(); dessiner(); T.suivre(S, dessiner);
   }
 
@@ -79,13 +79,13 @@
       T.effacer(P); T.trait(P, -1, 0, 1, 0, C.gris, 1.2); T.trait(P, -1, 1, 1, 1, C.gris, 1.4, [6, 5]); for (var j = 0; j < 10; j++) { var c = -1 + 0.2 * j + 0.1, v = (moy(c - 0.05) + moy(c + 0.05)) / 2; P.ctx.fillStyle = v < 0.7 ? C.ocre : C.bleu; P.ctx.fillRect(P.px(c - 0.09), P.py(v), P.px(0.18) - P.px(0), P.py(0) - P.py(v)); }
     }
     function dire() { var b = moy(-0.8), a = moy(0.8); info.innerHTML = 'D\'en haut : <b>' + nf(100 * a, 0) + ' %</b>. D\'en bas : <b>' + nf(100 * b, 0) + ' %</b>. ' + (b > 0.85 ? 'Personne ne manque : la Terre est trop petite pour voir l\'effet.' : a < 0.85 ? 'Il en manque aussi d\'en haut : ils changent trop vite.' : '<b>La moitié de ceux d\'en bas a changé de sorte.</b>'); }
-    D.slider(ctl, 'écart Δm² (eV²)', -5, 0, 0.02, Math.log(dm) / Math.LN10, function (v) { var e = Math.floor(v + 1e-9); return nf(Math.pow(10, v - e), 1) + '·10' + String(e).replace(/[-0-9]/g, function (c) { return c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); }, function (v) { dm = Math.pow(10, v); dire(); dessiner(); });
+    D.slider(ctl, 'écart <span class="sym">Δ<i>m</i>²</span> (eV²)', -5, 0, 0.02, Math.log(dm) / Math.LN10, function (v) { var e = Math.floor(v + 1e-9); return nf(Math.pow(10, v - e), 1) + '·10' + String(e).replace(/[-0-9]/g, function (c) { return c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); }, function (v) { dm = Math.pow(10, v); dire(); dessiner(); });
     function pas(dt) { acc += dt; if (acc > 0.14) { acc = 0; naitre(); } N.forEach(function (n) { n.d += dt * 1.3; }); N = N.filter(function (n) { return n.d < n.L / R + 0.45; }); }
     T.animer(host, function (dt) { pas(dt); dessiner(); }, T.boutons(ctl)); for (var i = 0; i < 160; i++) pas(1 / 60); dire(); dessiner(); T.suivre([S, P], dessiner);
   }
 
   function Boite(host) {
-    var v = 0, t = 0, route = 0, S = T.cadre(host, 0.34, [-1.7, 1.7, -0.6, 0.556], 'Deux paquets de lumière dans une boîte à miroirs.', 600), P = T.cadre(host, 0.3, [-1.7, 1.7, -0.52, 0.5], 'Impulsions des deux paquets et total.', 600), info = T.infos(host, 'Impulsion totale : 0,000 − 0,000 = <b>0,000</b>. Une masse m = E lancée à cette vitesse : γv = <b>0,000</b>.'), ctl = T.commandes(host);
+    var v = 0, t = 0, route = 0, S = T.cadre(host, 0.34, [-1.7, 1.7, -0.6, 0.556], 'Deux paquets de lumière dans une boîte à miroirs.', 600), P = T.cadre(host, 0.3, [-1.7, 1.7, -0.52, 0.5], 'Impulsions des deux paquets et total.', 600), info = T.infos(host, 'Impulsion totale : 0,000 − 0,000 = <b>0,000</b>. Une masse <span class="sym"><i>m</i> = <i>E</i></span> lancée à cette vitesse : <span class="sym"><i>γv</i></span> = <b>0,000</b>.'), ctl = T.commandes(host);
     T.etq(P, 'vers l\'arrière', -1.62, 0.36, 's', C.doux); T.etq(P, 'vers l\'avant', 1.62, 0.36, 'e', C.doux); T.etq(P, 'total', -1.62, -0.28, 's', C.encre);
     function coul(f) { var u = D.clamp(Math.log(f) / 1.5, -1, 1); return 'hsl(' + nf(120 + (u > 0 ? 140 : 115) * u, 0) + ',70%,38%)'; }
     function onde(x, sens, f, a, b) { var g = S.ctx, n = 90, l = 0.20, i; g.save(); g.beginPath(); g.rect(S.px(a), 0, S.px(b) - S.px(a), S.H); g.clip(); g.strokeStyle = coul(f); g.lineWidth = 2.4; g.beginPath(); for (i = 0; i <= n; i++) { var s = (i / n * 2 - 1) * l, y = (sens > 0 ? 0.13 : -0.13) + 0.13 * Math.cos(Math.PI / 2 * s / l) * Math.sin(s * 34 * Math.min(f, 3.2)); if (i) g.lineTo(S.px(x + s), S.py(y)); else g.moveTo(S.px(x + s), S.py(y)); } g.stroke(); g.restore(); }
@@ -97,9 +97,9 @@
       g.fillStyle = 'rgba(11,79,124,.06)'; g.fillRect(S.px(-l), S.py(0.42), S.px(l) - S.px(-l), S.py(-0.42) - S.py(0.42)); T.trait(S, -l, 0.42, l, 0.42, C.gris, 1.5); T.trait(S, -l, -0.42, l, -0.42, C.gris, 1.5); T.trait(S, -l, -0.42, -l, 0.42, C.encre, 6); T.trait(S, l, -0.42, l, 0.42, C.encre, 6);
       [pos(u, 1), pos(u, -1)].forEach(function (p) { onde(p[0], p[1], p[1] > 0 ? f : b, -l, l); }); if (v > 0.01) T.fleche(S, l + 0.08, 0, l + 0.08 + 0.5 * v, 0, C.ocre, 4, 12);
       T.effacer(P); var e = 0.62 / Math.max(1, f / 2.4); T.trait(P, 0, -0.42, 0, 0.42, C.gris, 1.2); g = P.ctx; function barre(a, y, c) { g.fillStyle = c; g.fillRect(Math.min(P.px(0), P.px(a)), P.py(y + 0.1), Math.abs(P.px(a) - P.px(0)), P.py(y - 0.1) - P.py(y + 0.1)); } barre(e * f, 0.14, coul(f)); barre(-e * b, 0.14, coul(b)); barre(e * (f - b), -0.28, C.ocre);
-      info.innerHTML = v < 0.005 ? 'Boîte au repos : les deux impulsions se compensent.' : 'Impulsion totale : ' + nf(f / 2, 3) + ' − ' + nf(b / 2, 3) + ' = <b>' + nf((f - b) / 2, 3) + '</b>. Une masse m = E lancée à cette vitesse : γv = <b>' + nf(ga * v, 3) + '</b>.';
+      info.innerHTML = v < 0.005 ? 'Boîte au repos : les deux impulsions se compensent.' : 'Impulsion totale : ' + nf(f / 2, 3) + ' − ' + nf(b / 2, 3) + ' = <b>' + nf((f - b) / 2, 3) + '</b>. Une masse <span class="sym"><i>m</i> = <i>E</i></span> lancée à cette vitesse : <span class="sym"><i>γv</i></span> = <b>' + nf(ga * v, 3) + '</b>.';
     }
-    D.slider(ctl, 'vitesse de la boîte (en c)', 0, 0.9, 0.01, v, function (x) { return nf(x, 2); }, function (x) { v = x; dessiner(); });
+    D.slider(ctl, 'vitesse de la boîte (en <span class="sym"><i>c</i></span>)', 0, 0.9, 0.01, v, function (x) { return nf(x, 2); }, function (x) { v = x; dessiner(); });
     T.animer(host, function (dt) { t += dt * 0.8; route += v * dt * 0.8; dessiner(); }, T.boutons(ctl)); dessiner(); T.suivre([S, P], dessiner);
   }
   T.poser({ 'tq-couleur': Couleur, 'tq-corde': Corde, 'tq-vallee': Vallee, 'tq-neutrino': Neutrino, 'tq-boite': Boite });

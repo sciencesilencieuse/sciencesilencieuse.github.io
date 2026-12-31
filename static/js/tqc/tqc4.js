@@ -33,9 +33,9 @@
     var p = 0.5, t = 0, W = 5, d = T.duo(host);
     var A = T.cadre(d[0], 0.8, [-1.75, 1.75, -0.3, 2.5], 'Énergie en fonction de l\'impulsion : hyperbole relativiste et parabole de Schrödinger.', 360);
     var B = T.cadre(d[1], 0.8, [-2.4, 2.4, -2.1, 1.74], 'Deux cadrans : la phase rapide de ψ, la phase lente de Ψ.', 360);
-    T.etq(A, 'impulsion', 1.7, -0.16, 'e', C.doux); T.etq(A, 'énergie', 0.07, 2.36, 's', C.doux); T.etq(A, '<i>m</i>', -0.07, 0.82, 'e', C.doux);
-    T.etq(B, 'ψ, rapide', -1.2, -1.45, 'c', C.encre); T.etq(B, 'Ψ, lente', 1.2, -1.45, 'c', C.encre);
-    var info = T.infos(host, 'Énergie cinétique : <b>0,000&nbsp;m</b>. Pour Schrödinger : <b>0,000&nbsp;m</b> (+<b>00,0&nbsp;%</b>).'), ctl = T.commandes(host);
+    T.etq(A, 'impulsion', 1.7, -0.16, 'e', C.doux); T.etq(A, 'énergie', 0.07, 2.36, 's', C.doux); T.etq(A, '<span class="sym"><i>m</i></span>', -0.07, 0.82, 'e', C.doux);
+    T.etq(B, '<span class="sym"><i>ψ</i></span>, rapide', -1.2, -1.45, 'c', C.encre); T.etq(B, '<span class="sym">Ψ</span>, lente', 1.2, -1.45, 'c', C.encre);
+    var info = T.infos(host, 'Énergie cinétique : <b>0,000&nbsp;<span class="sym"><i>m</i></span></b>. Pour Schrödinger : <b>0,000&nbsp;<span class="sym"><i>m</i></span></b> (+<b>00,0&nbsp;%</b>).'), ctl = T.commandes(host);
     function cadran(x) { var g = B.ctx; g.strokeStyle = C.gris; g.lineWidth = 1.4; g.beginPath(); g.arc(B.px(x), B.py(0), Math.abs(B.px(1.05) - B.px(0)), 0, TAU); g.stroke(); T.rond(B, x, 0, 3, C.gris); }
     function aiguille(x, a, coul, ep, r) { T.fleche(B, x, 0, x + r * Math.cos(a), r * Math.sin(a), coul, ep, 9); }
     function dessiner() {
@@ -45,9 +45,9 @@
       T.trait(A, p, 0, p, 1, C.gris, 5); T.trait(A, p, 1, p, E, C.bleu, 5); T.rond(A, p, 1 + k, 4.5, C.rose, '#fff'); T.rond(A, p, E, 5.5, C.bleu, '#fff');
       T.effacer(B); cadran(-1.2); cadran(1.2);
       aiguille(-1.2, haut - E * W * t, C.bleu, 2.6, 0.95); aiguille(1.2, haut - k * W * t, C.rose, 2.4, 0.7); aiguille(1.2, haut - (E - 1) * W * t, C.bleu, 2.6, 0.95);
-      info.innerHTML = 'Énergie cinétique : <b>' + nf(E - 1, 3) + '&nbsp;m</b>. Pour Schrödinger : <b>' + nf(k, 3) + '&nbsp;m</b> (+<b>' + nf(100 * (k / (E - 1) - 1), 1) + '&nbsp;%</b>).';
+      info.innerHTML = 'Énergie cinétique : <b>' + nf(E - 1, 3) + '&nbsp;<span class="sym"><i>m</i></span></b>. Pour Schrödinger : <b>' + nf(k, 3) + '&nbsp;<span class="sym"><i>m</i></span></b> (+<b>' + nf(100 * (k / (E - 1) - 1), 1) + '&nbsp;%</b>).';
     }
-    D.slider(ctl, 'impulsion', 0.1, 1.5, 0.05, p, function (v) { return nf(v, 2) + ' m'; }, function (v) { p = v; t = 0; dessiner(); });
+    D.slider(ctl, 'impulsion (en <span class="sym"><i>m</i></span>)', 0.1, 1.5, 0.05, p, function (v) { return nf(v, 2); }, function (v) { p = v; t = 0; dessiner(); });
     var bt = T.boutons(ctl); D.bouton(bt, '↺ Remettre à l\'heure', function () { t = 0; dessiner(); });
     T.animer(host, function (dt) { t += dt; dessiner(); }, bt); dessiner(); T.suivre([A, B], dessiner);
   }
@@ -55,8 +55,8 @@
   function Nombre(host) {
     var sg = 0.9, N0 = 12, NM = 24, d = T.duo(host);
     var A = T.cadre(d[0], 0.8, [-1, 25, -0.16, 1.12], 'Probabilités du nombre de particules.', 360), B = T.cadre(d[1], 0.8, [-1.5, 1.5, -1.2, 1.2], 'Probabilité de la phase autour d\'un cadran.', 360);
-    T.etq(A, 'nombre N', 24.6, -0.1, 'e', C.doux); T.etq(A, 'probabilité', -0.6, 1.04, 's', C.doux); T.etq(B, 'phase θ', 1.45, 1.05, 'e', C.doux);
-    var info = T.infos(host, 'N est connu exactement : la phase est <b>totalement indéterminée</b>.'), ctl = T.commandes(host), ph = 0;
+    T.etq(A, 'nombre <span class="sym"><i>N</i></span>', 24.6, -0.1, 'e', C.doux); T.etq(A, 'probabilité', -0.6, 1.04, 's', C.doux); T.etq(B, 'phase <span class="sym"><i>θ</i></span>', 1.45, 1.05, 'e', C.doux);
+    var info = T.infos(host, '<span class="sym"><i>N</i></span> est connu exactement : la phase est <b>totalement indéterminée</b>.'), ctl = T.commandes(host), ph = 0;
     function dessiner() {
       var c = [], n, i, M = 0, s2 = 0;
       for (n = 0; n <= NM; n++) { c[n] = sg < 0.02 ? (n === N0 ? 1 : 0) : Math.exp(-(n - N0) * (n - N0) / (4 * sg * sg)); s2 += c[n] * c[n]; }
@@ -68,24 +68,24 @@
       g.fillStyle = 'rgba(151,14,83,.16)'; g.strokeStyle = C.rose; g.lineWidth = 2; g.beginPath(); P.forEach(function (q) { var r = r0 + k * q[1]; g.lineTo(B.px(r * Math.cos(q[0])), B.py(r * Math.sin(q[0]))); }); g.closePath(); g.fill(); g.stroke();
       g.fillStyle = '#fff'; g.strokeStyle = C.gris; g.lineWidth = 1.2; g.beginPath(); g.arc(B.px(0), B.py(0), Math.abs(B.px(r0) - B.px(0)), 0, TAU); g.fill(); g.stroke();
       if (sg >= 0.2) T.fleche(B, 0, 0, r0 * 0.9 * Math.cos(ph), r0 * 0.9 * Math.sin(ph), C.rose, 2.4);
-      info.innerHTML = sg < 0.02 ? 'N est connu exactement : la phase est <b>totalement indéterminée</b>.' : 'ΔN = <b>' + nf(sg, 1) + '</b>, donc Δθ ≈ <b>' + (sg < 0.4 ? 'tout le cadran' : nf(1 / (2 * sg) * 180 / Math.PI, 0) + '°') + '</b>.';
+      info.innerHTML = sg < 0.02 ? '<span class="sym"><i>N</i></span> est connu exactement : la phase est <b>totalement indéterminée</b>.' : '<span class="sym">Δ<i>N</i></span> = <b>' + nf(sg, 1) + '</b>, donc <span class="sym">Δ<i>θ</i></span> ≈ <b>' + (sg < 0.4 ? 'tout le cadran' : nf(1 / (2 * sg) * 180 / Math.PI, 0) + '°') + '</b>.';
     }
-    D.slider(ctl, 'incertitude sur N', 0, 4, 0.1, sg, function (v) { return nf(v, 1); }, function (v) { sg = v; dessiner(); });
+    D.slider(ctl, 'incertitude sur <span class="sym"><i>N</i></span>', 0, 4, 0.1, sg, function (v) { return nf(v, 1); }, function (v) { sg = v; dessiner(); });
     T.animer(host, function (dt) { ph += 0.5 * dt; dessiner(); }, T.boutons(ctl)); dessiner(); T.suivre([A, B], dessiner);
   }
 
   function Polar(host) {
     var f = 0.5, S = T.cadre(host, 0.62, [-1.2, 6.2, -0.4, 4.2], 'Impulsion et polarisation longitudinale dans le plan espace-temps.', 520);
-    T.etq(S, 'z', 6.05, -0.22, 'c', C.doux); T.etq(S, 't', -0.2, 4.0, 'c', C.doux); T.etq(S, 'lumière', 4.05, 3.55, 's', C.ocre);
-    var ep = T.etq(S, '', 0, 0, 'e', C.bleu), ee = T.etq(S, '', 0, 0, 's', C.rose), info = T.infos(host, 'Vitesse : <b>−0,000&nbsp;c</b>. Allongement de ε<sub>3</sub> : E/m = <b>00,00</b>.'), ctl = T.commandes(host);
+    T.etq(S, '<span class="sym"><i>z</i></span>', 6.05, -0.22, 'c', C.doux); T.etq(S, '<span class="sym"><i>t</i></span>', -0.2, 4.0, 'c', C.doux); T.etq(S, 'lumière', 4.05, 3.55, 's', C.ocre);
+    var ep = T.etq(S, '', 0, 0, 'e', C.bleu), ee = T.etq(S, '', 0, 0, 's', C.rose), info = T.infos(host, 'Vitesse : <b>−0,000&nbsp;<span class="sym"><i>c</i></span></b>. Allongement de <span class="sym"><i>ε</i><sub>3</sub></span> : <span class="sym"><i>E</i>/<i>m</i></span> = <b>00,00</b>.'), ctl = T.commandes(host);
     function dessiner() {
       T.effacer(S); T.trait(S, -1.2, 0, 6.2, 0, C.gris, 1); T.trait(S, 0, -0.4, 0, 4.2, C.gris, 1); T.trait(S, 0, 0, 4.2, 4.2, C.ocre, 1.4, [5, 4]);
       T.trace(S, function (x) { return Math.sqrt(1 + x * x); }, -1.2, 4.1, 80, C.pale, 2);
       var xs = [], ys = [], i; for (i = 0; i <= 60; i++) { var u = -0.4 + 2.5 * i / 60; xs.push(Math.cosh(u)); ys.push(Math.sinh(u)); } T.courbe(S, xs, ys, C.pale, 2);
       var c = Math.cosh(f), s = Math.sinh(f);
       T.fleche(S, 0, 0, s, c, C.bleu, 3, 10); T.fleche(S, 0, 0, c, s, C.rose, 3, 10);
-      ep.pose(s - 0.12, c + 0.12); ep.texte('p/m'); ee.pose(c + 0.12, s - 0.12); ee.texte('ε<sub>3</sub>');
-      info.innerHTML = 'Vitesse : <b>' + nf(Math.tanh(f), 3) + '&nbsp;c</b>. Allongement de ε<sub>3</sub> : E/m = <b>' + nf(c, 2) + '</b>.';
+      ep.pose(s - 0.12, c + 0.12); ep.texte('<span class="sym"><i>p</i>/<i>m</i></span>'); ee.pose(c + 0.12, s - 0.12); ee.texte('<span class="sym"><i>ε</i><sub>3</sub></span>');
+      info.innerHTML = 'Vitesse : <b>' + nf(Math.tanh(f), 3) + '&nbsp;<span class="sym"><i>c</i></span></b>. Allongement de <span class="sym"><i>ε</i><sub>3</sub></span> : <span class="sym"><i>E</i>/<i>m</i></span> = <b>' + nf(c, 2) + '</b>.';
     }
     D.slider(ctl, 'élan (rapidité)', 0, 2, 0.02, f, function (v) { return nf(v, 2); }, function (v) { f = v; dessiner(); });
     dessiner(); T.suivre(S, dessiner);

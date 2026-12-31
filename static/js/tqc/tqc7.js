@@ -31,7 +31,7 @@
       info.innerHTML = 'Câblage <b>' + (k + 1) + '</b> sur <b>' + L.length + '</b>' + t + '.';
     }
     var b1 = T.boutons(ctl);
-    T.choix(b1, [[4, '4 champs'], [6, '6 champs'], [8, '8 champs'], ['v', 'Deux vertex φ⁴']], 4, function (v) { groupe = v === 'v'; n = groupe ? 8 : v; init(); dessiner(); });
+    T.choix(b1, [[4, '4 champs'], [6, '6 champs'], [8, '8 champs'], ['v', 'Deux vertex <span class="sym"><i>φ</i>⁴</span>']], 4, function (v) { groupe = v === 'v'; n = groupe ? 8 : v; init(); dessiner(); });
     var b2 = T.boutons(ctl); D.bouton(b2, 'Suivant', function () { k = (k + 1) % L.length; dessiner(); });
     init(); T.animer(host, function (dt) { acc += dt; if (acc > (groupe ? 1.6 : n === 8 ? 0.45 : 1)) { acc = 0; k = (k + 1) % L.length; dessiner(); } }, b2);
     dessiner(); T.suivre(S, dessiner);
@@ -40,8 +40,8 @@
   function Diffusion(host) {
     var E = 3, mu = 0.6, mode = 't', P = [], M = 1, cdf = [], d = T.duo(host);
     var A = T.cadre(d[0], 1, [-1, 1, -1, 1], 'Particules diffusées depuis une cible centrale.', 320), B = T.cadre(d[1], 1, [-18, 188, -0.16, 1.12], 'Section efficace différentielle en fonction de l\'angle.', 320);
-    T.etq(B, 'angle θ', 186, -0.09, 'e', C.doux); T.etq(B, 'dσ/dΩ', -14, 1.05, 's', C.rose); T.etq(B, '90°', 90, -0.09, 'c', C.doux);
-    var info = T.infos(host, 'Section efficace totale (unité arbitraire) : <b>0,000</b>. Cherchez E = μ.'), ctl = T.commandes(host);
+    T.etq(B, 'angle <span class="sym"><i>θ</i></span>', 186, -0.09, 'e', C.doux); T.etq(B, '<span class="sym">d<i>σ</i>/dΩ</span>', -14, 1.05, 's', C.rose); T.etq(B, '90°', 90, -0.09, 'c', C.doux);
+    var info = T.infos(host, 'Section efficace totale (unité arbitraire) : <b>0,000</b>. Cherchez <span class="sym"><i>E</i> = <i>μ</i></span>.'), ctl = T.commandes(host);
     function m2(th) {
       var p2 = E * E / 4 - 1, c = Math.cos(th), t = -2 * p2 * (1 - c), u = -2 * p2 * (1 + c), s = E * E, re = 1 / (t - mu * mu), im = 0;
       if (mode === 'u') re += 1 / (u - mu * mu);
@@ -52,7 +52,7 @@
       var i, s = 0; M = 0; cdf = [0]; var th0 = 0.06;
       for (i = 0; i <= 180; i++) { var v = m2(Math.max(th0, i * Math.PI / 180)); if (v > M) M = v; s += v * Math.sin(i * Math.PI / 180); cdf.push(s); }
       var tot = s * TAU * Math.PI / 180 / (E * E); cdf = cdf.map(function (x) { return x / s; }); P = [];
-      info.innerHTML = 'Section efficace totale (unité arbitraire) : <b>' + nf(tot, tot < 1 ? 3 : 1) + '</b>.' + (mode === 's' ? (Math.abs(E - mu) < 0.12 ? ' <b style="color:' + C.rose + '">Résonance&nbsp;!</b>' : mu > 2.05 ? ' Cherchez E = μ.' : '') : '');
+      info.innerHTML = 'Section efficace totale (unité arbitraire) : <b>' + nf(tot, tot < 1 ? 3 : 1) + '</b>.' + (mode === 's' ? (Math.abs(E - mu) < 0.12 ? ' <b style="color:' + C.rose + '">Résonance&nbsp;!</b>' : mu > 2.05 ? ' Cherchez <span class="sym"><i>E</i> = <i>μ</i></span>.' : '') : '');
     }
     function tirer() { var r = Math.random(), i = 0; while (i < 180 && cdf[i + 1] < r) i++; return i * Math.PI / 180 * (Math.random() < 0.5 ? 1 : -1); }
     function dessiner() {
@@ -61,9 +61,9 @@
       T.effacer(B); T.trait(B, 0, 0, 185, 0, C.gris, 1); T.trait(B, 0, 0, 0, 1.08, C.gris, 1); T.trait(B, 90, 0, 90, 0.02, C.gris, 1);
       T.trace(B, function (a) { return m2(Math.max(0.0, a * Math.PI / 180)) / Math.max(M, m2(0)); }, 0, 180, 180, C.rose, 2.6);
     }
-    var bt = T.boutons(ctl); T.choix(bt, [['t', 'Discernables : t'], ['u', 'Identiques : t + u'], ['s', 'Antipsion : t + s']], 't', function (v) { mode = v; calc(); dessiner(); });
-    D.slider(ctl, 'énergie E (en m)', 2.1, 8, 0.05, E, function (v) { return nf(v, 2); }, function (v) { E = v; calc(); dessiner(); });
-    D.slider(ctl, 'masse du phion μ (en m)', 0.1, 7, 0.1, mu, function (v) { return nf(v, 1); }, function (v) { mu = v; calc(); dessiner(); });
+    var bt = T.boutons(ctl); T.choix(bt, [['t', 'Discernables : <span class="sym"><i>t</i></span>'], ['u', 'Identiques : <span class="sym"><i>t</i> + <i>u</i></span>'], ['s', 'Antipsion : <span class="sym"><i>t</i> + <i>s</i></span>']], 't', function (v) { mode = v; calc(); dessiner(); });
+    D.slider(ctl, 'énergie <span class="sym"><i>E</i></span> (en <span class="sym"><i>m</i></span>)', 2.1, 8, 0.05, E, function (v) { return nf(v, 2); }, function (v) { E = v; calc(); dessiner(); });
+    D.slider(ctl, 'masse du phion <span class="sym"><i>μ</i></span> (en <span class="sym"><i>m</i></span>)', 0.1, 7, 0.1, mu, function (v) { return nf(v, 1); }, function (v) { mu = v; calc(); dessiner(); });
     var b2 = T.boutons(ctl); calc();
     T.animer(host, function (dt) { for (var i = 0; i < 2; i++) if (P.length < 420) P.push([tirer(), -1 - Math.random() * 0.05, (Math.random() - 0.5) * 0.02]); P.forEach(function (q) { q[1] += 0.9 * dt; }); P = P.filter(function (q) { return q[1] < 1.4; }); dessiner(); }, b2);
     dessiner(); T.suivre([A, B], dessiner);

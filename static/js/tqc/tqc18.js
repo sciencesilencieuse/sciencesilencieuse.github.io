@@ -9,7 +9,7 @@
   function Trou(host) {
     var q = T.duo(host), S = T.cadre(q[0], 1, [-9, 9, -9, 9], 'Photos superposées des électrons autour de l\'un d\'eux.', 300), P = T.cadre(q[1], 1, [0, 9, -0.16, 1.3], 'Densité selon la distance.', 300), info = T.infos(host, 'Photos : <b>000</b>. Près du centre, aucun électron de même spin.'), ctl = T.commandes(host), n = 0, B = new Float64Array(18), O = new Float64Array(18), vu = 'haut';
     function g(x) { if (x < 0.05) return x * x / 5; var j = (Math.sin(x) - x * Math.cos(x)) / (x * x * x); return 1 - 9 * j * j; }
-    T.etq(P, 'même spin', 6.3, 0.72, 'c', C.bleu); T.etq(P, 'spin opposé', 2.3, 1.17, 'c', C.ocre); T.etq(P, 'distance p<sub>F</sub>r', 8.8, -0.09, 'e', C.doux);
+    T.etq(P, 'même spin', 6.3, 0.72, 'c', C.bleu); T.etq(P, 'spin opposé', 2.3, 1.17, 'c', C.ocre); T.etq(P, 'distance <span class="sym"><i>p</i><sub>F</sub><i>r</i></span>', 8.8, -0.09, 'e', C.doux);
     function points(k) {
       var c = S.ctx, i; for (i = 0; i < k; i++) { var x = (Math.random() * 2 - 1) * 9, y = (Math.random() * 2 - 1) * 9, r = Math.hypot(x, y), up = Math.random() < 0.5; if (up && Math.random() > g(r)) continue; if (r < 9) (up ? B : O)[(r * 2) | 0]++; if (vu === 'deux' || (vu === 'haut') === up) { c.fillStyle = up ? 'rgba(11,79,124,.55)' : 'rgba(184,104,10,.42)'; c.beginPath(); c.arc(S.px(x), S.py(y), 1.3, 0, TAU); c.fill(); } }
       n += k; T.rond(S, 0, 0, 5, C.rose, '#fff');
@@ -26,7 +26,7 @@
   function Cohesion(host) {
     var rs = 2, S = T.cadre(host, 0.56, [0.6, 9, -2, 3.2], 'Énergie par électron selon la densité.', 600), info = T.infos(host, 'Énergie : <b>−0,00 eV</b> par électron. Trop serré : les électrons, confinés, veulent s\'étaler.'), ctl = T.commandes(host), Ry = 13.606;
     function E(x) { return Ry * (2.21 / (x * x) - 0.916 / x); }
-    [2, 4, 6, 8].forEach(function (x) { T.etq(S, String(x), x, -1.8, 'c', C.doux); }); T.etq(S, 'r<sub>s</sub>', 8.8, -1.8, 'c', C.doux); T.etq(S, 'énergie par électron (eV)', 0.75, 2.98, 's', C.doux); T.etq(S, 'serré', 1.15, -1.8, 'c', C.gris); T.etq(S, 'cinétique', 5.9, 1.25, 'c', C.ocre); T.etq(S, 'échange', 7.9, -1.2, 'c', C.vert);
+    [2, 4, 6, 8].forEach(function (x) { T.etq(S, String(x), x, -1.8, 'c', C.doux); }); T.etq(S, '<span class="sym"><i>r</i><sub><i>s</i></sub></span>', 8.8, -1.8, 'c', C.doux); T.etq(S, 'énergie par électron (eV)', 0.75, 2.98, 's', C.doux); T.etq(S, 'serré', 1.15, -1.8, 'c', C.gris); T.etq(S, 'cinétique', 5.9, 1.25, 'c', C.ocre); T.etq(S, 'échange', 7.9, -1.2, 'c', C.vert);
     var M = [['Al', 2.07], ['Cu', 2.67], ['Li', 3.25], ['Na', 3.93], ['K', 4.86], ['Cs', 5.62]]; M.forEach(function (m) { T.etq(S, m[0], m[1], 0.28, 'c', C.violet); });
     function dessiner() {
       T.effacer(S); [-1, 1, 2, 3].forEach(function (y) { T.trait(S, 0.6, y, 9, y, C.pale, 1); }); T.trait(S, 0.6, 0, 9, 0, C.gris, 1.3); M.forEach(function (m) { T.trait(S, m[1], -0.1, m[1], 0.1, C.violet, 2); });
@@ -34,13 +34,13 @@
       var f = Ry * (2 * 2.21 / (rs * rs * rs) - 0.916 / (rs * rs)); if (Math.abs(f) > 0.004) T.fleche(S, rs, Math.min(3.1, E(rs)), rs + D.clamp(f * 1.2, -1.2, 1.2) + (f > 0 ? 0.25 : -0.25), Math.min(3.1, E(rs)), C.encre, 2.5, 9);
       info.innerHTML = 'Énergie : <b>' + nf(E(rs), 2) + ' eV</b> par électron. ' + (Math.abs(rs - 4.83) < 0.12 ? '<b>Équilibre.</b>' : rs < 4.83 ? 'Trop serré : les électrons, confinés, veulent s\'étaler.' : 'Trop étalé : l\'échange resserre tout.');
     }
-    D.slider(ctl, 'espace par électron r_s'.replace('r_s', 'r<sub>s</sub>'), 1.6, 8.8, 0.01, rs, function (v) { return nf(v, 2); }, function (v) { rs = v; dessiner(); }); dessiner(); T.suivre(S, dessiner);
+    D.slider(ctl, 'espace par électron r_s'.replace('r_s', '<span class="sym"><i>r</i><sub><i>s</i></sub></span>'), 1.6, 8.8, 0.01, rs, function (v) { return nf(v, 2); }, function (v) { rs = v; dessiner(); }); dessiner(); T.suivre(S, dessiner);
   }
 
   function Friedel(host) {
     // densité autour d'une charge : n(r) = 1/(2π² r) ∫ q sin(qr) (1 - 1/ε(q)) dq ; q en 1/Å
     var rs = 2.67, X = 14, N = 280, S = T.cadre(host, 0.62, [-X, X, -0.62 * X, 0.62 * X], 'Rides de densité autour d\'une charge.', 520), P = T.cadre(host, 0.34, [0, X, -1.25, 1.25], 'Densité multipliée par le cube de la distance.', 520), info = T.infos(host, 'Une ride tous les <b>00,00 Å</b> : la moitié de la longueur d\'onde des électrons de surface.'), ctl = T.commandes(host), tab = new Float64Array(N + 1), im = document.createElement('canvas'), kF; im.width = 280; im.height = 174;
-    T.etq(P, 'r³ × densité', 0.3, 1.02, 's', C.doux); T.etq(P, '14 Å', X - 0.15, -1.02, 'e', C.doux);
+    T.etq(P, '<span class="sym"><i>r</i>³</span> × densité', 0.3, 1.02, 's', C.doux); T.etq(P, '14 Å', X - 0.15, -1.02, 'e', C.doux);
     function F(x) { if (x < 1e-3) return 2; var d = Math.abs(1 - x); return d < 1e-9 ? 1 : 1 + (1 - x * x) / (2 * x) * Math.log((1 + x) / d); }
     function calc() {
       kF = 1.9192 / (rs * 0.5292); var qt2 = 4 * kF / (Math.PI * 0.5292), Q = 9 * kF, n = 3000, dq = Q / n, w = new Float64Array(n), i, j; for (i = 0; i < n; i++) { var q = (i + 0.5) * dq, u = qt2 / (q * q) * F(q / (2 * kF)) / 2; w[i] = q * u / (1 + u) * Math.exp(-Math.pow(q / (4 * kF), 4)); }
@@ -51,7 +51,7 @@
       T.effacer(S); S.ctx.imageSmoothingEnabled = true; S.ctx.drawImage(im, 0, 0, S.W, S.H); T.rond(S, 0, 0, 6, C.rose, '#fff'); T.effacer(P); T.trait(P, 0, 0, X, 0, C.gris, 1.2); var xs = [], ys = [], L = Math.PI / kF; for (var j = 0; j <= N; j++) { xs.push(X * j / N); ys.push(D.clamp(tab[j], -1.25, 1.25)); } T.courbe(P, xs, ys, C.bleu, 2.4);
       info.innerHTML = 'Une ride tous les <b>' + nf(L, 2) + ' Å</b> : la moitié de la longueur d\'onde des électrons de surface.';
     }
-    D.slider(ctl, 'espace par électron r<sub>s</sub>', 1.8, 6, 0.05, rs, function (v) { return nf(v, 2) + (Math.abs(v - 2.67) < 0.03 ? ' (cuivre)' : Math.abs(v - 3.93) < 0.03 ? ' (sodium)' : ''); }, function (v) { rs = v; calc(); dessiner(); }); calc(); dessiner(); T.suivre([S, P], dessiner);
+    D.slider(ctl, 'espace par électron <span class="sym"><i>r</i><sub><i>s</i></sub></span>', 1.8, 6, 0.05, rs, function (v) { return nf(v, 2) + (Math.abs(v - 2.67) < 0.03 ? ' (cuivre)' : Math.abs(v - 3.93) < 0.03 ? ' (sodium)' : ''); }, function (v) { rs = v; calc(); dessiner(); }); calc(); dessiner(); T.suivre([S, P], dessiner);
   }
 
   function Plasmon(host) {

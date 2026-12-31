@@ -11,7 +11,7 @@
     d[0].style.flex = '2 1 18rem'; d[1].style.flex = '1 1 11rem'; d[1].style.alignSelf = 'center';
     var S = T.cadre(d[0], 3.8 / 4.8, [-0.4, NX - 0.6, -0.4, NY - 0.6], 'Réseau de flèches de phase ; les liens deviennent roses quand deux voisines sont en désaccord.', 460);
     var L = T.cadre(d[1], 1, [-1.06, 1.06, -1.06, 1.06], 'Le lien choisi, à la loupe : deux flèches voisines et leur désaccord.', 200);
-    var info = T.infos(host, 'Énergie, somme de tous les désaccords : <b>00,00</b> (avant brouillage : 00,00).<br>Lien à la loupe : A = <b>−000°</b>, désaccord <b>000°</b>, énergie <b>0,00</b>.'), ctl = T.commandes(host);
+    var info = T.infos(host, 'Énergie, somme de tous les désaccords : <b>00,00</b> (avant brouillage : 00,00).<br>Lien à la loupe : <span class="sym"><i>A</i></span> = <b>−000°</b>, désaccord <b>000°</b>, énergie <b>0,00</b>.'), ctl = T.commandes(host);
     function id(i, j) { return j * NX + i; }
     function r(a) { return a - TAU * Math.round(a / TAU); }
     function init() {
@@ -53,7 +53,7 @@
       }
       T.fleche(L, 0, 0, 0.92 * Math.cos(a2 + A), 0.92 * Math.sin(a2 + A), part > 0 ? C.violet : C.gris, 2.8, 11); T.fleche(L, 0, 0, 0.92 * Math.cos(a1), 0.92 * Math.sin(a1), C.bleu, 2.8, 11);
       var E = energie(), deg = 180 / Math.PI;
-      info.innerHTML = 'Énergie, somme de tous les désaccords : <b style="color:' + (E > E0 + 0.5 ? C.rose : C.vert) + '">' + nf(E, 2) + '</b> (avant brouillage : ' + nf(E0, 2) + ').<br>Lien à la loupe : ' + (part > 0 ? 'A = <b>' + nf(A * deg, 0).replace('-', '−') + '°</b>, ' : '') + 'désaccord <b>' + nf(Math.abs(e) * deg, 0) + '°</b>, énergie <b>' + nf(1 - Math.cos(e), 2) + '</b>.';
+      info.innerHTML = 'Énergie, somme de tous les désaccords : <b style="color:' + (E > E0 + 0.5 ? C.rose : C.vert) + '">' + nf(E, 2) + '</b> (avant brouillage : ' + nf(E0, 2) + ').<br>Lien à la loupe : ' + (part > 0 ? '<span class="sym"><i>A</i></span> = <b>' + nf(A * deg, 0).replace('-', '−') + '°</b>, ' : '') + 'désaccord <b>' + nf(Math.abs(e) * deg, 0) + '°</b>, énergie <b>' + nf(1 - Math.cos(e), 2) + '</b>.';
     }
     // chaque flèche i tourne de als[i] en une seconde
     function lancer(als) {
@@ -64,7 +64,7 @@
       file.reste -= q; if (file.reste < 1e-6) file = null; dessiner();
     }
     var b1 = T.boutons(ctl), b2 = T.boutons(ctl);
-    T.choix(b1, [[false, 'Sans champ A'], [true, 'A s\'ajuste']], false, function (v) { file = null; but = v ? 1 : 0; if (T.calme) part = but; dessiner(); });
+    T.choix(b1, [[false, 'Sans champ <span class="sym"><i>A</i></span>'], [true, '<span class="sym"><i>A</i></span> s\'ajuste']], false, function (v) { file = null; but = v ? 1 : 0; if (T.calme) part = but; dessiner(); });
     D.bouton(b2, 'Tout tourner', function () { lancer(th.map(function () { return 0.9; })); });
     D.bouton(b2, 'Brouiller', function () { lancer(th.map(function () { return (Math.random() - 0.5) * TAU; })); });
     D.bouton(b2, '↺', function () { init(); dessiner(); });
@@ -132,7 +132,7 @@
       var F = Math.round(flux / RAD), txt = '', av = 0, vides = 0, k;
       for (k = 0; k < 4; k++) { var x = Math.round((c[k + 1] - c[0]) / RAD), n = x - av; av = x; if (!n) vides++; txt += (k ? (n < 0 ? ' − ' : ' + ') : (n < 0 ? '−' : '')) + Math.abs(n) + '°'; }
       info.innerHTML = 'Les quatre routes : ' + txt + ' = <b style="color:' + (F ? C.rose : C.vert) + '">' + F + '°</b>.<br>' +
-        (vides === 4 ? 'Plus aucune route ne tourne rien&nbsp;: <b>A a disparu</b>.' : vides === 3 && F ? 'Trois routes ne tournent plus rien, la quatrième garde les <b>' + F + '°</b>.' :
+        (vides === 4 ? 'Plus aucune route ne tourne rien&nbsp;: <b><span class="sym"><i>A</i></span> a disparu</b>.' : vides === 3 && F ? 'Trois routes ne tournent plus rien, la quatrième garde les <b>' + F + '°</b>.' :
           !fini ? 'La flèche est en voyage…' : F ? 'La flèche revient tournée de <b>' + F + '°</b>.' : 'La flèche revient <b>comme elle était partie</b>.');
     }
     // file d'attente de rotations : [ville, angle ou fonction donnant l'angle, durée]
@@ -175,7 +175,7 @@
     var S = T.cadre(d[0], 1.9 / 2.95, [-0.18, 2.77, -0.95, 0.95], 'Un solénoïde vu par le bout ; deux chemins le contournent et se rejoignent sur un écran rayé de franges.', 480);
     var L = T.cadre(d[1], 1, [-1.1, 1.1, -1.1, 1.1], 'Les deux flèches à leur arrivée, et l\'écart entre elles.', 190);
     var info = T.infos(host, 'Par le haut : <b>−000°</b>. Par le bas : <b>+000°</b>. Écart : <b>000°</b>.<br>Au centre de l\'écran, les deux flèches s\'annulent.'), ctl = T.commandes(host);
-    T.etq(S, '<b>B</b>', 1, 0, 'c', '#8A4B00');
+    T.etq(S, '<span class="sym"><b><i>B</i></b></span>', 1, 0, 'c', '#8A4B00');
     function f(t) { var m = Math.abs(cote), haut = Math.sin(t) > 0, b = Math.sin(t) * Math.sin(t) * 2 / PI; return (1 - m) / TAU + m * ((cote > 0) === haut ? b : 0); }
     // rotation reçue par la voyageuse, partie de la gauche (angle PI), quand elle est arrivée à l'angle u du départ (0 à PI)
     function rot(haut, u) { var m = Math.abs(cote); return (haut ? -1 : 1) * flux * ((1 - m) * u / TAU + m * ((cote > 0) === haut ? (u - Math.sin(2 * u) / 2) / PI : 0)); }
@@ -225,7 +225,7 @@
     }
     D.slider(T.grille(ctl), 'flux enfermé <span class="sym"><i>q</i>Φ</span>', 0, 360, 5, 120, function (v) { return v + '°'; }, function (v) { flux = v * RAD; dessiner(); });
     var b1 = T.boutons(ctl), b2 = T.boutons(ctl);
-    T.choix(b1, [[0, 'A tout autour'], [1, 'A en haut seulement'], [-1, 'A en bas seulement']], 0, function (v) { but = v; if (T.calme) cote = v; dessiner(); });
+    T.choix(b1, [[0, '<span class="sym"><b><i>A</i></b></span> tout autour'], [1, '<span class="sym"><b><i>A</i></b></span> en haut seulement'], [-1, '<span class="sym"><b><i>A</i></b></span> en bas seulement']], 0, function (v) { but = v; if (T.calme) cote = v; dessiner(); });
     D.bouton(b2, 'Envoyer un électron', function () { p = 0; enRoute = true; if (T.calme) { p = 1; enRoute = false; } dessiner(); });
     if (T.calme) { p = 1; enRoute = false; }
     dessiner(); T.suivre([S, L], dessiner);

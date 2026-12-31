@@ -22,8 +22,8 @@
       info.innerHTML = 'Longueur finale : <b>' + nf(Math.hypot(x, y), 3) + '</b> (il faudrait 1)';
     }
     var val = [1, 2, 3, 4, 6, 8, 12, 16, 24, 40, 80, 200, 1000];
-    D.slider(ctl, 'nombre de pas N', 0, 12, 1, 3, function (v) { return '' + val[v]; }, function (v) { N = val[v]; dessiner(); });
-    D.slider(ctl, 'angle θ', 0.2, 3.14, 0.02, th, function (v) { return nf(v * 180 / Math.PI, 0) + '°'; }, function (v) { th = v; dessiner(); });
+    D.slider(ctl, 'nombre de pas <span class="sym"><i>N</i></span>', 0, 12, 1, 3, function (v) { return '' + val[v]; }, function (v) { N = val[v]; dessiner(); });
+    D.slider(ctl, 'angle <span class="sym"><i>θ</i></span>', 0.2, 3.14, 0.02, th, function (v) { return nf(v * 180 / Math.PI, 0) + '°'; }, function (v) { th = v; dessiner(); });
     dessiner(); T.suivre(S, dessiner);
   }
 

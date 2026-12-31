@@ -58,7 +58,7 @@
       info.innerHTML = 'Flux par le haut : <b>' + nf(100 * (1 - Math.cos(th)) / 2, 0) + ' %</b>, par le bas : <b>' + nf(100 * (1 + Math.cos(th)) / 2, 0) + ' %</b>. Écart entre les deux flèches : <b>' + nf(N, 2) + '</b> tour' + (N >= 2 ? 's' : '') + '.';
     }
     var verdict = T.etq(P, '', 0, -1.35, 'c', C.vert), g2 = T.grille(ctl);
-    D.slider(g2, '<i>qg</i>/<i>h</i>', 0.5, 3, 0.05, N, function (x) { return nf(x, 2); }, function (x) { N = x; dessiner(); });
+    D.slider(g2, '<span class="sym"><i>qg</i>/<i>h</i></span>', 0.5, 3, 0.05, N, function (x) { return nf(x, 2); }, function (x) { N = x; dessiner(); });
     D.slider(g2, 'position du parallèle (°)', 5, 175, 1, 57, function (x) { return nf(x, 0); }, function (x) { th = x * TAU / 360; dessiner(); });
     T.animer(host, function (dt) { t += 1.5 * dt; dessiner(); }, T.boutons(ctl)); dessiner(); T.suivre([S, P], dessiner);
   }

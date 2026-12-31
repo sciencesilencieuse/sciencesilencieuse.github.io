@@ -29,13 +29,13 @@
       e3.voir(k * k < 5.5 && k * k - tb > 0.3); eM.voir(tb - 1 > 0.3); eA.voir(true); e1.voir(true);
       info.innerHTML = 'Pour Alice, Bob reçoit l\'éclair à la date <b>' + heures(tb) + '</b>, à la distance <b>' + nf(xb, 2) + '</b>. La montre de Bob indique <b>' + heures(k) + '</b>.<br>' + nf(tb, 2) + '² − ' + nf(xb, 2) + '² = <b>' + nf(k * k, 2) + '</b> = ' + nf(k, 2) + '²';
     }
-    D.slider(ctl, 'vitesse de Bob (fraction de <i>c</i>)', 0, 0.68, 0.01, v, function (x) { return nf(x, 2); }, function (x) { v = x; calc(); t = an.anime ? 0 : 6.5; dessiner(); });
+    D.slider(ctl, 'vitesse de Bob (fraction de <span class="sym"><i>c</i></span>)', 0, 0.68, 0.01, v, function (x) { return nf(x, 2); }, function (x) { v = x; calc(); t = an.anime ? 0 : 6.5; dessiner(); });
     var an = T.animer(host, function (dt) { t += 0.9 * dt; if (t > 7.3) t = 0; dessiner(); }, T.boutons(ctl)); calc(); if (!an.anime) t = 6.5; dessiner(); T.suivre(S, dessiner);
   }
 
   /* ---------- écraser la carte : t' − x' = k (t − x), t' + x' = (t + x)/k ; E est repéré par (a, b) = (t − x, t + x) pour Alice ---------- */
   function Ecrase(host) {
-    var v = 0, k = 1, a = 1, b = 3, R = 3.3, S = T.cadre(host, 1, [-R, R, -R, R], 'Carte de l\'espace-temps déformée par un changement d\'observateur.', 440), info = T.infos(host, 'E : <i>t</i> = <b>−0,00</b>, <i>x</i> = <b>−0,00</b>. <i>t</i>² − <i>x</i>² = <b>−0,00</b>, toujours.<br>Pour cet observateur, E est <b>en même temps que O</b>. D\'autres diront le contraire.'), ctl = T.commandes(host), pts = [], i, j;
+    var v = 0, k = 1, a = 1, b = 3, R = 3.3, S = T.cadre(host, 1, [-R, R, -R, R], 'Carte de l\'espace-temps déformée par un changement d\'observateur.', 440), info = T.infos(host, 'E : <span class="sym"><i>t</i></span> = <b>−0,00</b>, <span class="sym"><i>x</i></span> = <b>−0,00</b>. <span class="sym"><i>t</i>² − <i>x</i>²</span> = <b>−0,00</b>, toujours.<br>Pour cet observateur, E est <b>en même temps que O</b>. D\'autres diront le contraire.'), ctl = T.commandes(host), pts = [], i, j;
     for (i = -4; i <= 4; i++) for (j = -4; j <= 4; j++) pts.push([i, j]);
     T.etq(S, 'temps', 0.12, R - 0.2, 's', C.doux); T.etq(S, 'espace', R - 0.08, -0.22, 'e', C.doux); var eE = T.etq(S, '<b>E</b>', 0, 0, 's', C.rose); T.etq(S, '<b>O</b>', -0.14, -0.22, 'e', C.encre);
     function xt(p, q) { p *= k; q /= k; return [(q - p) / 2, (p + q) / 2]; }
@@ -52,7 +52,7 @@
       pts.forEach(function (p) { q = xt(p[1] - p[0], p[1] + p[0]); T.rond(S, q[0], q[1], 2.4, '#B6C2D0'); });
       T.rond(S, 0, 0, 5, C.encre, '#fff'); q = xt(a, b); T.rond(S, q[0], q[1], 8, C.rose, '#fff'); eE.pose(q[0] + 0.2, q[1] + 0.12); eE.voir(Math.abs(q[0]) < R - 0.4 && Math.abs(q[1]) < R - 0.2);
       var t = Math.abs(q[1]) < 0.005 ? 0 : q[1], x = Math.abs(q[0]) < 0.005 ? 0 : q[0];
-      info.innerHTML = 'E : <i>t</i> = <b>' + nf(t, 2) + '</b>, <i>x</i> = <b>' + nf(x, 2) + '</b>. <i>t</i>² − <i>x</i>² = <b>' + nf(Math.abs(s) < 0.005 ? 0 : s, 2) + '</b>, toujours.<br>Pour cet observateur, E est <b>' + (Math.abs(t) < 0.03 ? 'en même temps que O' : t > 0 ? 'après O' : 'avant O') + '</b>. ' + (Math.abs(s) < 0.02 ? 'Seule la lumière les relie.' : s > 0 ? 'Tout le monde est d\'accord.' : 'D\'autres diront le contraire.');
+      info.innerHTML = 'E : <span class="sym"><i>t</i></span> = <b>' + nf(t, 2) + '</b>, <span class="sym"><i>x</i></span> = <b>' + nf(x, 2) + '</b>. <span class="sym"><i>t</i>² − <i>x</i>²</span> = <b>' + nf(Math.abs(s) < 0.005 ? 0 : s, 2) + '</b>, toujours.<br>Pour cet observateur, E est <b>' + (Math.abs(t) < 0.03 ? 'en même temps que O' : t > 0 ? 'après O' : 'avant O') + '</b>. ' + (Math.abs(s) < 0.02 ? 'Seule la lumière les relie.' : s > 0 ? 'Tout le monde est d\'accord.' : 'D\'autres diront le contraire.');
     }
     function regle(x) { v = x; k = Math.sqrt((1 + v) / (1 - v)); }
     D.slider(ctl, 'vitesse de l\'observateur', -0.8, 0.8, 0.01, v, function (x) { return nf(x, 2); }, function (x) { regle(x); dessiner(); });

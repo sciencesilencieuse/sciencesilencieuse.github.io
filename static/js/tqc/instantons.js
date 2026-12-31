@@ -54,7 +54,7 @@
   /* ---------- double puits V = h (1 − q²/a²)², m = ħ = 1 ; instanton q = a tanh(√(2h) τ / a) ---------- */
   function Renverse(host) {
     var h = 2, a = 1.2, but = 1, s = 1, t = 0, d = T.duo(host);
-    var S = T.cadre(d[0], 0.95, [-3.4, 3.4, -7.2, 7.2], 'Paysage à deux vallées, à l\'endroit ou renversé.', 340), P = T.cadre(d[1], 0.95, [-4.4, 4.4, -3.1, 3.1], 'Position de la bille au cours du temps.', 340), info = T.infos(host, 'La bille n\'a pas l\'énergie de passer. <i>S</i>₀ = <b>00,0 ħ</b>, soit environ une chance sur <b>000 000</b>.'), ctl = T.commandes(host);
+    var S = T.cadre(d[0], 0.95, [-3.4, 3.4, -7.2, 7.2], 'Paysage à deux vallées, à l\'endroit ou renversé.', 340), P = T.cadre(d[1], 0.95, [-4.4, 4.4, -3.1, 3.1], 'Position de la bille au cours du temps.', 340), info = T.infos(host, 'La bille n\'a pas l\'énergie de passer. <span class="sym"><i>S</i>₀</span> = <b>00,0 <span class="sym"><i>ħ</i></span></b>, soit environ une chance sur <b>000 000</b>.'), ctl = T.commandes(host);
     var nom = T.etq(S, '', -3.25, 6.5, 's', C.bleu), tps = T.etq(P, '', 4.3, -2.75, 'e', C.doux); T.etq(P, 'position', -4.25, 2.75, 's', C.doux);
     function V(q) { var u = 1 - q * q / (a * a); return h * u * u; }
     function pos(u) { return but > 0 ? -a + 0.12 * a * Math.sin(5 * u) : a * Math.tanh(Math.sqrt(2 * h) * u / a); }
@@ -65,8 +65,8 @@
       if (Math.abs(s - but) < 0.05) { T.trace(P, pos, -4, Math.max(-3.98, Math.min(4, u)), 160, C.ocre, 2.6); T.rond(P, Math.min(4, u), q, 5, C.ocre, '#fff'); }
     }
     function dire() {
-      var S0 = 4 / 3 * a * Math.sqrt(2 * h), k = Math.exp(2 * S0); nom.texte(but > 0 ? 'à l\'endroit' : 'renversé'); tps.texte(but > 0 ? 'temps ordinaire' : 'temps imaginaire τ');
-      info.innerHTML = (but > 0 ? 'La bille n\'a pas l\'énergie de passer. ' : 'La bille roule d\'un sommet à l\'autre. ') + '<i>S</i>₀ = <b>' + nf(S0, 1) + ' ħ</b>, soit environ une chance sur <b>' + (k < 1e6 ? String(Number(k.toPrecision(2))).replace(/\B(?=(\d{3})+$)/g, '\u202f').replace('.', ',') : '10<sup>' + Math.round(Math.log(k) / Math.LN10) + '</sup>') + '</b>.';
+      var S0 = 4 / 3 * a * Math.sqrt(2 * h), k = Math.exp(2 * S0); nom.texte(but > 0 ? 'à l\'endroit' : 'renversé'); tps.texte(but > 0 ? 'temps ordinaire' : 'temps imaginaire <span class="sym"><i>τ</i></span>');
+      info.innerHTML = (but > 0 ? 'La bille n\'a pas l\'énergie de passer. ' : 'La bille roule d\'un sommet à l\'autre. ') + '<span class="sym"><i>S</i>₀</span> = <b>' + nf(S0, 1) + ' <span class="sym"><i>ħ</i></span></b>, soit environ une chance sur <b>' + (k < 1e6 ? String(Number(k.toPrecision(2))).replace(/\B(?=(\d{3})+$)/g, '\u202f').replace('.', ',') : '10<sup>' + Math.round(Math.log(k) / Math.LN10) + '</sup>') + '</b>.';
     }
     function pas(dt) { if (Math.abs(s - but) > 0.004) { s += (but - s) * Math.min(1, 5 * dt); t = 0; } else { s = but; t += dt * 1.7; if (t > 9.5) t = 0; } dessiner(); }
     T.choix(T.boutons(ctl), [[1, 'À l\'endroit'], [-1, 'Renverser']], 1, function (v) { but = v; t = 0; if (!an.anime) { s = v; t = 8; } dire(); dessiner(); });
@@ -102,7 +102,7 @@
   function Bulle(host) {
     var e = 1.2, R = 3 / e, y = -3.4, d = T.duo(host);
     var S = T.cadre(d[0], 1.15, [-6, 6, -4.2, 9.6], 'Bulle dans l\'espace-temps : une demi-sphère, puis une hyperbole.', 380), P = T.cadre(d[1], 1.15, [-0.35, 5.2, -20, 26], 'Énergie d\'une bulle selon son rayon.', 380), info = T.infos(host, 'La paroi va à <b>00 %</b> de la vitesse de la lumière.<br>Rayon à la naissance : <b>00,0</b>. Probabilité : 10<sup>−000</sup>.'), ctl = T.commandes(host);
-    T.etq(S, 'vrai temps ↑', -5.85, 9.1, 's', C.encre); T.etq(S, 'temps imaginaire', -5.85, -3.7, 's', C.encre); T.etq(S, 'nouveau vide', 0, 7.2, 'c', '#7A4406'); T.etq(P, 'énergie', 0.1, 24, 's', C.doux); T.etq(P, 'rayon de la bulle', 5.1, -18.3, 'e', C.doux); var lr = T.etq(P, '<i>R</i>', 1, -4, 'c', C.rose);
+    T.etq(S, 'vrai temps ↑', -5.85, 9.1, 's', C.encre); T.etq(S, 'temps imaginaire', -5.85, -3.7, 's', C.encre); T.etq(S, 'nouveau vide', 0, 7.2, 'c', '#7A4406'); T.etq(P, 'énergie', 0.1, 24, 's', C.doux); T.etq(P, 'rayon de la bulle', 5.1, -18.3, 'e', C.doux); var lr = T.etq(P, '<span class="sym"><i>R</i></span>', 1, -4, 'c', C.rose);
     function rayon(t) { return t < 0 ? (t > -R ? Math.sqrt(R * R - t * t) : 0) : Math.sqrt(R * R + t * t); }
     function E(r) { return 4 * Math.PI * r * r * (1 - r * e / 3); }
     function dessiner() {
@@ -122,7 +122,7 @@
       info.innerHTML = (y < 0 ? 'La bulle se prépare <b>sous la montagne</b>.' : 'La paroi va à <b>' + nf(100 * v, 0) + ' %</b> de la vitesse de la lumière.') + '<br>Rayon à la naissance : <b>' + nf(R, 1) + '</b>. Probabilité : 10<sup>' + exposant(-Math.round(S0 / Math.LN10)) + '</sup>.';
     }
     function pas(dt) { y += dt * (y < 0 ? 1.1 : 1.8); if (y > 11.5) y = -R - 0.4; dire(); dessiner(); }
-    D.slider(ctl, 'gain ε du nouveau vide', 0.9, 2.2, 0.05, e, function (v) { return nf(v, 2); }, function (v) { e = v; R = 3 / e; y = an.anime ? -R - 0.2 : Math.max(y, 0); dire(); dessiner(); });
+    D.slider(ctl, 'gain <span class="sym"><i>ε</i></span> du nouveau vide', 0.9, 2.2, 0.05, e, function (v) { return nf(v, 2); }, function (v) { e = v; R = 3 / e; y = an.anime ? -R - 0.2 : Math.max(y, 0); dire(); dessiner(); });
     var b = T.boutons(ctl); D.bouton(b, 'Recommencer', function () { y = -R - 0.2; dire(); dessiner(); }); var an = T.animer(host, pas, b); if (!an.anime) y = 5; dire(); dessiner(); T.suivre([S, P], dessiner);
   }
 

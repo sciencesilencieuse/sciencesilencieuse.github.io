@@ -10,7 +10,7 @@
     var A = T.cadre(d[0], 1, [-L, L, -0.06, 1.06], 'Trajectoire fermée en temps imaginaire.', 330), P = T.cadre(d[1], 1, [-L, L, -0.1, 1.15], 'Histogramme des positions.', 330);
     T.etq(A, 'temps imaginaire ↑', -L + 0.1, 1.02, 's', C.doux); T.etq(A, 'position', L - 0.1, -0.02, 'e', C.doux);
     T.etq(P, 'quantique', L - 0.1, 1.08, 'e', C.rose); T.etq(P, 'classique', L - 0.1, 1.0, 'e', C.doux);
-    var info = T.infos(host, 'Température : <b>00,00</b> (unité ħω/k<sub>B</sub>). Le tour du temps imaginaire mesure β = <b>00,0</b>.'), ctl = T.commandes(host);
+    var info = T.infos(host, 'Température : <b>00,00</b> (unité <span class="sym"><i>ħω</i>/<i>k</i><sub>B</sub></span>). Le tour du temps imaginaire mesure <span class="sym"><i>β</i></span> = <b>00,0</b>.'), ctl = T.commandes(host);
     function V(x) { return pot === 'h' ? 0.5 * x * x : 0.4 * (x * x - 2) * (x * x - 2); }
     function raz() { H = new Float64Array(B); tot = 0; }
     function exact() { // matrice densité par élévations au carré, même découpage du temps
@@ -44,11 +44,11 @@
       if (tot) for (i = 0; i < B; i++) { var y = H[i] / tot * B / (2 * L); g.fillRect(P.px(-L + 2 * L * i / B), P.py(y), w - 0.5, P.py(0) - P.py(y)); }
       function c(t, coul, l, ti) { var k = t.filter(function (e) { return Math.abs(e[0]) <= L; }); T.courbe(P, k.map(function (e) { return e[0]; }), k.map(function (e) { return e[1]; }), coul, l, ti); }
       c(cl, C.gris, 1.4, [5, 4]); c(ex, C.rose, 2.4);
-      info.innerHTML = 'Température : <b>' + nf(1 / beta, 2) + '</b> (unité ħω/k<sub>B</sub>). Le tour du temps imaginaire mesure β = <b>' + nf(beta, 1) + '</b>.';
+      info.innerHTML = 'Température : <b>' + nf(1 / beta, 2) + '</b> (unité <span class="sym"><i>ħω</i>/<i>k</i><sub>B</sub></span>). Le tour du temps imaginaire mesure <span class="sym"><i>β</i></span> = <b>' + nf(beta, 1) + '</b>.';
     }
     function change() { for (var i = 0; i < N; i++) q[i] = pot === 'h' ? 0 : 1.4; raz(); exact(); for (i = 0; i < 200; i++) balaye(); dessiner(); }
     var b1 = T.boutons(ctl); T.choix(b1, [['h', 'Puits simple'], ['d', 'Double puits']], 'h', function (v) { pot = v; change(); });
-    D.slider(ctl, 'longueur du tour β', 0.5, 10, 0.5, beta, function (v) { return nf(v, 1); }, function (v) { beta = v; change(); });
+    D.slider(ctl, 'longueur du tour <span class="sym"><i>β</i></span>', 0.5, 10, 0.5, beta, function (v) { return nf(v, 1); }, function (v) { beta = v; change(); });
     var b2 = T.boutons(ctl); change(); for (var i = 0; i < 10; i++) pas(); T.animer(host, pas, b2); dessiner(); T.suivre([A, P], dessiner);
   }
 
@@ -56,7 +56,7 @@
     var a = 0.6, b = 1.2, x = 0, y = 0, vx = 0, vy = 0, R = 1.25, t = 0, tr = [], CA = 0.5, SA = 0.87; // vue plongeante
     var S = T.cadre(host, 0.64, [-1.75, 1.75, -1.05, 1.19], 'Bille dans un potentiel en forme de chapeau.', 520), P = T.cadre(host, 0.24, [0, 10, -0.55, 0.55], 'Déplacements radial et angulaire.', 520);
     var e1 = T.etq(P, 'vers la paroi (massif)', 0.15, 0.48, 's', C.rose), e2 = T.etq(P, 'le long du creux (Goldstone)', 0.15, -0.36, 's', C.vert);
-    var info = T.infos(host, 'Au-dessous de T<sub>c</sub> : un cercle de vides (en ocre).'), ctl = T.commandes(host);
+    var info = T.infos(host, 'Au-dessous de <span class="sym"><i>T</i><sub><i>c</i></sub></span> : un cercle de vides (en ocre).'), ctl = T.commandes(host);
     function U(r) { return 0.5 * a * r * r + 0.25 * b * r * r * r * r; }
     function r0() { return a < 0 ? Math.sqrt(-a / b) : 0; }
     function pr(X, Y) { var z = U(Math.hypot(X, Y)); return [X, Y * CA + 2.1 * z * SA - 0.05]; }
@@ -76,9 +76,9 @@
       if (a < 0) { g.strokeStyle = C.ocre; g.lineWidth = 2.6; g.beginPath(); for (i = 0; i <= 90; i++) { p = pr(r0() * Math.cos(TAU * i / 90), r0() * Math.sin(TAU * i / 90)); if (i) g.lineTo(S.px(p[0]), S.py(p[1])); else g.moveTo(S.px(p[0]), S.py(p[1])); } g.stroke(); }
       p = pr(x, y); T.rond(S, p[0], p[1] + 0.045, 9, C.rose, '#fff');
       T.effacer(P); T.trait(P, 0, 0, 10, 0, C.gris, 1); if (tr.length > 1) { var t0 = Math.max(tr[0][0], t - 10), X = tr.map(function (q) { return q[0] - t0; }); T.courbe(P, X, tr.map(function (q) { return D.clamp(q[1], -0.5, 0.5); }), C.rose, 2.2); T.courbe(P, X, tr.map(function (q) { return D.clamp(q[2], -0.5, 0.5); }), C.vert, 2.2); }
-      info.innerHTML = a >= 0 ? 'Au-dessus de T<sub>c</sub> : un seul vide, au centre.' : 'Au-dessous de T<sub>c</sub> : un cercle de vides (en ocre).';
+      info.innerHTML = a >= 0 ? 'Au-dessus de <span class="sym"><i>T</i><sub><i>c</i></sub></span> : un seul vide, au centre.' : 'Au-dessous de <span class="sym"><i>T</i><sub><i>c</i></sub></span> : un cercle de vides (en ocre).';
     }
-    D.slider(ctl, 'température (T − Tc)', -1, 1, 0.02, a, function (v) { return nf(v, 2); }, function (v) { var av = a; a = v; if (av >= 0 && a < 0) tr = []; an.marche(true); dessiner(); });
+    D.slider(ctl, 'température (<span class="sym"><i>T</i> − <i>T</i><sub><i>c</i></sub></span>)', -1, 1, 0.02, a, function (v) { return nf(v, 2); }, function (v) { var av = a; a = v; if (av >= 0 && a < 0) tr = []; an.marche(true); dessiner(); });
     var bt = T.boutons(ctl), an;
     function pousse(rad) { var r = Math.hypot(x, y) || 1, ux = x / r || 1, uy = y / r || 0; tr = []; if (rad) { vx += 0.38 * ux; vy += 0.38 * uy; } else { vx += -0.4 * uy; vy += 0.4 * ux; } an.marche(true); }
     D.bouton(bt, 'Pousser vers la paroi', function () { pousse(true); }); D.bouton(bt, 'Pousser le long du creux', function () { pousse(false); });
@@ -87,7 +87,7 @@
 
   function Coherent(host) {
     var al = 2, mode = 'c', t = 0, L = 7, S = T.cadre(host, 0.42, [-L, L, -0.12, 1.02], 'Probabilité de présence dans un puits harmonique.', 560), P = T.cadre(host, 0.26, [-0.8, 20.8, -0.16, 1.1], 'Nombre de quanta.', 560);
-    T.etq(P, 'nombre de quanta n', 20.6, 0.95, 'e', C.doux); T.etq(P, '0', 0, -0.09, 'c', C.doux); T.etq(P, '10', 10, -0.09, 'c', C.doux); T.etq(P, '20', 20, -0.09, 'c', C.doux);
+    T.etq(P, 'nombre de quanta <span class="sym"><i>n</i></span>', 20.6, 0.95, 'e', C.doux); T.etq(P, '0', 0, -0.09, 'c', C.doux); T.etq(P, '10', 10, -0.09, 'c', C.doux); T.etq(P, '20', 20, -0.09, 'c', C.doux);
     var ctl = T.commandes(host), Nn = 0;
     function herm(n, x) { var a = Math.pow(Math.PI, -0.25) * Math.exp(-x * x / 2), b = Math.SQRT2 * x * a, i, c; if (!n) return a; for (i = 1; i < n; i++) { c = Math.sqrt(2 / (i + 1)) * x * b - Math.sqrt(i / (i + 1)) * a; a = b; b = c; } return b; }
     function poisson(n) { var m = al * al, p = Math.exp(-m); for (var i = 1; i <= n; i++) p *= m / i; return p; }
@@ -98,7 +98,7 @@
       if (mode === 'c') T.rond(S, q, 0, 6, C.rose, '#fff');
       T.trait(P, -0.6, 0, 20.6, 0, C.gris, 1); g = P.ctx; var w = Math.abs(P.px(0.7) - P.px(0)); g.fillStyle = C.bleu; for (i = 0; i <= 20; i++) { var y = mode === 'c' ? poisson(i) : (i === Nn ? 1 : 0); g.fillRect(P.px(i) - w / 2, P.py(y), w, P.py(0) - P.py(y)); }
     }
-    D.slider(ctl, 'amplitude |α|', 0, 3.3, 0.1, al, function (v) { return nf(v, 1); }, function (v) { al = v; dessiner(); });
+    D.slider(ctl, 'amplitude <span class="sym">|<i>α</i>|</span>', 0, 3.3, 0.1, al, function (v) { return nf(v, 1); }, function (v) { al = v; dessiner(); });
     var bt = T.boutons(ctl); T.choix(bt, [['c', 'État cohérent'], ['n', 'Nombre fixé']], 'c', function (v) { mode = v; dessiner(); });
     T.animer(host, function (dt) { t += dt; dessiner(); }, bt); dessiner(); T.suivre([S, P], dessiner);
   }

@@ -14,8 +14,8 @@
     };
     var S = T.cadre(host, 0.95, [-0.17, 1.17, -0.16, 1.113], 'Courbe de l\'impulsion en fonction de la vitesse. L\'aire sous la courbe, L, se remplit de bandes verticales ; l\'aire à gauche, H, de bandes horizontales.', 440);
     T.etq(S, 'vitesse', 1.16, -0.125, 'e', C.doux); T.etq(S, 'impulsion', -0.15, 1.075, 's', C.doux);
-    var ev = T.etq(S, '<i>v</i>', 0, 0, 'c', C.bleu), ep = T.etq(S, '<i>p</i>', 0, 0, 'c', C.ocre), edv = T.etq(S, 'd<i>v</i>', 0, 0, 'c', C.ocre), edp = T.etq(S, 'd<i>p</i>', 0, 0, 'e', C.bleu),
-      eL = T.etq(S, '<b><i>L</i></b>', 0, 0, 'c', '#8A4B00'), eH = T.etq(S, '<b><i>H</i></b>', 0, 0, 'c', C.bleu);
+    var ev = T.etq(S, '<span class="sym"><i>v</i></span>', 0, 0, 'c', C.bleu), ep = T.etq(S, '<span class="sym"><i>p</i></span>', 0, 0, 'c', C.ocre), edv = T.etq(S, '<span class="sym">d<i>v</i></span>', 0, 0, 'c', C.ocre), edp = T.etq(S, '<span class="sym">d<i>p</i></span>', 0, 0, 'e', C.bleu),
+      eL = T.etq(S, '<span class="sym"><b><i>L</i></b></span>', 0, 0, 'c', '#8A4B00'), eH = T.etq(S, '<span class="sym"><b><i>H</i></b></span>', 0, 0, 'c', C.bleu);
     function vit() { return k ? (k - 1 + f) / N : 0; }
     /* bande entre les vitesses a et b : verticale (sous la courbe) ou horizontale (à sa gauche) */
     function bande(a, b, verticale, coul) {
@@ -43,14 +43,14 @@
     }
     function phrase(L, H) {   // le total est celui des valeurs affichées, pour que la somme tombe juste
       L = Math.round(100 * L) / 100; H = Math.round(100 * H) / 100;
-      return '<b style="color:' + C.ocre + '"><i>L</i> = ' + nf(L, 2) + '</b> &nbsp; <b style="color:' + C.bleu + '"><i>H</i> = ' + nf(H, 2) + '</b> &nbsp; <i>L</i> + <i>H</i> = <i>pv</i> = <b>' + nf(L + H, 2) + '</b>';
+      return '<b style="color:' + C.ocre + '"><span class="sym"><i>L</i></span> = ' + nf(L, 2) + '</b> &nbsp; <b style="color:' + C.bleu + '"><span class="sym"><i>H</i></span> = ' + nf(H, 2) + '</b> &nbsp; <span class="sym"><i>L</i> + <i>H</i> = <i>pv</i></span> = <b>' + nf(L + H, 2) + '</b>';
     }
     function texte() { var v = vit(), P = v * LOIS[loi].p(v), L = LOIS[loi].L(v); info.innerHTML = phrase(L, P - L); }
     function tout() { dessiner(); texte(); }
     var info = T.infos(host, phrase(0, 0)), ctl = T.commandes(host);
-    var sl = D.slider(ctl, 'vitesse <i>v</i>', 0, 1, 1 / N, k / N, function (v) { return nf(v, 2); }, function (v) { k = Math.round(v * N); f = 1; repos = 0; an.marche(false); tout(); });
+    var sl = D.slider(ctl, 'vitesse <span class="sym"><i>v</i></span>', 0, 1, 1 / N, k / N, function (v) { return nf(v, 2); }, function (v) { k = Math.round(v * N); f = 1; repos = 0; an.marche(false); tout(); });
     var bt = T.boutons(ctl);
-    T.choix(bt, [['libre', 'Courbe quelconque'], ['newton', '<i>p</i> = <i>mv</i>']], loi, function (c) { loi = c; tout(); });
+    T.choix(bt, [['libre', 'Courbe quelconque'], ['newton', '<span class="sym"><i>p</i> = <i>mv</i></span>']], loi, function (c) { loi = c; tout(); });
     var an = T.animer(host, function (dt) {
       if (repos > 0) { repos -= dt; return; }                 // la bande posée reste un instant en évidence
       if (f >= 1) { if (k >= N) k = 0; k++; f = 0; sl.set(k / N); }
@@ -66,8 +66,8 @@
     var S = T.cadre(host, 0.32, [0, L, -1.35, 1.35], 'Paquet d\'ondes qui avance sur une corde rattachée au sol par des ressorts.');
     var d = T.duo(host);
     var R = T.cadre(d[0], 0.62, [-0.3, 5, -0.5, 5.4], 'Relation de dispersion : pulsation en fonction du vecteur d\'onde.', 300);
-    T.etq(R, 'k', 4.85, 0.35, 'c', C.doux); T.etq(R, 'ω', 0.3, 5.0, 'c', C.doux); var em = T.etq(R, 'm', -0.02, 1, 'e', C.rose);
-    var info = T.infos(d[1], 'énergie ω = <b>0,00</b><br>vitesse du paquet = <b>−0,00&nbsp;c</b>'), ctl = T.commandes(d[1]);
+    T.etq(R, '<span class="sym"><i>k</i></span>', 4.85, 0.35, 'c', C.doux); T.etq(R, '<span class="sym"><i>ω</i></span>', 0.3, 5.0, 'c', C.doux); var em = T.etq(R, '<span class="sym"><i>m</i></span>', -0.02, 1, 'e', C.rose);
+    var info = T.infos(d[1], 'énergie <span class="sym"><i>ω</i></span> = <b>0,00</b><br>vitesse du paquet = <b>−0,00&nbsp;<span class="sym"><i>c</i></span></b>'), ctl = T.commandes(d[1]);
     var xs = [], ys = new Float64Array(NX + 1), i;
     for (i = 0; i <= NX; i++) xs.push(L * i / NX);
     function preparer() {
@@ -93,9 +93,9 @@
       var v = k0 / (om(k0) || 1), w = om(k0); T.trait(R, k0 - 0.9 / Math.hypot(1, v), w - 0.9 * v / Math.hypot(1, v), k0 + 0.9 / Math.hypot(1, v), w + 0.9 * v / Math.hypot(1, v), C.bleu, 3);
       T.rond(R, k0, w, 5, C.bleu, '#fff'); em.pose(-0.02, Math.max(m, 0.3)); em.voir(m > 0.05);
     }
-    function texte() { var w = om(k0); info.innerHTML = 'énergie ω = <b>' + nf(w, 2) + '</b><br>vitesse du paquet = <b>' + nf(w ? k0 / w : 1, 2) + '&nbsp;c</b>'; }
-    D.slider(ctl, 'masse m', 0, 3, 0.1, m, function (v) { return nf(v, 1); }, function (v) { m = v; preparer(); dessiner(); texte(); });
-    D.slider(ctl, 'impulsion k', 0, 4, 0.1, k0, function (v) { return nf(v, 1); }, function (v) { k0 = v; preparer(); dessiner(); texte(); });
+    function texte() { var w = om(k0); info.innerHTML = 'énergie <span class="sym"><i>ω</i></span> = <b>' + nf(w, 2) + '</b><br>vitesse du paquet = <b>' + nf(w ? k0 / w : 1, 2) + '&nbsp;<span class="sym"><i>c</i></span></b>'; }
+    D.slider(ctl, 'masse <span class="sym"><i>m</i></span>', 0, 3, 0.1, m, function (v) { return nf(v, 1); }, function (v) { m = v; preparer(); dessiner(); texte(); });
+    D.slider(ctl, 'impulsion <span class="sym"><i>k</i></span>', 0, 4, 0.1, k0, function (v) { return nf(v, 1); }, function (v) { k0 = v; preparer(); dessiner(); texte(); });
     var bt = T.boutons(ctl);
     D.bouton(bt, '↺ Repartir', function () { t = 0; dessiner(); });
     T.animer(host, function (dt) { t += 3.2 * dt; if (t > 1.6 * L) t = 0; dessiner(); }, bt);

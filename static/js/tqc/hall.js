@@ -7,10 +7,10 @@
 
   /* ---------- douze électrons, un siège par quantum de flux ; marches en B = 12/ν (largeurs schématiques) ---------- */
   function Hall(host) {
-    var N = 12, B = 6, d = T.duo(host), S = T.cadre(d[0], 1, [0, 1, 0, 1], 'Rangées de sièges occupées par douze électrons.', 330), P = T.cadre(d[1], 1, [-5, 42, -0.35, 3.75], 'Résistance de Hall en fonction du champ magnétique.', 330), info = T.infos(host, '00 sièges par rangée. Remplissage ν = <b>0,00</b>, résistance <b>0,00</b> <i>h</i>/<i>e</i>².<br>Un siège sur trois est occupé. <b>Rien, dans ce dessin, n\'explique la marche.</b>'), ctl = T.commandes(host);
+    var N = 12, B = 6, d = T.duo(host), S = T.cadre(d[0], 1, [0, 1, 0, 1], 'Rangées de sièges occupées par douze électrons.', 330), P = T.cadre(d[1], 1, [-5, 42, -0.35, 3.75], 'Résistance de Hall en fonction du champ magnétique.', 330), info = T.infos(host, '00 sièges par rangée. Remplissage <span class="sym"><i>ν</i></span> = <b>0,00</b>, résistance <b>0,00</b> <span class="sym"><i>h</i>/<i>e</i>²</span>.<br>Un siège sur trois est occupé. <b>Rien, dans ce dessin, n\'explique la marche.</b>'), ctl = T.commandes(host);
     var M = [[3, 0.35, 1 / 4], [4, 0.45, 1 / 3], [6, 0.95, 1 / 2], [12, 3, 1], [18, 1, 1.5], [30, 0.9, 2.5], [36, 3, 3]];
-    T.etq(P, 'résistance (<i>h</i>/<i>e</i>²)', 0.8, 3.55, 's', C.doux); T.etq(P, 'champ →', 41.5, -0.18, 'e', C.doux); [1, 2, 3].forEach(function (q) { T.etq(P, String(q), -1, q, 'e', C.doux); });
-    T.etq(P, 'ν = 1', 13.2, 0.78, 'c', C.bleu); T.etq(P, 'ν = ⅓', 37.4, 2.76, 'c', C.rose); T.etq(P, 'ν = 2', 8, 0.36, 's', C.bleu); T.etq(S, 'énergie ↑', 0.03, 0.96, 's', C.doux);
+    T.etq(P, 'résistance (<span class="sym"><i>h</i>/<i>e</i>²</span>)', 0.8, 3.55, 's', C.doux); T.etq(P, 'champ →', 41.5, -0.18, 'e', C.doux); [1, 2, 3].forEach(function (q) { T.etq(P, String(q), -1, q, 'e', C.doux); });
+    T.etq(P, '<span class="sym"><i>ν</i></span> = 1', 13.2, 0.78, 'c', C.bleu); T.etq(P, '<span class="sym"><i>ν</i></span> = ⅓', 37.4, 2.76, 'c', C.rose); T.etq(P, '<span class="sym"><i>ν</i></span> = 2', 8, 0.36, 's', C.bleu); T.etq(S, 'énergie ↑', 0.03, 0.96, 's', C.doux);
     function R(b) { var i, a, c; for (i = 0; i < M.length; i++) { a = M[i]; if (Math.abs(b - a[0]) <= a[1]) return a[2]; if (b < a[0]) { if (!i) return b / N; c = M[i - 1]; var x0 = c[0] + c[1], x1 = a[0] - a[1], u = (b - x0) / (x1 - x0); u = u * u * (3 - 2 * u); return c[2] + u * (a[2] - c[2]); } } return b / N; }
     function dessiner() {
       T.effacer(S); T.effacer(P); var k = Math.round(B), i, j, reste = N, pas = Math.min(0.075, 0.94 / k), r = Math.min(7, 0.4 * pas * S.W);
@@ -20,10 +20,10 @@
       T.rond(P, B, R(B), 7, C.ocre, '#fff');
       var nu = N / B, m = '', e = Math.abs(nu - Math.round(nu)) < 0.02;
       if (e) m = Math.round(nu) === 1 ? 'Une rangée pleine, exactement.' : Math.round(nu) + ' rangées pleines, exactement.'; else if (Math.abs(nu - 1 / 3) < 0.005) m = 'Un siège sur trois est occupé. <b>Rien, dans ce dessin, n\'explique la marche.</b>'; else m = nu < 1 ? 'La première rangée n\'est même pas pleine.' : 'Une rangée est en partie vide.';
-      info.innerHTML = k + ' sièges par rangée. Remplissage ν = <b>' + nf(nu, 2) + '</b>, résistance <b>' + nf(R(B), 2) + '</b> <i>h</i>/<i>e</i>².<br>' + m;
+      info.innerHTML = k + ' sièges par rangée. Remplissage <span class="sym"><i>ν</i></span> = <b>' + nf(nu, 2) + '</b>, résistance <b>' + nf(R(B), 2) + '</b> <span class="sym"><i>h</i>/<i>e</i>²</span>.<br>' + m;
     }
     var sl = D.slider(ctl, 'champ magnétique (quanta de flux)', 3, 39, 1, B, function (x) { return nf(x, 0); }, function (x) { B = x; dessiner(); }), bt = T.boutons(ctl), inp = ctl.querySelector('input');
-    [[6, 'ν = 2'], [12, 'ν = 1'], [36, 'ν = ⅓']].forEach(function (q) { D.bouton(bt, q[1], function () { inp.value = q[0]; inp.dispatchEvent(new Event('input', { bubbles: true })); }); });
+    [[6, '<span class="sym"><i>ν</i></span> = 2'], [12, '<span class="sym"><i>ν</i></span> = 1'], [36, '<span class="sym"><i>ν</i></span> = ⅓']].forEach(function (q) { D.bouton(bt, q[1], function () { inp.value = q[0]; inp.dispatchEvent(new Event('input', { bubbles: true })); }); });
     dessiner(); T.suivre([S, P], dessiner);
   }
 
@@ -57,7 +57,7 @@
       T.trait(P, 0, 0, 2.7, 0, C.gris, 1); T.trait(P, 0, 0, 0, 2.1, C.gris, 1); T.trait(P, 0, 1, 2.65, 1, C.ocre, 1.6, [5, 4]);
       info.innerHTML = trou ? 'Électrons manquants autour du trou : <b>' + (nM < 500 ? '…' : nf(man / nM, 2)) + '</b> <span style="color:#64748B">(' + (nM < 500 ? 'patience' : 'moyenne de ' + (100 * Math.floor(nM / 100)).toLocaleString('fr-FR') + ' tirages') + ')</span>' : m === 0 ? 'Une foule sans règle : toutes les distances sont permises.' : m === 1 ? 'La rangée pleine : un tour de flèche. Les électrons s\'évitent.' : 'Trois tours de flèche. Les électrons s\'évitent <b>beaucoup</b>.';
     }
-    T.choix(T.boutons(ctl), [[0, 'Foule sans règle'], [1, '<i>m</i> = 1'], [3, '<i>m</i> = 3']], 3, function (x) { m = x; if (!m) trou = false; bT.disabled = !m; bT.textContent = trou ? 'Reboucher' : 'Percer un trou'; depart(); dessiner(); });
+    T.choix(T.boutons(ctl), [[0, 'Foule sans règle'], [1, '<span class="sym"><i>m</i></span> = 1'], [3, '<span class="sym"><i>m</i></span> = 3']], 3, function (x) { m = x; if (!m) trou = false; bT.disabled = !m; bT.textContent = trou ? 'Reboucher' : 'Percer un trou'; depart(); dessiner(); });
     var bt = T.boutons(ctl), bT = D.bouton(bt, 'Percer un trou', function () { trou = !trou; bT.textContent = trou ? 'Reboucher' : 'Percer un trou'; depart(); if (!an.anime) avance(); dessiner(); });
     function avance() { for (var i = 0; i < 3000; i++) { balaie(); mesure(); } }
     var vus = 0, an = T.animer(host, function () { var t = performance.now(), n = 0; while (n < 400 && performance.now() - t < 7) { balaie(); mesure(); n++; } if (++vus % 5 === 0) dessiner(); }, bt);

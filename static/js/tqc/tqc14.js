@@ -22,7 +22,7 @@
   function Mumu(host) {
     var mode = 'm', B = 24, H = new Float64Array(B), tot = 0, tra = [], S = T.cadre(host, 0.42, [-5, 5, -2.1, 2.1], 'Collision et traces des muons.', 600), P = T.cadre(host, 0.36, [-1.08, 1.08, -0.12, 1.75], 'Histogramme des angles.', 600), info = T.infos(host, 'Collisions : <b>00 000</b>. En vert, les spins.'), ctl = T.commandes(host);
     var F = { m: function (c) { return 0.375 * (1 + c * c); }, a: function (c) { return 0.375 * (1 + c) * (1 + c); }, b: function (c) { return 0.375 * (1 - c) * (1 - c); } }, mx = { m: 0.75, a: 1.5, b: 1.5 }, dur = 0;
-    T.etq(S, 'e⁻', -4.8, 0.3, 's', C.bleu); T.etq(S, 'e⁺', 4.8, 0.3, 'e', C.ocre); T.etq(P, 'cos θ', 1.05, -0.05, 'e', C.doux); T.etq(P, 'fréquence', -1.05, 1.62, 's', C.doux);
+    T.etq(S, '<span class="sym"><i>e</i>⁻</span>', -4.8, 0.3, 's', C.bleu); T.etq(S, '<span class="sym"><i>e</i>⁺</span>', 4.8, 0.3, 'e', C.ocre); T.etq(P, '<span class="sym">cos <i>θ</i></span>', 1.05, -0.05, 'e', C.doux); T.etq(P, 'fréquence', -1.05, 1.62, 's', C.doux);
     function tirer() { var c, k = 0; do { c = 2 * Math.random() - 1; } while (Math.random() * mx[mode] > F[mode](c) && k++ < 200); H[Math.min(B - 1, ((c + 1) / 2 * B) | 0)]++; tot++; return c; }
     function reset() { H.fill(0); tot = 0; tra = []; }
     function dessiner() {

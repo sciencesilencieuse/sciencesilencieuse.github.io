@@ -25,7 +25,7 @@
     }
     var sol = 0;
     T.choix(T.boutons(ctl), [[0, 'Électron'], [1, 'Neutrino de Dirac'], [2, 'Neutrino de Majorana']], 2, function (k) { type = k; dessiner(); });
-    D.slider(ctl, 'votre vitesse (fraction de <i>c</i>)', -0.5, 0.95, 0.01, w, function (q) { return nf(q, 2); }, function (q) { w = q; dessiner(); });
+    D.slider(ctl, 'votre vitesse (fraction de <span class="sym"><i>c</i></span>)', -0.5, 0.95, 0.01, w, function (q) { return nf(q, 2); }, function (q) { w = q; dessiner(); });
     T.animer(host, function (dt) { x += 0.9 * vit() * dt; sol += 0.9 * w * dt; if (x > 1.75) x = -1.75; if (x < -1.75) x = 1.75; dessiner(); }, T.boutons(ctl)); x = -0.3; dessiner(); T.suivre([S, P], dessiner);
   }
 

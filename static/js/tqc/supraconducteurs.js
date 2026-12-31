@@ -65,7 +65,7 @@
       }
       T.rond(S, -P / 2, 0, 3, C.bleu); T.rond(S, P / 2, 0, 3, C.vert);
     }
-    D.slider(ctl, 'impulsion totale (en p<sub>F</sub>)', 0, 0.8, 0.01, 0, function (v) { return nf(v, 2); }, function (v) { P = v; calcul(); dessiner(); });
+    D.slider(ctl, 'impulsion totale (en <span class="sym"><i>p</i><sub>F</sub></span>)', 0, 0.8, 0.01, 0, function (v) { return nf(v, 2); }, function (v) { P = v; calcul(); dessiner(); });
     calcul(); T.animer(host, function (dt) { tps += dt; if (tps > 0.45) { tps = 0; saut(); dessiner(); } }, T.boutons(ctl)); dessiner(); T.suivre(S, dessiner);
   }
 
@@ -74,8 +74,8 @@
   function second(la, d, Te) { var n = 400, h = 1 / n, s = 0; for (var i = 0; i < n; i++) { var x = (i + 0.5) * h, E = Math.sqrt(x * x + d * d); s += h * th(E / (2 * Te)) / E; } return la * d * s; }
   function gap(la, Te) { var a = 1e-4, b = 3; if (second(la, a, Te) < a) return 0; for (var i = 0; i < 40; i++) { var m = (a + b) / 2; if (second(la, m, Te) > m) a = m; else b = m; } return a; }
   function Fleches(host) {
-    var la = 0.6, Te = 0.01, d = 0.02, N = 25, Tc = 0, X = 1.35, etroit = host.clientWidth < 480, S = T.cadre(host, etroit ? 0.34 : 0.2, [-X - 0.05, X + 0.05, -0.29, 0.25], 'Rangée de flèches autour de la surface de Fermi.', 640), P = T.cadre(host, etroit ? 0.6 : 0.36, [-X - 0.05, X + 0.05, etroit ? -0.24 : -0.16, 1.45], 'Énergie d\'un électron isolé.', 640), info = T.infos(host, 'Δ = <b>0,000</b> ħω<sub>D</sub>. <b>Plus d\'accord possible</b> : le métal est redevenu ordinaire. Température critique : 0,000 ; rapport 2Δ(0)/k<sub>B</sub>T<sub>c</sub> = <b>0,00</b>.'), ctl = T.commandes(host);
-    T.etq(S, 'places occupées', -X, -0.245, 's', C.doux); T.etq(S, 'places vides', X, -0.245, 'e', C.doux); T.etq(P, 'énergie <i>E</i>', 0.03, 1.38, 's', C.doux); T.etq(P, 'ξ, énergie depuis la surface de Fermi', X, etroit ? -0.12 : -0.085, 'e', C.doux); var ld = T.etq(P, 'Δ', 0.05, 0.1, 's', C.rose);
+    var la = 0.6, Te = 0.01, d = 0.02, N = 25, Tc = 0, X = 1.35, etroit = host.clientWidth < 480, S = T.cadre(host, etroit ? 0.34 : 0.2, [-X - 0.05, X + 0.05, -0.29, 0.25], 'Rangée de flèches autour de la surface de Fermi.', 640), P = T.cadre(host, etroit ? 0.6 : 0.36, [-X - 0.05, X + 0.05, etroit ? -0.24 : -0.16, 1.45], 'Énergie d\'un électron isolé.', 640), info = T.infos(host, '<span class="sym">Δ</span> = <b>0,000</b> <span class="sym"><i>ħω</i><sub>D</sub></span>. <b>Plus d\'accord possible</b> : le métal est redevenu ordinaire. Température critique : 0,000 ; rapport <span class="sym">2Δ(0)/<i>k</i><sub>B</sub><i>T</i><sub><i>c</i></sub></span> = <b>0,00</b>.'), ctl = T.commandes(host);
+    T.etq(S, 'places occupées', -X, -0.245, 's', C.doux); T.etq(S, 'places vides', X, -0.245, 'e', C.doux); T.etq(P, 'énergie <span class="sym"><i>E</i></span>', 0.03, 1.38, 's', C.doux); T.etq(P, '<span class="sym"><i>ξ</i></span>, énergie depuis la surface de Fermi', X, etroit ? -0.12 : -0.085, 'e', C.doux); var ld = T.etq(P, '<span class="sym">Δ</span>', 0.05, 0.1, 's', C.rose);
     function critique() { var a = 0.001, b = 1.5; for (var i = 0; i < 30; i++) { var m = (a + b) / 2; if (gap(la, m) > 0) a = m; else b = m; } Tc = a; }
     function dessiner() {
       T.effacer(S); T.trait(S, 0, -0.29, 0, 0.25, C.pale, 1.5, [5, 4]);
@@ -83,10 +83,10 @@
       T.effacer(P); T.trait(P, -X, 0, X, 0, C.gris, 1); T.trait(P, 0, 0, 0, 1.45, C.gris, 1);
       if (d > 0.01) { var g = P.ctx; g.fillStyle = 'rgba(151,14,83,.10)'; g.fillRect(P.px(-X), P.py(d), P.px(X) - P.px(-X), P.py(0) - P.py(d)); }
       T.trace(P, Math.abs, -1.3, 1.3, 200, C.gris, 1.6, [6, 5]); T.trace(P, function (x) { return Math.sqrt(x * x + d * d); }, -1.3, 1.3, 260, C.bleu, 2.8); ld.pose(0.04, Math.max(0.09, d / 2)); ld.voir(d > 0.06);
-      info.innerHTML = 'Δ = <b>' + nf(d, 3) + '</b> ħω<sub>D</sub>. ' + (Te < Tc ? 'Les flèches se tiennent.' : '<b>Plus d\'accord possible</b> : le métal est redevenu ordinaire.') + ' Température critique : ' + nf(Tc, 3) + ' ; rapport 2Δ(0)/k<sub>B</sub>T<sub>c</sub> = <b>' + nf(2 * gap(la, 0.002) / Tc, 2) + '</b>.';
+      info.innerHTML = '<span class="sym">Δ</span> = <b>' + nf(d, 3) + '</b> <span class="sym"><i>ħω</i><sub>D</sub></span>. ' + (Te < Tc ? 'Les flèches se tiennent.' : '<b>Plus d\'accord possible</b> : le métal est redevenu ordinaire.') + ' Température critique : ' + nf(Tc, 3) + ' ; rapport <span class="sym">2Δ(0)/<i>k</i><sub>B</sub><i>T</i><sub><i>c</i></sub></span> = <b>' + nf(2 * gap(la, 0.002) / Tc, 2) + '</b>.';
     }
-    D.slider(ctl, 'attraction λ', 0.25, 0.8, 0.01, la, function (v) { return nf(v, 2); }, function (v) { la = v; critique(); if (T.calme) d = gap(la, Te); dessiner(); });
-    D.slider(ctl, 'température (en ħω<sub>D</sub>/k<sub>B</sub>)', 0.005, 0.4, 0.005, 0.01, function (v) { return nf(v, 3); }, function (v) { Te = v; if (T.calme) d = gap(la, Te); dessiner(); });
+    D.slider(ctl, 'attraction <span class="sym"><i>λ</i></span>', 0.25, 0.8, 0.01, la, function (v) { return nf(v, 2); }, function (v) { la = v; critique(); if (T.calme) d = gap(la, Te); dessiner(); });
+    D.slider(ctl, 'température (en <span class="sym"><i>ħω</i><sub>D</sub>/<i>k</i><sub>B</sub></span>)', 0.005, 0.4, 0.005, 0.01, function (v) { return nf(v, 3); }, function (v) { Te = v; if (T.calme) d = gap(la, Te); dessiner(); });
     critique(); if (T.calme) d = gap(la, Te);
     T.animer(host, function (dt) { var s = Math.max(second(la, d, Te), 0) - d; d += 5 * dt * s; if (d < 0.004) d = 0.004; dessiner(); }, null, true); dessiner(); T.suivre([S, P], dessiner);
   }
@@ -125,8 +125,8 @@
 
   /* ---------- Josephson : jonction amortie, δ'' = I − sin δ − γ δ' ---------- */
   function Josephson(host) {
-    var I = 0.6, d = 0, w = 0, t = 0, h = [], moy = 0, G = 1.1, du = T.duo(host), S = T.cadre(du[0], 0.92, [-1.45, 1.45, -1.38, 1.3], 'Pendule équivalent.', 300), Q = T.cadre(du[1], 0.92, [-2, 2, -1.75, 1.93], 'Les deux phases.', 300), P = T.cadre(host, 0.24, [0, 20, -0.7, 3.1], 'Tension en fonction du temps.', 600), info = T.infos(host, ['Courant : 0,00 <i>I<sub>c</sub></i>. L\'écart tourne sans fin : <b>une tension apparaît</b>, et elle oscille.', 'Courant : 0,00 <i>I<sub>c</sub></i>. L\'écart s\'arrête à <b>00°</b> : le courant passe, <b>sans tension</b>.']), ctl = T.commandes(host);
-    T.etq(S, 'le pendule', -1.4, 1.2, 's', C.doux); T.etq(Q, 'θ₁', -1, -1.35, 'c', C.bleu); T.etq(Q, 'θ₂', 1, -1.35, 'c', C.rose); T.etq(Q, 'les deux phases', 0, 1.75, 'c', C.doux); T.etq(P, 'tension', 0.15, 2.85, 's', C.rose);
+    var I = 0.6, d = 0, w = 0, t = 0, h = [], moy = 0, G = 1.1, du = T.duo(host), S = T.cadre(du[0], 0.92, [-1.45, 1.45, -1.38, 1.3], 'Pendule équivalent.', 300), Q = T.cadre(du[1], 0.92, [-2, 2, -1.75, 1.93], 'Les deux phases.', 300), P = T.cadre(host, 0.24, [0, 20, -0.7, 3.1], 'Tension en fonction du temps.', 600), info = T.infos(host, ['Courant : 0,00 <span class="sym"><i>I</i><sub><i>c</i></sub></span>. L\'écart tourne sans fin : <b>une tension apparaît</b>, et elle oscille.', 'Courant : 0,00 <span class="sym"><i>I</i><sub><i>c</i></sub></span>. L\'écart s\'arrête à <b>00°</b> : le courant passe, <b>sans tension</b>.']), ctl = T.commandes(host);
+    T.etq(S, 'le pendule', -1.4, 1.2, 's', C.doux); T.etq(Q, '<span class="sym"><i>θ</i>₁</span>', -1, -1.35, 'c', C.bleu); T.etq(Q, '<span class="sym"><i>θ</i>₂</span>', 1, -1.35, 'c', C.rose); T.etq(Q, 'les deux phases', 0, 1.75, 'c', C.doux); T.etq(P, 'tension', 0.15, 2.85, 's', C.rose);
     function pas(dt) {
       var n = 8, k = dt * 2.6 / n; while (n--) { w += k * (I - Math.sin(d) - G * w); d += k * w; t += k; } h.push([t, w]); while (h.length && h[0][0] < t - 20) h.shift(); moy += (w - moy) * Math.min(1, dt * 0.7); dessiner();
     }
@@ -135,9 +135,9 @@
       if (I > 0.03) { g.strokeStyle = C.ocre; g.lineWidth = 3; var a = Math.min(4.6, 2.2 * I), r = Math.abs(S.px(0.34) - S.px(0)); g.beginPath(); g.arc(S.px(0), S.py(0), r, Math.PI / 2, Math.PI / 2 - a, true); g.stroke(); var f = -Math.PI / 2 + a; T.fleche(S, 0.34 * Math.cos(f - 0.25), 0.34 * Math.sin(f - 0.25), 0.34 * Math.cos(f + 0.12), 0.34 * Math.sin(f + 0.12), C.ocre, 3, 10); }
       T.effacer(Q); g = Q.ctx; [[-1, 0, C.bleu], [1, d, C.rose]].forEach(function (q) { g.fillStyle = '#F6F8FA'; g.strokeStyle = C.gris; g.lineWidth = 1.4; g.beginPath(); g.arc(Q.px(q[0]), Q.py(0), Math.abs(Q.px(0.86) - Q.px(0)), 0, TAU); g.fill(); g.stroke(); T.fleche(Q, q[0], 0, q[0] - 0.8 * Math.sin(q[1]), 0.8 * Math.cos(q[1]), q[2], 3.4, 12); });
       T.effacer(P); T.trait(P, 0, 0, 20, 0, C.gris, 1); if (h.length > 1) { var t1 = t - 20; T.courbe(P, h.map(function (q) { return q[0] - t1; }), h.map(function (q) { return D.clamp(q[1], -0.6, 3); }), C.rose, 2.2); }
-      info.innerHTML = I <= 1 ? 'Courant : ' + nf(I, 2) + ' <i>I<sub>c</sub></i>. L\'écart s\'arrête à <b>' + nf(Math.asin(Math.min(1, I)) * 360 / TAU, 0) + '°</b> : le courant passe, <b>sans tension</b>.' : 'Courant : ' + nf(I, 2) + ' <i>I<sub>c</sub></i>. L\'écart tourne sans fin : <b>une tension apparaît</b>, et elle oscille.';
+      info.innerHTML = I <= 1 ? 'Courant : ' + nf(I, 2) + ' <span class="sym"><i>I</i><sub><i>c</i></sub></span>. L\'écart s\'arrête à <b>' + nf(Math.asin(Math.min(1, I)) * 360 / TAU, 0) + '°</b> : le courant passe, <b>sans tension</b>.' : 'Courant : ' + nf(I, 2) + ' <span class="sym"><i>I</i><sub><i>c</i></sub></span>. L\'écart tourne sans fin : <b>une tension apparaît</b>, et elle oscille.';
     }
-    D.slider(ctl, 'courant imposé (en <i>I<sub>c</sub></i>)', 0, 2, 0.01, I, function (v) { return nf(v, 2); }, function (v) { I = v; dessiner(); });
+    D.slider(ctl, 'courant imposé (en <span class="sym"><i>I</i><sub><i>c</i></sub></span>)', 0, 2, 0.01, I, function (v) { return nf(v, 2); }, function (v) { I = v; dessiner(); });
     T.animer(host, pas, T.boutons(ctl)); for (var i = 0; i < 200; i++) pas(1 / 30); T.suivre([S, Q, P], dessiner);
   }
   T.poser({ 'tq-sillage': Sillage, 'tq-pelure': Pelure, 'tq-fleches': Fleches, 'tq-meissner': Meissner, 'tq-josephson': Josephson });

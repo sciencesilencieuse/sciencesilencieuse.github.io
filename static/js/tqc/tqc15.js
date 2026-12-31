@@ -42,7 +42,7 @@
       T.trace(S, function (a) { var s = Math.sin(a * Math.PI / 360), f = F(qR * s); return Math.max(-6, -4 * l(s) + l(1 - v * v * s * s) + 2 * l(Math.abs(f))); }, 8, 179.5, 700, C.rose, 2.6);
       info.innerHTML = 'Demi-tour : <b>' + nf(100 * (1 - v * v) * Math.pow(F(qR), 2), 2) + ' %</b> de ce que prévoit Rutherford.';
     }
-    D.slider(ctl, 'vitesse (en c)', 0.01, 1, 0.01, v, function (x) { return nf(x, 2); }, function (x) { v = Math.min(x, 0.99999); dessiner(); }); D.slider(ctl, 'taille du noyau (2pR)', 0, 14, 0.1, qR, function (x) { return nf(x, 1); }, function (x) { qR = x; dessiner(); }); dessiner(); T.suivre(S, dessiner);
+    D.slider(ctl, 'vitesse (en <span class="sym"><i>c</i></span>)', 0.01, 1, 0.01, v, function (x) { return nf(x, 2); }, function (x) { v = Math.min(x, 0.99999); dessiner(); }); D.slider(ctl, 'taille du noyau (2pR)', 0, 14, 0.1, qR, function (x) { return nf(x, 1); }, function (x) { qR = x; dessiner(); }); dessiner(); T.suivre(S, dessiner);
   }
 
   function Compton(host) {
@@ -65,17 +65,17 @@
 
   function Mandelstam(host) {
     var d = document.createElement('div'); d.style.cssText = 'display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.6em;align-items:center'; host.appendChild(d); var h1 = d.appendChild(D.el('div')), h2 = d.appendChild(D.el('div'));
-    var S = T.cadre(h1, 0.94, [-1, 1, -0.94, 0.94], 'Plan de Mandelstam.', 380), P = T.cadre(h2, 1.1, [-1.2, 1.2, -1.32, 1.32], 'Le phénomène correspondant.', 260), info = T.infos(host, 's = <b>−0,00</b>, t = <b>−0,00</b>, u = <b>−0,00</b>. La formule vaut 000,0, mais aucun angle ne correspond.'), pt = [0.45, -0.42];
+    var S = T.cadre(h1, 0.94, [-1, 1, -0.94, 0.94], 'Plan de Mandelstam.', 380), P = T.cadre(h2, 1.1, [-1.2, 1.2, -1.32, 1.32], 'Le phénomène correspondant.', 260), info = T.infos(host, '<span class="sym"><i>s</i></span> = <b>−0,00</b>, <span class="sym"><i>t</i></span> = <b>−0,00</b>, <span class="sym"><i>u</i></span> = <b>−0,00</b>. La formule vaut 000,0, mais aucun angle ne correspond.'), pt = [0.45, -0.42];
     // s, t, u : distances signées à trois droites concourantes
     var ns = [Math.cos(-Math.PI / 6), Math.sin(-Math.PI / 6)], nt = [0, 1], nu = [-Math.cos(Math.PI / 6), -0.5]; function dot(a, b) { return a[0] * b[0] + a[1] * b[1]; }
     var im = document.createElement('canvas'); im.width = im.height = 120; (function () { var g = im.getContext('2d'), I = g.createImageData(120, 120), i, j; for (j = 0; j < 120; j++) for (i = 0; i < 120; i++) { var p = [(i + 0.5) / 60 - 1, (1 - (j + 0.5) / 60) * 0.94], s = dot(p, ns), t = dot(p, nt), u = dot(p, nu), f = 2 * (t * t + u * u) / Math.max(1e-5, s * s), v = Math.min(1, Math.max(0, Math.log(f) / Math.LN10 / 2.4)), phy = (s > 0 && t < 0 && u < 0) || (t > 0 && s < 0 && u < 0) || (u > 0 && s < 0 && t < 0), k = 4 * (j * 120 + i), a = phy ? 1 : 0.28, w = 255; I.data[k] = w + a * (238 - 90 * v - w) ; I.data[k + 1] = w + a * (242 - 205 * v - w); I.data[k + 2] = w + a * (250 - 160 * v - w); I.data[k + 3] = 255; } g.putImageData(I, 0, 0); })();
-    T.etq(S, 's > 0', 0.72, -0.36, 'c', C.encre); T.etq(S, 't > 0', 0, 0.82, 'c', C.encre); T.etq(S, 'u > 0', -0.72, -0.36, 'c', C.encre);
+    T.etq(S, '<span class="sym"><i>s</i></span> > 0', 0.72, -0.36, 'c', C.encre); T.etq(S, '<span class="sym"><i>t</i></span> > 0', 0, 0.82, 'c', C.encre); T.etq(S, '<span class="sym"><i>u</i></span> > 0', -0.72, -0.36, 'c', C.encre);
     var L = [T.etq(P, '', 0, -1.18, 'c', C.bleu), T.etq(P, '', 0, 1.18, 'c', C.rose)];
     function dessiner() {
       T.effacer(S); var g = S.ctx; g.imageSmoothingEnabled = true; g.drawImage(im, S.px(-1), S.py(0.94), S.px(1) - S.px(-1), S.py(-0.94) - S.py(0.94)); [ns, nt, nu].forEach(function (n) { T.trait(S, -1.4 * n[1], 1.4 * n[0], 1.4 * n[1], -1.4 * n[0], C.bleu, 1.4); }); T.rond(S, pt[0], pt[1], 8, C.ocre, '#fff');
       var s = dot(pt, ns), t = dot(pt, nt), u = dot(pt, nu), k = s > 0 && t < 0 && u < 0 ? 0 : t > 0 && s < 0 && u < 0 ? 1 : u > 0 && s < 0 && t < 0 ? 2 : -1, f = 2 * (t * t + u * u) / (s * s);
-      T.effacer(P); if (k < 0) { L[0].texte('aucune expérience'); L[1].texte(''); info.innerHTML = 's = <b>' + nf(s, 2) + '</b>, t = <b>' + nf(t, 2) + '</b>, u = <b>' + nf(u, 2) + '</b>. La formule vaut ' + nf(f, 1) + ', mais aucun angle ne correspond.'; return; }
-      var E = [s, t, u][k], tr = [t, s, s][k], c = 1 + 2 * tr / E, si = Math.sqrt(Math.max(0, 1 - c * c)), n = [['e⁻ + e⁺', 'μ⁻ + μ⁺'], ['e⁻ + μ⁻', 'e⁻ + μ⁻'], ['e⁻ + μ⁺', 'e⁻ + μ⁺']][k]; L[0].texte(n[0] + ' →'); L[1].texte('→ ' + n[1]);
+      T.effacer(P); if (k < 0) { L[0].texte('aucune expérience'); L[1].texte(''); info.innerHTML = '<span class="sym"><i>s</i></span> = <b>' + nf(s, 2) + '</b>, <span class="sym"><i>t</i></span> = <b>' + nf(t, 2) + '</b>, <span class="sym"><i>u</i></span> = <b>' + nf(u, 2) + '</b>. La formule vaut ' + nf(f, 1) + ', mais aucun angle ne correspond.'; return; }
+      var E = [s, t, u][k], tr = [t, s, s][k], c = 1 + 2 * tr / E, si = Math.sqrt(Math.max(0, 1 - c * c)), n = [['<span class="sym"><i>e</i>⁻</span> + <span class="sym"><i>e</i>⁺</span>', '<span class="sym"><i>μ</i>⁻</span> + <span class="sym"><i>μ</i>⁺</span>'], ['<span class="sym"><i>e</i>⁻</span> + <span class="sym"><i>μ</i>⁻</span>', '<span class="sym"><i>e</i>⁻</span> + <span class="sym"><i>μ</i>⁻</span>'], ['<span class="sym"><i>e</i>⁻</span> + <span class="sym"><i>μ</i>⁺</span>', '<span class="sym"><i>e</i>⁻</span> + <span class="sym"><i>μ</i>⁺</span>']][k]; L[0].texte(n[0] + ' →'); L[1].texte('→ ' + n[1]);
       T.fleche(P, -1.1, 0, -0.12, 0, C.bleu, 3, 10); T.fleche(P, 1.1, 0, 0.12, 0, C.bleu, 3, 10); T.fleche(P, 0, 0, 0.95 * c, 0.95 * si, C.rose, 3, 10); T.fleche(P, 0, 0, -0.95 * c, -0.95 * si, C.rose, 3, 10); T.rond(P, 0, 0, 5, C.encre);
       info.innerHTML = (k ? 'Une <b>collision</b>' : 'Une <b>annihilation</b>') + ', angle <b>' + nf(Math.acos(D.clamp(c, -1, 1)) * 180 / Math.PI, 0) + '°</b>. La formule vaut <b>' + (f > 9999 ? 'plus de 10 000' : nf(f, f < 10 ? 2 : 0)) + '</b>.';
     }

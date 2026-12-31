@@ -54,7 +54,7 @@
     var U = 4, d = T.duo(host);
     var S = T.cadre(d[0], 0.78, [-0.9, 12.4, -2.35, 0.75], 'Énergies de l\'état à spins opposés et de l\'état à spins parallèles en fonction de U.');
     var P = T.cadre(d[1], 0.78, [0, 10, 0, 7.8], 'Deux sites et la probabilité de double occupation.');
-    T.etq(S, 'U / t', 12.2, 0.5, 'e', C.doux); T.etq(S, 'E / t', 0.25, 0.58, 's', C.doux);
+    T.etq(S, '<span class="sym"><i>U</i>/<i>t</i></span>', 12.2, 0.5, 'e', C.doux); T.etq(S, '<span class="sym"><i>E</i>/<i>t</i></span>', 0.25, 0.58, 's', C.doux);
     T.etq(S, '−2', -0.15, -2, 'e', C.doux); T.etq(S, '−1', -0.15, -1, 'e', C.doux);
     T.etq(S, 'parallèles', 6.6, 0.22, 'c', C.bleu); T.etq(S, 'opposés', 5.2, -1.45, 'c', C.rose);
     function E(u) { return u / 2 - Math.sqrt(u * u + 16) / 2; }
@@ -71,10 +71,10 @@
       g.fillStyle = C.ocre; g.fillRect(P.px(6.5), P.py(1 + 5.3 * p), P.px(2) - P.px(0), P.py(1) - P.py(1 + 5.3 * p));
       T.trait(P, 0.6, 1, 9.4, 1, C.gris, 1.5);
       e1.texte('<b>' + nf(100 * (1 - p), 0) + '&nbsp;%</b>'); e2.texte('<b>' + nf(100 * p, 0) + '&nbsp;%</b>');
-      info.innerHTML = 'Gain des spins opposés&nbsp;: <b>' + nf(-E(U), 2) + '&nbsp;t</b><br>' + (U > 2 ? 'L\'approximation 4t²/U, en pointillés, donne ' + nf(4 / U, 2) + '&nbsp;t.' : 'Répulsion trop faible pour l\'approximation 4t²/U.');
+      info.innerHTML = 'Gain des spins opposés&nbsp;: <b>' + nf(-E(U), 2) + '&nbsp;<span class="sym"><i>t</i></span></b><br>' + (U > 2 ? 'L\'approximation <span class="sym">4<i>t</i>²/<i>U</i></span>, en pointillés, donne ' + nf(4 / U, 2) + '&nbsp;<span class="sym"><i>t</i></span>.' : 'Répulsion trop faible pour l\'approximation <span class="sym">4<i>t</i>²/<i>U</i></span>.');
     }
-    var ctl = T.commandes(host), info = T.infos(host, '<br>Répulsion trop faible pour l\'approximation 4t²/U.');
-    D.slider(ctl, 'répulsion U / t', 0, 12, 0.1, U, function (v) { return nf(v, 1); }, function (v) { U = v; dessiner(); });
+    var ctl = T.commandes(host), info = T.infos(host, '<br>Répulsion trop faible pour l\'approximation <span class="sym">4<i>t</i>²/<i>U</i></span>.');
+    D.slider(ctl, 'répulsion <span class="sym"><i>U</i>/<i>t</i></span>', 0, 12, 0.1, U, function (v) { return nf(v, 1); }, function (v) { U = v; dessiner(); });
     dessiner(); T.suivre([S, P], dessiner);
   }
   T.poser({ 'tq-chaine': Chaine, 'tq-hubbard': Hubbard });
