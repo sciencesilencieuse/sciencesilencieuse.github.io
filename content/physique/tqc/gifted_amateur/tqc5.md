@@ -198,13 +198,21 @@ Le mot «&nbsp;jauge&nbsp;» vient des étalons de longueur. En 1918, Hermann We
 
 ### Un champ qui agit là où il n'est pas
 
-Le potentiel $A\_\mu$ n'est-il qu'un intermédiaire de calcul&nbsp;? Prenons un long solénoïde. Le champ magnétique y est enfermé&nbsp;; dehors, $\boldsymbol{B}=0$, mais $\boldsymbol{A}\neq0$. Lançons un faisceau d'électrons que l'on sépare en deux, une moitié passant à gauche du solénoïde, l'autre à droite. Aucun électron ne traverse le champ.
+Le potentiel $A\_\mu$ n'est-il qu'un intermédiaire de calcul&nbsp;? Prenons un long solénoïde, et regardons-le par le bout. Le champ magnétique y est enfermé. Dehors, $\boldsymbol{B}=0$, mais $\boldsymbol{A}\neq0$&nbsp;: un tour complet doit donner le flux enfermé, il faut donc bien des taux non nuls sur les routes qui l'entourent. Lançons des électrons, et séparons l'onde de chacun en deux&nbsp;: une moitié contourne le solénoïde d'un côté, l'autre moitié de l'autre. Rien ne traverse le champ.
 
-Pourtant, faire le tour du solénoïde, c'est faire un tour de change. La différence de phase entre les deux chemins est
+Chaque moitié emporte pourtant sa flèche, et $\boldsymbol{A}$ la tourne en chemin. D'un côté, on avance avec $\boldsymbol{A}$&nbsp;; de l'autre, contre lui. Les deux flèches étaient parties d'accord, elles arrivent décalées. De combien&nbsp;? Aller par un chemin et revenir par l'autre, c'est faire le tour du solénoïde&nbsp;: un tour de change. L'écart est donc
 
 <p>$$\Delta\varphi = q\oint\boldsymbol{A}\cdot{\mathrm{d}}\boldsymbol{x} = q\,\Phi$$</p>
 
-où $\Phi$ est le flux enfermé. Quand on branche le solénoïde, les franges d'interférence **se déplacent**. L'expérience a été faite. C'est l'**effet Aharonov-Bohm** (1959), et il répond à la question&nbsp;: ce qui est réel n'est ni tout à fait $\boldsymbol{B}$, ni tout à fait $\boldsymbol{A}$, mais la phase accumulée le long des boucles.
+où $\Phi$ est le flux enfermé. Quand on branche le solénoïde, les franges d'interférence **se déplacent**.
+
+<div class="dyn-fig">
+<div class="fig-titre">Contourner le champ sans le toucher</div>
+<div class="tq-solenoide"></div>
+<p class="dyn-cap">Le solénoïde est en jaune, le potentiel $\boldsymbol{A}$ en violet. On ne dessine que la rotation due à $\boldsymbol{A}$. Le cadran compare les deux flèches à l'arrivée, leur écart est en rose. L'écran est sombre là où tombent les électrons. Faites varier le flux&nbsp;: les franges glissent, et le point rose suit la frange centrale. Changez ensuite les origines pour repousser $\boldsymbol{A}$ d'un seul côté&nbsp;: les deux flèches tournent autrement, mais ni leur écart ni les franges ne bougent.</p>
+</div>
+
+L'expérience a été faite. C'est l'**effet Aharonov-Bohm** (1959), et il répond à la question. Ce qui est réel n'est pas tout à fait $\boldsymbol{B}$, nul partout où passent les électrons. Ce n'est pas tout à fait $\boldsymbol{A}$ non plus, puisqu'un changement d'origines suffit à le faire disparaître d'un chemin. C'est la phase accumulée **le long des boucles**. La [partie&nbsp;10](../tqc10/) y reviendra.
 
 ### Le couplage minimal
 

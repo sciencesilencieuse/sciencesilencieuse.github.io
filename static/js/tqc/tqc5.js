@@ -1,4 +1,4 @@
-/* TQC, partie 5 : phases sur un réseau et champ de jauge (tq-jauge), tour de quatre villes (tq-tour). Nécessite dynsys.js et commun.js.
+/* TQC, partie 5 : phases sur un réseau et champ de jauge (tq-jauge), tour de quatre villes (tq-tour), solénoïde contourné (tq-solenoide). Nécessite dynsys.js et commun.js.
    Lien rose = désaccord entre deux flèches voisines, donc énergie ; pastille violette = taux de change A porté par le lien. */
 (function () {
   'use strict';
@@ -166,5 +166,75 @@
     dessiner(); if (T.calme) finir(); T.suivre([S, L], dessiner);
     T.animer(host, pas, null, true);
   }
-  T.poser({ 'tq-jauge': Jauge, 'tq-tour': Tour });
+  /* Un électron contourne un solénoïde des deux côtés à la fois. Hors du solénoïde, A = Φ f(angle)/r, perpendiculaire au rayon :
+     B y est nul quelle que soit f, et f d'intégrale 1 sur un tour. Choisir f, c'est choisir les origines.
+     cote : 0 = A tout autour (f constante), 1 = A au-dessus seulement, -1 = au-dessous seulement. */
+  function Solenoide(host) {
+    var RAD = Math.PI / 180, PI = Math.PI, H = 0.66, KAP = TAU / 0.46, flux = 120 * RAD, cote = 0, but = 0, p = 0, enRoute = true, d = T.duo(host);
+    d[0].style.flex = '2.3 1 19rem'; d[1].style.flex = '1 1 10rem'; d[1].style.alignSelf = 'center';
+    var S = T.cadre(d[0], 1.9 / 2.95, [-0.18, 2.77, -0.95, 0.95], 'Un solénoïde vu par le bout ; deux chemins le contournent et se rejoignent sur un écran rayé de franges.', 480);
+    var L = T.cadre(d[1], 1, [-1.1, 1.1, -1.1, 1.1], 'Les deux flèches à leur arrivée, et l\'écart entre elles.', 190);
+    var info = T.infos(host, 'Par le haut : <b>−000°</b>. Par le bas : <b>+000°</b>. Écart : <b>000°</b>.<br>Au centre de l\'écran, les deux flèches s\'annulent.'), ctl = T.commandes(host);
+    T.etq(S, '<b>B</b>', 1, 0, 'c', '#8A4B00');
+    function f(t) { var m = Math.abs(cote), haut = Math.sin(t) > 0, b = Math.sin(t) * Math.sin(t) * 2 / PI; return (1 - m) / TAU + m * ((cote > 0) === haut ? b : 0); }
+    // rotation reçue par la voyageuse, partie de la gauche (angle PI), quand elle est arrivée à l'angle u du départ (0 à PI)
+    function rot(haut, u) { var m = Math.abs(cote); return (haut ? -1 : 1) * flux * ((1 - m) * u / TAU + m * ((cote > 0) === haut ? (u - Math.sin(2 * u) / 2) / PI : 0)); }
+    function lieu(haut, q) { var x = 2 * q, y = H * Math.sin(PI * q); return [x, haut ? y : -y, Math.atan2(y, 1 - x)]; }
+    function eclat(y) { var c = Math.cos((KAP * y + flux) / 2); return c * c; }
+    function env(y) { return Math.exp(-y * y / 0.42); }
+    function secteur(S, x, y, R, a0, da, coul) { var g = S.ctx; g.fillStyle = coul; g.beginPath(); g.moveTo(S.px(x), S.py(y)); g.arc(S.px(x), S.py(y), R, -a0, -(a0 + da), da > 0); g.closePath(); g.fill(); }
+    function dessiner() {
+      T.effacer(S); var g = S.ctx, u = Math.abs(S.px(1) - S.px(0)), i, j, q, y;
+      // écran : bande de franges, puis courbe sous son enveloppe
+      for (i = 0; i < S.H; i++) { y = S.iy(i + 0.5); g.globalAlpha = eclat(y) * env(y); g.fillStyle = C.encre; g.fillRect(S.px(2.12), i, 0.14 * u, 1.2); } g.globalAlpha = 1;
+      g.strokeStyle = C.gris; g.lineWidth = 1; g.strokeRect(S.px(2.12), S.py(0.93), 0.14 * u, 1.86 * u);
+      var xs = [], xe = [], ys = []; for (i = 0; i <= 200; i++) { y = -0.93 + 1.86 * i / 200; ys.push(y); xs.push(2.31 + 0.4 * eclat(y) * env(y)); xe.push(2.31 + 0.4 * env(y)); }
+      T.courbe(S, xe, ys, C.gris, 1.2, [4, 4]); T.courbe(S, xs, ys, C.encre, 2);
+      T.trait(S, 2, 0, 2.75, 0, C.gris, 1, [2, 3]);
+      y = -flux / KAP; T.rond(S, 2.31 + 0.4 * env(y), y, 4.5, C.rose);
+      // le champ A : petites flèches autour du solénoïde
+      for (j = 0; j < 2; j++) for (i = 0; i < 12; i++) {
+        var R = j ? 0.47 : 0.31, t = (i + 0.5) * TAU / 12, l = Math.min(0.13 * flux * f(t) / R, 0.47 * R);
+        if (l > 0.006) T.fleche(S, 1 + R * Math.cos(t) + l / 2 * Math.sin(t), R * Math.sin(t) - l / 2 * Math.cos(t), 1 + R * Math.cos(t) - l / 2 * Math.sin(t), R * Math.sin(t) + l / 2 * Math.cos(t), C.violet, 1.8, 6);
+      }
+      T.rond(S, 1, 0, 0.17 * u, '#fff', C.ocre); g.globalAlpha = 0.55 * flux / TAU + 0.05; T.rond(S, 1, 0, 0.17 * u, '#E0A21B'); g.globalAlpha = 1;
+      // les deux chemins et leurs flèches
+      [true, false].forEach(function (haut) {
+        var col = haut ? C.bleu : C.vert, X = [], Y = [], Xp = [], Yp = [], k, w;
+        for (k = 0; k <= 60; k++) { w = lieu(haut, k / 60); X.push(w[0]); Y.push(w[1]); if (k / 60 <= p) { Xp.push(w[0]); Yp.push(w[1]); } }
+        T.courbe(S, X, Y, C.pale, 2.5); if (Xp.length > 1) T.courbe(S, Xp, Yp, col, 2);
+        function poser(q, gros) {
+          w = lieu(haut, q); var a = PI / 2 + rot(haut, w[2]), c = gros ? 0.105 : 0.09;
+          T.rond(S, w[0], w[1], c * u, '#fff', gros ? col : C.gris); T.fleche(S, w[0] - 0.75 * c * Math.cos(a), w[1] - 0.75 * c * Math.sin(a), w[0] + 0.85 * c * Math.cos(a), w[1] + 0.85 * c * Math.sin(a), col, gros ? 2.4 : 1.8, 7);
+        }
+        [0.17, 0.34, 0.5, 0.66, 0.83].forEach(function (q) { if (q <= p) poser(q, false); });
+        if (p > 0 && p < 1) poser(p, true);
+      });
+      T.rond(S, 0, 0, 0.1 * u, '#fff', C.encre); T.fleche(S, 0, -0.07, 0, 0.08, C.encre, 2.2, 7); T.rond(S, 2, 0, 4, p >= 1 ? C.rose : C.gris);
+      arrivee();
+    }
+    function arrivee() {
+      var w = lieu(true, p), v = p >= 1 ? PI : p <= 0 ? 0 : w[2], h = rot(true, v), b = rot(false, v), u = Math.abs(L.px(1) - L.px(0)), g = L.ctx;
+      T.effacer(L); T.rond(L, 0, 0, u, '#fff', C.gris); secteur(L, 0, 0, 0.5 * u, PI / 2 + h, b - h, 'rgba(151,14,83,.3)');
+      T.trait(L, 0, 0, 0, 0.97, C.gris, 1.2, [3, 4]);
+      T.fleche(L, 0, 0, 0.95 * Math.cos(PI / 2 + b), 0.95 * Math.sin(PI / 2 + b), C.vert, 3, 12); T.fleche(L, 0, 0, 0.95 * Math.cos(PI / 2 + h), 0.95 * Math.sin(PI / 2 + h), C.bleu, 3, 12);
+      function deg(x) { var n = Math.round(x / RAD); return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n) + '°'; }
+      var B = Math.round(rot(false, PI) / RAD), F = Math.round(flux / RAD), e = eclat(0), H1 = B - F, fini = p >= 1;
+      info.innerHTML = 'Par le haut : <b style="color:' + C.bleu + '">' + deg(fini ? H1 * RAD : h) + '</b>. Par le bas : <b style="color:' + C.vert + '">' + deg(fini ? B * RAD : b) + '</b>. Écart : <b style="color:' + C.rose + '">' + Math.round((b - h) / RAD) + '°</b>.<br>' +
+        (!fini ? 'L\'électron est en route, des deux côtés.' : 'Au centre de l\'écran, les deux flèches ' + (e > 0.995 ? '<b>s\'ajoutent</b>.' : e < 0.005 ? '<b>s\'annulent</b>.' : e > 0.5 ? 's\'aident encore un peu.' : 'se contrarient.'));
+    }
+    D.slider(T.grille(ctl), 'flux enfermé, <i>q</i>Φ', 0, 360, 5, 120, function (v) { return v + '°'; }, function (v) { flux = v * RAD; dessiner(); });
+    var b1 = T.boutons(ctl), b2 = T.boutons(ctl);
+    T.choix(b1, [[0, 'A tout autour'], [1, 'A en haut seulement'], [-1, 'A en bas seulement']], 0, function (v) { but = v; if (T.calme) cote = v; dessiner(); });
+    D.bouton(b2, 'Envoyer un électron', function () { p = 0; enRoute = true; if (T.calme) { p = 1; enRoute = false; } dessiner(); });
+    if (T.calme) { p = 1; enRoute = false; }
+    dessiner(); T.suivre([S, L], dessiner);
+    T.animer(host, function (dt) {
+      var bouge = false;
+      if (enRoute) { p = Math.min(1, p + dt / 3.5); if (p >= 1) enRoute = false; bouge = true; }
+      if (cote !== but) { cote = but > cote ? Math.min(but, cote + dt / 1.2) : Math.max(but, cote - dt / 1.2); bouge = true; }
+      if (bouge) dessiner();
+    }, null, true);
+  }
+  T.poser({ 'tq-jauge': Jauge, 'tq-tour': Tour, 'tq-solenoide': Solenoide });
 })();
