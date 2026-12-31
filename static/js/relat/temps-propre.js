@@ -9,6 +9,9 @@
   function b(x) { return '<b>' + x + '</b>'; }
   function lent(v) { return Math.sqrt(Math.max(0, 1 - v * v)); }
   function deg(a) { return a * 180 / Math.PI; }
+  function hasard(k) { var v = Math.sin(12.9898 * k + 4.1) * 43758.5453; return v - Math.floor(v); }         // toujours les mêmes étoiles
+  function forme(S, f, fond, bord, ep) { var c = S.ctx; c.beginPath(); f(c, function (x) { return S.px(x); }, function (y) { return S.py(y); }); c.closePath(); if (fond) { c.fillStyle = fond; c.fill(); } if (bord) { c.strokeStyle = bord; c.lineWidth = ep; c.stroke(); } }
+  function degrade(S, y0, y1, c0, c1) { var d = S.ctx.createLinearGradient(0, S.py(y0), 0, S.py(y1)); d.addColorStop(0, c0); d.addColorStop(1, c1); return d; }
   function arc(S, r, a0, a1, coul, ep, tirets) { var xs = [], ys = [], k; for (k = 0; k <= 60; k++) { var a = a0 + (a1 - a0) * k / 60; xs.push(r * Math.sin(a)); ys.push(r * Math.cos(a)); } T.courbe(S, xs, ys, coul, ep, tirets); }   // angles comptés depuis la verticale
 
   /* ---------- le compteur cosmique ---------- */
@@ -197,24 +200,59 @@
   }
 
   /* ---------- la lumière tombe, donc le bas du faisceau traîne ----------
-     Le faisceau tourne autour d'un centre situé à 1/k sous la lampe ; ses fronts restent perpendiculaires au chemin. */
+     Une maison en coupe au bord d'une falaise, la nuit : le faisceau sort de toute sa hauteur, du grenier à la cave.
+     Il tourne autour d'un centre situé à 1/k sous la fenêtre ; ses fronts restent perpendiculaires au chemin. */
   function Lumiere(host) {
-    var k = 0.09, t = 0, E = 1.4, L = 6.6, z = T.duo(host), A = R.cad(z[0], [-1.95, 7.4, -3.7, 1.3], 'Un large faisceau de lumière se courbe vers le bas ; son bord inférieur prend la corde.', 420), B = R.cad(z[1], [-2.1, 2.6, -2.5, 2.1], 'Une maison, avec une horloge au grenier et une horloge à la cave.', 270), info = T.infos(host, 'Dans le même temps, la lumière a parcouru <b>0,0</b> en haut et <b>0,0</b> en bas.<br>Or chacun, chez soi, mesure la même vitesse <i>c</i>. C\'est donc que <b>l\'horloge du bas retarde</b>.'), ctl = T.commandes(host);
-    var h1 = T.etq(A, 'haut', 0, 0, 'e', C.violet), h2 = T.etq(A, 'bas', 0, 0, 'e', C.ocre); h1.pose(-0.95, E / 2 + 0.05); h2.pose(-0.95, -E / 2 - 0.05); T.etq(B, 'grenier', 1.05, 1.1, 's', C.violet); T.etq(B, 'cave', 0.62, -1.62, 's', C.ocre);
+    var k = 0.09, t = 0, E = 2.4, L = 6.2, HAUT = '#C3AEF2', BAS = '#F2A65A', A = R.cad(host, [-4.4, 6.8, -3.6, 3], 'La nuit, une maison en coupe au bord d\'une falaise. Un large faisceau de lumière en sort et se courbe vers le bas ; son bord inférieur prend la corde. L\'horloge de la cave retarde sur celle du grenier.', 720);
+    var info = T.infos(host, 'Dans le même temps, la lumière a parcouru <b>0,0</b> en haut et <b>0,0</b> en bas.<br>Or chacun, chez soi, mesure la même vitesse <i>c</i>. C\'est donc que <b>l\'horloge du bas retarde</b>.'), ctl = T.commandes(host), ETOILES = [], i0;
+    for (i0 = 0; i0 < 90; i0++) ETOILES.push([hasard(i0 + 11.7), hasard(i0 + 83.1), 0.5 + 0.9 * hasard(i0 + 207.3)]);
+    [T.etq(A, 'grenier', -2.75, 0.82, 'e', '#DDD0F8'), T.etq(A, 'cave', -2.75, -1.14, 'e', '#F9CF9C')].forEach(function (q) { q.e.style.textShadow = '0 1px 3px rgba(15,20,40,.7)'; q.e.style.fontSize = 'clamp(12.5px, 2.2vw, 16px)'; });      // texte clair sur fond sombre
     function pt(e, s) { if (k < 1e-4) return [s, -e]; var r0 = 1 / k, r = r0 - e, a = s / (r0 + E / 2); return [r * Math.sin(a), r * Math.cos(a) - r0]; }      // e : écart vers le bas ; s : chemin du bord du haut
     function bord(e, s, coul, ep) { var xs = [], ys = [], i, q; for (i = 0; i <= 40; i++) { q = pt(e, s * i / 40); xs.push(q[0]); ys.push(q[1]); } T.courbe(A, xs, ys, coul, ep); }
+    function relief(y0, amp, f, p, coul) { forme(A, function (c, x, y) { var i, X; c.moveTo(x(-4.4), y(-3.6)); for (i = 0; i <= 80; i++) { X = -4.4 + 11.2 * i / 80; c.lineTo(x(X), y(y0 + amp * (Math.sin(f * X + p) + 0.45 * Math.sin(2.3 * f * X + 2 * p)))); } c.lineTo(x(6.8), y(-3.6)); }, coul); }
+    function decor(e) {
+      var c = A.ctx, m;
+      c.fillStyle = degrade(A, 3, -3.2, '#101B38', '#5F7FA8'); c.fillRect(0, 0, A.W, A.H);
+      c.fillStyle = '#fff'; ETOILES.forEach(function (q) { c.globalAlpha = (0.35 + 0.3 * q[2]) * (1 - 0.8 * q[1]); c.beginPath(); c.arc(q[0] * A.W, q[1] * A.H * 0.75, q[2] * Math.max(0.7, e / 64), 0, TAU); c.fill(); }); c.globalAlpha = 1;
+      m = c.createRadialGradient(A.px(5.5), A.py(2.15), 0.2 * e, A.px(5.5), A.py(2.15), 1.6 * e); m.addColorStop(0, 'rgba(255,248,225,.3)'); m.addColorStop(0.45, 'rgba(255,248,225,.08)'); m.addColorStop(1, 'rgba(255,248,225,0)'); c.fillStyle = m; c.fillRect(0, 0, A.W, A.H); T.rond(A, 5.5, 2.15, 0.3 * e, '#FFF6DC');
+      relief(-2.3, 0.2, 0.9, 0.6, '#47648D'); relief(-2.75, 0.17, 1.2, 2.1, '#2F4A70'); relief(-3.2, 0.11, 1.5, 4.4, '#1D3152');
+    }
+    function faisceau(u, e) {
+      if (u < 1e-3) return;
+      var P = [], i, s, a, d, c = A.ctx, n = pt(-E / 2, u), g = c.createLinearGradient(A.px(0), 0, A.px(Math.max(0.5, n[0])), 0);
+      g.addColorStop(0, 'rgba(255,226,140,.62)'); g.addColorStop(1, 'rgba(255,214,110,.3)');
+      for (i = 0; i <= 40; i++) P.push(pt(-E / 2, u * i / 40)); for (i = 40; i >= 0; i--) P.push(pt(E / 2, u * i / 40)); R.poly(A, P, g);
+      for (s = u - 0.62; s > 0; s -= 0.62) { a = pt(-E / 2, s); d = pt(E / 2, s); T.trait(A, a[0], a[1], d[0], d[1], 'rgba(255,240,190,.6)', Math.max(1, e / 40)); }      // les fronts avancent avec la lumière
+      var ep = Math.max(2.4, e / 17); bord(-E / 2, u, HAUT, ep); bord(E / 2, u, BAS, ep); a = pt(-E / 2, u); d = pt(E / 2, u);
+      c.save(); c.shadowColor = '#FFD766'; c.shadowBlur = 0.35 * e; T.trait(A, a[0], a[1], d[0], d[1], '#FFF1B8', Math.max(3, e / 13)); c.restore();
+      T.rond(A, a[0], a[1], Math.max(3.6, e / 11), HAUT, '#fff'); T.rond(A, d[0], d[1], Math.max(3.6, e / 11), BAS, '#fff');
+    }
+    function maison(e) {
+      var mur = '#7A5238', c = A.ctx, ep = Math.max(1.6, e / 20);
+      forme(A, function (c, x, y) { c.moveTo(x(-4.4), y(-0.5)); c.lineTo(x(-0.02), y(-0.55)); c.lineTo(x(0.02), y(-1.7)); c.quadraticCurveTo(x(0.3), y(-1.8), x(0.24), y(-2.2)); c.quadraticCurveTo(x(0.75), y(-2.5), x(0.6), y(-2.9)); c.quadraticCurveTo(x(1.05), y(-3.2), x(1.15), y(-3.6)); c.lineTo(x(-4.4), y(-3.6)); }, degrade(A, -0.5, -3.6, '#6B5140', '#33302F'));
+      [[-3.7, -2.1, 0.2], [-2.7, -2.75, 0.26], [-1.3, -2.4, 0.18], [-0.4, -3, 0.24], [-3.3, -3.2, 0.16], [-1.9, -3.3, 0.14]].forEach(function (q) { c.beginPath(); c.ellipse(A.px(q[0]), A.py(q[1]), q[2] * e, 0.55 * q[2] * e, 0, 0, TAU); c.fillStyle = 'rgba(255,255,255,.07)'; c.fill(); });
+      T.trait(A, -4.4, -0.47, -2.6, -0.47, '#5C7F45', Math.max(3, e / 11)); R.arbre(A, -3.65, -0.47, 1.15 * e);
+      R.poly(A, [[-2.15, 1.5], [-1.8, 1.5], [-1.8, 2.5], [-2.15, 2.5]], '#8D5F43');
+      R.poly(A, [[-2.6, 0.45], [0, 0.45], [0, 1.3], [-1.3, 2.4], [-2.6, 1.3]], degrade(A, 2.4, 0.45, '#FFF1D2', '#FFE3AE'));
+      R.poly(A, [[-2.6, 0.45], [0, 0.45], [0, -0.55], [-2.6, -0.55]], degrade(A, 0.45, -0.55, '#FFF6E2', '#FBE2B8'));
+      R.poly(A, [[-2.6, -0.55], [0, -0.55], [0, -1.75], [-2.6, -1.75]], degrade(A, -0.55, -1.75, '#D9D0C4', '#B9AEA2'));
+      R.poly(A, [[-2.25, -0.15], [-1.65, -0.15], [-1.65, 0.28], [-2.25, 0.28]], '#3C5680', '#fff', ep * 0.8); T.trait(A, -1.95, -0.15, -1.95, 0.28, '#fff', ep * 0.6);      // au rez-de-chaussée, une fenêtre et une table
+      R.poly(A, [[-1.2, -0.2], [-0.4, -0.2], [-0.4, -0.27], [-1.2, -0.27]], mur); T.trait(A, -1.08, -0.27, -1.08, -0.55, mur, ep * 0.8); T.trait(A, -0.52, -0.27, -0.52, -0.55, mur, ep * 0.8);
+      T.trait(A, -0.8, 0.45, -0.8, 0.28, mur, 1.2); forme(A, function (c, x, y) { c.moveTo(x(-0.98), y(0.13)); c.lineTo(x(-0.88), y(0.28)); c.lineTo(x(-0.72), y(0.28)); c.lineTo(x(-0.62), y(0.13)); }, '#C9553D');
+      [0.45, -0.55].forEach(function (y) { T.trait(A, -2.6, y, 0, y, mur, ep * 1.3); }); R.poly(A, [[-2.6, 1.3], [-2.6, -1.75], [0, -1.75], [0, 1.3]], null, mur, ep * 1.5);
+      c.lineJoin = c.lineCap = 'round'; T.courbe(A, [-2.78, -1.3, 0.18], [1.24, 2.46, 1.24], '#A8482F', Math.max(4, e / 7)); c.lineCap = 'butt';
+      c.save(); c.shadowColor = '#FFD766'; c.shadowBlur = 0.3 * e; T.trait(A, 0, -E / 2, 0, E / 2, '#FFEDB0', Math.max(3.5, e / 9)); c.restore();      // la baie vitrée d'où part le faisceau
+    }
+    function retard(x, y, r, v0, v1) { var c = A.ctx, a = TAU * v0 / L - TAU / 4, d = TAU * v1 / L - TAU / 4; c.beginPath(); c.moveTo(A.px(x), A.py(y)); c.arc(A.px(x), A.py(y), r * 0.9, a, d); c.closePath(); c.fillStyle = 'rgba(184,104,10,.5)'; c.fill(); }
     function dessiner() {
-      T.effacer(A); T.effacer(B); var u = Math.min(t, L), q = (1 - k * E / 2) / (1 + k * E / 2), i, P = [], a, c, g = B.ctx;
-      for (i = 0; i <= 40; i++) P.push(pt(-E / 2, u * i / 40)); for (i = 40; i >= 0; i--) P.push(pt(E / 2, u * i / 40)); R.poly(A, P, 'rgba(224,162,27,.22)');
-      for (i = 0; i <= u + 1e-6; i += 0.6) { a = pt(-E / 2, i); c = pt(E / 2, i); T.trait(A, a[0], a[1], c[0], c[1], 'rgba(224,162,27,.75)', 1.6); }
-      bord(-E / 2, u, C.violet, 3.4); bord(E / 2, u, C.ocre, 3.4); a = pt(-E / 2, u); c = pt(E / 2, u); T.trait(A, a[0], a[1], c[0], c[1], R.LUM, 5); T.rond(A, a[0], a[1], 5.5, C.violet, '#fff'); T.rond(A, c[0], c[1], 5.5, C.ocre, '#fff');
-      R.poly(A, [[-0.8, -0.35], [-0.35, -0.35], [0, -E / 2 - 0.12], [0, E / 2 + 0.12], [-0.35, 0.35], [-0.8, 0.35]], C.encre);
-      g.fillStyle = '#F1ECE4'; g.fillRect(0, B.py(-0.75), B.W, B.H); R.poly(B, [[-1.3, -0.75], [1.3, -0.75], [1.3, 0.05], [-1.3, 0.05]], '#FBF8F3', '#8A5A3B', 2); R.poly(B, [[-1.65, 0.05], [0, 1.95], [1.65, 0.05]], '#FBF8F3', '#8A5A3B', 2); R.poly(B, [[-1.3, -0.75], [1.3, -0.75], [1.3, -2.25], [-1.3, -2.25]], '#FFFFFF', '#8A5A3B', 2);
-      var ry = B.W * 0.095; R.horloge(B, 0, 0.72, ry, u, L, C.violet); R.horloge(B, 0, -1.5, ry, u * q, L, C.ocre);
+      T.effacer(A); var u = Math.min(t, L), q = (1 - k * E / 2) / (1 + k * E / 2), e = A.W / 11.2, c = A.ctx;      // e : pixels par unité
+      c.save(); c.beginPath(); if (c.roundRect) c.roundRect(0, 0, A.W, A.H, 12); else c.rect(0, 0, A.W, A.H); c.clip();
+      decor(e); faisceau(u, e); maison(e); R.horloge(A, -1.3, 1.1, 0.49 * e, u, L, C.violet); R.horloge(A, -1.3, -1.14, 0.49 * e, u * q, L, C.ocre); if (q < 1) retard(-1.3, -1.14, 0.49 * e, u * q, u);
+      c.restore();
       info.innerHTML = 'Dans le même temps, la lumière a parcouru ' + b(nf(u, 1)) + ' en haut et ' + b(nf(u * q, 1)) + ' en bas.<br>' + (k < 0.003 ? 'Sans gravité, les deux bords avancent <b>de front</b>, et les horloges sont d\'accord.' : 'Or chacun, chez soi, mesure la même vitesse <i>c</i>. C\'est donc que <b>l\'horloge du bas retarde</b>.');
     }
     D.slider(ctl, 'gravité (énormément exagérée)', 0, 0.14, 0.005, k, function (x) { return x < 0.003 ? 'aucune' : nf(x * 100, 0); }, function (x) { k = x; dessiner(); });
-    var an = T.animer(host, function (dt) { t += 1.1 * dt; if (t > L + 2.5) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = L; dessiner(); T.suivre([A, B], dessiner);
+    var an = T.animer(host, function (dt) { t += 1.1 * dt; if (t > L + 2.5) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = L; dessiner(); T.suivre([A], dessiner);
   }
 
   /* ---------- la fusée d'Einstein : des éclairs du plafond vers le plancher ----------
@@ -226,13 +264,10 @@
     var info = T.infos(host, ['Du premier au huitième éclair, il s\'écoule ' + b('0,00&nbsp;s') + ' au plafond, et seulement ' + b('0,00&nbsp;s') + ' au plancher.', 'La fusée n\'accélère pas. Les éclairs arrivent au rythme où ils partent, <b>un par seconde</b>.']), ctl = T.commandes(host), RANG = ['', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième'], ETOILES = [], k0;
     T.etq(B, 'le plafond en envoie un toutes les ' + b('1,00&nbsp;s'), -0.1, 5, 's', C.violet); var e2 = T.etq(B, '', -0.1, 0.4, 's', C.ocre);
     for (k0 = 0; k0 < 46; k0++) ETOILES.push([hasard(k0), hasard(k0 + 71.3), 0.5 + 0.9 * hasard(k0 + 193.7)]);
-    function hasard(k) { var v = Math.sin(12.9898 * k + 4.1) * 43758.5453; return v - Math.floor(v); }         // toujours les mêmes étoiles
     function haut(X, q) { return g < 1e-4 ? 0 : q * q / (Math.sqrt(X * X + q * q) + X); }                  // chemin parcouru à l'instant q
     function envoi(k) { return g < 1e-4 ? k : (1 / g + H) * Math.sinh(k / (1 / g + H)); }
     function recu(k) { if (g < 1e-4) return [k + H, k + H]; var X = 1 / g, m = X * (k / (X + H) + Math.log(1 + H / X)); return [m, X * Math.sinh(m / X)]; }   // [heure du plancher, instant vu de l'extérieur]
     function heure(X, q) { return g < 1e-4 ? q : X * Math.asinh(q / X); }                                     // montre posée à la distance X de l'horizon
-    function forme(S, f, fond, bord, ep) { var c = S.ctx; c.beginPath(); f(c, function (x) { return S.px(x); }, function (y) { return S.py(y); }); c.closePath(); if (fond) { c.fillStyle = fond; c.fill(); } if (bord) { c.strokeStyle = bord; c.lineWidth = ep; c.stroke(); } }
-    function degrade(S, y0, y1, c0, c1) { var d = S.ctx.createLinearGradient(0, S.py(y0), 0, S.py(y1)); d.addColorStop(0, c0); d.addColorStop(1, c1); return d; }
     function ciel() {
       var c = A.ctx; c.beginPath(); if (c.roundRect) c.roundRect(0, 0, A.W, A.H, 12); else c.rect(0, 0, A.W, A.H); c.fillStyle = degrade(A, 7.1, -1.5, '#14213D', '#3B5B87'); c.fill();
       c.fillStyle = '#fff'; ETOILES.forEach(function (e) { c.globalAlpha = 0.35 + 0.4 * e[2] / 1.4; c.beginPath(); c.arc(5 + e[0] * (A.W - 10), 5 + e[1] * (A.H - 10), e[2], 0, TAU); c.fill(); }); c.globalAlpha = 1;

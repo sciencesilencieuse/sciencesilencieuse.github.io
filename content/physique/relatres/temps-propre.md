@@ -109,7 +109,7 @@ La lumière porte de l'énergie, donc elle [pèse](../masse-photon/#peser-de-l-e
 <div class="dyn-fig">
 <div class="fig-titre">Le bas du faisceau traîne</div>
 <div class="ep-lumiere"></div>
-<p class="dyn-cap">Les traits jaunes sont les fronts de l'onde, toujours perpendiculaires au chemin. Vue d'ici, la lumière du bas va moins vite que celle du haut.</p>
+<p class="dyn-cap">Les traits dorés sont les fronts de l'onde, toujours perpendiculaires au chemin. Vue d'ici, la lumière du bas va moins vite que celle du haut. Sur l'horloge de la cave, le secteur coloré montre son retard.</p>
 </div>
 
 Catastrophe&nbsp;: la lumière irait donc moins vite à la cave&nbsp;? Toute la relativité repose sur l'idée que chacun mesure la même vitesse *c*. Einstein s'en sort par une pirouette. Si la lumière traîne, et que l'habitant de la cave ne remarque rien, c'est que **sa montre traîne d'autant**. Et avec elle son cœur, ses pensées, tout. Ce n'est pas la lumière qui ralentit, c'est le temps.
