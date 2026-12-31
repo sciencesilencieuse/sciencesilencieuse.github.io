@@ -36,4 +36,5 @@
 .ge-pdf li { border-bottom: 1px solid #e2e5ea; padding: 0.55em 0; }
 /* scènes dessinées sur fond plein : une carte aux coins ronds */
 .ge-carte canvas { border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 27, 51, 0.12), 0 6px 18px rgba(15, 27, 51, 0.10); }
+.ge-nu canvas { box-shadow: none; }
 .ge-nuit .dyn-etq { text-shadow: 0 0 3px #14213F, 0 0 3px #14213F; }

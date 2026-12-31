@@ -75,7 +75,7 @@
   }
   function bille(S, x, y, r, clair, sombre) { var g = S.ctx, X = S.px(x), Y = S.py(y); g.fillStyle = halo(S, X - 0.35 * r, Y - 0.4 * r, 0, 1.35 * r, clair, sombre); g.beginPath(); g.arc(X, Y, r, 0, TAU); g.fill(); }
   function pomme(S, x, y, r) { var g = S.ctx, X = S.px(x), Y = S.py(y); bille(S, x, y, r, '#F58A7A', '#B3261E'); g.strokeStyle = '#6B4226'; g.lineWidth = Math.max(1.3, 0.2 * r); g.beginPath(); g.moveTo(X, Y - 0.8 * r); g.quadraticCurveTo(X, Y - 1.3 * r, X + 0.25 * r, Y - 1.5 * r); g.stroke(); g.fillStyle = '#5E8F45'; g.beginPath(); g.ellipse(X + 0.6 * r, Y - 1.25 * r, 0.42 * r, 0.2 * r, -0.5, 0, TAU); g.fill(); }
-  function papier(S) { plein(S, ['#FCFDFF', '#EAF1F8']); }
+  function papier(S) { S.wrap.classList.add('ge-nu'); T.effacer(S); }      // fond neutre : le dessin est posé sur la page, sans cadre
   var PERLES = { bleu: ['#7DB8E8', '#0B4F7C'], rose: ['#EE86B4', '#970E53'], vert: ['#6CC9B8', '#006C65'], ocre: ['#F4C480', '#B8680A'], violet: ['#BBA5E3', '#6B4FA0'], rouge: ['#F58A7A', '#B3261E'], encre: ['#94A5BA', '#334155'], clair: ['#FFFFFF', '#A9BFD6'] };
   function perle(S, x, y, r, nom, bord) { var c = PERLES[nom]; bille(S, x, y, r, c[0], c[1]); if (bord) { S.ctx.strokeStyle = bord; S.ctx.lineWidth = 1.4; S.ctx.beginPath(); S.ctx.arc(S.px(x), S.py(y), r, 0, TAU); S.ctx.stroke(); } }
   function eclat(S, x, y, r, c0, c1) { var g = S.ctx, X = S.px(x), Y = S.py(y); g.fillStyle = halo(S, X, Y, 0, r, c0, c1); g.beginPath(); g.arc(X, Y, r, 0, TAU); g.fill(); }
