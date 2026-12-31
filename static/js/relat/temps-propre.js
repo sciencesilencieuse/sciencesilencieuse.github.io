@@ -1,5 +1,6 @@
 /* Relativité restreinte, diagrammes d'espace et de temps propre d'Epstein (physique/relatres/temps-propre). Nécessite outils.js.
-   ep-compteur, ep-deux, ep-regle, ep-symetrie, ep-jumeaux, ep-croisement, ep-message, ep-temoins, ep-trois, ep-lumiere, ep-fusee, ep-fourmis, ep-voiture, ep-cone, ep-sol, ep-puits, ep-bosse, ep-mercure, ep-horizon */
+   ep-compteur, ep-deux, ep-regle, ep-symetrie, ep-jumeaux, ep-croisement, ep-message, ep-temoins, ep-trois, ep-lumiere, ep-fusee, ep-sol, ep-puits
+   Les figures en vraie 3D (cônes, bosses, horizon) sont dans temps-propre3d.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn, R = window.Rel;
@@ -268,105 +269,15 @@
     var an = T.animer(host, function (dt) { t += dt; if (t > FIN + 2) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = FIN; dessiner(); T.suivre([A, B], dessiner);
   }
 
-  /* ---------- deux fourmis de même vitesse : pourquoi un cône ----------
-     Un tour = un an. La fourmi du bas perd la fraction f du temps : sa piste est 1/(1 − f) fois plus longue. */
-  function fourmi(c, X, Y, ang, h, coul, a) {      // en pixels ; h : longueur du corps, ang : direction de la tête
-    var k; c.save(); c.globalAlpha = a; c.translate(X, Y); c.rotate(ang); c.strokeStyle = c.fillStyle = coul; c.lineWidth = Math.max(1.1, h / 16);
-    for (k = -1; k <= 1; k++) { c.beginPath(); c.moveTo((k * 0.2 - 0.05) * h, -0.36 * h); c.lineTo(k * 0.08 * h, 0); c.lineTo((k * 0.2 - 0.05) * h, 0.36 * h); c.stroke(); }
-    c.beginPath(); c.moveTo(0.58 * h, -0.2 * h); c.lineTo(0.34 * h, 0); c.lineTo(0.58 * h, 0.2 * h); c.stroke();
-    [[-0.32, 0.24, 0.17], [0, 0.14, 0.11], [0.29, 0.14, 0.13]].forEach(function (q) { c.beginPath(); c.ellipse(q[0] * h, 0, q[1] * h, q[2] * h, 0, 0, TAU); c.fill(); }); c.restore();
-  }
-  function Fourmis(host) {
-    var f = 0.25, s = 0, N = 4, R0 = 0.95, H = 2.3, z = T.duo(host), A = R.cad(z[0], [-2.75, 2.75, -1.95, 1.75], 'Deux fourmis tournent à la même vitesse autour d\'une surface évasée vers le bas.', 380), B = R.cad(z[1], [-1.3, 4.75, -1.75, 1.85], 'Les deux pistes déroulées : même chemin parcouru, mais des années plus longues en bas.', 380), info = T.infos(host, 'Même chemin parcouru, mais <b>0,0</b> ans au grenier et <b>0,0</b> ans à la cave.<br>La piste du bas est plus longue : la fourmi du bas <b>prend du retard</b>.'), ctl = T.commandes(host);
-    T.sous(z[0], 'les pistes, enroulées'); T.sous(z[1], 'les pistes, déroulées'); T.etq(A, 'grenier', -1.25, 1.35, 'e', C.bleu); var eC = T.etq(A, 'cave', 0, 0, 'e', C.rose), nb = [[], []], k;
-    T.etq(B, 'grenier', -0.42, 0.95, 'e', C.bleu); T.etq(B, 'cave', -0.42, -0.6, 'e', C.rose);
-    [0, 1].forEach(function (n) { for (k = 1; k <= N; k++) nb[n].push(T.etq(B, k + (k > 1 ? ' ans' : ' an'), 0, 0, null, n ? C.rose : C.bleu)); });
-    function pt(u, psi) { var r1 = R0 / (1 - f), r = R0 + (r1 - R0) * u, h = Math.sqrt(H * H - (r1 - R0) * (r1 - R0)); return [r * Math.sin(psi), 1.2 - h * u - 0.28 * r * Math.cos(psi), Math.cos(psi) >= 0]; }
-    function anneau(u, coul, ep) { var c = A.ctx, k, p = pt(u, 0), q; for (k = 1; k <= 72; k++) { q = pt(u, TAU * k / 72); c.globalAlpha = p[2] && q[2] ? 1 : 0.28; T.trait(A, p[0], p[1], q[0], q[1], coul, ep); p = q; } c.globalAlpha = 1; }
-    function marche(u, psi, coul) { var p = pt(u, psi), q = pt(u, psi + 0.02); fourmi(A.ctx, A.px(p[0]), A.py(p[1]), Math.atan2(A.py(q[1]) - A.py(p[1]), A.px(q[0]) - A.px(p[0])), Math.max(20, A.W * 0.075), coul, p[2] ? 1 : 0.35); }
-    function dessiner() {
-      T.effacer(A); T.effacer(B); var u = Math.min(s, N), a = [u, u * (1 - f)], c = A.ctx, k, p, q;
-      for (k = 0; k < 12; k++) { p = pt(0, TAU * k / 12); q = pt(1, TAU * k / 12); c.globalAlpha = p[2] ? 1 : 0.35; T.trait(A, p[0], p[1], q[0], q[1], k ? '#D5DEE8' : C.encre, k ? 1 : 2.2); } c.globalAlpha = 1;
-      anneau(0, C.bleu, 3); anneau(1, C.rose, 3); p = pt(1, -TAU / 4); eC.pose(p[0] - 0.12, p[1] - 0.32);
-      marche(0, TAU * a[0], C.bleu); marche(1, TAU * a[1], C.rose);
-      [[0.95, 1, C.bleu], [-0.6, 1 / (1 - f), C.rose]].forEach(function (l, n) {
-        T.trait(B, 0, l[0], 4.6, l[0], '#D5DEE8', 9); T.trait(B, 0, l[0], u, l[0], l[2], 3); T.trait(B, 0, l[0] - 0.22, 0, l[0] + 0.22, C.encre, 2.2);
-        for (k = 1; k <= N; k++) { var x = k * l[1], v = x <= 4.5; if (v) T.trait(B, x, l[0] - 0.2, x, l[0] + 0.2, l[2], 2.4); nb[n][k - 1].voir(v); if (v) { nb[n][k - 1].pose(x, l[0] - 0.45); nb[n][k - 1].e.style.opacity = x <= u + 1e-6 ? 1 : 0.4; } }
-      });
-      T.trait(B, u, 0.24, u, -0.34, C.vert, 1.8, [4, 4]); fourmi(B.ctx, B.px(u), B.py(0.95), 0, Math.max(20, B.W * 0.075), C.bleu, 1); fourmi(B.ctx, B.px(u), B.py(-0.6), 0, Math.max(20, B.W * 0.075), C.rose, 1);
-      info.innerHTML = 'Même chemin parcouru' + (f < 0.005 ? ' : ' : ', mais ') + b(nf(a[0], 1)) + ' ans au grenier et ' + b(nf(a[1], 1)) + ' ans à la cave.<br>' + (f < 0.005 ? 'Les deux pistes sont égales : les fourmis restent <b>côte à côte</b>.' : 'La piste du bas est plus longue : la fourmi du bas <b>prend du retard</b>.');
-    }
-    D.slider(ctl, 'temps perdu à la cave', 0, 0.45, 0.01, f, function (x) { return x < 0.005 ? 'aucun' : nf(x * 100, 0) + ' %'; }, function (x) { f = x; dessiner(); });
-    var an = T.animer(host, function (dt) { s += 0.3 * dt; if (s > N + 0.8) s = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) s = N; dessiner(); T.suivre([A, B], dessiner);
-  }
-
-  /* ---------- le cylindre et le cône, à plat (scène A) et enroulés (scène B) ----------
-     À plat : profondeur d le long des rayons, temps le long des arcs de rayon ρ = 1/g + d.
-     Enroulé : le tour fait C0 à la hauteur de départ, le demi-angle α du cône vérifie sin α = g C0 / 2π. */
-  function nappe(A, B, g0) {
-    var D0 = 0.7, H = 2.4, C0 = 7, o = { g: g0, H: H };
-    o.plat = function (d, a) { if (o.g < 1e-4) return [a, -d]; var r0 = 1 / o.g, r = r0 + d; return [r * Math.sin(a * o.g), r0 - r * Math.cos(a * o.g)]; };   // a : longueur d'arc comptée à la hauteur d = 0
-    o.inverse = function (X, Y) { if (o.g < 1e-4) return [-Y, X]; var r0 = 1 / o.g; return [Math.hypot(X, r0 - Y) - r0, Math.atan2(X, r0 - Y) / o.g]; };         // point du plan → (d, a)
-    o.rond3 = function (d, a) { var sa = o.g * C0 / TAU, r = (o.g < 1e-4 ? C0 / TAU : (1 / o.g + d) * sa), psi = TAU * a / C0, zz = -d * Math.sqrt(1 - sa * sa); return [r * Math.sin(psi), zz - 0.28 * r * Math.cos(psi), Math.cos(psi) >= 0]; };
-    o.ligneA = function (f, n, m, coul, ep, ti) { var xs = [], ys = [], k, q; for (k = 0; k <= n; k++) { q = f(m * k / n); xs.push(q[0]); ys.push(q[1]); } T.courbe(A, xs, ys, coul, ep, ti); };
-    o.ligneB = function (f, n, m, coul, ep) { var k, q, p = null, c = B.ctx; for (k = 0; k <= n; k++) { q = f(m * k / n); if (p) { c.globalAlpha = q[2] && p[2] ? 1 : 0.22; T.trait(B, p[0], p[1], q[0], q[1], coul, ep); } p = q; } c.globalAlpha = 1; };
-    o.duree = function (h) { return Math.min(8.2, o.g < 1e-4 ? 99 : Math.sqrt(2 * h / o.g + h * h)); };      // chemin droit pour descendre de h
-    o.fond = function () {
-      var k, m = 8.3; T.effacer(A); T.effacer(B);
-      for (k = 0; k <= 8; k++) { var a0 = o.plat(-D0, k), a1 = o.plat(H, k); T.trait(A, a0[0], a0[1], a1[0], a1[1], '#E2E8F0', 1); }
-      [-D0, 0.8, 1.6].forEach(function (d) { o.ligneA(function (a) { return o.plat(d, a); }, 40, m, '#E2E8F0', 1); });
-      o.ligneA(function (a) { return o.plat(0, a); }, 40, m, '#BBD0E0', 2); o.ligneA(function (a) { return o.plat(H, a); }, 40, m, '#8A5A3B', 3.4);
-      [-D0, 0, 0.8, 1.6].forEach(function (d) { o.ligneB(function (a) { return o.rond3(d, a); }, 72, C0, '#C3CFDB', 1.1); }); o.ligneB(function (a) { return o.rond3(H, a); }, 72, C0, '#8A5A3B', 3); for (k = 0; k < 14; k++) o.ligneB(function (d) { return o.rond3(d - D0, k * C0 / 14); }, 1, H + D0, '#D5DEE8', 1);
-    };
-    return o;
-  }
-  function pcent(x) { return x < 0.003 ? 'aucun' : nf(x * 100, 0) + ' %'; }
-
-  /* ---------- une petite voiture sur le cône : les deux côtés roulent autant ---------- */
-  function Voiture(host) {
-    var s = 0, droit = true, L = 1.25, E = 0.4, z = T.duo(host), A = R.cad(z[0], [-0.9, 8.6, -3.2, 4.2], 'À plat : la voiture roule tout droit, ou braque pour suivre la piste courbe.', 380), B = R.cad(z[1], [-2.6, 2.6, -3.2, 1.6], 'La même voiture sur le cône.', 330), N = nappe(A, B, 0.09), info = T.infos(host, 'Pour rester à la même hauteur, il faut <b>braquer sans cesse vers le haut</b>.<br>Roues du haut : <b>0,0</b>. Roues du bas : <b>0,0</b>.'), ctl = T.commandes(host);
-    T.sous(z[0], 'à plat'); T.sous(z[1], 'enroulé'); var eT = T.etq(A, 'même hauteur', 0, 0, 'e', C.doux), eS = T.etq(A, 'sol', 0, 0, 's', '#8A5A3B');
-    function versB(p) { var q = N.inverse(p[0], p[1]); return N.rond3(q[0], q[1]); }
-    function lieu(q, e) { if (droit) return [q, -e]; return N.plat(e, q); }                                         // côté e (positif vers le bas) après un chemin q
-    function duree() { if (!droit || N.g < 1e-4) return 8.2; var r0 = 1 / N.g, a = r0 + N.H, c = r0 + E + 0.1; return Math.min(8.2, Math.sqrt(a * a - c * c) - 0.8 * L); }   // la roue avant du bas touche le sol
-    function pave(x, y, th, x0, x1, y0, y1, fond, bord) {      // rectangle lié à la voiture, dessiné à plat et sur le cône
-      var c = Math.cos(th), n = Math.sin(th), P = [], k; [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].forEach(function (p, i, t) { var q = t[(i + 1) % 4]; for (k = 0; k < 4; k++) { var X = p[0] + (q[0] - p[0]) * k / 4, Y = p[1] + (q[1] - p[1]) * k / 4; P.push([x + X * c - Y * n, y + X * n + Y * c]); } });
-      R.poly(A, P, fond, bord, 1.2); var Q = P.map(versB); var mx = (x0 + x1) / 2, my = (y0 + y1) / 2, m = N.inverse(x + mx * c - my * n, y + mx * n + my * c); B.ctx.globalAlpha = N.rond3(m[0], m[1])[2] ? 1 : 0.3; R.poly(B, Q, fond, bord, 1.2); B.ctx.globalAlpha = 1;
-    }
-    function dessiner() {
-      N.fond(); var u = Math.min(s, duree()), p = lieu(u, 0), th = droit ? 0 : u * N.g, br = droit || N.g < 0.003 ? 0 : 0.12 + 3 * N.g, c = Math.cos(th), n = Math.sin(th), q = N.plat(0, 5.2);
-      [[-E, C.violet], [E, C.ocre]].forEach(function (r) { N.ligneA(function (l) { return lieu(l, r[0]); }, 60, u, r[1], 3); N.ligneB(function (l) { return versB(lieu(l, r[0])); }, 80, u, r[1], 3); });
-      [[-E, C.violet], [E, C.ocre]].forEach(function (r) { pave(p[0], p[1], th, -0.17, 0.17, -r[0] - 0.09, -r[0] + 0.09, r[1]); var X = L * 0.62, Y = -r[0]; pave(p[0] + X * c - Y * n, p[1] + X * n + Y * c, th + br, -0.17, 0.17, -0.09, 0.09, r[1]); });
-      pave(p[0], p[1], th, -0.3, L - 0.17, -0.3, 0.3, C.rose, '#fff'); pave(p[0], p[1], th, 0.42, 0.68, -0.23, 0.23, '#fff');
-      eT.pose(q[0], q[1] + 0.5); eT.voir(N.g > 0.05 && droit); q = N.plat(N.H, 3); eS.pose(q[0], q[1] - 0.38);
-      var hb = droit ? [u, u] : [u * (1 - N.g * E), u * (1 + N.g * E)], d = N.inverse(p[0], p[1])[0];
-      info.innerHTML = (N.g < 0.003 ? 'Sur un cylindre, rouler droit suffit pour <b>rester à la même hauteur</b>.' : droit ? 'Volant droit, la voiture est descendue de ' + b(nf(d, 1)) + '.' : 'Pour rester à la même hauteur, il faut <b>braquer sans cesse vers le haut</b>.') + '<br>Roues du haut : ' + b(nf(hb[0], 1)) + '. Roues du bas : ' + b(nf(hb[1], 1)) + '.';
-    }
-    T.choix(T.boutons(ctl), [[true, 'Volant droit'], [false, 'Rester à la même hauteur']], true, function (x) { droit = x; s = an.anime ? 0 : 6; dessiner(); });
-    D.slider(ctl, 'ralentissement du temps vers le bas', 0, 0.14, 0.005, N.g, pcent, function (x) { N.g = x; dessiner(); });
-    var an = T.animer(host, function (dt) { s += 1.3 * dt; if (s > duree() + 2) s = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) s = 6; dessiner(); T.suivre([A, B], dessiner);
-  }
-
-  /* ---------- la pomme : une ligne droite sur le cône ---------- */
-  function Cone(host) {
-    var s = 0, z = T.duo(host), A = R.cad(z[0], [-0.5, 8.6, -3.2, 4.2], 'Le diagramme à plat : une ligne droite finit par rejoindre le sol, qui se courbe vers elle.', 380), B = R.cad(z[1], [-2.6, 2.6, -3.2, 1.6], 'Le même diagramme enroulé en cône.', 330), N = nappe(A, B, 0.09), info = T.infos(host, 'La pomme lâchée suit une ligne droite. Elle est descendue de <b>0,00</b>, sans qu\'aucune force ne la tire.'), ctl = T.commandes(host);
-    T.sous(z[0], 'à plat'); T.sous(z[1], 'enroulé'); var eT = T.etq(A, 'branche', 0, 0, 's', C.bleu), eS = T.etq(A, 'sol', 0, 0, 's', '#8A5A3B'); T.etq(A, 'temps →', 0.1, 1.1, 's', C.doux);
-    function chute(q) { return N.inverse(q, 0); }                    // chemin droit de longueur q → (d, a)
-    function dessiner() {
-      N.fond(); var u = Math.min(s, N.duree(N.H)), q, c = chute(u);
-      N.ligneA(function (a) { return N.plat(0, a); }, 40, u, C.bleu, 3.4); T.trait(A, 0, 0, u, 0, C.rose, 3.4); q = N.plat(0, u); T.rond(A, q[0], q[1], 6.5, C.bleu, '#fff'); T.rond(A, u, 0, 7, C.rouge, '#fff'); T.rond(A, 0, 0, 4, C.encre, '#fff');
-      q = N.plat(0, 4.4); eT.pose(q[0] - 0.2, q[1] + 0.45, 'e'); eT.voir(N.g > 0.03); q = N.plat(N.H, 3); eS.pose(q[0], q[1] - 0.38);
-      N.ligneB(function (a) { return N.rond3(0, a); }, 80, u, C.bleu, 3.2); N.ligneB(function (l) { var p = chute(l); return N.rond3(p[0], p[1]); }, 80, u, C.rose, 3.4);
-      q = N.rond3(0, u); T.rond(B, q[0], q[1], q[2] ? 6 : 4, q[2] ? C.bleu : '#A9C0D1', '#fff'); q = N.rond3(c[0], c[1]); T.rond(B, q[0], q[1], q[2] ? 7 : 4.5, q[2] ? C.rouge : '#E3B3B0', '#fff');
-      info.innerHTML = N.g < 0.003 ? 'Sans gravité, le diagramme est un cylindre. La pomme lâchée <b>reste où elle est</b>.' : 'La pomme lâchée suit une ligne droite. Elle est descendue de ' + b(nf(c[0], 2)) + ', sans qu\'aucune force ne la tire.';
-    }
-    D.slider(ctl, 'ralentissement du temps vers le bas', 0, 0.14, 0.005, N.g, pcent, function (x) { N.g = x; dessiner(); });
-    var an = T.animer(host, function (dt) { s += 1.5 * dt; if (s > N.duree(N.H) + 2.5) s = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) s = 9; dessiner(); T.suivre([A, B], dessiner);
-  }
-
   /* ---------- la même chute, sol droit ou pomme droite ---------- */
+  /* le cône mis à plat : profondeur d le long des rayons, temps a le long des arcs de rayon 1/g + d (le cône enroulé est dans temps-propre3d.js) */
+  function nappe(g) {
+    var r0 = 1 / g, H = 2.4;
+    return { g: g, H: H, plat: function (d, a) { return [(r0 + d) * Math.sin(a * g), r0 - (r0 + d) * Math.cos(a * g)]; },
+      inverse: function (X, Y) { return [Math.hypot(X, r0 - Y) - r0, Math.atan2(X, r0 - Y) / g]; }, duree: function (h) { return Math.min(8.2, Math.sqrt(2 * h / g + h * h)); } };
+  }
   function Sol(host) {
-    var s = 0, z = T.duo(host), r = [-0.7, 8.6, -3.6, 2.3], A = R.cad(z[0], r, 'Vu du sol : le sol est droit et la pomme suit une courbe.', 380), B = R.cad(z[1], r, 'Diagramme déroulé : la pomme va tout droit et le sol se courbe vers le haut.', 380), N = nappe(A, B, 0.09), info = T.infos(host, 'La pomme va tout droit, elle ne sent rien. <b>Le sol monte à sa rencontre</b>, et les sépare encore <b>0,00</b>.'), ctl = T.commandes(host);
+    var s = 0, z = T.duo(host), r = [-0.7, 8.6, -3.6, 2.3], A = R.cad(z[0], r, 'Vu du sol : le sol est droit et la pomme suit une courbe.', 380), B = R.cad(z[1], r, 'Diagramme déroulé : la pomme va tout droit et le sol se courbe vers le haut.', 380), N = nappe(0.09), info = T.infos(host, 'La pomme va tout droit, elle ne sent rien. <b>Le sol monte à sa rencontre</b>, et les sépare encore <b>0,00</b>.'), ctl = T.commandes(host);
     T.sous(z[0], 'vu du sol'); T.sous(z[1], 'déroulé'); T.etq(A, 'temps →', 0.1, 0.55, 's', C.doux); T.etq(B, 'temps →', 0.1, 0.55, 's', C.doux); T.etq(A, 'sol', 1.6, -3.15, 's', '#8A5A3B'); T.etq(B, 'sol', 1.6, -3.15, 's', '#8A5A3B'); T.etq(A, 'pomme', 3.2, 0.42, 's', C.rose); T.etq(B, 'pomme', 3.2, -0.42, 's', C.rose);
     function dessiner() {
       T.effacer(A); T.effacer(B); var u = Math.min(s, N.duree(N.H)), k, q = N.inverse(u, 0), xs = [], ys = [], g, h;
@@ -408,86 +319,5 @@
     var an = T.animer(host, function (dt) { t += 1.5 * dt; if (t > 14) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = 4.5; dessiner(); T.suivre([S, B], dessiner);
   }
 
-  /* ---------- la bosse de l'espace autour du Soleil, en cône de papier ----------
-     Le trou du plan a le rayon P, le papier du cône le rayon L = P / (1 − δ/2π). Un angle a sur le papier devient a L/P autour du Soleil. */
-  function bosse(z, delta) {
-    var P = 1.75, A = R.cad(z[0], [-2.5, 2.5, -2.4, 2.4], 'Le cône de papier, ouvert et mis à plat, avec sa part manquante.', 300), B = R.cad(z[1], [-3, 3, -2, 1.95], 'Une bosse conique posée sur un plan, le Soleil au sommet.', 400), o = { A: A, B: B, P: P };
-    T.sous(z[0], 'la bosse, coupée et mise à plat'); T.sous(z[1], 'la bosse, recollée');
-    o.regler = function (d) { o.d = d; o.L = P / (1 - d / TAU); o.h = Math.sqrt(Math.max(0, o.L * o.L - P * P)); };
-    o.plan = function (x, y, h) { return [x, 0.62 * y + 0.78 * (h || 0) - 0.15]; };
-    o.cone = function (r, a) { var q = r * P / o.L, f = a * o.L / P; return o.plan(q * Math.cos(f), q * Math.sin(f), o.h * (1 - r / o.L)); };      // r, a : sur le papier, a compté depuis la droite
-    o.ligne = function (S, f, n, coul, ep, ti) { var xs = [], ys = [], i, q; for (i = 0; i <= n; i++) { q = f(i / n); xs.push(q[0]); ys.push(q[1]); } T.courbe(S, xs, ys, coul, ep, ti); };
-    o.fond = function () {
-      T.effacer(A); T.effacer(B); var i, r, m = TAU - o.d, b0 = TAU / 4 + o.d / 2, Pt = [[0, 0]]; for (i = 0; i <= 60; i++) Pt.push([o.L * Math.cos(b0 + m * i / 60), o.L * Math.sin(b0 + m * i / 60)]); R.poly(A, Pt, '#FBF4E2', '#C9B98C', 1.6);
-      for (r = 1; r <= 3; r++) (function (q) { o.ligne(A, function (w) { return [q * Math.cos(b0 + m * w), q * Math.sin(b0 + m * w)]; }, 50, '#EADFC0', 1); })(o.L * r / 4);
-      for (i = -4; i <= 4; i++) { var e = o.plan(-3, i * 0.7), f = o.plan(3, i * 0.7), g = o.plan(i * 0.75, -2.8), h = o.plan(i * 0.75, 2.8); T.trait(B, e[0], e[1], f[0], f[1], '#EDF1F5', 1); T.trait(B, g[0], g[1], h[0], h[1], '#EDF1F5', 1); }
-      Pt = []; for (i = 0; i < 72; i++) Pt.push(o.plan(P * Math.cos(TAU * i / 72), P * Math.sin(TAU * i / 72))); R.poly(B, Pt, '#FBF4E2', '#C9B98C', 1.6); for (i = 0; i < 24; i++) { e = o.cone(o.L, m * i / 24); f = o.cone(0, 0); T.trait(B, e[0], e[1], f[0], f[1], '#EADFC0', 1); }
-      for (r = 1; r <= 3; r++) (function (q) { o.ligne(B, function (w) { return o.cone(q, m * w); }, 60, '#E3D5AE', 1); })(o.L * r / 4);
-    };
-    o.soleil = function () { [[A, [0, 0]], [B, o.cone(0, 0)]].forEach(function (q) { T.rond(q[0], q[1][0], q[1][1], 15, 'rgba(224,162,27,.25)'); T.rond(q[0], q[1][0], q[1][1], 9, R.LUM, '#fff'); }); };
-    o.regler(delta); return o;
-  }
-  function Deviation(host) {
-    var s = 0, bb = 0.6, z = T.duo(host), o = bosse(z, 0.7), info = T.infos(host, 'Sur le papier, le rayon est une ligne droite. Une fois la bosse recollée, il est dévié de <b>00°</b> vers le Soleil.'), ctl = T.commandes(host), A = o.A, B = o.B;
-    function dessiner() {
-      o.fond(); var L = o.L, P = o.P, i = Math.asin(bb / P), p = L * Math.sin(i), c = L * Math.cos(i), x0 = P * Math.cos(i), dv = (TAU / 2 - 2 * i) * (L / P - 1), l1 = 3 - x0, l2 = 2 * c, tot = l1 + l2 + 2.2, u = Math.min(s, tot), e, f, q;
-      function surcone(w) { var y = -c + l2 * w, a = Math.atan2(y, p) + Math.atan2(c, p), r = Math.hypot(p, y), fi = Math.PI + i + a * L / P; return o.plan(r * P / L * Math.cos(fi), r * P / L * Math.sin(fi), o.h * (1 - r / L)); }
-      e = o.plan(-3, -bb); f = o.plan(3, -bb); T.trait(B, e[0], e[1], f[0], f[1], C.gris, 1.4, [3, 5]);
-      q = o.plan(-3 + Math.min(u, l1), -bb); T.trait(B, e[0], e[1], q[0], q[1], R.LUM, 4);
-      T.trait(A, -2.5, -p, -c, -p, '#E9D9AE', 2, [4, 4]); T.trait(A, c, -p, 2.5, -p, '#E9D9AE', 2, [4, 4]);
-      if (u > l1) { var w = Math.min(1, (u - l1) / l2); o.ligne(B, function (y) { return surcone(y * w); }, 40, R.LUM, 4); T.trait(A, -c, -p, -c + l2 * w, -p, R.LUM, 4); T.rond(A, -c + l2 * w, -p, 5.5, C.ocre, '#fff'); q = surcone(w); }
-      if (u > l1 + l2) { var fi = Math.PI + i + (Math.PI - 2 * i) * L / P, X = P * Math.cos(fi), Y = P * Math.sin(fi), m = u - l1 - l2; e = o.plan(X, Y); q = o.plan(X + m * Math.cos(dv), Y + m * Math.sin(dv)); T.trait(B, e[0], e[1], q[0], q[1], R.LUM, 4); }
-      o.soleil(); T.rond(B, q[0], q[1], 5.5, C.ocre, '#fff');
-      info.innerHTML = o.d < 0.01 ? 'Sans masse, l\'espace est plat. Le rayon <b>n\'est pas dévié</b>.' : 'Sur le papier, le rayon est une ligne droite. Une fois la bosse recollée, il est dévié de ' + b(nf(deg(dv), 0) + '°') + ' vers le Soleil.';
-      return tot;
-    }
-    D.slider(ctl, 'part de papier enlevée', 0, 60, 1, Math.round(deg(o.d)), function (x) { return x < 0.5 ? 'aucune' : nf(x, 0) + '°'; }, function (x) { o.regler(x * TAU / 360); dessiner(); });
-    var an = T.animer(host, function (dt) { s += 1.3 * dt; if (s > dessiner() + 2) s = 0; }, T.boutons(ctl)); if (!an.anime) s = 99; dessiner(); T.suivre([A, B], dessiner);
-  }
-  function Mercure(host) {
-    var a = 0, ex = 0.55, pa = 0.78, z = T.duo(host), o = bosse(z, 0.35), info = T.infos(host, 'Sur le papier, l\'ellipse ne se referme plus. À chaque tour, le point le plus éloigné avance de <b>00°</b>.'), ctl = T.commandes(host), A = o.A, B = o.B;
-    function ray(x) { return pa / (1 + ex * Math.cos(x - Math.PI)); }                 // le plus éloigné en x = 0
-    function papier(x) { var m = TAU - o.d, y = ((x % m) + m) % m, r = ray(x); return [r * Math.cos(TAU / 4 + o.d / 2 + y), r * Math.sin(TAU / 4 + o.d / 2 + y)]; }
-    function dessiner() {
-      o.fond(); var m = TAU - o.d, q, k, d0 = Math.max(0, a - TAU), PALE = '#DDA9C0';      // tout reste tracé ; le tour en cours est plus foncé
-      function surpapier(d, f, c, ep) { for (var j = Math.floor(d / m); j * m < f; j++) (function (u, v) { if (v > u) o.ligne(A, function (w) { return papier(D.clamp(u + (v - u) * w, j * m + 1e-6, (j + 1) * m - 1e-6)); }, 60, c, ep); })(Math.max(d, j * m), Math.min(f, (j + 1) * m)); }
-      function surbosse(d, f, c, ep) { if (f > d) o.ligne(B, function (w) { var x = d + (f - d) * w; return o.cone(ray(x), x); }, Math.ceil((f - d) * 14) + 1, c, ep); }
-      surpapier(0, d0, PALE, 1.8); surbosse(0, d0, PALE, 1.8); surpapier(d0, a, C.rose, 3); surbosse(d0, a, C.rose, 2.6);
-      for (k = 0; k * TAU <= a + 1e-6; k++) { q = papier(k * TAU); T.rond(A, q[0], q[1], 4.5, '#fff', C.violet); q = o.cone(ray(k * TAU), k * TAU); T.rond(B, q[0], q[1], 4.5, '#fff', C.violet); }
-      o.soleil(); q = papier(a); T.rond(A, q[0], q[1], 6.5, C.rose, '#fff'); q = o.cone(ray(a), a); T.rond(B, q[0], q[1], 6.5, C.rose, '#fff');
-      info.innerHTML = o.d < 0.01 ? 'Dans un espace plat, l\'ellipse <b>se referme</b> sur elle-même.' : 'Sur le papier, l\'ellipse ne se referme plus. À chaque tour, le point le plus éloigné avance de ' + b(nf(360 * (o.L / o.P - 1), 0) + '°') + '.';
-    }
-    D.slider(ctl, 'part de papier enlevée', 0, 50, 1, Math.round(deg(o.d)), function (x) { return x < 0.5 ? 'aucune' : nf(x, 0) + '°'; }, function (x) { o.regler(x * TAU / 360); a = an.anime ? 0 : 20; dessiner(); });
-    var an = T.animer(host, function (dt) { var r = ray(a); a += 1.5 * dt / (r * r); if (a > 9 * TAU) a = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) a = 20; dessiner(); T.suivre([A, B], dessiner);
-  }
-
-  /* ---------- la chute dans un trou noir ----------
-     Rayon de l'horizon = 1, départ au repos en r = 2. Surface d'Epstein : tour rho0 / racine(f), longueur dr / f, avec f = 1 − 1/r.
-     Elle n'est plus une surface de l'espace ordinaire quand f < (rho0 / 2r²)² : on s'arrête là. */
-  function Horizon(host) {
-    var P0 = 0.36, RD = 2.7, r0 = 2, E = Math.sqrt(1 - 1 / r0), TM = 13, t = 0, z = T.duo(host), B = R.cad(z[0], [-2.5, 2.5, -5.9, 0.7], 'La surface d\'espace-temps s\'évase sans fin vers l\'horizon ; le chemin de la chute s\'y enroule.', 290), A = R.cad(z[1], [-1.4, 13.6, -1.8, 10.6], 'L\'altitude au cours du temps, à notre montre et à la sienne.', 380), info = T.infos(host, 'À notre montre : <b>00,0</b>. À la sienne : <b>0,00</b>. Il approche de l\'horizon, <b>et nous ne le verrons jamais l\'atteindre</b>.'), ctl = T.commandes(host), W = [], M = [], i, r, f;
-    T.sous(z[0], 'la surface d\'espace-temps'); T.sous(z[1], 'la même chute, à deux montres');
-    function ef(x) { return 1 - 1 / x; }
-    (function () { var n = 900, x = RD, zz = 0, h, m, ds, dp; W.push([x, 0, P0 / Math.sqrt(ef(x))]); for (i = 1; i <= n; i++) { h = 0.004 * (x - 1); m = x - h / 2; f = ef(m); ds = h / f; dp = P0 * 0.5 * Math.pow(f, -1.5) / (m * m) * h; if (dp >= ds) break; x -= h; zz -= Math.sqrt(ds * ds - dp * dp); W.push([x, zz, P0 / Math.sqrt(ef(x))]); } })();
-    (function () { var n = 3000, et, tau = 0, tt = 0, a, c; M.push([0, 0, r0]); for (i = 1; i <= n; i++) { et = Math.PI / 2 * (1 - Math.pow(1 - i / n, 3)); a = Math.pow(r0, 1.5) / 2 * (et + Math.sin(et)); r = r0 / 2 * (1 + Math.cos(et)); c = (r + M[i - 1][2]) / 2; if (r - 1 < 1e-7) break; tt += E / ef(c) * (a - tau); tau = a; M.push([tt, tau, r]); if (tt > TM + 0.5) break; } })();
-    function a_t(x) { var l = 0, h = M.length - 1, m; while (h - l > 1) { m = (l + h) >> 1; if (M[m][0] <= x) l = m; else h = m; } var q = (x - M[l][0]) / (M[h][0] - M[l][0]); return [M[l][1] + q * (M[h][1] - M[l][1]), M[l][2] + q * (M[h][2] - M[l][2])]; }
-    function surf(x) { var l = 0, h = W.length - 1, m; if (x <= W[h][0]) return null; while (h - l > 1) { m = (l + h) >> 1; if (W[m][0] >= x) l = m; else h = m; } var q = (W[l][0] - x) / (W[l][0] - W[h][0]); return [W[l][1] + q * (W[h][1] - W[l][1]), W[l][2] + q * (W[h][2] - W[l][2])]; }
-    function pt(zz, rr, psi) { return [rr * Math.sin(psi), zz - 0.26 * rr * Math.cos(psi), Math.cos(psi) >= 0]; }
-    function ligne(g, n, coul, ep) { var p = g(0), q, c = B.ctx, k; for (k = 1; k <= n; k++) { q = g(k / n); if (p && q) { c.globalAlpha = p[2] && q[2] ? 1 : 0.22; T.trait(B, p[0], p[1], q[0], q[1], coul, ep); } p = q; } c.globalAlpha = 1; }
-    function Y(x) { return 10 * (x - 1); }
-    T.etq(B, 'loin', 0.55, 0.3, 's', C.doux); T.etq(B, 'vers l\'horizon, à l\'infini ↓', 0, -5.62, null, C.rouge); T.etq(A, 'altitude', 0.2, 10.35, 's', C.doux); T.etq(A, 'temps', 13.5, -0.95, 'e', C.doux); T.etq(A, 'horizon', 8, -0.95, null, C.rouge); T.etq(A, 'la sienne', 0.2, 1.1, 's', C.rose); T.etq(A, 'la nôtre', 5.1, 6.2, 's', C.bleu);
-    function dessiner() {
-      T.effacer(A); T.effacer(B); var u = Math.min(t, TM), q = a_t(u), n = W.length - 1, k, xs, ys, xt, m = 0;
-      for (k = 0; k <= 11; k++) (function (w) { ligne(function (y) { return pt(w[1], w[2], TAU * y - TAU / 2); }, 60, '#C3CFDB', 1.1); })(W[Math.round(n * k / 11)]);
-      for (k = 0; k < 14; k++) (function (ps) { ligne(function (y) { var w = W[Math.round(n * y)]; return pt(w[1], w[2], ps); }, 40, '#DDE4EC', 1); })(TAU * k / 14);
-      ligne(function (y) { var c = a_t(u * y), w = surf(c[1]); return w && pt(w[0], w[1], c[0] / P0); }, 160, C.rose, 3); var w = surf(q[1]); if (w) { k = pt(w[0], w[1], q[0] / P0); B.ctx.globalAlpha = k[2] ? 1 : 0.4; T.rond(B, k[0], k[1], 6.5, C.rose, '#fff'); B.ctx.globalAlpha = 1; }
-      T.trait(A, 0, 0, 13.5, 0, C.rouge, 2.4); T.trait(A, 0, 0, 0, 10.5, C.gris, 1.3); for (k = 2; k <= 12; k += 2) T.trait(A, k, 0, k, 10, '#EDF1F5', 1);
-      [[TM, '#CBDCE8', '#E9CFDC', 2], [u, C.bleu, C.rose, 3.4]].forEach(function (v) { xs = []; ys = []; xt = []; for (m = 0; m <= 120; m++) { var c = a_t(v[0] * m / 120); xs.push(v[0] * m / 120); xt.push(c[0]); ys.push(Y(c[1])); } T.courbe(A, xs, ys, v[1], v[3]); T.courbe(A, xt, ys, v[2], v[3]); });
-      T.trait(A, q[0], Y(q[1]), u, Y(q[1]), C.gris, 1.3, [3, 4]); T.rond(A, u, Y(q[1]), 6.5, C.bleu, '#fff'); T.rond(A, q[0], Y(q[1]), 6.5, C.rose, '#fff');
-      info.innerHTML = 'À notre montre : ' + b(nf(u, 1)) + '. À la sienne : ' + b(nf(q[0], 2)) + '. ' + (q[1] < 1.06 ? 'Il approche de l\'horizon, <b>et nous ne le verrons jamais l\'atteindre</b>.' : 'Il tombe, et sa montre retarde de plus en plus.');
-    }
-    var an = T.animer(host, function (dt) { t += 1.2 * dt; if (t > TM + 2) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = TM; dessiner(); T.suivre([A, B], dessiner);
-  }
-
-  T.poser({ 'ep-compteur': Compteur, 'ep-deux': Deux, 'ep-regle': Regle, 'ep-symetrie': Symetrie, 'ep-jumeaux': Jumeaux, 'ep-croisement': Croisement, 'ep-message': Message, 'ep-temoins': Temoins, 'ep-lumiere': Lumiere, 'ep-fusee': Fusee, 'ep-trois': Trois, 'ep-fourmis': Fourmis, 'ep-voiture': Voiture, 'ep-cone': Cone, 'ep-sol': Sol, 'ep-puits': Puits, 'ep-bosse': Deviation, 'ep-mercure': Mercure, 'ep-horizon': Horizon });
+  T.poser({ 'ep-compteur': Compteur, 'ep-deux': Deux, 'ep-regle': Regle, 'ep-symetrie': Symetrie, 'ep-jumeaux': Jumeaux, 'ep-croisement': Croisement, 'ep-message': Message, 'ep-temoins': Temoins, 'ep-lumiere': Lumiere, 'ep-fusee': Fusee, 'ep-trois': Trois, 'ep-sol': Sol, 'ep-puits': Puits });
 })();

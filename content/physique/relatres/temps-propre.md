@@ -171,7 +171,7 @@ Or on veut que celle de la cave vieillisse moins vite. Impossible de la ralentir
 <div class="dyn-fig">
 <div class="fig-titre">Même pas, pas le même âge</div>
 <div class="ep-fourmis"></div>
-<p class="dyn-cap">Un tour vaut un an. À droite, les deux pistes sont déroulées&nbsp;: les fourmis sont toujours au même niveau, car elles ont marché autant, mais les années de la cave sont plus longues à parcourir. Mettez le curseur sur «&nbsp;aucun&nbsp;» pour retrouver le cylindre.</p>
+<p class="dyn-cap">Un tour vaut un an. À droite, les deux pistes sont déroulées&nbsp;: les fourmis sont toujours au même niveau, car elles ont marché autant, mais les années de la cave sont plus longues à parcourir. Mettez le curseur sur «&nbsp;aucun&nbsp;» pour retrouver le cylindre, et tournez-le à votre guise.</p>
 </div>
 
 ### Pourquoi on descend&nbsp;: une voiture qui roule droit
@@ -259,7 +259,7 @@ Un cercle au diamètre trop long, cela se fabrique avec du papier. On découpe u
 <div class="dyn-fig">
 <div class="fig-titre">Le chapeau du Soleil</div>
 <div class="ep-bosse"></div>
-<p class="dyn-cap">À plat, le rayon traverse le papier en ligne droite. Recollez les bords&nbsp;: il ressort dans une autre direction. En pointillé, le trajet sans le Soleil. L'effet est énormément exagéré.</p>
+<p class="dyn-cap">À plat, le rayon traverse le papier en ligne droite. Ouvrez la bosse, puis recollez ses bords&nbsp;: le rayon ressort dans une autre direction. En pointillé, le trajet sans le Soleil. L'effet est énormément exagéré.</p>
 </div>
 
 Cette déviation s'ajoute à celle de la lumière qui tombe, dont nous sommes partis. Pour un rayon qui frôle le Soleil, le temps ralenti donne 0,87 seconde d'arc, la bosse de l'espace en donne autant, et le total est de 1,75. Ce **facteur deux** a départagé Newton et Einstein pendant [l'éclipse de 1919](../../relatge/tests/#la-lumiere-devie-deux-fois-plus).
@@ -414,4 +414,6 @@ Un bon mythe ne prétend pas être vrai. Epstein cite l'argument des premiers co
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/relat/outils.js"></script>
+<script src="/js/relatge/outils.js"></script>
 <script src="/js/relat/temps-propre.js"></script>
+<script type="module" src="/js/relat/temps-propre3d.js"></script>

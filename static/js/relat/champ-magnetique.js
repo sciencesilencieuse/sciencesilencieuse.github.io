@@ -1,5 +1,5 @@
 /* Relativité restreinte, le champ magnétique (physique/relatres/champ-magnetique). Nécessite outils.js.
-   cm-condensateur, cm-charge, cm-fil, cm-direction, cm-biais, cm-fils
+   cm-condensateur, cm-fil, cm-biais, cm-fils ; cm-charge et cm-direction, en vraie 3D, sont dans champ-magnetique3d.js
    Convention : fil horizontal, ions fixes, électrons vers la gauche à la vitesse u, donc courant vers la droite. c = 1. */
 (function () {
   'use strict';
@@ -31,18 +31,6 @@
     T.animer(host, function (dt) { x += 1.6 * v * dt; dessiner(); }, bs); dessiner(); T.suivre(S, dessiner);
   }
 
-  /* ---------- le champ d'une charge en mouvement ---------- */
-  function Charge(host) {
-    var v = 0.8, x = 0, S = R.cad(host, [-5, 5, -3, 3], 'Lignes de champ d\'une charge : elles se resserrent autour du plan perpendiculaire au mouvement.', 480), info = T.infos(host, 'Sur les côtés, le champ est multiplié par <b>0,00</b>. Devant et derrière, par <b>0,00</b>.'), ctl = T.commandes(host);
-    function dessiner() {
-      T.effacer(S); var g = gam(v), k, a, X = mod(x + 7, 14) - 7; for (k = 0; k < 24; k++) { a = TAU * (k + 0.5) / 24; var cx = Math.cos(a) / g, cy = Math.sin(a), l = Math.hypot(cx, cy); cx /= l; cy /= l; T.trait(S, X + 0.3 * cx, 0.3 * cy, X + 11 * cx, 11 * cy, C.ocre, 1.7); T.fleche(S, X + 1.5 * cx, 1.5 * cy, X + 1.75 * cx, 1.75 * cy, C.ocre, 1.7, 7); }
-      if (v > 0.03) T.fleche(S, X + 0.45, 0, X + 0.45 + 1.7 * v, 0, C.encre, 3, 10); signe(S, X, 0, S.W * 0.024, true);
-      info.innerHTML = 'Sur les côtés, le champ est multiplié par ' + b(nf(g, 2)) + '. Devant et derrière, par ' + b(nf(1 - v * v, 2)) + '.';
-    }
-    D.slider(ctl, 'vitesse de la charge', 0, 0.97, 0.01, v, R.txt, function (y) { v = y; dessiner(); });
-    T.animer(host, function (dt) { x += 1.5 * v * dt; dessiner(); }, T.boutons(ctl)); dessiner(); T.suivre(S, dessiner);
-  }
-
   /* ---------- un fil neutre, sauf pour celui qui bouge ---------- */
   function Fil(host) {
     var U = 0.6, w = -0.6, q = 1, t = 0, S = R.cad(host, [-6, 6, -3.1, 1.5], 'Un fil parcouru par un courant et une charge d\'essai positive.', 600), info = T.infos(host, 'Espacement des ions : <b>0,00</b>. Espacement des électrons : <b>0,00</b>.<br>Pour la charge, le fil est <b>chargé positivement</b> : elle est <b>repoussée</b>.'), ctl = T.commandes(host), e1 = T.etq(S, 'ions', -5.9, 1.22, 's', POS), e2 = T.etq(S, 'électrons', -5.9, -0.95, 's', NEG), eF = T.etq(S, 'force', 0, 0, 's', C.vert);
@@ -58,24 +46,6 @@
     var bs = T.boutons(ctl); T.choix(bs, [[0, 'Vu par nous'], [1, 'Vu par la charge']], q, function (y) { q = y; dessiner(); });
     D.slider(ctl, 'vitesse de la charge', -0.8, 0.8, 0.01, w, function (y) { return (y < -0.004 ? '−' : '') + nf(Math.abs(y), 2) + ' c'; }, function (y) { w = y; dessiner(); });
     T.animer(host, function (dt) { t += 0.55 * dt; dessiner(); }, bs); dessiner(); T.suivre(S, dessiner);
-  }
-
-  /* ---------- la force tourne avec la vitesse ---------- */
-  function Direction(host) {
-    var a = 0, w = 1.5, S = R.cad(host, [-5, 5, -4.4, 1.3], 'Une charge sous un fil : la force est toujours à un quart de tour de la vitesse.', 500), info = T.infos(host, 'La charge s\'éloigne du fil : la force la pousse <b>vers la droite, le long du courant</b>.'), ctl = T.commandes(host), eV = T.etq(S, 'vitesse', 0, 0, null, C.encre), eF = T.etq(S, 'force', 0, 0, null, C.vert), Y = -1.9;
-    T.etq(S, 'courant', -4.9, 1.05, 's', C.ocre);
-    function dessiner() {
-      T.effacer(S); var i, j, g = S.ctx, d = S.W * 0.008, vx = w * Math.cos(a), vy = w * Math.sin(a), n = mod(Math.round(a * 8 / TAU), 8);
-      for (i = -4; i <= 4; i++) for (j = -4; j <= -1; j++) { var X = S.px(i * 1.1), Z = S.py(j * 0.95 - 0.1), o = d * (1.35 + 0.8 / Math.abs(j)); g.strokeStyle = 'rgba(107,79,160,' + (0.2 + 0.5 / Math.abs(j)) + ')'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X - o, Z - o); g.lineTo(X + o, Z + o); g.moveTo(X + o, Z - o); g.lineTo(X - o, Z + o); g.stroke(); }
-      R.poly(S, [[-5, 0.35], [5, 0.35], [5, -0.15], [-5, -0.15]], '#F1E3D3', '#C9A27A', 1.5); T.fleche(S, -3.2, 0.8, -1.2, 0.8, C.ocre, 3.4, 10); T.fleche(S, -0.8, 0.1, 0.8, 0.1, C.ocre, 3, 9);
-      T.courbe(S, Array.from({ length: 41 }, function (_, k) { return w * Math.cos(k * TAU / 40); }), Array.from({ length: 41 }, function (_, k) { return Y + w * Math.sin(k * TAU / 40); }), '#CBD5E1', 1.2, [4, 4]);
-      T.fleche(S, 0, Y, vx, Y + vy, C.encre, 4, 12); T.fleche(S, 0, Y, -vy * 0.85, Y + vx * 0.85, C.vert, 5, 13); signe(S, 0, Y, S.W * 0.022, true);
-      eV.pose(vx * 1.38, Y + vy * 1.22); eF.pose(-vy * 0.75 - vx * 0.36, Y + vx * 0.75 - vy * 0.26);
-      info.innerHTML = ['La charge suit le courant : elle est ' + b('attirée') + ' par le fil.', 'La charge avance en biais : la force reste à un quart de tour de sa vitesse.', 'La charge s\'approche du fil : la force la pousse ' + b('vers la gauche, le long du fil') + '.', 'La charge avance en biais : la force reste à un quart de tour de sa vitesse.', 'La charge remonte le courant : elle est ' + b('repoussée') + ' par le fil.', 'La charge avance en biais : la force reste à un quart de tour de sa vitesse.', 'La charge s\'éloigne du fil : la force la pousse ' + b('vers la droite, le long du fil') + '.', 'La charge avance en biais : la force reste à un quart de tour de sa vitesse.'][n];
-    }
-    var sl = D.slider(ctl, 'direction de la vitesse', 0, 360, 1, 0, function (x) { return nf(x, 0) + '°'; }, function (x) { a = x * TAU / 360; dessiner(); });
-    function vers(X, Z) { a = mod(Math.atan2(Z - Y, X), TAU); sl.set(Math.round(a * 360 / TAU)); dessiner(); }
-    T.glisser(S, function (X, Z) { vers(X, Z); }, vers); S.cv.style.touchAction = 'none'; dessiner(); T.suivre(S, dessiner);
   }
 
   /* ---------- approcher du fil : le champ des électrons est de travers ---------- */
@@ -109,5 +79,5 @@
     T.animer(host, function (dt) { t += 0.55 * dt; p += (1 - p) * Math.min(1, 1.2 * dt); dessiner(); }, b2); dessiner(); T.suivre(S, dessiner);
   }
 
-  T.poser({ 'cm-condensateur': Condensateur, 'cm-charge': Charge, 'cm-fil': Fil, 'cm-direction': Direction, 'cm-biais': Biais, 'cm-fils': Fils });
+  T.poser({ 'cm-condensateur': Condensateur, 'cm-fil': Fil, 'cm-biais': Biais, 'cm-fils': Fils });
 })();

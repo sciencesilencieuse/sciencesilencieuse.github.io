@@ -37,7 +37,7 @@ Appliquons-les à une charge seule. Au repos, ses lignes de champ partent égale
 <div class="dyn-fig">
 <div class="fig-titre">Un oursin pressé</div>
 <div class="cm-charge"></div>
-<p class="dyn-cap">Les lignes se rassemblent autour du plan perpendiculaire à la vitesse. Le champ est plus fort sur les côtés, plus faible devant et derrière.</p>
+<p class="dyn-cap">Nous suivons la charge, et les repères gris défilent. Les lignes se rassemblent autour du plan perpendiculaire à la vitesse&nbsp;: l'oursin devient galette. Tournez la scène pour la voir de face ou par la tranche.</p>
 </div>
 
 <details class="encadre calcul">
@@ -110,10 +110,10 @@ Rassemblons tous les cas. Quand la vitesse tourne, la force tourne avec elle.
 <div class="dyn-fig">
 <div class="fig-titre">Un quart de tour</div>
 <div class="cm-direction"></div>
-<p class="dyn-cap">Attrapez la flèche de la vitesse. La force est toujours à un quart de tour. Elle ne pousse ni ne freine jamais la charge, elle la fait tourner.</p>
+<p class="dyn-cap">Changez la direction de la vitesse, et tournez la scène. La force est toujours à un quart de tour. Elle ne pousse ni ne freine jamais la charge, elle la fait tourner.</p>
 </div>
 
-C'est commode. Au lieu de changer de référentiel pour chaque charge, on range toute l'information dans un objet dessiné une fois pour toutes, le **champ magnétique** $\vec B$. Ici, il s'enfonce dans l'écran sous le fil (les croix).
+C'est commode. Au lieu de changer de référentiel pour chaque charge, on range toute l'information dans un objet dessiné une fois pour toutes, le **champ magnétique** $\vec B$. Ici, il fait le tour du fil (les cercles violets), et chaque point de l'espace a sa flèche.
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">Champ magnétique</div>
@@ -124,7 +124,7 @@ C'est le champ qui, dans notre référentiel, donne la bonne force pour toutes l
 
 </div>
 
-Et si la vitesse sort de l'écran, dans la direction de $\vec B$&nbsp;? Pour la charge, les deux rangées glissent de côté, sans préférence. Il n'y a **pas de force**, et c'est bien ce que dit le produit vectoriel.
+Et si la vitesse suit $\vec B$&nbsp;? Essayez avec le bouton «&nbsp;Le long du champ&nbsp;». Pour la charge, les deux rangées glissent de côté, sans préférence. Il n'y a **pas de force**, et c'est bien ce que dit le produit vectoriel.
 
 <h2 id="un-effet-minuscule-et-pourtant" class="rel-num">Un effet minuscule, et pourtant</h2>
 
@@ -171,4 +171,6 @@ Les calculs pas à pas, à partir des notes de cours de Daniel Schroeder, sont d
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/relat/outils.js"></script>
+<script src="/js/relatge/outils.js"></script>
 <script src="/js/relat/champ-magnetique.js"></script>
+<script type="module" src="/js/relat/champ-magnetique3d.js"></script>
