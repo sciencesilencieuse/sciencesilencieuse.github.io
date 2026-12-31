@@ -148,7 +148,17 @@ Posez un cristal de calcite sur une page&nbsp;: tout ce qui est écrit dessous e
 
 La surprise est que le rayon extraordinaire est dévié **même quand il arrive droit sur la face**. La loi de Descartes l'interdit, puisqu'elle donne un angle de réfraction nul pour une incidence nulle.
 
-L'explication est dans la première animation de cette page. La calcite a une direction particulière, l'**axe optique**, et la mobilité des électrons n'est pas la même le long de cet axe et perpendiculairement à lui. Ses ions carbonate $\mathrm{CO\_3^{2-}}$ sont plats, tous parallèles, et l'axe optique leur est perpendiculaire. Les électrons sont plus mobiles dans le plan des ions.
+L'explication est dans la première animation de cette page. La calcite a une direction particulière, l'**axe optique**, et la mobilité des électrons n'est pas la même le long de cet axe et perpendiculairement à lui. Cette direction vient de la forme de ses ions.
+
+Partons du sel de cuisine&nbsp;: un cube où alternent deux sortes d'ions. Remplaçons le sodium par du calcium $\mathrm{Ca^{2+}}$ et le chlore par des ions carbonate $\mathrm{CO\_3^{2-}}$. Un ion chlorure est une boule, mais un ion carbonate est **plat**&nbsp;: un atome de carbone au centre d'un triangle de trois oxygènes. Tous ces triangles sont parallèles, et le cube s'aplatit perpendiculairement à eux, le long d'une de ses grandes diagonales. Chacune de ses faces devient un losange&nbsp;: c'est la forme du cristal posé sur la page, et la diagonale écrasée est l'axe optique.
+
+<div class="dyn-fig">
+<div class="fig-titre">Des ions plats, tous parallèles</div>
+<div class="po-ions"></div>
+<p class="dyn-cap">Faites tourner le bloc à la souris ou au doigt. Les distances et les angles sont ceux de la vraie calcite&nbsp;: une arête mesure 0,64&nbsp;nanomètre. Seule la taille des boules est réduite, pour que l'on voie à travers. Les deux flèches croisées sont les polarisations possibles d'un rayon qui vient vers nous, d'autant plus longues que les électrons y répondent bien (l'écart est très exagéré).</p>
+</div>
+
+Les électrons sont plus mobiles dans le plan des ions. Le champ de la lumière décale les électrons de chaque oxygène, qui devient un petit dipôle et agit sur ses deux voisins. Si le champ est dans le plan du triangle, les trois oxygènes se renforcent en moyenne. S'il lui est perpendiculaire, les trois dipôles sont côte à côte et se contrarient. William Lawrence Bragg a retrouvé ainsi les deux indices de la calcite en 1924, à partir de la position des atomes et de la réponse de chacun.
 
 - **Si le champ est perpendiculaire à l'axe optique**, l'électron suit le champ. L'onde a le même indice $n\_o = 1{,}658$ dans toutes les directions, comme dans du verre. C'est le rayon ordinaire.
 - **Si le champ est en biais par rapport à l'axe**, l'électron oscille **de travers**. Or un électron ne rayonne pas le long de sa propre direction d'oscillation, et il rayonne au maximum perpendiculairement à elle. L'énergie part donc un peu de côté.
@@ -451,6 +461,8 @@ Il n'y a ici aucun axe, contrairement au scotch&nbsp;: tourner le tube sur lui-m
  Arago, F. et Fresnel, A. «&nbsp;Mémoire sur l'action que les rayons de lumière polarisés exercent les uns sur les autres&nbsp;» (1819). [🌐](https://fr.wikisource.org/wiki/M%C3%A9moires_scientifiques_(Arago)/M%C3%A9moire_sur_l%E2%80%99action_que_les_rayons_de_lumi%C3%A8re_polaris%C3%A9s_exercent_les_uns_sur_les_autres)<br>
  Whewell, W. *History of the Inductive Sciences*, 3<sup>e</sup> édition, volume 2 (1857), livre IX, pour le récit d'Arago. [🌐](https://archive.org/details/bub_gb_cBSrVEkaR8EC)<br>
  Sharma, V., Crne, M., Park, J. O. et Srinivasarao, M. «&nbsp;Structural Origin of Circularly Polarized Iridescence in Jeweled Beetles&nbsp;», *Science* 325, 449 (2009). [🌐](https://ui.adsabs.harvard.edu/abs/2009Sci...325..449S)<br>
+ Bragg, W. L. «&nbsp;The refractive indices of calcite and aragonite&nbsp;», *Proceedings of the Royal Society A* 105, 370 (1924). [🌐](https://doi.org/10.1098/rspa.1924.0026)<br>
+ Structure de la calcite&nbsp;: Crystallography Open Database, fiche 9017359. [🌐](https://qiserver.ugr.es/cod/9017359.html)<br>
  Événement M87\* en lumière polarisée&nbsp;: communiqué de l'ESO, mars 2021. [🌐](https://www.eso.org/public/news/eso2105/)<br>
  BICEP2/Keck et Planck, «&nbsp;Joint Analysis of BICEP2/Keck Array and Planck Data&nbsp;» (2015). [🌐](https://arxiv.org/abs/1502.00612)<br>
  L'invention du Polaroid&nbsp;: Harvard Business School, Baker Library. [🌐](https://www.library.hbs.edu/hc/polaroid/emergence-of-a-new-technology/invention-of-the-polarizer)<br>
@@ -463,6 +475,7 @@ Il n'y a ici aucun axe, contrairement au scotch&nbsp;: tourner le tube sur lui-m
 <script src="/js/dynsys.js"></script>
 {{< script "js/optique/commun.js" >}}
 {{< script "js/optique/polar-micro.js" >}}
+{{< script "js/optique/polar-ions.js" >}}
 {{< script "js/optique/polar-onde.js" >}}
 {{< script "js/optique/polar-exp.js" >}}
 {{< script "js/legendes.js" >}}
