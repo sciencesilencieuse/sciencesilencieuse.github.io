@@ -370,9 +370,9 @@ La page est donc toujours celle de **quelqu'un**. Chaque flèche dit correctemen
 
 Une coordonnée doit avoir une valeur en chaque évènement, quel que soit le chemin qui y mène. Le temps propre n'en est pas une&nbsp;: il se mesure **le long d'une ligne d'univers**.
 
-<p>$$\tau=\frac1c\int\sqrt{g_{\mu\nu}\,\mathrm dx^\mu\,\mathrm dx^\nu}\qquad\text{avec la signature }(+,-,-,-)$$</p>
+<p>$$\tau=\frac1c\int\sqrt{g_{\mu\nu}\,\mathrm dx^\mu\,\mathrm dx^\nu}$$</p>
 
-Dire que $\tau$ serait une coordonnée, c'est dire qu'il existerait une fonction $\tau(x)$ des coordonnées ${x^\mu=(ct,x,y,z)}$. Sa variation lors d'un petit pas serait alors
+La signature est ici ${(+,-,-,-)}$. Dire que $\tau$ serait une coordonnée, c'est dire qu'il existerait une fonction $\tau(x)$ des coordonnées ${x^\mu=(ct,x,y,z)}$. Sa variation lors d'un petit pas serait alors
 
 <p>$$\mathrm d\tau=f_\mu(x)\,\mathrm dx^\mu\qquad\text{avec}\qquad f_\mu=\frac{\partial\tau}{\partial x^\mu}$$</p>
 
