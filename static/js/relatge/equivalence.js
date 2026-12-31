@@ -4,53 +4,10 @@
   'use strict';
   var T = window.TQC, D = window.Dyn, R = window.Rel, G = window.RG;
   if (!G) return;
-  var C = T.C, TAU = D.TAU, nf = D.nf, b = G.b, LUM = R.LUM, CLAIR = '#DCE7F5', OR = '#FFD98A';
+  var C = T.C, TAU = D.TAU, nf = D.nf, b = G.b, LUM = R.LUM, CLAIR = G.N.clair, OR = G.N.or;
 
-  /* ---------- décor commun aux cinq scènes ---------- */
-  function carte(host, r, aria, max) { var S = R.cad(host, r, aria, max); S.wrap.classList.add('ge-carte'); return S; }
-  function ech(S) { return S.W / 300; }                                   // les tailles en pixels suivent la largeur
-  function rampe(S, x0, y0, x1, y1, cs) { var l = S.ctx.createLinearGradient(x0, y0, x1, y1); cs.forEach(function (c, k) { l.addColorStop(k / (cs.length - 1), c); }); return l; }
-  function halo(S, X, Y, r0, r1, c0, c1) { var l = S.ctx.createRadialGradient(X, Y, r0, X, Y, r1); l.addColorStop(0, c0); l.addColorStop(1, c1); return l; }
-  function plein(S, cs) { S.ctx.fillStyle = rampe(S, 0, 0, 0, S.H, cs); S.ctx.fillRect(0, 0, S.W, S.H); }
-  function boite(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-  function ovale(S, X, Y, a, c, coul) { var g = S.ctx; g.fillStyle = coul; g.beginPath(); g.ellipse(X, Y, a, c, 0, 0, TAU); g.fill(); }
-  /* ciel étoilé ; dy : défilement vers le bas, file : longueur des traînées (unités de la scène) */
-  function nuit(S, dy, file) {
-    var g = S.ctx, k, n = Math.round(52 * S.H / S.W), u = S.H / (S.r[3] - S.r[2]), e = ech(S); plein(S, ['#0D1730', '#1B2B50', '#33477A']);
-    g.lineCap = 'round';
-    for (k = 0; k < n; k++) {
-      var X = S.W * G.hasard(k + 3), Y = ((S.H * G.hasard(k + 61) + (dy || 0) * u) % S.H + S.H) % S.H, r = (0.5 + 1.1 * Math.pow(G.hasard(k + 130), 3)) * e * 1.2;
-      if (k % 13 === 0) { g.fillStyle = halo(S, X, Y, 0, 7 * e, 'rgba(190,215,255,.45)', 'rgba(190,215,255,0)'); g.fillRect(X - 7 * e, Y - 7 * e, 14 * e, 14 * e); r = 1.5 * e; }
-      g.strokeStyle = 'rgba(255,255,255,' + (0.35 + 0.6 * G.hasard(k + 200)).toFixed(2) + ')'; g.lineWidth = 2 * r; g.beginPath(); g.moveTo(X, Y); g.lineTo(X, Y - (file || 0) * u - 0.01); g.stroke();
-    }
-    g.lineCap = 'butt';
-  }
-  function nuage(S, x, y, h, al) { var g = S.ctx, X = S.px(x), Y = S.py(y), k = h * ech(S); g.fillStyle = 'rgba(255,255,255,' + al + ')'; g.beginPath(); [[-1.1, 0, 0.55], [-0.4, -0.35, 0.75], [0.45, -0.2, 0.62], [1.1, 0.05, 0.45]].forEach(function (q) { g.moveTo(X + (q[0] + q[2]) * k, Y + q[1] * k); g.arc(X + q[0] * k, Y + q[1] * k, q[2] * k, 0, TAU); }); g.fill(); boite(g, X - 1.6 * k, Y - 0.05 * k, 3.1 * k, 0.55 * k, 0.27 * k); g.fill(); }
-  function terre(S, x, y, r) {
-    var g = S.ctx, X = S.px(x), Y = S.py(y), q = Math.abs(S.px(r) - S.px(0)); g.fillStyle = halo(S, X, Y, q * 0.95, q * 1.28, 'rgba(140,195,255,.55)', 'rgba(140,195,255,0)'); g.beginPath(); g.arc(X, Y, q * 1.28, 0, TAU); g.fill();
-    g.save(); g.beginPath(); g.arc(X, Y, q, 0, TAU); g.clip(); g.fillStyle = halo(S, X - 0.35 * q, Y - 0.4 * q, 0, 1.6 * q, '#6DB4E8', '#1F5F9E'); g.fillRect(X - q, Y - q, 2 * q, 2 * q);
-    [[-0.35, -0.42, 0.34, 0.24, 0.5], [-0.2, 0.2, 0.22, 0.38, -0.2], [0.5, -0.3, 0.42, 0.26, 0.3], [0.52, 0.22, 0.2, 0.28, 0.3], [-0.72, 0.05, 0.16, 0.2, 0], [0.05, -0.68, 0.2, 0.1, 0]].forEach(function (c) { g.fillStyle = '#7DB46C'; g.beginPath(); g.ellipse(X + c[0] * q, Y + c[1] * q, c[2] * q, c[3] * q, c[4], 0, TAU); g.fill(); });
-    g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 0.08 * q; [[-0.75, -0.18, -0.2], [0.1, -0.05, 0.6], [-0.5, 0.5, 0.2], [0.25, -0.52, 0.7]].forEach(function (c) { g.beginPath(); g.moveTo(X + c[0] * q, Y + c[1] * q); g.lineTo(X + c[2] * q, Y + (c[1] + 0.04) * q); g.stroke(); }); g.lineCap = 'butt';
-    ovale(S, X, Y - 0.98 * q, 0.42 * q, 0.13 * q, '#F4FAFF'); g.fillStyle = halo(S, X - 0.35 * q, Y - 0.4 * q, 0.6 * q, 1.55 * q, 'rgba(8,18,45,0)', 'rgba(8,18,45,.6)'); g.fillRect(X - q, Y - q, 2 * q, 2 * q); g.restore();
-  }
-  function bille(S, x, y, r, clair, sombre) { var g = S.ctx, X = S.px(x), Y = S.py(y); g.fillStyle = halo(S, X - 0.35 * r, Y - 0.4 * r, 0, 1.35 * r, clair, sombre); g.beginPath(); g.arc(X, Y, r, 0, TAU); g.fill(); }
-  function pomme(S, x, y, r) { var g = S.ctx, X = S.px(x), Y = S.py(y); bille(S, x, y, r, '#F58A7A', '#B3261E'); g.strokeStyle = '#6B4226'; g.lineWidth = Math.max(1.3, 0.2 * r); g.beginPath(); g.moveTo(X, Y - 0.8 * r); g.quadraticCurveTo(X, Y - 1.3 * r, X + 0.25 * r, Y - 1.5 * r); g.stroke(); g.fillStyle = '#5E8F45'; g.beginPath(); g.ellipse(X + 0.6 * r, Y - 1.25 * r, 0.42 * r, 0.2 * r, -0.5, 0, TAU); g.fill(); }
-  /* personnage : pieds en (x, y), h en unités de la scène ; flotte : bras et jambes relâchés */
-  function perso(S, x, y, h, flotte, ang) {
-    var g = S.ctx, u = Math.abs(S.py(h) - S.py(0)), PEAU = '#EDBE97', HAUT = '#2B6CA3', BAS = '#1F3553';
-    function m(pts, coul, ep) { g.strokeStyle = coul; g.lineWidth = ep * u; g.beginPath(); pts.forEach(function (p, k) { if (k) g.lineTo(p[0] * u, -p[1] * u); else g.moveTo(p[0] * u, -p[1] * u); }); g.stroke(); }
-    function rd(px, py, r, coul) { g.fillStyle = coul; g.beginPath(); g.arc(px * u, -py * u, r * u, 0, TAU); g.fill(); }
-    if (!flotte) ovale(S, S.px(x) + 0.02 * u, S.py(y), 0.24 * u, 0.028 * u, 'rgba(31,53,83,.18)');
-    g.save(); g.translate(S.px(x), S.py(y)); if (flotte) { g.translate(0, -0.5 * u); g.rotate(ang || 0); g.translate(0, 0.5 * u); } g.lineCap = g.lineJoin = 'round';
-    var br = flotte ? [[[-0.1, 0.68], [-0.25, 0.74], [-0.34, 0.88]], [[0.1, 0.68], [0.26, 0.66], [0.37, 0.78]]] : [[[-0.1, 0.68], [-0.18, 0.55], [-0.15, 0.42]], [[0.1, 0.68], [0.21, 0.6], [0.34, 0.66]]];
-    var ja = flotte ? [[[-0.06, 0.42], [-0.13, 0.24], [-0.24, 0.12]], [[0.06, 0.42], [0.15, 0.27], [0.1, 0.08]]] : [[[-0.06, 0.42], [-0.075, 0.22], [-0.085, 0.05]], [[0.06, 0.42], [0.075, 0.22], [0.085, 0.05]]];
-    m(br[0], '#235A89', 0.075); rd(br[0][2][0], br[0][2][1], 0.042, PEAU);
-    ja.forEach(function (j) { m(j, BAS, 0.1); m([[j[2][0], j[2][1] - 0.022], [j[2][0] + 0.055, j[2][1] - 0.022]], '#E3EAF2', 0.055); });
-    m([[0, 0.74], [0, 0.8]], PEAU, 0.07); m([[-0.045, 0.66], [-0.045, 0.45], [0.045, 0.45], [0.045, 0.66], [-0.045, 0.66]], HAUT, 0.14); m([[0, 0.66], [0, 0.45]], HAUT, 0.12);
-    m(br[1], '#3A80BB', 0.075); rd(br[1][2][0], br[1][2][1], 0.042, PEAU);
-    rd(0, 0.89, 0.1, PEAU); g.fillStyle = '#4A3426'; g.beginPath(); g.arc(-0.008 * u, -0.905 * u, 0.108 * u, Math.PI * 0.86, Math.PI * 1.93); g.closePath(); g.fill(); rd(0.05, 0.885, 0.012, '#1F2937');
-    g.restore(); g.lineCap = 'butt'; g.lineJoin = 'miter';
-  }
+  var carte = function (host, r, aria, max) { return G.cad(host, r, aria, max); }, ech = G.ech, rampe = G.rampe, halo = G.halo, plein = G.plein, boite = G.boite, ovale = G.ovale, nuit = G.nuit, nuage = G.nuage, terre = G.terre, bille = G.bille, pomme = G.pomme;
+
   /* cabine de demi-largeur w et de hauteur h, plancher en y ; o.nez et o.flamme en font une fusée */
   function cabine(S, y, w, h, o) {
     var g = S.ctx, k = ech(S), e = 6 * k, X0 = S.px(-w), X1 = S.px(w), Y0 = S.py(y), Y1 = S.py(y + h), M = (X0 + X1) / 2, L = (X1 - X0) / 2 + e, N = Math.abs(S.py(o.nez || 0) - S.py(0));
@@ -102,12 +59,18 @@
 
   /* ---------- quatre cabines, deux sensations ---------- */
   function Cabines(host) {
-    var pese = true, cache = false, W = 1.1, h = 2.5, Q = 2.6, z = T.duo(host), P = duoCartes(z, [-2, 2, -1.3, 4.1], 'Une cabine près de la Terre.', 'Une cabine loin de tout.', 300), A = P[0], B = P[1], sa = T.sous(z[0], ''), sb = T.sous(z[1], ''), info = T.infos(host, ['Dehors, tout diffère. Dedans, on pèse et la balle tombe. <b>Aucune expérience faite à l\'intérieur ne distingue les deux cabines.</b>']), ctl = T.commandes(host);
+    var pese = true, cache = false, W = 1.1, h = 2.5, Q = 2.6, z = T.duo(host), P = duoCartes(z, [-2, 2, -1.3, 4.1], 'Une cabine près de la Terre.', 'Une cabine loin de tout.', 300), A = P[0], B = P[1], sa = T.sous(z[0], ''), sb = T.sous(z[1], ''), info = T.infos(host, ['Dehors, tout diffère. Dedans, le ressort est étiré et la balle tombe. <b>Aucune expérience faite à l\'intérieur ne distingue les deux cabines.</b>']), ctl = T.commandes(host);
+    /* un ressort pendu au plafond, avec sa masse : étiré quand on pèse, au repos quand on flotte */
+    function ressort(S, x, haut, L, inc) {
+      var g = S.ctx, k = ech(S), l = Math.abs(S.py(L) - S.py(0)), n = 9, i; g.save(); g.translate(S.px(x), S.py(haut)); g.rotate(inc); g.fillStyle = '#5B6B80'; g.fillRect(-9 * k, 0, 18 * k, 4 * k); g.strokeStyle = '#64748B'; g.lineWidth = 1.9 * k; g.lineJoin = 'round'; g.beginPath(); g.moveTo(0, 4 * k); g.lineTo(0, 9 * k);
+      for (i = 0; i < n; i++) g.lineTo((i % 2 ? -7 : 7) * k, 9 * k + (l - 16 * k) * (i + 0.5) / n); g.lineTo(0, l - 7 * k); g.lineTo(0, l); g.stroke(); g.fillStyle = rampe(S, -13 * k, 0, 13 * k, 0, ['#8E78C4', '#BBA5E3', '#5A3F92']); boite(g, -13 * k, l, 26 * k, 24 * k, 4 * k); g.fill(); g.restore();
+    }
     function dedans(S, t) {
       var u = t % Q, k = ech(S), i, r = 7.5 * k, bas = r / S.H * 5.4;
-      function alt(v) { return Math.max(bas, 1.32 - 0.55 * v * v); }
-      if (pese) { perso(S, -0.42, 0, 1.75); ovale(S, S.px(0.5), S.py(0) - 1, (4 + 5 * (1.4 - alt(u))) * k, 1.8 * k, 'rgba(31,53,83,.22)'); for (i = 5; i > 0; i--) if (u - 0.13 * i > 0 && alt(u) > bas) { S.ctx.globalAlpha = 0.26 - 0.04 * i; bille(S, 0.5, alt(u - 0.13 * i), r, '#F58A7A', '#B3261E'); } S.ctx.globalAlpha = 1; bille(S, 0.5, alt(u), r, '#F58A7A', '#B3261E'); }
-      else { var w = TAU * t / 15.6; perso(S, -0.36, 0.42 + 0.1 * Math.sin(3 * w), 1.6, true, 0.16 + 0.1 * Math.sin(2 * w)); bille(S, 0.62 + 0.05 * Math.sin(2 * w), 1.55 + 0.1 * Math.cos(3 * w), r, '#F58A7A', '#B3261E'); }
+      function alt(v) { return Math.max(bas, 1.95 - 0.62 * v * v); }
+      ressort(S, -0.45, h, pese ? 1.2 : 0.62, pese ? 0 : 0.05 * Math.sin(2 * TAU * t / 15.6));
+      if (pese) { ovale(S, S.px(0.5), S.py(0) - 1, (4 + 3.4 * (2.1 - alt(u))) * k, 1.8 * k, 'rgba(31,53,83,.22)'); for (i = 5; i > 0; i--) if (u - 0.13 * i > 0 && alt(u) > bas) { S.ctx.globalAlpha = 0.26 - 0.04 * i; bille(S, 0.5, alt(u - 0.13 * i), r, '#F58A7A', '#B3261E'); } S.ctx.globalAlpha = 1; bille(S, 0.5, alt(u), r, '#F58A7A', '#B3261E'); }
+      else { var w = TAU * t / 15.6; bille(S, 0.5 + 0.05 * Math.sin(2 * w), 1.25 + 0.14 * Math.cos(3 * w), r, '#F58A7A', '#B3261E'); }
     }
     function dessiner(t) {
       var u = t % 5.2, dy = 0.3994 * u * u, v = 0.045 * 0.799 * u, k = ech(A), g = A.ctx, i, y;      // deux hauteurs d'image par période : la boucle est sans saut
@@ -123,7 +86,7 @@
       dedans(A, t); dedans(B, t);
       if (cache) P.forEach(function (S) { var q = S.ctx, e = 6 * ech(S); boite(q, S.px(-W) - e, S.py(h) - e, S.px(W) - S.px(-W) + 2 * e, S.py(0) - S.py(h) + 2 * e, 10 * ech(S)); q.rect(0, 0, S.W, S.H); q.fillStyle = rampe(S, 0, 0, 0, S.H, ['#E9EEF5', '#DCE4EE']); q.fill('evenodd'); q.fillStyle = '#A9B7C8'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '600 ' + 46 * ech(S) + 'px "Work Sans", sans-serif'; q.fillText('?', S.px(0), S.py(3.42)); });
       sa.innerHTML = cache ? 'cabine 1' : pese ? 'posée sur Terre' : 'en chute libre'; sb.innerHTML = cache ? 'cabine 2' : pese ? 'fusée qui accélère, loin de tout' : 'moteurs coupés, loin de tout';
-      info.innerHTML = (cache ? 'Où est la Terre&nbsp;? ' : 'Dehors, tout diffère. ') + (pese ? 'Dedans, on pèse et la balle tombe. ' : 'Dedans, on flotte et la balle aussi. ') + '<b>Aucune expérience faite à l\'intérieur ne distingue les deux cabines.</b>';
+      info.innerHTML = (cache ? 'Où est la Terre&nbsp;? ' : 'Dehors, tout diffère. ') + (pese ? 'Dedans, le ressort est étiré et la balle tombe. ' : 'Dedans, le ressort est au repos et la balle flotte. ') + '<b>Aucune expérience faite à l\'intérieur ne distingue les deux cabines.</b>';
     }
     T.choix(T.boutons(ctl), [[true, 'On pèse'], [false, 'On flotte']], true, function (v) { pese = v; F.maj(); });
     var bx = T.boutons(ctl), F, bt = D.bouton(bx, 'Cacher le dehors', function () { cache = !cache; bt.setAttribute('aria-pressed', cache); F.maj(); });
@@ -135,7 +98,7 @@
     var a = 0.3, X = 3, W = 1.5, h = 2.5, z = T.duo(host), P = duoCartes(z, [-2, 2, -0.75, 5.35], 'Vu du dehors, la cabine monte et la lumière va tout droit.', 'Vu du dedans, la lumière se courbe vers le plancher.', 275), A = P[0], B = P[1], info = T.infos(host, 'Vue du dedans, la lumière est tombée de <b>0,00</b>. Personne ne l\'a tirée&nbsp;: <b>c\'est le plancher qui est venu à elle</b>.'), ctl = T.commandes(host);
     T.sous(z[0], 'vu du dehors'); T.sous(z[1], 'vu du dedans');
     function scene(S, y, t) {
-      var k = ech(S), g = S.ctx; cabine(S, y, W, h, { nez: 0.88, flamme: a < 0.01 ? 0 : 0.35 + a + 0.05 * Math.sin(40 * t) }); perso(S, -0.8, y, 1.5);
+      var k = ech(S), g = S.ctx; cabine(S, y, W, h, { nez: 0.88, flamme: a < 0.01 ? 0 : 0.35 + a + 0.05 * Math.sin(40 * t) }); for (var q = 1; q < 5; q++) T.trait(S, -W, y + 0.5 * q, W, y + 0.5 * q, 'rgba(100,116,139,.2)', 1);
       g.fillStyle = '#334155'; boite(g, S.px(-W) - 5 * k, S.py(y + 2) - 6 * k, 12 * k, 12 * k, 3 * k); g.fill();
       [[7, '#FFFFFF'], [5, '#D7E0EA'], [2.4, C.rose]].forEach(function (q) { ovale(S, S.px(W) - 1, S.py(y + 2), 0.45 * q[0] * k, q[0] * k, q[1]); });
     }

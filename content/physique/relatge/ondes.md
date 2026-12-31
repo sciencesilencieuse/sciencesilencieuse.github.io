@@ -132,7 +132,7 @@ C'est l'effet Doppler. Quand le pulsar vient vers nous, ses tops arrivent resser
 <div class="dyn-fig">
 <div class="fig-titre">Lire une orbite dans un tic-tac</div>
 <div class="ge-doppler"></div>
-<p class="dyn-cap">À gauche, le pulsar en rose et sa compagne en noir. À droite, sa vitesse par rapport à nous. Laissez d'abord l'année sur 1974.</p>
+<p class="dyn-cap">À gauche, le pulsar en rose et sa compagne en blanc. À droite, sa vitesse par rapport à nous. Laissez d'abord l'année sur 1974.</p>
 </div>
 
 En 1974, la courbe a un creux étroit et profond, et une longue bosse. Le pulsar s'approche donc très vite et brièvement, puis s'éloigne lentement et longuement. La loi des aires de Kepler dit ce que cela signifie&nbsp;: l'orbite est très allongée, et nous voyons le passage serré de profil. Un tic-tac suffit à dessiner une orbite que nul télescope ne peut voir, à 20 000 années-lumière.
