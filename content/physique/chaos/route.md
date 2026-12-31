@@ -159,6 +159,36 @@ La solution est $c\_2 \approx -1{,}522$, $c\_4 \approx 0{,}128$ et $\alpha \appr
 
 </details>
 
+## Le figuier vu d'en haut
+
+Le figuier a un cousin célèbre, et l'on peut les faire se rencontrer. En changeant seulement d'unité, la règle des libellules devient «&nbsp;élever au carré, puis ajouter $c$&nbsp;»&nbsp;:
+
+$$z \longmapsto z^2 + c.$$
+
+C'est celle de l'[ensemble de Mandelbrot](../../../maths/arithmetique/complexes/#ensemble-de-mandelbrot), où $c$ n'est plus un réglage sur une droite, mais un point dans un plan. Posons cet ensemble à plat, et dressons le figuier dessus.
+
+<div class="dyn-fig">
+<div class="fig-titre">Le figuier sur l'ensemble de Mandelbrot</div>
+<div class="ro-mandel"></div>
+<p class="dyn-cap">À chaque point du sol correspond un réglage&nbsp;; au-dessus, les valeurs visitées. Une même couleur, un même nombre de valeurs. Tournez la scène, puis soulevez tout l'ensemble.</p>
+</div>
+
+Chaque fourche est exactement à l'endroit où l'on passe d'un bourgeon au suivant. Au-dessus du grand cœur, une seule branche. Au-dessus du disque voisin, deux. Puis quatre, puis huit, au-dessus de disques de plus en plus petits.
+
+**Le figuier est le profil de l'ensemble de Mandelbrot.** Le nombre $4{,}669$ se lit donc aussi au sol&nbsp;: c'est, à la longue, le rapport entre un disque et le suivant. Et la bande claire du cycle de trois se dresse sur une minuscule copie de l'ensemble entier, posée sur son antenne.
+
+Et les autres bourgeons, sur les côtés&nbsp;? Sur la droite, une valeur qui perd l'équilibre ne peut que sauter d'un côté à l'autre&nbsp;: elle se dédouble. Dans le plan, elle peut aussi **tourner**. Si elle tourne d'un tiers de tour à chaque pas, elle se partage en trois&nbsp;; d'un quart de tour, en quatre. Le figuier n'est que la tranche d'un arbre bien plus touffu.
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Le changement d'unité</summary>
+
+Posons ${z = r\\,\big(\tfrac12 - x\big)}$. Si ${x' = r\\,x\\,(1 - x)}$, alors
+$$z' = \frac r2 - r^2x\\,(1 - x) = \frac r2 - r^2\Big(\frac14 - \frac{z^2}{r^2}\Big) = z^2 + c,\qquad c = \frac r2 - \frac{r^2}4.$$
+
+Le premier dédoublement, en ${r = 3}$, tombe en ${c = -\tfrac34}$, au point où le disque touche le cœur. Le deuxième, en ${r = 1 + \sqrt 6}$, tombe en ${c = -\tfrac54}$, à l'autre bout du disque. Et ${r = 4}$ donne ${c = -2}$, la pointe de l'antenne. La hauteur dessinée est $-z$, qui augmente avec la population.
+
+</details>
+
 ## Sources
 
 > Feigenbaum, M. J. «&nbsp;Quantitative universality for a class of nonlinear transformations&nbsp;», *Journal of Statistical Physics* 19, 25-52 (1978).<br>
@@ -168,3 +198,4 @@ La solution est $c\_2 \approx -1{,}522$, $c\_4 \approx 0{,}128$ et $\alpha \appr
 {{< script "js/dynsys.js" >}}
 {{< script "js/tqc/commun.js" >}}
 {{< script "js/chaos/route.js" >}}
+{{< script "js/chaos/route3d.js" "module" >}}

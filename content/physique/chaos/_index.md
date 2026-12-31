@@ -32,7 +32,7 @@ Aux confins des maths et de la physique, une des plus belles choses qui soient&n
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/chaos/route.svg" alt="" width="120" height="120"></span>
 <h3><a href="./route/">La route vers le chaos</a></h3>
 </div>
-<div class="carte-texte">Une touche de calculatrice, des libellules dans un étang, et une règle d'une ligne qui devient imprévisible. Pourquoi les branches du figuier se dédoublent, et pourquoi le nombre 4,669 de Feigenbaum est le même partout.</div>
+<div class="carte-texte">Une touche de calculatrice, des libellules dans un étang, et une règle d'une ligne qui devient imprévisible. Pourquoi les branches du figuier se dédoublent, et pourquoi le nombre 4,669 de Feigenbaum est le même partout. Avec, pour finir, le figuier dressé sur l'ensemble de Mandelbrot.</div>
 </div>
 
 <div class="math-card c-violet">
@@ -48,7 +48,7 @@ Aux confins des maths et de la physique, une des plus belles choses qui soient&n
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/chaos/morphogenese.svg" alt="" width="120" height="120"></span>
 <h3><a href="./morphogenese/">Morphogenèse</a></h3>
 </div>
-<div class="carte-texte">Comment des taches, des rayures ou des doigts apparaissent-ils dans un tissu au départ uniforme&nbsp;? Les mêmes outils (diffusion, réaction, instabilité) expliquent l'apparition de formes dans le vivant.</div>
+<div class="carte-texte">Personne ne peint le guépard. Un feu et des pompiers suffisent à faire naître des taches, des rayures ou des doigts dans un tissu uniforme, et à expliquer pourquoi la queue est annelée.</div>
 </div>
 
 </div>
