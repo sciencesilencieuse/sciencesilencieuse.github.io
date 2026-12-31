@@ -10,9 +10,11 @@
     if (window.__legendes) return;
     window.__legendes = true;
 
-    var FIXES = '.schema-cap,.dyn-cap,.legende,.tqc-sous,.po-sous,.fd-sous,.fig-titre,.sch-n,.sch-h,.fig-val.note',
+    var FIXES = '.schema-cap,.dyn-cap,.legende,.tqc-sous,.po-sous,.fd-sous,.fig-titre,.sch-n,.sch-h,.sch-lab,.fig-val.note,' +
+            '.nb-leg,.selle-legende,.anim-astuce',
         VIVANTS = '.fig-val,.dyn-info,figcaption,.sch-rt,' +
-            '.anim-info,p[class$="-message"],p[class$="-info"],p[class$="-etat"],p[class$="-note"],div.tu-etat';   // pages d'algorithmique
+            '.anim-info,p[class$="-message"],p[class$="-info"],p[class$="-etat"],p[class$="-note"],div.tu-etat,.anim p,.ie-note,.bt-ecr,.df-lecture,' +   // pages d'algorithmique
+            '.jeu-resultat,.la-info,.dyn-etq,.jm-k,.jm-nom,.vm-pied,.rp-log,.ev-verdict';
 
     // jamais en fin de ligne
     var LIES = ("le la les l un une des du de d au aux à en et ou où ni y ce cet cette ces mon ma mes ton ta tes " +
