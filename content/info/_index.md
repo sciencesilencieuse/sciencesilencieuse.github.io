@@ -44,11 +44,14 @@ csscommun = ["aquarelle.css"]
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./ordinateur/#portes-et-logique" class="math-btn">Portes</a>
-  <a href="./ordinateur/#se-souvenir" class="math-btn">Mémoire</a>
-  <a href="./ordinateur/#calculer" class="math-btn">Calcul</a>
-  <a href="./ordinateur/#commander" class="math-btn">Contrôle</a>
-  <a href="./ordinateur/#programmer" class="math-btn">Programme</a>
-  <a href="./ordinateur/#parler-au-monde" class="math-btn">Périphériques</a>
+  <a href="./ordinateur/#le-registre" class="math-btn">Registre</a>
+  <a href="./ordinateur/#le-bus" class="math-btn">Bus</a>
+  <a href="./ordinateur/#la-ram" class="math-btn">RAM</a>
+  <a href="./ordinateur/#lual" class="math-btn">UAL</a>
+  <a href="./ordinateur/#lhorloge" class="math-btn">Horloge</a>
+  <a href="./ordinateur/#lunité-de-contrôle" class="math-btn">Unité de contrôle</a>
+  <a href="./ordinateur/#le-programme" class="math-btn">Programme</a>
+  <a href="./ordinateur/#les-périphériques" class="math-btn">Périphériques</a>
 </div>
 </div>
 </div>

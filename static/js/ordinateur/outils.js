@@ -3,6 +3,7 @@
    on dessine en unités du viewBox, mais épaisseurs et corps de texte se donnent en pixels.
      Ord.planche(hote, [L, H] ou f(largeur) -> [L, H, forme], description, dessin, largeurMax)
      Ord.txt, fil, fils, bus, noeud, porte, boite, bit : fragments de SVG
+     Ord.defis(hôte, [[énoncé, test, indice], ...]) : défis « À vous » qui se cochent tout seuls
      Ord.octet, bascule : commandes HTML ; un fil à 1 est orange, comme dans la page sur les portes. */
 (function () {
   'use strict';
@@ -52,7 +53,8 @@
   function txt(x, y, s, o) {
     o = o || {};
     var t = o.t || 14; if (PETIT) t = Math.max(11, t * 0.86);
-    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || 'middle') + '" dominant-baseline="central" font-size="' + (t * K).toFixed(2) + '" fill="' + (o.c || C.encre) + '"'
+    /* centré en hauteur par le calcul : avec dominant-baseline, Safari décale les mots en italique (tspan) à l'intérieur d'un texte */
+    return '<text x="' + x + '" y="' + (+y + 0.343 * t * K).toFixed(2) + '" text-anchor="' + (o.a || 'middle') + '" font-size="' + (t * K).toFixed(2) + '" fill="' + (o.c || C.encre) + '"'
       + (o.g ? ' font-weight="bold"' : '') + (o.h ? ' stroke="#fff" stroke-width="' + (4 * K).toFixed(2) + '" paint-order="stroke" stroke-linejoin="round"' : '')
       + (o.r ? ' transform="rotate(' + o.r + ' ' + x + ' ' + y + ')"' : '') + ' style="font-variant-numeric:tabular-nums;pointer-events:none">' + s + '</text>';
   }
@@ -111,7 +113,22 @@
     d.appendChild(n); d.appendChild(g); d.appendChild(t); box.appendChild(d); maj();
     return { set: function (v) { val = v; maj(); } };
   }
+  /* « À vous » : petits défis cochés d'eux-mêmes. liste = [[énoncé, test(), indice facultatif], ...].
+     Renvoie la fonction à appeler après chaque changement ; elle attend que l'état soit à jour avant de tester. */
+  function defis(host, liste) {
+    var box = el('div', 'or-defis'), t = el('p', 'or-defis-titre'), ul = el('ul'), faits = 0;
+    box.appendChild(t); box.appendChild(ul); host.appendChild(box);
+    function titre() { t.textContent = faits === liste.length ? 'À vous : tout est réussi' : 'À vous' + (faits ? ' : ' + faits + ' sur ' + liste.length : ''); }
+    var L = liste.map(function (q) {
+      var li = el('li', '', '<span class="or-coche" aria-hidden="true"></span>'), d = el('div', '', '<span>' + q[0] + '</span>'); li.appendChild(d); ul.appendChild(li);
+      if (q[2]) { var b = el('button', 'or-indice', 'indice'); b.type = 'button'; d.appendChild(document.createTextNode(' ')); d.appendChild(b); b.addEventListener('click', function () { d.replaceChild(el('span', 'or-aide', q[2]), b); }); }
+      return { li: li, test: q[1], ok: false };
+    });
+    titre();
+    function tester() { L.forEach(function (q) { if (!q.ok && q.test()) { q.ok = true; faits++; q.li.className = 'fait'; q.li.firstChild.textContent = '✓'; q.li.firstChild.removeAttribute('aria-hidden'); q.li.firstChild.setAttribute('aria-label', 'réussi'); titre(); } }); }
+    return function () { setTimeout(tester, 0); };
+  }
   function hasard() { return Math.floor(Math.random() * 256); }
 
-  window.Ord = { C: C, planche: planche, txt: txt, trait: trait, fil: fil, fils: fils, bus: bus, noeud: noeud, porte: porte, boite: boite, touche: touche, bit: bit, bin: bin, bascule: bascule, octets: octets, octet: octet, hasard: hasard };
+  window.Ord = { C: C, planche: planche, txt: txt, trait: trait, fil: fil, fils: fils, bus: bus, noeud: noeud, porte: porte, boite: boite, touche: touche, bit: bit, bin: bin, bascule: bascule, octets: octets, octet: octet, defis: defis, hasard: hasard };
 })();

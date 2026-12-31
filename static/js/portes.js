@@ -50,7 +50,7 @@
   }
   function texte(x, y, s, o) {
     o = o || {};
-    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || 'middle') + '" dominant-baseline="central" font-size="' + (o.t || 15) + '" fill="' + (o.c || ENCRE) + '"' + (o.g ? ' font-weight="bold"' : '') + (o.h ? ' stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"' : '') + '>' + s + '</text>';
+    return '<text x="' + x + '" y="' + (+y + 0.343 * (o.t || 15)).toFixed(2) + '" text-anchor="' + (o.a || 'middle') + '" font-size="' + (o.t || 15) + '" fill="' + (o.c || ENCRE) + '"' + (o.g ? ' font-weight="bold"' : '') + (o.h ? ' stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"' : '') + '>' + s + '</text>';
   }
   function fil(d, v) { return '<path d="' + d + '" fill="none" stroke="' + (v ? OCRE : GRIS) + '" stroke-width="' + (v ? 3 : 2) + '" stroke-linejoin="round" stroke-linecap="round"/>'; }
   function point(x, y, v, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + (r || 3.5) + '" fill="' + (v ? OCRE : GRIS) + '"/>'; }

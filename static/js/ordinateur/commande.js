@@ -61,6 +61,7 @@
 
   /* ================================================================ LE CÂBLAGE COMPLET */
   function Cablage(host) {
+    var defi;
     var M = new O.Machine();
     /* R1 tient le rôle du registre A, R2 celui du registre B */
     var G = [['toutes', '', 0, [1, 2, 3]], ['calcul', '1', 0x86, [4, 5, 6]], ['LD', '000', 0x06, [4, 5]], ['ST', '001', 0x16, [4, 5]], ['DATA', '010', 0x22, [4, 5, 6]], ['JMPR', '011', 0x32, [4]], ['JMP', '100', 0x40, [4, 5]], ['JC', '101', 0x58, [4, 5, 6]], ['CLF', '110', 0x60, [4]], ['OUT', '111', 0x7A, [4]], ['IN', '111', 0x72, [5]]];
@@ -118,13 +119,18 @@
     var bc = O.bascule(bt, 'CMP', cmp, function (v) { cmp = v; maj(); }), bd = O.bascule(bt, 'drapeau C', drap, function (v) { drap = v; maj(); });
     var info = T.infos(host, ['<b>calcul, étape 5.</b> R1 arrive à l\'entrée <i>a</i>. L\'UAL compare, et seuls les drapeaux comptent&nbsp;: ACC ne reçoit qu\'un 0, qui ne servira pas.']);
     S.clic(function (c) { var R = RANGS[+c.slice(1)]; p = R.pas; if (R.g) sel = R.g; maj(); });
-    function maj() {
+    function maj() { if (defi) defi();
       bc.b.style.display = sel === 1 ? '' : 'none'; bd.b.style.display = sel === 7 ? '' : 'none';
       S.dessiner();
       var q = ordres(sel === 1 && cmp ? 0xF6 : G[sel][2], p, drap), nom = p < 4 ? 'Toutes les instructions' : sel === 1 ? (cmp ? 'CMP' : 'ADD') : G[sel][0];
       info.innerHTML = '<b>' + nom + ', étape ' + p + '.</b> ' + q.t;
     }
     maj();
+    defi = O.defis(host, [
+      ['Trouver l\'instruction et l\'étape où la RAM écoute.', function () { return sel === 3 && p === 5; }],
+      ['Trouver une instruction qui se sert de bus 1 après l\'étape 3.', function () { return p === 4 && (sel === 4 || sel === 7 || sel === 8); }, 'Suivez vers le bas la première colonne.'],
+      ['Éteindre l\'étape 6 du calcul.', function () { return sel === 1 && p === 6 && cmp === 1; }, 'Quelle opération n\'a aucun résultat à ranger&nbsp;?']
+    ]);
   }
 
   T.poser({ 'or-pas': Pas, 'or-cablage': Cablage });

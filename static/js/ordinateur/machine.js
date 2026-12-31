@@ -81,7 +81,8 @@
   }
 
   /* ================================================================ LE DESSIN DE LA MACHINE
-     q : ordres de l'étape en cours (ou null) ; M : la machine (ou null) ; o.sel : bloc choisi ; o.clic : blocs cliquables */
+     q : ordres de l'étape en cours (ou null) ; M : la machine (ou null) ; o.sel : bloc choisi ; o.clic : blocs cliquables ;
+     o.titre, o.sous : textes à la place des six étapes */
   var LARGE = { W: 640, H: 400, xb: 14, yh: 14, yb: 386, RAM: [556, 82, 74, 270], MAR: [556, 28, 74, 40], R: [238, 70, 44, 58, 42], TMP: [92, 44, 58, 38], B1: [92, 100, 58, 26], UAL: [34, 150, 116, 104], xa: 58, ACC: [63, 300, 58, 42], F: [172, 158, 44, 78], UC: [250, 122, 262, 150], IR: [290, 312, 70, 42], IAR: [404, 312, 70, 42] };
   var ETROIT = { W: 400, H: 452, xb: 8, yh: 12, yb: 440, RAM: [334, 92, 60, 312], MAR: [334, 28, 60, 46], R: [122, 51, 44, 46, 44], TMP: [64, 44, 50, 40], B1: [64, 100, 50, 28], UAL: [20, 152, 94, 112], xa: 38, ACC: [42, 318, 50, 44], F: [128, 160, 36, 88], UC: [182, 124, 136, 176], IR: [182, 344, 58, 46], IAR: [256, 344, 60, 46] };
   function format(w) { var L = w < 520 ? ETROIT : LARGE; return [L.W, L.H, L]; }
@@ -101,8 +102,8 @@
     br('M' + cx(L.IR) + ',' + (L.IR[1] + L.IR[3]) + ' V' + L.yb, ecr('IR'));
     br('M' + cx(L.IAR) + ',' + (L.IAR[1] + L.IAR[3]) + ' V' + L.yb, ouv('IAR') || ecr('IAR'));
     br('M' + xr + ',' + mar[1] + ' V' + L.yh + ' H' + L.xb + ' V' + L.yb + ' H' + xr + ' V' + (ram[1] + ram[3]), vif);
-    br('M' + cx(L.TMP) + ',' + (L.TMP[1] + L.TMP[3]) + ' V' + L.B1[1], q && !q.b1 && q.d);
-    br('M' + cx(L.B1) + ',' + (L.B1[1] + L.B1[3]) + ' V' + L.UAL[1], q && (q.b1 || q.d));
+    br('M' + cx(L.TMP) + ',' + (L.TMP[1] + L.TMP[3]) + ' V' + L.B1[1], q && !q.b1 && (q.d || o.titre && ecr('ACC')));
+    br('M' + cx(L.B1) + ',' + (L.B1[1] + L.B1[3]) + ' V' + L.UAL[1], q && (q.b1 || q.d || o.titre && ecr('ACC')));
     br('M' + cx(L.ACC) + ',' + (L.UAL[1] + L.UAL[3]) + ' V' + L.ACC[1], ecr('ACC'));
     br('M' + xr + ',' + (mar[1] + mar[3]) + ' V' + ram[1], ouv('RAM') || ecr('RAM') || ecr('MAR'));
     br('M' + cx(L.IR) + ',' + L.IR[1] + ' V' + (L.UC[1] + L.UC[3]), q && q.p > 2);
@@ -146,6 +147,7 @@
     /* l'unité de contrôle et ses six étapes */
     var cu = O.boite(uc[0], uc[1], uc[2], uc[3], { c: C.bleu, f: o.sel === 'UC' ? C.bleu : C.fB, r: 9, ep: o.sel === 'UC' ? 2.3 : 1.4 }), xm2 = cx(uc);
     if (!N) cu += petit ? txt(xm2, uc[1] + 78, 'Unité', { t: 15, g: 1, c: o.sel === 'UC' ? '#fff' : C.bleu }) + txt(xm2, uc[1] + 100, 'de contrôle', { t: 15, g: 1, c: o.sel === 'UC' ? '#fff' : C.bleu }) : txt(xm2, uc[1] + uc[3] / 2, 'Unité de contrôle', { t: 16, g: 1, c: o.sel === 'UC' ? '#fff' : C.bleu });
+    else if (o.titre) cu += txt(xm2, uc[1] + uc[3] * 0.3, o.titre, { t: petit ? 15 : 18, g: 1, c: C.bleu }) + txt(xm2, uc[1] + uc[3] * 0.52, o.sous, { t: 13, c: C.doux }) + txt(xm2, uc[1] + uc[3] * 0.74, vif ? 'bus&nbsp;: ' + q.bus : 'bus libre', { t: 13, c: vif ? '#8A5208' : C.doux, g: vif });
     else {
       for (k = 1; k <= 6; k++) { var col = petit ? (k - 1) % 3 : k - 1, lig = petit ? Math.floor((k - 1) / 3) : 0, X = xm2 + (petit ? 36 * (col - 1) : 36 * (col - 2.5)), Y = uc[1] + 34 + 32 * lig, ici = q && q.p === k; cu += '<circle cx="' + X + '" cy="' + Y + '" r="12" fill="' + (ici ? C.ocre : '#fff') + '" stroke="' + (ici ? C.ocre : C.bleu) + '" stroke-width="1.3" vector-effect="non-scaling-stroke"/>' + txt(X, Y, k, { t: 13, g: ici, c: ici ? '#fff' : C.bleu }); }
       cu += txt(xm2, uc[1] + (petit ? 104 : 78), q && q.p < 3 ? 'chercher' : lisible(M.IR, o.arg), { t: petit ? 15 : 17, g: 1, c: C.bleu }) + txt(xm2, uc[1] + (petit ? 128 : 104), q && q.p < 3 ? 'l\'instruction' : O.bin(M.IR), { t: 13, c: C.doux }) + txt(xm2, uc[1] + (petit ? 152 : 128), vif ? 'bus&nbsp;: ' + q.bus : 'bus libre', { t: 13, c: vif ? '#8A5208' : C.doux, g: vif });
@@ -156,17 +158,17 @@
   /* ================================================================ LE PLAN */
   function Plan(host) {
     var sel = null, DIT = {
-      RAM: '<b>La mémoire centrale (RAM).</b> 256 octets numérotés, qui contiennent le programme et ses données. <a href="#la-ram">Comment elle marche</a>.',
-      MAR: '<b>Le registre d\'adresse (MAR).</b> Il retient le numéro de la case choisie dans la RAM. <a href="#la-ram">Son rôle</a>.',
+      RAM: '<b>La mémoire centrale (RAM).</b> 256 octets numérotés, qui contiennent le programme et ses données. <a href="#la-ram">Sa section</a>.',
+      MAR: '<b>Le registre d\'adresse (MAR).</b> Il retient le numéro de la case choisie dans la RAM. <a href="#256-cases-à-la-croisée">Son rôle</a>.',
       R: '<b>Les registres R0 à R3.</b> Quatre octets à portée de main, sur lesquels le programme travaille. <a href="#loctet-et-le-registre">Leur construction</a>.',
-      UAL: '<b>L\'unité arithmétique et logique (UAL).</b> Elle additionne, décale, compare. C\'est la seule partie qui calcule. <a href="#calculer">Ses huit outils</a>.',
-      ACC: '<b>L\'accumulateur (ACC).</b> Il recueille le résultat de l\'UAL, le temps que le bus se libère.',
-      TMP: '<b>Le registre temporaire (TMP).</b> Il retient le second nombre d\'un calcul, car le bus n\'en transporte qu\'un à la fois.',
-      B1: '<b>Bus 1.</b> Sur commande, il remplace le second nombre par 1. Il sert surtout à passer à l\'instruction suivante. <a href="#lual-au-complet">Son schéma</a>.',
-      F: '<b>Les drapeaux.</b> Quatre bits sur le dernier calcul&nbsp;: retenue (C), <i>a</i> plus grand (A), égalité (E), zéro (Z).',
-      IR: '<b>Le registre d\'instruction (IR).</b> Il contient l\'ordre en cours d\'exécution.',
-      IAR: '<b>Le registre d\'adresse d\'instruction (IAR).</b> C\'est le marque-page du programme&nbsp;: l\'adresse de la prochaine instruction.',
-      UC: '<b>L\'unité de contrôle.</b> Elle ne calcule rien. Elle lit l\'instruction et actionne, au bon moment, tous les fils <i>s</i> et <i>e</i>. <a href="#commander">Son fonctionnement</a>.'
+      UAL: '<b>L\'unité arithmétique et logique (UAL).</b> Elle additionne, décale, compare. C\'est la seule partie qui calcule. <a href="#lual">Sa section</a>.',
+      ACC: '<b>L\'accumulateur (ACC).</b> Il recueille le résultat de l\'UAL, le temps que le bus se libère. <a href="#tmp-bus-1-et-acc">Son rôle</a>.',
+      TMP: '<b>Le registre temporaire (TMP).</b> Il retient le second nombre d\'un calcul, car le bus n\'en transporte qu\'un à la fois. <a href="#tmp-bus-1-et-acc">Son rôle</a>.',
+      B1: '<b>Bus 1.</b> Sur commande, il remplace le second nombre par 1. Il sert surtout à passer à l\'instruction suivante. <a href="#tmp-bus-1-et-acc">Son schéma</a>.',
+      F: '<b>Les drapeaux.</b> Quatre bits sur le dernier calcul&nbsp;: retenue (C), <i>a</i> plus grand (A), égalité (E), zéro (Z). <a href="#décider">À quoi ils servent</a>.',
+      IR: '<b>Le registre d\'instruction (IR).</b> Il contient l\'ordre en cours d\'exécution. <a href="#le-code-des-instructions">Comment il se lit</a>.',
+      IAR: '<b>Le registre d\'adresse d\'instruction (IAR).</b> C\'est le marque-page du programme&nbsp;: l\'adresse de la prochaine instruction. <a href="#six-étapes-toujours-les-mêmes">Comment il avance</a>.',
+      UC: '<b>L\'unité de contrôle.</b> Elle ne calcule rien. Elle lit l\'instruction et actionne, au bon moment, tous les fils <i>s</i> et <i>e</i>. <a href="#lunité-de-contrôle">Sa section</a>.'
     };
     var S = O.planche(host, format, 'Plan de l\'ordinateur : à gauche l\'unité de calcul, au centre l\'unité de contrôle, en haut les registres, à droite la RAM ; un bus fait le tour.', function () { return dessinerMachine(S, null, null, { sel: sel, clic: true }); });
     var info = T.infos(host, [DIT.UC, DIT.B1]);
@@ -206,13 +208,14 @@
 
   /* ================================================================ DÉCODER UNE INSTRUCTION */
   function Instruction(host) {
+    var defi;
     var I = 0x86, M = new Machine();
     var g = O.octets(host), oc = O.octet(g, 'IR', I, function (v) { I = v; maj(); }, C.vert);
     var champs = el('div', 'or-champs'), asm = el('p', 'or-asm'), et = el('div', 'or-etapes'); host.appendChild(champs); host.appendChild(asm); host.appendChild(et);
     var bt = T.boutons(T.commandes(host));
     [['ADD R1, R2', 0x86], ['LD R0, R3', 0x03], ['ST R0, R1', 0x11], ['DATA R3', 0x23], ['JMP', 0x40], ['JC', 0x58], ['CLF', 0x60], ['OUT Data, R2', 0x7A]].forEach(function (q) { D.bouton(bt, q[0], function () { I = q[1]; oc.set(I); maj(); }); });
     function champ(b, nom, c) { return '<div class="or-champ" style="border-color:' + c + '"><b style="color:' + c + '">' + b + '</b><span>' + nom + '</span></div>'; }
-    function maj() {
+    function maj() { if (defi) defi();
       var b = O.bin(I, ''), h = I >> 4, ra = 'R' + (I >> 2 & 3), rb = 'R' + (I & 3), s;
       if (h > 7) s = champ(b[0], 'un calcul', C.ocre) + champ(b.slice(1, 4), 'opération&nbsp;: ' + NOMS[h & 7], C.rose) + champ(b.slice(4, 6), 'premier&nbsp;: ' + ra, C.bleu) + champ(b.slice(6), 'second&nbsp;: ' + rb, C.vert);
       else {
@@ -230,22 +233,32 @@
       et.innerHTML = t.join('');
     }
     maj();
+    defi = O.defis(host, [
+      ['Composer l\'instruction qui met R3 à zéro en un seul octet.', function () { return I === 0xEF; }, 'Que donne le XOR d\'un nombre avec lui-même&nbsp;?'],
+      ['Composer «&nbsp;sauter si plus grand ou égal&nbsp;».', function () { return I === 0x56; }],
+      ['Trouver un octet qui fait la même chose que 0010&#8239;0011.', function () { return I >> 4 === 2 && (I & 3) === 3 && I !== 0x23; }, 'Certains bits sont sans effet.']
+    ]);
   }
 
   /* ================================================================ MULTIPLICATION ÉGYPTIENNE */
   function Egypte(host) {
+    var defi;
     var a = 21, b = 9, t = el('div', 'or-egy'); host.appendChild(t);
     var g = T.grille(T.commandes(host));
     D.slider(g, 'premier nombre', 1, 63, 1, a, String, function (v) { a = v; maj(); });
     D.slider(g, 'second nombre', 1, 63, 1, b, String, function (v) { b = v; maj(); });
     var info = T.infos(host, ['63 = 32 + 16 + 8 + 4 + 2 + 1, donc 63 × 63 = 2016 + 1008 + 504 + 252 + 126 + 63 = <b>3969</b>.']);
-    function maj() {
+    function maj() { if (defi) defi();
       var h = '<span class="t">bit de&nbsp;' + a + '</span><span class="t">puissances de&nbsp;2</span><span class="t">doubles de&nbsp;' + b + '</span>', p = [], d = [];
       for (var k = 0; k < 6; k++) { var v = a >> k & 1, c = v ? 'oui' : 'non'; if (v) { p.unshift(1 << k); d.unshift(b << k); } h += '<span class="' + c + '">' + v + '</span><span class="' + c + '">' + (1 << k) + '</span><span class="' + c + '">' + (b << k) + '</span>'; }
       t.innerHTML = h;
       info.innerHTML = (p.length > 1 ? a + ' = ' + p.join(' + ') + ', donc ' : '') + a + ' × ' + b + ' = ' + (p.length > 1 ? d.join(' + ') + ' = ' : '') + '<b>' + a * b + '</b>.';
     }
     maj();
+    defi = O.defis(host, [
+      ['Trouver un nombre pour lequel une seule ligne suffit.', function () { return (a & a - 1) === 0; }],
+      ['Trouver celui qui demande toutes les lignes.', function () { return a === 63; }]
+    ]);
   }
 
   /* ================================================================ LA MACHINE EN MARCHE */
@@ -255,6 +268,7 @@
     fibo: { nom: 'Fibonacci', src: ['DATA R0, 0', 'DATA R1, 1', 'CLF', 'ADD R1, R0', 'JC 63', 'ADD R0, R1', 'JC 63', 'JMP 54'] }
   };
   function Marche(host) {
+    var defi;
     var M = new Machine(), cle = 'mult', a = 9, b = 21, q = null, lignes, fin, minut = null, marche = false, tours = 0, vus = [];
     T.choix(T.boutons(T.commandes(host)), Object.keys(PROG).map(function (k) { return [k, PROG[k].nom]; }), cle, function (k) { cle = k; charger(); });
     var S = O.planche(host, format, 'La machine en marche : les fils actifs et le bus s\'allument à chaque étape.', function () { return dessinerMachine(S, M, q, { arg: arg() }); });
@@ -291,7 +305,7 @@
       if (M.pas === 1) { tours++; if (M.IAR === fin) { M.fin = true; } }
       if (!muet) maj();
     }
-    function maj() {
+    function maj() { if (defi) defi();
       S.dessiner();
       var ici = M.fin ? fin : vus[0];
       [].forEach.call(tab.querySelectorAll('tr[data-a]'), function (r) { r.className = +r.getAttribute('data-a') === ici ? 'ici' : ''; });
@@ -305,7 +319,12 @@
       info.innerHTML = m;
     }
     charger();
+    defi = O.defis(host, [
+      ['Trouver une multiplication dont le résultat affiché est faux.', function () { return cle === 'mult' && M.fin && a * b > 255; }],
+      ['Dans «&nbsp;Fibonacci&nbsp;», trouver le plus grand terme qui tient dans un octet.', function () { return cle === 'fibo' && M.fin; }]
+    ]);
   }
+  O.dessinerMachine = dessinerMachine; O.formatMachine = format;
   O.Machine = Machine; O.coder = coder; O.lisible = lisible; O.PROG = PROG;
 
   T.poser({ 'or-plan': Plan, 'or-horloge': Horloge, 'or-instruction': Instruction, 'or-egypte': Egypte, 'or-machine': Marche });

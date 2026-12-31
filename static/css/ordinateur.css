@@ -100,3 +100,56 @@
 .or-commente td:nth-child(2) { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 0.94em; color: #334155; }
 .or-commente td:nth-child(3) { font-family: inherit; font-size: 1em; color: #64748B; }
 #body-inner table.or-commente td, #body-inner table.or-commente th { padding: 0 0.4em; }
+
+/* défis « À vous » : une case qui se coche d'elle-même */
+.or-defis { max-width: 36rem; margin: 0.9em auto 0; padding: 0.55em 1em 0.65em; border-radius: 12px; background: #F1F7F6; font-size: 0.93em; line-height: 1.45; text-align: left; }
+#body-inner .or-defis p.or-defis-titre { margin: 0 0 0.25em; font-weight: bold; color: #006C65; }
+#body-inner .or-defis ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35em; }
+#body-inner .or-defis li { margin: 0; padding: 0; display: grid; grid-template-columns: 1.35em 1fr; gap: 0.6em; }
+.or-coche { width: 1.35em; height: 1.35em; border: 1.4px solid #8FBFBB; border-radius: 50%; background: #fff; text-align: center; line-height: 1.25em; font-size: 0.95em; }
+.or-defis li.fait .or-coche { background: #006C65; border-color: #006C65; color: #fff; }
+.or-defis li.fait > div { color: #64748B; }
+.or-defis button.or-indice { font: inherit; font-size: 0.9em; padding: 0; border: 0; background: none; color: #006C65; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.or-aide { display: block; color: #475569; font-style: italic; }
+
+/* mission en cours, commandes de l'unité de contrôle */
+#body-inner p.or-but { text-align: center; margin: 0.5em auto 0.7em; color: #334155; }
+.or-commandes { display: grid; grid-template-columns: auto minmax(0, max-content); justify-content: center; gap: 0.35em 0.9em; align-items: center; margin-top: 0.4em; }
+.or-commandes .or-rang { text-align: right; font-weight: bold; font-size: 0.93em; white-space: nowrap; }
+#body-inner .or-commandes p.dyn-btns { margin: 0; justify-content: flex-start; text-align: left; }
+
+/* soustraction posée */
+.or-pose { display: grid; grid-template-columns: auto auto auto; justify-content: center; gap: 0.25em 1em; margin: 1em 0 0.8em; font-variant-numeric: tabular-nums; }
+.or-pose b { font-weight: normal; text-align: right; letter-spacing: 0.06em; color: #334155; }
+.or-pose i { font-style: normal; text-align: right; color: #64748B; }
+.or-pose .total { border-top: 1.3px solid #9AA9BC; padding-top: 0.25em; font-weight: bold; color: #8A5208; }
+.or-pose s { text-decoration: none; font-weight: normal; color: #970E53; }
+
+/* un octet, cinq lectures */
+.or-lect { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em; margin: 0.8em 0 0.6em; }
+.or-lect > div { flex: 0 1 8.6em; border: 1.4px solid; border-radius: 10px; padding: 0.3em 0.6em 0.45em; text-align: center; background: #fff; }
+.or-lect > div > span { display: block; font-size: 0.82em; }
+.or-lect b { color: #334155; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.or-pts { display: inline-flex; gap: 1px; vertical-align: middle; }
+.or-pts i { width: 0.72em; height: 0.72em; border-radius: 2px; background: #E2E8F0; }
+.or-pts i.un { background: #006C65; }
+
+/* atelier de programmation */
+.or-etabli { align-items: stretch; }
+textarea.or-code { display: block; box-sizing: border-box; width: 100%; height: 100%; min-height: 17em; padding: 0.7em 0.9em; border: 1.4px solid #9AA9BC; border-radius: 10px; background: #fff; color: #334155; font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 0.86rem; line-height: 1.5; white-space: pre; overflow: auto; resize: vertical; }
+textarea.or-code:focus { outline: 2px solid #7FB0DB; outline-offset: 1px; }
+textarea.or-code.faute { border-color: #B3261E; }
+.or-traduit { position: relative; max-height: 19em; overflow-y: auto; }
+.or-traduit table.or-liste { margin: 0 auto !important; }
+.or-liste td.fin { font-family: inherit !important; color: #64748B; }
+.or-regs-ligne { grid-template-columns: repeat(2, auto); justify-content: center; gap: 0.35em 1.6em; margin-top: 0.5em; }
+.or-regs-ligne .or-drap { grid-column: 1 / -1; justify-content: center; }
+
+@media (max-width: 480px)
+{
+    .or-commandes { grid-template-columns: 1fr; gap: 0.15em; }
+    .or-commandes .or-rang { text-align: center; margin-top: 0.4em; }
+    #body-inner .or-commandes p.dyn-btns { justify-content: center; text-align: center; }
+    .or-regs-ligne { gap: 0.35em 0.5em; font-size: 0.82em; }
+    textarea.or-code { font-size: 16px; }
+}

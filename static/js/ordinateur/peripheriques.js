@@ -10,6 +10,7 @@
 
   /* ================================================================ L'ADAPTATEUR DU CLAVIER */
   function Adaptateur(host) {
+    var defi, lu = false;
     var R2 = CLAVIER, R3 = 0, code = 65, M = 0, F = { b: 0, so: 0, ad: 0, s: 0, e: 0 }, file = [];
     var S = O.planche(host, [520, 326], 'Adaptateur du clavier : huit fils du bus entrent dans une porte ET qui reconnaît l\'adresse 15 ; un bit de mémoire retient que le clavier est choisi ; une autre porte ET fait sortir le code de la touche.', function () {
       var l = [], g = '', nd = '', k, v, y, ok = F.b === CLAVIER ? 1 : 0, sM = F.so & F.ad & F.s, eR = M & F.e & (1 - F.ad) & (1 - F.so), plein = F.b || F.so || F.e;
@@ -49,11 +50,15 @@
     function jouer(pas) {
       file.forEach(clearTimeout); file = [];
       pas.forEach(function (q, i) {
-        function un() { F = { b: 0, so: 0, ad: 0, s: 0, e: 0 }; for (var c in q[0]) F[c] = q[0][c]; if (q[2]) q[2](); S.dessiner(); info.innerHTML = typeof q[1] === 'function' ? q[1]() : q[1]; }
+        function un() { F = { b: 0, so: 0, ad: 0, s: 0, e: 0 }; for (var c in q[0]) F[c] = q[0][c]; if (q[2]) q[2](); S.dessiner(); info.innerHTML = typeof q[1] === 'function' ? q[1]() : q[1]; if (defi) defi(); }
         if (T.calme || !i) un(); else file.push(setTimeout(un, 2600 * i));
       });
     }
     info.innerHTML = 'Appelez d\'abord le clavier avec OUT Addr, puis lisez la touche avec IN Data.'; S.dessiner();
+    defi = O.defis(host, [
+      ['Lire la touche&nbsp;: son code doit arriver dans R3.', function () { return R3 === code; }],
+      ['Obtenir un 0 dans R3, alors qu\'une touche attend.', function () { lu = lu || R3 > 0; return lu && !R3; }, 'Appelez un autre appareil avant de lire.']
+    ]);
   }
 
   /* ================================================================ LE CLAVIER, L'ÉCRAN ET LEUR PROGRAMME */

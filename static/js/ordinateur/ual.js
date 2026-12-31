@@ -31,6 +31,7 @@
 
   /* ================================================================ DÉCALEURS */
   function Decaleur(host) {
+    var defi;
     var a = 0x44, sens = 'g', boucle = false, r = 0;
     T.choix(T.boutons(T.commandes(host)), [['g', '← À gauche (SHL)'], ['d', 'À droite (SHR) →']], sens, function (k) { sens = k; maj(); });
     function entre() { return boucle ? (sens === 'g' ? a >> 7 : a & 1) : r; }
@@ -57,17 +58,22 @@
     D.bouton(bt, 'Décaler encore', function () { a = res(); maj(); });
     var info = T.infos(host, ['0000&#8239;0000 → 0000&#8239;0000. En décimal, 000 devient <b>000</b>&nbsp;: c\'est le double.<br>Le bit sorti vaut 128, trop grand pour l\'octet.']);
     S.clic(function (k) { if (k === 'r') r ^= 1; else a ^= 1 << +k[1]; maj(); });
-    function maj() {
+    function maj() { if (defi) defi();
       S.dessiner(); var v = res(), re = entre(), so = sort(), m;
       if (sens === 'g') m = re && so ? 'Le 1 perdu à gauche est revenu par la droite&nbsp;: l\'octet tourne en rond.' : so ? 'Un 1 est sorti par la gauche&nbsp;: le double, ' + 2 * a + ', ne tient pas sur huit bits.' : re ? 'C\'est le double, plus le bit entrant.' : 'C\'est le double.';
       else m = re && so ? 'Le 1 perdu à droite est revenu par la gauche&nbsp;: l\'octet tourne en rond.' : re ? 'C\'est la moitié, plus 128, apporté par le bit entrant.' : so ? 'C\'est la moitié&nbsp;; le bit sorti est le reste de la division par 2.' : 'C\'est la moitié.';
       info.innerHTML = O.bin(a) + ' → <b>' + O.bin(v) + '</b>. En décimal, ' + a + ' devient <b>' + v + '</b>.<br>' + m;
     }
     maj();
+    defi = O.defis(host, [
+      ['Trouver un nombre dont le double ne tient plus sur huit bits.', function () { return sens === 'g' && a > 127; }],
+      ['Transformer 1 en 128 en un seul décalage.', function () { return sens === 'd' && a === 1 && entre() === 1; }, 'Reliez la sortie à l\'entrée.']
+    ]);
   }
 
   /* ================================================================ HUIT PORTES CÔTE À CÔTE */
   function Huit(host) {
+    var defi;
     var a = 0x65, b = 0xDF, op = 4;
     var bo = T.choix(T.boutons(T.commandes(host)), [[3, 'NON'], [4, 'ET'], [5, 'OU'], [6, 'XOR']], op, function (k) { op = k; maj(); });
     function lettre(v) { return v > 32 && v < 127 ? '«&#8239;' + String.fromCharCode(v).replace('&', '&amp;').replace('<', '&lt;') + '&#8239;»' : ''; }
@@ -92,7 +98,7 @@
     D.bouton(bt, 'Identiques&nbsp;?', function () { var x = au(97); regler(6, x, x); });
     S.clic(function (k) { if (k[0] === 'a') a ^= 1 << +k[1]; else b ^= 1 << +k[1]; maj(); });
     var info = T.infos(host, ['<b>ET</b>&nbsp;: là où <i>b</i> vaut 0, la sortie est forcée à 0&nbsp;; ailleurs, <i>a</i> passe sans changement. Le masque 1101&#8239;1111 éteint le bit de poids 32, celui des minuscules.']);
-    function maj() {
+    function maj() { if (defi) defi();
       S.dessiner(); var v = calcul(op, a, b, 0).v;
       info.innerHTML = op === 3 ? '<b>NON</b>&nbsp;: chaque bit est inversé. ' + a + ' devient ' + v + ', et leur somme fait toujours 255.'
         : op === 4 ? '<b>ET</b>&nbsp;: là où <i>b</i> vaut 0, la sortie est forcée à 0&nbsp;; ailleurs, <i>a</i> passe sans changement.' + (b === 0xDF ? ' Le masque 1101&#8239;1111 éteint le bit de poids 32, celui des minuscules.' : '')
@@ -100,10 +106,15 @@
             : '<b>XOR</b>&nbsp;: la sortie signale les différences. ' + (v ? 'Ici, <i>a</i> et <i>b</i> ne sont pas égaux.' : 'Rien que des 0&nbsp;: les deux octets sont identiques.');
     }
     maj();
+    defi = O.defis(host, [
+      ['Garder les quatre bits de droite de <i>a</i> et effacer les autres, quel que soit <i>a</i>.', function () { return op === 4 && b === 15; }],
+      ['Inverser tous les bits de <i>a</i> sans utiliser NON.', function () { return op === 6 && b === 255; }, 'Le XOR inverse un bit quand l\'autre vaut 1.']
+    ]);
   }
 
   /* ================================================================ ADDITIONNEUR À TROIS BITS */
   function Additionneur(host) {
+    var defi, vus = { 7: 1 };
     var a = 1, b = 1, r = 1;
     var S = O.planche(host, [500, 232], 'Deux portes XOR donnent le chiffre ; deux portes ET et une porte OU donnent la retenue.', function () {
       var x = a ^ b, c = x ^ r, e1 = r & x, e2 = a & b, rr = e1 | e2;
@@ -118,12 +129,17 @@
     }, 660);
     var info = T.infos(host, ['1 + 1 + 1 = <b>11</b> en binaire, c\'est-à-dire 3&nbsp;: chiffre 1, retenue 1.']);
     S.clic(function (k) { if (k === 'a') a ^= 1; else if (k === 'b') b ^= 1; else r ^= 1; maj(); });
-    function maj() { S.dessiner(); var n = a + b + r; info.innerHTML = a + ' + ' + b + ' + ' + r + ' = <b>' + (n >> 1) + (n & 1) + '</b> en binaire, c\'est-à-dire ' + n + '&nbsp;: chiffre ' + (n & 1) + ', retenue ' + (n >> 1) + '.'; }
+    function maj() { if (defi) defi(); S.dessiner(); var n = a + b + r; info.innerHTML = a + ' + ' + b + ' + ' + r + ' = <b>' + (n >> 1) + (n & 1) + '</b> en binaire, c\'est-à-dire ' + n + '&nbsp;: chiffre ' + (n & 1) + ', retenue ' + (n >> 1) + '.'; }
     maj();
+    defi = O.defis(host, [
+      ['Obtenir le chiffre 0 avec une retenue de 1.', function () { return a + b + r === 2; }],
+      ['Passer en revue les huit cas possibles.', function () { vus[4 * a + 2 * b + r] = 1; return Object.keys(vus).length === 8; }]
+    ]);
   }
 
   /* ================================================================ COMPARATEUR */
   function Comparateur(host) {
+    var defi;
     var a = 0x55, b = 0x4B, sel = 3;                        // sel : rang en partant du poids fort
     function etats() { var E = [1], G = [0]; for (var k = 0; k < 8; k++) { var x = a >> (7 - k) & 1, y = b >> (7 - k) & 1, d = x ^ y; G.push(G[k] | (E[k] & x & d)); E.push(E[k] & (1 - d)); } return { E: E, G: G }; }
     var S = O.planche(host, [500, 168], 'Huit étages en cascade, du bit de poids fort au bit de poids faible.', function () {
@@ -157,7 +173,7 @@
     var info = T.infos(host, ['Étage 8, <i>a</i> = 1 et <i>b</i> = 0&nbsp;: première différence, et c\'est <i>a</i> qui a le 1. Il est le plus grand. La réponse est tombée, les étages suivants ne feront que la transmettre.']);
     S.clic(function (c) { if (c[0] === 's') sel = +c[1]; else if (c[0] === 'a') { a ^= 1 << +c[1]; sel = 7 - +c[1]; } else { b ^= 1 << +c[1]; sel = 7 - +c[1]; } maj(); });
     S2.clic(function (c) { if (c === 'x') a ^= 1 << (7 - sel); else b ^= 1 << (7 - sel); maj(); });
-    function maj() {
+    function maj() { if (defi) defi();
       S.dessiner(); S2.dessiner();
       var q = etats(), x = a >> (7 - sel) & 1, y = b >> (7 - sel) & 1;
       info.innerHTML = 'Étage ' + (sel + 1) + ', <i>a</i> = ' + x + ' et <i>b</i> = ' + y + '&nbsp;: '
@@ -165,10 +181,15 @@
           : x ? 'première différence, et c\'est <i>a</i> qui a le 1. Il est le plus grand.' : 'première différence, et c\'est <i>b</i> qui a le 1. Ils ne sont pas égaux, et <i>a</i> n\'est pas le plus grand.');
     }
     maj();
+    defi = O.defis(host, [
+      ['Retarder la réponse jusqu\'au dernier étage.', function () { return (a ^ b) === 1; }, 'Tous les bits doivent être égaux, sauf le dernier.'],
+      ['Rendre <i>a</i> plus grand que <i>b</i>, alors que <i>b</i> a davantage de 1.', function () { function n(x) { return O.bin(x).split('1').length; } return a > b && n(b) > n(a); }]
+    ]);
   }
 
   /* ================================================================ L'UAL AU COMPLET */
   function Ual(host) {
+    var defi;
     var a = 47, b = 46, r = 0, op = 0;
     var TEINTE = ['#4F5DB8', '#B01E5E', '#0B7078', '#C2770B', '#3F7F33', '#1F78B4', '#C93A78'];
     var g = O.octets(host), oa = O.octet(g, '<i>a</i>', a, function (v) { a = v; maj(); }, C.bleu), ob = O.octet(g, '<i>b</i>', b, function (v) { b = v; maj(); }, C.rose);
@@ -210,8 +231,13 @@
       function () { return 'La sortie 7 du décodeur n\'est reliée à rien&nbsp;: aucun octet ne sort. Seuls A et E comptent&nbsp;; ici, <i>a</i> ' + (a > b ? '&gt;' : a === b ? '=' : '&lt;') + ' <i>b</i>.'; }
     ];
     var info = T.infos(host, ['La sortie 7 du décodeur n\'est reliée à rien&nbsp;: aucun octet ne sort. Seuls A et E comptent&nbsp;; ici, <i>a</i> &gt; <i>b</i>.']);
-    function maj() { S.dessiner(); info.innerHTML = '<b>' + NOMS[op] + '</b>&nbsp;: ' + DIT[op](); }
+    function maj() { if (defi) defi(); S.dessiner(); info.innerHTML = '<b>' + NOMS[op] + '</b>&nbsp;: ' + DIT[op](); }
     maj();
+    defi = O.defis(host, [
+      ['Lever C et Z ensemble&nbsp;: une somme de 256 exactement.', function () { return op === 0 && a + b + r === 256; }],
+      ['Lever A et Z ensemble, sans utiliser CMP.', function () { return op !== 7 && calcul(op, a, b, r).A && calcul(op, a, b, r).Z; }, 'Essayez un ET entre deux octets qui n\'ont aucun 1 en commun.'],
+      ['Trouver deux octets pour lesquels ADD, OR et XOR donnent le même résultat, non nul.', function () { return a && b && !r && !(a & b); }]
+    ]);
   }
 
   /* ================================================================ BUS 1 */

@@ -13,6 +13,7 @@
 
   /* ================================================================ UN BIT DE MÉMOIRE */
   function Memoire(host) {
+    var defi, zero = false;
     var V = { i: 0, s: 0, a: 1, b: 1, c: 0, o: 1 }, vif = null, minut = null;
     var S = O.planche(host, [470, 206], 'Quatre portes NON-ET ; les deux de droite sont rebouclées l\'une sur l\'autre et retiennent un bit.', function () {
       var f = O.fils([
@@ -47,15 +48,20 @@
       (function suite() { minut = setTimeout(function () { var b = avancer(); S.dessiner(); if (b) suite(); else dire(); }, 330); })();
       dire();
     }
-    function dire() {
+    function dire() { if (defi) defi();
       info.innerHTML = V.s ? '<b>s = 1&nbsp;: la porte est ouverte.</b> La sortie <i>o</i> recopie l\'entrée <i>i</i>, qui vaut ' + V.i + '.'
         : '<b>s = 0&nbsp;: la porte est fermée.</b> L\'entrée <i>i</i> vaut ' + V.i + (V.i === V.o ? ', mais elle peut changer&nbsp;: la sortie gardera son ' + V.o + '.' : ', mais la sortie garde le ' + V.o + ' qu\'elle avait au moment de la fermeture.');
     }
     S.dessiner(); dire();
+    defi = O.defis(host, [
+      ['Faire retenir un 0&nbsp;: la sortie vaut 0 alors que l\'entrée vaut 1.', function () { return !V.s && V.i && !V.o ? (zero = true) : false; }],
+      ['Puis l\'inverse&nbsp;: retenir un 1 pendant que l\'entrée vaut 0.', function () { return zero && !V.s && !V.i && V.o === 1; }]
+    ]);
   }
 
   /* ================================================================ OCTET + BARRIÈRE = REGISTRE */
   function Registre(host) {
+    var defi;
     var i = 0x35, m = 0x4B, s = 0, e = 0;
     var S = O.planche(host, [480, 262], 'Huit fils entrent dans huit bits de mémoire, puis traversent huit portes ET commandées par e.', function () {
       var l = [], nd = '', o = e ? m : 0;
@@ -80,17 +86,23 @@
     D.bouton(bt, 'Autre octet en entrée', function () { i = O.hasard(); maj(); });
     var info = T.infos(host, ['Entrée&nbsp;: 0000&#8239;0000 = 000. En mémoire&nbsp;: <b>0000&#8239;0000 = 000</b>. Sortie&nbsp;: 0000&#8239;0000 = 000.<br><i>s</i> = 1&nbsp;: l\'octet suit l\'entrée. <i>e</i> = 0&nbsp;: la barrière est baissée, rien ne sort.']);
     S.clic(function (k) { if (k === 's') { s ^= 1; bs.set(s); } else if (k === 'e') { e ^= 1; be.set(e); } else i ^= 1 << +k[1]; maj(); });
-    function maj() {
+    function maj() { if (defi) defi();
       if (s) m = i;
       S.dessiner();
       info.innerHTML = 'Entrée&nbsp;: ' + O.bin(i) + ' = ' + i + '. En mémoire&nbsp;: <b>' + O.bin(m) + ' = ' + m + '</b>. Sortie&nbsp;: ' + O.bin(e ? m : 0) + ' = ' + (e ? m : 0) + '.<br>'
         + '<i>s</i> = ' + s + (s ? '&nbsp;: l\'octet suit l\'entrée. ' : '&nbsp;: l\'octet ne bouge plus. ') + '<i>e</i> = ' + e + (e ? '&nbsp;: la barrière est levée, l\'octet sort.' : '&nbsp;: la barrière est baissée, rien ne sort.');
     }
     maj();
+    defi = O.defis(host, [
+      ['Mettre le nombre 42 en mémoire.', function () { return m === 42; }, '42 = 32 + 8 + 2. La colonne du haut est le bit de poids 128.'],
+      ['Le garder en mémoire pendant que l\'entrée vaut 0.', function () { return m === 42 && !i && !s; }],
+      ['Rendre le registre transparent&nbsp;: la sortie suit l\'entrée.', function () { return s === 1 && e === 1; }]
+    ]);
   }
 
   /* ================================================================ LE BUS PARTAGÉ */
   function Bus(host) {
+    var defi;
     var R = [18, 7, 132, 201, 64], e = [0, 0, 0, 0, 0], s = [0, 0, 0, 0, 0], file = [];
     var S = O.planche(host, [500, 190], 'Cinq registres branchés sur le même bus, chacun avec ses commandes s et e.', function () {
       var ouv = e.filter(Boolean).length, v = valeur(), col = ouv > 1 ? C.rouge : C.ocre, f = '';
@@ -119,10 +131,11 @@
       pas.forEach(function (p, k) { file.push(setTimeout(p, 150 + 1700 * k)); });
     });
     D.bouton(bt, 'Tout refermer', function () { stop(); e = [0, 0, 0, 0, 0]; s = e.slice(); maj(); });
+    D.bouton(bt, '↺ Début', function () { stop(); e = [0, 0, 0, 0, 0]; s = e.slice(); R = [18, 7, 132, 201, 64]; maj(); });
     var info = T.infos(host, ['<b>Deux registres parlent en même temps.</b> Leurs 1 se mélangent sur les mêmes fils, et le bus transporte un octet qui n\'appartient à personne.']);
     function stop() { file.forEach(clearTimeout); file = []; }
     S.clic(function (c) { stop(); var t = c[0] === 's' ? s : e; t[+c[1]] ^= 1; maj(); });
-    function maj(m) {
+    function maj(m) { if (defi) defi();
       var ouv = e.filter(Boolean).length, ec = s.filter(Boolean).length;
       if (ec) { var v = valeur(); R = R.map(function (r, k) { return s[k] ? v : r; }); }
       S.dessiner();
@@ -132,10 +145,16 @@
             : ec ? 'Personne ne parle&nbsp;: les huit fils sont à 0, et c\'est ce 0 qui est enregistré.' : 'Tous les registres sont fermés. Cliquez sur un <i>e</i> pour lire, sur un <i>s</i> pour écrire.');
     }
     maj();
+    defi = O.defis(host, [
+      ['Mettre R3 à zéro, alors qu\'aucun registre ne contient de zéro.', function () { return R[2] === 0; }, 'Que transporte le bus quand personne ne parle&nbsp;?'],
+      ['Provoquer une collision, et enregistrer le mélange.', function () { return e[0] + e[1] + e[2] + e[3] + e[4] > 1 && s[0] + s[1] + s[2] + s[3] + s[4] > 0; }],
+      ['Échanger R1 et R2&nbsp;: 18 et 7 doivent changer de place.', function () { return R[0] === 7 && R[1] === 18; }, 'Comme pour échanger le contenu de deux verres, il en faut un troisième.']
+    ]);
   }
 
   /* ================================================================ DÉCODEURS */
   function Decodeur(host) {
+    var defi;
     var n = 3, v = 5;
     T.choix(T.boutons(T.commandes(host)), [[2, '2 entrées, 4 sorties'], [3, '3 entrées, 8 sorties']], n, function (k) { n = k; v &= (1 << n) - 1; S.w = 0; S.mesurer(); S.dessiner(); dire(); });
     var S = O.planche(host, function () { return [430, n === 3 ? 330 : 226]; }, 'Chaque entrée descend sur deux fils, l\'un direct, l\'autre inversé ; une porte ET par combinaison.', function () {
@@ -160,12 +179,17 @@
     }, 560);
     S.clic(function (c) { v ^= 1 << (n - 1 - +c[1]); S.dessiner(); dire(); });
     var info = T.infos(host, ['Entrée 000&nbsp;: une seule porte reçoit trois 1, celle de la ligne 000, la sortie numéro 0.']);
-    function dire() { var b = ('00' + v.toString(2)).slice(-n); info.innerHTML = 'Entrée ' + b + '&nbsp;: une seule porte reçoit ' + (n === 3 ? 'trois' : 'deux') + ' 1, celle de la ligne <b>' + b + '</b>, la sortie numéro <b>' + v + '</b>.'; }
+    function dire() { if (defi) defi(); var b = ('00' + v.toString(2)).slice(-n); info.innerHTML = 'Entrée ' + b + '&nbsp;: une seule porte reçoit ' + (n === 3 ? 'trois' : 'deux') + ' 1, celle de la ligne <b>' + b + '</b>, la sortie numéro <b>' + v + '</b>.'; }
     S.dessiner(); dire();
+    defi = O.defis(host, [
+      ['Avec trois entrées, allumer la sortie 6.', function () { return n === 3 && v === 6; }],
+      ['Allumer la seule sortie qui ne demande aucun 1.', function () { return v === 0; }]
+    ]);
   }
 
   /* ================================================================ LA RAM */
   function Ram(host) {
+    var defi;
     /* au départ, la mémoire contient un petit dessin : une case non nulle est un point allumé */
     var DESSIN = ['0000000000000000', '0000000000000000', '0000100000100000', '0000010001000000', '0000111111100000', '0001101110110000', '0011111111111000', '0010111111101000', '0010100000101000', '0000011011000000', '0000000000000000'];
     var M = [], a = 0x6B, b = 0xC9, s = 0, e = 0;
@@ -217,7 +241,7 @@
       if (c < 0 || c > 15 || l < 0 || l > 15) return;
       a = 16 * c + l; oa.set(a); s = e = 0; bs.set(0); be.set(0); maj();
     });
-    function maj() {
+    function maj() { if (defi) defi();
       if (s) M[a] = b;
       if (e) { b = M[a]; ob.set(b); }
       S1.dessiner(); S2.dessiner();
@@ -225,6 +249,10 @@
         + (s ? '<i>s</i> = 1&nbsp;: l\'octet du bus, ' + b + ', s\'enregistre dans la case.' : e ? '<i>e</i> = 1&nbsp;: l\'octet de la case part sur le bus.' : 'Ni lecture ni écriture&nbsp;: la case est choisie, mais elle attend.');
     }
     maj();
+    defi = O.defis(host, [
+      ['Écrire 99 dans la case 200.', function () { return M[200] === 99; }, 'Trois temps&nbsp;: l\'adresse, l\'octet sur le bus, puis <i>s</i>.'],
+      ['Recopier la case 200 dans la case 17, sans retoucher aux bits du bus.', function () { return M[200] === 99 && M[17] === 99; }, 'Lisez d\'abord la case 200&nbsp;: son contenu reste sur le bus.']
+    ]);
   }
 
   T.poser({ 'or-memoire': Memoire, 'or-registre': Registre, 'or-bus': Bus, 'or-decodeur': Decodeur, 'or-ram': Ram });
