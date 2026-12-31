@@ -2,123 +2,8 @@
 title = "Théorie-jouet de Spekkens"
 date = 2021-03-06T14:20:50+01:00
 weight = 2
-chapter = false
-hidden = false
+csscommun = ["maths.css", "dyn.css", "tqc.css", "quantique.css"]
 +++
-
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#axiom
-{
-    background-color:#E5F3E0;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#gros
-{
-    overflow-x: auto;
-    margin-top:-0.5em;
-    margin-bottom:-0.5em;
-}
-.svg-container
-{
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 2px;
-}
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
-
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-ul
-{
-margin-top:0em;
-}
-.tableau-large
-{
-    overflow-x: auto;
-}
-.tableau-large table
-{
-    width: auto;
-    min-width: 34rem;
-    margin: 0 auto;
-}
-@media (max-width: 480px)
-{
-    #body-inner .anchor { display: none; }
-}
-.renvoi
-{
-    font-size: 0.9em;
-    color: #004D80;
-    margin-top: -0.4em;
-}
-.renvoi a
-{
-    color: #004D80 !important;
-    text-decoration: underline;
-}
-</style>
 
 # Théorie-jouet de Spekkens
 
@@ -134,6 +19,13 @@ L'enjeu est conceptuel. Dans la théorie-jouet, les états que l'on manipule ne 
 Mais un jouet reste un jouet. La théorie est locale et ne peut donc pas violer les inégalités de Bell, et le théorème PBR, publié en 2012, montre qu'aucune théorie de ce type ne peut reproduire toute la mécanique quantique. La dernière partie de cette page fait le bilan&nbsp;: ce que le jouet reproduit, ce qu'il ne peut pas reproduire, et pourquoi.
 
 Cette page suit pas à pas la page [Notions fondamentales](../fondations/)&nbsp;: à chaque notion quantique (état, fidélité, superposition, mesure, intrication, non-clonage) correspond ici son analogue «&nbsp;jouet&nbsp;». Les encadrés marqués ↔ renvoient à la notion quantique correspondante.
+
+<div class="encadre intuition">
+<div class="encadre-titre">Un monde de gobelets</div>
+
+Imaginez un jeu où la bille est toujours quelque part, sous l'un de quatre gobelets. Aucun mystère, aucun hasard dans la nature des choses. Seulement une règle&nbsp;: vous avez droit à **une** question sur deux. Et chaque question secoue un peu la table. Ce règlement, à lui seul, suffit à faire surgir la moitié des étrangetés quantiques.
+
+</div>
 
 ## Le système élémentaire
 
@@ -158,7 +50,8 @@ Ce que l'on sait du système est son **état épistémique** (du grec *epistêm�
 </div>
 <p class="legende">Trois états de connaissance d'un système élémentaire. Chaque case colorée porte la probabilité de l'état ontique correspondant.</p>
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Base ontique</div>
 
 La <b>base ontique</b> d’un état épistémique est l’ensemble des états ontiques compatibles avec lui.
 
@@ -170,7 +63,8 @@ Par exemple, la base ontique de $1 \lor 2$ est $\\{1, 2\\}$. Faute d'autre infor
 
 Jusqu'ici, rien de quantique&nbsp;: c'est la description ordinaire d'un dé que l'on ne voit pas. Pour obtenir des effets quantiques, Spekkens ajoute une seule contrainte, qui limite ce que l'on peut savoir de l'état ontique.
 
-<div id="axiom">
+<div class="bloc bloc-axiome">
+<div class="bloc-titre">La règle du jeu</div>
 
 <p style="text-align:center;color:#017100;">
 <b>On ne peut jamais en savoir plus qu'on n'en ignore.</b>
@@ -180,7 +74,8 @@ Jusqu'ici, rien de quantique&nbsp;: c'est la description ordinaire d'un dé que 
 
 Pour donner un sens précis à «&nbsp;en savoir autant qu'on en ignore&nbsp;», Spekkens compte des questions.
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Ensemble canonique</div>
 
 Un <b>ensemble canonique</b> est un ensemble minimal de questions oui/non dont les réponses suffisent à identifier sans ambiguïté l’état ontique.
 
@@ -188,7 +83,8 @@ Un <b>ensemble canonique</b> est un ensemble minimal de questions oui/non dont l
 
 Pour un système élémentaire, poser successivement les quatre questions «&nbsp;Est-ce 1&nbsp;?&nbsp;», «&nbsp;Est-ce 2&nbsp;?&nbsp;», «&nbsp;Est-ce 3&nbsp;?&nbsp;», «&nbsp;Est-ce 4&nbsp;?&nbsp;» serait inefficace. Deux questions bien choisies suffisent, par exemple «&nbsp;Est-ce 1 ou 2&nbsp;?&nbsp;» et «&nbsp;Est-ce 2 ou 3&nbsp;?&nbsp;»&nbsp;: les quatre combinaisons de réponses (oui-non, oui-oui, non-oui, non-non) désignent respectivement $1$, $2$, $3$ et $4$. Chaque question coupe l'ensemble des possibilités en deux&nbsp;: un ensemble canonique compte donc deux questions pour un système élémentaire.
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Connaissance et ignorance</div>
 
 La <b>connaissance</b> $K$ est le nombre maximal de questions dont on connaît la réponse, parmi tous les ensembles canoniques possibles. L'<b>ignorance</b> $I$ est le nombre de questions restantes&nbsp;: la taille de l'ensemble canonique moins $K$.
 
@@ -196,9 +92,8 @@ La <b>connaissance</b> $K$ est le nombre maximal de questions dont on connaît l
 
 On peut alors énoncer précisément le principe&nbsp;:
 
-<div id="theo">
-
-<b>Principe d'équilibre de la connaissance&nbsp;:</b> 
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Principe d'équilibre de la connaissance</div>
 
 À tout instant et pour tout système, la connaissance ne dépasse jamais l'ignorance&nbsp;: $K \le I$. Dans un <b>état de connaissance maximale</b>, $K = I$.
 
@@ -325,7 +220,8 @@ On peut établir une correspondance entre les sept états permis d'un système �
 </div>
 <p class="legende">Les bits-jouets placés comme les états correspondants sur la sphère de Bloch. Deux états disjoints sont diamétralement opposés, comme deux états quantiques orthogonaux&nbsp;; l'ignorance totale occupe le centre.</p>
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">États disjoints</div>
 
 Deux états épistémiques sont <b>disjoints</b> si leurs bases ontiques n’ont aucun élément commun.
 
@@ -339,16 +235,16 @@ Une différence saute déjà aux yeux&nbsp;: le jouet ne possède que **six** é
 
 <p class="renvoi">↔ Pendant quantique&nbsp;: <a href="../fondations/#fidélité">la fidélité</a></p>
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Fidélité</div>
 
 La <b>fidélité</b> entre deux états épistémiques, de distributions de probabilité $p$ et $q$ sur les quatre états ontiques, est
 $$\mathcal{F}(p,q) \\;=\\; \sum_{k=1}^{4}\sqrt{p_k}\\,\sqrt{q_k}.$$
 
 </div>
 
-<br>
-
-<div id="preuve">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">La fidélité sur un exemple</div>
 
 Exemple pour les états épistémiques $1\lor 3$ et $1\lor 2$&nbsp;: chacun autorise deux états ontiques et leur attribue la probabilité $\frac12$.
 
@@ -374,7 +270,8 @@ Deux états qui partagent une case ne peuvent jamais être distingués avec cert
 
 <p class="renvoi">↔ Pendant quantique&nbsp;: <a href="../fondations/#état-pur-et-état-mixte">état pur et état mixte</a></p>
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Combinaison convexe</div>
 
 La <b>combinaison convexe</b> de deux états épistémiques disjoints est l'union de leurs bases ontiques, à condition que cette union soit un état épistémique permis.
 
@@ -384,7 +281,8 @@ Par exemple, la combinaison de $1\lor2$ et $3\lor4$ donne l'ignorance totale $1\
 
 Le jouet possède aussi un analogue des superpositions **cohérentes**, qui fabriquent un état pur à partir de deux états purs.
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Superposition cohérente</div>
 
 La <b>superposition cohérente</b> de deux états épistémiques disjoints $a\lor b$ et $c\lor d$ (avec $a\lt b$ et $c\lt d$) prend un état ontique dans chacun. Il y a quatre façons de le faire, notées $+\_1$, $+\_2$, $+\_3$ et $+\_4$&nbsp;:
 
@@ -451,15 +349,15 @@ La correspondance n'est cependant pas parfaite. Appliquée à d'autres paires d'
 
 Une transformation doit envoyer tout état permis sur un état permis. Si elle envoyait deux états ontiques différents sur le même, elle pourrait transformer $1\lor2$ en un état à une seule case, ce qui est interdit. Les transformations permises sont donc les **permutations** des quatre états ontiques&nbsp;: il y en a $4! = 24$. Ce sont des évolutions réversibles, comme les évolutions unitaires.
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Transformations permises</div>
 
 Les transformations de la théorie-jouet sont les permutations des états ontiques. Elles conservent la fidélité entre états épistémiques, comme les transformations unitaires conservent le produit scalaire.
 
 </div>
 
-<br>
-
-<div id="preuve">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Une permutation en action</div>
 
 Exemple de la permutation $(123)(4)$, qui envoie $1$ sur $2$, $2$ sur $3$, $3$ sur $1$ et laisse $4$ en place&nbsp;:
 
@@ -569,7 +467,8 @@ Un problème se pose pourtant. Si la mesure $X$ sur $1\lor 2$ donne I, on en dé
 </div>
 <p class="legende">La mesure $X$ sur l'état $1\lor2$. Le résultat révèle l'état ontique passé, mais la mesure le déplace au hasard à l'intérieur de la classe obtenue&nbsp;: on ne connaît jamais l'état ontique présent.</p>
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Effet d'une mesure</div>
 
 Après une mesure, l'état épistémique est la classe du résultat obtenu, et l'état ontique a été déplacé au hasard à l'intérieur de cette classe.
 
@@ -609,6 +508,12 @@ Cette perturbation a une conséquence majeure&nbsp;: les mesures deviennent **in
 <p class="legende">Trois mesures successives sur un même système élémentaire.</p>
 
 Connaître à la fois la réponse à $Z$ et la réponse à $X$ reviendrait à connaître l'état ontique, ce que le principe interdit&nbsp;: apprendre l'une efface forcément l'autre. C'est l'analogue de la complémentarité quantique, et de l'exemple de la mesure de $\hat X$ sur $\lvert0\rangle$ dans la page [Notions fondamentales](../fondations/#le-qubit).
+
+<div class="dyn-fig">
+<div class="fig-titre">Une bille, trois questions</div>
+<div class="sp-labo"></div>
+<p class="dyn-cap">Mesurez Z deux fois de suite&nbsp;: la réponse se répète. Intercalez X, et la réponse à Z redevient imprévisible. Montrez la bille pour comprendre pourquoi&nbsp;: elle a toujours une place, mais chaque mesure la déplace à l'intérieur de la classe trouvée.</p>
+</div>
 
 ### Superposition ou mélange&nbsp;?
 
@@ -681,7 +586,8 @@ Pour savoir ce que l'on sait d'un seul des deux systèmes, on «&nbsp;projette&n
 </div>
 <p class="legende">Trois états à quatre cases et leurs marginales. Une ligne pleine révèle l'état ontique du système 1, une colonne pleine celui du système 2&nbsp;: seul l'état de droite respecte le principe sur les deux systèmes.</p>
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Le principe vaut aussi pour les parties</div>
 
 Le principe d'équilibre doit être respecté à la fois sur la paire et sur chacune de ses marginales&nbsp;: chaque marginale doit compter au moins deux cases.
 
@@ -724,7 +630,8 @@ On «&nbsp;distribue&nbsp;» la disjonction exactement comme on développe $(x+y
 </div>
 <p class="legende">L'état produit $(1\lor2)\cdot(1\lor3)$, analogue de l'état produit $\lvert0\rangle\lvert{+}\rangle$. Les marginales, le long des axes, sont exactement les deux états de départ.</p>
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">État produit</div>
 
 Un <b>état produit</b> est un état de la paire de la forme $(a\lor b)\cdot(c\lor d)$&nbsp;: on possède la connaissance maximale sur chacun des deux systèmes, et aucune information sur une éventuelle relation entre eux.
 
@@ -772,7 +679,8 @@ Au bout du compte, ce tri sévère ne laisse que deux familles d'états de conna
 
 <p class="renvoi">↔ Pendant quantique&nbsp;: <a href="../fondations/#paire-de-qubits">l'état de Bell</a></p>
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">État corrélé</div>
 
 Un <b>état corrélé</b> est un état de la paire dans lequel on connaît parfaitement la <b>relation</b> entre les deux systèmes, mais rien de chacun d'eux pris séparément&nbsp;: leurs deux marginales sont l'ignorance totale.
 
@@ -806,6 +714,12 @@ Confions le premier système à Alice et le second à Bob, aussi loin qu'on voud
 <p class="legende">Alice mesure $Z$ sur son système et obtient I&nbsp;: elle sait aussitôt que le système de Bob est dans l'état $1\lor2$, analogue de $\lvert0\rangle$.</p>
 
 En mécanique quantique, la situation est la même avec l'état de Bell&nbsp;: la mesure d'Alice semble «&nbsp;réduire&nbsp;» instantanément l'état du qubit de Bob, ce qui troublait tant Einstein (voir la page [EPR](../epr/)). Dans le jouet, rien de mystérieux&nbsp;: Alice n'a pas agi sur le système de Bob, elle a seulement **appris** quelque chose sur lui grâce à la corrélation, comme lorsqu'on découvre qu'on a emporté la chaussette gauche et qu'on en déduit que celle restée à la maison est la droite. C'est l'un des arguments les plus convaincants de Spekkens en faveur de la lecture épistémique.
+
+<div class="dyn-fig">
+<div class="fig-titre">Apprendre n'est pas agir</div>
+<div class="sp-paire"></div>
+<p class="dyn-cap">La grille des seize possibilités. Alice mesure son système, et ce qu'elle sait de celui de Bob se précise d'un coup. Montrez l'état réel (le point jaune)&nbsp;: la bille d'Alice peut bouger d'une ligne à l'autre, celle de Bob ne change jamais de colonne.</p>
+</div>
 
 Cette explication a toutefois ses limites. Les corrélations du jouet, comme celles des chaussettes, sont celles d'une réalité locale et ne peuvent donc jamais violer les inégalités de Bell (voir le bilan plus bas). Et elles ne coïncident pas tout à fait avec les corrélations quantiques&nbsp;: l'état $(1\cdot1)\lor(2\cdot2)\lor(3\cdot3)\lor(4\cdot4)$ est parfaitement corrélé pour les trois mesures $X$, $Y$ et $Z$, ce qu'aucun état quantique ne peut faire. L'état de Bell $\frac{1}{\sqrt2}\bigl(\lvert00\rangle + \lvert11\rangle\bigr)$, par exemple, est corrélé selon $X$ et $Z$, mais **anti**corrélé selon $Y$. On retrouve la «&nbsp;réflexion&nbsp;» rencontrée avec les transformations.
 
@@ -939,7 +853,7 @@ pour tout autre bit-jouet $e\lor f$. Notons $\mathcal{F}$ la fidélité entre $a
 
 Il faut d'abord savoir calculer la fidélité de deux états produits. Dans un état produit, les deux systèmes sont indépendants&nbsp;: la probabilité d'un couple $(i\cdot j)$ est le produit des probabilités, $p\_{ij} = p\_i\\,p^{\prime}\_j$. La racine d'un produit étant le produit des racines, la somme qui définit la fidélité se factorise&nbsp;:
 
-<div id="gros">
+<div class="gros">
 
 $$\sum\_{i,j}\sqrt{p\_i\\,p^{\prime}\_j}\\,\sqrt{q\_i\\,q^{\prime}\_j} = \Bigl(\sum\_i \sqrt{p\_i}\sqrt{q\_i}\Bigr)\Bigl(\sum\_j \sqrt{p^{\prime}\_j}\sqrt{q^{\prime}\_j}\Bigr).$$
 
@@ -947,7 +861,8 @@ $$\sum\_{i,j}\sqrt{p\_i\\,p^{\prime}\_j}\\,\sqrt{q\_i\\,q^{\prime}\_j} = \Bigl(\
 
 La fidélité de deux états produits est donc le produit des fidélités de leurs facteurs. Avant le clonage, les deux états de départ ont le même second facteur, $c\lor d$, dont la fidélité avec lui-même vaut $1$&nbsp;: leur fidélité vaut $\mathcal{F}\times 1 = \mathcal{F}$. Après le clonage, les deux facteurs sont chacun à la fidélité $\mathcal F$ l'un de l'autre&nbsp;: la fidélité vaut $\mathcal{F}\times\mathcal{F} = \mathcal{F}^2$. Une transformation permise conservant la fidélité, il faudrait $\mathcal{F} = \mathcal{F}^2$, ce qui n'est possible que si $\mathcal F = 1$ (états identiques) ou $\mathcal F = 0$ (états disjoints). C'est le même argument qu'en quantique, avec la fidélité à la place du produit scalaire.
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Pas de cloneur universel</div>
 
 <b>Un cloneur universel est impossible</b> dans la théorie-jouet&nbsp;: on ne peut cloner que des ensembles d'états deux à deux disjoints.
 
@@ -961,7 +876,8 @@ Le jouet n'imite pas toute la mécanique quantique, mais un fragment bien préci
 
 ### Trois portes quantiques
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Portes et états stabilisateurs</div>
 
 Les trois portes <b>Hadamard</b> $H=\frac{1}{\sqrt{2}}\begin{pmatrix}
 1 & 1 \\\\
@@ -1018,10 +934,8 @@ On atteint ainsi $60$ états stabilisateurs à deux qubits, autant que d'états 
 
 Surtout, le **théorème de Gottesman–Knill** affirme que les circuits stabilisateurs se simulent efficacement sur un ordinateur classique&nbsp;: ce fragment n'offre aucun avantage de calcul. Il n'est donc pas si surprenant qu'un modèle classique comme le jouet parvienne à l'imiter.
 
-<details style="background-color:#F4F4F4;border-radius:8px;padding:8px 15px;margin-bottom:1em;">
-<summary>Pour aller plus loin&nbsp;: d'où vient l'avantage d'un ordinateur quantique&nbsp;?</summary>
-
-<div style="margin-top:0.5em;">
+<details class="encadre calcul">
+<summary class="encadre-titre">Pour aller plus loin&nbsp;: d'où vient l'avantage d'un ordinateur quantique&nbsp;?</summary>
 
 **Pourquoi les circuits stabilisateurs sont faciles à simuler.** Décrire un état quelconque de $n$ qubits demande $2^n$ amplitudes complexes&nbsp;: c'est cette explosion qui rend la simulation classique impossible en général. Mais un état stabilisateur est entièrement décrit par son groupe stabilisateur, et ce groupe est engendré par seulement $n$ produits de matrices de Pauli, chacun noté par une chaîne de $n$ lettres ($\mathbb{I}$, $X$, $Y$ ou $Z$) et un signe. Cela fait de l'ordre de $n^2$ bits au lieu de $2^n$ nombres. Les portes $H$, $P$ et CNOT transforment toute chaîne de Pauli en une autre chaîne de Pauli&nbsp;: on suit donc l'évolution en mettant à jour ce tableau, ce qui ne coûte qu'un nombre d'opérations polynomial. C'est exactement la situation du jouet, où un état de connaissance maximale se décrit par les réponses à la moitié des questions.
 
@@ -1033,12 +947,12 @@ Surtout, le **théorème de Gottesman–Knill** affirme que les circuits stabili
 
 **Le lien avec la contextualité.** Pour des systèmes de dimension impaire (des «&nbsp;qutrits&nbsp;», par exemple), on a montré que la **contextualité** est une ressource indispensable&nbsp;: seuls des états magiques contextuels peuvent rendre le calcul universel (Howard, Wallman, Veitch et Emerson, 2014). La boucle est bouclée avec le jouet&nbsp;: ce qu'un modèle non contextuel comme lui parvient à imiter, c'est précisément la partie de la mécanique quantique qui n'apporte aucun avantage de calcul. Pour les qubits, la situation est plus subtile, puisque le formalisme stabilisateur y est déjà contextuel, mais l'idée générale demeure&nbsp;: l'avantage quantique se cache là où aucune description «&nbsp;à connaissance restreinte&nbsp;» d'une réalité classique ne peut suivre.
 
-</div>
 </details>
 
 ### Matrices de Pauli
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Opérateur qui stabilise un état</div>
 
 Un opérateur unitaire $U$ <b>stabilise</b> un état $|\Psi\rangle$ si $U|\Psi\rangle=|\Psi\rangle$, c'est-à-dire si $|\Psi\rangle$ est un vecteur propre de $U$ pour la valeur propre $+1$.
 
@@ -1054,7 +968,8 @@ Chacun des six états stabilisateurs à un qubit est stabilisé par une matrice 
 <li>$\mathbb{I}$ stabilise tout, et $-\mathbb{I}$ ne stabilise rien.</li>
 </ul>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Les erreurs sur un qubit</div>
 
 Les matrices de Pauli décrivent aussi les différents types d'erreur sur un qubit, d'où leur omniprésence dans les codes correcteurs&nbsp;:
 <ul>
@@ -1066,9 +981,8 @@ Les matrices de Pauli décrivent aussi les différents types d'erreur sur un qub
 
 </div>
 
-<br>
-
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Groupe stabilisateur</div>
 
 Le <b>groupe stabilisateur</b> d'un état $|\Psi\rangle$ de $n$ qubits est le groupe de tous les produits tensoriels de matrices de Pauli (avec leur signe) qui stabilisent $|\Psi\rangle$.
 
@@ -1083,7 +997,8 @@ Exemple&nbsp;: quel est le groupe stabilisateur de l'état de Bell $\frac{1}{\sq
 
 Le groupe complet est $\\{\mathbb{I}\mathbb{I},\\, \hat X\hat X,\\, -\hat Y\hat Y,\\, \hat Z\hat Z\\}$. On y lit les corrélations de l'état de Bell&nbsp;: résultats identiques pour $X$ et pour $Z$ ($+\hat X\hat X$, $+\hat Z\hat Z$), opposés pour $Y$ ($-\hat Y\hat Y$). Le groupe $\\{\mathbb{I}\mathbb{I}, \hat X\hat X, \hat Y\hat Y, \hat Z\hat Z\\}$, qui décrirait des corrélations parfaites selon les trois axes comme celles de l'état-jouet $(1\cdot1)\lor(2\cdot2)\lor(3\cdot3)\lor(4\cdot4)$, n'en est pas un&nbsp;: le produit de $\hat X\hat X$ et $\hat Y\hat Y$ vaut $-\hat Z\hat Z$, et non $\hat Z\hat Z$.
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Compter les états stabilisateurs</div>
 
 Les états stabilisateurs à $n$ qubits sont exactement les états de $n$ qubits dont le groupe stabilisateur compte $2^n$ éléments.
 
@@ -1166,3 +1081,16 @@ Le jouet montre qu'un grand nombre de «&nbsp;bizarreries&nbsp;» quantiques s'e
 Mais PBR montre qu'on ne peut pas pousser cette stratégie jusqu'au bout&nbsp;: un modèle ψ-épistémique de **toute** la mécanique quantique est impossible, sauf à renoncer à l'une des hypothèses du théorème (voir [Que conclure&nbsp;?](../epistovsonto/#que-conclure) dans la page sur PBR). Il reste alors deux voies&nbsp;: renoncer à décrire une réalité sous-jacente (lectures informationnelles, QBism), ou admettre une réalité bien plus étrange que celle du jouet (non locale, contextuelle, ou dont les parties ne sont pas indépendantes).
 
 Spekkens en tire une leçon d'une autre nature&nbsp;: les phénomènes que le jouet reproduit ne seraient pas les vrais mystères quantiques, puisqu'une théorie classique avec une restriction de connaissance suffit à les expliquer. Les vrais mystères seraient ceux qu'il ne peut pas reproduire&nbsp;: la non-localité, la contextualité, l'avantage de calcul.
+
+## À retenir
+
+1. Le jouet est un monde **classique**&nbsp;: la bille est toujours quelque part. On y ajoute une règle, une seule&nbsp;: ne jamais en savoir plus qu'on n'en ignore.
+2. Cette règle suffit à produire des mesures **incompatibles**, des superpositions, le non-clonage, et une «&nbsp;réduction à distance&nbsp;».
+3. Tous ces phénomènes ont ici une explication banale&nbsp;: apprendre n'est pas agir, et mesurer dérange.
+4. Le jouet échoue sur trois points&nbsp;: les **inégalités de Bell**, la **contextualité** et l'avantage de calcul. C'est là que se cache ce qui est vraiment quantique.
+5. Le théorème PBR le confirme&nbsp;: aucune théorie de ce genre ne reproduit **toute** la mécanique quantique.
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/tqc/commun.js"></script>
+<script src="/js/quantique/outils.js"></script>
+<script src="/js/quantique/spekkens.js"></script>

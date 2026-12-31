@@ -2,596 +2,379 @@
 title = "Limites de la non-localité"
 date = 2021-03-06T14:20:50+01:00
 weight = 5
-chapter = false
-hidden = false
+csscommun = ["maths.css", "dyn.css", "tqc.css", "quantique.css"]
 +++
-
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#axiom
-{
-    background-color:#E5F3E0;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#grosseformule
-{
-    overflow-x:auto;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
-
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-</style>
-
-
 
 # Pourquoi la quantique n'est-elle pas moins locale&nbsp;?
 
-La non-localité traduit la corrélation instantanée entre composantes éloignées d'un système. Cette corrélation à distance, inexistante en mécanique classique, est une des plus grandes bizarreries quantiques. Mais il se trouve que cela pourrait être plus bizarre encore, la mécanique quantique se restreignant finalement à des corrélations mesurées... Tâchons de comprendre l'explication possible de cette économie.
+Mesurez une moitié d'une paire intriquée, et l'autre moitié, à l'autre bout du monde, donne un résultat qui s'accorde avec le vôtre. Aucun plan préparé à l'avance n'explique cet accord&nbsp;: c'est le [théorème de Bell](../epr/#le-test-de-bell), et c'est l'une des plus grandes bizarreries quantiques.
 
-Commençons par déterminer la limite quantique des corrélations instantanées à distance que permet l'intrication en utilisant l'inégalité CHSH.
+Mais voici plus curieux encore. **La bizarrerie aurait pu être plus forte.** On sait imaginer des mondes aux corrélations plus extrêmes que les nôtres, qui respectent pourtant la relativité. La nature s'arrête avant, à une valeur précise. Pourquoi là&nbsp;?
+
+<div class="encadre intuition">
+<div class="encadre-titre">Le chemin de la page</div>
+
+Un seul nombre, $S$, mesure la force des corrélations. Le monde classique plafonne à **2**. Le monde quantique monte jusqu'à **2,83**. La logique et la relativité autoriseraient **4**. On va comprendre chacun des trois plafonds, puis chercher ce qui fixe celui du milieu.
+
+</div>
 
 ## Inégalité CHSH
 
-L'inégalité CHSH est la généralisation la plus pratique de l'inégalité de Bell. Elle repose sur le protocole qui suit.
+Une source émet des paires de particules. L'une va chez Alice, l'autre chez Bob. Chacun choisit au hasard entre deux réglages de son appareil, $a$ ou $a'$ pour Alice, $b$ ou $b'$ pour Bob, et obtient un résultat qui vaut $+1$ ou $-1$.
 
-On considère une source qui émet des paires de particules intriquées. L'une est envoyée à Alice, l'autre à Bob.
+On répète l'expérience, puis on compare les carnets. Pour chaque couple de réglages, la **corrélation** $E$ est la moyenne du produit des deux résultats&nbsp;: $+1$ s'ils sont toujours égaux, $-1$ s'ils sont toujours opposés, $0$ s'ils n'ont rien à voir.
 
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>Alice peut choisir de mesurer son système selon deux réglages : $a$ ou $a'$ (cela peut être deux angles d'un polariseur pour des photons),</li>
-<li>Bob peut choisir entre les deux réglages $b$ ou $b'$.</li>
-</ul>
+<div class="bloc bloc-def">
+<div class="bloc-titre">Paramètre CHSH</div>
 
-Chaque mesure donne un résultat binaire : $+1$ ou $−1$.
+$$S=E(a, b)+E(a, b')+E(a', b)-E(a', b')$$
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/setupepr.png" style="box-shadow:none;background:none;">
-</div>
-
-On définit la corrélation $E(x,y)$ comme la valeur moyenne du produit des résultats pour les réglages $x$ et $y$&nbsp;: $E(x, y)=\left\langle A_x \cdot B_y\right\rangle$.
-
-Dans une théorie classique (ou à variables cachées locales), on suppose que le résultat de la mesure d'Alice ne dépend que de son réglage ($a$ ou $a'$), mais absolument pas du choix de Bob.
-
-Considérons la combinaison de mesures suivante pour une paire de particules donnée&nbsp;:
-
-
-<div id="def" style="margin-top:-0em;margin-bottom:-0em;">
-
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-0em;">
-
-$$
-C=a \cdot b+a \cdot b^{\prime}+a^{\prime} \cdot b-a^{\prime} \cdot b^{\prime}=a\left(b+b^{\prime}\right)+a^{\prime}\left(b-b^{\prime}\right)
-$$
+Trois corrélations que l'on ajoute, une que l'on retranche. Les initiales sont celles de Clauser, Horne, Shimony et Holt (1969).
 
 </div>
 
+Faites l'expérience avec trois sources différentes&nbsp;: des disques peints en deux couleurs, de vraies particules intriquées, et une boîte imaginaire que l'on expliquera plus loin.
+
+<div class="dyn-fig">
+<div class="fig-titre">Trois sources, trois plafonds</div>
+<div class="nl-chsh"></div>
+<p class="dyn-cap">Alice choisit entre 0° et 90°, Bob entre 45° et −45°. Le tableau donne les quatre corrélations mesurées. Avec peu de paires, |<i>S</i>| fluctue et peut dépasser 2 par chance&nbsp;: c'est la moyenne sur beaucoup de paires qui compte.</p>
 </div>
 
+### Le plafond classique
 
-Puisque $b$ et $b'$ valent soit $+1$, soit $−1$&nbsp;:
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>Si $b=b'$, alors $(b+b')=±2$ et $(b-b')=0$. Donc $C=±2$.</li>
-<li>Si $b≠b'$, alors $(b+b')=0$ et $(b-b')=±2$. Donc $C=±2$.</li>
-</ul>
+Supposons que chaque particule emporte avec elle les réponses qu'elle donnera, quel que soit le réglage. Chez Alice, $a$ et $a'$ valent alors $\pm1$ avant toute mesure, et ne dépendent pas de ce que Bob choisit. De même chez Bob. Calculons, pour **une** paire&nbsp;:
 
-Dans tous les cas, pour chaque particule, la valeur de $C$ est soit $2$, soit $−2$. 
+$$C=a\\,b+a\\,b'+a'\\,b-a'\\,b'=a\\,(b+b')+a'\\,(b-b')$$
 
-On définit alors le paramètre CHSH (initiales de Clauser, Horne, Shimony et Holt)&nbsp;:
+Regardez les deux parenthèses. Si $b=b'$, la seconde est nulle et la première vaut $\pm2$. Si $b\neq b'$, c'est l'inverse. **L'une des deux est toujours éteinte.** Donc $C$ vaut $+2$ ou $-2$, jamais davantage, et sa moyenne $S$ non plus.
 
-<div id="def">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Inégalité CHSH</div>
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-0em;">
- 
-$$ S=E(a, b)+E\left(a, b^{\prime}\right)+E\left(a^{\prime}, b\right)-E\left(a^{\prime}, b^{\prime}\right)$$
- 
- </div>
- 
- </div>
- 
- $S$ est donc la moyenne de $C$ sur un grand nombre de particules. On obtient ainsi l'**inégalité CHSH**&nbsp;:
+Si les résultats sont fixés à l'avance par un plan local,
 
-<div id="theo">
-
-$$
-|S|\leq 2
-$$
+$$|S|\leq 2$$
 
 </div>
 
-Et que prévoit la mécanique quantique&nbsp;? 
+### Ce que prévoit la quantique
 
-Utilisons l'état intriqué singulet&nbsp;: $|\psi\rangle=\frac{1}{\sqrt{2}}(|01\rangle-|10\rangle)$.<br>
-La corrélation quantique entre deux détecteurs orientés avec un angle relatif $\theta$ est $E(\theta)=-\cos (\theta)$ pour cet état.
+Prenons l'état singulet, $\frac{1}{\sqrt{2}}\bigl(\lvert01\rangle-\lvert10\rangle\bigr)$. Si les deux appareils font entre eux un angle $\theta$, la corrélation vaut $E(\theta)=-\cos\theta$&nbsp;: opposés à coup sûr quand ils sont alignés, sans lien à angle droit.
 
-Pour maximiser $|S|$, Alice et Bob peuvent choisir les angles suivants&nbsp;:
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>$a=0°$ et $a'=90°$ pour Alice</li>
-<li>$b=45°$ et $b'=-45°$ pour Bob</li>
-</ul>
+Avec $a=0°$, $a'=90°$, $b=45°$ et $b'=-45°$, trois couples sont à $45°$ et le quatrième, $(a',b')$, à $135°$. Son cosinus est négatif, mais il est retranché&nbsp;: les quatre contributions s'ajoutent.
 
-Calculons les angles relatifs entre les mesures&nbsp;:
+$$|S|=4\times\frac{\sqrt2}{2}=2\sqrt{2}\approx 2{,}83>2$$
 
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>$\theta(a, b)=45^{\circ} \Longrightarrow E(a, b)=-\cos \left(45^{\circ}\right)=-\frac{\sqrt{2}}{2}$</li>
-<li>$\theta(a, b')=-45^{\circ} \Longrightarrow E(a, b')=-\cos \left(-45^{\circ}\right)=-\frac{\sqrt{2}}{2}$</li>
-<li>$\theta(a', b)=45^{\circ} \Longrightarrow E(a', b)=-\cos \left(45^{\circ}\right)=-\frac{\sqrt{2}}{2}$</li>
-<li>$\theta(a', b')=135^{\circ} \Longrightarrow E(a', b')=-\cos \left(135^{\circ}\right)=+\frac{\sqrt{2}}{2}$</li>
-</ul>
+**La mécanique quantique viole l'inégalité CHSH**, et les expériences le confirment, depuis celles d'Alain Aspect au début des années 1980.
 
-En injectant dans $S$, on obtient&nbsp;:<br>
+### D'où vient l'écart&nbsp;? Une droite contre un cosinus
 
-$|S|=\left| \left(-\frac{\sqrt{2}}{2}\right)+\left(-\frac{\sqrt{2}}{2}\right)+\left(-\frac{\sqrt{2}}{2}\right)-\left(\frac{\sqrt{2}}{2}\right)\right|=4 \times \frac{\sqrt{2}}{2}=2 \sqrt{2}>2$
+Pour voir ce que la quantique a de plus, construisons le meilleur concurrent classique. Les deux particules sont des disques, peints en rouge d'un côté d'un diamètre, en vert de l'autre, et orientés à l'opposé l'un de l'autre. On les regarde à travers un petit trou, que l'on place où l'on veut&nbsp;: c'est le réglage.
 
-**La mécanique quantique prévoit donc une violation de l'inégalité CHSH**. Et c'est bien ce qu'ont vérifié les expériences d'Alain Aspect entre autres.
-
-Représentons l'évolution de $|S|$ en fonction de $\theta$ en posant $a=0°$, $b=\theta$, $a'=2\theta$ et $b'=3\theta$.
-
-Cela donne&nbsp;: $|S|=|3 E(\theta)-E(3 \theta)|$
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/graphechsh.png" style="box-shadow:none;background:none;">
+<div class="dyn-fig">
+<div class="fig-titre">Des disques bicolores en guise de particules</div>
+<div class="nl-disque"></div>
+<p class="dyn-cap">À droite, chaque point du cercle est une orientation possible du disque d'Alice&nbsp;; la flèche marque celle de la paire en cours. En violet, les orientations où Alice et Bob voient la même couleur. Cet arc grandit régulièrement avec l'angle entre les deux trous.</p>
 </div>
 
-Pour bien comprendre le graphe, on peut déjà se concentrer sur l'allure de l'évolution de la corrélation $E(\theta)$&nbsp;:
+L'arc violet est **proportionnel** à l'angle. La corrélation du modèle est donc une ligne droite, qui part de $-1$ à $0°$ et arrive à $+1$ à $180°$. Le cosinus quantique passe par les mêmes points à $0°$, $90°$ et $180°$. Mais il **décolle lentement**&nbsp;: pour de petits angles, les particules restent plus fidèlement opposées que les disques.
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/graphcorrel.png" style="box-shadow:none;background:none;">
+C'est tout ce qu'il faut pour gagner. Choisissons des réglages régulièrement espacés, $a=0$, $b=\theta$, $a'=2\theta$, $b'=3\theta$. Trois couples sont à l'angle $\theta$, le dernier à $3\theta$, et $|S|=|3E(\theta)-E(3\theta)|$.
+
+<div class="dyn-fig">
+<div class="fig-titre">Quand le cosinus dépasse la droite</div>
+<div class="nl-corr"></div>
+<p class="dyn-cap">Glissez dans l'un des graphes. À gauche, les deux corrélations. À droite, |<i>S</i>|&nbsp;: les disques longent le plafond classique sans jamais le franchir, les particules passent au-dessus, avec un maximum à 45° et à 135°.</p>
 </div>
-
-Comme $E(\theta)=-\cos(\theta)$ en quantique pour un état singulet, on obtient $|S|=|3\cos(\theta)-\cos(3\theta)|$. C'est la courbe bleue du premier graphe.
-
-Pour comprendre la partie classique, il faut se pencher sur ce qu'implique un modèle à variable cachée. 
-
-Prenons l'exemple où les deux particules sont des disques bicolores peints chacun en rouge et vert de chaque côté d'un diamètre. Le réglage de chaque boîte correspond à l'orientation d'un petit trou qu'on peut tourner à 360°. Le résultat (ce qu'on voit dans le trou) sera bien binaire, soit rouge, soit vert, comme attendu.
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/dispoclassique.png" style="box-shadow:none;background:none;">
-</div>
-
-La variable cachée $\lambda$ est ici l'orientation parfaitement opposée des deux disques envoyés à Alice et Bob (opposée pour coller à l'état singulet quantique qui est parfaitement anticorrélé lorsque les réglages sont alignés).
-
-Que vaut alors $E(\theta)$&nbsp;? Il s'agit, rappelons-le, de la moyenne des produits des résultats obtenus par Alice et Bob. Cette moyenne est proportionnelle à la probabilité que les deux trous se retrouvent au-dessus du même demi-disque. Et cette probabilité est elle-même proportionnelle à l'écart angulaire entre les deux réglages et passe de $1$ pour $\theta=0°$ à $0$ pour $\theta=180°$. À $\theta=0°$, la corrélation vaut donc $-1$ et elle vaut $1$ pour $\theta=180°$ en passant par $0$ à $\theta=90°$. 
-
-Cela donne une corrélation évoluant linéairement&nbsp;: $E(\theta)=-1+\frac{2\theta}{180}$ pour $\theta\in[0°,180°]$. Et par symétrie,  $E(\theta)=1-\frac{2\theta}{180}$ pour $\theta\in[180°,360°]$. Par conséquent, la pente de $E(3\theta)$ change deux fois de signe entre $0°$ et $180°$&nbsp;: elle croît sur $[0°,60°]$, décroît sur $[60°,120°]$ (car on a alors $3\theta \in [180°,360°]$), puis croît à nouveau sur $[120°,180°]$. Cela explique l'allure bizarre de la courbe classique sur le graphe $|S(\theta)|$.
-
-
 
 ## Borne de Tsirelson
 
-D'où vient la borne supérieure de $2\sqrt{2}$&nbsp;? Est-elle indépassable&nbsp;? En quantique, oui&nbsp;! Montrons pourquoi.
+La quantique dépasse 2. Pourquoi s'arrête-t-elle à $2\sqrt2$&nbsp;? Reprenons le calcul classique, et voyons ce qui change.
 
-Construisons l'opérateur de Bell $\mathcal{B}$ à partir des observables d'Alice $(A, A')$ et de Bob $(B,B')$&nbsp;:
+### Les diagonales d'un losange
 
-$$\mathcal{B}=A \otimes B+A \otimes B'+A' \otimes B-A' \otimes B'$$
+Pour des spins, un réglage est une direction, donc un vecteur de longueur 1. Pour l'état singulet, $E(a,b)=-\vec a\cdot\vec b$, et le même regroupement qu'avant donne
 
-On a alors $S=\langle\psi| \mathcal{B}|\psi\rangle$.
+$$|S|=\bigl|\vec a\cdot(\vec b+\vec b')+\vec a'\cdot(\vec b-\vec b')\bigr|$$
 
-Or on peut montrer que $\mathcal{B}^2=4 I+\left[A, A^{\prime}\right]\otimes \left[B^{\prime}, B\right]$.
+Alice fait au mieux en pointant $\vec a$ le long de la somme, et $\vec a'$ le long de la différence. Il reste $|S|=\lVert\vec b+\vec b'\rVert+\lVert\vec b-\vec b'\rVert$. Ce sont les **deux diagonales du losange** construit sur $\vec b$ et $\vec b'$.
 
-Cela permet déjà de constater que si les opérateurs commutent, on retombe sur la limite classique de $2$ ($4$ pour $S^2$). 
-
-Pour dépasser $2$, les opérateurs d'Alice (et ceux de Bob) ne doivent pas commuter. Et la valeur maximale est atteinte quand les commutateurs sont maximaux, ce qui correspond géométriquement à des bases de mesure à 90° l'une de l'autre (bases complémentaires).
-
-On peut écrire les observables d'Alice et Bob en fonction des matrices de Pauli (les seules réponses possibles étant $-1$ ou $+1$, ils mesurent un système à deux niveaux, donc un qubit)&nbsp;:<br>
-$A=a\cdot \sigma$ et $A'=a'\cdot \sigma$ où $a$ et $a'$ sont les vecteurs unitaires correspondant aux orientations de la boîte d'Alice et $\sigma=\left(\sigma_x, \sigma_y, \sigma_z\right)$ se décompose sur les axes de référence de la boîte.<br>
-Et comme $\left[\sigma_i, \sigma_j\right]=2 i \epsilon_{i j k} \sigma_k$, on a $\left[A, A^{\prime}\right]=2 i\left(a \wedge  a^{\prime}\right) \cdot \sigma$. 
-
-Le vecteur $a\wedge a'$ a une norme égale à $\sin(\theta)$, où $\theta$ est l'angle entre les deux réglages. Cette norme est maximale ($=1$) quand Alice choisit des réglages orthogonaux ($a\perp a'$). Dans ce cas, $\left[A, A^{\prime}\right]=2 i \sigma_n$ où $\sigma_n$ est la matrice de Pauli dans la direction normale au plan de mesure $(a,a')$. Les valeurs propres de $\sigma_n$ étant $\\{+1,-1\\}$, les valeurs propres de $[A,A']$ sont $\\{+2\mathrm{i},-2\mathrm{i}\\}$. La norme du commutateur (plus grande valeur propre en valeur absolue) est $2$.
-
-Le raisonnement est exactement le même pour Bob. S'il choisit ses réglages $b$ et $b'$ orthogonaux, son commutateur $[B',B]$ aura également pour valeurs propres $\\{+2\mathrm{i},-2\mathrm{i}\\}$.
-
-Regardons maintenant l'opérateur global dans l'espace produit $\mathcal{H}_A\otimes \mathcal{H}_B$&nbsp;: $\left[A, A^{\prime}\right] \otimes\left[B^{\prime}, B\right]$.
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>$(2 i) \times(2 i)=-4$</li>
-<li>$(2 i) \times(-2 i)=-4$</li>
-<li>$(-2 i) \times(2 i)=-4$</li>
-<li>$(-2 i) \times(-2 i)=-4$</li>
-</ul>
-
-La valeur propre maximale de ce terme de corrélation est donc $4$ et les valeurs propres maximales de $\mathcal{B}^2$ sont alors $4+4=8$.
-
-On en conclut que $S^2≤8$ ce qui nous donne la valeur maximale de l'inégalité CHSH permise par la quantique&nbsp;:
-
-<div id="theo">
-$$|S|≤2\sqrt{2}$$
+<div class="dyn-fig">
+<div class="fig-titre">Partager entre deux diagonales</div>
+<div class="nl-losange"></div>
+<p class="dyn-cap">À 0° et à 180°, une diagonale vaut 2 et l'autre 0&nbsp;: c'est la situation classique, où l'une des parenthèses est toujours éteinte. Entre les deux, aucune n'est nulle, et leur somme dépasse 2.</p>
 </div>
 
-C'est la **borne de Tsirelson**.
+Voilà tout le mystère en une image. Classiquement, $b$ et $b'$ sont des **nombres**&nbsp;: il faut choisir quelle parenthèse allumer. En quantique, ce sont des **directions**&nbsp;: on peut allumer les deux à moitié. Mais pas les deux à fond. Les diagonales d'un losange de côté 1 obéissent à Pythagore, $p^2+q^2=4$, et la plus grande somme $p+q$ est atteinte quand elles sont égales&nbsp;: $p=q=\sqrt2$, donc $p+q=2\sqrt2$.
 
-Ce plafond quantique a une origine géométrique liée à la nature vectorielle des états quantiques. Pour obtenir plus, il faudrait qu'un vecteur puisse s'aligner avec deux directions orthogonales en même temps...
-Plus on veut qu'un état quantique soit porteur d'une information $a$, moins il peut être porteur d'une information $b$ si les opérateurs associés à $A$ et $B$ ne commutent pas.
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Borne de Tsirelson</div>
 
-Et hors des lois quantiques, la borne de Tsirelson reste-t-elle indépassable&nbsp;? Non.
+Quels que soient l'état et les mesures, la mécanique quantique impose
+
+$$|S|\leq2\sqrt{2}$$
+
+Le résultat est de Boris Tsirelson (1980).
+
+</div>
+
+L'argument des diagonales ne vaut que pour le singulet. Le cas général se démontre avec des opérateurs.
+
+<details class="encadre calcul">
+<summary class="encadre-titre">La démonstration générale, avec les commutateurs</summary>
+
+Notons $A,A'$ les observables d'Alice et $B,B'$ celles de Bob. Leurs résultats valent $\pm1$, donc leurs carrés valent l'identité. Alors $S$ est la valeur moyenne, dans l'état de la paire, de l'opérateur
+
+$$\mathcal{B}=A\otimes(B+B')+A'\otimes(B-B')$$
+
+En développant le carré, et en tenant compte de $A^2=A'^2=B^2=B'^2=\mathbb I$, il reste
+
+$$\mathcal{B}^2=4\\,\mathbb I+[A,A']\otimes[B',B]$$
+
+**Si les observables de l'un des deux commutent**, le second terme disparaît&nbsp;: $\mathcal B^2=4$ et $|S|\le2$. On retrouve la limite classique. Pour la dépasser, il faut des mesures incompatibles **des deux côtés**.
+
+**Dans tous les cas**, la norme d'un commutateur est bornée&nbsp;: $\lVert[A,A']\rVert=\lVert AA'-A'A\rVert\le2$, et de même pour Bob. Donc $\mathcal B^2\le4+2\times2=8$, d'où $|S|\le\sqrt8=2\sqrt2$.
+
+**La borne est atteinte** avec des qubits et des réglages à angle droit. On a $A=\vec a\cdot\vec\sigma$, $A'=\vec a'\cdot\vec\sigma$, et $[A,A']=2\mathrm i\\,(\vec a\wedge\vec a')\cdot\vec\sigma$, dont les valeurs propres sont $\pm2\mathrm i\sin\theta$. À angle droit, ce sont $\pm2\mathrm i$. Le produit tensoriel des deux commutateurs a pour valeurs propres les produits&nbsp;: $(2\mathrm i)(2\mathrm i)=-4$, $(2\mathrm i)(-2\mathrm i)=+4$, $(-2\mathrm i)(2\mathrm i)=+4$ et $(-2\mathrm i)(-2\mathrm i)=-4$. La plus grande est $4$, et la plus grande valeur propre de $\mathcal B^2$ est bien $8$.
+
+</details>
+
+Pour obtenir plus, il faudrait un vecteur capable de s'aligner sur deux directions perpendiculaires à la fois. La géométrie des états quantiques ne le permet pas.
+
+Mais rien n'oblige un monde imaginaire à avoir cette géométrie. Que se passe-t-il si l'on s'en affranchit&nbsp;?
 
 ## Boîtes PR : corrélation maximale
 
-On s'affranchit maintenant de tout espace vectoriel et autres contraintes de norme pour ne plus s'occuper que de logique.
+Oublions les vecteurs et ne gardons que la logique. Chaque corrélation est comprise entre $-1$ et $1$, donc $S$ ne peut pas dépasser **4**. Peut-on y arriver **sans tricher**, c'est-à-dire sans qu'Alice et Bob puissent s'envoyer un message&nbsp;?
 
-Retournons à la définition de $S$&nbsp;: $E(a, b)+E\left(a, b^{\prime}\right)+E\left(a^{\prime}, b\right)-E\left(a^{\prime}, b^{\prime}\right)$.
- 
- Comme chaque corrélation $E$ est comprise entre $-1$ et $1$, le maximum théorique de $S$ est $4$ avec $E(a,b)=E(a',b)=E(a,b')=±1$ et $E(a',b')=\mp 1$. 
- 
- Mais peut-on atteindre ce maximum sans communication entre Alice et Bob&nbsp;? Pour cela, il faut que les observations locales d'Alice (ses statistiques de résultats) ne dépendent pas des choix de réglage faits par Bob à l'autre bout de l'univers (et vice versa). Dit autrement, Alice ne doit pas savoir quel réglage Bob a choisi en regardant ses résultats.
- 
- On va y parvenir à l'aide d'une boîte PR (pour Popescu et Rohrlich).
- 
- Une **boîte PR** est un système bipartite théorique. Alice et Bob entrent chacun un bit ($x$ pour Alice, $y$ pour Bob) et reçoivent chacun un bit en sortie ($a$ pour Alice, $b$ pour Bob). La boîte garantit contractuellement que les sorties respectent toujours l'équation&nbsp;:
-     
-  <div id="def">
-  $$
-  a \oplus b=x \cdot y
-  $$
-  </div>
-  
-  Où $\oplus$ est le XOR logique (addition modulo 2).
-  
-  <div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-  <img src="/boitepr.png" style="box-shadow:none;background:none;">
-  </div>
-  
-  Montrons d'abord que cette boîte est bien non signalante.
-  
-  Imaginons par exemple que Bob entre la valeur $0$ et Alice entre la valeur $1$ dans leurs parties respectives de la boîte. Alors la boîte pourra fournir $1$ aux deux ou $0$ aux deux ($x\cdot y = 0\cdot 1 = 0$ et donc la boîte impose $a\oplus b = 0$, ce qui implique que $a$ et $b$ soient identiques). Par conséquent, Alice a $50\\%$ de chances de recevoir un $0$ et $50\\%$ de recevoir un $1$. Et cela restera le cas quel que soit le réglage de Bob (la marginale d'Alice[^1] vaut $50\\%$), ce qui empêche Alice d'inférer quoi que ce soit sur son réglage ; on a bien non-signalisation.  
-  
-  [^1]: Pour un système complexe avec plusieurs acteurs (comme Alice et Bob), la marginale est ce qu'un seul acteur voit "dans son coin", sans tenir compte des résultats de l'autre.<br>
-  Soit deux variables aléatoires discrètes $X$ et $Y$ dont la loi de probabilité jointe est donnée par $P(X,Y)$.<br>
-La loi marginale de $X$, notée $P(X)$, est obtenue en sommant les probabilités jointes sur toutes les valeurs possibles de $Y$&nbsp;:<br>
-$P(X=x)=\sum_y P(X=x, Y=y)$<br>
-Et de même, la marginale de $Y$ est&nbsp;:<br>
-$P(Y=y)=\sum_x P(X=x, Y=y)$<br>
-On utilise le terme « marginale » car, historiquement, ces valeurs étaient calculées dans les marges des tableaux de contingence.
-  
-  
-  Calculons la valeur de $S$ à partir des valeurs des mesures $a$ et $b$.
-  
-  <ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-  <li>Si $a\oplus b = 0$, alors $a=b$. Les résultats sont identiques et la corrélation vaut donc $+1$.</li>
-  <li>Si $a\oplus b = 1$, alors $a≠b$. Les résultats sont opposés et la corrélation vaut donc $-1$.</li>
-  </ul>
+Sandu Popescu et Daniel Rohrlich ont imaginé en 1994 l'objet qui le fait.
 
-La corrélation $E(x,y)$ vaut par définition la moyenne des produits des résultats. Mais comme la boîte PR est déterministe dans ses corrélations, $E(x,y)$ vaut soit $+1$, soit $-1$.
+<div class="bloc bloc-def">
+<div class="bloc-titre">Boîte PR</div>
 
-Les couples de réglages possibles pour Alice et Bob sont $(0,0)$, $(0,1)$, $(1,0)$ et $(1,1)$. D'où $S=E(0,0)+E(0,1)+E(1,0)-E(1,1)$.
+Alice entre un bit $x$ et reçoit un bit $a$. Bob entre un bit $y$ et reçoit un bit $b$. Pris seul, chaque bit reçu est tiré à pile ou face. Mais ensemble, ils vérifient toujours
 
-Appliquons la règle $a \oplus b=x \cdot y$ pour chaque couple de réglages&nbsp;:
+$$a \oplus b=x \cdot y$$
 
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>Pour $(x,y)=(0,0)$ : $a\oplus b=0\cdot 0 = 0\Longrightarrow E(0,0)=1$.</li>
-<li>Pour $(x,y)=(0,1)$ : $a\oplus b=0\cdot 1 = 0\Longrightarrow E(0,1)=1$.</li>
-<li>Pour $(x,y)=(1,0)$ : $a\oplus b=1\cdot 0 = 0\Longrightarrow E(1,0)=1$.</li>
-<li>Pour $(x,y)=(1,1)$ : $a\oplus b=1\cdot 1 = 1\Longrightarrow E(1,1)=-1$.</li>
-</ul>
+où $\oplus$ est l'addition modulo 2. En clair&nbsp;: les sorties sont **égales**, sauf si les deux entrées valent 1, auquel cas elles sont **différentes**.
 
-Résultat&nbsp;:
-
-<div id="theo">
-$$S=1+1+1-(-1)=4$$
 </div>
 
-On a bien atteint le plafond algébrique tout en respectant la contrainte de non-signalisation.
-
-Dans le diagramme suivant, on projette l'espace des corrélations (de dimension 8 pour le scénario CHSH) sur un plan 2D, $S'$ représente une combinaison linéaire des fonctions de corrélation différente de $S$ (avec le signe "moins" placé différemment).
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/polytop.png" style="box-shadow:none;background:none;">
+<div class="dyn-fig">
+<div class="fig-titre">Une boîte qui n'existe pas</div>
+<div class="nl-pr"></div>
+<p class="dyn-cap">Essayez les quatre couples d'entrées, puis lancez mille essais et comparez les deux pourcentages&nbsp;: ce que voit Alice ne dépend pas de ce que fait Bob.</p>
 </div>
 
+**Elle est parfaite.** Des sorties toujours égales donnent $E=+1$, des sorties toujours différentes $E=-1$. Avec $x$ et $y$ pour réglages,
 
-Pourquoi la nature se restreint-elle à la borne de Tsirelson alors qu'il y a de la place plus haut tout en continuant de respecter l'interdiction de communiquer plus vite que la lumière&nbsp;? Quitte à être non locale, pourquoi ne pas l'être complètement&nbsp;?
+$$S=E(0,0)+E(0,1)+E(1,0)-E(1,1)=1+1+1-(-1)=4$$
 
-Une réponse plutôt convaincante se cache dans le monde de l'information.
+**Et elle ne transmet rien.** Que Bob entre 0 ou 1, Alice reçoit un 0 ou un 1 avec une chance sur deux. Sa part de l'expérience, prise seule (sa loi *marginale*), est un pur hasard. Elle ne peut rien en déduire sur le choix de Bob. La relativité n'a rien à redire.
+
+On peut maintenant dessiner la carte complète. En abscisse, $S$. En ordonnée, $S'$, une variante où les signes sont répartis autrement&nbsp;: $S'=E(a,b)+E(a,b')-E(a',b)+E(a',b')$.
+
+<div class="svg-container">
+<svg viewBox="0 0 640 430" role="img" aria-label="Dans le plan des deux paramètres S et S', les corrélations classiques remplissent un carré, les corrélations quantiques un disque qui passe par les coins du carré, et les corrélations permises par la relativité un grand losange qui contient le disque." style="width:100%;max-width:600px;height:auto;font-family:'Work Sans',sans-serif;">
+<path d="M225 25L415 215L225 405L35 215Z" fill="#FDF1F0" stroke="#B3261E" stroke-width="2"/>
+<circle cx="225" cy="215" r="134.35" fill="#EFE9F7" stroke="#6B4FA0" stroke-width="2"/>
+<rect x="130" y="120" width="190" height="190" fill="#DDEEEC" stroke="#006C65" stroke-width="2"/>
+<path d="M18 215H436M225 418V10" stroke="#64748B" stroke-width="1.1"/>
+<text x="446" y="220" font-size="17" font-style="italic" fill="#334155">S</text><text x="234" y="16" font-size="17" font-style="italic" fill="#334155">S′</text>
+<g font-size="13" fill="#334155"><text x="310" y="233" text-anchor="middle">2</text><text x="364" y="207" text-anchor="start">2√2</text><text x="424" y="207" text-anchor="middle">4</text></g>
+<circle cx="415" cy="215" r="6" fill="#B3261E" stroke="#fff" stroke-width="1.5"/><circle cx="359.35" cy="215" r="6" fill="#6B4FA0" stroke="#fff" stroke-width="1.5"/><circle cx="320" cy="215" r="6" fill="#006C65" stroke="#fff" stroke-width="1.5"/>
+<g font-size="14"><rect x="462" y="96" width="16" height="16" fill="#DDEEEC" stroke="#006C65" stroke-width="1.6"/><text x="487" y="109" fill="#006C65" font-weight="600">plan local</text>
+<rect x="462" y="126" width="16" height="16" fill="#EFE9F7" stroke="#6B4FA0" stroke-width="1.6"/><text x="487" y="139" fill="#6B4FA0" font-weight="600">quantique</text>
+<rect x="462" y="156" width="16" height="16" fill="#FDF1F0" stroke="#B3261E" stroke-width="1.6"/><text x="487" y="169" fill="#B3261E" font-weight="600">sans message</text></g>
+<path d="M419 221L462 262" stroke="#B3261E" stroke-width="1.2"/><text x="466" y="270" font-size="13" fill="#B3261E">boîte PR</text>
+</svg>
+</div>
+<p class="legende">La carte des mondes possibles. Le carré&nbsp;: ce que permet un plan fixé à l'avance. Le disque&nbsp;: ce que permet la mécanique quantique. Le losange&nbsp;: ce que permet la seule interdiction de communiquer. C'est une coupe à deux dimensions&nbsp;; l'espace complet des corrélations en a huit.</p>
+
+Le disque quantique touche les coins du carré, déborde sur ses côtés, et laisse vides les pointes du losange. **Pourquoi la nature n'occupe-t-elle pas ces pointes&nbsp;?** Quitte à être non locale, pourquoi ne pas l'être complètement&nbsp;?
+
+Une réponse convaincante vient du monde de l'information.
 
 ## Transfert d'information
 
-Ça commence par un jeu de devinettes entre Alice et Bob.
+Commençons par un jeu. Alice a deux bits, $x\_0$ et $x\_1$. Elle ne peut envoyer à Bob qu'**un seul bit**. Bob, lui, veut connaître l'un des deux, mais Alice ignore lequel. Peut-elle ranger deux bits dans un&nbsp;?
 
-Supposons qu'Alice ait deux bits $x_0$ et $x_1$. Elle envoie classiquement un bit unique $m$ à Bob (qu'elle intrique comme elle le souhaite avec les deux bits qu'elle possède). Bob doit alors essayer de deviner l'un des deux bits d'Alice (celui de son choix).
+Ils partagent une boîte à deux entrées et deux sorties&nbsp;: des disques, une paire intriquée, ou une boîte PR. Voici leur stratégie.
 
-La probabilité de succès pour Bob mesure donc la capacité d'Alice à faire tenir deux bits d'information sur un seul bit envoyé.
+<ol>
+<li>Alice entre $X=x_0\oplus x_1$ dans sa moitié de boîte et reçoit $a$.</li>
+<li>Elle envoie à Bob le bit $m=x_0\oplus a$.</li>
+<li>Bob veut $x_k$. Il entre $Y=k$ dans sa moitié et reçoit $b$.</li>
+<li>Il annonce $g=m\oplus b$.</li>
+</ol>
 
-Alice et Bob partagent à nouveau un système bipartite (que cela soit un état quantique intriqué, une boîte PR, ou autre) qu'on va appeler génériquement boîte non signalante (les réponses de la boîte de Bob n'informent pas sur les réglages et réponses de la boîte d'Alice). 
+<div class="dyn-fig">
+<div class="fig-titre">Deux bits rangés dans un seul</div>
+<div class="nl-devine"></div>
+<p class="dyn-cap">Le bit que veut Bob est colorié chez Alice. Sans rien de quantique, tout le message porte sur le premier bit&nbsp;: Bob a 100&nbsp;% de réussite sur l'un, et 50&nbsp;% sur l'autre. L'intrication répartit la réussite sur les deux.</p>
+</div>
 
-Ils suivent le protocole suivant&nbsp;:
+Quand Bob a-t-il raison&nbsp;? Il annonce $g=x\_0\oplus a\oplus b$. S'il veut $x\_0$, il faut $a\oplus b=0$. S'il veut $x\_1$, il faut $a\oplus b=x\_0\oplus x\_1$. Les deux cas tiennent dans une seule formule&nbsp;:
 
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>Alice utilise le réglage $X=x_0\oplus x_1$ sur sa boîte et obtient $a\in \{{0,1\}}$</li>
-<li>Elle envoie $m=x_0\oplus a$ à Bob.</li>
-<li>Bob veut $x_k$, il mesure avec le réglage $Y=k$ et obtient $b\in \{{0,1\}}$.</li>
-<li>Son estimation est $g=m\oplus b$.</li>
-</ul>
-
-L'estimation de Bob est bonne si&nbsp;:
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>Lorsque $k=0$, $x_0 \oplus a \oplus b=x_0$. Donc si $a\oplus b = 0$.</li>
-<li>Lorsque $k=1$, $x_0 \oplus a \oplus b=x_1$. Donc si $a\oplus b=x_0\oplus x_1$.</li>
-</ul>
-
-Dans les deux cas, la condition de succès peut s'écrire&nbsp;:
-
-<div id="theo">
 $$a\oplus b = X\cdot Y$$
+
+C'est **exactement la règle de la boîte PR**. Plus la boîte s'en approche, donc plus $S$ est grand, plus Bob gagne.
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Réussite de Bob</div>
+
+$$P=\frac{1}{2}\left(1+\frac{S}{4}\right)$$
+
 </div>
 
-On retrouve la règle donnant une valeur maximale à $S$&nbsp;!
+<details class="encadre calcul">
+<summary class="encadre-titre">Le calcul</summary>
 
-Comme la corrélation physique entre $X$ et $Y$ vaut&nbsp;:
+La corrélation est $E(X,Y)=P(a\oplus b=0)-P(a\oplus b=1)$, et ces deux probabilités ont pour somme 1. Donc
 
-$$E(X, Y)=(+1) \cdot P(a=b)+(-1) \cdot P(a≠b)$$
+$$P(a\oplus b=0)=\frac{1+E}{2}\qquad P(a\oplus b=1)=\frac{1-E}{2}$$
 
-On peut la réécrire&nbsp;:
-
-$$E(X, Y)=P(a\oplus b=0) - P(a\oplus b =1)$$
-
-Et comme $P(a \oplus b=0)+P(a \oplus b=1)=1$, on a&nbsp;:
+Bob gagne si $a\oplus b=0$ pour les couples $(0,0)$, $(0,1)$ et $(1,0)$, et si $a\oplus b=1$ pour $(1,1)$. Les quatre couples sont équiprobables&nbsp;:
 
 $$
 \begin{aligned}
-P(a \oplus b=0)&=\frac{1+E(X, Y)}{2}\\\\
-P(a \oplus b=1)&=\frac{1-E(X, Y)}{2}
+P&=\frac{1}{4}\left[\frac{1+E\_{00}}{2}+\frac{1+E\_{01}}{2}+\frac{1+E\_{10}}{2}+\frac{1-E\_{11}}{2}\right]\\\\
+&=\frac{1}{8}\bigl[4+(E\_{00}+E\_{01}+E\_{10}-E\_{11})\bigr]=\frac12\left(1+\frac S4\right)
 \end{aligned}
 $$
 
-La probabilité de succès $P$ est la moyenne des probabilités de gagner sur les 4 configurations possibles de $(X,Y)$&nbsp;:
-
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-0em;">
-
-$$
-P=\frac{1}{4}\left[P_{\text {succès }}(0,0)+P_{\text {succès }}(0,1)+P_{\text {succès }}(1,0)+P_{\text {succès }}(1,1)\right]
-$$
-
-</div>
-
-En utilisant la condition $a\oplus b = X\cdot Y$, on obtient&nbsp;:
-
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-    <li>Pour $(0,0)$, $(0,1)$ et $(1,0)$, on gagne si $a\oplus b = 0$. La proba est $P(a \oplus b=0)=\frac{1+E(X, Y)}{2}$</li>
-<li>Pour $(1,1)$, on gagne si $a\oplus b = 1$. La proba est $P(a \oplus b=1)=\frac{1-E(X, Y)}{2}$</li>
-</ul>
-
-En remplaçant dans $P$&nbsp;:
-
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-0em;">
-
-$$
-\begin{aligned}
-P&=\frac{1}{4}\left[\frac{1+E_{00}}{2}+\frac{1+E_{01}}{2}+\frac{1+E_{10}}{2}+\frac{1-E_{11}}{2}\right]\\\\
-&=\frac{1}{8}\left[4+\left(E_{00}+E_{01}+E_{10}-E_{11}\right)\right]
-\end{aligned}
-$$
-
-</div>
-
-On reconnaît l'expression de $S$ dans la parenthèse et finalement&nbsp;:
-
-<div id="theo">
-$$
-P=\frac{1}{2}\left(1+\frac{S}{4}\right)
-$$
-</div>
+</details>
 
 <ul>
-<li>En classique ($S=2$), $P=\frac34$. Bob est totalement informé sur un des deux bits, mais quand il veut l'autre, il n'a qu'une chance sur deux de succès. Toute l'info que lui envoie Alice est concentrée sur un des deux bits.</li>
-<li>En quantique ($S=2\sqrt{2}$), $P\approx 85\%$. Bob améliore ses chances par rapport à la situation classique car l'information envoyée par Alice concerne maintenant les deux bits à la fois.</li>
-<li>Avec une boîte PR ($S=4$), $P=1$. Bob connaît $x_0$ et $x_1$ avec certitude dès qu'il reçoit le bit $m$.</li>
+<li><b>Classique</b> ($S=2$)&nbsp;: $P=75\,\%$.</li>
+<li><b>Quantique</b> ($S=2\sqrt2$)&nbsp;: $P\approx85\,\%$. C'est $\cos^2\frac\pi8$, le nombre déjà rencontré en rangeant deux bits <a href="../fondations/#le-qubit">dans un seul qubit</a>.</li>
+<li><b>Boîte PR</b> ($S=4$)&nbsp;: $P=100\,\%$. Un seul bit reçu, et Bob peut lire <b>n'importe lequel</b> des deux, à coup sûr.</li>
 </ul>
 
-C'est bien beau, mais on n'a toujours pas d'explication à la modération quantique vis-à-vis de la force de ses corrélations. 
-
-C'est là qu'entre en jeu un nouveau principe.
-
+Le dernier cas dérange. Alice a envoyé un bit, et ce bit en contient deux. Faisons de cette gêne un principe.
 
 ## Le principe de causalité informationnelle
 
-Le **principe de causalité informationnelle** (CI) stipule que&nbsp;:
+<div class="bloc bloc-def">
+<div class="bloc-titre">Causalité informationnelle</div>
 
-<div id="def" style="border:5px solid #DCE2EE;text-align:center;padding:10px;">
-Bob ne peut pas obtenir plus d'information que le nombre de bits qu'Alice a envoyé.
-</div>
-
-Dans notre petit jeu, Bob ne peut deviner au mieux qu'un bit d'Alice selon ce principe, même si le bit $m$ envoyé par Alice est corrélé (quantiquement intriqué par exemple) à ses autres bits. Ça paraît somme toute assez raisonnable... Mais on verra dans la suite que les possibles conséquences de sa violation finissent de convaincre de son bien-fondé.
-
-Pour l'exprimer mathématiquement, on utilise l'information mutuelle $I$ qui mesure la réduction d'incertitude, c'est-à-dire l'information gagnée. Pour un bit dont on devine la valeur avec une probabilité $P$, l'information gagnée est&nbsp;: $I=1-H(P)$ où $H(P)$ est l'entropie binaire. 
-
-**1 bit**
-
-Si on devine au pif complet, $P=\frac12\Rightarrow H(P)=1\Rightarrow I=0$, on obtient une information nulle. Logique.
-
-Si on est sûr,  $P=1 \Rightarrow H(P)=0 \Rightarrow I=1$. Logique encore, on a bien 1 bit d'information en notre possession.
-
-**2 bits**
-
-Pour deux bits $x_0$ et $x_1$, le principe de CI impose que la somme des informations que Bob peut extraire sur chacun ne dépasse pas la taille du message envoyé ($|m|=1$ bit)&nbsp;:
-
-$$I(x_0)+I(x_1)≤1$$
-
-Dans le cas classique, on a vu qu'en moyenne, Bob a $P=75\\%$ de chances de deviner le bit choisi. Pour chaque bit, on a donc&nbsp;: $H(P)=-\frac{1}{\ln 2}\left(P\ln P+  (1-P)\ln(1-P)\right)\approx 0,81 \Longrightarrow I(x_k)\approx 0,19$. Et donc&nbsp;: $I=I(x_0)+I(x_1) \approx 0,38$. On est largement inférieur à $1$.
-
-Dans le cas quantique, $P$ grimpe à $85\\%$, ce qui tire l'information mutuelle sur un bit à $0,40$ et donc l'information mutuelle totale à $0,80$, toujours inférieure à $1$.
-
-Et qu'obtiendrait-on si Alice et Bob utilisent des boîtes PR&nbsp;?
-
-Dans ce cas, $P=100\\%$. L'information mutuelle pour un bit deviné avec certitude est $I=1$.
-
-Pour les deux bits, on obtient&nbsp;: $I=I(x_0)+I(x_1)=2>1$.
-
-Bob a extrait 2 bits d'information alors qu'Alice n'en a envoyé qu'un seul. 1 bit a donc transporté 2 bits d'information 😳
-
-Mais pour obtenir précisément le point de rupture où le degré de corrélation devient trop grand pour que le principe de CI soit respecté, il faut garnir davantage la base de données d'Alice.
-
-**4 bits**
-
-Supposons qu'Alice ait maintenant 4 bits ($x_0,x_1,x_2,x_3$) à faire deviner à Bob en lui envoyant un seul bit. Pour fabriquer le bit à envoyer, Alice va procéder par concaténations successives grâce à une structure en pyramide sur deux niveaux&nbsp;:
-
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>Niveau 1 : Elle utilise une première boîte sur $(x_0,x_1)$ qui produit un message $m_0$, et une deuxième boîte sur $(x_2,x_3)$ qui produit $m_1$.</li>
-<li>Niveau 2 : Elle utilise une troisième boîte sur ces messages intermédiaires $(m_0,m_1)$ pour produire le message final $m$ qu'elle envoie à Bob.</li>
-</ul>
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/troisboites.png" style="box-shadow:none;background:none;">
-</div>
-
-Alice parvient ainsi à corréler le bit $m$ aux 4 bits qu'elle possède.
-
-Bob possède 3 boîtes appariées aux 3 boîtes d'Alice.<br>
-S'il veut connaître le bit $x_2$, il doit d'abord utiliser sa boîte de niveau 2 pour essayer de décoder $m_1$ à partir de $m$. Sa probabilité de succès est $P$. Puis il lui faudra décoder $x_2$ à partir de $m_1$ grâce à sa deuxième boîte du niveau 1. La probabilité de succès est à nouveau $P$.
-
-Il réussit à déterminer $x_2$ si&nbsp;:
-
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>Il ne fait aucune erreur aux deux étapes $\Longrightarrow$ probabilité $P\times P$.</li>
-<li>Il fait une erreur à chaque étape (les deux erreurs se compensant en binaire) $\Longrightarrow$ probabilité $(1-P)\times(1-P)$.</li>
-</ul>
-
-La probabilité $P_2$ pour Bob de deviner avec succès un des 4 bits d'Alice est donc&nbsp;:
-
-$$P_2=P^2+(1-P)^2=2 P^2-2 P+1$$
-
-Calculons maintenant le double du biais $\epsilon_2$ défini comme l'écart au hasard pur&nbsp;:
-
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-0em;">
-
-$$
-2 \epsilon_2 = 2\left(P_2-\frac12\right)=2P_2-1=2\left(2 P^2-2 P+1\right)-1=4 P^2-4 P+1=(2 P-1)^2
-$$
+Si Alice envoie $m$ bits à Bob, l'information que Bob peut obtenir sur les données d'Alice ne dépasse pas $m$ bits, quelles que soient les ressources qu'ils partagent.
 
 </div>
 
-**n bits**
+Pour $m=0$, c'est la simple interdiction de communiquer sans message. Le principe la prolonge&nbsp;: **un bit ne vaut jamais plus qu'un bit**.
 
-Généralisation à $N=2^n$ bits&nbsp;: si on répète cette pyramide sur $n$ niveaux, par récurrence, le biais après $n$ étapes devient&nbsp;:
+### Compter l'information
 
-$$2\epsilon_n = \left(2 P_n-1\right)=(2 P-1)^n$$
+Pour un bit deviné avec la probabilité $P$, l'information gagnée est $I=1-H(P)$, où $H(P)=-P\log\_2P-(1-P)\log\_2(1-P)$ est l'entropie binaire. Deviner au hasard ($P=\frac12$) ne rapporte rien, être sûr ($P=1$) rapporte un bit entier. Avec deux bits à deviner, le principe demande $I(x\_0)+I(x\_1)\le1$.
 
-Rappelons-nous de la relation entre $P$ et $S$&nbsp;: $P=\frac{1}{2}\left(1+\frac{S}{4}\right)$. On obtient alors&nbsp;:
+<div class="tableau-large">
 
-$$2 P_n-1=\left(\frac{S}{4}\right)^n$$
-
-**Lien entre information et probabilité**
-
-On a vu que l'information mutuelle entre un bit d'Alice et l'estimation de Bob est $I(P)=1-H(P)$.
-
-Si $n$ est grand, on peut se dire que l'estimation de Bob pour un de ces $n$ bits sera proche du pur hasard. Faisons alors un développement limité de $H(P)=-\frac{1}{\ln(2)}\left[ P\ln(P)+(1-P)\ln(1-P)\right]$ autour de $P=\frac12$. On pose $P=\frac12 + \epsilon$.
-
-$$H(1 / 2+\epsilon) \approx 1-\frac{2}{\ln 2} \epsilon^2$$
-
-L'information mutuelle est donc&nbsp;:
-
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-0em;">
-
-$$
-I(P)=1-H(P) \approx \frac{2}{\ln 2} \epsilon^2=\frac{1}{2 \ln 2}(2 P-1)^2
-$$
+| Ressource | Réussite $P$ | Information sur chaque bit | Total |
+| :--- | :---: | :---: | :---: |
+| Classique (en moyenne) | $75\\,\\%$ | $0{,}19$ | $0{,}38$ |
+| Quantique | $85\\,\\%$ | $0{,}40$ | $0{,}80$ |
+| Boîte PR | $100\\,\\%$ | $1$ | $\mathbf{2}$ |
 
 </div>
 
-**Retour à la causalité informationnelle**
+La boîte PR viole le principe. Mais avec deux bits, bien des corrélations plus fortes que les quantiques le respectent encore. Pour trouver le point de rupture, il faut **amplifier**.
 
-Le principe de CI stipule que pour $N$ bits, la somme de l'information extraite par Bob ne peut pas dépasser le message envoyé (1 bit)&nbsp;:
+### La pyramide
 
-$$\sum_{i=1}^{2^n} I\left(x_i\right) \leq 1$$
+Donnons quatre bits à Alice, toujours pour un seul bit envoyé. Elle joue la partie précédente sur $(x\_0,x\_1)$, ce qui produit un message $m\_0$, puis sur $(x\_2,x\_3)$, ce qui produit $m\_1$. Au lieu de les envoyer, elle joue une troisième partie **sur les messages** $(m\_0,m\_1)$.
 
-Puisque tous les bits sont symétriques dans la pyramide&nbsp;:
+<div class="svg-container">
+<svg viewBox="0 0 640 300" role="img" aria-label="Une pyramide à deux étages : quatre bits entrent dans deux boîtes, dont les messages m0 et m1 entrent dans une troisième boîte, qui produit l'unique bit envoyé. Pour lire x2, Bob redescend le chemin." style="width:100%;max-width:560px;height:auto;font-family:'Work Sans',sans-serif;">
+<defs><marker id="py-f" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0L9,4.5L0,9Z" fill="#94A3B8"/></marker><marker id="py-g" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0L9,4.5L0,9Z" fill="#0B4F7C"/></marker></defs>
+<g stroke="#94A3B8" stroke-width="2" marker-end="url(#py-f)"><path d="M70 268L120 220"/><path d="M190 268L150 220"/><path d="M310 268L360 220"/><path d="M430 268L390 220"/><path d="M135 172L232 120"/><path d="M375 172L278 120"/><path d="M255 72V38"/></g>
+<path d="M268 38V70M296 114L394 166M396 224L322 262" fill="none" stroke="#0B4F7C" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#py-g)"/>
+<g fill="#F1ECF8" stroke="#6B4FA0" stroke-width="2"><rect x="80" y="172" width="110" height="46" rx="9"/><rect x="320" y="172" width="110" height="46" rx="9"/><rect x="200" y="72" width="110" height="46" rx="9"/></g>
+<g font-size="15" fill="#6B4FA0" text-anchor="middle" font-weight="600"><text x="135" y="200">boîte 1</text><text x="375" y="200">boîte 2</text><text x="255" y="100">boîte 3</text></g>
+<g font-size="17" text-anchor="middle" fill="#970E53" font-style="italic"><text x="66" y="290">x₀</text><text x="194" y="290">x₁</text><text x="306" y="290" font-weight="700">x₂</text><text x="434" y="290">x₃</text><text x="164" y="140">m₀</text><text x="356" y="124">m₁</text></g>
+<text x="255" y="26" font-size="15" text-anchor="middle" fill="#334155" font-weight="600">le seul bit envoyé</text>
+<g font-size="14" fill="#0B4F7C"><text x="462" y="96" font-weight="600">Bob veut x₂ :</text><text x="462" y="118">il décode m₁,</text><text x="462" y="138">puis x₂.</text></g>
+</svg>
+</div>
+<p class="legende">Alice monte la pyramide, Bob la redescend en ne lisant qu'une boîte par étage.</p>
 
-$$
-\begin{aligned}
-2^n \cdot I\left(P_n\right) &\leq 1\\\\
-2^n \cdot \frac{1}{2 \ln 2}\left(2 P_n-1\right)^2 &\leq 1\\\\
-\frac{1}{2 \ln 2} 2^n\left[(2 P-1)^n\right]^2 &\leq 1\\\\
-\frac{1}{2 \ln 2}\left[2 \cdot(2 P-1)^2\right]^n &\leq 1
-\end{aligned}
-$$
+S'il veut $x\_2$, Bob décode d'abord $m\_1$, puis $x\_2$. Il réussit s'il ne se trompe à aucun étage, **ou s'il se trompe aux deux**, car deux erreurs se compensent. Sa réussite est donc $P\_2=P^2+(1-P)^2$. L'expression utile est l'avantage sur le hasard, $2P-1$&nbsp;: à chaque étage, il se multiplie.
 
-Cette inégalité doit être respectée pour n'importe quelle valeur de $n$. Or si le terme entre crochets est supérieur à 1, l'expression diverge quand $n\to \infty$, et finira donc fatalement par violer l'inégalité. Cela force la contrainte suivante&nbsp;:
+$$2P\_n-1=(2P-1)^n=\left(\frac S4\right)^n$$
 
-$$
-\begin{aligned}
-2 \cdot(2 P-1)^2 &\leq 1\\\\
-(2 P-1)^2  &\leq \frac{1}{2}
-\end{aligned}
-$$
+### Le point de rupture
 
-Utilisons $P=\frac 12 \left(1+\frac S 4\right)\Longrightarrow(2P−1)=\frac S 4$ pour obtenir&nbsp;:
+Deux effets s'affrontent. À chaque étage, le nombre de bits d'Alice **double**. Et l'information que Bob peut avoir sur chacun est multipliée par $(S/4)^2$, car elle varie comme le **carré** de l'avantage. Bilan&nbsp;: à chaque étage, l'information totale est multipliée par
 
-$$\left(\frac{S}{4}\right)^2 \leq \frac{1}{2}$$
+<p>$$2\times\left(\frac S4\right)^2$$</p>
 
-Et finalement&nbsp;:
+Si ce facteur dépasse 1, l'information totale explose. S'il est inférieur à 1, elle s'éteint. Il vaut exactement 1 pour $S=2\sqrt2$.
 
-<div id="theo">
-$$S≤2\sqrt{2}$$
+<div class="dyn-fig">
+<div class="fig-titre">Empiler jusqu'à la rupture</div>
+<div class="nl-ci"></div>
+<p class="dyn-cap">Chaque barre est l'information totale offerte à Bob par une pyramide de cette hauteur. Poussez <i>S</i> un tout petit peu au-dessus de 2,83&nbsp;: la catastrophe arrive tôt ou tard. À 2,83 pile, les barres ne bougent plus.</p>
 </div>
 
-On a retrouvé la borne de Tsirelson 🥳
+<div class="bloc bloc-theo">
+<div class="bloc-titre">La borne de Tsirelson, retrouvée</div>
 
-<ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
-<li>Si $S<2\sqrt{2}$, l'efficacité de la transmission d'information décroît plus vite que le nombre de bits n'augmente. La somme totale reste "écrasée" sous la barre de 1 bit, même si Alice a des milliards de bits.</li>
-<li>Si $S>2\sqrt{2}$, l'efficacité de la corrélation devient suffisamment forte pour que l'augmentation du nombre de bits finisse par permettre à Bob de deviner plus d'un seul bit. Et le nombre de bits qu'il devinera sans se tromper tendra même vers l'infini... Bob finit par posséder une information infinie sur les bits d'Alice en n'ayant reçu qu'un seul bit&nbsp;!</li>
-</ul>
+Si un bit ne vaut jamais plus qu'un bit, alors
 
-Un univers où $S>2\sqrt{2}$ est un univers où la communication classique est "trop efficace" au point de briser la logique même de ce qu'est un bit (un seul bit pourrait y transporter 100 Go d'information par exemple).
+$$S\leq2\sqrt{2}$$
 
-La mécanique quantique se cale exactement sur la valeur qui sature cette limite sans la dépasser.
+</div>
 
-Le principe que suit la nature est peut-être alors&nbsp;: un bit contient toujours exactement un bit d'information, pas plus, mais pas moins non plus.<br>
-Dans un univers réel où un système quantique n'est en effet jamais parfaitement isolé mais plus ou moins intriqué avec tous les autres systèmes quantiques, un bit contient toujours des multitudes qui se réduisent finalement à un bit d'information par funambulisme sur la frontière de Tsirelson.
+Aucun vecteur, aucun espace de Hilbert dans ce raisonnement. Seulement une phrase sur l'information. C'est ce qu'ont montré Marcin Pawłowski et ses collègues en 2009.
 
-On peut remarquer aussi que le **théorème de non-clonage** est fortement lié au respect du principe de CI. En empêchant de contourner l'incertitude de la mesure[^2], on évite en effet de retirer trop d'information du message d'Alice. 
+<details class="encadre calcul">
+<summary class="encadre-titre">Le calcul complet</summary>
 
-[^2]: La mesure détruit ce qui n'est pas cherché. La mesure d'un qubit sur $X$ rend inaccessible l'information sur $Y$ par exemple. Mais avec une batterie de clones, on peut tout chercher à la fois. Et ces statistiques nous informeraient aussi entièrement sur les réglages d'Alice lors de sa mesure. Le théorème de non-clonage protège donc le non-signalement.
+Pour $n$ étages, Alice a $2^n$ bits, et le principe demande $2^n\\,I(P\_n)\le1$. Près du hasard, posons $P=\frac12+\varepsilon$. Un développement de l'entropie donne
 
-{{%notice type="note" round="true"%}}
-Le principe de causalité informationnelle et son utilisation pour retrouver la borne de Tsirelson sont des découvertes étonnamment récentes puisque cela date d'un [article](https://arxiv.org/pdf/0905.2292) de 2009 de Pawłowski <i>et al</i> dans Nature intitulé <i>Information Causality as a Physical Principle</i>.
-{{%/notice%}}
+$$I=1-H\left(\tfrac12+\varepsilon\right)\approx\frac{2}{\ln2}\\,\varepsilon^2=\frac{1}{2\ln2}(2P-1)^2$$
 
+Avec $2P\_n-1=(S/4)^n$, la condition devient
+
+$$\frac{1}{2\ln2}\left[2\left(\frac S4\right)^2\right]^n\le1$$
+
+Elle doit être vraie pour **tout** $n$. Le crochet ne peut donc pas dépasser 1, d'où $(S/4)^2\le\frac12$ et $S\le2\sqrt2$.
+
+À la borne exacte, le crochet vaut 1 et l'information totale tend vers $\frac1{2\ln2}\approx0{,}72$ bit&nbsp;: elle ne sature donc pas la limite d'un bit avec ce protocole. C'est la **frontière entre s'éteindre et exploser** qui tombe juste.
+
+</details>
+
+Imaginez un monde où $S$ vaudrait 2,9. Alice y rangerait une bibliothèque dans une pyramide assez haute, et l'information accessible à Bob grâce à un seul bit dépasserait toute limite. Chaque réponse resterait presque un coup de hasard, mais il y en aurait tant à portée de main que le total n'aurait plus de sens. **Le mot «&nbsp;bit&nbsp;» ne voudrait plus rien dire.**
+
+### Le principe suffit-il&nbsp;?
+
+On a longtemps espéré que cette phrase, à elle seule, dessine tout le disque quantique et pas seulement son point le plus avancé. La réponse est récente, et c'est **non**. En octobre 2026, Marco Pompili et Mirjam Weilenmann ont exhibé des corrélations que la mécanique quantique interdit et que le principe autorise, dès le scénario à deux réglages de cette page.
+
+Le principe est donc une vraie contrainte, qui explique la hauteur du plafond, mais pas une définition du monde quantique. Il manque encore quelque chose, et on ne sait pas quoi.
+
+<div class="encadre anecdote">
+<div class="encadre-titre">Et si l'on savait cloner&nbsp;?</div>
+
+Le [théorème de non-clonage](../fondations/#non-clonage-quantique) joue dans la même équipe. Si Bob pouvait dupliquer son qubit avant de le mesurer, il essaierait tous les réglages sur ses copies, et leurs statistiques lui révéleraient celui d'Alice. Il n'aurait même plus besoin d'un message&nbsp;: la relativité elle-même tomberait.
+
+</div>
+
+## À retenir
+
+1. Un plan fixé à l'avance ne dépasse pas $|S|=2$&nbsp;: des deux parenthèses, $b+b'$ et $b-b'$, l'une est toujours nulle.
+2. La quantique atteint $2\sqrt2$, parce que ses réglages sont des **directions**. Les deux diagonales d'un losange peuvent être longues ensemble, mais pas toutes les deux au maximum.
+3. L'interdiction de communiquer autoriserait $4$&nbsp;: la boîte PR le fait sans transmettre le moindre message.
+4. Un monde au-delà de $2\sqrt2$ permettrait à un seul bit d'en porter une infinité. **La causalité informationnelle** l'interdit.
+5. Ce principe explique le plafond, mais pas la forme entière du domaine quantique&nbsp;: on le sait depuis 2026.
+
+<br>
+
+> Pawłowski, M. *et al.* «&nbsp;Information causality as a physical principle&nbsp;», *Nature* 461, 1101 (2009). [🌐](https://arxiv.org/abs/0905.2292)<br>
+Popescu, S. et Rohrlich, D. «&nbsp;Quantum nonlocality as an axiom&nbsp;», *Foundations of Physics* 24, 379 (1994).<br>
+Pompili, M. et Weilenmann, M. «&nbsp;Information causality does not single out the set of quantum correlations&nbsp;» (2026). [🌐](https://arxiv.org/abs/2610.06604)
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/tqc/commun.js"></script>
+<script src="/js/quantique/outils.js"></script>
+<script src="/js/quantique/nonlocale.js"></script>

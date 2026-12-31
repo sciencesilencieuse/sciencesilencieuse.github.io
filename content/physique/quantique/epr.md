@@ -2,123 +2,8 @@
 title = "EPR"
 date = 2021-03-06T14:20:50+01:00
 weight = 4
-chapter = false
-hidden = false
+csscommun = ["maths.css", "dyn.css", "tqc.css", "quantique.css"]
 +++
-
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#axiom
-{
-    background-color:#E5F3E0;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#gros
-{
-    overflow-x: auto;
-    margin-top:-0.5em;
-    margin-bottom:-0.5em;
-}
-.svg-container
-{
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 2px;
-}
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
-
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-ul
-{
-margin-top:0em;
-}
-.tableau-large
-{
-    overflow-x: auto;
-}
-.tableau-large table
-{
-    width: auto;
-    min-width: 34rem;
-    margin: 0 auto;
-}
-@media (max-width: 480px)
-{
-    #body-inner .anchor { display: none; }
-}
-.renvoi
-{
-    font-size: 0.9em;
-    color: #004D80;
-    margin-top: -0.4em;
-}
-.renvoi a
-{
-    color: #004D80 !important;
-    text-decoration: underline;
-}
-</style>
 
 # Que faire de la non-localité quantique&nbsp;?
 
@@ -138,6 +23,13 @@ En 1935, Einstein, Podolsky et Rosen s'emparent de ce type de corrélation. La v
 </ul>
 
 Partisans de la localité, EPR choisissent la seconde explication. Mais rien, dans le formalisme quantique, ne décrit un tel plan&nbsp;: la mécanique quantique serait donc **incomplète**, et il faudrait la compléter par des «&nbsp;variables cachées&nbsp;» jouant le rôle du plan (l'état physique $\lambda$ de la page [Épistémique vs. ontique](../epistovsonto/#la-distinction-de-harrigan-et-spekkens)).
+
+<div class="encadre intuition">
+<div class="encadre-titre">Des gants et des dés</div>
+
+Vous glissez deux gants dans deux boîtes et vous en expédiez une au bout du monde. En ouvrant la vôtre, vous savez aussitôt ce que contient l'autre. Aucun mystère&nbsp;: les gants étaient gauche et droit depuis le début. Einstein pense que les particules sont des **gants**. Bohr pense que ce sont des **dés**, qui tombent toujours d'accord sans avoir rien convenu. Pendant trente ans, on a cru qu'aucune expérience ne pourrait trancher.
+
+</div>
 
 ### Le test de Bell
 
@@ -231,12 +123,26 @@ En 1964, John Bell montre que l'on peut trancher expérimentalement. La vidéo s
 
 Quel que soit le plan, et quel que soit le mélange de plans utilisé, cette probabilité est donc au moins égale à $\frac13$&nbsp;: c'est une **inégalité de Bell**.
 
+<div class="encadre intuition">
+<div class="encadre-titre">Trois réponses, deux couleurs</div>
+
+Il y a trois questions et deux réponses possibles. Dans tout plan, deux questions au moins reçoivent donc la **même** réponse. En tirant deux questions différentes au hasard, on tombe sur cette paire au moins une fois sur trois. Le théorème de Bell tient dans cette remarque de comptage.
+
+</div>
+
 Dans l'expérience quantique, les deux jumeaux sont deux photons dans l'état $\frac{1}{\sqrt2}\bigl(\lvert\uparrow_A\uparrow_A\rangle + \lvert\downarrow_A\downarrow_A\rangle\bigr)$, où $\lvert\uparrow_A\rangle$ signifie «&nbsp;le photon traverse le polariseur A&nbsp;» (c'est l'état de Bell $\lvert\Phi^+\rangle$ des [Notions fondamentales](../fondations/#paire-de-qubits)). Les trois questions correspondent à trois polariseurs orientés à $60°$ les uns des autres. Comme le montre la vidéo en réécrivant l'état dans la base d'un autre polariseur, les deux photons donnent toujours la même réponse à la même question, et la probabilité d'une même réponse à deux polariseurs faisant un angle $\theta$ vaut $\cos^2\theta$, comme dans la loi de Malus. Pour deux questions différentes, elle vaut donc $\cos^2 60° = \frac14$.
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Pas de plan pour les photons</div>
 
 $\frac14 \lt \frac13$&nbsp;: les photons violent l'inégalité de Bell. Leurs réponses ne peuvent pas être écrites à l'avance dans un plan local.
 
+</div>
+
+<div class="dyn-fig">
+<div class="fig-titre">Interrogez les jumeaux</div>
+<div class="ep-jumeaux"></div>
+<p class="dyn-cap">Choisissez un plan, ou laissez-en tirer un nouveau à chaque essai&nbsp;: la barre ne descend jamais durablement sous un tiers. Passez aux photons&nbsp;: ils s'accordent toujours quand la question est la même, et <b>trop rarement</b> quand elle diffère.</p>
 </div>
 
 Les expériences, depuis celles d'Alain Aspect au début des années 1980 jusqu'aux tests «&nbsp;sans échappatoire&nbsp;» de 2015, ont confirmé la prédiction quantique (prix Nobel 2022 pour Aspect, Clauser et Zeilinger). La page [Limites de la non-localité](../nonlocale/) présente la version quantitative de ce résultat, l'inégalité CHSH, et montre pourquoi la mécanique quantique ne la viole pas davantage. La page sur la [théorie-jouet de Spekkens](../spekkens/#ce-que-le-jouet-ne-peut-pas-reproduire) montre à l'inverse jusqu'où peut aller un modèle local&nbsp;: très loin, mais jamais au-delà de l'inégalité.
@@ -251,7 +157,7 @@ Le test de Bell a un point faible pédagogique&nbsp;: il est **statistique**. Po
 
 La vidéo commence par l'appareil de Stern-Gerlach. Un faisceau d'électrons qui le traverse ne donne que deux taches&nbsp;: le spin n'a que deux valeurs possibles, $\lvert\uparrow_i\rangle$ ou $\lvert\downarrow_i\rangle$, selon la direction $i$ de l'appareil. Et si l'on connaît le spin dans une direction, il est complètement indéterminé dans la direction perpendiculaire&nbsp;:
 
-<div id="gros">
+<div class="gros">
 
 $$\lvert\uparrow_h\rangle = \frac{1}{\sqrt2}\bigl(\lvert\uparrow_v\rangle + \lvert\downarrow_v\rangle\bigr), \qquad \lvert\downarrow_h\rangle = \frac{1}{\sqrt2}\bigl(\lvert\uparrow_v\rangle - \lvert\downarrow_v\rangle\bigr).$$
 
@@ -265,7 +171,7 @@ Puis viennent les chaussettes de Bertlmann, version imagée des jumeaux et de le
 
 L'expérience utilise trois électrons dans l'état intriqué
 
-<div id="gros">
+<div class="gros">
 
 $$\Psi\_{\text{GHZ}} = \frac12\Bigl(\lvert\uparrow_h\uparrow_h\uparrow_h\rangle - \lvert\uparrow_h\downarrow_h\downarrow_h\rangle - \lvert\downarrow_h\uparrow_h\downarrow_h\rangle - \lvert\downarrow_h\downarrow_h\uparrow_h\rangle\Bigr).$$
 
@@ -330,7 +236,7 @@ Additionnons les nombres de déviations positives sur les quatre lignes&nbsp;: u
 
 On peut dire la même chose avec des signes. Notons $s = +1$ pour une déviation positive et $s = -1$ pour une déviation négative. Un nombre impair de déviations positives parmi trois revient à un produit $s\_1 s\_2 s\_3 = +1$, un nombre pair à un produit $-1$. Les règles de parité s'écrivent alors
 
-<div id="gros">
+<div class="gros">
 
 $$s\_1^h s\_2^h s\_3^h = +1, \qquad s\_1^h s\_2^v s\_3^v = -1, \qquad s\_1^v s\_2^h s\_3^v = -1, \qquad s\_1^v s\_2^v s\_3^h = -1.$$
 
@@ -338,7 +244,14 @@ $$s\_1^h s\_2^h s\_3^h = +1, \qquad s\_1^h s\_2^v s\_3^v = -1, \qquad s\_1^v s\_
 
 En multipliant ces quatre égalités, chaque $s$ apparaît deux fois, donc le membre de gauche vaut $+1$, alors que le membre de droite vaut $(+1)(-1)^3 = -1$.
 
-<div id="theo">
+<div class="dyn-fig">
+<div class="fig-titre">Trouvez un plan (il n'y en a pas)</div>
+<div class="ep-ghz"></div>
+<p class="dyn-cap">Touchez un nœud pour changer la réponse prévue. Chaque ligne indique son nombre de «&nbsp;+&nbsp;», et si la règle est respectée. Trois règles sur quatre, c'est facile. La quatrième casse toujours.</p>
+</div>
+
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Pas de plan pour les trois électrons</div>
 
 Aucun plan fixé à l'avance ne peut reproduire les quatre règles de parité prédites par la mécanique quantique. Contrairement au test de Bell, la contradiction est certaine, et non statistique.
 
@@ -395,7 +308,15 @@ Comment donc deux événements séparés par un intervalle de type espace peuven
 
 On pourrait croire que la violation des inégalités de Bell contredit la relativité. Ce n'est pas le cas&nbsp;: il faudrait pour cela pouvoir transmettre un message plus vite que la lumière, et le **théorème de non-communication** l'interdit. Quoi que fasse Alice, les résultats de Bob, pris seuls, sont parfaitement aléatoires&nbsp;: son qubit, considéré seul, est dans l'état maximalement mixte (voir [la trace partielle](../fondations/#létat-dun-seul-qubit-la-trace-partielle)). La corrélation n'apparaît que lorsqu'Alice et Bob comparent leurs résultats, ce qui demande un échange ordinaire d'informations. C'est la même raison qui empêche la téléportation quantique de transmettre quoi que ce soit avant l'arrivée des deux bits classiques (voir [Téléportation quantique](../fondations/#téléportation-quantique)).
 
-La relativité offre même une difficulté supplémentaire. Pour des événements séparés par un intervalle de type espace, l'ordre temporel dépend de l'observateur&nbsp;: dans un référentiel, Alice mesure la première et «&nbsp;réduit&nbsp;» l'état du photon de Bob&nbsp;; dans un autre, c'est l'inverse. L'histoire d'une influence de l'un sur l'autre n'a donc pas de sens indépendant du référentiel. Le philosophe Abner Shimony parlait de «&nbsp;coexistence pacifique&nbsp;»&nbsp;: la théorie quantique et la relativité s'accordent sur tout ce qui est mesurable, mais racontent deux histoires difficilement compatibles de ce qui se passe.
+La relativité offre même une difficulté supplémentaire. Pour des événements séparés par un intervalle de type espace, l'ordre temporel dépend de l'observateur&nbsp;: dans un référentiel, Alice mesure la première et «&nbsp;réduit&nbsp;» l'état du photon de Bob&nbsp;; dans un autre, c'est l'inverse. L'histoire d'une influence de l'un sur l'autre n'a donc pas de sens indépendant du référentiel.
+
+<div class="dyn-fig">
+<div class="fig-titre">Qui a mesuré le premier&nbsp;?</div>
+<div class="ep-ordre"></div>
+<p class="dyn-cap">Le même couple d'événements, vu par des observateurs en mouvement. En couleur, ce que chaque mesure pourrait influencer sans dépasser la vitesse de la lumière&nbsp;: l'autre mesure n'y est jamais. Changez de vitesse, et l'ordre s'inverse.</p>
+</div>
+
+Le philosophe Abner Shimony parlait de «&nbsp;coexistence pacifique&nbsp;»&nbsp;: la théorie quantique et la relativité s'accordent sur tout ce qui est mesurable, mais racontent deux histoires difficilement compatibles de ce qui se passe.
 
 ## Les façons de s'en sortir
 
@@ -563,3 +484,19 @@ D'autres interprétations, qui ne sont pas détaillées ici, choisissent encore 
 </ul>
 
 > Emily Adlam, <i>Foundations of Quantum Mechanics</i>, Cambridge University Press, coll. &laquo;&nbsp;Elements in the Philosophy of Physics&nbsp;&raquo;, 2021
+
+## À retenir
+
+1. Des corrélations à distance n'ont rien d'étrange en soi. Des **gants** en ont, parce que tout était fixé au départ.
+2. EPR en concluent que la mécanique quantique est **incomplète**&nbsp;: il lui manque le plan.
+3. Bell montre que tout plan local impose une **limite** chiffrée. Les photons la franchissent&nbsp;: un quart, là où un plan donne au moins un tiers.
+4. Avec trois particules (GHZ), plus besoin de statistiques. Aucun plan ne satisfait les quatre règles.
+5. Aucun **message** ne passe pour autant. Et dire laquelle des deux mesures a influencé l'autre n'a pas de sens&nbsp;: leur ordre dépend de l'observateur.
+6. Il faut donc abandonner quelque chose&nbsp;: la localité, le libre choix des mesures, le résultat unique, le sens du temps, ou l'idée même d'une description de la réalité.
+
+Pour aller plus loin&nbsp;: [jusqu'où va cette non-localité](../nonlocale/), et [pourquoi elle est un cas particulier d'un phénomène plus général](../contextualite/).
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/tqc/commun.js"></script>
+<script src="/js/quantique/outils.js"></script>
+<script src="/js/quantique/epr.js"></script>

@@ -2,327 +2,8 @@
 title = "Décohérence et darwinisme quantique"
 date = 2026-11-18T08:00:00+01:00
 weight = 9
-chapter = false
-hidden = false
+csscommun = ["maths.css", "dyn.css", "tqc.css", "quantique.css"]
 +++
-
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#axiom
-{
-    background-color:#E5F3E0;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#gros
-{
-    overflow-x: auto;
-    margin-top:-0.5em;
-    margin-bottom:-0.5em;
-}
-.svg-container
-{
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 2px;
-}
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
-
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-ul
-{
-margin-top:0em;
-}
-.tableau-large
-{
-    overflow-x: auto;
-}
-.tableau-large table
-{
-    width: auto;
-    min-width: 34rem;
-    margin: 0 auto;
-}
-@media (max-width: 480px)
-{
-    #body-inner .anchor { display: none; }
-}
-.renvoi
-{
-    font-size: 0.9em;
-    color: #004D80;
-    margin-top: -0.4em;
-}
-.renvoi a
-{
-    color: #004D80 !important;
-    text-decoration: underline;
-}
-</style>
-<style>
-.bio
-{
-    max-width: 36rem;
-    margin: 1.3em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.7em 1.2em 0.5em 1.2em;
-    font-size: 0.92em;
-    line-height: 1.5;
-}
-.bio-tete
-{
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0 1em;
-}
-.bio-nom
-{
-    font-weight: bold;
-    color: #006C65;
-    font-size: 1.08em;
-}
-.bio-dates
-{
-    color: #64748b;
-    font-size: 0.92em;
-}
-.bio-frise
-{
-    position: relative;
-    height: 5px;
-    background: #D3E6E4;
-    border-radius: 3px;
-    margin: 0.5em 0 1.3em 0;
-}
-.bio-frise::before, .bio-frise::after
-{
-    position: absolute;
-    top: 7px;
-    font-size: 0.72em;
-    color: #94a3b8;
-}
-.bio-frise::before { content: "1600"; left: 0; }
-.bio-frise::after { content: "2000"; right: 0; }
-.bio-frise span
-{
-    position: absolute;
-    top: -1px;
-    height: 7px;
-    background: #006C65;
-    border-radius: 4px;
-}
-.bio p
-{
-    margin: 0.2em 0 0.3em 0;
-}
-.fig-commandes
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #334155;
-    margin: 0.2em 0 0.4em 0;
-}
-.fig-commandes button
-{
-    font: inherit;
-    padding: 0.2em 0.9em;
-    margin: 0.2em 0.3em;
-    border: 1px solid #94a3b8;
-    border-radius: 6px;
-    background: #fff;
-    color: #004D80;
-    cursor: pointer;
-}
-.fig-commandes button:hover
-{
-    background: #F1F5F9;
-}
-.fig-commandes label
-{
-    display: inline;
-    font-weight: normal !important;
-}
-.fig-commandes input[type=range]
-{
-    display: inline-block;
-    accent-color: #970E53;
-    vertical-align: middle;
-    width: 11em;
-    max-width: 60%;
-    margin: 0 0.4em;
-    padding: 0;
-    border: none;
-    box-shadow: none;
-    height: auto;
-}
-.tableau-large td:nth-child(n+2)
-{
-    white-space: nowrap;
-}
-.video-fig
-{
-    margin: 15px auto 2px auto;
-    width: 640px;
-    max-width: 100%;
-}
-.video-fig video
-{
-    width: 100%;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-}
-#preuve ol
-{
-    margin-top: 0.3em;
-}
-.ising
-{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px 24px;
-    margin-top: 15px;
-}
-.ising canvas
-{
-    width: min(400px, 100%);
-    height: auto;
-    image-rendering: pixelated;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-}
-.pj-choix
-{
-    margin-bottom: 0.3em;
-}
-.pj-choix button
-{
-    font-family: Georgia, 'Times New Roman', serif !important;
-    font-weight: bold;
-    padding: 0.1em 0.45em !important;
-    margin: 0.15em 0.1em !important;
-}
-.pj-choix button.actif
-{
-    background: #EEF3F7 !important;
-    border-color: #004D80 !important;
-    box-shadow: inset 0 0 0 1px #004D80;
-}
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-.texte-markov
-{
-    font-family: Georgia, 'Times New Roman', serif;
-    font-style: italic;
-    color: #334155;
-    background: #fff;
-    border-radius: 8px;
-    padding: 0.5em 0.9em;
-    margin: 0.4em 0;
-}
-</style>
-<style>
-.etape-txt
-{
-    text-align: center;
-    min-height: 3.2em;
-    margin: 0.5em auto 0.2em;
-    max-width: 34rem;
-    color: #334155;
-}
-.fig-commandes button[aria-pressed="true"]
-{
-    background: #004D80;
-    color: #fff;
-}
-.fig-commandes button:disabled
-{
-    opacity: 0.5;
-    cursor: default;
-}
-h1
-{
-overflow-x:auto;
-}
-</style>
 
 <style>
 .rp-log
@@ -423,6 +104,13 @@ Wojciech Zurek, du laboratoire de Los Alamos, travaille sur cette question depui
 </ol>
 </div>
 
+<div class="encadre intuition">
+<div class="encadre-titre">Un secret trop bien partagé</div>
+
+Un secret connu de deux personnes peut encore être nié. S'il est connu de mille, c'est un fait public. Un fauteuil est dans ce cas&nbsp;: chaque seconde, des milliards de photons emportent la nouvelle de sa position. Il ne peut plus être «&nbsp;ici et là&nbsp;», parce que trop de témoins savent où il est.
+
+</div>
+
 ## Le parti pris&nbsp;: tout est quantique
 
 Il y a deux façons classiques de s'embarrasser du problème de la mesure. Dans l'interprétation de **Copenhague**, l'appareil est classique par décret&nbsp;: on trace une frontière arbitraire entre le monde quantique et ce qui l'observe, et l'on ajoute à la théorie une règle d'effondrement. Dans celle d'**Everett**, il n'y a ni frontière ni effondrement, mais il faut alors expliquer dans quelle base les « mondes » se séparent, et d'où viennent les probabilités.
@@ -478,9 +166,10 @@ $\displaystyle\langle\psi|\varphi\rangle\,\langle A_0|A_0\rangle=\langle\psi|\va
 \langle\psi|\varphi\rangle\,\bigl(1-\langle A_\psi|A_\varphi\rangle\bigr)=0 .$
 </p>
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Répétabilité et orthogonalité</div>
 
-**Répétabilité et orthogonalité.** Si l'appareil distingue $|\psi\rangle$ de $|\varphi\rangle$ (les enregistrements $|A\_\psi\rangle$ et $|A\_\varphi\rangle$ diffèrent), alors $\langle\psi|\varphi\rangle=0$&nbsp;: **les deux états sont orthogonaux.**
+Si l'appareil distingue $|\psi\rangle$ de $|\varphi\rangle$ (les enregistrements $|A\_\psi\rangle$ et $|A\_\varphi\rangle$ diffèrent), alors $\langle\psi|\varphi\rangle=0$&nbsp;: **les deux états sont orthogonaux.**
 
 </div>
 
@@ -600,9 +289,10 @@ Le livre étend ce programme à l'espace des phases (chapitre 6), c'est-à-dire 
 
 Voici le troisième ingrédient de la théorie de Zurek, le plus déroutant&nbsp;: la règle de Born ($p\_k=|a\_k|^2$) ne serait pas un postulat, mais découlerait d'une symétrie de l'intrication, qu'il baptise **envariance** (« *environment-assisted invariance* »).
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Envariance</div>
 
-**Envariance.** Un état $|\psi\_{SE}\rangle$ du système et de son environnement est *envariant* sous une transformation $U\_S$ du système s'il existe une transformation $U\_E$ de l'environnement qui l'annule&nbsp;: $(U\_S\otimes U\_E)|\psi\_{SE}\rangle=|\psi\_{SE}\rangle$.
+Un état $|\psi\_{SE}\rangle$ du système et de son environnement est *envariant* sous une transformation $U\_S$ du système s'il existe une transformation $U\_E$ de l'environnement qui l'annule&nbsp;: $(U\_S\otimes U\_E)|\psi\_{SE}\rangle=|\psi\_{SE}\rangle$.
 
 </div>
 
@@ -624,9 +314,8 @@ Le widget suivant montre le second cas sur trois termes. Chaque carte contient u
 
 Voici comment Zurek en tire des probabilités. L'hypothèse de départ est que **ce que l'on fait à $E$ ne peut pas changer ce qui est vrai de $S$**, puisque $S$ et $E$ n'interagissent plus (pas de signalement instantané). Notons $p(s\_k)$ la probabilité de trouver le système en $s\_k$.
 
-<div id="preuve">
-
-**Poids égaux $\Rightarrow$ probabilités égales.**
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Poids égaux, probabilités égales</div>
 
 <ol>
 <li>On échange $s_1$ et $s_2$ côté système. Dans le nouvel état, la probabilité de $s_1$ est l'ancienne probabilité de $s_2$ (on a seulement permuté les étiquettes).</li>
@@ -732,6 +421,14 @@ Zurek tire de tout cela une position sur le statut de l'état quantique, qu'il a
 Deux réserves générales, pour ne pas donner l'impression que tout est réglé. D'abord, ce programme **suppose un découpage de l'univers** en système, appareil et environnement&nbsp;; Zurek le tient pour donné par l'expérience, mais beaucoup trouvent qu'il mérite d'être justifié (la frontière de Copenhague ne disparaît pas, elle se déplace). Ensuite, beaucoup de philosophes de la physique estiment que le problème de la mesure subsiste malgré la décohérence, parce que celle-ci ne dit pas pourquoi *un seul* résultat est observé. Zurek répond que c'est justement le rôle du darwinisme quantique et de l'interprétation existentielle, mais le débat est ouvert.
 
 Pour le fil rouge de ce site, retenons ceci&nbsp;: **mesurer, c'est copier, et un monde objectif est un monde où l'information a été copiée assez de fois pour que chacun puisse la lire**. Le lien avec la page sur [l'information et la thermodynamique](../../phistat/landauer/) est direct&nbsp;: les copies sont gratuites en principe, et ce qui est irréversible, c'est leur dispersion dans l'environnement.
+
+## À retenir
+
+1. Rien n'est classique par nature. Le monde classique est ce qui **reste** quand l'environnement a fait son tri.
+2. Une mesure qu'on peut répéter ne distingue que des états **orthogonaux**. Voilà pourquoi les résultats sont nets.
+3. L'environnement choisit la base&nbsp;: les états qu'il ne perturbe pas survivent, les superpositions des autres s'effacent en un temps minuscule. C'est la **décohérence**.
+4. Un fait est **objectif** quand il est recopié partout, et que chacun peut en lire une copie sans déranger les autres.
+5. La décohérence explique pourquoi on ne voit pas de superpositions. Elle n'explique pas, à elle seule, pourquoi **un seul** résultat se produit.
 
 <br>
 

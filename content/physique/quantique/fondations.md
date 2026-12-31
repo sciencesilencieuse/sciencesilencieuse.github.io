@@ -2,105 +2,12 @@
 title = "Notions fondamentales"
 date = 2021-03-06T14:20:50+01:00
 weight = 1
-chapter = false
-hidden = false
+csscommun = ["maths.css", "dyn.css", "tqc.css", "quantique.css"]
 +++
 
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#axiom
-{
-    background-color:#E5F3E0;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#gros
-{
-    overflow-x: auto;
-    margin-top:-0.5em;
-    margin-bottom:-0.5em;
-}
-.svg-container
-{
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 15px;
-}
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
+# Notions fondamentales en mécanique quantique
 
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-ul
-{
-margin-top:0em;
-}
-</style>
-
-
-<h1 style="overflow-x:auto;">Notions fondamentales en mécanique quantique</h1>
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img style="border-radius:10px;" src="/solvey.jpg" style="box-shadow:none;background:none;">
-</div>
+<img src="/solvey.jpg" alt="Photographie de groupe des participants au congrès Solvay de 1927" style="display:block;width:700px;max-width:100%;margin:0 auto 1em;border-radius:10px;">
 
 Le cinquième Conseil international de Solvay, en 1927, avait pour thème «&nbsp;Électrons et Photons&nbsp;» et porta principalement sur la mécanique quantique. 17 des 29 personnalités présentes à ce congrès étaient ou allaient devenir prix Nobel...
 
@@ -113,11 +20,18 @@ Les lignes qui suivent résument brièvement les axiomes de ce formalisme et en 
 
 ## Un jeu d'axiomes
 
+<div class="encadre intuition">
+<div class="encadre-titre">Toute la théorie en trois gestes</div>
+
+Un état est une **flèche**. Tant qu'on ne regarde pas, la flèche **tourne**, sans hasard et sans perte. Quand on mesure, on choisit des axes, et la flèche **saute** sur l'un d'eux, au hasard. Plus elle était proche d'un axe, plus elle a de chances d'y tomber. Les axiomes qui suivent ne disent rien d'autre.
+
+</div>
+
 Le formalisme **standard** de la mécanique quantique, celui des manuels, hérité de Dirac et de von Neumann, repose sur un jeu d'axiomes[^1]&nbsp;:
 
-<div id="axiom">
+<div class="bloc bloc-axiome">
+<div class="bloc-titre">État quantique</div>
 
-Axiome 1&nbsp;: <b>État quantique</b><br>
 À un instant fixé, l’état d’un système quantique est un <b>vecteur normé</b> $\lvert \psi\rangle$ (c'est-à-dire tel que $\langle\psi\vert\psi\rangle = 1$) d'un <b>espace de Hilbert</b> complexe $\mathcal{H}$. Deux vecteurs qui ne diffèrent que d'un facteur de phase global $\mathrm{e}^{\mathrm{i}\gamma}$ représentent le même état.
 
 </div>
@@ -125,9 +39,9 @@ Axiome 1&nbsp;: <b>État quantique</b><br>
 Ce premier axiome contient le **principe de superposition**&nbsp;: toute combinaison linéaire (normée) d'états possibles est encore un état possible. Le deuxième fixe la **dynamique**&nbsp;:
 
 
-<div id="axiom">
+<div class="bloc bloc-axiome">
+<div class="bloc-titre">Évolution unitaire</div>
 
-Axiome 2&nbsp;: <b>Évolution unitaire</b><br>
 Entre deux mesures, l’évolution d’un système quantique <b>isolé</b> est unitaire, c’est-à-dire décrite par un <b>opérateur unitaire</b> $\hat U$ (tel que $\hat U^\dagger = \hat U^{-1}$), parfois appelé «&nbsp;porte&nbsp;», agissant selon $\lvert \psi\rangle \\;\longmapsto\\;\hat U \lvert \psi\rangle$.<br>
 En particulier, l’évolution dans le temps obéit à l’<b>équation de Schrödinger</b>
 
@@ -139,9 +53,9 @@ où $\hat H$ est l’opérateur <b>hamiltonien</b>. Pour un hamiltonien indépen
 
 L'axiome suivant décrit les systèmes formés de plusieurs parties. C'est lui qui ouvre la porte aux **états intriqués**, l'aspect le plus déroutant de la théorie. Il est parfois omis, soit parce qu'on le juge naturel, soit parce qu'on peut le déduire des autres axiomes (voir [cet article](https://arxiv.org/pdf/2003.11007) de Carcassi, Maccone et Aidala, 2021).
 
-<div id="axiom">
+<div class="bloc bloc-axiome">
+<div class="bloc-titre">Produit tensoriel</div>
 
-Axiome 3&nbsp;: <b>Produit tensoriel</b><br>
 L'état quantique d'un système composé est un vecteur du produit tensoriel des espaces de Hilbert de ses sous-systèmes.
 
 </div>
@@ -150,9 +64,9 @@ L'état quantique d'un système composé est un vecteur du produit tensoriel des
 Ces trois premiers axiomes contiennent toute la structure mathématique de la théorie. Les suivants traitent de la **mesure**, qu'on peut décrire comme un transfert d'information du système vers l'observateur (ou son appareil). Ils établissent la correspondance entre le vecteur de l'espace de Hilbert et les résultats d'expériences.
 
 
-<div id="axiom">
+<div class="bloc bloc-axiome">
+<div class="bloc-titre">Règle de Born</div>
 
-Axiome 4&nbsp;: <b>Règle de Born</b><br>
 Une grandeur mesurable est décrite par un opérateur hermitien $\hat A$ (c'est-à-dire tel que $\hat A^\dagger = \hat A$), appelé <b>observable</b>.<br>
 Cette observable possède une décomposition spectrale
 
@@ -164,11 +78,9 @@ $$p(\lambda_i) \\;=\\; \bigl|\langle e_i \vert \psi\rangle\bigr|^2$$
 
 </div>
 
-<br>
+<div class="bloc bloc-axiome">
+<div class="bloc-titre">Réduction du paquet d'onde</div>
 
-<div id="axiom">
-
-Axiome 5&nbsp;: <b>Postulat de réduction du paquet d'onde</b><br>
 Juste après une mesure ayant donné le résultat $\lambda_i$, l’état du système est «&nbsp;réduit&nbsp;» sur le vecteur propre correspondant&nbsp;:
 
 $$\lvert\psi\rangle \\;\longmapsto\\; \frac{\lvert e_i\rangle\langle e_i \vert \psi\rangle}{\sqrt{p(\lambda_i)}},$$
@@ -177,11 +89,9 @@ c'est-à-dire $\lvert e_i\rangle$, à une phase près.
 
 </div>
 
-<br>
+<div class="bloc bloc-axiome">
+<div class="bloc-titre">Relation de complétude</div>
 
-<div id="axiom">
-
-Axiome 6&nbsp;: <b>Relation de complétude</b><br>
 Les <b>projecteurs</b> associés à une mesure satisfont la relation
 
 $$\sum_i \lvert e_i\rangle\langle e_i\rvert \\;=\\; \mathbb{I}$$
@@ -192,7 +102,7 @@ où $\mathbb{I}$ est l’opérateur identité sur $\mathcal{H}$.
 
 Ce dernier axiome n'est pas vraiment indépendant des autres&nbsp;: il découle du fait que les vecteurs propres d'une observable forment une base orthonormée (théorème spectral). Son rôle est de garantir que les probabilités de la règle de Born somment à $1$&nbsp;:
 
-<div id="gros">
+<div class="gros">
 
 $$\sum_i p(\lambda_i) \\;=\\; \langle\psi\vert\Bigl(\sum_i \lvert e_i\rangle\langle e_i\rvert\Bigr)\vert\psi\rangle \\;=\\; \langle\psi\vert\psi\rangle \\;=\\; 1.$$
 
@@ -215,7 +125,8 @@ L’analogue quantique du bit est le <b>qubit</b>. C’est le système quantique
 
 On note $\lvert0\rangle$ et $\lvert1\rangle$ les vecteurs de la base dite «&nbsp;de calcul&nbsp;». On peut les réaliser physiquement de bien des façons&nbsp;: les deux niveaux d'énergie les plus bas d'un atome, le spin haut et le spin bas d'une particule de spin $1/2$, la polarisation horizontale et verticale d'un photon, etc.
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Superposition</div>
 
 La grande différence avec un bit classique est que l'état d'un qubit ne se limite pas à $\lvert0\rangle$ ou $\lvert1\rangle$&nbsp;: ce peut être n'importe quelle <b>superposition</b> normée
 $$\lvert\psi\rangle = \alpha\\,\lvert0\rangle + \beta\\,\lvert1\rangle$$
@@ -240,10 +151,8 @@ Mesurons alors $\hat X$ sur l'état $\lvert0\rangle$. Comme $\lvert0\rangle = \f
 
 L’information contenue dans un système binaire classique est d'un bit, la quantité nécessaire pour spécifier l’un des deux états possibles. Pour un qubit, en revanche, les coefficients $\alpha$ et $\beta$ peuvent varier de façon continue&nbsp;: il faudrait une quantité infinie d’information classique pour **décrire** exactement son état. Mais cette information est en grande partie **inaccessible**. Une mesure ne donne qu'un résultat parmi deux, et elle réduit l'état. Un théorème d'Alexander Holevo (1973) précise qu'on ne peut jamais **extraire** plus d'un bit d'information classique d'un qubit.
 
-<details style="background-color:#F4F4F4;border-radius:8px;padding:8px 15px;margin-bottom:1em;">
-<summary>Pour aller plus loin&nbsp;: la borne de Holevo</summary>
-
-<div style="margin-top:0.5em;">
+<details class="encadre calcul">
+<summary class="encadre-titre">Pour aller plus loin&nbsp;: la borne de Holevo</summary>
 
 **Le scénario.** Alice veut transmettre un message classique $x$ à Bob en lui envoyant un seul qubit, qu'elle prépare dans un état qui dépend de $x$. Bob effectue la mesure de son choix et tente d'en déduire $x$. Combien de bits de message peuvent passer ainsi&nbsp;?
 
@@ -265,12 +174,12 @@ $$\chi = S\Bigl(\sum\_x p\_x\\,\rho\_x\Bigr) - \sum\_x p\_x\\, S(\rho\_x),$$
 
 où $S(\rho) = -\mathrm{Tr}\\,(\rho\log\_2\rho)$ est l'entropie de von Neumann (l'entropie de Shannon des valeurs propres de $\rho$) et $d$ la dimension de l'espace de Hilbert. La quantité $\chi$ mesure à quel point les états d'Alice sont «&nbsp;étalés&nbsp;»&nbsp;: c'est l'incertitude du mélange de tous ses états, moins l'incertitude moyenne de chacun. Pour un qubit, $d = 2$&nbsp;: un bit au plus.
 
-</div>
 </details>
 
 ### Matrice densité
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Matrice densité</div>
 
 On définit la matrice densité $\rho_\psi$ associée à un état pur $\lvert\psi\rangle$ par&nbsp;:
 $$ \rho_\psi = \lvert\psi\rangle\langle\psi\rvert$$
@@ -290,7 +199,8 @@ Cette écriture a deux avantages. D'abord, la phase globale y disparaît d'elle-
 
 ### Fidélité
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Fidélité</div>
 
 La <b>fidélité</b> mesure la ressemblance entre deux états. Pour deux états purs $\lvert\psi\rangle$ et $\lvert\chi\rangle$, elle est définie par
 $F = \bigl|\langle\psi|\chi\rangle\bigr|^2$.<br>
@@ -302,7 +212,8 @@ La fidélité vaut $1$ pour deux états identiques et $0$ pour deux états parfa
 
 ### Orthogonalité
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">États orthogonaux</div>
 
 Deux états $\lvert\psi\rangle$ et $\lvert\chi\rangle$ sont dits <b>orthogonaux</b> si
 $\langle\psi|\chi\rangle = 0$.
@@ -314,7 +225,8 @@ Deux états orthogonaux sont parfaitement distinguables&nbsp;: en mesurant dans 
 
 ### État pur et état mixte
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">État pur</div>
 
 Un <b>état pur</b> est un vecteur de l’espace de Hilbert. Toute combinaison linéaire normalisée des vecteurs de base est un état pur&nbsp;:
 $$|\psi\rangle = \sum_i\alpha_i|i\rangle$$
@@ -323,9 +235,8 @@ Toute combinaison linéaire d'états purs, une fois normalisée, est encore un �
 
 </div>
 
-<br>
-
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">État mixte</div>
 
 Un <b>état mixte</b> est une combinaison convexe de matrices densité&nbsp;:
 
@@ -340,7 +251,7 @@ Un état mixte ne correspond à aucun vecteur $\lvert\psi\rangle$&nbsp;: ce n'es
 
 Il existe de nombreuses décompositions convexes d’un même état mixte. Par exemple, l’état maximalement mixte&nbsp;:
 
-<div id="gros">
+<div class="gros">
 
 $$
 \rho \\;=\\;\tfrac12\bigl(|0\rangle\langle0| + |1\rangle\langle1|\bigr)
@@ -358,7 +269,7 @@ La différence entre un état «&nbsp;pur&nbsp;» et un état «&nbsp;mixte&nbsp
 
 Comparons la superposition $\lvert+\rangle = \frac{1}{\sqrt2}\bigl(\lvert0\rangle + \lvert1\rangle\bigr)$ et le mélange à parts égales de $\lvert0\rangle$ et $\lvert1\rangle$&nbsp;:
 
-<div id="gros">
+<div class="gros">
 
 $$
 \rho_+ = \frac12\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \end{pmatrix}
@@ -374,6 +285,19 @@ $$
 </ul>
 
 Toute la différence tient aux cohérences. C'est pourquoi on ne peut pas lire une superposition comme «&nbsp;le système est en réalité dans $\lvert0\rangle$ ou dans $\lvert1\rangle$, on ignore simplement lequel&nbsp;»&nbsp;: cette lecture décrit le mélange, pas la superposition.
+
+<div class="dyn-fig">
+<div class="fig-titre">Deux sources, une question bien choisie</div>
+<div class="fo-melange"></div>
+<p class="dyn-cap">La source de gauche prépare toujours l'état |+⟩. Celle de droite tire à pile ou face et prépare |0⟩ ou |1⟩. Mesurez 0 ou 1&nbsp;: rien ne les sépare. Changez de question&nbsp;: tout les sépare.</p>
+</div>
+
+<div class="encadre intuition">
+<div class="encadre-titre">Une note et un bruit</div>
+
+Un accord de deux notes n'est pas «&nbsp;l'une ou l'autre, on ne sait pas laquelle&nbsp;»&nbsp;: les deux sonnent ensemble, avec un décalage précis entre elles. Ce décalage est la phase relative. Le mélange, c'est quelqu'un qui joue une seule des deux notes, choisie à pile ou face. Un micro qui compte les notes ne voit pas la différence. Une oreille qui écoute l'accord la voit tout de suite.
+
+</div>
 
 ## Sphère de Bloch
 
@@ -397,11 +321,12 @@ Remarquez le **demi-angle** $\frac{\theta}{2}$&nbsp;: un angle sur la sphère co
 
 Pour englober aussi les états mixtes, on passe par la matrice densité.
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Vecteur de Bloch</div>
 
 On définit le vecteur de Bloch $\vec{r} = (r_x,\\,r_y,\\,r_z)$ associé à un état $\rho$ par
 
-<div id="gros">
+<div class="gros">
 
 $$
 \rho = \frac12\bigl(\mathbb{I} + \vec{r}\\!\cdot\\!\vec{\sigma}\bigr)
@@ -418,7 +343,7 @@ où $\vec{\sigma} = (\hat X,\\,\hat Y,\\,\hat Z)$ est le triplet de matrices de 
 </div>
 
 Pour l'état pur de colatitude $\theta$ et de longitude $\varphi$, on retrouve $\vec r = (\sin\theta\cos\varphi,\\, \sin\theta\sin\varphi,\\, \cos\theta)$, un vecteur de norme $1$. Les composantes du vecteur de Bloch ont un sens simple&nbsp;: ce sont les valeurs moyennes des trois mesures $\hat X$, $\hat Y$ et $\hat Z$. Par exemple, la probabilité d'obtenir $0$ en mesurant dans la base de calcul est $\frac{1 + r\_z}{2}$. Enfin, on vérifie que $\mathrm{Tr}\\,\rho^2 = \frac{1 + |\vec r|^2}{2}$, de sorte que&nbsp;:
-<ul style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<ul>
 <li>les états purs ($|\vec r| = 1$) correspondent aux points de la surface&nbsp;;</li>
 <li>les états mixtes ($|\vec r| \lt 1$) se situent à l’intérieur&nbsp;;</li>
 <li>deux états orthogonaux apparaissent comme des points diamétralement opposés.</li>
@@ -433,8 +358,10 @@ Les vecteurs propres des trois matrices de Pauli occupent trois paires de points
 
 Chaque paire est une base orthonormée de $\mathcal{H}\_2$ et définit l'un des trois axes de la sphère.
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:400px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/blochsph.png" style="box-shadow:none;background:none;">
+<div class="dyn-fig">
+<div class="fig-titre">La sphère de Bloch, en main</div>
+<div class="fo-bloch"></div>
+<p class="dyn-cap">Faites glisser la sphère pour la voir sous un autre angle. Une <b>porte</b> la fait tourner autour d'un axe (en ocre)&nbsp;: c'est continu et réversible. Une <b>mesure</b> fait sauter la flèche sur un pôle&nbsp;: c'est brutal, et l'état de départ est perdu. Raccourcissez la flèche&nbsp;: les probabilités se rapprochent toutes de 50 %.</p>
 </div>
 
 Attention&nbsp;: ces trois axes sont perpendiculaires sur la sphère, mais cela ne veut pas dire que les trois bases sont «&nbsp;orthogonales&nbsp;» entre elles dans l'espace de Hilbert (cela n'aurait pas de sens, puisque chacune engendre déjà tout l'espace). D'après la règle du demi-angle, un angle droit sur la sphère correspond à une fidélité de $\frac12$&nbsp;: par exemple $\bigl|\langle 0\vert +\rangle\bigr|^2 = \frac12$. Les trois bases sont **mutuellement non biaisées**[^3]&nbsp;: un état de l'une donne des résultats parfaitement aléatoires lorsqu'on le mesure dans une autre. C'est exactement ce qu'on a vu en mesurant $\hat X$ sur $\lvert0\rangle$.
@@ -455,7 +382,7 @@ $$
 |\psi\rangle\_{\text{La Rochelle}}\\;\otimes\\;|\phi\rangle\_{\text{Paris}}
 $$
 où $|\psi\rangle$ désigne l’état du premier qubit et $|\phi\rangle$ celui du second. Une fois qu’un ordre conventionnel est adopté, il est d’usage de fusionner les deux kets en un seul&nbsp;:
-<div id="gros">
+<div class="gros">
 
 $$
 |\psi\rangle\_{\text{La Rochelle}}\otimes|\phi\rangle\_{\text{Paris}}
@@ -470,7 +397,7 @@ $$
 Cette expression est appelée un **état produit**&nbsp;; elle vit dans l’espace de Hilbert tensoriel $\mathcal{H}\_1\otimes \mathcal{H}\_2$. Ainsi, si $|\psi\rangle\in \mathcal{H}\_1$ possède la base $\\{|L\rangle,|R\rangle\\}$ et $|\phi\rangle\in \mathcal{H}\_2$ la base $\\{|P\rangle,|S\rangle\\}$, alors $|\psi\rangle\otimes|\phi\rangle$ appartient à $\mathcal{H}\_1\otimes \mathcal{H}\_2$ et la base combinée devient $\\{|LP\rangle,|LS\rangle,|RP\rangle,|RS\rangle\\}$.
 
 De même qu’un qubit unique peut passer par une porte (unitaire), un état produit peut être soumis à l’action d’un opérateur tensoriel
-<div id="gros">
+<div class="gros">
 
 $$
 \bigl(\hat A\_{\text{La Rochelle}}\otimes\hat B\_{\text{Paris}}\bigr)\\,
@@ -485,7 +412,8 @@ Si l’on prend $\hat A=\mathbb{I}$, on agit uniquement sur le qubit de Paris&nb
 La base de calcul $\\{|0\rangle,|1\rangle\\}$ d’un qubit se prolonge naturellement en une base de l’espace des deux qubits&nbsp;: $\\{|00\rangle,\\;|01\rangle,\\;|10\rangle,\\;|11\rangle\\}$.
 Un état général de deux qubits est donc une combinaison linéaire de ces quatre kets.
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Intrication</div>
 
 Lorsque les deux qubits **interagissent**, c'est-à-dire subissent une évolution unitaire qui ne s'écrit pas sous la forme $\hat A\otimes\hat B$, leur état peut devenir **intriqué**&nbsp;: il n'est alors plus possible de l'écrire comme un produit $|\psi\rangle\otimes|\phi\rangle$. L'exemple type est l'état de Bell
 $$
@@ -496,7 +424,7 @@ $$
 
 Pourquoi n'est-ce pas un état produit&nbsp;? Développons un produit quelconque&nbsp;:
 
-<div id="gros">
+<div class="gros">
 
 $$
 \begin{aligned}
@@ -517,7 +445,7 @@ Et l'état d'un seul des deux qubits&nbsp;? Supposons qu'Alice ne dispose que du
 
 **Le calcul direct.** Prenons un état quelconque $|e\rangle$ du premier qubit et cherchons la probabilité qu'Alice le trouve en mesurant. Sur la paire, cette mesure correspond au projecteur $|e\rangle\langle e|\otimes\mathbb{I}$&nbsp;: il agit sur le qubit d'Alice et laisse celui de Bob intact. Appliqué à l'état de Bell, il donne
 
-<div id="gros">
+<div class="gros">
 
 $$\bigl(|e\rangle\langle e|\otimes\mathbb{I}\bigr)|\Phi^+\rangle = \frac{1}{\sqrt2}\Bigl(\langle e|0\rangle\\;|e\rangle|0\rangle + \langle e|1\rangle\\;|e\rangle|1\rangle\Bigr).$$
 
@@ -525,7 +453,7 @@ $$\bigl(|e\rangle\langle e|\otimes\mathbb{I}\bigr)|\Phi^+\rangle = \frac{1}{\sqr
 
 La probabilité cherchée est le carré de la norme de ce vecteur. Or les deux vecteurs $|e\rangle|0\rangle$ et $|e\rangle|1\rangle$ sont orthogonaux, grâce au qubit de Bob&nbsp;: comme pour Pythagore, les carrés des normes s'additionnent, sans terme croisé&nbsp;:
 
-<div id="gros">
+<div class="gros">
 
 $$
 \begin{aligned}
@@ -544,7 +472,7 @@ l'état maximalement mixte, au centre de la sphère de Bloch. Quelle que soit la
 
 **La recette générale.** Ce calcul se systématise&nbsp;: c'est la **trace partielle** sur le second qubit, notée $\rho\_1 = \mathrm{Tr}\_2\\,\rho$. On part de la matrice densité de la paire, $\rho = |\Phi^+\rangle\langle\Phi^+|$, écrite dans la base $\\{|00\rangle, |01\rangle, |10\rangle, |11\rangle\\}$. On la découpe en quatre blocs $2\times2$, un pour chaque couple d'indices du premier qubit, et l'on remplace chaque bloc par sa trace&nbsp;:
 
-<div id="gros">
+<div class="gros">
 
 $$
 \rho = \frac12\left(\begin{array}{cc|cc}
@@ -593,7 +521,8 @@ $$
 
 Cette équation n’admet de solution que si les états sont identiques ($\langle\psi|\phi\rangle = 1$) ou orthogonaux ($\langle\psi|\phi\rangle = 0$).
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Pas de cloneur universel</div>
 
 Il en découle qu’un cloneur universel 🐑 capable de copier n’importe quel état est impossible.
 
@@ -603,9 +532,16 @@ En d’autres termes, une évolution unitaire, qui conserve les produits scalair
 
 La simple **linéarité** de la théorie suffit d'ailleurs à voir le problème. Un appareil qui copie $\lvert0\rangle$ et $\lvert1\rangle$ ($\lvert0\rangle\lvert0\rangle \mapsto \lvert00\rangle$ et $\lvert1\rangle\lvert0\rangle \mapsto \lvert11\rangle$) transforme forcément $\lvert+\rangle\lvert0\rangle$ en $\frac{1}{\sqrt2}\bigl(\lvert00\rangle + \lvert11\rangle\bigr)$, c'est-à-dire en l'état de Bell, et non en $\lvert+\rangle\lvert+\rangle = \frac12\bigl(\lvert00\rangle + \lvert01\rangle + \lvert10\rangle + \lvert11\rangle\bigr)$. Au lieu d'une copie, il fabrique de l'intrication.
 
+<div class="dyn-fig">
+<div class="fig-titre">La photocopieuse quantique</div>
+<div class="fo-clone"></div>
+<p class="dyn-cap">La machine sait copier |0⟩ et |1⟩. Chaque case donne la probabilité de trouver les deux qubits dans l'état indiqué par sa ligne et sa colonne. À gauche, deux vraies copies. À droite, ce que la machine produit vraiment&nbsp;: une superposition de deux copies réussies, pas la copie de la superposition.</p>
+</div>
+
 Pour cloner un état, l’appareil devrait accéder à toute l’information qui le caractérise sans le perturber. Les états classiques satisfont cette condition&nbsp;: ils peuvent être entièrement déterminés par une quantité finie d’information et restent intacts lors d’une mesure, de sorte qu’il suffit de les identifier puis de préparer un second système identique. Un état quantique inconnu, lui, ne peut pas être déterminé à partir d'un seul exemplaire&nbsp;: une mesure n'en livre qu'une information partielle (au plus un bit par qubit, d'après la borne de Holevo) et le perturbe. Il faudrait une infinité de copies identiques pour reconstituer $\alpha$ et $\beta$ par des statistiques… et ce sont précisément ces copies qu'on ne peut pas fabriquer.
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Pourquoi on ne peut pas cloner</div>
 
 Cette impossibilité fondamentale d’extraire toutes les informations sans perturber le système explique pourquoi un état quantique arbitraire ne peut jamais être cloné.
 
@@ -613,6 +549,13 @@ Cette impossibilité fondamentale d’extraire toutes les informations sans pert
 
 
 ## Téléportation quantique
+
+<div class="encadre intuition">
+<div class="encadre-titre">Un fax qui brûle l'original</div>
+
+Le nom évoque un corps qui disparaît ici et réapparaît là-bas. Rien de tel&nbsp;: aucune matière ne voyage. Bob possède déjà un qubit, vierge de toute information. Le protocole lui donne l'état de celui d'Alice, et le lui retire à elle. Et tant que le téléphone n'a pas sonné, Bob ne peut rien en faire.
+
+</div>
 
 La téléportation quantique est un autre phénomène étonnant. Il s’accorde parfaitement avec le théorème de non-clonage, puisqu’on y transfère un état sans jamais en créer de copie supplémentaire.
 
@@ -662,7 +605,7 @@ $$
 $$
 
 Le système complet est initialement dans l'état
-<div id="gros">
+<div class="gros">
 
 $$|\text{teleport}\rangle
 = |\psi\rangle\\,|\Phi^+\rangle
@@ -671,7 +614,7 @@ $$|\text{teleport}\rangle
 </div>
 On peut le développer pour bien distinguer la <span style="color:#006C65;">partie Alice</span> et la <span style="color:#970E53;">partie Bob</span>&nbsp;:
 
-<div id="gros">
+<div class="gros">
 
 $$
 |\text{teleport}\rangle
@@ -692,7 +635,7 @@ $$
 
 En réexprimant la partie Alice dans cette base (il suffit d'inverser ces quatre relations, par exemple $|00\rangle = \frac{1}{\sqrt2}(|\Phi^+\rangle + |\Phi^-\rangle)$, puis de regrouper les termes), on obtient l'identité qui contient tout le protocole&nbsp;:
 
-<div id="gros">
+<div class="gros">
 
 $$
 |\text{teleport}\rangle = \tfrac12\Bigl(
@@ -740,7 +683,8 @@ Alice téléphone alors à Bob et lui envoie deux bits d'information classique p
 
 Dans notre exemple, Alice envoie $01$ et Bob applique $\hat Z$&nbsp;: comme $\hat Z^2 = \mathbb{I}$, il obtient $\hat Z\hat Z|\psi\rangle = |\psi\rangle$. Il en va de même dans les autres cas, toutes les matrices de Pauli étant leur propre inverse (et $\hat X\hat Z$, égal à $\hat Y$ à une phase près, se corrige en appliquant $\hat X$ puis $\hat Z$). Dans $25\\,\\%$ des cas ($\Phi^+$), Bob n'a même rien à faire.
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Bilan de la téléportation</div>
 
 À l'issue du protocole, conformément au paradigme LOCC (opérations locales et communication classique), on a réalisé&nbsp;:
 $$|\psi\rangle\\,|\Phi^+\rangle \\;\longrightarrow\\;
@@ -749,9 +693,31 @@ où $|\text{Bell}\rangle$ est l'état de Bell obtenu par Alice. Une paire intriq
 
 </div>
 
+<div class="dyn-fig">
+<div class="fig-titre">Le protocole, étape par étape</div>
+<div class="fo-tele"></div>
+<p class="dyn-cap">Chaque disque est une coupe de la sphère de Bloch, |0⟩ en haut et |1⟩ en bas. Un point au centre signale un qubit sans état propre, parce qu'il est intriqué. Recommencez plusieurs fois&nbsp;: les petits carrés gardent la trace des résultats d'Alice, et les quatre couleurs sortent aussi souvent les unes que les autres.</p>
+</div>
+
 Trois remarques pour finir.
 <ul>
 <li><b>Rien ne va plus vite que la lumière.</b> Tant qu'il n'a pas reçu les deux bits, Bob ignore lequel des quatre cas s'est produit. Moyenné sur les quatre, son qubit est dans l'état $\frac14\sum_\sigma \sigma|\psi\rangle\langle\psi|\sigma^\dagger = \frac{\mathbb{I}}{2}$, l'état maximalement mixte, quel que soit $|\psi\rangle$&nbsp;: il n'apprend strictement rien. L'information n'arrive qu'avec le coup de téléphone.</li>
 <li><b>Rien n'est copié.</b> La mesure d'Alice a détruit l'état $|\psi\rangle$ de son côté (ses deux qubits sont désormais dans un état de Bell), conformément au théorème de non-clonage. La paire intriquée, elle, a été consommée.</li>
 <li><b>Deux bits suffisent.</b> Décrire $|\psi\rangle$ demanderait une infinité de bits, et pourtant seuls deux bits classiques ont transité&nbsp;: le reste a été transmis par les corrélations de la paire intriquée.</li>
 </ul>
+
+## À retenir
+
+1. Un état est un vecteur normé. Il évolue par rotation, sans hasard. Le hasard n'entre qu'avec la **mesure**, par la règle de Born.
+2. Une superposition n'est pas une ignorance. Une mesure bien choisie la distingue toujours d'un **mélange**.
+3. Un qubit est un point de la **sphère de Bloch**&nbsp;: en surface s'il est pur, à l'intérieur s'il est mixte. Deux états opposés sont parfaitement distinguables.
+4. Décrire un qubit demande une infinité de bits. En extraire plus d'**un seul** est impossible.
+5. Deux qubits **intriqués** forment un tout parfaitement connu dont chaque partie, seule, est totalement indéterminée.
+6. Un état inconnu **ne se copie pas**. Il se déplace&nbsp;: une paire intriquée et deux bits classiques suffisent à le téléporter.
+
+La suite&nbsp;: cette intrication est-elle une simple corrélation, comme celle de deux gants séparés&nbsp;? C'est la question d'[EPR](../epr/).
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/tqc/commun.js"></script>
+<script src="/js/quantique/outils.js"></script>
+<script src="/js/quantique/fondations.js"></script>

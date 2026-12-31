@@ -2,94 +2,12 @@
 title = "Épistémique vs. ontique"
 date = 2021-03-06T14:20:50+01:00
 weight = 3
-chapter = false
-hidden = false
+csscommun = ["maths.css", "dyn.css", "tqc.css", "quantique.css"]
 +++
 
 <style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-    #preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#grosseformule
-{
-    overflow-x: auto;
-}
-.svg-container {
-    position: relative;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 100%;
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 15px;
-}
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-.tableau-large
-{
-    overflow-x: auto;
-}
-.tableau-large table
-{
-    width: auto;
-    margin: 0 auto;
-}
-#screen
-{
-    display: block;
-    margin: 20px auto;
-    width: min(800px, 100%);
-    height: auto;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
+#screen { display: block; margin: 20px auto; width: min(800px, 100%); height: auto; }
 </style>
-
 
 # Épistémique vs. ontique
 
@@ -109,6 +27,13 @@ Réconcilier ces deux modes d'évolution, l'un continu et réversible, l'autre d
 
 Au cœur de ce problème se trouve une question en apparence simple&nbsp;: **que représente l'état quantique $\psi$&nbsp;?** Est-ce un objet physique, aussi réel qu'un champ électrique, ou seulement l'expression de ce que nous savons du système&nbsp;?
 
+
+<div class="encadre intuition">
+<div class="encadre-titre">La carte ou le territoire</div>
+
+La météo annonce 60 % de pluie. Ce nombre n'est pas dans le ciel, il est dans nos têtes&nbsp;: quand l'averse tombe, il saute à 100 %, et rien de physique n'a sauté. La température, elle, est dans l'air. Toute la question de cette page est là&nbsp;: $\psi$ ressemble-t-il au **60 %**, ou à la **température**&nbsp;?
+
+</div>
 
 ## Ontique ou épistémique&nbsp;?
 
@@ -204,13 +129,18 @@ Prenons alors deux états quantiques distincts, $|\psi\_1\rangle$ et $|\psi\_2\r
 <li>Si, au contraire, au moins une paire d'états a des distributions qui se recouvrent, un même état physique $\lambda$ peut se cacher derrière deux états quantiques différents. L'état quantique ne peut alors pas être une propriété physique&nbsp;: il ne décrit que notre connaissance. Le modèle est <b>ψ-épistémique</b>. C'est d'ailleurs la possibilité même du recouvrement qui fait d'un modèle un modèle épistémique&nbsp;: sans elle, où serait l'incertitude&nbsp;?</li>
 </ul>
 
-<div id="def">
-
-**Modèles ψ-ontiques et ψ-épistémiques (Harrigan et Spekkens, 2010).** Un modèle ontologique est **ψ-ontique** si, pour tous états quantiques distincts $|\psi\_1\rangle$ et $|\psi\_2\rangle$, les distributions $\mu\_1$ et $\mu\_2$ ne se recouvrent pas (leur recouvrement a une probabilité nulle). Il est **ψ-épistémique** sinon.
-
+<div class="dyn-fig">
+<div class="fig-titre">Peut-on remonter à l'état quantique&nbsp;?</div>
+<div class="on-lambda"></div>
+<p class="dyn-cap">Une préparation est choisie au hasard, et elle produit un état physique λ (le point sur l'axe). En violet, les λ qui ont pu venir des deux préparations. Réduisez le recouvrement à zéro&nbsp;: λ trahit toujours sa préparation.</p>
 </div>
 
-<br>
+<div class="bloc bloc-def">
+<div class="bloc-titre">Modèles ψ-ontiques et ψ-épistémiques</div>
+
+Un modèle ontologique est **ψ-ontique** si, pour tous états quantiques distincts $|\psi\_1\rangle$ et $|\psi\_2\rangle$, les distributions $\mu\_1$ et $\mu\_2$ ne se recouvrent pas (leur recouvrement a une probabilité nulle). Il est **ψ-épistémique** sinon.
+
+</div>
 
 Attention&nbsp;: cette distinction ne concerne que les modèles qui admettent une réalité sous-jacente $\lambda$. Les instrumentalistes, qui refusent de parler d'une telle réalité, se situent en dehors de ce cadre.
 
@@ -264,9 +194,10 @@ Les ψ-ontiques devaient passer pour de sacrés masochistes aux yeux des ψ-épi
 
 ### L'énoncé
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Pusey, Barrett et Rudolph</div>
 
-**Théorème PBR (Pusey, Barrett et Rudolph, 2012).** Considérons un modèle ontologique qui vérifie les trois hypothèses suivantes&nbsp;:
+Considérons un modèle ontologique qui vérifie les trois hypothèses suivantes&nbsp;:
 <ol>
 <li>tout système possède un état physique $\lambda$ (il existe une réalité sous-jacente)&nbsp;;</li>
 <li>deux systèmes préparés séparément ont des états physiques $\lambda_1$ et $\lambda_2$ statistiquement indépendants&nbsp;;</li>
@@ -276,8 +207,6 @@ Les ψ-ontiques devaient passer pour de sacrés masochistes aux yeux des ψ-épi
 Alors ce modèle est ψ-ontique&nbsp;: les distributions $\mu_\psi$ de deux états quantiques distincts ne se recouvrent jamais.
 
 </div>
-
-<br>
 
 Autrement dit, sous ces hypothèses somme toute assez raisonnables, l'état quantique est **réel**&nbsp;: quelle que soit la nature de l'état physique fondamental $\lambda$, celui-ci détermine $|\psi\rangle$ de manière unique. PBR est un théorème d'impossibilité (*no-go theorem*), comme ceux de Bell ou de Kochen-Specker&nbsp;: il ferme la porte aux modèles ψ-épistémiques réalistes[^3].
 
@@ -289,18 +218,24 @@ Remarquons l'asymétrie de la tâche&nbsp;: pour prouver que $\psi$ est épisté
 
 Que deux états **orthogonaux** aient des distributions disjointes n'a rien d'étonnant&nbsp;: une mesure peut les distinguer à coup sûr, donc aucun état physique $\lambda$ ne peut être compatible avec les deux. Pour des états **non orthogonaux**, c'est beaucoup plus troublant, car leurs distributions de résultats de mesure, elles, se recouvrent toujours.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Deux états non orthogonaux ont toujours un résultat en commun</div>
 
 En effet, si $\langle\psi\_1|\psi\_2\rangle \neq 0$, insérons la relation de fermeture d'une base quelconque, $\mathbb{1} = \int \mathrm{d}a\\,|a\rangle\langle a|$&nbsp;: on obtient $\int \mathrm{d}a\\,\langle\psi\_1|a\rangle\langle a|\psi\_2\rangle \neq 0$. Le produit $\langle\psi\_1|a\rangle\langle a|\psi\_2\rangle$ est donc non nul pour au moins un $a$, et comme la probabilité d'obtenir le résultat $a$ vaut $\rho\_i(a) = |\langle a|\psi\_i\rangle|^2$, on a $\rho\_1(a)\\,\rho\_2(a) \neq 0$&nbsp;: quelle que soit la mesure, au moins un résultat est possible pour les deux états.
 
 </div>
 
-<br>
-
 Moralité&nbsp;: les distributions des **résultats de mesure** de deux états non orthogonaux se recouvrent toujours, mais d'après PBR, les distributions des **états physiques** $\lambda$ ne se recouvrent jamais. L'explication «&nbsp;naturelle&nbsp;» de l'indiscernabilité des états non orthogonaux, par le recouvrement, n'est donc pas la bonne.
 
 
 ## La preuve de PBR, pas à pas
+
+<div class="encadre intuition">
+<div class="encadre-titre">Le candidat coincé</div>
+
+Un candidat passe un oral devant un examinateur sournois. Il y a quatre sujets possibles et quatre réponses, et chaque réponse est éliminatoire pour l'un des sujets. S'il sait quel sujet on lui a donné, il lui suffit d'éviter la mauvaise réponse. Mais s'il ne peut exclure **aucun** des quatre sujets, il n'ose plus rien dire. Or l'appareil de mesure, lui, répond toujours. C'est donc qu'il sait.
+
+</div>
 
 Le cœur de la preuve tient sur un exemple, que nous allons suivre en détail&nbsp;: une paire d'états non orthogonaux d'un système à deux niveaux (un *qubit*). PBR généralisent ensuite l'argument à une paire quelconque.
 
@@ -330,7 +265,7 @@ D'après l'hypothèse d'indépendance, les deux états physiques $\lambda\_1$ et
 
 Les deux systèmes sont ensuite réunis et mesurés **ensemble**, dans la base orthonormée suivante, formée d'états intriqués&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \begin{aligned}
@@ -404,15 +339,20 @@ L'appareil de mesure n'a accès qu'aux états physiques $\lambda\_1$ et $\lambda
 
 Or l'appareil doit bien donner l'un des quatre résultats&nbsp;! **Contradiction.** L'hypothèse de départ est donc fausse&nbsp;: les distributions de $|0\rangle$ et de $|+\rangle$ ne peuvent pas se recouvrir.
 
-On peut aussi le dire ainsi&nbsp;: si le recouvrement existait, l'appareil serait, dans une fraction $q^2$ des cas, incapable de «&nbsp;savoir&nbsp;» quelle préparation a été utilisée, et il prendrait alors forcément le risque de produire un résultat que la mécanique quantique interdit.
-
-<div id="preuve">
-
-**Pour aller plus loin&nbsp;: le cas général.** Pour deux états quelconques $|\psi\_1\rangle$ et $|\psi\_2\rangle$, d'autant plus difficiles à distinguer qu'ils sont proches, deux copies ne suffisent plus. PBR utilisent alors $n$ copies indépendantes, qui donnent $2^n$ préparations possibles, et construisent une mesure conjointe à $2^n$ résultats dont chacun exclut l'une de ces préparations. Plus les états sont proches, plus il faut de copies, mais l'argument reste le même&nbsp;: dans la fraction $q^n$ des cas où tous les $\lambda\_i$ tombent dans la région de recouvrement, aucun résultat n'est permis.
-
+<div class="dyn-fig">
+<div class="fig-titre">L'appareil coincé</div>
+<div class="on-pbr"></div>
+<p class="dyn-cap">Supposons un recouvrement Δ. Chaque système tire son état physique de son côté. Chaque préparation encore possible interdit une réponse. Quand les deux points tombent dans Δ, il ne reste plus rien à répondre. Le seul moyen de l'éviter à coup sûr&nbsp;: régler <i>q</i> sur zéro.</p>
 </div>
 
-<br>
+On peut aussi le dire ainsi&nbsp;: si le recouvrement existait, l'appareil serait, dans une fraction $q^2$ des cas, incapable de «&nbsp;savoir&nbsp;» quelle préparation a été utilisée, et il prendrait alors forcément le risque de produire un résultat que la mécanique quantique interdit.
+
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Le cas général</div>
+
+Pour deux états quelconques $|\psi\_1\rangle$ et $|\psi\_2\rangle$, d'autant plus difficiles à distinguer qu'ils sont proches, deux copies ne suffisent plus. PBR utilisent alors $n$ copies indépendantes, qui donnent $2^n$ préparations possibles, et construisent une mesure conjointe à $2^n$ résultats dont chacun exclut l'une de ces préparations. Plus les états sont proches, plus il faut de copies, mais l'argument reste le même&nbsp;: dans la fraction $q^n$ des cas où tous les $\lambda\_i$ tombent dans la région de recouvrement, aucun résultat n'est permis.
+
+</div>
 
 
 ## Que conclure&nbsp;?
@@ -430,3 +370,16 @@ Pour qui veut à la fois une réalité sous-jacente et une description fidèle d
 Parmi les ψ-ontiques purs et durs ($\lambda \equiv |\psi\rangle$), certains vont plus loin et acceptent de prendre au sérieux l'espace de grande dimension dans lequel évolue la fonction d'onde, pour regagner la localité et la séparabilité des états. En admettant que notre espace à trois dimensions n'est que l'ombre d'un espace multidimensionnel dans lequel évolue la fonction d'onde, on évacue en effet toutes les difficultés (dimensions supplémentaires mises à part), du moins jusqu'à la mesure...<br>
 [**La page sur l'ontologie à 3N dimensions**](../3ndimensions/) explique l'attrait de ce compromis, et ses limites.
 {{%/notice%}}
+
+## À retenir
+
+1. La théorie quantique a deux règles d'évolution, l'une douce, l'autre brutale. Savoir quand l'une remplace l'autre, c'est le **problème de la mesure**.
+2. Si $\psi$ est une **connaissance**, la réduction n'est qu'une mise à jour, et le problème se dissout.
+3. Un modèle est ψ-épistémique si un même état physique peut se cacher derrière deux états quantiques. Il est ψ-ontique si la réalité détermine toujours $\psi$.
+4. Le théorème **PBR** exclut le premier cas, à condition d'admettre une réalité sous-jacente et l'indépendance des préparations.
+5. On peut encore y échapper, en refusant l'une de ces deux hypothèses. Mais on ne peut plus dire simplement «&nbsp;$\psi$ n'est que de l'ignorance&nbsp;».
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/tqc/commun.js"></script>
+<script src="/js/quantique/outils.js"></script>
+<script src="/js/quantique/ontique.js"></script>

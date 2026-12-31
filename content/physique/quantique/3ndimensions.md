@@ -2,123 +2,8 @@
 title = "3N dimensions"
 date = 2021-03-06T14:20:50+01:00
 weight = 7
-chapter = false
-hidden = false
+csscommun = ["maths.css", "dyn.css", "tqc.css", "quantique.css"]
 +++
-
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#axiom
-{
-    background-color:#E5F3E0;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#gros
-{
-    overflow-x: auto;
-    margin-top:-0.5em;
-    margin-bottom:-0.5em;
-}
-.svg-container
-{
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 2px;
-}
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
-
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-ul
-{
-margin-top:0em;
-}
-.tableau-large
-{
-    overflow-x: auto;
-}
-.tableau-large table
-{
-    width: auto;
-    min-width: 34rem;
-    margin: 0 auto;
-}
-@media (max-width: 480px)
-{
-    #body-inner .anchor { display: none; }
-}
-.renvoi
-{
-    font-size: 0.9em;
-    color: #004D80;
-    margin-top: -0.4em;
-}
-.renvoi a
-{
-    color: #004D80 !important;
-    text-decoration: underline;
-}
-</style>
 
 # Une ontologie à 3N dimensions
 
@@ -129,6 +14,13 @@ Supposons que la fonction d'onde $\psi$ décrive quelque chose de **réel**, com
 
 Le **réalisme de la fonction d'onde**, défendu notamment par David Albert, Barry Loewer, Jill North et Alyssa Ney, prend cette remarque au sérieux&nbsp;: l'objet fondamental de la physique quantique serait un champ, la fonction d'onde, qui vit dans un espace de très grande dimension. Notre espace à trois dimensions, et les objets qui semblent s'y trouver, n'en seraient qu'une sorte d'ombre.
 
+<div class="encadre intuition">
+<div class="encadre-titre">L'ombre et l'objet</div>
+
+Deux objets différents peuvent projeter la même ombre au sol, et la même ombre au mur. Qui ne voit que les ombres les croira identiques. Certains philosophes pensent que nous en sommes là&nbsp;: les particules seraient les **ombres**, et l'objet vivrait dans un espace bien plus grand.
+
+</div>
+
 Dans l'article qui sert de fil à cette page, Alyssa Ney examine les trois arguments habituellement avancés en faveur de cette position. Sa conclusion est plus nuancée qu'on ne pourrait l'attendre d'une de ses défenseuses&nbsp;: aucun des trois n'impose le réalisme de la fonction d'onde, et le meilleur d'entre eux en fait seulement un cadre de pensée simple et commode.
 
 <p class="renvoi">↔ Voir aussi&nbsp;: <a href="../epistovsonto/#les-ψ-ontiques-des-masochistes">les familles de ψ-ontiques</a>, et <a href="../epr/">EPR</a> pour les autres façons de faire avec la non-localité</p>
@@ -137,7 +29,15 @@ Dans l'article qui sert de fil à cette page, Alyssa Ney examine les trois argum
 
 ### L'espace des configurations
 
-Décrire la position de $N$ particules, c'est donner les trois coordonnées de chacune, soit $3N$ nombres $(\mathbf r\_1, \mathbf r\_2, \dots, \mathbf r\_N)$. Chaque disposition possible des particules est donc un **point** d'un espace à $3N$ dimensions, l'**espace des configurations**. Cette idée n'est pas propre à la quantique&nbsp;: c'est l'«&nbsp;arène&nbsp;» de la mécanique de Lagrange, où l'évolution de tout un système devient le mouvement d'un seul point (voir [Lagrange et Hamilton](../../meca/#lagrange-et-hamilton)).
+Décrire la position de $N$ particules, c'est donner les trois coordonnées de chacune, soit $3N$ nombres $(\mathbf r\_1, \mathbf r\_2, \dots, \mathbf r\_N)$. Chaque disposition possible des particules est donc un **point** d'un espace à $3N$ dimensions, l'**espace des configurations**. Cette idée n'est pas propre à la quantique&nbsp;: c'est l'«&nbsp;arène&nbsp;» de la mécanique de Lagrange, où l'évolution de tout un système devient le mouvement d'un seul point (voir [Trois arènes pour un même mouvement](../../meca/hamilton/#trois-arènes-pour-un-même-mouvement)).
+
+Pour le voir, prenons un monde minuscule&nbsp;: deux billes sur un fil. Leur disposition tient en deux nombres, donc en un point du plan.
+
+<div class="dyn-fig">
+<div class="fig-titre">Deux billes, un seul point</div>
+<div class="tn-billes"></div>
+<p class="dyn-cap">À gauche, le monde tel qu'on le voit. À droite, le même monde dans l'espace des configurations. Glissez les billes ou le point, puis lancez le mouvement&nbsp;: deux billes qui se heurtent, c'est un point qui rebondit dans un triangle.</p>
+</div>
 
 En mécanique quantique, la fonction d'onde de $N$ particules attribue un nombre complexe $\psi(\mathbf r\_1, \dots, \mathbf r\_N)$ à chaque configuration, et non à chaque point de l'espace ordinaire. D'après la règle de Born, $|\psi(\mathbf r\_1, \dots, \mathbf r\_N)|^2$ donne la densité de probabilité de trouver **à la fois** la particule 1 en $\mathbf r\_1$, la particule 2 en $\mathbf r\_2$, etc. C'est la traduction, pour des positions, du produit tensoriel qui sert à décrire un système composé (axiome 3 des [Notions fondamentales](../fondations/#un-jeu-daxiomes)).
 
@@ -155,10 +55,16 @@ Ney juge l'argument insuffisant, pour deux raisons. D'abord, on ne peut pas lire
 
 Préparons deux particules dans l'état singulet de spin, $\frac{1}{\sqrt2}\bigl(\lvert\uparrow\downarrow\rangle - \lvert\downarrow\uparrow\rangle\bigr)$, et envoyons-les dans des directions opposées, vers deux appareils de Stern-Gerlach qui les dévient vers le haut ou vers le bas selon leur spin sur l'axe $z$.
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/doublestern.png" style="box-shadow:none;background:none;">
+<div class="svg-container">
+<svg viewBox="0 0 640 230" role="img" aria-label="Une source envoie deux particules vers deux appareils de Stern-Gerlach. À gauche, la particule 1 est déviée vers A ou vers B. À droite, la particule 2 est déviée vers C ou vers D. Les chemins A et D vont ensemble, ainsi que B et C." style="width:100%;max-width:640px;height:auto;font-family:'Work Sans',sans-serif;">
+<g fill="none" stroke-width="3" stroke-linecap="round"><path d="M296 109H215C160 109 120 85 62 50" stroke="#970E53"/><path d="M344 109H425C480 109 520 135 578 172" stroke="#970E53"/><path d="M296 117H215C160 117 120 140 62 172" stroke="#0B4F7C" stroke-dasharray="7 6"/><path d="M344 117H425C480 117 520 90 578 50" stroke="#0B4F7C" stroke-dasharray="7 6"/></g>
+<g fill="#E8EDF3" stroke="#64748B" stroke-width="1.6"><path d="M165 58H235V84L200 98L165 84Z"/><path d="M165 168H235V136H165Z"/><path d="M405 58H475V84L440 98L405 84Z"/><path d="M405 168H475V136H405Z"/></g>
+<rect x="294" y="94" width="52" height="38" rx="8" fill="#F1ECF8" stroke="#6B4FA0" stroke-width="2"/><text x="320" y="118" text-anchor="middle" font-size="13" fill="#6B4FA0">source</text>
+<g font-size="13" fill="#64748B" text-anchor="middle"><text x="200" y="76">N</text><text x="200" y="157">S</text><text x="440" y="76">N</text><text x="440" y="157">S</text><text x="200" y="205">particule 1</text><text x="440" y="205">particule 2</text></g>
+<g font-size="17" font-weight="700" fill="#fff" text-anchor="middle"><circle cx="46" cy="42" r="16" fill="#970E53"/><text x="46" y="48">A</text><circle cx="46" cy="180" r="16" fill="#0B4F7C"/><text x="46" y="186">B</text><circle cx="594" cy="42" r="16" fill="#0B4F7C"/><text x="594" y="48">C</text><circle cx="594" cy="180" r="16" fill="#970E53"/><text x="594" y="186">D</text></g>
+</svg>
 </div>
-<p class="legende">Deux particules intriquées traversent chacune un appareil de Stern-Gerlach. La particule 1 arrive en A (spin en haut) ou en B (spin en bas), la particule 2 en C ou en D.</p>
+<p class="legende">Deux particules intriquées traversent chacune un appareil de Stern-Gerlach. La particule 1 arrive en A (spin en haut) ou en B (spin en bas), la particule 2 en C ou en D. Dans l'état singulet, les chemins vont par deux&nbsp;: A avec D (trait plein), B avec C (tirets).</p>
 
 Les particules s'intriquent avec leur trajectoire&nbsp;: leurs positions deviennent corrélées comme l'étaient leurs spins. L'état final est
 
@@ -206,6 +112,12 @@ Plaçons-nous maintenant dans l'espace des configurations à $3 \times 2 = 6$ di
 
 Vus comme des champs sur cet espace, $\psi$ et $\psi^{\prime}$ sont bien différents&nbsp;: $\psi$ n'a de composantes qu'en AD et BC, alors que $\psi^{\prime}$ en a aux quatre points. La corrélation, invisible en trois dimensions, est inscrite dans la **forme** même du champ à six dimensions. C'est l'argument de l'intrication, défendu notamment par Jill North&nbsp;: pour rendre compte des états intriqués, il faudrait passer à l'espace des configurations.
 
+<div class="dyn-fig">
+<div class="fig-titre">Mêmes ombres, objets différents</div>
+<div class="tn-ombres"></div>
+<p class="dyn-cap">Au centre, la probabilité de trouver la particule 1 ici <b>et</b> la particule 2 là. Sur les bords, ce que voit chacun de son côté. Faites passer la corrélation de 0 à 100 %&nbsp;: la carte change du tout au tout, les ombres ne frémissent pas. (Un simple mélange de AD et de BC donnerait la même carte&nbsp;: ce qui le distingue de l'état intriqué, c'est la phase, que cette figure ne montre pas.)</p>
+</div>
+
 On retrouve ici la grille de la [théorie-jouet de Spekkens](../spekkens/#deux-systèmes-élémentaires), qui n'est rien d'autre que l'espace des configurations d'une paire de systèmes élémentaires&nbsp;: un état produit et un état corrélé y sont bien distincts, alors que leurs marginales, projetées sur chaque axe, peuvent être identiques.
 
 ### L'objection de Ney&nbsp;: d'autres ontologies font aussi bien
@@ -224,15 +136,15 @@ Toutes ces approches distinguent $\psi$ de $\psi^{\prime}$ sans quitter l'espace
 
 ### Deux propriétés désirables
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Séparabilité</div>
 
 Une description du monde est <b>séparable</b> si, d'une part, elle est faite d'objets situés dans des régions distinctes, chacun ayant son propre état, et si, d'autre part, tout ce qui est vrai d'une réunion de régions R<sub>1</sub>∪R<sub>2</sub> découle de ce qui est vrai de R<sub>1</sub> et de R<sub>2</sub> pris séparément.
 
 </div>
 
-<br>
-
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Localité</div>
 
 Une description du monde est <b>locale</b> si un objet ne peut agir que là où il se trouve&nbsp;: une influence ne peut se propager que de proche en proche, sans action instantanée à distance.
 
@@ -272,7 +184,8 @@ Au terme de son examen, Ney tire un bilan modeste.
 <li><b>Le troisième argument</b> est le seul qui le singularise&nbsp;: c'est la seule ontologie à la fois séparable et locale. Mais il ne fournit que des raisons pratiques (simplicité, intuitivité), pas une preuve.</li>
 </ul>
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Le verdict d'Alyssa Ney</div>
 
 Selon Ney, il est raisonnable de **travailler** avec l'ontologie de la fonction d'onde et de la développer, mais rien n'autorise encore à **croire** que le monde est fondamentalement un champ dans un espace à $3N$ dimensions. Le monde est étrange, d'une manière ou d'une autre, mais nous ne savons pas encore de quelle manière.
 
@@ -287,3 +200,16 @@ Elle précise aussi le domaine de validité de l'approche. Le réalisme de la fo
 On pourrait aller encore plus loin dans l'abstraction&nbsp;: plutôt qu'un champ sur l'espace des configurations, le monde serait simplement un vecteur de l'espace de Hilbert. C'est la position que Sean Carroll et Ashmeet Singh ont baptisée, avec humour, «&nbsp;everettisme enragé&nbsp;» (*Mad-Dog Everettianism*). Elle est encore plus simple, et l'espace de Hilbert est plus général que l'espace des configurations.
 
 Mais elle ne peut pas s'appuyer sur l'argument de la séparabilité&nbsp;: un vecteur de l'espace de Hilbert n'est pas fait d'objets situés dans des régions distinctes. Elle a besoin d'un autre argument (Carroll invoque la simplicité et l'unification), et il reste à comprendre comment notre monde à trois dimensions pourrait émerger d'un unique vecteur. Pour Ney, cette piste mérite d'être explorée, au même titre que les autres, mais sans plus de certitude.
+
+## À retenir
+
+1. La fonction d'onde de $N$ particules n'est pas un champ dans notre espace. C'est un champ sur l'**espace des configurations**, à $3N$ dimensions.
+2. Un point de cet espace, c'est la disposition de **tout** le système d'un coup.
+3. Deux états différents peuvent avoir les **mêmes ombres** à trois dimensions. L'intrication est dans la carte, pas dans les ombres.
+4. Prendre cette carte pour la réalité rend le monde de nouveau **séparable et local**. Le prix&nbsp;: notre espace n'est plus fondamental.
+5. Rien n'y oblige. D'autres descriptions gardent nos trois dimensions, et sacrifient la séparabilité ou la localité.
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/tqc/commun.js"></script>
+<script src="/js/quantique/outils.js"></script>
+<script src="/js/quantique/dimensions.js"></script>

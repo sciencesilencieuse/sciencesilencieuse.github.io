@@ -2,306 +2,8 @@
 title = "Contextualité"
 date = 2021-03-06T14:20:50+01:00
 weight = 6
+csscommun = ["maths.css", "dyn.css", "tqc.css", "quantique.css"]
 +++
-
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#axiom
-{
-    background-color:#E5F3E0;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#gros
-{
-    overflow-x: auto;
-    margin-top:-0.5em;
-    margin-bottom:-0.5em;
-}
-.svg-container
-{
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 2px;
-}
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-/* Pour rétablir le comportement de details */
-details > summary:first-of-type {
-  display: list-item;     /* remet le triangle + l’accessibilité */
-  cursor: pointer;        /* optionnel : feedback visuel */
-}
-
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-ul
-{
-margin-top:0em;
-}
-.tableau-large
-{
-    overflow-x: auto;
-}
-.tableau-large table
-{
-    width: auto;
-    min-width: 34rem;
-    margin: 0 auto;
-}
-@media (max-width: 480px)
-{
-    #body-inner .anchor { display: none; }
-}
-.renvoi
-{
-    font-size: 0.9em;
-    color: #004D80;
-    margin-top: -0.4em;
-}
-.renvoi a
-{
-    color: #004D80 !important;
-    text-decoration: underline;
-}
-</style>
-<style>
-.bio
-{
-    max-width: 36rem;
-    margin: 1.3em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.7em 1.2em 0.5em 1.2em;
-    font-size: 0.92em;
-    line-height: 1.5;
-}
-.bio-tete
-{
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0 1em;
-}
-.bio-nom
-{
-    font-weight: bold;
-    color: #006C65;
-    font-size: 1.08em;
-}
-.bio-dates
-{
-    color: #64748b;
-    font-size: 0.92em;
-}
-.bio-frise
-{
-    position: relative;
-    height: 5px;
-    background: #D3E6E4;
-    border-radius: 3px;
-    margin: 0.5em 0 1.3em 0;
-}
-.bio-frise::before, .bio-frise::after
-{
-    position: absolute;
-    top: 7px;
-    font-size: 0.72em;
-    color: #94a3b8;
-}
-.bio-frise::before { content: "1600"; left: 0; }
-.bio-frise::after { content: "2000"; right: 0; }
-.bio-frise span
-{
-    position: absolute;
-    top: -1px;
-    height: 7px;
-    background: #006C65;
-    border-radius: 4px;
-}
-.bio p
-{
-    margin: 0.2em 0 0.3em 0;
-}
-.fig-commandes
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #334155;
-    margin: 0.2em 0 0.4em 0;
-}
-.fig-commandes button
-{
-    font: inherit;
-    padding: 0.2em 0.9em;
-    margin: 0.2em 0.3em;
-    border: 1px solid #94a3b8;
-    border-radius: 6px;
-    background: #fff;
-    color: #004D80;
-    cursor: pointer;
-}
-.fig-commandes button:hover
-{
-    background: #F1F5F9;
-}
-.fig-commandes label
-{
-    display: inline;
-    font-weight: normal !important;
-}
-.fig-commandes input[type=range]
-{
-    display: inline-block;
-    accent-color: #970E53;
-    vertical-align: middle;
-    width: 11em;
-    max-width: 60%;
-    margin: 0 0.4em;
-    padding: 0;
-    border: none;
-    box-shadow: none;
-    height: auto;
-}
-.tableau-large td:nth-child(n+2)
-{
-    white-space: nowrap;
-}
-.video-fig
-{
-    margin: 15px auto 2px auto;
-    width: 640px;
-    max-width: 100%;
-}
-.video-fig video
-{
-    width: 100%;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-}
-#preuve ol
-{
-    margin-top: 0.3em;
-}
-.ising
-{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px 24px;
-    margin-top: 15px;
-}
-.ising canvas
-{
-    width: min(400px, 100%);
-    height: auto;
-    image-rendering: pixelated;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-}
-.pj-choix
-{
-    margin-bottom: 0.3em;
-}
-.pj-choix button
-{
-    font-family: Georgia, 'Times New Roman', serif !important;
-    font-weight: bold;
-    padding: 0.1em 0.45em !important;
-    margin: 0.15em 0.1em !important;
-}
-.pj-choix button.actif
-{
-    background: #EEF3F7 !important;
-    border-color: #004D80 !important;
-    box-shadow: inset 0 0 0 1px #004D80;
-}
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-.texte-markov
-{
-    font-family: Georgia, 'Times New Roman', serif;
-    font-style: italic;
-    color: #334155;
-    background: #fff;
-    border-radius: 8px;
-    padding: 0.5em 0.9em;
-    margin: 0.4em 0;
-}
-h1
-{
-overflow-x:auto;
-}
-</style>
-
 
 <h1>La contextualité et le théorème de Kochen-Specker</h1>
 
@@ -311,13 +13,21 @@ La mécanique quantique ne promet rien de tel&nbsp;: elle ne donne que les proba
 
 Encore faut-il dire précisément ce que cela signifie. C'est l'objet de la première partie&nbsp;; les suivantes en donnent des preuves que l'on peut tenir dans le creux de la main, avant de revenir à Bell et à GHZ, qui apparaîtront comme des cas particuliers.
 
+<div class="encadre intuition">
+<div class="encadre-titre">Un sondage impossible à dépouiller</div>
+
+Vous interrogez quelqu'un par paires de questions. Chaque paire de réponses est cohérente. Mais quand vous essayez de remplir une fiche unique qui réponde à **toutes** les questions à la fois, vous n'y arrivez pas, quoi que vous écriviez. La personne ne ment pas&nbsp;: c'est la fiche qui n'existe pas. La contextualité, c'est cela&nbsp;: des vues partielles parfaites, et pas de vue d'ensemble.
+
+</div>
+
 ## Qu'est-ce que la contextualité&nbsp;?
 
 ### Les contextes de mesure
 
 Deux observables $A$ et $B$ sont **compatibles** lorsqu'elles commutent&nbsp;: $AB=BA$. Elles possèdent alors une base commune de vecteurs propres, si bien qu'on peut les mesurer ensemble, dans une même expérience, et que mesurer l'une ne perturbe pas le résultat de l'autre (les observables et leurs projecteurs sont définis dans les [axiomes](../fondations/#un-jeu-daxiomes) de la page Notions fondamentales).
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Contexte de mesure</div>
 <p>Un <b>contexte de mesure</b> est un ensemble d'observables deux à deux compatibles, que l'on mesure ensemble dans une même expérience.</p>
 </div>
 
@@ -347,9 +57,8 @@ En physique classique, cette situation n'existe pas&nbsp;: toutes les grandeurs 
 
 Supposons que les résultats de mesure révèlent des valeurs préexistantes (c'est le plan du [test de Bell](../epr/#le-test-de-bell), où chaque jumeau avait en poche une réponse à chaque question). La figure pose alors une question nette&nbsp;: la valeur révélée pour $A$ est-elle **la même** selon qu'on la mesure avec $B$ ou avec $C$&nbsp;? Répondre oui, c'est faire l'hypothèse de non-contextualité. Détaillons les deux étages de cette hypothèse.
 
-<div id="def">
-
-<b>Modèle non contextuel à valeurs définies</b> 
+<div class="bloc bloc-def">
+<div class="bloc-titre">Modèle non contextuel à valeurs définies</div>
 
 C'est un modèle qui attribue à chaque observable $A$ une valeur $v(A)$ telle que&nbsp;:
 
@@ -373,9 +82,8 @@ Pourquoi croire à la non-contextualité&nbsp;? Dans le test de Bell, c'est la d
 
 Le troisième point prévient un contresens fréquent. **La contextualité ne dit pas que les statistiques d'une mesure dépendent du contexte&nbsp;: elles n'en dépendent pas.** Elle dit qu'il est impossible d'expliquer ces statistiques par des valeurs préexistantes qui n'en dépendraient pas non plus.
 
-<div id="theo">
-
-<b>Contextualité</b> 
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Contextualité</div>
 
 Une théorie est contextuelle si ses prédictions ne peuvent être reproduites par aucun modèle non contextuel à valeurs définies. Le théorème de Kochen-Specker affirme que la mécanique quantique est contextuelle, dès que l'espace des états est de dimension au moins $3$.
 
@@ -414,6 +122,12 @@ Ils croient avoir mal deviné. Le mal est plus profond&nbsp;: si deux coffrets o
 </svg>
 </div>
 <p class="legende">Chaque paire de coffrets (chaque contexte) obéit à la règle « un plein, un vide ». Si le premier est plein, le deuxième est vide&nbsp;; le troisième devrait alors différer des deux à la fois.</p>
+
+<div class="dyn-fig">
+<div class="fig-titre">Tentez votre chance</div>
+<div class="ct-coffrets"></div>
+<p class="dyn-cap">Changez votre prédiction autant que vous voulez, vous perdrez toujours. Essayez ensuite avec des coffrets ordinaires, remplis d'avance au hasard&nbsp;: vous gagnez une fois sur quatre. C'est à cela qu'on reconnaît des coffrets qui avaient un contenu.</p>
+</div>
 
 Le conte contient déjà, en miniature, tout ce qui fait la contextualité.
 
@@ -506,9 +220,8 @@ Et pourtant, la mécanique quantique remplit la grille. Prenons deux qubits et n
 
 Sur chaque ligne, le produit des trois observables est l'identité&nbsp;; sur les deux premières colonnes aussi&nbsp;; sur la troisième, c'est l'opposé de l'identité. Si l'on mesure les trois observables d'une ligne, le produit des trois résultats vaut donc $+1$ à coup sûr, et pour la troisième colonne $-1$ à coup sûr, **quel que soit l'état des deux qubits**.
 
-<div id="preuve">
-<details>
-<summary>vérifier les produits</summary>
+<details class="encadre calcul">
+<summary class="encadre-titre">Vérifier les produits</summary>
 
 Tout repose sur les relations $XY=\mathrm{i}Z$ et $YX=-\mathrm{i}Z$, d'où $XYZ=\mathrm{i}$ et $YXZ=-\mathrm{i}$ (fois l'identité), et sur le fait que le carré d'une matrice de Pauli est l'identité. Les observables de qubits différents commutent toujours.
 
@@ -519,7 +232,6 @@ Les deux premières colonnes donnent $X\_1\cdot Y\_2\cdot X\_1Y\_2=1$ et $X\_2\c
 Quant à la compatibilité&nbsp;: deux produits comme $X\_1X\_2$ et $Y\_1Y\_2$ commutent, car échanger $X$ et $Y$ coûte un signe sur chaque qubit, et les deux signes se compensent.
 
 </details>
-</div>
 
 Un modèle non contextuel devrait attribuer à chacune des neuf observables une valeur $\pm1$, la même dans sa ligne et dans sa colonne, en respectant les six produits. C'est exactement l'énigme de la grille&nbsp;: elle n'a pas de solution. **Aucun modèle non contextuel ne reproduit les prédictions quantiques pour ces neuf observables.**
 
@@ -533,9 +245,8 @@ L'expérience a été réalisée en 2009 à Innsbruck sur deux ions calcium pié
 
 Le résultat général se formule avec les observables les plus élémentaires, les **projecteurs**, qui posent une question à réponse oui ($1$) ou non ($0$)&nbsp;: « le système est-il dans l'état $|e\rangle$&nbsp;? ». Les projecteurs sur les vecteurs d'une même base orthonormée commutent et leur somme est l'identité&nbsp;: mesurés ensemble, exactement un répond oui.
 
-<div id="theo">
-
-<b>Théorème de Kochen-Specker (1967)</b> 
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Kochen-Specker</div>
 
 Dans un espace de Hilbert de dimension au moins $3$, il est impossible d'attribuer à chaque projecteur de rang $1$ une valeur $0$ ou $1$, indépendante de la base dans laquelle on le mesure, de façon que dans chaque base orthonormée exactement un projecteur reçoive la valeur $1$.
 
@@ -575,7 +286,7 @@ En dimension $3$, l'énoncé devient un problème de coloriage. Pour une particu
 </div>
 <p class="legende">La règle « $1$-$0$-$1$ ». Une même direction appartient à une infinité de triades (on peut faire tourner les deux autres axes autour d'elle). La non-contextualité exige qu'elle porte la même valeur dans toutes.</p>
 
-Il faudrait donc colorier toutes les directions de l'espace en deux couleurs de sorte que chaque triade orthogonale contienne exactement une direction « $0$ ». Le théorème dit que c'est impossible, et il suffit même d'un nombre fini de directions bien choisies pour faire échouer tout coloriage. La preuve originale en utilisait $117$. La course à la preuve la plus courte était lancée&nbsp;: $33$ directions pour Asher Peres en 1991, $31$ pour John Conway et Simon Kochen. On sait qu'il en faut au moins $22$.
+Il faudrait donc colorier toutes les directions de l'espace en deux couleurs de sorte que chaque triade orthogonale contienne exactement une direction « $0$ ». Le théorème dit que c'est impossible, et il suffit même d'un nombre fini de directions bien choisies pour faire échouer tout coloriage. La preuve originale en utilisait $117$. La course à la preuve la plus courte était lancée&nbsp;: $33$ directions pour Asher Peres en 1991, $31$ pour John Conway et Simon Kochen. On ne sait toujours pas si l'on peut descendre plus bas. Des recherches exhaustives par ordinateur ont montré en 2023 qu'il en faut au moins $24$ [🌐](https://arxiv.org/abs/2306.13319).
 
 <div class="svg-container">
 <svg viewBox="0 0 600 352" role="img" aria-label="Un cube vu en perspective, avec les points où les 33 directions de Peres le traversent. Sur chaque face, neuf points forment une grille de trois sur trois ; s'y ajoutent les milieux des arêtes." style="width:100%;max-width:600px;height:auto;">
@@ -753,9 +464,8 @@ $\displaystyle p(A_1)+p(A_2)+p(A_3)+p(A_4)+p(A_5)\ \leqslant\ 2 .$
 
 La mécanique quantique fait mieux&nbsp;: en choisissant bien l'état et les cinq directions, la somme atteint $\sqrt5\approx2{,}24$.
 
-<div id="preuve">
-<details>
-<summary>d'où vient $\sqrt5$</summary>
+<details class="encadre calcul">
+<summary class="encadre-titre">D'où vient $\sqrt5$</summary>
 
 Chaque question est un projecteur sur une direction $|v\_i\rangle$ de l'espace à trois dimensions. Deux projecteurs sur des directions perpendiculaires commutent et sont exclusifs&nbsp;: il suffit donc de trouver cinq directions telles que chacune soit perpendiculaire à ses deux voisines du pentagone.
 
@@ -764,7 +474,6 @@ Plaçons-les en parapluie autour d'un axe, toutes inclinées du même angle $\th
 Prenons pour état du système le vecteur $|\psi\rangle$ porté par l'axe. La probabilité de « oui » à chaque question est $|\langle\psi|v\_i\rangle|^2=\cos^2\theta=\frac{1}{\sqrt5}$, et la somme des cinq vaut $\frac{5}{\sqrt5}=\sqrt5$.
 
 </details>
-</div>
 
 L'expérience a été faite à Vienne en 2011 avec des photons uniques (Lapkiewicz et ses collaborateurs)&nbsp;: l'inégalité est violée. Le titre de l'article insiste sur le point essentiel, la « non-classicité d'un système quantique indivisible »&nbsp;: pas de paires, pas d'intrication, pas de distance, un seul photon à trois états.
 
@@ -888,7 +597,14 @@ C'est aussi cette définition qui éclaire la [théorie-jouet de Spekkens](../sp
 </ul>
 </div>
 
-<br>
+## À retenir
+
+1. Un **contexte** est un ensemble de mesures que l'on peut faire ensemble. Une même observable appartient à plusieurs contextes.
+2. On aimerait que sa valeur existe d'avance, et ne dépende pas du contexte. Dès la dimension 3, le théorème de **Kochen-Specker** l'interdit.
+3. Les preuves sont des jeux de coloriage ou de parité&nbsp;: le carré magique, les trente-trois directions, les dix-huit vecteurs. À chaque fois, **une case** ne peut pas être remplie.
+4. Les statistiques d'une mesure, elles, ne dépendent jamais du contexte. Rien ne le trahit dans un résultat isolé.
+5. **Bell** est un cas particulier, où la distance garantit que les contextes ne s'influencent pas.
+6. La contextualité semble être le carburant des ordinateurs quantiques.
 
 
 > Adlam, E. *Foundations of Quantum Mechanics*, Cambridge Elements, Cambridge University Press (2021).<br>
@@ -1056,3 +772,8 @@ Budroni, C., Cabello, A., Gühne, O., Kleinmann, M. et Larsson, J.-Å. « Kochen
   } else { visible = true; if (auto) raf = requestAnimationFrame(frame); }
 })();
 </script>
+
+<script src="/js/dynsys.js"></script>
+<script src="/js/tqc/commun.js"></script>
+<script src="/js/quantique/outils.js"></script>
+<script src="/js/quantique/contextualite.js"></script>

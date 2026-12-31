@@ -36,7 +36,7 @@ chapter = false
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><rect x="4.0" y="4.0" width="9" height="9" rx="1.6" style="fill:var(--acc2)"/><rect x="4.0" y="14.4" width="9" height="9" rx="1.6" style="fill:var(--acc2)"/><rect x="4.0" y="24.8" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="4.0" y="35.2" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="14.4" y="4.0" width="9" height="9" rx="1.6" style="fill:var(--acc2)"/><rect x="14.4" y="14.4" width="9" height="9" rx="1.6" style="fill:var(--acc)"/><rect x="14.4" y="24.8" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="14.4" y="35.2" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="24.8" y="4.0" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="24.8" y="14.4" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="24.8" y="24.8" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="24.8" y="35.2" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="35.2" y="4.0" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="35.2" y="14.4" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="35.2" y="24.8" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/><rect x="35.2" y="35.2" width="9" height="9" rx="1.6" style="fill:#E3E7EC"/></svg></span>
 <h3><a href="./spekkens/">Théorie-jouet de Spekkens</a></h3>
 </div>
-<div class="carte-texte">Un système classique minimal, une seule contrainte sur ce qu'on peut savoir&nbsp;: combien de bizarreries quantiques en sortent&nbsp;?</div>
+<div class="carte-texte">Un système classique minimal, une seule contrainte sur ce qu'on peut savoir&nbsp;: combien d'étrangetés quantiques en sortent&nbsp;?</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./spekkens/#le-principe-déquilibre-de-la-connaissance" class="math-btn">Principe d'équilibre</a>
@@ -85,7 +85,7 @@ chapter = false
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M17 3v12M31 3v12M17 33v12M31 33v12" style="fill:none;stroke:#9AA3AE;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><rect x="9" y="13" width="30" height="22" rx="4" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M24 13v22" style="fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="17" cy="6" r="2.2" style="fill:var(--acc)"/><circle cx="31" cy="42" r="2.2" style="fill:var(--acc)"/></svg></span>
 <h3><a href="./nonlocale/">Limites de la non-localité</a></h3>
 </div>
-<div class="carte-texte">Pourquoi la nature n'est-elle pas plus non locale qu'elle ne l'est&nbsp;?</div>
+<div class="carte-texte">Trois plafonds, 2, 2√2 et 4&nbsp;: pourquoi la nature s'arrête-t-elle au deuxième&nbsp;?</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./nonlocale/#inégalité-chsh" class="math-btn">Inégalité CHSH</a>
@@ -136,6 +136,15 @@ chapter = false
 <h3><a href="./erepr/">ER = EPR</a></h3>
 </div>
 <div class="carte-texte">Des particules intriquées reliées par des trous de ver&nbsp;: et si l'intrication tissait l'espace-temps&nbsp;?</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./erepr/#er-un-pont-quon-ne-traverse-pas" class="math-btn">Le pont</a>
+  <a href="./erepr/#epr-un-lien-qui-ne-dit-rien" class="math-btn">Le lien</a>
+  <a href="./erepr/#découdre-lespace" class="math-btn">Découdre l'espace</a>
+  <a href="./erepr/#le-paradoxe-qui-a-tout-déclenché" class="math-btn">Le paradoxe</a>
+  <a href="./erepr/#ce-que-lon-sait-ce-que-lon-espère" class="math-btn">Ce que l'on sait</a>
+</div>
+</div>
 </div>
 
 <div class="math-card c-vert">
