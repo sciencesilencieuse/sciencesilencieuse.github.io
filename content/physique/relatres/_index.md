@@ -29,7 +29,7 @@ On peut commencer par la géométrie, puis lire les autres dans n'importe quel o
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M8 42V8A34 34 0 0 1 42 42z" style="fill:#E3E7EC"/><path d="M8 6V42H44" style="fill:none;stroke:#9AA3AE;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M28.4 14.8V42M28.4 14.8H8" style="fill:none;stroke:#9AA3AE;stroke-width:1.1;stroke-dasharray:2 2.4"/><path d="M8 42L28.4 14.8" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round"/><circle cx="28.4" cy="14.8" r="3" style="fill:var(--acc)"/></svg></span>
 <h3><a href="./temps-propre/">Espace et temps propre</a></h3>
 </div>
-<div class="carte-texte">Tout avance toujours à la même vitesse, celle de la lumière. Les diagrammes de Lewis Epstein, les intuitions qu'ils donnent, et l'endroit où ils cassent.</div>
+<div class="carte-texte">Tout avance toujours à la même vitesse, celle de la lumière. Les diagrammes de Lewis Epstein, les intuitions qu'ils donnent, de la pomme au trou noir, et l'endroit où ils cassent.</div>
 </div>
 
 <div class="math-card c-ambre" id="masse-du-photon">

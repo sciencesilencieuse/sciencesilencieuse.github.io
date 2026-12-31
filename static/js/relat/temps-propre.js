@@ -1,5 +1,5 @@
 /* Relativité restreinte, diagrammes d'espace et de temps propre d'Epstein (physique/relatres/temps-propre). Nécessite outils.js.
-   ep-compteur, ep-deux, ep-regle, ep-symetrie, ep-jumeaux, ep-croisement, ep-message, ep-temoins, ep-trois, ep-lumiere, ep-fusee, ep-fourmis, ep-voiture, ep-cone */
+   ep-compteur, ep-deux, ep-regle, ep-symetrie, ep-jumeaux, ep-croisement, ep-message, ep-temoins, ep-trois, ep-lumiere, ep-fusee, ep-fourmis, ep-voiture, ep-cone, ep-sol, ep-puits, ep-bosse, ep-mercure, ep-horizon */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn, R = window.Rel;
@@ -339,5 +339,129 @@
     var an = T.animer(host, function (dt) { s += 1.5 * dt; if (s > N.duree(N.H) + 2.5) s = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) s = 9; dessiner(); T.suivre([A, B], dessiner);
   }
 
-  T.poser({ 'ep-compteur': Compteur, 'ep-deux': Deux, 'ep-regle': Regle, 'ep-symetrie': Symetrie, 'ep-jumeaux': Jumeaux, 'ep-croisement': Croisement, 'ep-message': Message, 'ep-temoins': Temoins, 'ep-lumiere': Lumiere, 'ep-fusee': Fusee, 'ep-trois': Trois, 'ep-fourmis': Fourmis, 'ep-voiture': Voiture, 'ep-cone': Cone });
+  /* ---------- la même chute, sol droit ou pomme droite ---------- */
+  function Sol(host) {
+    var s = 0, z = T.duo(host), r = [-0.7, 8.6, -3.6, 2.3], A = R.cad(z[0], r, 'Vu du sol : le sol est droit et la pomme suit une courbe.', 380), B = R.cad(z[1], r, 'Diagramme déroulé : la pomme va tout droit et le sol se courbe vers le haut.', 380), N = nappe(A, B, 0.09), info = T.infos(host, 'La pomme va tout droit, elle ne sent rien. <b>Le sol monte à sa rencontre</b>, et les sépare encore <b>0,00</b>.'), ctl = T.commandes(host);
+    T.sous(z[0], 'vu du sol'); T.sous(z[1], 'déroulé'); T.etq(A, 'temps →', 0.1, 0.55, 's', C.doux); T.etq(B, 'temps →', 0.1, 0.55, 's', C.doux); T.etq(A, 'sol', 1.6, -3.15, 's', '#8A5A3B'); T.etq(B, 'sol', 1.6, -3.15, 's', '#8A5A3B'); T.etq(A, 'pomme', 3.2, 0.42, 's', C.rose); T.etq(B, 'pomme', 3.2, -0.42, 's', C.rose);
+    function dessiner() {
+      T.effacer(A); T.effacer(B); var u = Math.min(s, N.duree(N.H)), k, q = N.inverse(u, 0), xs = [], ys = [], g, h;
+      [A, B].forEach(function (S, n) { function p(d, a) { return n ? N.plat(d, a) : [a, -d]; } var P = [], i, m = 7.6; for (i = 0; i <= 40; i++) P.push(p(N.H, m * i / 40)); for (i = 40; i >= 0; i--) P.push(p(N.H + 0.35, m * i / 40)); R.poly(S, P, '#E9DDD2'); for (i = 0; i <= 7; i++) { g = p(0, i); h = p(N.H, i); T.trait(S, g[0], g[1], h[0], h[1], '#E8EDF3', 1); } xs = []; ys = []; for (i = 0; i <= 40; i++) { g = p(N.H, m * i / 40); xs.push(g[0]); ys.push(g[1]); } T.courbe(S, xs, ys, '#8A5A3B', 3.6); });
+      xs = []; ys = []; for (k = 0; k <= 50; k++) { g = N.inverse(u * k / 50, 0); xs.push(g[1]); ys.push(-g[0]); } T.courbe(A, xs, ys, C.rose, 3.6); T.trait(B, 0, 0, u, 0, C.rose, 3.6);
+      g = N.plat(N.H, q[1]); h = N.plat(q[0], q[1]); if (N.H - q[0] > 0.15) { T.fleche(A, q[1], -q[0] - 0.1, q[1], -q[0] - 0.1 - 0.42 * Math.min(1, u / 2), C.rose, 2.4, 8); k = 0.7 * Math.min(1, u / 2) / Math.max(0.7, N.H - q[0]); if (k > 0.03) T.fleche(B, g[0], g[1], g[0] + (h[0] - g[0]) * k, g[1] + (h[1] - g[1]) * k, '#8A5A3B', 3, 9); }
+      T.rond(A, q[1], -q[0], 7, C.rouge, '#fff'); T.rond(B, u, 0, 7, C.rouge, '#fff');
+      info.innerHTML = u >= N.duree(N.H) - 1e-6 ? 'Sur les deux dessins, la pomme et le sol se touchent <b>au même instant</b>.' : 'La pomme va tout droit, elle ne sent rien. <b>Le sol monte à sa rencontre</b>. Il reste entre eux ' + b(nf(N.H - q[0], 2)) + '.';
+    }
+    var an = T.animer(host, function (dt) { s += 1.4 * dt; if (s > N.duree(N.H) + 2.5) s = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) s = 5; dessiner(); T.suivre([A, B], dessiner);
+  }
+
+  /* ---------- un puits à travers la Terre ----------
+     Surface de révolution de rayon rho(x), x : longueur le long du puits. Dedans (|x| < a) une sphère de rayon Q, dehors un cornet
+     en 1/|x| raccordé avec la même pente. Géodésiques : x'' = rho rho' psi'², rho² psi' constant ; la longueur du chemin est notre temps. */
+  function Puits(host) {
+    var Q = 1.9, a = 1, XM = 4.4, ra = Q * Math.cos(a / Q), pe = Math.sin(a / Q), rinf = ra - a * pe, e = 7, t = 0, S = T.cadre(host, 0.3, [-3.95, 3.95, -1.18, 1.18], 'La Terre percée d\'un puits, et trois billes.', 540), B = T.cadre(host, 0.56, [-3.95, 3.95, -2.05, 2.37], 'La surface d\'espace-temps du puits : un tonneau prolongé par deux cornets.', 540), info = T.infos(host, 'La bille rouge monte plus haut que la violette, mais va plus vite. <b>Elles reviennent ensemble au centre</b>, au bout de 42 minutes.'), ctl = T.commandes(host), TR, TV, Zx = [0], k;
+    function rho(x) { x = Math.abs(x); return x < a ? Q * Math.cos(x / Q) : rinf + (ra - rinf) * a / x; }
+    function pen(x) { var y = Math.abs(x), p = y < a ? -Math.sin(y / Q) : -(ra - rinf) * a / (y * y); return x < 0 ? -p : p; }
+    for (k = 1; k <= 440; k++) { var q0 = pen((k - 0.5) / 100); Zx.push(Zx[k - 1] + 0.01 * Math.sqrt(1 - q0 * q0)); }
+    function zed(x) { var y = Math.min(Math.abs(x), XM) * 100, i = Math.min(439, Math.floor(y)), v = Zx[i] + (Zx[i + 1] - Zx[i]) * (y - i); return x < 0 ? -v : v; }
+    function chemin(beta) { var L = Q * Math.cos(beta), x = 0, v = Math.sin(beta), psi = 0, h = 0.01, o = [[0, 0]], n, r, w; function acc(y) { r = rho(y); w = L / (r * r); return r * pen(y) * w * w; } for (n = 0; n < 1500; n++) { v += 0.5 * h * acc(x); x += h * v; v += 0.5 * h * acc(x); r = rho(x); psi += h * L / (r * r); o.push([x, psi]); if (Math.abs(x) > XM) break; } return o; }
+    function pt(x, psi) { var r = rho(x); return [zed(x) + 0.24 * r * Math.cos(psi), r * Math.sin(psi), Math.cos(psi) >= 0]; }
+    function ligne(f, n, coul, ep) { var i, p = f(0), q, c = B.ctx; for (i = 1; i <= n; i++) { q = f(i / n); c.globalAlpha = p[2] && q[2] ? 1 : 0.22; T.trait(B, p[0], p[1], q[0], q[1], coul, ep); p = q; } c.globalAlpha = 1; }
+    function trace(o, u, coul) { var n = Math.min(o.length - 1, Math.round(u * 100)), m = Math.max(1, Math.ceil(n / 4)); if (n > 0) ligne(function (w) { var q = o[Math.round(w * n)]; return pt(q[0], q[1]); }, m, coul, 3); var q = o[n], p = pt(q[0], q[1]); if (n < o.length - 1 || Math.abs(q[0]) < XM) { B.ctx.globalAlpha = p[2] ? 1 : 0.4; T.rond(B, p[0], p[1], 6.5, coul, '#fff'); B.ctx.globalAlpha = 1; } return q[0]; }
+    T.etq(B, 'loin de la Terre', -3.9, -1.75, 's', C.doux); T.etq(B, 'dans la Terre', 0.1, 2.2, null, C.doux); T.etq(B, 'temps ↑', 3.9, 1.75, 'e', C.doux);
+    function dessiner() {
+      T.effacer(S); T.effacer(B); var g = S.ctx, rp = S.px(zed(a)) - S.px(0), i, x;
+      g.beginPath(); g.arc(S.px(0), S.py(0), rp, 0, TAU); g.fillStyle = '#D9E6D3'; g.fill(); g.strokeStyle = '#7D9A6B'; g.lineWidth = 2; g.stroke(); g.fillStyle = '#fff'; g.fillRect(S.px(0) - rp - 2, S.py(0) - 11, 2 * rp + 4, 22); T.trait(S, -3.9, 0, 3.9, 0, C.gris, 1, [2, 5]);
+      for (x = -4; x <= 4.01; x += 0.5) (function (y) { ligne(function (w) { return pt(y, TAU * w - TAU / 2); }, 60, Math.abs(Math.abs(y) - a) < 0.01 ? '#7D9A6B' : '#CBD5E1', Math.abs(Math.abs(y) - a) < 0.01 ? 2.4 : 1.1); })(x);
+      for (i = 0; i < 12; i++) (function (ps) { ligne(function (w) { return pt(-4 + 8 * w, ps); }, 40, '#DDE4EC', 1); })(TAU * i / 12);
+      trace(CE, t, C.bleu); var xv = trace(TV, t, C.violet), xr = trace(TR, t, C.rouge);
+      T.rond(S, 0, 0, 6, C.bleu, '#fff'); T.rond(S, zed(xv), 0, 6, C.violet, '#fff'); if (Math.abs(xr) < XM) T.rond(S, zed(xr), 0, 7, C.rouge, '#fff');
+      var mx = 0; TR.forEach(function (q) { mx = Math.max(mx, Math.abs(q[0])); });
+      info.innerHTML = mx < a + 0.02 ? 'La bille rouge monte plus haut que la violette, mais va plus vite. <b>Elles reviennent ensemble au centre</b>, au bout de 42 minutes.' : mx < XM ? 'La bille rouge sort du puits et quitte la partie sphérique. Son tour est plus long&nbsp;: <b>elle rentre en retard</b>.' : 'La bille rouge atteint le cylindre. Plus rien ne la ramène&nbsp;: <b>elle s\'est échappée</b>.';
+    }
+    var CE = chemin(0); TV = chemin(0.22); function lance() { TR = chemin(e * 0.075); } lance();
+    D.slider(ctl, 'élan de la bille rouge', 4, 14, 0.5, e, function (x) { return nf(x, 1); }, function (x) { e = x; lance(); t = an.anime ? 0 : 4.5; dessiner(); });
+    var an = T.animer(host, function (dt) { t += 1.5 * dt; if (t > 14) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = 4.5; dessiner(); T.suivre([S, B], dessiner);
+  }
+
+  /* ---------- la bosse de l'espace autour du Soleil, en cône de papier ----------
+     Le trou du plan a le rayon P, le papier du cône le rayon L = P / (1 − δ/2π). Un angle a sur le papier devient a L/P autour du Soleil. */
+  function bosse(z, delta) {
+    var P = 1.75, A = R.cad(z[0], [-2.5, 2.5, -2.4, 2.4], 'Le cône de papier, ouvert et mis à plat, avec sa part manquante.', 300), B = R.cad(z[1], [-3, 3, -2, 1.95], 'Une bosse conique posée sur un plan, le Soleil au sommet.', 400), o = { A: A, B: B, P: P };
+    T.sous(z[0], 'la bosse, coupée et mise à plat'); T.sous(z[1], 'la bosse, recollée');
+    o.regler = function (d) { o.d = d; o.L = P / (1 - d / TAU); o.h = Math.sqrt(Math.max(0, o.L * o.L - P * P)); };
+    o.plan = function (x, y, h) { return [x, 0.62 * y + 0.78 * (h || 0) - 0.15]; };
+    o.cone = function (r, a) { var q = r * P / o.L, f = a * o.L / P; return o.plan(q * Math.cos(f), q * Math.sin(f), o.h * (1 - r / o.L)); };      // r, a : sur le papier, a compté depuis la droite
+    o.ligne = function (S, f, n, coul, ep, ti) { var xs = [], ys = [], i, q; for (i = 0; i <= n; i++) { q = f(i / n); xs.push(q[0]); ys.push(q[1]); } T.courbe(S, xs, ys, coul, ep, ti); };
+    o.fond = function () {
+      T.effacer(A); T.effacer(B); var i, r, m = TAU - o.d, b0 = TAU / 4 + o.d / 2, Pt = [[0, 0]]; for (i = 0; i <= 60; i++) Pt.push([o.L * Math.cos(b0 + m * i / 60), o.L * Math.sin(b0 + m * i / 60)]); R.poly(A, Pt, '#FBF4E2', '#C9B98C', 1.6);
+      for (r = 1; r <= 3; r++) (function (q) { o.ligne(A, function (w) { return [q * Math.cos(b0 + m * w), q * Math.sin(b0 + m * w)]; }, 50, '#EADFC0', 1); })(o.L * r / 4);
+      for (i = -4; i <= 4; i++) { var e = o.plan(-3, i * 0.7), f = o.plan(3, i * 0.7), g = o.plan(i * 0.75, -2.8), h = o.plan(i * 0.75, 2.8); T.trait(B, e[0], e[1], f[0], f[1], '#EDF1F5', 1); T.trait(B, g[0], g[1], h[0], h[1], '#EDF1F5', 1); }
+      Pt = []; for (i = 0; i < 72; i++) Pt.push(o.plan(P * Math.cos(TAU * i / 72), P * Math.sin(TAU * i / 72))); R.poly(B, Pt, '#FBF4E2', '#C9B98C', 1.6); for (i = 0; i < 24; i++) { e = o.cone(o.L, m * i / 24); f = o.cone(0, 0); T.trait(B, e[0], e[1], f[0], f[1], '#EADFC0', 1); }
+      for (r = 1; r <= 3; r++) (function (q) { o.ligne(B, function (w) { return o.cone(q, m * w); }, 60, '#E3D5AE', 1); })(o.L * r / 4);
+    };
+    o.soleil = function () { [[A, [0, 0]], [B, o.cone(0, 0)]].forEach(function (q) { T.rond(q[0], q[1][0], q[1][1], 15, 'rgba(224,162,27,.25)'); T.rond(q[0], q[1][0], q[1][1], 9, R.LUM, '#fff'); }); };
+    o.regler(delta); return o;
+  }
+  function Deviation(host) {
+    var s = 0, bb = 0.6, z = T.duo(host), o = bosse(z, 0.7), info = T.infos(host, 'Sur le papier, le rayon est une ligne droite. Une fois la bosse recollée, il est dévié de <b>00°</b> vers le Soleil.'), ctl = T.commandes(host), A = o.A, B = o.B;
+    function dessiner() {
+      o.fond(); var L = o.L, P = o.P, i = Math.asin(bb / P), p = L * Math.sin(i), c = L * Math.cos(i), x0 = P * Math.cos(i), dv = (TAU / 2 - 2 * i) * (L / P - 1), l1 = 3 - x0, l2 = 2 * c, tot = l1 + l2 + 2.2, u = Math.min(s, tot), e, f, q;
+      function surcone(w) { var y = -c + l2 * w, a = Math.atan2(y, p) + Math.atan2(c, p), r = Math.hypot(p, y), fi = Math.PI + i + a * L / P; return o.plan(r * P / L * Math.cos(fi), r * P / L * Math.sin(fi), o.h * (1 - r / L)); }
+      e = o.plan(-3, -bb); f = o.plan(3, -bb); T.trait(B, e[0], e[1], f[0], f[1], C.gris, 1.4, [3, 5]);
+      q = o.plan(-3 + Math.min(u, l1), -bb); T.trait(B, e[0], e[1], q[0], q[1], R.LUM, 4);
+      T.trait(A, -2.5, -p, -c, -p, '#E9D9AE', 2, [4, 4]); T.trait(A, c, -p, 2.5, -p, '#E9D9AE', 2, [4, 4]);
+      if (u > l1) { var w = Math.min(1, (u - l1) / l2); o.ligne(B, function (y) { return surcone(y * w); }, 40, R.LUM, 4); T.trait(A, -c, -p, -c + l2 * w, -p, R.LUM, 4); T.rond(A, -c + l2 * w, -p, 5.5, C.ocre, '#fff'); q = surcone(w); }
+      if (u > l1 + l2) { var fi = Math.PI + i + (Math.PI - 2 * i) * L / P, X = P * Math.cos(fi), Y = P * Math.sin(fi), m = u - l1 - l2; e = o.plan(X, Y); q = o.plan(X + m * Math.cos(dv), Y + m * Math.sin(dv)); T.trait(B, e[0], e[1], q[0], q[1], R.LUM, 4); }
+      o.soleil(); T.rond(B, q[0], q[1], 5.5, C.ocre, '#fff');
+      info.innerHTML = o.d < 0.01 ? 'Sans masse, l\'espace est plat. Le rayon <b>n\'est pas dévié</b>.' : 'Sur le papier, le rayon est une ligne droite. Une fois la bosse recollée, il est dévié de ' + b(nf(deg(dv), 0) + '°') + ' vers le Soleil.';
+      return tot;
+    }
+    D.slider(ctl, 'part de papier enlevée', 0, 60, 1, Math.round(deg(o.d)), function (x) { return x < 0.5 ? 'aucune' : nf(x, 0) + '°'; }, function (x) { o.regler(x * TAU / 360); dessiner(); });
+    var an = T.animer(host, function (dt) { s += 1.3 * dt; if (s > dessiner() + 2) s = 0; }, T.boutons(ctl)); if (!an.anime) s = 99; dessiner(); T.suivre([A, B], dessiner);
+  }
+  function Mercure(host) {
+    var a = 0, tr = [], ex = 0.55, pa = 0.78, z = T.duo(host), o = bosse(z, 0.35), info = T.infos(host, 'Sur le papier, l\'ellipse ne se referme plus. À chaque tour, le point le plus éloigné avance de <b>00°</b>.'), ctl = T.commandes(host), A = o.A, B = o.B;
+    function ray(x) { return pa / (1 + ex * Math.cos(x - Math.PI)); }                 // le plus éloigné en x = 0
+    function papier(x) { var m = TAU - o.d, y = ((x % m) + m) % m, r = ray(x); return [r * Math.cos(TAU / 4 + o.d / 2 + y), r * Math.sin(TAU / 4 + o.d / 2 + y)]; }
+    function dessiner() {
+      o.fond(); var m = TAU - o.d, k0 = Math.floor(a / m), j, q, k, n0 = Math.max(0, a - 5 * TAU);
+      for (j = Math.max(0, k0 - 1); j <= k0; j++) (function (d, f, c, ep) { if (f > d) o.ligne(A, function (w) { return papier(D.clamp(d + (f - d) * w, d + 1e-6, f - 1e-6)); }, 60, c, ep); })(j * m, Math.min(a, (j + 1) * m), j === k0 ? C.rose : '#E3BCCC', j === k0 ? 3.2 : 2);
+      if (a > 0) o.ligne(B, function (w) { var x = n0 + (a - n0) * w; return o.cone(ray(x), x); }, Math.ceil((a - n0) * 14) + 1, C.rose, 2.4);
+      for (k = Math.ceil(n0 / TAU); k * TAU <= a + 1e-6; k++) { q = o.cone(ray(k * TAU), k * TAU); T.rond(B, q[0], q[1], 5, '#fff', C.violet); }
+      o.soleil(); q = papier(a); T.rond(A, q[0], q[1], 6.5, C.rose, '#fff'); q = o.cone(ray(a), a); T.rond(B, q[0], q[1], 6.5, C.rose, '#fff');
+      info.innerHTML = o.d < 0.01 ? 'Dans un espace plat, l\'ellipse <b>se referme</b> sur elle-même.' : 'Sur le papier, l\'ellipse ne se referme plus. À chaque tour, le point le plus éloigné avance de ' + b(nf(360 * (o.L / o.P - 1), 0) + '°') + '.';
+    }
+    D.slider(ctl, 'part de papier enlevée', 0, 50, 1, Math.round(deg(o.d)), function (x) { return x < 0.5 ? 'aucune' : nf(x, 0) + '°'; }, function (x) { o.regler(x * TAU / 360); a = an.anime ? 0 : 20; dessiner(); });
+    var an = T.animer(host, function (dt) { var r = ray(a); a += 1.5 * dt / (r * r); if (a > 9 * TAU) a = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) a = 20; dessiner(); T.suivre([A, B], dessiner);
+  }
+
+  /* ---------- la chute dans un trou noir ----------
+     Rayon de l'horizon = 1, départ au repos en r = 2. Surface d'Epstein : tour rho0 / racine(f), longueur dr / f, avec f = 1 − 1/r.
+     Elle n'est plus une surface de l'espace ordinaire quand f < (rho0 / 2r²)² : on s'arrête là. */
+  function Horizon(host) {
+    var P0 = 0.36, RD = 2.7, r0 = 2, E = Math.sqrt(1 - 1 / r0), TM = 13, t = 0, z = T.duo(host), B = R.cad(z[0], [-2.5, 2.5, -5.9, 0.7], 'La surface d\'espace-temps s\'évase sans fin vers l\'horizon ; le chemin de la chute s\'y enroule.', 290), A = R.cad(z[1], [-1.4, 13.6, -1.8, 10.6], 'L\'altitude au cours du temps, à notre montre et à la sienne.', 380), info = T.infos(host, 'À notre montre : <b>00,0</b>. À la sienne : <b>0,00</b>. Il approche de l\'horizon, <b>et nous ne le verrons jamais l\'atteindre</b>.'), ctl = T.commandes(host), W = [], M = [], i, r, f;
+    T.sous(z[0], 'la surface d\'espace-temps'); T.sous(z[1], 'la même chute, à deux montres');
+    function ef(x) { return 1 - 1 / x; }
+    (function () { var n = 900, x = RD, zz = 0, h, m, ds, dp; W.push([x, 0, P0 / Math.sqrt(ef(x))]); for (i = 1; i <= n; i++) { h = 0.004 * (x - 1); m = x - h / 2; f = ef(m); ds = h / f; dp = P0 * 0.5 * Math.pow(f, -1.5) / (m * m) * h; if (dp >= ds) break; x -= h; zz -= Math.sqrt(ds * ds - dp * dp); W.push([x, zz, P0 / Math.sqrt(ef(x))]); } })();
+    (function () { var n = 3000, et, tau = 0, tt = 0, a, c; M.push([0, 0, r0]); for (i = 1; i <= n; i++) { et = Math.PI / 2 * (1 - Math.pow(1 - i / n, 3)); a = Math.pow(r0, 1.5) / 2 * (et + Math.sin(et)); r = r0 / 2 * (1 + Math.cos(et)); c = (r + M[i - 1][2]) / 2; if (r - 1 < 1e-7) break; tt += E / ef(c) * (a - tau); tau = a; M.push([tt, tau, r]); if (tt > TM + 0.5) break; } })();
+    function a_t(x) { var l = 0, h = M.length - 1, m; while (h - l > 1) { m = (l + h) >> 1; if (M[m][0] <= x) l = m; else h = m; } var q = (x - M[l][0]) / (M[h][0] - M[l][0]); return [M[l][1] + q * (M[h][1] - M[l][1]), M[l][2] + q * (M[h][2] - M[l][2])]; }
+    function surf(x) { var l = 0, h = W.length - 1, m; if (x <= W[h][0]) return null; while (h - l > 1) { m = (l + h) >> 1; if (W[m][0] >= x) l = m; else h = m; } var q = (W[l][0] - x) / (W[l][0] - W[h][0]); return [W[l][1] + q * (W[h][1] - W[l][1]), W[l][2] + q * (W[h][2] - W[l][2])]; }
+    function pt(zz, rr, psi) { return [rr * Math.sin(psi), zz - 0.26 * rr * Math.cos(psi), Math.cos(psi) >= 0]; }
+    function ligne(g, n, coul, ep) { var p = g(0), q, c = B.ctx, k; for (k = 1; k <= n; k++) { q = g(k / n); if (p && q) { c.globalAlpha = p[2] && q[2] ? 1 : 0.22; T.trait(B, p[0], p[1], q[0], q[1], coul, ep); } p = q; } c.globalAlpha = 1; }
+    function Y(x) { return 10 * (x - 1); }
+    T.etq(B, 'loin', 0.55, 0.3, 's', C.doux); T.etq(B, 'vers l\'horizon, à l\'infini ↓', 0, -5.62, null, C.rouge); T.etq(A, 'altitude', 0.2, 10.35, 's', C.doux); T.etq(A, 'temps', 13.5, -0.95, 'e', C.doux); T.etq(A, 'horizon', 8, -0.95, null, C.rouge); T.etq(A, 'la sienne', 0.2, 1.1, 's', C.rose); T.etq(A, 'la nôtre', 5.1, 6.2, 's', C.bleu);
+    function dessiner() {
+      T.effacer(A); T.effacer(B); var u = Math.min(t, TM), q = a_t(u), n = W.length - 1, k, xs, ys, xt, m = 0;
+      for (k = 0; k <= 11; k++) (function (w) { ligne(function (y) { return pt(w[1], w[2], TAU * y - TAU / 2); }, 60, '#C3CFDB', 1.1); })(W[Math.round(n * k / 11)]);
+      for (k = 0; k < 14; k++) (function (ps) { ligne(function (y) { var w = W[Math.round(n * y)]; return pt(w[1], w[2], ps); }, 40, '#DDE4EC', 1); })(TAU * k / 14);
+      ligne(function (y) { var c = a_t(u * y), w = surf(c[1]); return w && pt(w[0], w[1], c[0] / P0); }, 160, C.rose, 3); var w = surf(q[1]); if (w) { k = pt(w[0], w[1], q[0] / P0); B.ctx.globalAlpha = k[2] ? 1 : 0.4; T.rond(B, k[0], k[1], 6.5, C.rose, '#fff'); B.ctx.globalAlpha = 1; }
+      T.trait(A, 0, 0, 13.5, 0, C.rouge, 2.4); T.trait(A, 0, 0, 0, 10.5, C.gris, 1.3); for (k = 2; k <= 12; k += 2) T.trait(A, k, 0, k, 10, '#EDF1F5', 1);
+      [[TM, '#CBDCE8', '#E9CFDC', 2], [u, C.bleu, C.rose, 3.4]].forEach(function (v) { xs = []; ys = []; xt = []; for (m = 0; m <= 120; m++) { var c = a_t(v[0] * m / 120); xs.push(v[0] * m / 120); xt.push(c[0]); ys.push(Y(c[1])); } T.courbe(A, xs, ys, v[1], v[3]); T.courbe(A, xt, ys, v[2], v[3]); });
+      T.trait(A, q[0], Y(q[1]), u, Y(q[1]), C.gris, 1.3, [3, 4]); T.rond(A, u, Y(q[1]), 6.5, C.bleu, '#fff'); T.rond(A, q[0], Y(q[1]), 6.5, C.rose, '#fff');
+      info.innerHTML = 'À notre montre : ' + b(nf(u, 1)) + '. À la sienne : ' + b(nf(q[0], 2)) + '. ' + (q[1] < 1.06 ? 'Il approche de l\'horizon, <b>et nous ne le verrons jamais l\'atteindre</b>.' : 'Il tombe, et sa montre retarde de plus en plus.');
+    }
+    var an = T.animer(host, function (dt) { t += 1.2 * dt; if (t > TM + 2) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = TM; dessiner(); T.suivre([A, B], dessiner);
+  }
+
+  T.poser({ 'ep-compteur': Compteur, 'ep-deux': Deux, 'ep-regle': Regle, 'ep-symetrie': Symetrie, 'ep-jumeaux': Jumeaux, 'ep-croisement': Croisement, 'ep-message': Message, 'ep-temoins': Temoins, 'ep-lumiere': Lumiere, 'ep-fusee': Fusee, 'ep-trois': Trois, 'ep-fourmis': Fourmis, 'ep-voiture': Voiture, 'ep-cone': Cone, 'ep-sol': Sol, 'ep-puits': Puits, 'ep-bosse': Deviation, 'ep-mercure': Mercure, 'ep-horizon': Horizon });
 })();

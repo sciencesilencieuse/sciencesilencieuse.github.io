@@ -15,7 +15,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css", "relat.css"]
 
 Pourquoi ne peut-on pas aller plus vite que la lumière&nbsp;? On répond d'habitude par une formule où quelque chose devient infini. Lewis Carroll Epstein répond autrement&nbsp;: parce qu'on ne peut pas aller **moins** vite non plus. Il n'existe qu'une seule vitesse, et tout le monde l'a.
 
-Cette phrase, et le dessin qui va avec, forment le cœur de [*Relativity Visualized*](https://archive.org/details/L.EpsteinRelativityVisualizedelemTxt1994Insight/mode/2up?view=theater), un merveilleux petit livre illustré. Epstein appelle cela un **mythe**, au bon sens du terme&nbsp;: une histoire fausse à la lettre, mais qui fait sentir juste. Nous allons d'abord en profiter sans retenue, puis regarder où elle casse.
+Cette phrase, et le dessin qui va avec, forment le cœur de [*Relativity Visualized*](https://archive.org/details/L.EpsteinRelativityVisualizedelemTxt1994Insight/mode/2up?view=theater), un merveilleux petit livre illustré. Epstein appelle cela un **mythe**, au bon sens du terme&nbsp;: une histoire fausse à la lettre, mais qui fait sentir juste. Nous allons d'abord en profiter sans retenue, de la fusée jusqu'au trou noir, puis regarder où elle casse.
 
 **FloatHeadPhysics** communique très bien la joie de cette découverte&nbsp;:
 
@@ -211,6 +211,98 @@ Un vrai cône correspond à une pesanteur uniforme. Autour de la Terre, elle fai
 
 </details>
 
+### C'est le sol qui monte
+
+Regardez encore le dessin déroulé. Qui va tout droit&nbsp;? La pomme. Qui suit une courbe&nbsp;? La branche, et le sol. Si l'on prend ce dessin au mot, la pomme n'accélère pas du tout. **C'est le sol qui accélère vers le haut**, et qui vient la cueillir.
+
+<div class="dyn-fig">
+<div class="fig-titre">Qui accélère&nbsp;?</div>
+<div class="ep-sol"></div>
+<p class="dyn-cap">Deux dessins de la même chute. À notre habitude, on redresse le sol, et c'est la pomme qui se courbe. Déroulez le cône&nbsp;: la pomme se redresse, et c'est le sol qui se courbe.</p>
+</div>
+
+Epstein le résume ainsi&nbsp;: «&nbsp;les choses ne tombent pas, c'est le plancher qui monte&nbsp;». Ce n'est pas qu'une façon de parler, car un instrument tranche entre les deux dessins. L'accéléromètre d'un téléphone posé sur la table indique 9,8 m/s² **vers le haut**. Lâchez le téléphone&nbsp;: pendant la chute, il indique zéro. Du coup, il n'y a plus de mystère à ce que le marteau et la plume tombent ensemble. Ils ne font rien, ni l'un ni l'autre, et c'est le même sol qui les rejoint.
+
+Une objection vient aussitôt&nbsp;: si le sol monte à Paris et en Nouvelle-Zélande, la Terre devrait gonfler. Dans un espace-temps plat, oui. Sur le cône, non. Rappelez-vous la voiture qui braque sans cesse vers le haut et **garde pourtant la même hauteur**. Accélérer sans jamais aller nulle part, voilà ce que la courbure permet, et ce que chacun de nous fait en ce moment sur sa chaise.
+
+<h2 id="vers-la-relativite-generale" class="rel-num">Vers la relativité générale</h2>
+
+Epstein ne s'arrête pas à la pomme. Les trois derniers chapitres de son livre poussent la même image jusqu'aux trous noirs. Il suffit de changer la forme de la surface, et d'y tracer des lignes droites.
+
+### Un puits à travers la Terre
+
+Creusons un puits qui traverse la Terre par son centre. À quoi ressemble la surface d'espace-temps le long de ce puits&nbsp;? Très loin, le temps passe normalement, et c'est un cylindre. Près du sol, la pesanteur est forte, et la surface s'évase. Au centre, on ne pèse plus rien, car la Terre tire de tous les côtés à la fois. La surface cesse donc de s'évaser. C'est là qu'elle est la plus large, et que **le temps est le plus lent**. À l'intérieur de la Terre, on obtient un morceau de sphère.
+
+<div class="dyn-fig">
+<div class="fig-titre">Des billes dans le puits</div>
+<div class="ep-puits"></div>
+<p class="dyn-cap">En haut, la Terre et son puits. En bas, la surface d'espace-temps, avec le temps qui tourne. La bille bleue reste au centre, les deux autres partent en même temps. Augmentez l'élan de la bille rouge jusqu'à la faire sortir, puis s'échapper.</p>
+</div>
+
+Sur une sphère, aller tout droit, c'est suivre un **grand cercle**. Une bille lancée depuis le centre s'en écarte, puis y revient, sans que rien ne la rappelle. Tous les grands cercles ont la même longueur, donc toutes les billes reviennent en même temps, au bout de 42 minutes si la Terre est homogène. C'est la régularité du pendule, lue sur un globe.
+
+Le même dessin réserve une surprise. La bille bleue n'a pas bougé, la rouge a voyagé, et elles se retrouvent aux antipodes de la sphère. Elles ont donc fait le même demi-tour, **et elles ont le même âge**. Avec la gravité, le jumeau voyageur ne rentre pas toujours plus jeune.
+
+<div class="encadre pieges">
+<div class="encadre-titre">Ce n'est pas la pesanteur qui ralentit le temps</div>
+
+Au centre de la Terre, la pesanteur est nulle, et pourtant le temps y est plus lent qu'au sol. Ce qui compte n'est pas la force que l'on ressent, mais la **profondeur** où l'on se trouve. La pesanteur, elle, se lit sur la *pente* de la surface. Depuis la formation de la Terre, son centre a pris ainsi environ deux ans et demi de retard sur sa surface.
+
+</div>
+
+### L'espace aussi se courbe
+
+Jusqu'ici, seul le temps était en cause. Pendant plusieurs années, Einstein n'a pas vu plus loin. Mais une masse déforme aussi l'espace, et cela n'a rien à voir avec le temps. Faites le tour du Soleil avec un mètre ruban, puis mesurez le diamètre en passant par le centre&nbsp;: **le diamètre est trop long** pour ce tour. Pour la Terre, l'excès est de 3 millimètres.
+
+Un cercle au diamètre trop long, cela se fabrique avec du papier. On découpe une part dans un disque, on recolle les bords, et l'on obtient un chapeau pointu. Epstein le pose sur une feuille, met le Soleil au sommet, et fait passer un rayon de lumière.
+
+<div class="dyn-fig">
+<div class="fig-titre">Le chapeau du Soleil</div>
+<div class="ep-bosse"></div>
+<p class="dyn-cap">À plat, le rayon traverse le papier en ligne droite. Recollez les bords&nbsp;: il ressort dans une autre direction. En pointillé, le trajet sans le Soleil. L'effet est énormément exagéré.</p>
+</div>
+
+Cette déviation s'ajoute à celle de la lumière qui tombe, dont nous sommes partis. Pour un rayon qui frôle le Soleil, le temps ralenti donne 0,87 seconde d'arc, la bosse de l'espace en donne autant, et le total est de 1,75. Ce **facteur deux** a départagé Newton et Einstein pendant l'éclipse de 1919.
+
+Pourquoi la pomme ne sent-elle pas cette bosse&nbsp;? Parce qu'elle ne bouge presque pas dans l'espace. Il faut parcourir une bosse pour s'apercevoir qu'elle existe. La pomme voyage dans le temps, et seul le temps la fait tomber. La lumière voyage dans l'espace, et subit les deux.
+
+<div class="encadre pieges">
+<div class="encadre-titre">Le piège du trampoline</div>
+
+On montre souvent la gravité comme une toile tendue où une boule creuse un trou, et où les billes roulent vers le fond. Epstein demande d'oublier cette image. D'abord, elle explique la gravité... par la gravité, car c'est elle qui fait rouler les billes vers le bas. Ensuite, elle oublie le temps, qui est la cause principale. Enfin, la bosse n'a ni haut ni bas&nbsp;: tracez le rayon sur la face intérieure du cône, il sera dévié du même côté. Seules comptent les distances mesurées **dans** la surface.
+
+</div>
+
+### L'ellipse qui ne se referme pas
+
+Ce que la bosse fait à la lumière, elle le fait aussi aux planètes. Dessinez une ellipse sur le papier plat, retirez une part, recollez&nbsp;: l'ellipse ne se referme plus.
+
+<div class="dyn-fig">
+<div class="fig-titre">L'orbite de Mercure</div>
+<div class="ep-mercure"></div>
+<p class="dyn-cap">Les ronds violets marquent le point de l'orbite le plus éloigné du Soleil. À chaque tour, il se décale un peu, dans le sens du mouvement.</p>
+</div>
+
+Mercure est la planète la plus proche du Soleil, et la plus concernée. Une fois retirée l'influence des autres planètes, il lui restait une avance inexpliquée de 43 secondes d'arc par siècle. On avait même cherché une planète cachée pour en rendre compte, et on l'avait baptisée Vulcain. La relativité générale retrouve ce nombre. Le chapeau de papier n'en explique toutefois qu'une partie, et le reste vient du temps.
+
+### Le bord du temps
+
+Ajoutons encore de la masse. Le temps ralentit de plus en plus, et la surface s'évase de plus en plus. Jusqu'où&nbsp;? À la limite, sa largeur devient **infinie**&nbsp;: il faudrait marcher sans fin pour vieillir d'une seconde. Le temps s'est arrêté, la lumière aussi. C'est l'horizon d'un **trou noir**. Lâchons-y un voyageur, et regardons sa montre et la nôtre.
+
+<div class="dyn-fig">
+<div class="fig-titre">Tomber sans fin, en un rien de temps</div>
+<div class="ep-horizon"></div>
+<p class="dyn-cap">Sur la surface, la longueur du chemin est notre temps, et l'angle dont il tourne est le sien. Le dessin n'en montre que le début. Sur le graphique, la même chute, lue à chacune des deux montres.</p>
+</div>
+
+Vous vous souvenez des deux règles du jeu&nbsp;: la longueur du chemin est *notre* durée, et l'angle dont il tourne est *son* âge. Ici, le chemin est infiniment long, mais il ne fait qu'un nombre fini de tours. Pour nous, le voyageur n'en finit pas de tomber. Pour lui, l'horizon arrive **en un temps fini**, et il le traverse. La surface d'Epstein, elle, s'arrête au bord. Elle ne dit rien de ce qu'il trouve derrière.
+
+On comprend au passage pourquoi une chute, même interminable, ne dépasse jamais la vitesse de la lumière. Tomber n'ajoute pas de vitesse, cela **change sa direction**. Le voyageur avançait tout entier dans le temps, le voilà qui avance de plus en plus dans l'espace. Au mieux, il n'avance plus que là.
+
+Quand Epstein écrivait, il prévenait que l'existence des trous noirs restait une question ouverte. Elle ne l'est plus guère. On a enregistré en 2015 les ondes gravitationnelles de deux trous noirs qui fusionnent, et publié en 2019 l'image de l'ombre de celui de la galaxie M87.
+
+Son livre finit en jeu de couture. Les bords déchirés, on peut les coudre entre eux, et l'on obtient un «&nbsp;trou de ver&nbsp;» ou un pont vers un autre univers. On peut aussi refermer l'espace sur lui-même, comme un beignet ou un ballon. Rien n'y oblige, prévient-il&nbsp;: pour courber l'Univers, il faut de la masse, et c'est au ciel de répondre.
+
 <h2 id="la-ou-le-dessin-casse" class="rel-num">Là où le dessin casse</h2>
 
 Tant d'intuitions pour si peu d'encre&nbsp;: où est le piège&nbsp;? Pour le trouver, il suffit d'**essayer de s'en servir**. Prenons des exercices de première semaine, ceux qu'un diagramme de Minkowski règle en traçant une droite, et posons-les à Epstein.
@@ -304,9 +396,10 @@ Un bon mythe ne prétend pas être vrai. Epstein cite l'argument des premiers co
 1. Tout avance à la même vitesse dans l'espace et le temps propre. **Aller vite dans l'espace, c'est vieillir moins vite.**
 2. Ce n'est que $c^2\tau^2=c^2t^2-x^2$, écrit sans signe moins.
 3. Contraction des longueurs et décalage des montres sont les deux ombres d'une même règle penchée.
-4. Un temps qui ralentit vers le bas suffit à faire tomber les objets.
+4. Un temps qui ralentit vers le bas suffit à faire tomber les objets. Ou plutôt&nbsp;: la pomme va tout droit, et **c'est le sol qui accélère**.
 5. Si le temps traîne à la cave, c'est que la lumière y traîne aussi, alors que chacun mesure la même vitesse *c*.
-6. Mais un point du dessin n'est pas un évènement. Dès qu'un problème demande **où et quand** deux choses se rencontrent, il faut revenir à Minkowski.
+6. Une masse courbe aussi l'espace. La lumière y est sensible, la pomme non.
+7. Mais un point du dessin n'est pas un évènement. Dès qu'un problème demande **où et quand** deux choses se rencontrent, il faut revenir à Minkowski.
 
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
