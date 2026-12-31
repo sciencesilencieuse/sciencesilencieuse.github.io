@@ -113,7 +113,7 @@ export function figure(hote, { label, ratio = 0.6, hMax = 430, largeur, min, max
   if (!S) return null;
   const cv = S.renderer.domElement; cv.style.display = 'block'; cv.style.width = '100%';
   if (!ombre) S.renderer.shadowMap.enabled = false;
-  S.scene.traverse(o => { if (o.material && o.material.isShadowMaterial) o.material.opacity = 0.08; });
+  S.scene.traverse(o => { if (o.material && o.material.isShadowMaterial) { o.material.opacity = 0.08; o.visible = ombre; } });
   const monde = new THREE.Group(); monde.rotation.x = -Math.PI / 2; S.scene.add(monde); monde.updateMatrixWorld(true);
   S.cadrer(new THREE.Box3(v3(min[0], min[2], -max[1]), v3(max[0], max[2], -min[1])), v3(cible[0], cible[2], -cible[1]), elev, azim);
   const etqs = [], q = v3(), cam = v3();

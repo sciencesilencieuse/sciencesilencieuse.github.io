@@ -79,7 +79,7 @@ Voici le point. Si $\boldsymbol{P}=0$, les deux impulsions sont opposées, $\bol
 <div class="dyn-fig">
 <div class="fig-titre">Compter les places</div>
 <div class="tq-pelure"></div>
-<p class="dyn-cap">Les deux pelures doivent contenir chacune un électron de la paire. En rose, les états où c'est possible. À impulsion totale nulle, toute la pelure est rose. Décalez à peine&nbsp;: il ne reste presque rien.</p>
+<p class="dyn-cap">Les deux pelures doivent contenir chacune un électron de la paire. En rose, les états où c'est possible. À impulsion totale nulle, toute la pelure est rose. Décalez à peine&nbsp;: il ne reste qu'un mince anneau.</p>
 </div>
 
 **Les électrons se marient donc avec leur opposé**, $\boldsymbol{p}$ avec $-\boldsymbol{p}$. Et ils prennent des spins contraires, ce qui les autorise à se trouver au même endroit.
@@ -406,3 +406,4 @@ En 1986, à Zurich, Georg Bednorz et Alex Müller trouvent une céramique, donc 
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/supraconducteurs.js"></script>
+<script type="module" src="/js/tqc/supraconducteurs3d.js"></script>

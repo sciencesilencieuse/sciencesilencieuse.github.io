@@ -329,7 +329,7 @@ Une seconde bille, posée à la distance $r$ dans le creux de la première, y ga
 <div class="dyn-fig">
 <div class="fig-titre">Deux billes sur un matelas</div>
 <div class="tq-yukawa"></div>
-<p class="dyn-cap">Le champ autour de deux sources, en coupe. Chacune creuse le champ, et l'énergie est plus basse quand elles sont proches&nbsp;: elles s'attirent. Faites glisser une source, ou augmentez la masse du champ&nbsp;: le creux devient plus étroit, et la force s'éteint dès que l'écart dépasse $1/m$.</p>
+<p class="dyn-cap">La hauteur de la nappe est la valeur du champ, dans un plan qui passe par les deux sources. Chacune creuse le champ, et l'énergie est plus basse quand elles sont proches&nbsp;: elles s'attirent. Écartez-les, ou augmentez la masse du champ&nbsp;: le creux devient plus étroit, et la force s'éteint dès que l'écart dépasse $1/m$.</p>
 </div>
 
 Regardez ce que dit cette formule&nbsp;:
@@ -407,3 +407,4 @@ Plus $p^2$ s'éloigne de $m^2$, plus $\Delta(p)$ est petit&nbsp;: la nature tol�
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc6.js"></script>
+<script type="module" src="/js/tqc/tqc6-3d.js"></script>

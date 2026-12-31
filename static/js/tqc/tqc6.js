@@ -1,4 +1,4 @@
-/* TQC, partie 6 : fonction de Green d'une corde massive (tq-green), deux sources de Yukawa (tq-yukawa). Nécessite dynsys.js et commun.js. */
+/* TQC, partie 6 : fonction de Green d'une corde massive (tq-green) ; les deux sources de Yukawa sont dans tqc6-3d.js. Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
@@ -34,29 +34,5 @@
     coup(20, 1.5); marques.push([20, 1]); for (i = 0; i < 60; i++) pas(1 / 60); dessiner(); T.suivre(S, dessiner);
   }
 
-  function Yukawa(host) {
-    var m = 0.7, r = 2.4, S = T.cadre(host, 0.46, [-6, 6, -3.1, 0.9], 'Creux du champ autour de deux sources.', 620);
-    var er = T.etq(S, '', 0, 0.55, 'c', C.encre), info = T.infos(host, 'Portée <span class="sym">1/<i>m</i></span> : <b>infinie</b>. Force : <b>000,0</b> (elle vaudrait 000,0 si <span class="sym"><i>m</i></span> = 0).'), ctl = T.commandes(host);
-    var P = T.cadre(host, 0.36, [0, 7, -1.7, 0.25], 'Énergie en fonction de la distance.', 420);
-    T.etq(P, 'écart <span class="sym"><i>r</i></span>', 6.9, 0.14, 'e', C.doux); T.etq(P, 'énergie <span class="sym"><i>V</i>(<i>r</i>)</span>', 6.9, -1.45, 'e', C.rose); var ep = T.etq(P, '<span class="sym">1/<i>m</i></span>', 0, 0.14, 'c', C.ocre);
-    function f(d) { d = Math.sqrt(d * d + 0.12); return Math.exp(-m * d) / d; }
-    function V(x) { return -Math.exp(-m * x) / x; }
-    function dessiner() {
-      T.effacer(S); var g = S.ctx, i, n = 240, a = r / 2;
-      function prof(x) { return -0.75 * (f(x - a) + f(x + a)); }
-      T.trait(S, -6, 0, 6, 0, C.pale, 1);
-      g.fillStyle = 'rgba(11,79,124,.10)'; g.beginPath(); g.moveTo(S.px(-6), S.py(0)); for (i = 0; i <= n; i++) { var x = -6 + 12 * i / n; g.lineTo(S.px(x), S.py(prof(x))); } g.lineTo(S.px(6), S.py(0)); g.closePath(); g.fill();
-      T.trace(S, prof, -6, 6, n, C.bleu, 2.4);
-      var F = Math.exp(-m * r) * (m / r + 1 / (r * r)), l = Math.min(1.6, 2.2 * F); [-1, 1].forEach(function (s) { T.rond(S, s * a, prof(s * a) + 0.22, 9, C.rose, '#fff'); if (l > 0.08 && r > 0.9) T.fleche(S, s * a - s * 0.25, prof(s * a) + 0.22, s * a - s * (0.25 + Math.min(l, a - 0.3)), prof(s * a) + 0.22, C.ocre, 2.4, 8); });
-      T.trait(S, -a, 0.3, a, 0.3, C.encre, 1); er.texte('<span class="sym"><i>r</i></span>');
-      T.effacer(P); T.trait(P, 0, 0, 7, 0, C.gris, 1); T.trace(P, function (x) { return -1 / x; }, 0.6, 7, 80, C.gris, 1.2, [4, 4]); T.trace(P, V, 0.45, 7, 90, C.rose, 2.4);
-      if (m > 0.14) { T.trait(P, 1 / m, 0, 1 / m, -0.2, C.ocre, 1.5); ep.pose(1 / m, 0.14); } ep.voir(m > 0.14); T.rond(P, r, V(r), 5, C.rose, '#fff');
-      info.innerHTML = 'Portée <span class="sym">1/<i>m</i></span> : <b>' + (m < 0.03 ? 'infinie' : nf(1 / m, 1)) + '</b>. Force : <b>' + nf(100 * F, 1) + '</b> (elle vaudrait ' + nf(100 / (r * r), 1) + ' si <span class="sym"><i>m</i></span> = 0).';
-    }
-    var sr = D.slider(ctl, 'écart <span class="sym"><i>r</i></span>', 0.8, 6, 0.05, r, function (v) { return nf(v, 1); }, function (v) { r = v; dessiner(); });
-    D.slider(ctl, 'masse du champ', 0, 2, 0.05, m, function (v) { return nf(v, 2); }, function (v) { m = v; dessiner(); });
-    T.glisser(S, function (x) { return Math.abs(Math.abs(x) - r / 2) < 0.8; }, function (x) { r = D.clamp(2 * Math.abs(x), 0.8, 6); sr.set(r); dessiner(); });
-    dessiner(); T.suivre([S, P], dessiner);
-  }
-  T.poser({ 'tq-green': Green, 'tq-yukawa': Yukawa });
+  T.poser({ 'tq-green': Green });
 })();

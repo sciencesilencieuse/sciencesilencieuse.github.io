@@ -1,5 +1,5 @@
-/* TQC, supraconducteurs : sillage dans le réseau (tq-sillage), paires et pelures de Fermi (tq-pelure), flèches d'Anderson (tq-fleches),
-   Meissner (tq-meissner), Josephson (tq-josephson). Nécessite dynsys.js et commun.js. */
+/* TQC, supraconducteurs : sillage dans le réseau (tq-sillage), flèches d'Anderson (tq-fleches),
+   Meissner (tq-meissner), Josephson (tq-josephson) ; les pelures de Fermi sont dans supraconducteurs3d.js. Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
@@ -40,35 +40,6 @@
   }
 
   /* ---------- deux pelures de Fermi décalées ---------- */
-  function Pelure(host) {
-    var e = 0.09, P = 0, N = 300, H = 210, im = document.createElement('canvas'), ok = [], paire = null, tps = 0; im.width = N; im.height = H;
-    var S = T.cadre(host, 0.7, [-1.75, 1.75, -1.225, 1.225], 'Deux pelures de Fermi décalées et leur intersection.', 480), info = T.infos(host, 'États accessibles à la paire : <b>00,0 %</b> de la pelure.'), ctl = T.commandes(host), part = 1;
-    function calcul() {
-      var c = im.getContext('2d'), I = c.createImageData(N, H), i, j, k, a = 0, b = 0; ok = [];
-      for (j = 0; j < H; j++) for (i = 0; i < N; i++) {
-        var x = -1.75 + 3.5 * (i + 0.5) / N, y = 1.225 - 2.45 * (j + 0.5) / H, r1 = Math.hypot(x + P / 2, y), r2 = Math.hypot(x - P / 2, y), d1 = r1 > 1 && r1 < 1 + e, d2 = r2 > 1 && r2 < 1 + e; k = 4 * (j * N + i);
-        var v = d1 && d2 ? [151, 14, 83, 255] : d1 ? [120, 165, 200, 170] : d2 ? [120, 180, 170, 170] : r1 < 1 && r2 < 1 ? [226, 232, 240, 255] : r1 < 1 || r2 < 1 ? [240, 244, 248, 255] : [0, 0, 0, 0];
-        for (var q = 0; q < 4; q++) I.data[k + q] = v[q];
-        if (d1 && d2) ok.push([x, y]);
-      }
-      c.putImageData(I, 0, 0);
-      // à trois dimensions : volume de l'intersection rapporté à celui d'une pelure (axe de révolution : P)
-      for (var x3 = -1.2; x3 < 1.2; x3 += 0.004) for (var y3 = 0.002; y3 < 1.2; y3 += 0.004) { var u = Math.hypot(x3 + P / 2, y3), w = Math.hypot(x3 - P / 2, y3); if (u > 1 && u < 1 + e && w > 1 && w < 1 + e) a += y3; }
-      b = (2 / 3) * (Math.pow(1 + e, 3) - 1) / (0.004 * 0.004); part = Math.min(1, a / b);
-      saut(); info.innerHTML = 'États accessibles à la paire : <b>' + nf(100 * part, part < 0.1 ? 1 : 0) + ' %</b> de la pelure.';
-    }
-    function saut() { paire = ok.length ? ok[Math.floor(Math.random() * ok.length)] : null; }
-    function dessiner() {
-      T.effacer(S); var g = S.ctx; g.imageSmoothingEnabled = true; g.drawImage(im, S.px(-1.75), S.py(1.225), S.px(1.75) - S.px(-1.75), S.py(-1.225) - S.py(1.225));
-      if (paire) { // premier électron : centre −P/2 ; second : centre +P/2, impulsion opposée
-        var x = paire[0], y = paire[1]; T.fleche(S, -P / 2, 0, x, y, C.bleu, 2.6, 9); T.fleche(S, P / 2, 0, -x, -y, C.vert, 2.6, 9); T.rond(S, x, y, 6, C.bleu, '#fff'); T.rond(S, -x, -y, 6, C.vert, '#fff');
-      }
-      T.rond(S, -P / 2, 0, 3, C.bleu); T.rond(S, P / 2, 0, 3, C.vert);
-    }
-    D.slider(ctl, 'impulsion totale (en <span class="sym"><i>p</i><sub>F</sub></span>)', 0, 0.8, 0.01, 0, function (v) { return nf(v, 2); }, function (v) { P = v; calcul(); dessiner(); });
-    calcul(); T.animer(host, function (dt) { tps += dt; if (tps > 0.45) { tps = 0; saut(); dessiner(); } }, T.boutons(ctl)); dessiner(); T.suivre(S, dessiner);
-  }
-
   /* ---------- flèches d'Anderson, accord avec elles-mêmes ; énergies en unités de ħω_D ---------- */
   function th(x) { return x > 20 ? 1 : Math.tanh(x); }
   function second(la, d, Te) { var n = 400, h = 1 / n, s = 0; for (var i = 0; i < n; i++) { var x = (i + 0.5) * h, E = Math.sqrt(x * x + d * d); s += h * th(E / (2 * Te)) / E; } return la * d * s; }
@@ -140,5 +111,5 @@
     D.slider(ctl, 'courant imposé (en <span class="sym"><i>I</i><sub><i>c</i></sub></span>)', 0, 2, 0.01, I, function (v) { return nf(v, 2); }, function (v) { I = v; dessiner(); });
     T.animer(host, pas, T.boutons(ctl)); for (var i = 0; i < 200; i++) pas(1 / 30); T.suivre([S, Q, P], dessiner);
   }
-  T.poser({ 'tq-sillage': Sillage, 'tq-pelure': Pelure, 'tq-fleches': Fleches, 'tq-meissner': Meissner, 'tq-josephson': Josephson });
+  T.poser({ 'tq-sillage': Sillage, 'tq-fleches': Fleches, 'tq-meissner': Meissner, 'tq-josephson': Josephson });
 })();

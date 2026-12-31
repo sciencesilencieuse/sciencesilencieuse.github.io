@@ -1,4 +1,4 @@
-/* TQC, instantons : radioactivité alpha (tq-gamow), paysage renversé (tq-renverse), foule d'atomes (tq-foule), bulle de vide (tq-bulle). Nécessite dynsys.js et commun.js. */
+/* TQC, instantons : radioactivité alpha (tq-gamow), paysage renversé (tq-renverse), foule d'atomes (tq-foule) ; la bulle de vide est dans instantons3d.js. Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
@@ -98,33 +98,5 @@
     preparer(); T.animer(host, function (dt) { age += dt; if (age > 0.16) { age = 0; balayer(); dessiner(); } }, b); T.suivre(S, dessiner);
   }
 
-  /* ---------- bulle de vide : tension 1, gain e, rayon R = 3/e ; r² + τ² = R² puis r² − t² = R² ---------- */
-  function Bulle(host) {
-    var e = 1.2, R = 3 / e, y = -3.4, d = T.duo(host);
-    var S = T.cadre(d[0], 1.15, [-6, 6, -4.2, 9.6], 'Bulle dans l\'espace-temps : une demi-sphère, puis une hyperbole.', 380), P = T.cadre(d[1], 1.15, [-0.35, 5.2, -20, 26], 'Énergie d\'une bulle selon son rayon.', 380), info = T.infos(host, 'La paroi va à <b>00 %</b> de la vitesse de la lumière.<br>Rayon à la naissance : <b>00,0</b>. Probabilité : 10<sup>−000</sup>.'), ctl = T.commandes(host);
-    T.etq(S, 'vrai temps ↑', -5.85, 9.1, 's', C.encre); T.etq(S, 'temps imaginaire', -5.85, -3.7, 's', C.encre); T.etq(S, 'nouveau vide', 0, 7.2, 'c', '#7A4406'); T.etq(P, 'énergie', 0.1, 24, 's', C.doux); T.etq(P, 'rayon de la bulle', 5.1, -18.3, 'e', C.doux); var lr = T.etq(P, '<span class="sym"><i>R</i></span>', 1, -4, 'c', C.rose);
-    function rayon(t) { return t < 0 ? (t > -R ? Math.sqrt(R * R - t * t) : 0) : Math.sqrt(R * R + t * t); }
-    function E(r) { return 4 * Math.PI * r * r * (1 - r * e / 3); }
-    function dessiner() {
-      var g = S.ctx, k, r = rayon(y), n = 160, haut = Math.min(y, 9.6); T.effacer(S); g.fillStyle = '#E3EEF6'; g.fillRect(0, 0, S.W, S.H);
-      function forme(jusque) { g.beginPath(); for (k = 0; k <= n; k++) { var u = -R + (jusque + R) * k / n; g.lineTo(S.px(rayon(u)), S.py(u)); } for (k = n; k >= 0; k--) { u = -R + (jusque + R) * k / n; g.lineTo(S.px(-rayon(u)), S.py(u)); } g.closePath(); }
-      forme(9.6); g.fillStyle = 'rgba(184,104,10,.13)'; g.fill();
-      if (haut > -R) { forme(haut); g.fillStyle = 'rgba(184,104,10,.5)'; g.fill(); g.strokeStyle = C.ocre; g.lineWidth = 2.4; g.stroke(); }
-      T.trait(S, -6, 0, 6, 0, C.encre, 1.4); T.trait(S, R, 0, 6, 6 - R, C.bleu, 1.8, [5, 5]); T.trait(S, -R, 0, -6, 6 - R, C.bleu, 1.8, [5, 5]);
-      T.trait(S, -6, haut, 6, haut, C.rose, 1.5); if (r) T.trait(S, -r, haut, r, haut, C.rose, 4);
-      T.effacer(P); T.trait(P, 0, 0, 5.2, 0, C.gris, 1); T.trait(P, 0, -20, 0, 26, C.gris, 1);
-      g = P.ctx; g.fillStyle = 'rgba(151,14,83,.14)'; g.beginPath(); for (k = 0; k <= 80; k++) g.lineTo(P.px(R * k / 80), P.py(Math.min(26, E(R * k / 80)))); g.fill();
-      T.trace(P, function (x) { return D.clamp(E(x), -40, 60); }, 0, 5.2, 200, C.bleu, 2.6); T.trait(P, 0, 0, R, 0, C.rose, 2.4, [4, 4]); if (r && r < 5.2) T.rond(P, r, 0, 7, C.ocre, '#fff');
-      lr.pose(R - 0.12, -2.6);
-    }
-    function dire() {
-      var v = y > 0 ? y / rayon(y) : 0, S0 = 13.5 * Math.PI * Math.PI / (e * e * e);
-      info.innerHTML = (y < 0 ? 'La bulle se prépare <b>sous la montagne</b>.' : 'La paroi va à <b>' + nf(100 * v, 0) + ' %</b> de la vitesse de la lumière.') + '<br>Rayon à la naissance : <b>' + nf(R, 1) + '</b>. Probabilité : 10<sup>' + exposant(-Math.round(S0 / Math.LN10)) + '</sup>.';
-    }
-    function pas(dt) { y += dt * (y < 0 ? 1.1 : 1.8); if (y > 11.5) y = -R - 0.4; dire(); dessiner(); }
-    D.slider(ctl, 'gain <span class="sym"><i>ε</i></span> du nouveau vide', 0.9, 2.2, 0.05, e, function (v) { return nf(v, 2); }, function (v) { e = v; R = 3 / e; y = an.anime ? -R - 0.2 : Math.max(y, 0); dire(); dessiner(); });
-    var b = T.boutons(ctl); D.bouton(b, 'Recommencer', function () { y = -R - 0.2; dire(); dessiner(); }); var an = T.animer(host, pas, b); if (!an.anime) y = 5; dire(); dessiner(); T.suivre([S, P], dessiner);
-  }
-
-  T.poser({ 'tq-gamow': Gamow, 'tq-renverse': Renverse, 'tq-foule': Foule, 'tq-bulle': Bulle });
+  T.poser({ 'tq-gamow': Gamow, 'tq-renverse': Renverse, 'tq-foule': Foule });
 })();

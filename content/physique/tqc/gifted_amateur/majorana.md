@@ -245,7 +245,7 @@ Avec les anyons du chapitre précédent, un échange faisait tourner une flèche
 <div class="dyn-fig">
 <div class="fig-titre">Calculer avec une tresse</div>
 <div class="tq-tresses"></div>
-<p class="dyn-cap">À gauche, l'histoire de quatre moitiés, le temps allant vers le haut. À droite, l'état du système, un point sur une sphère&nbsp;: tout en haut, les deux sièges sont vides&nbsp;; tout en bas, ils sont occupés. Comparez «&nbsp;1-2 puis 2-3&nbsp;» avec «&nbsp;2-3 puis 1-2&nbsp;»&nbsp;: les deux points sont différents, même si le pourcentage est le même. Ajoutez un échange 2-3 à chaque tresse, et il ne le sera plus.</p>
+<p class="dyn-cap">À gauche, l'histoire de quatre moitiés, le temps allant vers le haut. À droite, l'état du système, un point sur une sphère&nbsp;: tout en haut, les deux sièges sont vides&nbsp;; tout en bas, ils sont occupés. En tirets, l'axe du dernier quart de tour. Comparez «&nbsp;1-2 puis 2-3&nbsp;» avec «&nbsp;2-3 puis 1-2&nbsp;»&nbsp;: les deux points sont différents, même si le pourcentage est le même. Ajoutez un échange 2-3 à chaque tresse, et il ne le sera plus.</p>
 </div>
 
 Dans l'animation, les électrons n'entrent et ne sortent que par paires. Avec quatre moitiés, les deux sièges sont donc vides ensemble ou occupés ensemble&nbsp;: deux états, un bit. Partez de «&nbsp;vides&nbsp;», et comparez deux tresses de trois échanges. Avec 1-2, 2-3, 2-3, on finit à coup sûr avec des sièges occupés. Avec 2-3, 1-2, 2-3, c'est une chance sur deux. Les mêmes échanges, dans un autre ordre&nbsp;: un autre résultat.
@@ -296,3 +296,4 @@ Un échange est un quart de tour. Il en faut donc quatre, à une phase commune p
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/majorana.js"></script>
+<script type="module" src="/js/tqc/majorana3d.js"></script>

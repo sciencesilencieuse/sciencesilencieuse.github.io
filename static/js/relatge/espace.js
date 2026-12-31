@@ -109,4 +109,5 @@ function scene(hote, { label, w = 420, ratio = 1, min, max, az = -Math.PI / 2, h
   };
 }
 
+export { surface, tube };      // employés aussi par tqc/outils3d.js
 if (G) { G.E = { scene }; G.en3d(); }

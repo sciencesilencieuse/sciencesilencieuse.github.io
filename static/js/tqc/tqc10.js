@@ -1,4 +1,4 @@
-/* TQC, partie 10 : Aharonov-Bohm (tq-ab), kinks (tq-kink), vortex (tq-vortex), tresses (tq-tresse). Nécessite dynsys.js et commun.js. */
+/* TQC, partie 10 : Aharonov-Bohm (tq-ab), kinks (tq-kink), vortex (tq-vortex) ; la tresse est dans tqc10-3d.js. Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
@@ -79,24 +79,5 @@
     dessiner(); T.suivre(S, dessiner);
   }
 
-  function Tresse(host) {
-    var eta = 1 / 3, n = 0, cible = 0, a = 0, S = null, d = T.duo(host); S = T.cadre(d[0], 1.15, [-1.5, 1.5, -0.35, 3.1], 'Lignes d\'univers de deux particules.', 300); var P = T.cadre(d[1], 1.15, [-1.4, 1.4, -1.5, 1.72], 'Phase accumulée.', 300);
-    T.etq(S, 'temps ↑', -1.42, 3, 's', C.doux); T.etq(P, 'phase', 0, 1.55, 'c', C.doux); var info = T.infos(host, 'Échanges : <b>00</b>. Anyon : chaque échange tourne la phase de 000°.'), ctl = T.commandes(host), pas = 0.42;
-    function dessiner() {
-      T.effacer(S); var g = S.ctx, k, i, tours = Math.max(6, Math.abs(a) / Math.PI), H = 2.9, h = H / tours, m = Math.abs(a) / Math.PI, s = a < 0 ? -1 : 1, seg = [];
-      for (i = 0; i < 160; i++) { var z = m * i / 160, z2 = m * (i + 1) / 160; for (k = 0; k < 2; k++) { var p = s * z * Math.PI + k * Math.PI, q = s * z2 * Math.PI + k * Math.PI; seg.push([Math.sin(p), 0.75 * Math.cos(p), z * h + 0.09 * Math.sin(p) * -1, 0.75 * Math.cos(q), z2 * h - 0.09 * Math.sin(q), k ? C.rose : C.bleu]); } }
-      seg.sort(function (x, y) { return y[0] - x[0]; }); seg.forEach(function (q) { T.trait(S, q[1], q[2], q[3], q[4], '#fff', 8); T.trait(S, q[1], q[2], q[3], q[4], q[5], 4); });
-      for (k = 0; k < 2; k++) { p = a + k * Math.PI; T.rond(S, 0.75 * Math.cos(p), m * h - 0.09 * Math.sin(p), 9, k ? C.rose : C.bleu, '#fff'); }
-      T.effacer(P); g = P.ctx; g.strokeStyle = C.gris; g.lineWidth = 1.2; g.beginPath(); g.arc(P.px(0), P.py(0), Math.abs(P.px(1.1) - P.px(0)), 0, TAU); g.stroke();
-      for (i = 0; i <= Math.abs(Math.round(cible / Math.PI)); i++) { var f = eta * i * Math.PI * s; T.rond(P, 1.1 * Math.cos(f), 1.1 * Math.sin(f), 3.5, C.ocre); }
-      f = eta * a; T.fleche(P, 0, 0, 1.1 * Math.cos(f), 1.1 * Math.sin(f), C.ocre, 3.5, 12);
-      var e = Math.round(cible / Math.PI); info.innerHTML = 'Échanges : <b>' + e + '</b>. ' + (Math.abs(eta - Math.round(eta)) < 1e-9 ? (Math.round(eta) % 2 ? 'Fermion : chaque échange change le signe.' : 'Boson : rien ne change jamais.') : 'Anyon : chaque échange tourne la phase de ' + nf(eta * 180, 0) + '°.');
-    }
-    var b1 = T.boutons(ctl); T.choix(b1, [[0, 'Boson'], [1, 'Fermion'], [1 / 3, 'Anyon 1/3'], [0.5, 'Anyon 1/2']], 1 / 3, function (v) { eta = v; dessiner(); });
-    var b2 = T.boutons(ctl), en = false;
-    function va() { if (en) return; en = true; var der = 0; requestAnimationFrame(function f(ts) { var dt = der ? Math.min(0.05, (ts - der) / 1000) : 0; der = ts; var dd = cible - a, v = 3.4 * dt; if (Math.abs(dd) <= v || T.calme) { a = cible; en = false; } else a += dd > 0 ? v : -v; dessiner(); if (en) requestAnimationFrame(f); }); }
-    D.bouton(b2, 'Échanger ↺', function () { if (cible < 9 * Math.PI) cible += Math.PI; va(); }); D.bouton(b2, 'Échanger ↻', function () { if (cible > -9 * Math.PI) cible -= Math.PI; va(); }); D.bouton(b2, 'Effacer', function () { a = cible = 0; dessiner(); });
-    a = cible = 2 * Math.PI; dessiner(); T.suivre([S, P], dessiner);
-  }
-  T.poser({ 'tq-ab': AB, 'tq-kink': Kink, 'tq-vortex': Vortex, 'tq-tresse': Tresse });
+  T.poser({ 'tq-ab': AB, 'tq-kink': Kink, 'tq-vortex': Vortex });
 })();

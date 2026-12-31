@@ -1,4 +1,4 @@
-/* TQC, partie 13 : Dirac à une dimension (tq-dirac), doubler un électron (tq-chiral), rubans et demi-angle (tq-ceinture). Nécessite dynsys.js et commun.js. */
+/* TQC, partie 13 : Dirac à une dimension (tq-dirac), doubler un électron (tq-chiral) ; les rubans sont dans tqc13-3d.js. Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
@@ -42,32 +42,5 @@
     D.slider(ctl, 'vitesse (en <span class="sym"><i>c</i></span>)', -0.99, 0.99, 0.01, v, function (x) { return nf(x, 2); }, function (x) { v = x; dessiner(); }); T.animer(host, function (dt) { ph += dt * 4; dessiner(); }, T.boutons(ctl)); dessiner(); T.suivre(S, dessiner);
   }
 
-  function mul(a, b) { var r = [], i, j; for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) r.push(a[3 * i] * b[j] + a[3 * i + 1] * b[3 + j] + a[3 * i + 2] * b[6 + j]); return r; }
-  function app(a, v) { return [a[0] * v[0] + a[1] * v[1] + a[2] * v[2], a[3] * v[0] + a[4] * v[1] + a[5] * v[2], a[6] * v[0] + a[7] * v[1] + a[8] * v[2]]; }
-  function Rz(t) { var c = Math.cos(t), s = Math.sin(t); return [c, -s, 0, s, c, 0, 0, 0, 1]; }
-  function Rx(t) { var c = Math.cos(t), s = Math.sin(t); return [1, 0, 0, 0, c, -s, 0, s, c]; }
-
-  function Ceinture(host) {
-    var th = 0, d = document.createElement('div'); d.style.cssText = 'display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:.6em;align-items:center'; host.appendChild(d); var h1 = d.appendChild(D.el('div')), h2 = d.appendChild(D.el('div'));
-    var S = T.cadre(h1, 0.86, [-2.25, 2.25, -1.93, 1.93], 'Cube retenu par six rubans.', 420), P = T.cadre(h2, 1.25, [-1.35, 1.35, -1.5, 1.87], 'Facteur du spineur.', 220), info = T.infos(host, 'Angle : <b>000°</b>, le cube est revenu, les rubans non : le spineur vaut −1.'), ctl = T.commandes(host); T.etq(P, 'spineur', 0, 1.62, 'c', C.ocre);
-    var vue = mul(Rx(-1.08), Rz(0.5)), dirs = [[[1, 0, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1]], [[0, 1, 0], [0, 0, 1]], [[0, -1, 0], [0, 0, 1]], [[0, 0, 1], [1, 0, 0]], [[0, 0, -1], [1, 0, 0]]];
-    var cube = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 0], [1, 0, 0], [0, 0, 1]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [1, 0, 0], [0, 1, 0]]], cc = ['#f3c98b', '#c9dcf0', '#f0c3d2', '#cfe6d3', '#fff3dc', '#dcd6ef'];
-    function g(s, t) { return mul(mul(mul(Rz(t), Rx(Math.PI * s)), Rz(t)), Rx(-Math.PI * s)); }
-    function dessiner() {
-      T.effacer(S); var c = S.ctx, q = [], M = 44, t = th / 2, i, k;
-      dirs.forEach(function (dr, n) {
-        var pr = null; for (k = 0; k <= M; k++) { var u = k / M, s = u * u * (3 - 2 * u), G = mul(vue, g(s, t)), r = 0.42 + 1.42 * u, p = app(G, dr[0]), w = app(G, dr[1]), A = [p[0] * r + 0.12 * w[0], p[1] * r + 0.12 * w[1], p[2] * r + 0.12 * w[2]], B = [p[0] * r - 0.12 * w[0], p[1] * r - 0.12 * w[1], p[2] * r - 0.12 * w[2]];
-          if (pr) { var X = [pr[0], A, B, pr[1]], aire = (A[0] - pr[0][0]) * (B[1] - A[1]) - (A[1] - pr[0][1]) * (B[0] - A[0]); q.push({ z: (A[2] + B[2] + pr[0][2] + pr[1][2]) / 4, p: X, f: aire > 0 ? (n < 4 ? '#2f74ad' : '#a03a66') : (n < 4 ? '#9cc3e4' : '#e2a9c0') }); } pr = [A, B]; }
-      });
-      var G0 = mul(vue, g(0, t)); cube.forEach(function (f, n) { var h = 0.42, a = app(G0, f[0]), b = app(G0, f[1]), e = app(G0, f[2]); if (a[2] < 0) return; var P4 = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(function (z) { return [h * (a[0] + z[0] * b[0] + z[1] * e[0]), h * (a[1] + z[0] * b[1] + z[1] * e[1])]; }); q.push({ z: 0.3 * a[2] + 0.2, p: P4, f: cc[n], b: 1 }); });
-      c.strokeStyle = C.pale; c.lineWidth = 1.5; c.beginPath(); c.arc(S.px(0), S.py(0), S.px(1.84) - S.px(0), 0, TAU); c.stroke();
-      q.sort(function (a, b) { return a.z - b.z; }); q.forEach(function (z) { c.fillStyle = z.f; c.strokeStyle = z.b ? C.encre : z.f; c.lineWidth = z.b ? 1.6 : 0.8; c.beginPath(); z.p.forEach(function (p, i) { if (i) c.lineTo(S.px(p[0]), S.py(p[1])); else c.moveTo(S.px(p[0]), S.py(p[1])); }); c.closePath(); c.fill(); c.stroke(); });
-      T.effacer(P); c = P.ctx; c.strokeStyle = C.gris; c.lineWidth = 1.3; c.beginPath(); c.arc(P.px(0), P.py(0), P.px(1.05) - P.px(0), 0, TAU); c.stroke(); T.fleche(P, 0, 0, 1.05 * Math.cos(-th / 2), 1.05 * Math.sin(-th / 2), C.ocre, 4, 12);
-      var a = 180 * th / Math.PI, m = a < 8 || a > 712 ? 'tout est comme au début' : Math.abs(a - 360) < 8 ? 'le cube est revenu, les rubans non : le spineur vaut −1' : a < 360 ? 'premier tour' : 'second tour';
-      info.innerHTML = 'Angle : <b>' + nf(a, 0) + '°</b>, ' + m + '.';
-    }
-    var auto = false, sl = D.slider(ctl, 'angle du cube', 0, 720, 1, 0, function (v) { return nf(v, 0) + '°'; }, function (v) { th = v * Math.PI / 180; dessiner(); }), att = 0;
-    var an = T.animer(host, function (dt) { var a = th * 180 / Math.PI, pause = Math.abs(a - 360) < 1 || a < 1; if (pause && att < 1.1) { att += dt; return; } if (!pause) att = 0; a += dt * 75; if (a >= 720) { a = 0; att = 0; } if (a > 360 && th * 180 / Math.PI < 359.5) { a = 360; att = 0; } sl.set(Math.round(a * 10) / 10); th = a * Math.PI / 180; dessiner(); }, T.boutons(ctl)); dessiner(); T.suivre([S, P], dessiner);
-  }
-  T.poser({ 'tq-dirac': Dirac, 'tq-chiral': Chiral, 'tq-ceinture': Ceinture });
+  T.poser({ 'tq-dirac': Dirac, 'tq-chiral': Chiral });
 })();

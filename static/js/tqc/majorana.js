@@ -1,4 +1,4 @@
-/* TQC, Majorana : doubler une particule (tq-doubler), spectre de la double bêta (tq-bbeta), chaîne de Kitaev (tq-kitaev), échanges de quatre moitiés (tq-tresses). Nécessite dynsys.js et commun.js. */
+/* TQC, Majorana : doubler une particule (tq-doubler), spectre de la double bêta (tq-bbeta), chaîne de Kitaev (tq-kitaev) ; les tresses sont dans majorana3d.js. Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
@@ -74,36 +74,5 @@
     dessiner(); T.suivre([S, P], dessiner);
   }
 
-  /* ---------- quatre moitiés, parité fixée : échanger 1-2 ou 3-4 = quart de tour autour de z, 2-3 = quart de tour autour de x ---------- */
-  function Tresses(host) {
-    var A = [], file = [], etat, avant = null, tr, cours = null, MAX = 8, COUL = [C.bleu, C.rose, C.vert, C.ocre], d = T.duo(host), S = T.cadre(d[0], 1, [0.3, 4.7, -0.8, 8.4], 'Quatre fils que l\'on tresse, le temps allant vers le haut.', 330), P = T.cadre(d[1], 1, [-1.45, 1.45, -1.45, 1.45], 'État du système sur une sphère.', 330), info = T.infos(host, 'Les deux sièges sont vides. Si l\'on regarde, on trouve les sièges occupés <b>000 %</b> du temps.'), ctl = T.commandes(host);
-    [1, 2, 3, 4].forEach(function (k) { T.etq(S, String(k), k, -0.45, 'c', COUL[k - 1]); }); T.etq(P, 'vides', 0, 1.32, 'c', C.doux); T.etq(P, 'occupés', 0, -1.32, 'c', C.doux); var eP = T.etq(P, 'essai précédent', 0, 0, 'c', C.doux);
-    function pr(v) { var a = -0.45, c = Math.cos(a), s = Math.sin(a), x = c * v[0] - s * v[1], y = s * v[0] + c * v[1], e = 0.32; return [x, Math.cos(e) * v[2] + Math.sin(e) * y, Math.cos(e) * y - Math.sin(e) * v[2]]; } // profondeur > 0 : derrière
-    function tourne(v, k, f) { var c = Math.cos(f), s = Math.sin(f); return k === 2 ? [v[0], c * v[1] - s * v[2], s * v[1] + c * v[2]] : [c * v[0] - s * v[1], s * v[0] + c * v[1], v[2]]; }
-    function neuf() { A = []; file = []; cours = null; etat = [0, 0, 1]; tr = [etat]; }
-    function fil(p) { // position de chaque fil au niveau p, à partir de la liste A
-      var ordre = [0, 1, 2, 3]; for (var i = 0; i < p; i++) { var k = A[i][0], q = ordre[k - 1]; ordre[k - 1] = ordre[k]; ordre[k] = q; } return ordre; }
-    function dessiner() {
-      T.effacer(S); T.effacer(P); var i, j, k, g = S.ctx, n = A.length, u, s;
-      for (i = 0; i < n; i++) { var o = fil(i), p = A[i][1]; k = A[i][0]; for (j = 0; j < 4; j++) if (j !== k - 1 && j !== k) T.trait(S, j + 1, i, j + 1, i + p, COUL[o[j]], 4.5);
-        [[k, k + 1, 1], [k + 1, k, 0]].forEach(function (q) { function tour(co, ep) { var xs = [], ys = []; for (s = 0; s <= 20; s++) { u = p * s / 20; xs.push(q[0] + (q[1] - q[0]) * u * u * (3 - 2 * u)); ys.push(i + u); } T.courbe(S, xs, ys, co, ep); } if (!q[2]) tour('#fff', 11); tour(COUL[o[q[0] - 1]], 4.5); }); }
-      if (!n) for (j = 0; j < 4; j++) T.trait(S, j + 1, 0, j + 1, 0.35, COUL[j], 4.5);
-      g = P.ctx; g.beginPath(); g.arc(P.px(0), P.py(0), P.W / 2.9, 0, TAU); g.fillStyle = '#F1F5F9'; g.fill(); g.strokeStyle = '#CBD5E1'; g.lineWidth = 1.2; g.stroke();
-      [function (a) { return [Math.cos(a), Math.sin(a), 0]; }, function (a) { return [0, Math.cos(a), Math.sin(a)]; }, function (a) { return [Math.cos(a), 0, Math.sin(a)]; }].forEach(function (F) { for (i = 0; i < 60; i++) { var a = pr(F(TAU * i / 60)), b = pr(F(TAU * (i + 1) / 60)); T.trait(P, a[0], a[1], b[0], b[1], a[2] < 0 ? '#A9B4C2' : '#DDE3EA', a[2] < 0 ? 1.3 : 1); } });
-      for (i = 1; i < tr.length; i++) { var a = pr(tr[i - 1]), b = pr(tr[i]); T.trait(P, a[0], a[1], b[0], b[1], a[2] < 0.02 ? C.rose : '#E3B5CB', 3); }
-      eP.voir(!!avant); if (avant) { var h = pr(avant); T.rond(P, h[0], h[1], 7, '#fff', C.gris); eP.pose(h[0], h[1] - 0.2); }
-      var e = pr(etat); T.trait(P, 0, 0, e[0], e[1], C.rose, 1.6); T.rond(P, e[0], e[1], 8, C.rose, '#fff');
-      var z = Math.round((1 - etat[2]) * 50); info.innerHTML = (n ? 'Tresse : <b>' + A.map(function (q) { return q[0] + '-' + (q[0] + 1); }).join(', ') + '</b>. ' : 'Les deux sièges sont vides. ') + 'Si l\'on regarde, on trouve les sièges occupés <b>' + z + ' %</b> du temps.';
-    }
-    function pas(dt) {
-      if (!cours) { if (!file.length) return; if (A.length >= MAX) { file = []; return; } cours = { k: file.shift(), p: 0, v: etat }; A.push([cours.k, 0]); }
-      cours.p = Math.min(1, cours.p + 1.3 * dt); A[A.length - 1][1] = cours.p; etat = tourne(cours.v, cours.k, cours.p * TAU / 4); tr.push(etat); if (cours.p >= 1) { etat = etat.map(function (q) { return Math.abs(q) < 1e-9 ? 0 : q; }); cours = null; } dessiner();
-    }
-    function ajoute(l, vide) { if (vide) { var n = etat, u = A.length > 0 && !cours; neuf(); avant = u ? n : null; } if (A.length + file.length >= MAX) return; l.forEach(function (k) { file.push(k); }); if (T.calme) while (file.length || cours) pas(0.05); D.lancer(); }
-    var b1 = T.boutons(ctl), b2 = T.boutons(ctl); [[1, 'Échanger 1-2'], [2, 'Échanger 2-3'], [3, 'Échanger 3-4']].forEach(function (q) { D.bouton(b1, q[1], function () { ajoute([q[0]]); }); });
-    D.bouton(b2, '1-2 puis 2-3', function () { ajoute([1, 2], true); }); D.bouton(b2, '2-3 puis 1-2', function () { ajoute([2, 1], true); }); D.bouton(b2, 'Effacer', function () { neuf(); avant = null; dessiner(); });
-    neuf(); T.animer(host, pas, null, true); dessiner(); T.suivre([S, P], dessiner);
-  }
-
-  T.poser({ 'tq-doubler': Doubler, 'tq-bbeta': Bbeta, 'tq-kitaev': Kitaev, 'tq-tresses': Tresses });
+  T.poser({ 'tq-doubler': Doubler, 'tq-bbeta': Bbeta, 'tq-kitaev': Kitaev });
 })();

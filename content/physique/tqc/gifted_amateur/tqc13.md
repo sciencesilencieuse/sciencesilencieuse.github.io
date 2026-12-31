@@ -294,7 +294,7 @@ Un spineur est en quelque sorte la racine carrée d'un vecteur. On retrouve d'ai
 <div class="dyn-fig">
 <div class="fig-titre">Deux tours pour se défaire</div>
 <div class="tq-ceinture"></div>
-<p class="dyn-cap">Un cube tenu par six rubans attachés au mur. Faites-le tourner. Après un tour, le cube est revenu, mais les rubans sont vrillés. Après deux tours, tout s'est dénoué tout seul, sans que rien ne se traverse. Le cadran montre le facteur du spineur&nbsp;: il tourne deux fois moins vite.</p>
+<p class="dyn-cap">Un cube tenu par six rubans attachés au mur, ici une sphère de verre qui ne bouge pas. Faites-le tourner. Après un tour, le cube est revenu, mais les rubans sont vrillés. Après deux tours, tout s'est dénoué tout seul, sans que rien ne se traverse. Le cadran montre le facteur du spineur&nbsp;: il tourne deux fois moins vite.</p>
 </div>
 
 <div class="encadre anecdote">
@@ -414,3 +414,4 @@ L'interaction faible, elle, se contente de $\psi\_L$. C'est ce que madame Wu a v
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc13.js"></script>
+<script type="module" src="/js/tqc/tqc13-3d.js"></script>

@@ -1,4 +1,4 @@
-/* TQC, partie 9 : particule en temps imaginaire (tq-tempsimag), chapeau mexicain (tq-chapeau), état cohérent (tq-coherent). Nécessite dynsys.js et commun.js. */
+/* TQC, partie 9 : particule en temps imaginaire (tq-tempsimag), état cohérent (tq-coherent). Le chapeau mexicain est dans tqc9-3d.js. Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
@@ -52,39 +52,6 @@
     var b2 = T.boutons(ctl); change(); for (var i = 0; i < 10; i++) pas(); T.animer(host, pas, b2); dessiner(); T.suivre([A, P], dessiner);
   }
 
-  function Chapeau(host) {
-    var a = 0.6, b = 1.2, x = 0, y = 0, vx = 0, vy = 0, R = 1.25, t = 0, tr = [], CA = 0.5, SA = 0.87; // vue plongeante
-    var S = T.cadre(host, 0.64, [-1.75, 1.75, -1.05, 1.19], 'Bille dans un potentiel en forme de chapeau.', 520), P = T.cadre(host, 0.24, [0, 10, -0.55, 0.55], 'Déplacements radial et angulaire.', 520);
-    var e1 = T.etq(P, 'vers la paroi (massif)', 0.15, 0.48, 's', C.rose), e2 = T.etq(P, 'le long du creux (Goldstone)', 0.15, -0.36, 's', C.vert);
-    var info = T.infos(host, 'Au-dessous de <span class="sym"><i>T</i><sub><i>c</i></sub></span> : un cercle de vides (en ocre).'), ctl = T.commandes(host);
-    function U(r) { return 0.5 * a * r * r + 0.25 * b * r * r * r * r; }
-    function r0() { return a < 0 ? Math.sqrt(-a / b) : 0; }
-    function pr(X, Y) { var z = U(Math.hypot(X, Y)); return [X, Y * CA + 2.1 * z * SA - 0.05]; }
-    function bord() { return Math.sqrt((-0.5 * a + Math.sqrt(0.25 * a * a + b * 0.3)) / (0.5 * b)); }
-    function pas(dt) {
-      var n = 6, h = dt * 2.4 / n, k; t += dt;
-      for (k = 0; k < n; k++) { var r2 = x * x + y * y, f = -(a + b * r2); vx += h * (f * x - 0.12 * vx); vy += h * (f * y - 0.12 * vy); if (r2 < 0.04) { vx += 0.02 * T.gauss() * Math.sqrt(h); vy += 0.02 * T.gauss() * Math.sqrt(h); } x += h * vx; y += h * vy; }
-      var r = Math.hypot(x, y); if (r > 1.2) { x *= 1.2 / r; y *= 1.2 / r; vx *= 0.5; vy *= 0.5; }
-      if (a < 0 && r > 0.3) { var th = Math.atan2(y, x); if (!tr.length) th0 = th; var d = th - th0; d = Math.atan2(Math.sin(d), Math.cos(d)); tr.push([t, r - r0(), d * r0() * 0.5]); } else tr = [];
-      while (tr.length && tr[0][0] < t - 10) tr.shift(); dessiner();
-    }
-    var th0 = 0;
-    function dessiner() {
-      T.effacer(S); var i, j, g = S.ctx, p; R = bord();
-      for (j = 1; j <= 10; j++) { var r = R * j / 10; g.strokeStyle = 'hsl(' + (215 - 9 * j) + ',45%,' + (62 + j) + '%)'; g.lineWidth = 1.1; g.beginPath(); for (i = 0; i <= 72; i++) { p = pr(r * Math.cos(TAU * i / 72), r * Math.sin(TAU * i / 72)); if (i) g.lineTo(S.px(p[0]), S.py(p[1])); else g.moveTo(S.px(p[0]), S.py(p[1])); } g.stroke(); }
-      for (i = 0; i < 24; i++) { g.strokeStyle = 'rgba(11,79,124,.22)'; g.beginPath(); for (j = 0; j <= 20; j++) { p = pr(R * j / 20 * Math.cos(TAU * i / 24), R * j / 20 * Math.sin(TAU * i / 24)); if (j) g.lineTo(S.px(p[0]), S.py(p[1])); else g.moveTo(S.px(p[0]), S.py(p[1])); } g.stroke(); }
-      if (a < 0) { g.strokeStyle = C.ocre; g.lineWidth = 2.6; g.beginPath(); for (i = 0; i <= 90; i++) { p = pr(r0() * Math.cos(TAU * i / 90), r0() * Math.sin(TAU * i / 90)); if (i) g.lineTo(S.px(p[0]), S.py(p[1])); else g.moveTo(S.px(p[0]), S.py(p[1])); } g.stroke(); }
-      p = pr(x, y); T.rond(S, p[0], p[1] + 0.045, 9, C.rose, '#fff');
-      T.effacer(P); T.trait(P, 0, 0, 10, 0, C.gris, 1); if (tr.length > 1) { var t0 = Math.max(tr[0][0], t - 10), X = tr.map(function (q) { return q[0] - t0; }); T.courbe(P, X, tr.map(function (q) { return D.clamp(q[1], -0.5, 0.5); }), C.rose, 2.2); T.courbe(P, X, tr.map(function (q) { return D.clamp(q[2], -0.5, 0.5); }), C.vert, 2.2); }
-      info.innerHTML = a >= 0 ? 'Au-dessus de <span class="sym"><i>T</i><sub><i>c</i></sub></span> : un seul vide, au centre.' : 'Au-dessous de <span class="sym"><i>T</i><sub><i>c</i></sub></span> : un cercle de vides (en ocre).';
-    }
-    D.slider(ctl, 'température (<span class="sym"><i>T</i> − <i>T</i><sub><i>c</i></sub></span>)', -1, 1, 0.02, a, function (v) { return nf(v, 2); }, function (v) { var av = a; a = v; if (av >= 0 && a < 0) tr = []; an.marche(true); dessiner(); });
-    var bt = T.boutons(ctl), an;
-    function pousse(rad) { var r = Math.hypot(x, y) || 1, ux = x / r || 1, uy = y / r || 0; tr = []; if (rad) { vx += 0.38 * ux; vy += 0.38 * uy; } else { vx += -0.4 * uy; vy += 0.4 * ux; } an.marche(true); }
-    D.bouton(bt, 'Pousser vers la paroi', function () { pousse(true); }); D.bouton(bt, 'Pousser le long du creux', function () { pousse(false); });
-    an = T.animer(host, pas, bt); dessiner(); T.suivre([S, P], dessiner);
-  }
-
   function Coherent(host) {
     var al = 2, mode = 'c', t = 0, L = 7, S = T.cadre(host, 0.42, [-L, L, -0.12, 1.02], 'Probabilité de présence dans un puits harmonique.', 560), P = T.cadre(host, 0.26, [-0.8, 20.8, -0.16, 1.1], 'Nombre de quanta.', 560);
     T.etq(P, 'nombre de quanta <span class="sym"><i>n</i></span>', 20.6, 0.95, 'e', C.doux); T.etq(P, '0', 0, -0.09, 'c', C.doux); T.etq(P, '10', 10, -0.09, 'c', C.doux); T.etq(P, '20', 20, -0.09, 'c', C.doux);
@@ -102,5 +69,5 @@
     var bt = T.boutons(ctl); T.choix(bt, [['c', 'État cohérent'], ['n', 'Nombre fixé']], 'c', function (v) { mode = v; dessiner(); });
     T.animer(host, function (dt) { t += dt; dessiner(); }, bt); dessiner(); T.suivre([S, P], dessiner);
   }
-  T.poser({ 'tq-tempsimag': TempsImag, 'tq-chapeau': Chapeau, 'tq-coherent': Coherent });
+  T.poser({ 'tq-tempsimag': TempsImag, 'tq-coherent': Coherent });
 })();

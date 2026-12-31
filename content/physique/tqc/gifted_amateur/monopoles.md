@@ -142,7 +142,7 @@ Or l'électron n'a fait qu'**un** tour, et sa flèche n'a qu'**un** angle. Les d
 <div class="dyn-fig">
 <div class="fig-titre">Deux calculs, une seule flèche</div>
 <div class="tq-boucle"></div>
-<p class="dyn-cap">À gauche, un pôle au centre d'une sphère, et un électron qui fait le tour d'un parallèle. À droite, l'angle de sa flèche, calculé avec la calotte du haut, puis avec celle du bas. Changez le produit $qg/h$&nbsp;: les deux flèches ne sont d'accord que s'il est entier. Elles le sont alors pour tous les parallèles à la fois.</p>
+<p class="dyn-cap">À gauche, un pôle au centre d'une sphère, et un électron qui fait le tour d'un parallèle. Chaque trait du champ a la couleur de la calotte qu'il perce. À droite, l'angle de sa flèche, calculé avec la calotte du haut, puis avec celle du bas. Changez le produit $qg/h$&nbsp;: les deux flèches ne sont d'accord que s'il est entier. Elles le sont alors pour tous les parallèles à la fois.</p>
 </div>
 
 ### Il faut deux cartes
@@ -357,4 +357,4 @@ Où en sommes-nous&nbsp;? Un argument de géométrie explique un fait vérifié 
 <script src="/js/legendes.js"></script>
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
-<script src="/js/tqc/monopoles.js"></script>
+<script type="module" src="/js/tqc/monopoles3d.js"></script>

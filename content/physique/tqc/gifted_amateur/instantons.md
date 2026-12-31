@@ -280,7 +280,7 @@ Un signe a changé, et une sphère immobile est devenue une explosion. C'est la 
 <div class="dyn-fig">
 <div class="fig-titre">Naissance d'un autre monde</div>
 <div class="tq-bulle"></div>
-<p class="dyn-cap">En bas, le temps imaginaire&nbsp;: la bulle se prépare. En haut, le vrai temps&nbsp;: elle s'étend. En pointillés, la lumière partie du bord de la bulle à sa naissance. À droite, l'énergie d'une bulle selon son rayon, et le passage sous la montagne. Diminuez le gain&nbsp;: la bulle naît plus grande, et beaucoup plus rarement.</p>
+<p class="dyn-cap">Chaque tranche horizontale est l'espace à un instant, avec deux dimensions au lieu de trois&nbsp;: le disque rose est la bulle. Sous le disque gris, le temps imaginaire&nbsp;: la bulle se prépare. Au-dessus, le vrai temps&nbsp;: elle s'étend. En tirets, la lumière partie du bord de la bulle à sa naissance. À droite, l'énergie d'une bulle selon son rayon, et le passage sous la montagne. Diminuez le gain&nbsp;: la bulle naît plus grande, et beaucoup plus rarement.</p>
 </div>
 
 Trois choses à admirer.
@@ -437,3 +437,4 @@ Dans chacun des cas suivants, dites ce qui passe sous la montagne, et ce que l'o
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/instantons.js"></script>
+<script type="module" src="/js/tqc/instantons3d.js"></script>

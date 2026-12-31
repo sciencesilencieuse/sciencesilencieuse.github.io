@@ -357,7 +357,7 @@ Chaque direction de symétrie continue brisée par le vide donne une particule s
 <div class="dyn-fig">
 <div class="fig-titre">Refroidir, choisir, vibrer</div>
 <div class="tq-chapeau"></div>
-<p class="dyn-cap">La bille est l'état du champ. À haute température, elle repose au centre. Refroidissez&nbsp;: le centre devient une bosse, et elle tombe d'un côté que rien ne permettait de prévoir. Poussez-la ensuite vers la paroi, elle oscille&nbsp;: c'est la particule massive. Poussez-la le long du creux, elle glisse sans rappel&nbsp;: c'est le mode de Goldstone.</p>
+<p class="dyn-cap">La bille est l'état du champ. À haute température, elle repose au centre. Refroidissez&nbsp;: le centre devient une bosse, et elle tombe d'un côté que rien ne permettait de prévoir. Poussez-la ensuite vers la paroi, elle oscille&nbsp;: c'est la particule massive. Poussez-la le long du creux, elle glisse sans rappel&nbsp;: c'est le mode de Goldstone. Faites glisser l'image pour tourner autour.</p>
 </div>
 
 La nature en est remplie. Un cristal brise la symétrie par translation&nbsp;: ses modes de Goldstone sont le **son**. Un aimant brise la symétrie par rotation&nbsp;: ce sont les **ondes de spin**. À chaque fois que l'on trouve une excitation qui ne coûte presque rien, il faut chercher la symétrie brisée derrière.
@@ -598,3 +598,4 @@ Hermann Grassmann enseignait au lycée de Stettin. En 1844, il publie un livre q
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc9.js"></script>
+<script type="module" src="/js/tqc/tqc9-3d.js"></script>

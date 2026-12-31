@@ -286,7 +286,7 @@ Frank Wilczek les a baptisés **anyons**, de l'anglais *any*&nbsp;: n'importe le
 <div class="dyn-fig">
 <div class="fig-titre">L'échange laisse une trace</div>
 <div class="tq-tresse"></div>
-<p class="dyn-cap">Deux particules dans un plan, et leur histoire, le temps allant vers le haut. Chaque échange tresse un peu plus les deux fils. À droite, la phase accumulée. Pour un boson ou un fermion, deux échanges ramènent la flèche au départ. Pour un anyon, elle se souvient de la tresse.</p>
+<p class="dyn-cap">Deux particules dans un plan, et leur histoire, le temps allant vers le haut. Le disque du haut est le plan à l'instant présent. Chaque échange tresse un peu plus les deux fils. À droite, la phase accumulée. Pour un boson ou un fermion, deux échanges ramènent la flèche au départ. Pour un anyon, elle se souvient de la tresse.</p>
 </div>
 
 ### La théorie de Chern–Simons
@@ -365,3 +365,4 @@ Est-ce un jeu de l'esprit&nbsp;? Un gaz d'électrons coincé à l'interface de d
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/tqc/tqc10.js"></script>
+<script type="module" src="/js/tqc/tqc10-3d.js"></script>
