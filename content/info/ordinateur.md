@@ -192,9 +192,9 @@ Tout est en place, et rien ne bouge. Pour additionner deux registres, il faudrai
 
 ### L'horloge
 
-Il faut d'abord un battement. Un NON dont la sortie revient à l'entrée ne trouve jamais le repos&nbsp;: 0 donne 1, qui donne 0, qui donne 1… Un quartz régularise l'oscillation, et voilà l'**horloge**.
+Il faut d'abord un battement. Un NON dont la sortie revient à l'entrée ne trouve jamais le repos&nbsp;: 0 donne 1, qui donne 0, qui donne 1… Plus le fil de retour est long, plus le battement est lent. C'est l'**horloge**. Dans les vraies machines, un quartz la régularise.
 
-Pour une copie propre, le registre qui parle doit commencer avant que l'autre écoute, et se taire après. On retarde l'horloge d'un quart de période, et deux portes font le reste&nbsp;: le OU des deux signaux donne $e$, leur ET donne $s$.
+Pour une copie propre, le registre qui parle doit commencer avant que l'autre écoute, et se taire après. On fabrique une copie retardée de l'horloge, en lui faisant parcourir un long fil, et deux portes font le reste&nbsp;: le OU des deux signaux donne $e$, leur ET donne $s$.
 
 <div class="dyn-fig">
 <div class="fig-titre">Parler avant, écouter pendant</div>
@@ -202,9 +202,19 @@ Pour une copie propre, le registre qui parle doit commencer avant que l'autre é
 <p class="dyn-cap">Le créneau de <i>s</i> tombe toujours au milieu de celui de <i>e</i>. Entre deux étapes, le bus se vide.</p>
 </div>
 
+### Le pas-à-pas
+
+Il faut ensuite savoir où l'on en est. Le **pas-à-pas** est une chaîne de douze bits de mémoire. Les impairs s'ouvrent quand l'horloge descend, les pairs quand elle monte. Un 1 posé à l'entrée progresse donc d'une case à chaque demi-battement, comme un bateau qui franchit des écluses, sans jamais trouver deux portes ouvertes à la suite.
+
+<div class="dyn-fig">
+<div class="fig-titre">Compter jusqu'à six</div>
+<div class="or-pas"></div>
+<p class="dyn-cap">Chaque porte ET cherche la frontière entre les 1 et les 0&nbsp;: un seul fil est allumé à la fois. Le septième vide la chaîne, et tout recommence.</p>
+</div>
+
 ### Six étapes, toujours les mêmes
 
-Un compteur, le **séquenceur**, allume six fils à tour de rôle, puis recommence. Chaque instruction dure un tour.
+Chaque instruction dure un tour du pas-à-pas, soit six étapes.
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">Chercher, puis exécuter</div>
@@ -239,7 +249,7 @@ Les suites de 0 et de 1 forment le **langage machine**. L'**assembleur** donne �
 <tr><td>AND RA, RB</td><td>1100 aabb</td><td>RA ET RB, rangé dans RB</td></tr>
 <tr><td>OR RA, RB</td><td>1101 aabb</td><td>RA OU RB, rangé dans RB</td></tr>
 <tr><td>XOR RA, RB</td><td>1110 aabb</td><td>RA XOR RB, rangé dans RB</td></tr>
-<tr><td>CMP RA, RB</td><td>1111 aabb</td><td>compare, ne change que les drapeaux</td></tr>
+<tr><td>CMP RA, RB</td><td>1111 aabb</td><td>compare, et ne range que les drapeaux</td></tr>
 <tr><td>LD RA, RB</td><td>0000 aabb</td><td>lit dans RB la case dont l'adresse est dans RA</td></tr>
 <tr><td>ST RA, RB</td><td>0001 aabb</td><td>écrit RB dans la case dont l'adresse est dans RA</td></tr>
 <tr><td>DATA RB, <i>n</i></td><td>0010 00bb, puis <i>n</i></td><td>met le nombre <i>n</i> dans RB</td></tr>
@@ -247,12 +257,28 @@ Les suites de 0 et de 1 forment le **langage machine**. L'**assembleur** donne �
 <tr><td>JMP <i>adresse</i></td><td>0100 0000, puis l'adresse</td><td>continue à cette adresse</td></tr>
 <tr><td>JC, JA, JE, JZ…</td><td>0101 <i>caez</i>, puis l'adresse</td><td>n'y saute que si le drapeau est levé</td></tr>
 <tr><td>CLF</td><td>0110 0000</td><td>baisse les quatre drapeaux</td></tr>
+<tr><td>IN Data, RB ou IN Addr, RB</td><td>0111 0<i>x</i>bb</td><td>un périphérique envoie un octet dans RB</td></tr>
+<tr><td>OUT Data, RB ou OUT Addr, RB</td><td>0111 1<i>x</i>bb</td><td>RB part vers un périphérique</td></tr>
 </table>
 </div>
 
-Dans ce tableau, aa et bb sont les numéros des registres en binaire&nbsp;: 00 pour R0, 01 pour R1, 10 pour R2 et 11 pour R3. Quand il n'y a qu'un registre, on répète son numéro. Les codes 0111 restants servent à parler au clavier, à l'écran et aux autres périphériques.
+Dans ce tableau, aa et bb sont les numéros des registres en binaire&nbsp;: 00 pour R0, 01 pour R1, 10 pour R2 et 11 pour R3. Quand il n'y a qu'un registre, on répète son numéro. Les deux dernières lignes servent à parler au clavier, à l'écran et aux autres périphériques&nbsp;: on désigne d'abord l'appareil par son adresse ($x=1$), puis on échange des données avec lui ($x=0$).
 
 Le saut conditionnel mérite qu'on s'y arrête. Sans lui, la machine déroulerait son programme comme un piano mécanique déroule son rouleau. Avec lui, la suite dépend du résultat d'un calcul&nbsp;: c'est le «&nbsp;si&nbsp;» de tous les langages, et la boucle avec.
+
+### Le câblage
+
+Il ne reste qu'à relier l'instruction et l'étape aux fils de commande. L'essentiel tient dans une idée&nbsp;: une porte ET par couple «&nbsp;telle instruction, telle étape&nbsp;». Quand les deux sont là, elle s'allume et lève ses fils. Comme un même fil sert à plusieurs instructions, un OU rassemble toutes les demandes.
+
+<div class="dyn-fig">
+<div class="fig-titre">L'unité de contrôle, déployée</div>
+<div class="or-cablage"></div>
+<p class="dyn-cap">Cliquez sur une ligne&nbsp;: chaque point est une soudure. Les portes prune ont une condition de plus&nbsp;: un drapeau levé, une opération qui n'est pas CMP, ou le sens de l'échange avec un périphérique.</p>
+</div>
+
+En bas, une dernière rangée de portes donne la cadence&nbsp;: rien ne parle sans l'horloge $e$, rien n'écoute sans l'horloge $s$. Deux petits décodeurs, non dessinés, traduisent ensuite «&nbsp;reg. A&nbsp;» et «&nbsp;reg. B&nbsp;» en R0, R1, R2 ou R3, d'après les quatre derniers bits de l'instruction.
+
+Voilà toute l'intelligence de la machine&nbsp;: une vingtaine de portes ET et une dizaine de portes OU. **Personne ne lit l'instruction.** Ses bits ouvrent des portes, et le courant fait le reste.
 
 ## Programmer
 
@@ -322,7 +348,7 @@ Le programme «&nbsp;Fibonacci&nbsp;» montre une boucle qui s'arrête d'elle-m�
 <tr><th>Décodeur</th><td>changer un numéro en un fil</td><td>des NON et des ET</td></tr>
 <tr><th>RAM</th><td>garder le programme et les données</td><td>256 registres, deux décodeurs et le MAR</td></tr>
 <tr><th>UAL</th><td>calculer et comparer</td><td>sept circuits et un décodeur</td></tr>
-<tr><th>Unité de contrôle</th><td>lever les bons fils au bon moment</td><td>une horloge, un compteur à six temps et des portes</td></tr>
+<tr><th>Unité de contrôle</th><td>lever les bons fils au bon moment</td><td>une horloge, un pas-à-pas et une quarantaine de portes</td></tr>
 </table>
 </div>
 
@@ -339,3 +365,4 @@ Petzold, C. *Code: The Hidden Language of Computer Hardware and Software*, Micro
 <script src="/js/ordinateur/memoire.js"></script>
 <script src="/js/ordinateur/ual.js"></script>
 <script src="/js/ordinateur/machine.js"></script>
+<script src="/js/ordinateur/commande.js"></script>

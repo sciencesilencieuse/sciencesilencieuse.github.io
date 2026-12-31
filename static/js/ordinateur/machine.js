@@ -25,7 +25,7 @@
     if (p === 3) return o('ACC', ['IAR'], 'L\'adresse augmentée de 1 retourne dans IAR&nbsp;: la suite est prête.');
     if (h > 7) {
       if (p === 4) return o('R' + rb, ['TMP'], 'R' + rb + ' est mis de côté dans TMP, à l\'entrée <i>b</i> de l\'UAL.');
-      if (p === 5) return o('R' + ra, op === 7 ? [] : ['ACC'], 'R' + ra + ' arrive à l\'entrée <i>a</i>. L\'UAL calcule ' + NOMS[op] + (op === 7 ? ', et seuls les drapeaux sont enregistrés.' : ', le résultat attend dans ACC.'), { op: op, d: 1, r: 1 });
+      if (p === 5) return o('R' + ra, ['ACC'], 'R' + ra + ' arrive à l\'entrée <i>a</i>. ' + (op === 7 ? 'L\'UAL compare, et seuls les drapeaux comptent&nbsp;: ACC ne reçoit qu\'un 0, qui ne servira pas.' : 'L\'UAL calcule ' + NOMS[op] + ', le résultat attend dans ACC.'), { op: op, d: 1, r: 1 });
       return op === 7 ? o('', [], 'Rien à ranger&nbsp;: une comparaison ne produit pas d\'octet.') : o('ACC', ['R' + rb], 'Le résultat est rangé dans R' + rb + '.');
     }
     switch (h) {
@@ -39,10 +39,13 @@
         return p === 4 ? o('IAR', ['MAR', 'ACC'], 'L\'adresse du saut est rangée juste après l\'instruction.', avance) : p === 5 ? o('ACC', ['IAR'], 'Par défaut, on passe à l\'instruction d\'après.')
           : oui ? o('RAM', ['IAR'], 'Le drapeau est levé&nbsp;: l\'adresse du saut remplace celle d\'IAR.') : o('', [], 'Le drapeau est baissé&nbsp;: pas de saut, on continue tout droit.');
       case 6: return p === 4 ? o('', [], 'L\'UAL calcule 0 + 1, qui ne lève aucun drapeau&nbsp;: les quatre retombent à 0.', { b1: 1, d: 1 }) : o('', [], 'Rien à faire&nbsp;: l\'étape passe à vide.');
+      /* bit 3 : 1 pour sortir, 0 pour entrer ; ES désigne le périphérique, qui n'est pas simulé */
+      case 7:
+        if (I & 8) return p === 4 ? o('R' + rb, ['ES'], 'R' + rb + ' parle, et le périphérique écoute.') : o('', [], 'Rien à faire&nbsp;: l\'étape passe à vide.');
+        return p === 5 ? o('ES', ['R' + rb], 'Le périphérique parle, et R' + rb + ' écoute.') : o('', [], 'Rien à faire&nbsp;: l\'étape passe à vide.');
     }
-    return o('', [], 'Instruction réservée aux périphériques.');
   };
-  Machine.prototype.lire = function (n) { return n === 'RAM' ? this.ram[this.MAR] : n[0] === 'R' ? this.R[+n[1]] : n ? this[n] : 0; };
+  Machine.prototype.lire = function (n) { return n === 'RAM' ? this.ram[this.MAR] : n[0] === 'R' ? this.R[+n[1]] : n && n !== 'ES' ? this[n] : 0; };
   Machine.prototype.ecrire = function (n, v) { if (n === 'RAM') this.ram[this.MAR] = v; else if (n[0] === 'R') this.R[+n[1]] = v; else this[n] = v; };
   /* exécute une étape ; renvoie les ordres et la valeur qui a circulé sur le bus */
   Machine.prototype.etape = function () {
@@ -72,7 +75,7 @@
     var ra = 'R' + (I >> 2 & 3), rb = 'R' + (I & 3), h = I >> 4, op = h & 7, x = suivant === undefined ? 'adresse' : suivant;
     if (h > 7) return NOMS[op] + ' ' + (op > 0 && op < 4 && ra === rb ? ra : ra + ', ' + rb);
     if (h === 5) { var f = (I & 8 ? 'C' : '') + (I & 4 ? 'A' : '') + (I & 2 ? 'E' : '') + (I & 1 ? 'Z' : ''); return f ? 'J' + f + ' ' + x : 'J (sans drapeau)'; }
-    return ['LD ' + ra + ', ' + rb, 'ST ' + ra + ', ' + rb, 'DATA ' + rb + ', ' + (suivant === undefined ? 'donnée' : suivant), 'JMPR ' + rb, 'JMP ' + x, '', 'CLF', 'entrée-sortie'][h];
+    return ['LD ' + ra + ', ' + rb, 'ST ' + ra + ', ' + rb, 'DATA ' + rb + ', ' + (suivant === undefined ? 'donnée' : suivant), 'JMPR ' + rb, 'JMP ' + x, '', 'CLF', ['IN Data, ', 'IN Addr, ', 'OUT Data, ', 'OUT Addr, '][I >> 2 & 3] + rb][h];
   }
 
   /* ================================================================ LE DESSIN DE LA MACHINE
@@ -205,7 +208,7 @@
     var g = O.octets(host), oc = O.octet(g, 'IR', I, function (v) { I = v; maj(); }, C.vert);
     var champs = el('div', 'or-champs'), asm = el('p', 'or-asm'), et = el('div', 'or-etapes'); host.appendChild(champs); host.appendChild(asm); host.appendChild(et);
     var bt = T.boutons(T.commandes(host));
-    [['ADD R1, R2', 0x86], ['LD R0, R3', 0x03], ['ST R0, R1', 0x11], ['DATA R3', 0x23], ['JMP', 0x40], ['JC', 0x58], ['CLF', 0x60]].forEach(function (q) { D.bouton(bt, q[0], function () { I = q[1]; oc.set(I); maj(); }); });
+    [['ADD R1, R2', 0x86], ['LD R0, R3', 0x03], ['ST R0, R1', 0x11], ['DATA R3', 0x23], ['JMP', 0x40], ['JC', 0x58], ['CLF', 0x60], ['OUT Data, R2', 0x7A]].forEach(function (q) { D.bouton(bt, q[0], function () { I = q[1]; oc.set(I); maj(); }); });
     function champ(b, nom, c) { return '<div class="or-champ" style="border-color:' + c + '"><b style="color:' + c + '">' + b + '</b><span>' + nom + '</span></div>'; }
     function maj() {
       var b = O.bin(I, ''), h = I >> 4, ra = 'R' + (I >> 2 & 3), rb = 'R' + (I & 3), s;
@@ -215,7 +218,8 @@
         if (h < 2) s += champ(b.slice(4, 6), 'adresse&nbsp;: ' + ra, C.bleu) + champ(b.slice(6), 'octet&nbsp;: ' + rb, C.vert);
         else if (h === 5) s += champ(b.slice(4), 'drapeaux C, A, E, Z', C.bleu);
         else if (h === 2 || h === 3) s += champ(b.slice(4, 6), 'sans effet', C.gris) + champ(b.slice(6), 'registre&nbsp;: ' + rb, C.vert);
-        else s += champ(b.slice(4), h === 7 ? 'appareil et sens' : 'sans effet', C.gris);
+        else if (h === 7) s += champ(b[4], I & 8 ? 'sortie' : 'entrée', C.bleu) + champ(b[5], I & 4 ? 'adresse' : 'donnée', C.violet) + champ(b.slice(6), 'registre&nbsp;: ' + rb, C.vert);
+        else s += champ(b.slice(4), 'sans effet', C.gris);
       }
       champs.innerHTML = s; asm.textContent = lisible(I);
       M.IR = I; M.F = { C: 1, A: 1, E: 1, Z: 1 };
