@@ -16,13 +16,16 @@ chapter = false
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M3 42h42L3 14z" style="fill:#E3E7EC;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><rect x="13" y="13" width="10" height="10" rx="1.5" style="fill:var(--acc)" transform="rotate(33.7 18 18)"/><path d="M21 25L32.7 32.8" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M36 35L31.5 34.6L33.9 31.0z" style="fill:#4B5563"/></svg></span>
 <h3><a href="./energie/">Énergie cinétique et travail</a></h3>
 </div>
-<div class="carte-texte">La naissance de l'énergie cinétique, de Galilée à Leibniz, et pourquoi elle croît comme le carré de la vitesse. Avec deux animations.</div>
+<div class="carte-texte">Des chocs de Huygens aux boîtes de Leibniz&nbsp;: comment est née l'énergie, pourquoi elle croît comme le carré de la vitesse, et où elle passe quand tout s'arrête.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./energie/#la-naissance-de-lénergie-cinétique-et-du-travail" class="math-btn">Naissance du concept</a>
   <a href="./energie/#lexpérience-de-galilée" class="math-btn">L'expérience de Galilée</a>
   <a href="./energie/#pourquoi-une-énergie-cinétique-en-v2" class="math-btn">Pourquoi v²</a>
   <a href="./energie/#la-preuve-de-bernoulli-en-animation" class="math-btn">La preuve de Bernoulli</a>
+  <a href="./energie/#le-travail-ou-comment-payer-en-énergie" class="math-btn">Le travail</a>
+  <a href="./energie/#où-passe-lénergie-quand-tout-sarrête" class="math-btn">La chaleur</a>
+  <a href="./energie/#où-va-lessence" class="math-btn">Où va l'essence&nbsp;?</a>
 </div>
 </div>
 </div>

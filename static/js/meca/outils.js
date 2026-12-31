@@ -1,7 +1,9 @@
-/* Mécanique : outils communs aux figures à plat des pages coriolis et curiosites (window.Meca).
+/* Mécanique : outils communs aux figures à plat des pages coriolis, curiosites, energie et paraboles (window.Meca).
    À charger après dynsys.js. Coordonnées en pixels.
      txt(g, texte, x, y, couleur, taille, halo, alignement)     texte gras à liseré, jamais hors du cadre
      fl(g, x1, y1, x2, y2, couleur, épaisseur, pointe)          flèche
+     disque(g, x, y, rayon, clair, moyen, foncé)                boule en volume ; barre(g, x, y, longueur, hauteur, couleur)
+     repere(host, aspect, x0, x1, y0, aria, largeur)            cadre T.cadre où un mètre vaut autant en x qu'en y
      lecture(host, [noms])                                      résultats en pastilles ; renvoie la fonction qui les remplit */
 (function () {
   'use strict';
@@ -25,5 +27,11 @@
     var b = D.el('div', 'ca-lect'), vs = noms.map(function (n) { var d = D.el('div', '', '<span class="k">' + n + '</span><span class="v"></span>'); b.appendChild(d); return d.lastChild; });
     host.appendChild(b); return function (l) { l.forEach(function (x, i) { if (vs[i].innerHTML !== x) vs[i].innerHTML = x; }); };
   }
-  window.Meca = { txt: txt, fl: fl, lecture: lecture };
+  function disque(g, x, y, r, c1, c2, c3) {
+    var d = g.createRadialGradient(x - 0.35 * r, y - 0.4 * r, 0.1 * r, x, y, r); d.addColorStop(0, c1); d.addColorStop(0.65, c2); d.addColorStop(1, c3);
+    g.fillStyle = d; g.beginPath(); g.arc(x, y, r, 0, 2 * Math.PI); g.fill();
+  }
+  function barre(g, x, y, l, h, c, r) { if (l < 0.5 || h < 0.5) return; g.fillStyle = c; g.beginPath(); if (g.roundRect) g.roundRect(x, y, l, h, Math.min(r === undefined ? 6 : r, l / 2, h / 2)); else g.rect(x, y, l, h); g.fill(); }
+  function repere(host, asp, x0, x1, y0, aria, max) { return window.TQC.cadre(host, asp, [x0, x1, y0, y0 + asp * (x1 - x0)], aria, max); }
+  window.Meca = { disque: disque, barre: barre, repere: repere, txt: txt, fl: fl, lecture: lecture };
 })();

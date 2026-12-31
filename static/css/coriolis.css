@@ -1,5 +1,5 @@
 /* Force de Coriolis (physique/meca/coriolis, scripts coriolis.js et coriolis3d.js)
-   et curiosités de mécanique (physique/meca/curiosites, scripts curiosites.js et curiosites3d.js).
+   et autres pages de mécanique au même style : curiosites, energie, paraboles (scripts du même nom, et …3d.js).
    Les pastilles de résultats (.ca-lect) et l'arrondi des scènes viennent de cellules.css, à charger avant.
    Dans toute la page : Coriolis en violet, force centrifuge en doré, vitesse en rose. */
 .anim-scene
@@ -39,13 +39,13 @@
 {
     accent-color: #1D3B66;
 }
-/* Curiosités (physique/meca/curiosites) : figures sans cadre */
-[class^="cu-"] .dyn-btns button[aria-pressed="true"], [class*=" cu-"] .dyn-btns button[aria-pressed="true"]
+/* figures sans cadre des pages curiosites (cu-), energie (en-) et paraboles (pa-) */
+:is([class^="cu-"], [class^="en-"], [class^="pa-"]) .dyn-btns button[aria-pressed="true"]
 {
     background: #1D3B66;
     color: #fff;
 }
-[class^="cu-"] .fig-ctl input[type="range"]
+:is([class^="cu-"], [class^="en-"], [class^="pa-"]) .fig-ctl input[type="range"]
 {
     accent-color: #1D3B66;
 }
