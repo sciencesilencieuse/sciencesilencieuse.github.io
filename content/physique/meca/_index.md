@@ -110,11 +110,13 @@ chapter = false
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><circle cx="20" cy="28" r="17" style="fill:#E3E7EC;stroke:#9AA3AE;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M3 28h34M20 11c-7 6-7 28 0 34M20 11c7 6 7 28 0 34" style="fill:none;stroke:#9AA3AE;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"/><circle cx="40" cy="9" r="5" style="fill:var(--acc)"/><path d="M26 22L31.2 16.8" style="fill:none;stroke:#4B5563;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M34 14L32.7 18.4L29.6 15.3z" style="fill:#4B5563"/></svg></span>
 <h3><a href="./curiosites/">Curiosités en mécanique terrestre</a></h3>
 </div>
-<div class="carte-texte">Traverser la Terre par un tunnel, comparer les marées dues à la Lune et au Soleil, et voir tourner la Terre avec un pendule.</div>
+<div class="carte-texte">Un satellite que l'air freine et qui accélère, trois billes qui traversent la Terre ensemble, une lune mise en miettes par les marées&nbsp;: des paradoxes à comprendre par l'intuition.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./curiosites/#tunnels-traversant-la-terre" class="math-btn">Tunnels à travers la Terre</a>
+  <a href="./curiosites/#freiner-un-satellite-le-fait-accélérer" class="math-btn">Satellite freiné</a>
   <a href="./curiosites/#forces-de-marée" class="math-btn">Forces de marée</a>
+  <a href="./curiosites/#la-limite-de-roche" class="math-btn">Limite de Roche</a>
   <a href="./curiosites/#le-pendule-de-foucault" class="math-btn">Pendule de Foucault</a>
 </div>
 </div>

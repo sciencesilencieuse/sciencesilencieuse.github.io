@@ -325,5 +325,6 @@ Le palet de la patinoire, l'air d'un anticyclone et ces astéroïdes obéissent 
 
 <script src="/js/dynsys.js"></script>
 <script src="/js/tqc/commun.js"></script>
+<script src="/js/meca/outils.js"></script>
 <script src="/js/coriolis.js"></script>
 {{< script "js/coriolis3d.js" "module" >}}

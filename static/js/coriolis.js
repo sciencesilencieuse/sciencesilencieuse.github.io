@@ -1,4 +1,4 @@
-/* Force de Coriolis (physique/meca/coriolis) : les figures à plat. À charger après dynsys.js et tqc/commun.js.
+/* Force de Coriolis (physique/meca/coriolis) : les figures à plat. À charger après dynsys.js, tqc/commun.js et meca/outils.js.
    Les figures en 3D sont dans coriolis3d.js. Conteneurs remplis par ce script :
      co-aplati    palet posé sur une Terre plus ou moins aplatie
      co-virage    palet lancé vers l'est ou l'ouest : force centrifuge contre inclinaison du sol
@@ -7,28 +7,11 @@
      co-troyens   troyens autour de L4 et L5 */
 (function () {
   'use strict';
-  var D = window.Dyn, T = window.TQC;
-  if (!D || !T) return;
+  var D = window.Dyn, T = window.TQC, M = window.Meca;
+  if (!D || !T || !M) return;
   var TAU = 2 * Math.PI, RAD = Math.PI / 180, nf = D.nf;
   var COR = '#7A4FC0', CEN = '#C08F00', GRA = '#0B4F7C', SOL = '#64748B', VIT = '#D6335A', PRE = '#D9660F';
-  var police = '';
-  function txt(g, s, x, y, c, t, halo, a) {
-    if (!police) police = getComputedStyle(document.body).fontFamily || 'sans-serif';
-    g.save(); g.font = 'bold ' + (t || 14) + 'px ' + police; g.textAlign = a || 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    var l = g.measureText(s).width, bord = g.canvas.clientWidth - 4; if (a === 'left' && x + l > bord) x = bord - l;      // jamais hors du cadre
-    g.lineWidth = 4; g.strokeStyle = halo || '#fff'; g.strokeText(s, x, y); g.fillStyle = c; g.fillText(s, x, y); g.restore();
-  }
-  function fl(g, x1, y1, x2, y2, c, e, t) {
-    var L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
-    e = e || 3; t = Math.min(t || 11, L * 0.7); var ux = (x2 - x1) / L, uy = (y2 - y1) / L;
-    g.strokeStyle = g.fillStyle = c; g.lineWidth = e; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - ux * t * 0.8, y2 - uy * t * 0.8); g.stroke(); g.lineCap = 'butt';
-    g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - ux * t - uy * t * 0.5, y2 - uy * t + ux * t * 0.5); g.lineTo(x2 - ux * t + uy * t * 0.5, y2 - uy * t - ux * t * 0.5); g.closePath(); g.fill();
-  }
-  function lecture(host, noms) {
-    var b = D.el('div', 'ca-lect'), vs = noms.map(function (n) { var d = D.el('div', '', '<span class="k">' + n + '</span><span class="v"></span>'); b.appendChild(d); return d.lastChild; });
-    host.appendChild(b); return function (l) { l.forEach(function (x, i) { if (vs[i].innerHTML !== x) vs[i].innerHTML = x; }); };
-  }
+  var txt = M.txt, fl = M.fl, lecture = M.lecture;
 
   /* ---------------------------------------------------------------- la Terre aplatie */
   function aplati(host) {
