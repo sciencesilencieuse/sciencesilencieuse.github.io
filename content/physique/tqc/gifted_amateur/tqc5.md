@@ -270,8 +270,13 @@ Les forces faible et forte seront construites de la même manière, avec des rot
 
 $A^\mu$ a quatre composantes. Combien sont réelles&nbsp;? Utilisons notre liberté pour nous débarrasser du superflu.
 
-- On peut choisir $\alpha(x)$ de façon que $\partial\_\mu A^\mu=0$. C'est la **jauge de Lorenz**. Les équations de Maxwell sans charges deviennent $\partial^2A^\nu=0$&nbsp;: quatre ondes se propageant à la vitesse de la lumière, liées par une condition. Restent **trois** composantes.
-- Il reste du jeu&nbsp;: on peut encore ajouter tout $\chi$ qui vérifie $\partial^2\chi=0$. On l'utilise pour annuler $A^0$. La condition devient $\boldsymbol{\nabla}\cdot\boldsymbol{A}=0$, la **jauge de Coulomb**. Restent **deux** composantes.
+Au départ, $\partial\_\mu A^\mu$ n'a aucune raison d'être nul. Appelons $f(x)$ sa valeur en chaque point, et changeons les origines d'un angle $\alpha(x)$. $A\_\mu$ perd $\frac1q\\,\partial\_\mu\alpha$, donc $\partial\_\mu A^\mu$ perd $\frac1q\\,\partial^2\alpha$. Pour tomber sur zéro, il suffit que
+
+<p>$$\partial^2\alpha = q\,f(x)$$</p>
+
+C'est l'équation d'une onde que l'on excite. Pensez à la surface d'un étang&nbsp;: $f$ dit où, quand et avec quelle force on frappe l'eau, et $\alpha$ est la hauteur de la surface. Frappez comme vous voulez, l'eau répondra toujours quelque chose. Il existe donc toujours un $\alpha$ qui convient, et l'on peut exiger $\partial\_\mu A^\mu=0$. C'est la **jauge de Lorenz**. Les équations de Maxwell sans charges, $\partial^2A^\nu-\partial^\nu(\partial\_\mu A^\mu)=0$, y perdent leur second terme. Il reste $\partial^2A^\nu=0$&nbsp;: quatre ondes se propageant à la vitesse de la lumière, liées par une condition. Restent **trois** composantes.
+
+Et il y a encore du jeu. Rien n'oblige l'étang à être calme avant qu'on le frappe&nbsp;: on peut ajouter à $\alpha$ n'importe quelle onde libre $\chi$, avec $\partial^2\chi=0$, sans rien changer à $\partial\_\mu A^\mu$. Servons-nous-en pour annuler $A^0$. Il faut pour cela $\partial\_t\chi=q\\,A^0$, et c'est possible, car $A^0$ est lui-même une onde libre. La condition devient $\boldsymbol{\nabla}\cdot\boldsymbol{A}=0$, la **jauge de Coulomb**. Restent **deux** composantes.
 
 Pour une onde plane, $\boldsymbol{\nabla}\cdot\boldsymbol{A}=0$ s'écrit $\boldsymbol{p}\cdot\boldsymbol{\epsilon}=0$&nbsp;: la polarisation est perpendiculaire à la direction de propagation. La lumière est **transverse**, comme Fresnel l'avait deviné avec des cristaux de calcite.
 
