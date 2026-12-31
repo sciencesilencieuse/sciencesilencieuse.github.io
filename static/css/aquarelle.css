@@ -1,0 +1,169 @@
+/* ==========================================================================
+   aquarelle.css : habillage « aquarelle » des pages de présentation en cartes
+   (même esprit que coursphychi.github.io/colles/).
+
+   S'ajoute en dernier dans l'en-tête de la page : csscommun = [..., "aquarelle.css"].
+   Aucune modification du HTML des cartes : tout part des classes de cartes.css
+   (.math-card, .math-icon, .carte-texte, .math-btn) et du sommaire de tqc.css.
+
+   Principe : les textures de /aquarelle/ sont des masques transparents ; la couleur
+   vient de la CSS (--p, le pigment, et sa voisine --p2).
+       lavis-2       grand aplat (titre de la page)
+       trait-1, -2   coups de pinceau (titres de section)
+       tache-1 … -4  taches rondes (dessins, numéros)
+       bande-1       bande (lien survolé)
+   Survol : la tache est dessinée à sa taille finale et réduite au repos ; seuls
+   transform et opacity varient, pour une animation fluide.
+   ========================================================================== */
+@font-face { font-family: "Averia Serif Libre"; font-weight: 400; font-display: swap; src: url("../aquarelle/averia-serif-libre-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Averia Serif Libre"; font-weight: 700; font-display: swap; src: url("../aquarelle/averia-serif-libre-latin-700-normal.woff2") format("woff2"); }
+
+/* --- PIGMENTS : une teinte par couleur de carte --- */
+:root { --encre: #26314D; --encre-2: #56607A; --aq-serif: "Averia Serif Libre", Georgia, serif; }
+#body-inner, .math-card, .c-bleu, .card-fondements, .card-jeux { --p: #2F5FB3; --p2: #7591E0; }
+.c-canard, .card-algebre                     { --p: #14858C; --p2: #45B59B; }
+.c-vert, .card-geometrie                     { --p: #3A8450; --p2: #9BBF4E; }
+.c-orange, .c-ambre, .card-stat              { --p: #C9821A; --p2: #EDC04A; }
+.c-rouge, .card-arithmetique                 { --p: #C44A38; --p2: #F0935F; }
+.c-magenta, .c-rose, .c-violet, .card-proba  { --p: #A3356F; --p2: #E08AAE; }
+
+/* --- LA FEUILLE DE PAPIER --- */
+body, #body, #body #top-bar { background: #FCFCFA url("../aquarelle/papier.webp") !important; }
+#body-inner { font-family: var(--aq-serif); font-weight: 400; color: var(--encre); }
+#body #top-bar { font-family: var(--aq-serif); color: var(--encre); border: 0; box-shadow: none !important; }
+#body .padding { max-width: 1130px; margin: 0 auto; }
+@media (min-width: 960px) { #body .padding { padding: 2rem 2.4rem 3rem !important; } }
+
+/* --- TITRES --- */
+#body #body-inner :is(h1, h2, h3) { font-family: var(--aq-serif); font-weight: 700; letter-spacing: 0; text-transform: none; text-align: left; color: var(--encre) !important; }
+#body #body-inner h1 {
+  position: relative; isolation: isolate;
+  margin: 0.6rem -0.4rem 1.6rem; padding: 2.4rem 3rem 2.6rem;
+  font-size: clamp(1.7rem, 4.4vw, 2.8rem) !important; line-height: 1.12;
+}
+#body #body-inner h1::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.82;
+  background:
+    radial-gradient(38% 120% at 6% 40%, #2F6FC0, transparent 75%),
+    radial-gradient(34% 130% at 36% 80%, #1F9A90, transparent 78%),
+    radial-gradient(28% 130% at 60% 10%, #E3AE45, transparent 74%),
+    radial-gradient(34% 140% at 96% 60%, #C25A92, transparent 78%), #8E8FC6;
+  -webkit-mask: url("../aquarelle/lavis-2.webp") center / 100% 100% no-repeat; mask: url("../aquarelle/lavis-2.webp") center / 100% 100% no-repeat;
+}
+/* section : titre posé sur un coup de pinceau, dans la couleur de ses cartes */
+#body #body-inner h2 {
+  position: relative; isolation: isolate; width: fit-content; max-width: 100%;
+  margin: 2.6rem 0 0.7rem; padding: 0.3rem 3.2rem 0.36rem 0.9rem;
+  font-size: clamp(1.35rem, 3.4vw, 1.75rem); line-height: 1.22;
+}
+#body #body-inner h2::before {
+  content: ""; position: absolute; inset: 0 -0.4rem 0 0; z-index: -1; opacity: 0.72;
+  background: radial-gradient(120% 160% at 88% 10%, var(--p2), transparent 62%), var(--p);
+  -webkit-mask: url("../aquarelle/trait-1.webp") left / 100% 100% no-repeat; mask: url("../aquarelle/trait-1.webp") left / 100% 100% no-repeat;
+}
+#body #body-inner h2:nth-of-type(even)::before { -webkit-mask-image: url("../aquarelle/trait-2.webp"); mask-image: url("../aquarelle/trait-2.webp"); }
+#body-inner h2 { --p: #5E6B7C; --p2: #93A4B8; }
+#body-inner h2:is(:has(+ .math-container .c-bleu), :has(+ p + .math-container .c-bleu))       { --p: #2F5FB3; --p2: #7591E0; }
+#body-inner h2:is(:has(+ .math-container .c-canard), :has(+ p + .math-container .c-canard))   { --p: #14858C; --p2: #45B59B; }
+#body-inner h2:is(:has(+ .math-container .c-ambre), :has(+ p + .math-container .c-ambre))     { --p: #C9821A; --p2: #EDC04A; }
+#body-inner h2:is(:has(+ .math-container .c-magenta), :has(+ p + .math-container .c-magenta)) { --p: #A3356F; --p2: #E08AAE; }
+#body-inner h2:is(:has(+ .math-container .c-vert), :has(+ p + .math-container .c-vert))       { --p: #3A8450; --p2: #9BBF4E; }
+
+/* --- LA TACHE : commune aux dessins et aux numéros --- */
+.math-icon::before, .math-illus::before, .tqc-jalon::before, .tqc-pas a::before {
+  content: "" !important; display: block !important; position: absolute; z-index: -1; opacity: 0.78;
+  background: radial-gradient(120% 160% at 88% 10%, var(--p2), transparent 62%), var(--p);
+  -webkit-mask: url("../aquarelle/tache-1.webp") center / 100% 100% no-repeat; mask: url("../aquarelle/tache-1.webp") center / 100% 100% no-repeat;
+  transform: scale(0.87); transition: transform 0.5s cubic-bezier(.3, .1, .2, 1), opacity 0.5s ease-out;
+}
+:is(.math-card, .tqc-etape):nth-child(4n+2) :is(.math-icon, .math-illus, .tqc-jalon)::before, .tqc-pas a:nth-of-type(3n+2)::before { -webkit-mask-image: url("../aquarelle/tache-3.webp"); mask-image: url("../aquarelle/tache-3.webp"); }
+:is(.math-card, .tqc-etape):nth-child(4n+3) :is(.math-icon, .math-illus, .tqc-jalon)::before, .tqc-pas a:nth-of-type(3n)::before { -webkit-mask-image: url("../aquarelle/tache-2.webp"); mask-image: url("../aquarelle/tache-2.webp"); }
+:is(.math-card, .tqc-etape):nth-child(4n) :is(.math-icon, .math-illus, .tqc-jalon)::before { -webkit-mask-image: url("../aquarelle/tache-4.webp"); mask-image: url("../aquarelle/tache-4.webp"); }
+.math-card:nth-child(3n) :is(.math-icon, .math-illus)::before { rotate: 180deg; }
+.math-card:nth-child(5n) :is(.math-icon, .math-illus)::before { rotate: 90deg; }
+:is(.math-card:hover, .math-card:focus-within) :is(.math-icon, .math-illus)::before,
+.tqc-etape:hover .tqc-jalon::before, .tqc-pas a:hover::before { transform: scale(1); opacity: 1; }
+
+/* --- CARTES : plus de boîte, un dessin sur sa tache et le texte à côté --- */
+.math-container { font-family: inherit; color: inherit; max-width: none; }
+.math-container .math-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.7rem 2rem; margin: 1.2rem 0 1rem; }
+@container (min-width: 700px) { .math-container .math-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.math-container .math-card, .math-container .math-card:hover {
+  display: block; max-width: none; min-height: 6.6rem; padding: 0.2rem 0 0 7.5rem;
+  text-align: left; background: none; border: 0; border-radius: 6px; box-shadow: none; transform: none;
+}
+.math-card .math-card-head { display: block; margin: 0; }
+.math-card :is(.math-icon, .math-illus), .math-card .math-icon:has(svg.il) {
+  position: absolute; left: 0.2rem; top: 0; isolation: isolate;
+  display: grid; place-items: center; width: 6.4rem; height: 6.4rem; transform: none !important;
+  /* dessins à l'encre, rehauts de gouache blanche */
+  --acc: var(--encre); --acc2: rgba(255, 255, 255, 0.78); --ic: var(--encre); --voile: transparent; color: var(--encre);
+}
+.math-card :is(.math-icon, .math-illus)::before { inset: -0.75rem; }
+.math-card .math-icon svg, .math-card .math-icon svg.il { width: 3.7rem; height: 3.7rem; }
+.il [style*="stroke:#C9CFD7"], .il [style*="stroke:#9AA3AE"] { stroke: rgba(38, 49, 77, 0.55) !important; }
+.il [style*="stroke-width:2.4"], .il [style*="stroke-width:2.6"], .il [style*="stroke-width:2.2"], .il [style*="stroke-width:2;"] { stroke-width: 1.7 !important; }
+.il [style*="stroke:#4B5563"] { stroke: var(--encre) !important; }
+.il [style*="fill:#4B5563"] { fill: var(--encre) !important; }
+.il [style*="fill:#C9CFD7"], .il [style*="fill:#9AA3AE"] { fill: rgba(38, 49, 77, 0.4) !important; }
+.il [style*="fill:#E3E7EC"] { fill: rgba(255, 255, 255, 0.2) !important; }
+.il [style*="fill:#fff"] { fill: rgba(255, 255, 255, 0.78) !important; }
+.math-card .tqc-num { top: -0.1rem; left: 0; z-index: 1; font-size: 1.15rem; font-weight: 700; color: var(--encre); opacity: 1; }
+
+#body #body-inner .math-card h3 { font-size: 1.2rem; line-height: 1.22; }
+#body #body-inner .math-card h3::after { content: none; }
+#body .math-card h3 a, #body .math-card h3 a:hover { color: var(--encre) !important; }
+.math-card .carte-texte { margin: 0.3rem 0 0.45rem; font-size: 0.95rem; line-height: 1.42; text-align: left; color: var(--encre-2); }
+
+/* liens vers les parties : de simples mots soulignés d'un trait de pigment */
+.math-card .theme-title { justify-content: flex-start; margin: 0.5rem 0 0.1rem; letter-spacing: 0; text-transform: none; font-size: 0.92rem; color: var(--encre); }
+.math-card .theme-title::before, .math-card .theme-title::after { content: none; }
+.math-card .link-list { justify-content: flex-start; gap: 0.1rem 1rem; margin: 0; }
+#body .math-card .math-btn, #body .math-card .math-btn:hover, #body .math-card .math-btn:focus-visible {
+  position: relative !important; isolation: isolate; height: auto !important; padding: 0.16rem 0 !important; line-height: 1.35 !important;
+  font-size: 0.9rem; color: var(--encre) !important; background: none !important; box-shadow: none !important;
+  border: 0 !important; border-radius: 0;
+  text-decoration: underline !important; text-decoration-color: color-mix(in srgb, var(--p) 55%, transparent) !important;
+  text-decoration-thickness: 1.5px !important; text-underline-offset: 0.24em;
+}
+#body .math-card .math-btn::before {
+  content: "" !important; display: block !important; position: absolute; inset: -0.1rem -0.45rem; z-index: -1; opacity: 0;
+  background: var(--p2); transition: opacity 0.2s;
+  -webkit-mask: url("../aquarelle/bande-1.webp") center / 100% 100% no-repeat; mask: url("../aquarelle/bande-1.webp") center / 100% 100% no-repeat;
+}
+#body .math-card .math-btn:is(:hover, :focus-visible)::before { opacity: 0.75; }
+
+/* --- SOMMAIRE (tqc.css) : accroche, frise, itinéraires, notations --- */
+#body .tqc-accroche { font-size: 1.35em; line-height: 1.38; color: var(--encre); }
+#body .tqc-chapeau { margin: 0 0 1rem; font-size: 1.05em; color: var(--encre-2); }
+.tqc-etape::before { height: 0; background: none; border-top: 2px dotted rgba(38, 49, 77, 0.3); }
+#body .tqc-etape .tqc-jalon, #body .tqc-pas a {
+  position: relative !important; isolation: isolate; background: none; box-shadow: none; filter: none; transform: none;   /* le thème impose position aux liens */
+  font-weight: 700; color: var(--encre);
+}
+.tqc-etape .tqc-jalon::before { inset: -0.75rem; }
+#body .tqc-etape .tqc-etape-nom { font-weight: 700; color: var(--encre); }
+.tqc-etape small { font-size: 0.88em; color: var(--encre-2); }
+.tqc-itineraires { gap: 1.5rem 2rem; }
+.tqc-iti { padding: 0; background: none; border: 0; }
+#body .tqc-iti p { color: var(--encre-2); }
+.tqc-iti b { font-size: 1.08em; color: var(--encre); }
+#body .tqc-iti .tqc-pas { gap: 0.3em 0.55em; color: var(--encre-2); }
+.tqc-pas a::before { inset: -0.42rem; }
+.tqc-notations, .tqc-notations dt, .tqc-notations dd { border-color: rgba(38, 49, 77, 0.16); }
+
+@media (max-width: 600px) {
+  #body #body-inner h1 { margin-inline: -0.6rem; padding: 1.7rem 1.5rem 1.9rem; }
+  .math-container { padding: 0; }
+  .math-container .math-card, .math-container .math-card:hover { padding-left: 5.9rem; min-height: 5.4rem; }
+  .math-card :is(.math-icon, .math-illus), .math-card .math-icon:has(svg.il) { left: 0; width: 5rem; height: 5rem; }
+  .math-card :is(.math-icon, .math-illus)::before { inset: -0.6rem; }
+  .math-card .math-icon svg, .math-card .math-icon svg.il { width: 3rem; height: 3rem; }
+  #body .math-card .math-btn { padding-block: 0.3rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .math-card *, .math-card *::before, .tqc-jalon::before, .tqc-pas a::before { transition: none !important; }
+}
+@media print {
+  #body-inner *::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
