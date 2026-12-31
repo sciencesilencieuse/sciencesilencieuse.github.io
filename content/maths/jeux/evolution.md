@@ -45,7 +45,7 @@ Chimiste, journaliste, puis employé d'IBM, George Price débarque à Londres en
 
 ## Autant de mâles que de femelles
 
-Un seul mâle peut féconder de nombreuses femelles. Une espèce raisonnable en ferait donc très peu. Or presque partout, il naît autant de mâles que de femelles, même chez les éléphants de mer. Dawkins cite une étude où 4&nbsp;% des mâles avaient obtenu 88&nbsp;% des accouplements. Les autres mâles mangent, et ne servent à rien. Quel gâchis&nbsp;!
+Un seul mâle peut féconder de nombreuses femelles. Une espèce raisonnable en ferait donc très peu. Or presque partout, il naît autant de mâles que de femelles, même chez les éléphants de mer. Dawkins cite une étude où 4&nbsp;% des mâles avaient obtenu 88&nbsp;% des accouplements observés. Les autres mâles mangent, et ne servent à rien. Quel gâchis&nbsp;!
 
 <div class="dyn-fig">
 <div class="fig-titre">Le sexe rare vaut de l'or</div>

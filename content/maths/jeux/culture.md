@@ -14,7 +14,7 @@ L'anthropologue Joseph Henrich défend une réponse simple dans *The Secret of O
 <div class="encadre anecdote">
 <div class="encadre-titre">Mourir de faim le ventre plein</div>
 
-En 1861, les explorateurs Burke et Wills, à bout de vivres, sont bloqués près d'une rivière au cœur de l'Australie. Les Yandruwandha, qui vivent là depuis toujours, leur donnent des galettes de *nardoo*, une fougère d'eau. Les explorateurs apprennent à en ramasser, et en mangent de grandes quantités. Ils s'affaiblissent pourtant de jour en jour, et meurent. Le nardoo contient une enzyme qui détruit la vitamine B1. Les Yandruwandha le préparent d'une façon bien précise, qui limite le poison. Les explorateurs avaient copié le plat, mais pas toute la recette.
+En 1861, les explorateurs Burke et Wills, à bout de vivres, sont bloqués près d'une rivière au cœur de l'Australie. Les Yandruwandha, qui vivent là depuis toujours, leur donnent des galettes de *nardoo*, une fougère d'eau. Les explorateurs apprennent à en ramasser, et en mangent de grandes quantités. Ils s'affaiblissent pourtant de jour en jour, et meurent. Le nardoo contient une enzyme qui détruit la vitamine B1, et beaucoup pensent qu'elle a hâté leur fin. Les Yandruwandha ont leur façon de le préparer, qui limite le poison. Les explorateurs avaient copié le plat, mais pas toute la recette.
 
 </div>
 
@@ -43,7 +43,9 @@ Qui est le plus malin&nbsp;? Henrich répond&nbsp;: les enfants, à la longue. C
 <div class="encadre anecdote">
 <div class="encadre-titre">Le manioc et la femme trop intelligente</div>
 
-Le manioc amer contient du cyanure. En Amazonie, les Tukano le râpent, le lavent, l'égouttent, le laissent reposer deux jours, puis le cuisent. C'est interminable. Imaginez une cuisinière à l'esprit critique. Elle remarque qu'une simple cuisson suffit à enlever l'amertume, et que personne n'est malade ensuite. Elle gagne des heures. Elle a raison sur tout ce qu'elle peut observer. Mais le poison restant agit en silence, et la maladie n'arrive que des années plus tard. Qui, alors, ferait le lien&nbsp;? Dans un tel monde, celui qui demande «&nbsp;à quoi ça sert&nbsp;?&nbsp;» et ne reçoit pas de réponse ferait mieux de continuer quand même.
+Le manioc amer contient du cyanure. En Amazonie, les Tukano le râpent, le lavent, l'égouttent, le laissent reposer quelques jours, puis le cuisent. C'est interminable. Imaginez une cuisinière à l'esprit critique. Elle remarque qu'une simple cuisson suffit à enlever l'amertume, et que personne n'est malade ensuite. Elle gagne des heures. Elle a raison sur tout ce qu'elle peut observer. Mais le poison restant agit en silence, et la maladie n'arrive que des années plus tard. Qui, alors, ferait le lien&nbsp;? Dans un tel monde, celui qui demande «&nbsp;à quoi ça sert&nbsp;?&nbsp;» et ne reçoit pas de réponse ferait mieux de continuer quand même.
+
+L'histoire vient de Henrich, et elle a été discutée. Darna Dufour, l'anthropologue qui a étudié ces préparations sur place, rappelle que le repos donne aussi au pain un goût de levain très apprécié. On peut donc suivre la recette par gourmandise, et être protégé sans le savoir.
 
 </div>
 
@@ -81,7 +83,7 @@ L'hypothèse est contestée. Certains archéologues pensent que ces outils étai
 <div class="encadre anecdote">
 <div class="encadre-titre">Les Inuits qui avaient oublié le kayak</div>
 
-Dans les années 1820, une épidémie frappe les Inuits du nord-ouest du Groenland. Elle emporte surtout les plus âgés, donc les plus savants. Ceux qui restent ne savent plus fabriquer ni kayak, ni arc, ni harpon à poisson. Ils voient les caribous et ne peuvent pas les chasser. Quarante ans plus tard, des voyageurs venus de l'île de Baffin leur réapprennent tout. L'intelligence n'avait pas manqué un seul jour.
+Dans les années 1820, une épidémie frappe les Inuits du nord-ouest du Groenland. Elle emporte surtout les plus âgés, donc les plus savants. Ceux qui restent ne savent plus fabriquer ni kayak, ni arc, ni harpon à poisson. Ils voient les caribous et ne peuvent pas les chasser. Quarante ans plus tard, des voyageurs venus de l'île de Baffin leur réapprennent tout. L'intelligence n'avait pas manqué un seul jour. (C'est le récit de Henrich&nbsp;; des archéologues pensent que l'oubli a pu commencer plus tôt.)
 
 </div>
 
@@ -149,6 +151,7 @@ L'idée est superbe, ce qui doit rendre prudent. Les devins interprètent les fi
 ## Sources
 
 > Henrich, J. *The Secret of Our Success*, Princeton University Press (2016), et *The WEIRDest People in the World*, Farrar, Straus and Giroux (2020). Le nardoo, le manioc, les Inuits et les Naskapis y sont racontés en détail.<br>
+ Mercier, H. et Morin, O. «&nbsp;[Blind imitation or a matter of taste?](https://cognitionandculture.net/blogs/hugo-mercier/a-matter-of-taste/)&nbsp;», *Cognition and Culture* (2019), pour l'objection de Darna Dufour.<br>
  Rogers, A. «&nbsp;Does biology constrain culture?&nbsp;», *American Anthropologist* 90, 819-831 (1988).<br>
  Enquist, M., Eriksson, K. et Ghirlanda, S. «&nbsp;Critical social learning&nbsp;», *American Anthropologist* 109, 727-734 (2007).<br>
  Horner, V. et Whiten, A. «&nbsp;Causal knowledge and imitation/emulation switching in chimpanzees and children&nbsp;», *Animal Cognition* 8, 164-181 (2005).<br>

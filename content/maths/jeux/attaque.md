@@ -227,7 +227,7 @@ La plupart des gens alternent trop. Ils évitent les longues séries, qui leur s
 <div class="encadre anecdote">
 <div class="encadre-titre">Les machines à lire dans les pensées</div>
 
-Au début des années 1950, aux laboratoires Bell, David Hagelbarger construit une machine qui joue à pile ou face contre ses collègues, et gagne. Claude Shannon, le père de la théorie de l'information, en fabrique une version plus simple, avec une toute petite mémoire. On finit par les brancher l'une contre l'autre, avec une troisième machine pour arbitre. C'est la plus simple qui l'emporte.
+Au début des années 1950, aux laboratoires Bell, David Hagelbarger construit une machine qui joue à pile ou face contre ses collègues, et gagne. Claude Shannon, le père de la théorie de l'information, en fabrique une version plus simple, avec une toute petite mémoire. On finit par les brancher l'une contre l'autre, avec une troisième machine pour arbitre. C'est la plus simple qui l'emporte, à 55 contre 45 environ.
 
 </div>
 

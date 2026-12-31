@@ -37,7 +37,7 @@ Il n'y a ici ni bêtise, ni malentendu, ni méchanceté. C'est ce qui rend ce je
 <div class="encadre anecdote">
 <div class="encadre-titre">Les cobayes n'avaient pas lu la théorie</div>
 
-En janvier 1950, Merrill Flood et Melvin Dresher, de la RAND Corporation, veulent mettre à l'épreuve la toute nouvelle idée de Nash. Ils font jouer cent fois de suite deux de leurs collègues, un économiste et un mathématicien, qui notent leurs pensées au fil des coups. La théorie prévoit la trahison perpétuelle. Les deux hommes coopèrent ensemble dans soixante manches sur cent, en pestant l'un contre l'autre. Nash répond que l'expérience est mal posée&nbsp;: cent manches de suite ne sont pas cent jeux, mais un seul, bien plus long. Il a raison, et c'est [une autre histoire](../cooperation/). L'habillage avec les deux prisonniers vient ensuite, d'Albert Tucker, qui devait parler à des psychologues.
+En janvier 1950, Merrill Flood et Melvin Dresher, de la RAND Corporation, veulent mettre à l'épreuve la toute nouvelle idée de Nash. Ils font jouer cent fois de suite deux de leurs collègues, un économiste et un mathématicien, qui notent leurs pensées au fil des coups. La théorie prévoit la trahison perpétuelle. Or l'un coopère 68 fois sur cent, et l'autre 78 fois, en pestant l'un contre l'autre. Nash répond que l'expérience est mal posée&nbsp;: cent manches de suite ne sont pas cent jeux, mais un seul, bien plus long. Il a raison, et c'est [une autre histoire](../cooperation/). L'habillage avec les deux prisonniers vient ensuite, d'Albert Tucker, qui devait parler à des psychologues.
 
 </div>
 
