@@ -316,6 +316,10 @@ La vraie cadence ne devient pas infinie. Pour suivre la formule jusqu'au bout, l
 
 L'explication était belle, et l'expérience l'a en grande partie démentie. Quelques mois plus tard, Ger van den Engh et ses collègues font tourner des disques dans le vide, et ils s'arrêtent à peu près au même moment. L'essentiel de l'énergie part dans le contact lui-même, par frottement de roulement et de petits glissements. L'air ne pourrait dominer que dans les derniers instants. L'emballement, lui, ne dépend pas du coupable&nbsp;: dès que l'énergie baisse, la cadence monte.
 
+### Le même bruit dans le ciel
+
+Deux étoiles à neutrons qui tournent l'une autour de l'autre perdent aussi de l'énergie, emportée par des ondes gravitationnelles. Elles aussi accélèrent en tombant, de plus en plus vite, jusqu'au silence brutal. L'astrophysicien Lars Bildsten a donc proposé le disque d'Euler comme maquette de bureau de leurs dernières minutes. On peut [écouter la fusion de deux trous noirs](../relatge/ondes/#écouter-la-fusion), puis [comparer les deux emballements](../relatge/ondes/#le-même-emballement-sur-une-table).
+
 
 ## La Powerball
 
@@ -467,6 +471,7 @@ Benjamin Franklin rapporte d'Allemagne en 1767 un tube de verre à deux ampoules
 
 > Moffatt, H. K. «&nbsp;Euler's disk and its finite-time singularity&nbsp;», *Nature* 404, 833-834 (2000). [🌐](https://www.nature.com/articles/35009017)<br>
  van den Engh, G., Nelson, P. et Roach, J. «&nbsp;Numismatic gyrations&nbsp;», *Nature* 408, 540 (2000).<br>
+ Bildsten, L. «&nbsp;Dissipation for Euler's disk and a desktop demonstration of coalescing neutron stars&nbsp;», arXiv (2001), paru sous le titre «&nbsp;Viscous dissipation for Euler's disk&nbsp;» dans *Physical Review E* 66, 056309 (2002). [🌐](https://arxiv.org/abs/gr-qc/0102046)<br>
  Moffatt, H. K. et Tokieda, T. «&nbsp;Celt reversals: a prototype of chiral dynamics&nbsp;», *Proceedings of the Royal Society of Edinburgh A* 138, 361-368 (2008).<br>
  Heyda, P. G. «&nbsp;Roller ball dynamics revisited&nbsp;», *American Journal of Physics* 70 (10), 1049-1051 (2002).<br>
  Gulick, D. W. et O'Reilly, O. M. «&nbsp;On the dynamics of the Dynabee&nbsp;», *Journal of Applied Mechanics* 67 (2), 321-325 (2000).<br>

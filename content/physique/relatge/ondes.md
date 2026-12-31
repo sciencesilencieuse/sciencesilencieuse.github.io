@@ -117,7 +117,50 @@ Deux trous noirs tournent l'un autour de l'autre. Ils rayonnent, donc perdent de
 <p class="dyn-cap">À gauche, deux trous noirs. À droite, l'onde qu'on reçoit. Elle vibre deux fois par tour.</p>
 </div>
 
-C'est exactement ce que LIGO a enregistré, le 14 septembre 2015&nbsp;: un gazouillis de deux dixièmes de seconde, montant de 35 à 250 vibrations par seconde. Rendu audible, il fait «&nbsp;woup&nbsp;». Les deux trous noirs pesaient 36 et 29 soleils, et il en est resté un de 62. **Les trois soleils manquants étaient partis en ondes**, en une fraction de seconde. Pendant cet instant, à 1,3 milliard d'années-lumière d'ici, ils ont émis plus de puissance que toutes les étoiles de l'univers visible.
+C'est exactement ce que LIGO a enregistré, le 14 septembre 2015&nbsp;: un gazouillis de deux dixièmes de seconde, montant de 35 à 250 vibrations par seconde. Les deux trous noirs pesaient 36 et 29 soleils, et il en est resté un de 62. **Les trois soleils manquants étaient partis en ondes**, en une fraction de seconde. Pendant cet instant, à 1,3 milliard d'années-lumière d'ici, ils ont émis plus de puissance que toutes les étoiles de l'univers visible.
+
+### Écouter la fusion
+
+Une onde gravitationnelle n'est pas un son&nbsp;: elle traverse le vide, et l'oreille n'y est pas sensible. Mais ses vibrations ont justement les cadences des sons graves. Il suffit donc d'envoyer le signal de LIGO dans un haut-parleur. **On entend «&nbsp;woup&nbsp;», et c'est fini.**
+
+{{< youtube-plus id="QyDcTbR-kEA" ratio="16x9" width="800" shadow="true" rounded="true" >}}
+
+<p class="schema-cap">Le signal du 14 septembre 2015, publié par le laboratoire LIGO (audio&nbsp;: Caltech/MIT/LIGO Lab).</p>
+
+Les deux premiers passages sont à la vraie hauteur. C'est grave&nbsp;: mettez un casque. Les deux suivants sont transposés vers l'aigu, là où l'oreille est à l'aise. Les deux derniers reviennent à la vraie hauteur.
+
+Le grondement continu est le bruit des détecteurs. Le «&nbsp;woup&nbsp;» qui en sort a voyagé 1,3 milliard d'années.
+
+### Le même emballement, sur une table
+
+Un jouet fait presque ce bruit&nbsp;: [le disque d'Euler](../../jeux/#le-disque-deuler), cette lourde pièce qui se couche en ronronnant de plus en plus vite, puis se tait d'un coup. L'astrophysicien Lars Bildsten l'a proposé en 2001 comme maquette de bureau pour les dernières minutes de deux étoiles à neutrons.
+
+La ressemblance vient de loin. En perdant de l'énergie, une toupie ordinaire ralentit. **Le disque et les deux astres, eux, accélèrent**, parce qu'ils tombent. Le disque s'abaisse vers la table, les astres descendent l'un vers l'autre, et dans les deux cas, plus bas veut dire plus vite. Plus vite veut dire aussi plus de pertes. L'emballement finit donc à un instant précis, et le silence tombe.
+
+<div class="dyn-fig">
+<div class="fig-titre">Trois emballements à écouter</div>
+<div class="ge-gazouillis"></div>
+<p class="dyn-cap">Chaque graduation horizontale divise par dix le temps qui reste. Dans la zone grise, le son est trop grave pour l'oreille. Ces trois sons sont calculés, ce ne sont pas des enregistrements.</p>
+</div>
+
+Sur cette carte, chaque histoire est une droite. Pour une fusion, sa **hauteur** donne la masse&nbsp;: plus les astres sont lourds, plus ils chantent grave. C'est ainsi qu'on a pesé les trous noirs, à l'oreille ou presque. Sa **pente** dit qui vole l'énergie. Les deux fusions ont la même, celle des ondes gravitationnelles. Le disque monte plus doucement, car il a d'autres voleurs&nbsp;: le frottement sur la table et l'air.
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Les deux pentes</summary>
+
+Notons $\tau$ le temps qui reste.
+
+Pour deux astres, la puissance rayonnée est en $1/a^5$ et l'énergie en $-1/a$. La distance vérifie donc $\dot a\propto-1/a^3$, d'où $a\propto\tau^{1/4}$. La loi de Kepler donne alors la cadence de l'onde&nbsp;:
+
+<p>$$f\propto a^{-3/2}\propto\frac{1}{\tau^{3/8}}$$</p>
+
+Pour le disque, incliné d'un angle $\alpha$, la cadence est en $1/\sqrt\alpha$. Si l'air est seul à freiner, comme dans le modèle de Moffatt, $\alpha\propto\tau^{1/3}$&nbsp;:
+
+<p>$$f\propto\frac{1}{\tau^{1/6}}$$</p>
+
+L'exposant exact du disque se discute encore, car le frottement sur la table compte plus que l'air. Celui des ondes gravitationnelles, lui, a été vérifié.
+
+</details>
 
 Le prix Nobel 2017 est allé à Rainer Weiss, Barry Barish et Kip Thorne. Mais ce n'était pas le premier Nobel des ondes gravitationnelles.
 

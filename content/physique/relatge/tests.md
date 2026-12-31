@@ -142,7 +142,7 @@ Deux effets s'opposent. En altitude, le temps passe **plus vite**. En mouvement,
 <div class="dyn-fig">
 <div class="fig-titre">Vers l'est, vers l'ouest</div>
 <div class="ge-avions"></div>
-<p class="dyn-cap">Les deux avions font le tour de la Terre pendant qu'elle tourne. À droite, leur retard ou leur avance, selon le calcul.</p>
+<p class="dyn-cap">Les deux avions font le tour de la Terre pendant qu'elle tourne. Les barres donnent leur retard ou leur avance, selon le calcul.</p>
 </div>
 
 <div class="tableau-large">

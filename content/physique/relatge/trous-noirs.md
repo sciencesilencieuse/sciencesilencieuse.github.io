@@ -86,7 +86,7 @@ Un physicien dessine la même chose avec des [cônes de lumière](../../relatres
 <div class="dyn-fig">
 <div class="fig-titre">Le même cône, sur deux cartes</div>
 <div class="ge-cones"></div>
-<p class="dyn-cap">À gauche, la carte de Schwarzschild. À droite, celle d'Eddington et Finkelstein. L'axe noir est le centre du trou.</p>
+<p class="dyn-cap">D'abord la carte de Schwarzschild, puis celle d'Eddington et Finkelstein. Les bords des cônes suivent les trajets de la lumière. Le trait en zigzag est le centre du trou.</p>
 </div>
 
 Sur la carte de gauche, les cônes se referment en approchant de l'horizon. On croirait que rien ne peut le franchir. C'est la carte qui est mauvaise&nbsp;: l'heure des montres lointaines n'y a plus de sens. Sur la carte de droite, réglée sur la lumière qui tombe, **les cônes penchent**, tranquillement, et l'horizon n'a rien de spécial.

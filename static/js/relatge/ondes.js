@@ -100,5 +100,40 @@
     }
     D.slider(ctl, 'année', 1974, 2014, 1, an, function (x) { return '' + x; }, function (x) { an = x; F.maj(); }); var F = G.film(host, T.boutons(ctl), [S, B], dessiner, 1e6, 1, 0.5);
   }
-  T.poser({ 'ge-poles': Poles, 'ge-polar': Polar, 'ge-ligo': Ligo, 'ge-spirale': Spirale, 'ge-doppler': Doppler, 'ge-pulsar': Pulsar });
+  /* ---------- trois emballements à écouter : cadence K / (temps restant)^p ----------
+     Fusions : f = (1/π) (5/256τ)^(3/8) (G M/c³)^(-5/8), avec une « masse de gazouillis » M de 30,4 soleils (14 septembre 2015)
+     ou 1,198 soleil (17 août 2017). Disque d'Euler : loi de Moffatt, 6° à 100 s de la fin, comme à la page Curiosités.
+     [nom, K en Hz, p, durée jouée, fin, amorti final, couleur, étiquette x, y] ; les sons sont calculés, ce ne sont pas des enregistrements. */
+  function Gazouillis(host) {
+    var S = G.cadre(host, function (w) { return w < 420 ? 0.92 : 0.52; }, [-2.62, 3.25, 0.72, 3.5], 'La cadence de trois phénomènes en fonction du temps qui reste avant la fin. Toutes les trois montent.', 600), info = (T.sous(host, 'temps qui reste avant la fin'), T.infos)(host, ['Plus que <b>00,0 s</b>. Deux étoiles à neutrons font vibrer l\'espace <b>0 000 fois</b> par seconde.', 'Choisissez un son. Le point suivra la courbe en temps réel, jusqu\'au silence.']), ctl = T.commandes(host), box = T.boutons(ctl), aigu = 1, jeu = null, ctx = null;
+    var L = [['trous noirs', 17.88, 0.375, 0.7, 0.001, 0.004, C.rose, 3.12, 2.6, 'Deux trous noirs font vibrer l\'espace '], ['étoiles à neutrons', 134.9, 0.375, 12, 0.0014, 0.001, C.bleu, 0.55, 2.76, 'Deux étoiles à neutrons font vibrer l\'espace '], ['disque d\'Euler', 34.3, 1 / 6, 12, 0.0015, 0.001, C.vert, 3.12, 1.5, 'Le disque frappe la table ']], REPOS = 'Choisissez un son. Le point suivra la courbe en temps réel, jusqu\'au silence.';
+    L.forEach(function (l) { T.etq(S, b(l[0]), l[7], l[8], 'e', l[6]); }); [[-2, '100 s'], [-1, '10 s'], [0, '1 s'], [1, '0,1 s'], [2, '10 ms'], [3, '1 ms']].forEach(function (q) { T.etq(S, q[1], q[0], 0.86, null, C.doux); }); [[1, '10'], [2, '100'], [3, '1000']].forEach(function (q) { T.etq(S, q[1], -2.12, q[1] === '10' ? 1.04 : q[0], 'e', C.doux); }); T.etq(S, 'fois par seconde', -2.55, 3.4, 's', C.doux);
+    function f(l, x) { return l[1] * Math.pow(x, -l[2]); }
+    function dessiner() {
+      var k, x, g = S.ctx; G.papier(S); g.fillStyle = 'rgba(71,85,105,.09)'; g.fillRect(S.px(-2), S.py(1.301), S.px(3.2) - S.px(-2), S.py(1) - S.py(1.301));
+      for (k = -2; k <= 3; k++) T.trait(S, k, 1, k, 3.3, '#E2E8F0', 1); for (k = 2; k <= 3; k++) T.trait(S, -2, k, 3.2, k, '#E2E8F0', 1); T.trait(S, -2, 1, 3.2, 1, C.gris, 1.4); T.trait(S, -2, 1, -2, 3.3, C.gris, 1.4);
+      L.forEach(function (l, n) { var on = !jeu || jeu.n === n, xs = [], ys = []; for (k = 0; k <= 60; k++) { x = Math.pow(10, 2 + (Math.log10(l[4]) - 2) * k / 60); if (f(l, x) < 10) continue; xs.push(-Math.log10(x)); ys.push(Math.log10(f(l, x))); } g.globalAlpha = on ? 1 : 0.28; T.courbe(S, xs, ys, l[6], jeu && on ? 3.6 : 2.6); T.rond(S, xs[xs.length - 1], ys[ys.length - 1], 4, '#fff', l[6]); g.globalAlpha = 1; });
+      if (jeu && jeu.r > 0) { var l = L[jeu.n]; x = Math.max(jeu.r, l[4]); G.eclat(S, -Math.log10(x), Math.log10(f(l, x)), 20, 'rgba(255,205,90,.75)', 'rgba(255,205,90,0)'); T.rond(S, -Math.log10(x), Math.log10(f(l, x)), 7, l[6], '#fff'); }
+    }
+    /* le son est calculé d'avance : la phase est l'intégrale de la cadence */
+    function tampon(l) {
+      var sr = ctx.sampleRate, d = l[3], q = Math.round(sr * (d - l[4])), m = Math.round(sr * 8 * l[5]), B = ctx.createBuffer(1, q + m, sr), y = B.getChannelData(0), u = 1 - l[2], euler = l[2] < 0.2, i, h, x, c, v, a, fin = l[1] / u * (Math.pow(d, u) - Math.pow(l[4], u));
+      for (i = 0; i < q + m; i++) { x = d - i / sr; if (i < q) { c = l[1] / u * (Math.pow(d, u) - Math.pow(x, u)); a = euler ? 0.4 : Math.pow(x / l[4], -0.25); } else { c = fin + f(l, l[4]) * (i - q) / sr; a = (euler ? 0.4 : 1) * Math.exp(-(i - q) / sr / l[5]); } c *= TAU * aigu; v = Math.sin(c); if (euler) for (h = 2; h < 9; h++) v += Math.sin(h * c) / h; y[i] = 0.55 * a * v * Math.min(1, i / sr / (0.12 * Math.min(d, 2))); }
+      return B;
+    }
+    function arreter() { if (!jeu) return; var j = jeu; jeu = null; try { j.s.stop(); } catch (e) { } bs.forEach(function (x) { x.setAttribute('aria-pressed', false); }); }
+    function jouer(n) {
+      var meme = jeu && jeu.n === n; arreter(); if (meme) { info.innerHTML = REPOS; dessiner(); return; }
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); var s = ctx.createBufferSource(), j; s.buffer = tampon(L[n]); s.connect(ctx.destination); j = jeu = { n: n, s: s, t0: ctx.currentTime + 0.12, r: L[n][3] }; s.start(j.t0); bs[n].setAttribute('aria-pressed', true);
+      (function image() {
+        if (jeu !== j) return; var l = L[n]; j.r = Math.min(l[3], l[3] - (ctx.currentTime - j.t0));
+        if (j.r < -0.35) { arreter(); info.innerHTML = n === 2 ? 'Clac. Le disque est à plat, et ' + b('tout se tait') + '.' : 'Les deux astres n\'en font plus qu\'un, et ' + b('tout se tait') + '.'; dessiner(); return; }
+        var x = Math.max(j.r, l[4]); info.innerHTML = 'Plus que ' + b(x < 0.1 ? nf(1000 * x, 0) + ' ms' : nf(x, 1) + ' s') + '. ' + l[9] + b(nf(f(l, x), 0) + ' fois') + ' par seconde.'; dessiner(); requestAnimationFrame(image);
+      })();
+    }
+    var bs = L.map(function (l, n) { var x = D.bouton(box, l[0], function () { jouer(n); }); x.setAttribute('aria-pressed', false); return x; }), haut = D.bouton(T.boutons(ctl), 'quatre fois plus aigu', function () { aigu = aigu === 1 ? 4 : 1; haut.setAttribute('aria-pressed', aigu === 4); if (jeu) { var n = jeu.n; arreter(); jouer(n); } }); haut.setAttribute('aria-pressed', false);
+    new IntersectionObserver(function (e) { if (!e[0].isIntersecting && jeu) { arreter(); info.innerHTML = REPOS; dessiner(); } }).observe(host);
+    info.innerHTML = REPOS; dessiner(); T.suivre(S, dessiner);
+  }
+  T.poser({ 'ge-gazouillis': Gazouillis, 'ge-poles': Poles, 'ge-polar': Polar, 'ge-ligo': Ligo, 'ge-spirale': Spirale, 'ge-doppler': Doppler, 'ge-pulsar': Pulsar });
 })();
