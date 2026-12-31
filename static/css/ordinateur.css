@@ -1,0 +1,88 @@
+/* Page « Ordinateur » (info/ordinateur) : boutons de bits, octets, listage et registres de la machine.
+   Complète maths.css, dyn.css et tqc.css ; les dessins eux-mêmes viennent de js/ordinateur/. */
+.dyn-stage svg.or-svg { display: block; width: 100%; height: auto; }
+.or-svg [data-c] { cursor: pointer; outline: none; }
+.or-svg [data-c]:focus-visible .or-cible { stroke: #970E53; stroke-width: 3px; }
+.dyn-btns button.or-bit
+{
+    min-width: 5em;
+    border-color: #C2770B;
+    color: #8A5208;
+    font-variant-numeric: tabular-nums;
+}
+.dyn-btns button.or-bit:hover { background: #FDF6EC; }
+.dyn-btns button.or-bit[aria-pressed="true"] { background: #C2770B; color: #fff; }
+.dyn-btns button:disabled { opacity: 0.45; cursor: default; }
+
+/* octet : huit cases à cliquer et la valeur décimale */
+.or-octets { display: grid; justify-content: center; gap: 0.35em; margin: 0.5em 0; }
+.or-octet { display: flex; align-items: center; justify-content: center; gap: 0.6em; font-variant-numeric: tabular-nums; }
+.or-nom { min-width: 3.8em; text-align: right; font-weight: bold; }
+.or-bits { display: inline-flex; }
+.or-bits button
+{
+    font: inherit;
+    font-size: 0.95em;
+    width: 1.75em;
+    height: 1.75em;
+    padding: 0;
+    margin: 0 1px;
+    border: 1.3px solid #C2A06B;
+    border-radius: 5px;
+    background: #fff;
+    color: #475569;
+    cursor: pointer;
+}
+.or-bits button:nth-child(4) { margin-right: 0.45em; }
+.or-bits button[aria-pressed="true"] { background: #C2770B; border-color: #C2770B; color: #fff; }
+.or-bits button:focus-visible { outline: 2px solid #004D80; outline-offset: 1px; }
+.or-dec { min-width: 3.8em; text-align: left; }
+
+/* décodage d'une instruction */
+.or-champs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.3em 0.5em; margin: 0.7em 0 0.4em; }
+.or-champ { border: 1.4px solid; border-radius: 9px; padding: 0.2em 0.7em 0.3em; text-align: center; line-height: 1.35; background: #fff; min-width: 6.2em; }
+.or-champ b { display: block; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; font-size: 1.1em; }
+.or-champ span { font-size: 0.82em; color: #475569; }
+.or-asm { text-align: center; font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 1.25em; color: #004D80; margin: 0.3em 0; }
+.or-etapes { max-width: 31rem; margin: 0.4em auto; display: grid; grid-template-columns: auto 1fr; gap: 0.3em 0.7em; align-items: start; line-height: 1.4; min-height: 8.6em; align-content: start; }
+.or-num { width: 1.55em; height: 1.55em; line-height: 1.5em; border-radius: 50%; border: 1.4px solid #004D80; color: #004D80; text-align: center; font-size: 0.92em; }
+
+/* la machine : listage et registres */
+.or-sous-machine { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; justify-content: center; align-items: flex-start; margin-top: 0.8em; }
+.or-liste { font-size: 0.86em; line-height: 1.5; border-collapse: collapse; width: auto !important; margin: 0 !important; }
+#body-inner table.or-liste, #body-inner table.or-liste tr, #body-inner table.or-liste td, #body-inner table.or-liste th { border: 0; background: none; }
+#body-inner table.or-liste td, #body-inner table.or-liste th { padding: 0 0.6em; text-align: left; white-space: nowrap; }
+#body-inner table.or-liste th { font-weight: normal; color: #64748B; border-bottom: 1px solid #CBD5E1; }
+.or-liste td:nth-child(1) { color: #970E53; font-variant-numeric: tabular-nums; }
+.or-liste td:nth-child(2) { color: #64748B; font-variant-numeric: tabular-nums; }
+.or-liste td:nth-child(3) { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 0.94em; color: #334155; }
+#body-inner table.or-liste tr.ici td { background: #FBE9CB; color: #5E3703; }
+.or-liste tr.ici td:first-child { border-radius: 6px 0 0 6px; }
+.or-liste tr.ici td:last-child { border-radius: 0 6px 6px 0; }
+.or-regs { display: grid; gap: 0.35em; font-variant-numeric: tabular-nums; }
+.or-reg { display: grid; grid-template-columns: 2.1em auto 2.6em; gap: 0.6em; align-items: center; }
+.or-reg i { font-style: normal; letter-spacing: 0.12em; border-radius: 7px; padding: 0.05em 0.6em; background: #E9F5F3; border: 1.2px solid #8FBFBB; }
+.or-reg.neuf i { background: #FBE9CB; border-color: #C2770B; }
+.or-reg em { font-style: normal; text-align: right; color: #475569; }
+.or-drap { display: flex; gap: 0.5em; margin-top: 0.4em; }
+.or-drap span { border: 1.2px solid #C99AB3; border-radius: 7px; padding: 0 0.55em; }
+.or-drap span.un { background: #970E53; border-color: #970E53; color: #fff; }
+
+/* multiplication égyptienne */
+.or-egy { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 0.15em 0; margin: 0.6em 0; font-variant-numeric: tabular-nums; }
+.or-egy > span { padding: 0.05em 1.2em; text-align: right; }
+.or-egy > .t { color: #64748B; font-size: 0.88em; border-bottom: 1px solid #CBD5E1; }
+.or-egy > .oui { background: #FBE9CB; color: #5E3703; }
+.or-egy > .oui:nth-child(3n+1) { border-radius: 7px 0 0 7px; }
+.or-egy > .oui:nth-child(3n) { border-radius: 0 7px 7px 0; }
+.or-egy > .non { color: #94A3B8; }
+
+@media (max-width: 480px)
+{
+    .or-octet { gap: 0.35em; }
+    .or-nom, .or-dec { min-width: 3.3em; }
+    .or-bits button { width: 1.62em; }
+    .or-champ { flex: 1 1 42%; }
+    .or-liste { font-size: 0.8em; }
+    #body-inner table.or-liste td, #body-inner table.or-liste th { padding: 0 0.4em; }
+}

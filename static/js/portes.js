@@ -5,6 +5,8 @@
      <div class="po-nonet"></div>       NON, ET, OU, XOR construits avec des NON-ET
      <div class="po-cube"></div>        portes à trois bits vues comme des mouvements sur les sommets d'un cube
      <div class="po-billard"></div>     la porte à boules de billard de Fredkin et Toffoli
+     <div class="po-bandes"></div>      des bandes pour dévier, décaler, retarder, croiser et aiguiller les boules
+     <div class="po-fredkin"></div>     la porte de Fredkin, vue comme un aiguillage qui conserve les 1
      <div class="po-bloch"></div>       portes à un qubit : rotations de la sphère de Bloch
      <div class="po-circuit"></div>     circuits à deux qubits, pas à pas
    Nécessite dynsys.js (utilitaires communs). */
@@ -370,6 +372,145 @@
     dire(); dessiner(); D.enregistrer(self);
   }
 
+  /* ================================================================ DES BANDES POUR GUIDER LES BOULES
+     Boules de rayon 1 qui avancent en diagonale d'une case par temps ; tout choc a lieu à un instant entier.
+     m : bandes [x, y, 'h' ou 'v'] ; b : boules [x, y, vx, vy, couleur, nom] au temps 0 (y vers le haut) ; s : sorties */
+  function Bandes(host) {
+    var E = 19, W = 430, H = 310, CX = 146, CY = 155, R = E;
+    var TOURS = {
+      devier: { nom: 'Dévier', m: [[0, -1, 'h']], b: [[-5, 5, 1, -1, BLEU, '']], T: 12, s: [], t: 'Une seule bande suffit à faire tourner la boule d\'un quart de tour.' },
+      decaler: { nom: 'Décaler', m: [[0, 1, 'h'], [2, -3, 'h']], b: [[-5, -5, 1, 1, BLEU, '']], T: 13, s: [], ombre: 1, t: 'Deux bandes font glisser la trajectoire sur le côté. En pointillé, la route qu\'elle aurait suivie.' },
+      retarder: { nom: 'Retarder', m: [[0, 1, 'h'], [2, -3, 'h'], [5, 0, 'v'], [1, 2, 'v']], b: [[-5, -5, 1, 1, BLEU, '']], T: 16, s: [], ombre: 1, t: 'Quatre bandes imposent un détour. La boule reprend sa route au même endroit, mais quatre temps plus tard.' },
+      croiser: { nom: 'Croiser', m: [[1, 3, 'h'], [1, -3, 'h']], b: [[-5, 6, 1, -1, BLEU, 'A'], [-5, -6, 1, 1, MAG, 'B']], T: 12, s: [[7, 6, 'B'], [7, -6, 'A']], t: '' },
+      aiguiller: { nom: 'Aiguiller', m: [[1, 3, 'h'], [3, -5, 'h']], b: [[-5, 6, 1, -1, BLEU, 'C'], [-5, -6, 1, 1, MAG, 'X']], T: 12, s: [[7, 6, 'X sans C'], [7, 2, 'X et C'], [7, -6, 'C']], t: '' }
+    };
+    var K = 'aiguiller', V = [1, 1], t = 0, pause = 0, P, F;
+    function calculer(b, m, T) {
+      b = b.map(function (q) { return q.slice(); });
+      var h = b.map(function () { return []; });
+      for (var n = 0; n <= T; n++) {
+        b.forEach(function (q, i) { h[i].push([q[0], q[1]]); });
+        if (b.length > 1 && b[0][0] === b[1][0] && Math.abs(b[0][1] - b[1][1]) === 2 && (b[0][1] - b[1][1]) * (b[0][3] - b[1][3]) < 0) { var v = b[0][3]; b[0][3] = b[1][3]; b[1][3] = v; }
+        b.forEach(function (q) {
+          m.forEach(function (w) {
+            if (w[2] === 'h' && q[0] === w[0] && q[1] + q[3] === w[1]) q[3] = -q[3];
+            if (w[2] === 'v' && q[1] === w[1] && q[0] + q[2] === w[0]) q[2] = -q[2];
+          });
+          q[0] += q[2]; q[1] += q[3];
+        });
+      }
+      return h;
+    }
+    function X(x) { return +(CX + E * x).toFixed(1); }
+    function Y(y) { return +(CY - E * y).toFixed(1); }
+    function route(h, c, l, o) { return '<polyline points="' + h.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' ') + '" fill="none" stroke="' + c + '" stroke-width="' + l + '" stroke-linejoin="round" ' + (o || '') + '/>'; }
+    var haut = rangee(host);
+    choix(haut, Object.keys(TOURS).map(function (k) { return [k, TOURS[k].nom]; }), K, function (k) { K = k; charger(); });
+    var S = planche(host, W, H, 'Des boules de billard en mouvement diagonal, guidées par de courtes bandes.', 600);
+    var bt = rangee(host), b0 = bascule(bt, 'A', 1, function (v) { V[0] = v; tracer(); }), b1 = bascule(bt, 'B', 1, function (v) { V[1] = v; tracer(); });
+    var bP = D.bouton(bt, calme ? '▶ Lancer' : '❚❚ Pause', function () { self.anime = !self.anime; bP.textContent = self.anime ? '❚❚ Pause' : '▶ Reprendre'; D.lancer(); });
+    var info = infos(host, ['<b>C est là&nbsp;:</b> les deux boules se heurtent deux fois. X ressort par la voie du milieu, et C reprend exactement sa route, comme si de rien n\'était.']);
+    function noms(b, i) { b.innerHTML = TOURS[K].b[i][5] + '&nbsp;=&nbsp;' + V[i]; b.setAttribute('aria-pressed', V[i] ? 'true' : 'false'); }
+    function charger() {
+      var deux = TOURS[K].b.length > 1; V[0] = V[1] = 1;
+      b0.style.display = b1.style.display = deux ? '' : 'none';
+      tracer();
+    }
+    function tracer() {
+      var J = TOURS[K], deux = J.b.length > 1;
+      if (deux) { noms(b0, 0); noms(b1, 1); }
+      P = J.b.filter(function (q, i) { return V[i]; });
+      F = '';
+      (deux ? [[1, 1], [1, 0], [0, 1]] : [[1]]).forEach(function (c) { calculer(J.b.filter(function (q, i) { return c[i]; }), J.m, J.T).forEach(function (h) { F += route(h, '#CBD5E1', 1.5); }); });
+      if (J.ombre) F += route(calculer(J.b, [], J.T)[0], GRIS, 1.4, 'stroke-dasharray="4 5"');
+      F = '<g>' + F + '</g>';
+      J.m.forEach(function (w) {
+        var h = w[2] === 'h', u = 0.8, dehors = h ? (w[1] > (K === 'devier' ? 0 : -1) ? 1 : -1) : (w[0] > 3 ? 1 : -1);
+        F += h ? '<rect x="' + X(w[0] - u) + '" y="' + (Y(w[1]) - (dehors > 0 ? 6 : 0)) + '" width="' + 2 * u * E + '" height="6" rx="1.5" fill="' + VERT + '"/>' : '<rect x="' + (X(w[0]) - (dehors > 0 ? 0 : 6)) + '" y="' + Y(w[1] + u) + '" width="6" height="' + 2 * u * E + '" rx="1.5" fill="' + VERT + '"/>';
+      });
+      P = P.map(function (q) { return { c: q[4], n: q[5] }; });
+      calculer(J.b.filter(function (q, i) { return V[i]; }), J.m, J.T).forEach(function (h, i) { P[i].h = h; });
+      t = calme && !self.anime ? J.T : 0; pause = 0; dire(); dessiner();
+    }
+    function dessiner() {
+      var J = TOURS[K], s = F, n = Math.min(Math.floor(t), J.T - 1), u = t - n;
+      P.forEach(function (q) {
+        var tr = q.h.slice(0, n + 1); tr.push([q.h[n][0] + u * (q.h[n + 1][0] - q.h[n][0]), q.h[n][1] + u * (q.h[n + 1][1] - q.h[n][1])]); q.p = tr[tr.length - 1];
+        s += route(tr, q.c, 2, 'opacity="0.6"');
+      });
+      J.s.forEach(function (q) {
+        var pres = P.some(function (b) { var f = b.h[J.T]; return t >= J.T - 0.01 && Math.abs(f[1] - q[1]) < 0.5; });
+        s += texte(X(q[0]) + 28, Y(q[1]), q[2], { a: 'start', t: 16, c: pres ? OCRE : PALE, g: pres });
+      });
+      P.forEach(function (q) {
+        var x = X(q.p[0]), y = Y(q.p[1]);
+        s += '<circle cx="' + x + '" cy="' + y + '" r="' + R + '" fill="' + q.c + '" fill-opacity="0.93"/><circle cx="' + (x - 6) + '" cy="' + (y - 7) + '" r="4" fill="#fff" opacity="0.55"/>' + (q.n ? texte(x, y + 1, q.n, { c: '#fff', t: 15, g: 1 }) : '');
+      });
+      S.peindre(s);
+    }
+    function dire() {
+      var J = TOURS[K], a = V[0], b = V[1];
+      info.innerHTML = J.t || (!a && !b ? 'Aucune boule en entrée, aucune en sortie.'
+        : K === 'croiser' ? (a && b ? 'Les boules se heurtent deux fois et échangent leurs routes. Comme elles sont identiques, tout se passe comme si les deux signaux s\'étaient traversés.' : 'Une boule seule passe tout droit, entre les bandes.')
+          : a && b ? '<b>C est là&nbsp;:</b> les deux boules se heurtent deux fois. X ressort par la voie du milieu, et C reprend exactement sa route, comme si de rien n\'était.'
+            : b ? '<b>C est absente&nbsp;:</b> X file tout droit et sort par la voie du haut.' : 'C seule traverse sans rien toucher, et sort en bas.');
+    }
+    var self = { surveille: host, visible: true, anime: !calme };
+    self.pas = function () { var T = TOURS[K].T; if (t < T) t = Math.min(T, t + 0.065); else if (++pause > 70) { pause = 0; t = 0; } dessiner(); };
+    charger(); D.enregistrer(self);
+  }
+
+  /* ================================================================ LA PORTE DE FREDKIN */
+  function Fredkin(host) {
+    var MODES = {
+      libre: { nom: 'Trois entrées', fixe: {}, s: ['a', '', ''] },
+      et: { nom: 'Un ET', fixe: { c: 0 }, s: ['a', '(NON a) ET b', 'a ET b'], r: [2] },
+      ou: { nom: 'Un OU', fixe: { c: 1 }, s: ['a', 'a OU b', '(NON a) OU b'], r: [1] },
+      non: { nom: 'Un NON', fixe: { b: 0, c: 1 }, s: ['a', 'a', 'NON a'], r: [2] }
+    };
+    var K = 'libre', V = { a: 1, b: 1, c: 0 }, Y = [38, 104, 164], u = 1, stop = function () {};
+    choix(rangee(host), Object.keys(MODES).map(function (k) { return [k, MODES[k].nom]; }), K, function (k) { K = k; charger(); });
+    var S = planche(host, 460, 204, 'Porte de Fredkin : le fil a traverse ; s\'il vaut 1, les fils b et c se croisent.', 640);
+    var bt = rangee(host), B = {};
+    ['a', 'b', 'c'].forEach(function (n) { B[n] = bascule(bt, '<i>' + n + '</i>', V[n], function (v) { V[n] = v; partir(); }); });
+    var info = infos(host, ['<b><i>a</i> = 1&nbsp;: les fils <i>b</i> et <i>c</i> se croisent.</b> Il entre trois 1, il en sort trois.<br>On récupère NON <i>a</i> en bas, et une copie de <i>a</i> au milieu.']);
+    function charger() {
+      var f = MODES[K].fixe;
+      ['a', 'b', 'c'].forEach(function (n) { if (n in f) V[n] = f[n]; B[n].style.display = n in f ? 'none' : ''; B[n].innerHTML = '<i>' + n + '</i>&nbsp;=&nbsp;' + V[n]; B[n].setAttribute('aria-pressed', V[n] ? 'true' : 'false'); });
+      partir();
+    }
+    function pts(i) { var j = i && V.a ? 3 - i : i; return [[66, Y[i]], [150, Y[i]], [262, Y[j]], [330, Y[j]]]; }
+    function ligne(p) { return 'M' + p.map(function (q) { return q.join(','); }).join(' L'); }
+    function sur(p, w) {
+      var L = [], T = 0, k; for (k = 0; k < 3; k++) { L[k] = Math.hypot(p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]); T += L[k]; }
+      w *= T; for (k = 0; k < 2 && w > L[k]; k++) w -= L[k];
+      var r = Math.min(1, w / L[k]); return [p[k][0] + r * (p[k + 1][0] - p[k][0]), p[k][1] + r * (p[k + 1][1] - p[k][1])];
+    }
+    function dessiner() {
+      var M = MODES[K], x = [V.a, V.b, V.c], o = [V.a, V.a ? V.c : V.b, V.a ? V.b : V.c], s = '', f = 'stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="4 5" fill="none"';
+      s += '<rect x="136" y="74" width="140" height="120" rx="10" fill="#F6F9FC" stroke="' + BLEU + '" stroke-width="1.8"/>';
+      s += V.a ? '<path d="M150,104 H262 M150,164 H262" ' + f + '/>' : '<path d="M150,104 L262,164 M150,164 L262,104" ' + f + '/>';
+      s += '<path d="M206,38 V74" stroke="' + (V.a ? OCRE : GRIS) + '" stroke-width="' + (V.a ? 2.6 : 1.8) + '"/><circle cx="206" cy="38" r="5" fill="' + (V.a ? OCRE : GRIS) + '"/>';
+      [0, 1, 2].forEach(function (i) { s += '<path d="' + ligne(pts(i)) + '" fill="none" stroke="' + (x[i] ? OCRE : GRIS) + '" stroke-width="' + (x[i] ? 2.6 : 1.8) + '" stroke-linejoin="round"/>'; });
+      [0, 1, 2].forEach(function (i) {
+        var n = 'abc'[i], fixe = n in M.fixe, res = M.r && M.r.indexOf(i) >= 0, vu = u >= 1;
+        s += '<rect x="42" y="' + (Y[i] - 12) + '" width="24" height="24" rx="5" fill="' + (x[i] ? OCRE : '#fff') + '" stroke="' + (fixe ? ENCRE : OCRE) + '" stroke-width="1.6"/>' + texte(54, Y[i] + 1, x[i], { t: 15, c: x[i] ? '#fff' : ENCRE }) + texte(24, Y[i], '<tspan font-style="italic">' + n + '</tspan>', { t: 17 });
+        s += '<rect x="330" y="' + (Y[i] - 12) + '" width="24" height="24" rx="5" fill="' + (vu && o[i] ? OCRE : '#fff') + '" stroke="' + (res ? VERT : OCRE) + '" stroke-width="' + (res ? 2.4 : 1.6) + '"/>' + (vu ? texte(342, Y[i] + 1, o[i], { t: 15, c: o[i] ? '#fff' : ENCRE }) : '');
+        s += texte(364, Y[i], M.s[i], { a: 'start', t: 15, c: res ? VERT : PALE, g: res });
+        if (u < 1 && x[i]) { var p = sur(pts(i), u); s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="8" fill="' + OCRE + '" stroke="#fff" stroke-width="1.5"/>'; }
+      });
+      S.peindre(s);
+    }
+    function dire() {
+      var n = V.a + V.b + V.c, N = ['aucun', 'un seul', 'deux', 'trois'];
+      info.innerHTML = (V.a ? '<b><i>a</i> = 1&nbsp;: les fils <i>b</i> et <i>c</i> se croisent.</b> ' : '<b><i>a</i> = 0&nbsp;: les fils <i>b</i> et <i>c</i> vont tout droit.</b> ')
+        + (n ? 'Il entre ' + N[n] + ' 1, il en sort ' + N[n] + '.' : 'Aucun 1 en entrée, aucun en sortie.')
+        + '<br>' + { libre: 'Aucun bit n\'est modifié&nbsp;: ils changent seulement de fil.', et: 'Avec <i>c</i> = 0, on lit <i>a</i> ET <i>b</i> en bas.', ou: 'Avec <i>c</i> = 1, on lit <i>a</i> OU <i>b</i> au milieu.', non: 'On récupère NON <i>a</i> en bas, et une copie de <i>a</i> au milieu.' }[K];
+    }
+    function partir() { stop(); dire(); u = 0; stop = animer(1100, function (w) { u = w; dessiner(); }, function () { u = 1; dessiner(); }); }
+    dire(); dessiner();
+  }
+
   /* ================================================================ LA SPHÈRE DE BLOCH */
   function Bloch(host) {
     var R = 100, CX = 150, CY = 138, F = Math.PI / 6, E = 0.32, r2 = Math.SQRT1_2;
@@ -513,7 +654,7 @@
   }
 
   function lancer() {
-    [['po-visages', Visages], ['po-addition', Addition], ['po-nonet', NonEt], ['po-cube', Cube], ['po-billard', Billard], ['po-bloch', Bloch], ['po-circuit', Circuit]].forEach(function (q) {
+    [['po-visages', Visages], ['po-addition', Addition], ['po-nonet', NonEt], ['po-cube', Cube], ['po-billard', Billard], ['po-bandes', Bandes], ['po-fredkin', Fredkin], ['po-bloch', Bloch], ['po-circuit', Circuit]].forEach(function (q) {
       [].forEach.call(document.querySelectorAll('.' + q[0]), function (h) { q[1](h); });
     });
   }

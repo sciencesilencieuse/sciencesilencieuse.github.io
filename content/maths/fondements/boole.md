@@ -382,7 +382,7 @@ C'est le randonneur qui déroule un fil dans le labyrinthe, prend une photo du t
 
 ### Calculer avec des boules de billard
 
-Une porte réversible peut-elle exister pour de bon, sans dépenser d'énergie&nbsp;? En 1982, Edward Fredkin et Tommaso Toffoli répondent avec un billard idéal, sans frottement. Une boule présente vaut 1, une boule absente vaut 0. Deux trajectoires se croisent, et le ET naît du choc.
+Une porte réversible peut-elle exister pour de bon, sans dépenser d'énergie&nbsp;? En 1981, Edward Fredkin et Tommaso Toffoli répondent avec un billard idéal, sans frottement. Une boule présente vaut 1, une boule absente vaut 0. Deux trajectoires se croisent, et le ET naît du choc.
 
 <div class="dyn-fig">
 <div class="fig-titre">Le ET par collision</div>
@@ -390,9 +390,45 @@ Une porte réversible peut-elle exister pour de bon, sans dépenser d'énergie&n
 <p class="dyn-cap">Retirez une boule&nbsp;: l'autre file tout droit et sort par un autre chemin. Les quatre sorties suffisent à retrouver les entrées. Filmée à l'envers, la scène reste une partie de billard parfaitement plausible.</p>
 </div>
 
-En ajoutant des bandes pour dévier les boules, on obtient toutes les portes&nbsp;: un ordinateur entier peut, en principe, tenir dans une partie de billard. En pratique, la moindre erreur d'angle s'amplifie à chaque choc, et le calcul sombrerait dans le [chaos](/physique/chaos/) après quelques collisions. Leur [article](https://dspace.mit.edu/bitstream/handle/1721.1/149008/MIT-LCS-TM-197.pdf?sequence=1&isAllowed=y) se lit très bien.
+Un choc ne fait pas encore un ordinateur. Il faut aussi amener les boules au bon endroit, au bon moment. Quelques **bandes** suffisent.
 
-La porte de **Fredkin**, que vous avez croisée sur le cube, est née de ces boules&nbsp;: si $a$ vaut $1$, elle échange $b$ et $c$. Elle est universelle elle aussi, et conserve le nombre de 1, comme un billard conserve ses boules.
+<div class="dyn-fig">
+<div class="fig-titre">Cinq figures de billard</div>
+<div class="po-bandes"></div>
+<p class="dyn-cap">Dans la dernière figure, C joue le rôle d'un aiguilleur&nbsp;: sa présence envoie X sur une autre voie. En gris, toutes les routes possibles&nbsp;; en vert, les bandes.</p>
+</div>
+
+Dévier, décaler, retarder et croiser servent de fils. L'aiguillage, lui, est une vraie porte. En assemblant quelques-uns de ces circuits, on obtient toutes les autres, et un ordinateur entier peut, en principe, tenir dans une partie de billard. En pratique, la moindre erreur d'angle s'amplifie à chaque choc, et le calcul sombrerait dans le [chaos](/physique/chaos/) après quelques collisions. Leur [article](https://dspace.mit.edu/bitstream/handle/1721.1/149008/MIT-LCS-TM-197.pdf?sequence=1&isAllowed=y) se lit très bien.
+
+### La porte de Fredkin
+
+De ces boules est née la porte de **Fredkin**, que vous avez croisée sur le cube. Elle ne fabrique rien et n'efface rien&nbsp;: elle aiguille.
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">Porte de Fredkin</div>
+
+$$
+(0,b,c)\longmapsto(0,b,c)\qquad\qquad(1,b,c)\longmapsto(1,c,b)
+$$
+
+«&nbsp;Si $a$ vaut $1$, échange $b$ et $c$.&nbsp;»
+
+</div>
+
+<div class="dyn-fig">
+<div class="fig-titre">Un aiguillage qui calcule</div>
+<div class="po-fredkin"></div>
+<p class="dyn-cap">Chaque 1 est un jeton qui traverse la porte. En fixant un ou deux fils, on lit le résultat voulu à la sortie encadrée de vert.</p>
+</div>
+
+Elle sait faire un ET et un NON&nbsp;: elle est donc **universelle** elle aussi, à condition de disposer de fils fixés à $0$ ou à $1$. Elle a surtout une propriété que la porte de Toffoli n'a pas&nbsp;: il sort toujours **autant de 1** qu'il en est entré, comme un billard conserve ses boules. Fredkin et Toffoli parlent de *logique conservative*. Appliquée deux fois de suite, elle remet tout en place&nbsp;: elle est son propre inverse.
+
+<details class="encadre">
+<summary class="encadre-titre">Un message pour demain matin</summary>
+<p>Un fil transmet un bit, une mémoire le conserve. Ce sont deux métiers différents, semble-t-il. Fredkin et Toffoli n'en voient qu'un.</p>
+<p>Laissez un mot sur votre bureau pour le retrouver demain&nbsp;: pour vous, il n'a pas bougé, il a été <i>conservé</i>. Pour un observateur posté sur le Soleil, il a parcouru un million de kilomètres dans la nuit&nbsp;: il a été <i>transmis</i>. Tout dépend du référentiel. Se souvenir, c'est envoyer un message à soi-même, plus tard.</p>
+<p>Leur logique n'a donc besoin que d'un seul composant en plus de la porte&nbsp;: un fil que le bit met un temps à parcourir. Refermé sur lui-même, il devient une mémoire. C'est aussi en faisant revenir une sortie à l'entrée que l'on <a href="/info/ordinateur/#un-bit-qui-reste">retient un bit</a> dans un ordinateur ordinaire.</p>
+</details>
 
 <details class="encadre">
 <summary class="encadre-titre">Le professeur sans diplôme et le prix Nobel</summary>
@@ -524,7 +560,7 @@ Dernier contraste&nbsp;: classiquement, il faut au moins une porte à trois fils
 Shannon, C. E. « A Symbolic Analysis of Relay and Switching Circuits », *Transactions of the AIEE* 57, 713 (1938).<br>
 Landauer, R. « Irreversibility and Heat Generation in the Computing Process », *IBM Journal of Research and Development* 5, 183 (1961).<br>
 Bennett, C. H. « Logical Reversibility of Computation », *IBM Journal of Research and Development* 17, 525 (1973).<br>
-Fredkin, E. et Toffoli, T. « Conservative Logic », *International Journal of Theoretical Physics* 21, 219 (1982).<br>
+Fredkin, E. et Toffoli, T. « Conservative Logic », rapport MIT/LCS/TM-197 (mai 1981), puis *International Journal of Theoretical Physics* 21, 219 (1982). [🌐](https://dspace.mit.edu/bitstream/handle/1721.1/149008/MIT-LCS-TM-197.pdf?sequence=1&isAllowed=y)<br>
 Shi, Y. « Both Toffoli and Controlled-NOT Need Little Help to Do Universal Quantum Computing », *Quantum Information and Computation* 3, 84 (2003). [🌐](https://arxiv.org/abs/quant-ph/0205115)<br>
 Shende, V. V. et Markov, I. L. « On the CNOT-cost of TOFFOLI gates », *Quantum Information and Computation* 9, 461 (2009). [🌐](https://arxiv.org/abs/0803.2316)<br>
 Gunji, Y.-P., Nishiyama, Y. et Adamatzky, A. « Robust Soldier Crab Ball Gate », *Complex Systems* 20, 93 (2011). [🌐](https://arxiv.org/abs/1204.1749)

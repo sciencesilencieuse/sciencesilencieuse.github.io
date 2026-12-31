@@ -40,11 +40,14 @@ csscommun = ["aquarelle.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/info/ordinateur.svg" alt="" width="120" height="120"></span>
 <h3><a href="./ordinateur/">Ordinateur</a></h3>
 </div>
-<div class="carte-texte">Fonctionnement simplifié d'un ordinateur, des portes logiques à la machine.</div>
+<div class="carte-texte">Une machine complète construite pièce par pièce, jusqu'au programme qui tourne dessus.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./ordinateur/#ordinateur" class="math-btn">Ordinateur</a>
-  <a href="./ordinateur/#portes-et-logique" class="math-btn">Portes et logique</a>
+  <a href="./ordinateur/#portes-et-logique" class="math-btn">Portes</a>
+  <a href="./ordinateur/#se-souvenir" class="math-btn">Mémoire</a>
+  <a href="./ordinateur/#calculer" class="math-btn">Calcul</a>
+  <a href="./ordinateur/#commander" class="math-btn">Contrôle</a>
+  <a href="./ordinateur/#programmer" class="math-btn">Programme</a>
 </div>
 </div>
 </div>
