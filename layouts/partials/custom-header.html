@@ -20,6 +20,15 @@ src="https://cdn.jsdelivr.net/npm/quizdown@latest/public/build/extensions/quizdo
 <style>
 /* filet de sécurité : le rail horizontal ne s'affiche jamais */
 #sidebar .ps-scrollbar-x-rail { display: none !important; }
+/* menu de gauche en bleu nuit, sur tout le site (remplace les couleurs de theme-blue.css) */
+:root {
+  --MENU-HEADER-BG-color: #3F5688; --MENU-HEADER-BORDER-color: #5A72A6;
+  --MENU-SEARCH-BG-color: #4B6397; --MENU-SEARCH-BOX-color: #7F94C2; --MENU-SEARCH-BOX-ICONS-color: #DCE4F5;
+  --MENU-HOME-LINK-color: #F4F6FB; --MENU-HOME-LINK-HOVER-color: #FFFFFF; --MENU-HOME-LINK-HOVERED-color: #FFFFFF;
+  --MENU-SECTIONS-BG-color: #26314D; --MENU-SECTIONS-ACTIVE-BG-color: #1F2942;
+  --MENU-SECTIONS-LINK-color: #D5DBE8; --MENU-SECTIONS-LINK-HOVER-color: #FFFFFF;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #26314D; --MENU-SECTION-HR-color: #35415F; --MENU-VISITED-color: #7F94C2;
+}
 </style>
 
 <script>

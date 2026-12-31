@@ -6,6 +6,9 @@
    Aucune modification du HTML des cartes : tout part des classes de cartes.css
    (.math-card, .math-icon, .carte-texte, .math-btn) et du sommaire de tqc.css.
 
+   Dessins : croquis à l'encre de /aquarelle/croquis/, tracés par outils/croquis.py et placés par
+   <img class="inline"> (sans cette classe, le thème en fait un lien vers l'image).
+
    Principe : les textures de /aquarelle/ sont des masques transparents ; la couleur
    vient de la CSS (--p, le pigment, et sa voisine --p2).
        lavis-2       grand aplat (titre de la page)
@@ -33,6 +36,8 @@ body, #body, #body #top-bar { background: #FCFCFA url("../aquarelle/papier.webp"
 #body #top-bar { font-family: var(--aq-serif); color: var(--encre); border: 0; box-shadow: none !important; }
 #body .padding { max-width: 1130px; margin: 0 auto; }
 @media (min-width: 960px) { #body .padding { padding: 2rem 2.4rem 3rem !important; } }
+
+:root { --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #FCFCFA; }     /* la rubrique ouverte se fond dans le papier */
 
 /* --- TITRES --- */
 #body #body-inner :is(h1, h2, h3) { font-family: var(--aq-serif); font-weight: 700; letter-spacing: 0; text-transform: none; text-align: left; color: var(--encre) !important; }
@@ -96,11 +101,12 @@ body, #body, #body #top-bar { background: #FCFCFA url("../aquarelle/papier.webp"
 .math-card :is(.math-icon, .math-illus), .math-card .math-icon:has(svg.il) {
   position: absolute; left: 0.2rem; top: 0; isolation: isolate;
   display: grid; place-items: center; width: 6.4rem; height: 6.4rem; transform: none !important;
-  /* dessins à l'encre, rehauts de gouache blanche */
+  /* pictogrammes de cartes.css pas encore redessinés : à l'encre, rehauts de gouache blanche */
   --acc: var(--encre); --acc2: rgba(255, 255, 255, 0.78); --ic: var(--encre); --voile: transparent; color: var(--encre);
 }
 .math-card :is(.math-icon, .math-illus)::before { inset: -0.75rem; }
 .math-card .math-icon svg, .math-card .math-icon svg.il { width: 3.7rem; height: 3.7rem; }
+#body .math-card .math-icon img { display: block; width: 4.5rem !important; max-width: none !important; height: auto !important; margin: 0 !important; box-shadow: none; background: none; }
 .il [style*="stroke:#C9CFD7"], .il [style*="stroke:#9AA3AE"] { stroke: rgba(38, 49, 77, 0.55) !important; }
 .il [style*="stroke-width:2.4"], .il [style*="stroke-width:2.6"], .il [style*="stroke-width:2.2"], .il [style*="stroke-width:2;"] { stroke-width: 1.7 !important; }
 .il [style*="stroke:#4B5563"] { stroke: var(--encre) !important; }
@@ -159,6 +165,7 @@ body, #body, #body #top-bar { background: #FCFCFA url("../aquarelle/papier.webp"
   .math-card :is(.math-icon, .math-illus), .math-card .math-icon:has(svg.il) { left: 0; width: 5rem; height: 5rem; }
   .math-card :is(.math-icon, .math-illus)::before { inset: -0.6rem; }
   .math-card .math-icon svg, .math-card .math-icon svg.il { width: 3rem; height: 3rem; }
+  #body .math-card .math-icon img { width: 3.6rem !important; }
   #body .math-card .math-btn { padding-block: 0.3rem !important; }
 }
 @media (prefers-reduced-motion: reduce) {
