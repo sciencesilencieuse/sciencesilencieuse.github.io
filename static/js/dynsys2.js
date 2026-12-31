@@ -1,5 +1,5 @@
-/* Systèmes dynamiques (suite) : bifurcations, application logistique, attracteur de Lorenz.
-   Conteneurs :  <div class="dyn-bif"></div>   <div class="dyn-logi"></div>   <div class="dyn-lorenz"></div>
+/* Systèmes dynamiques (suite) : bifurcations, attracteur de Lorenz.
+   Conteneurs :  <div class="dyn-bif"></div>   <div class="dyn-lorenz"></div>
    Nécessite dynsys.js. Tout le texte écrit ici est en HTML. */
 (function () {
   'use strict';
@@ -103,69 +103,6 @@
     });
     D.observer(host, function () { var a = A.mesurer(), b = B.mesurer(); if (a || b) { majPlages(); dessiner(); } });
     majPlages(); calcBranches(); maj(); D.enregistrer(self);
-  }
-
-  /* ---------------------------------------------------------------- application logistique */
-  function Logi(host) {
-    var r = 3.2, f = function (x, rr) { return rr * x * (1 - x); }, RMIN = 2.4, RMAX = 4;
-    var box = el('div', 'dyn-duo'); host.appendChild(box);
-    var gA = el('div'), gB = el('div'); box.appendChild(gA); box.appendChild(gB);
-    var A = D.scene(gA, 1.0, ['xₙ', 'xₙ₊₁'], [0, 1, 0, 1]), B = D.scene(gB, 1.0, ['r', 'x'], [RMIN, RMAX, 0, 1]);
-    var self = { surveille: host, visible: true, anime: false, balayage: false };
-    var diag = null;
-    function calculerDiagramme() {
-      var W = B.W, H = B.H, c = document.createElement('canvas'), d = Math.min(2, window.devicePixelRatio || 1);
-      c.width = Math.round(W * d); c.height = Math.round(H * d);
-      var g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = 'rgba(11,79,124,.55)';
-      for (var i = 0; i < W * 1.5; i++) {
-        var rr = RMIN + (RMAX - RMIN) * i / (W * 1.5 - 1), x = 0.4;
-        for (var n = 0; n < 500; n++) x = f(x, rr);
-        for (n = 0; n < 160; n++) { x = f(x, rr); g.fillRect(B.px(rr), B.py(x), 1.2, 1.2); }
-      }
-      diag = c;
-    }
-    function periode(rr) {
-      var x = 0.4, n;
-      for (n = 0; n < 4000; n++) x = f(x, rr);
-      var x0 = x;
-      for (n = 1; n <= 64; n++) { x = f(x, rr); if (Math.abs(x - x0) < 1e-7) return n; }
-      return 0;
-    }
-    function dessiner() {
-      var g = A.ctx, W = A.W, H = A.H, i;
-      g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-      g.strokeStyle = '#94A3B8'; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(A.px(0), A.py(0)); g.lineTo(A.px(1), A.py(1)); g.stroke(); g.setLineDash([]);
-      g.strokeStyle = '#0B4F7C'; g.lineWidth = 2.4; g.beginPath();
-      for (i = 0; i <= 120; i++) { var x = i / 120, px = A.px(x), py = A.py(f(x, r)); if (i) g.lineTo(px, py); else g.moveTo(px, py); }
-      g.stroke();
-      var xx = 0.31, n; for (n = 0; n < 600; n++) xx = f(xx, r);
-      g.strokeStyle = '#970E53'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(A.px(xx), A.py(0));
-      for (n = 0; n < 70; n++) { var y = f(xx, r); g.lineTo(A.px(xx), A.py(y)); g.lineTo(A.px(y), A.py(y)); xx = y; }
-      g.stroke();
-      g = B.ctx; W = B.W; H = B.H;
-      g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-      if (diag) g.drawImage(diag, 0, 0, W, H);
-      var cx = B.px(r);
-      g.strokeStyle = 'rgba(184,104,10,.9)'; g.lineWidth = 1.6; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(cx, 0); g.lineTo(cx, H); g.stroke(); g.setLineDash([]);
-    }
-    function texte() {
-      var p = periode(r);
-      info.innerHTML = 'r = <b>' + nf(r, 3) + '</b> &nbsp;→&nbsp; ' + (p === 1 ? 'point fixe attractif' : p ? 'cycle attractif de période <b>' + p + '</b>' : '<b>comportement apériodique</b> (chaos ou cycle de très longue période)');
-    }
-    self.pas = function () {
-      if (!self.balayage) { self.anime = false; return; }
-      r += 0.004; if (r >= RMAX) { r = RMAX; self.balayage = false; bb.textContent = '▶ Faire croître r'; }
-      sr.set(r); dessiner(); texte();
-    };
-    var ctl = el('div', 'dyn-ctl'); host.appendChild(ctl);
-    var grid = el('div', 'ctl-grid2'); ctl.appendChild(grid);
-    var sr = D.slider(grid, 'paramètre <i>r</i>', RMIN, RMAX, 0.005, r, function (v) { return nf(v, 3); }, function (v) { r = v; self.balayage = false; bb.textContent = '▶ Faire croître r'; dessiner(); texte(); });
-    var btns = el('p', 'dyn-btns'); ctl.appendChild(btns);
-    var bb = D.bouton(btns, '▶ Faire croître r', function () { if (r >= RMAX - 0.01) r = RMIN; self.balayage = !self.balayage; bb.textContent = self.balayage ? '❚❚ Pause' : '▶ Faire croître r'; self.anime = self.balayage; D.lancer(); });
-    D.bouton(btns, 'Fenêtre de période 3 (r = 3,83)', function () { r = 3.83; self.balayage = false; bb.textContent = '▶ Faire croître r'; sr.set(r); dessiner(); texte(); });
-    var info = el('p', 'fig-val dyn-info'); host.appendChild(info); D.reserver(info, 'r = <b>0,000</b> &nbsp;→&nbsp; <b>comportement apériodique</b> (chaos ou cycle de très longue période)');
-    D.observer(host, function () { var a = A.mesurer(), b = B.mesurer(); if (a || b) { calculerDiagramme(); dessiner(); } });
-    calculerDiagramme(); dessiner(); texte(); D.enregistrer(self);
   }
 
   /* ---------------------------------------------------------------- attracteur de Lorenz */
@@ -283,7 +220,7 @@
   }
 
   function init() {
-    [['.dyn-bif', Bif], ['.dyn-logi', Logi], ['.dyn-lorenz', Lorenz]].forEach(function (c) {
+    [['.dyn-bif', Bif], ['.dyn-lorenz', Lorenz]].forEach(function (c) {
       [].forEach.call(document.querySelectorAll(c[0]), function (h) { if (!h.getAttribute('data-ok')) { h.setAttribute('data-ok', '1'); c[1](h); } });
     });
   }

@@ -1,7 +1,7 @@
 +++
 title = "Morphogenèse"
 date = 2026-12-03T12:00:00+01:00
-weight = 2
+weight = 4
 csscommun = ["maths.css", "dyn.css"]
 +++
 

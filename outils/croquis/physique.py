@@ -96,6 +96,11 @@ def _(c):
         for s in (-1, 1): c.courbe(f'M76 {y}C77 {y + s * d * .7} 84 {y + s * d} 92 {y + s * d}', MOYEN); [c.courbe(f'M92 {y + s * d}C93 {y + s * d + t * 4} 96 {y + s * d + t * 5} 100 {y + s * d + t * 5.5}', FIN) for t in (-1, 1)]
     for x in (103, 107, 111): [c.point(x, y, .9) for y in range(16 + x % 3, 98, 7)]
 
+@dessin('physique/chaos/attracteurs')                 # le ruban de Rössler, qui se dresse et se rabat
+def _(c):
+    T = integre(lambda e: (-e[1] - e[2], e[0] + .2 * e[1], .2 + e[2] * (e[0] - 5.7)), (-4., 0., 0.), .02, 5200)
+    P = [(56 + 4.1 * x + .9 * y, 84 - 1.5 * y - 2.7 * z) for x, y, z in T[1500:]]; c.trait(P[:2700], 1.25, .15); c.point(*P[2700], 3)
+
 @dessin('physique/chaos/morphogenese')                # un poisson à rayures
 def _(c):
     c.courbe('M12 60C26 32 62 28 88 54C94 48 102 40 112 38C108 52 108 68 112 82C102 80 94 72 88 66C62 92 26 88 12 60', FORT); c.point(27, 54, 2.8); c.courbe('M34 44C40 54 40 66 34 77', MOYEN)

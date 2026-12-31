@@ -168,8 +168,8 @@ csscommun = ["aquarelle.css"]
   <a href="./chaos/dynamique/" class="math-btn">Systèmes dynamiques</a>
   <a href="./chaos/dynamique/#le-cycle-limite-et-la-section-de-poincaré" class="math-btn">Cycle limite</a>
   <a href="./chaos/dynamique/#quand-un-paramètre-bouge-les-bifurcations" class="math-btn">Bifurcations</a>
-  <a href="./chaos/dynamique/#du-cycle-au-chaos-les-doublements-de-période" class="math-btn">Doublements de période</a>
-  <a href="./chaos/dynamique/#étirer-et-replier-lattracteur-étrange" class="math-btn">Attracteur étrange</a>
+  <a href="./chaos/route/" class="math-btn">La route vers le chaos</a>
+  <a href="./chaos/attracteurs/" class="math-btn">Attracteurs étranges</a>
   <a href="./chaos/morphogenese/" class="math-btn">Morphogenèse</a>
 </div>
 </div>
