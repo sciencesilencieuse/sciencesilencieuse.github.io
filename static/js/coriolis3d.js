@@ -205,9 +205,12 @@ function axe(host) {
   const G = S.scene, t = terre(1); G.add(t); const A = geo(46.2, -1.2), est = v3(-Math.sin(-1.2 * RAD), 0, -Math.cos(-1.2 * RAD)), nord = v3().crossVectors(A, est).normalize(), O = v3(0, 0, 0);
   const VIO = '#C9A6FF', ax0 = fleche(G, '#7C8AA8', 0.012), ax1 = fleche(G, '#E8EEFA', 0.02), f0 = fleche(G, '#A88A2E', 0.013), f1 = fleche(G, '#FFD23F', 0.02), dv = fleche(G, '#FF5C86', 0.017), cor = fleche(G, VIO, 0.026);
   bille(G, 0.035, '#fff').position.copy(A).multiplyScalar(1.01);
-  const e = [['vitesse', '#FF8FAC'], ['centrifuge', '#FFD23F'], ['déviation', VIO]].map(x => { const s = etiquette(x[0], 0.15, x[1], false, '#0B1838'); G.add(s); return s; });
+  /* par transparence : de l'axe au palet, perpendiculairement à l'axe, et l'axe lui-même dans la Terre */
+  const rot = fleche(G, '#FF8FAC', 0.013), vus = [['#A9B4CC', 0.004], ['#FFD23F', 0.006]].map(([c, r]) => [0, 1].map(k => { const f = trace(G, c, r, 4); f.m.material = new THREE.MeshBasicMaterial({ color: k ? c : (c === '#FFD23F' ? '#FFFFFF' : c), transparent: true, opacity: 0.75, depthTest: false, depthWrite: false }); f.m.renderOrder = 5; return f; }));
+  const rayon = (f, W) => { const pied = W.clone().multiplyScalar(W.dot(A) / W.lengthSq()); f[0].ligne([pied, W.clone().normalize()]); f[1].ligne([pied, A]); };
+  const e = [['vitesse', '#FF8FAC'], ['centrifuge', '#FFD23F'], ['déviation', VIO], ['rotation du palet', '#FF8FAC']].map(x => { const s = etiquette(x[0], 0.15, x[1], false, '#0B1838'); G.add(s); return s; });
   S.cadrer(boite(-0.35, 1.25, 0.15, 1.6, -0.75, 0.75), v3(0.38, 0.84, 0), 22, 56);
-  let dir = 'E', u = 0;                          // u : 0 au repos, 1 à pleine vitesse
+  let dir = 'N', u = 0;                          // u : 0 au repos, 1 à pleine vitesse
   const DIR = { E: est, O: est.clone().negate(), N: nord, S: nord.clone().negate() }, TXT = {
     E: 'Vers l\'<b>est</b>, le palet tourne plus vite que la Terre. La force centrifuge augmente&nbsp;: déviation vers le <b>sud</b>.',
     O: 'Vers l\'<b>ouest</b>, le palet tourne moins vite que la Terre. La force centrifuge diminue&nbsp;: déviation vers le <b>nord</b>.',
@@ -216,7 +219,9 @@ function axe(host) {
   const cen = W => v3().crossVectors(W, v3().crossVectors(W, A)).negate();
   function poser() {
     const v = DIR[dir].clone().multiplyScalar(0.42 * u), W = dir === 'E' || dir === 'O' ? Y.clone().multiplyScalar(1 + (dir === 'E' ? 0.42 : -0.42) * u / Math.hypot(A.x, A.z)) : Y.clone().add(v3().crossVectors(A, v)), F0 = cen(Y), F1 = cen(W), k = 0.55, s = A.clone().multiplyScalar(1.03);
-    ax0.mettre(O, v3(0, 1.34, 0)); ax1.mettre(O, W.clone().setLength(1 + 0.34 * W.length()));   // la partie qui dépasse du pôle est proportionnelle à la rotation
+    const pen = dir === 'N' || dir === 'S', b0 = v3(0, 1.34, 0), b1 = pen ? W.clone().multiplyScalar(1.34) : W.clone().setLength(1 + 0.34 * W.length());
+    ax0.mettre(O, b0); ax1.mettre(O, b1); rot.mettre(b0, pen ? b1 : b0); e[3].visible = pen && u > 0.6; e[3].position.copy(b0).lerp(b1, 0.5).add(v3(0, 0.12, 0));
+    rayon(vus[0], Y); rayon(vus[1], W);   // la partie qui dépasse du pôle est proportionnelle à la rotation
     f0.mettre(s, s.clone().addScaledVector(F0, k)); f1.mettre(s, s.clone().addScaledVector(F1, k));
     dv.mettre(s, s.clone().addScaledVector(v, 1.25));
     const d = F1.clone().sub(F0); d.addScaledVector(A, -d.dot(A)); cor.mettre(s, s.clone().addScaledVector(d, 1.1));

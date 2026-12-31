@@ -1,6 +1,8 @@
 /* Force de Coriolis (physique/meca/coriolis) : les figures à plat. À charger après dynsys.js et tqc/commun.js.
    Les figures en 3D sont dans coriolis3d.js. Conteneurs remplis par ce script :
      co-aplati    palet posé sur une Terre plus ou moins aplatie
+     co-virage    palet lancé vers l'est ou l'ouest : force centrifuge contre inclinaison du sol
+     co-pole      palet lancé vers le nord ou le sud, vu du dessus du pôle
      co-carte     carte météo : isobares, vent, équilibre des forces au point choisi
      co-troyens   troyens autour de L4 et L5 */
 (function () {
@@ -67,6 +69,91 @@
       vb += a * dt * 1.3; be = Math.max(0.01, be + vb * dt / L); dessin();
     }, box);
     D.bouton(box, '↺ Reposer le palet', function () { reposer(); an.marche(true); });
+    T.suivre(S, dessin); dessin();
+  }
+
+  /* ---------------------------------------------------------------- le virage réglé pour une seule vitesse */
+  function virage(host) {
+    var S = T.cadre(host, 0.66, [-0.42, 1.98, -0.24, 1.344], 'Coupe de la Terre : le long du sol, la force centrifuge d\'un palet en mouvement s\'oppose à l\'inclinaison du sol.', 600);
+    var a = Math.pow(0.8, -1 / 3), b = 0.8 * a, be = 48 * RAD, v = 50, D0 = 4410, SOLV = 321.6, SIN = Math.sin(46.2 * RAD), ECH = 0.027;      // D0 : km jusqu'à l'axe ; ECH : longueur par mm/s²
+    function poussee(u) { return u * u / D0 * SIN; }             // m²/s² par km : des mm/s²
+    var P0 = poussee(SOLV);
+    function dessin() {
+      T.effacer(S); var g = S.ctx, X = S.px, Y = S.py, k = X(1) - X(0), d = g.createRadialGradient(X(-0.35), Y(0.4), 0.1 * k, X(0), Y(0), 1.15 * k);
+      d.addColorStop(0, '#D8EBF8'); d.addColorStop(0.7, '#9CC7E4'); d.addColorStop(1, '#6FA6CC');
+      g.fillStyle = d; g.beginPath(); g.ellipse(X(0), Y(0), a * k, b * k, 0, 0, TAU); g.fill();
+      g.save(); g.globalCompositeOperation = 'destination-out';                         // la coupe s'estompe vers la gauche et vers le bas
+      [[X(-0.42), 0, X(-0.1), 0], [0, Y(-0.24), 0, Y(-0.04)]].forEach(function (q) { var e = g.createLinearGradient(q[0], q[1], q[2], q[3]); e.addColorStop(0, '#000'); e.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = e; g.fillRect(0, 0, S.W, S.H); });
+      g.restore();
+      T.trait(S, 0, -0.3, 0, 1.22, '#475569', 1.5, [9, 4, 2, 4]); T.trait(S, -0.5, 0, a, 0, 'rgba(71,85,105,0.45)', 1, [4, 4]);
+      txt(g, 'axe', X(0), Y(1.285), '#475569', 13); txt(g, 'équateur', X(0.62), Y(0) - 11, '#475569', 13, 'rgba(180,212,234,0.8)');
+      var x = a * Math.cos(be), y = b * Math.sin(be), nx = x / a / a, ny = y / b / b, N = Math.hypot(nx, ny); nx /= N; ny /= N;
+      var tx = ny, ty = -nx, P = poussee(SOLV + v), h = 0.075, o = [x + nx * h, y + ny * h];                                                  // t : le long du sol, vers l'équateur
+      T.trait(S, 0, y, x, y, 'rgba(71,85,105,0.7)', 1.2, [3, 4]); txt(g, S.W < 450 ? 'rayon' : 'rayon du virage', X(x / 2), Y(y) - 11, '#475569', 13, 'rgba(190,218,238,0.8)');
+      T.trait(S, x - tx * 0.5, y - ty * 0.5, x + tx * 1.05, y + ty * 1.05, '#94A3B8', 1.4);
+      function f(L, c, e, dec) { var q = [o[0] + nx * dec, o[1] + ny * dec]; fl(g, X(q[0]), Y(q[1]), X(q[0] + tx * L), Y(q[1] + ty * L), c, e, 12); return [q[0] + tx * L, q[1] + ty * L]; }
+      var eS = f(-P0 * ECH, GRA, 4, 0), eC = f(P * ECH, CEN, 4, 0), m = [o[0] + tx * P0 * ECH, o[1] + ty * P0 * ECH];
+      T.trait(S, m[0] - nx * 0.06, m[1] - ny * 0.06, m[0] + nx * 0.07, m[1] + ny * 0.07, '#475569', 1.8, [3, 3]);
+      var R = P - P0; if (Math.abs(R) > 0.3) { var eR = f(R * ECH, COR, 5, 0.15); txt(g, 'reste', X(eR[0] + nx * 0.03 + tx * 0.03 * Math.sign(R)) + 8, Y(eR[1] + ny * 0.03) - 9, COR, 14, '#fff', 'left'); }
+      g.fillStyle = '#2B2F6B'; g.beginPath(); g.arc(X(o[0]), Y(o[1]), 7, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke();
+      txt(g, 'inclinaison du sol', X(eS[0]) + 2, Y(eS[1]) - 14, GRA, 13);
+      txt(g, 'centrifuge', X(eC[0] + tx * 0.03) + 8, Y(eC[1] + ty * 0.03) + 4, '#8A6700', 13, '#fff', 'left');
+      lire([nf(SOLV + v, 0) + '&nbsp;m/s', nf(P, 1) + '&nbsp;mm/s²', nf(P0, 1) + '&nbsp;mm/s²', (R > 0.05 ? '+' : '') + nf(R, 1).replace('-', '−') + '&nbsp;mm/s²']);
+      var i = v > 0 ? TX[0] : v < 0 ? TX[1] : TX[2]; if (info.innerHTML !== i) info.innerHTML = i;
+    }
+    var TX = ['Le palet prend le virage <b>trop vite</b>&nbsp;: il est emporté vers l\'équateur, donc vers le <b>sud</b>.', 'Le palet prend le virage <b>trop lentement</b>&nbsp;: il glisse vers le pôle, donc vers le <b>nord</b>.', 'Immobile sur le sol, le palet prend le virage à la <b>bonne vitesse</b>&nbsp;: les deux poussées se compensent.'];
+    var lire = lecture(host, ['vitesse autour de l\'axe', 'poussée centrifuge', 'inclinaison du sol', 'reste']), info = T.infos(host, TX), ctl = T.commandes(host), gr = T.grille(ctl);
+    D.slider(gr, 'vitesse vers l\'est', -100, 100, 10, v, function (x) { return (x < 0 ? '−' : '') + Math.abs(x) + ' m/s'; }, function (x) { v = x; dessin(); });
+    T.suivre(S, dessin); dessin();
+  }
+
+  /* ---------------------------------------------------------------- la Terre vue du dessus du pôle
+     Longueurs en milliers de km. Le long du sol, la norme de la vitesse se conserve (la force centrifuge est compensée) ;
+     le moment cinétique aussi, d'où la vitesse vers l'est par rapport au sol u = Ω (d0² − d²) / d. */
+  function pole(host) {
+    var etroit = host.clientWidth < 520, xm = etroit ? 3.42 : 4.6, S = T.cadre(host, 6.15 / (2 * xm), [-xm, xm, -5.75, 0.4], 'La Terre vue du dessus du pôle Nord : un palet lancé vers le nord prend de l\'avance sur le sol.', 640);
+    var R = 6.371, OM = 7.292e-5, V = 400, DEMI = 36 * RAD, DMAX = R * Math.cos(27.5 * RAD), CLAIR = '#B79AE6', nord = true, espace = true, la, la0, d0, l1, l2, t, u, uh, hist, fin;
+    function relancer() { la0 = la = (nord ? 35 : 57) * RAD; d0 = R * Math.cos(la); l1 = l2 = t = u = uh = fin = 0; hist = [[la, 0, 0]]; }
+    function dist() { return R * Math.cos(la); }
+    function avance(dt) {
+      var d = dist(); u = OM * (d0 * d0 - d * d) / d * 1e6; uh = OM * (d0 - d) * 1e6;
+      la += (nord ? 1 : -1) * Math.sqrt(Math.max(0, V * V - u * u)) / R / 1e6 * dt; l1 += u / d / 1e6 * dt; l2 += uh / d / 1e6 * dt; t += dt;
+    }
+    function arrive() { return nord ? la >= 57 * RAD : la <= 35 * RAD; }
+    function ang(lon, tt) { return -Math.PI / 2 + (espace ? OM * tt - (nord ? 19 : 11) * RAD : 0) + lon; }
+    function dessin() {
+      T.effacer(S); var g = S.ctx, X = S.px, Y = S.py, k = X(1) - X(0), i, d = dist(), gr = g.createRadialGradient(X(0), Y(0), 0, X(0), Y(0), DMAX * k);
+      function pt(D, a) { return [X(D * Math.cos(a)), Y(D * Math.sin(a))]; }
+      function arc(D, a1, a2) { g.beginPath(); g.arc(X(0), Y(0), D * k, -a1, -a2, true); }
+      gr.addColorStop(0, '#F3F9FD'); gr.addColorStop(0.6, '#CFE4F3'); gr.addColorStop(1, '#9CC7E4');
+      g.save(); g.beginPath(); g.moveTo(X(0), Y(0)); g.arc(X(0), Y(0), DMAX * k, Math.PI / 2 + DEMI, Math.PI / 2 - DEMI, true); g.closePath(); g.fillStyle = gr; g.fill(); g.clip();
+      g.strokeStyle = 'rgba(71,85,105,0.35)'; g.lineWidth = 1;
+      for (i = 30; i <= 80; i += 10) { arc(R * Math.cos(i * RAD), 0, TAU - 1e-6); g.stroke(); }
+      for (i = -90; i <= 90; i += 10) { var q = pt(DMAX, ang(i * RAD, t)); g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(q[0], q[1]); g.stroke(); }
+      q = pt(DMAX, ang(0, t)); g.strokeStyle = '#0B8F6A'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(q[0], q[1]); g.stroke(); g.restore();
+      for (i = 30; i <= 60; i += 10) { q = pt(R * Math.cos(i * RAD), -Math.PI / 2 + DEMI - 0.075); txt(g, i + '°', q[0], q[1], '#475569', 12, 'rgba(220,236,247,0.9)'); }
+      function chemin(j, c, e, tirets) { g.beginPath(); hist.concat([[la, l1, l2, t]]).forEach(function (h, n) { var p = pt(R * Math.cos(h[0]), ang(h[j], h[3] || 0)); n ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.setLineDash(tirets || []); g.strokeStyle = c; g.lineWidth = e; g.stroke(); g.setLineDash([]); }
+      chemin(2, CLAIR, 2, [5, 4]); chemin(1, '#2B2F6B', 2.5);
+      var a0 = ang(0, t), a1 = ang(l1, t), a2 = ang(l2, t); g.lineWidth = 6;
+      g.strokeStyle = CLAIR; arc(d, Math.min(a0, a2), Math.max(a0, a2)); g.stroke(); g.strokeStyle = COR; arc(d, Math.min(a2, a1), Math.max(a2, a1)); g.stroke();
+      [[a0, '#0B8F6A', 6], [a2, CLAIR, 6], [a1, '#2B2F6B', 7]].forEach(function (z) { var p = pt(d, z[0]); g.fillStyle = z[1]; g.beginPath(); g.arc(p[0], p[1], z[2], 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); });
+      g.fillStyle = '#475569'; g.beginPath(); g.arc(X(0), Y(0), 5, 0, TAU); g.fill(); txt(g, 'pôle Nord', X(0) + 12, Y(0) - 8, '#475569', 13, '#fff', 'left');
+      var sol = OM * d * 1e6; lire([nf(sol, 0) + '&nbsp;m/s', nf(sol + uh, 0) + '&nbsp;m/s', nf(sol + u, 0) + '&nbsp;m/s']);
+    }
+    var lire = lecture(host, ['vitesse du sol', 'vitesse gardée du départ', 'vitesse du palet vers l\'est']);
+    var leg = D.el('div', 'co-leg', '<span><i style="background:' + CLAIR + '"></i>écart dû au sol</span><span><i style="background:' + COR + '"></i>écart dû au palet</span>'); host.appendChild(leg);
+    var TX = ['Vers le <b>nord</b>, le sol ralentit et le palet accélère&nbsp;: le palet prend de l\'avance, il dévie vers l\'<b>est</b>.', 'Vers le <b>sud</b>, le sol accélère et le palet ralentit&nbsp;: le palet prend du retard, il dévie vers l\'<b>ouest</b>.'];
+    var info = T.infos(host, TX), ctl = T.commandes(host), b1 = T.boutons(ctl), b2 = T.boutons(ctl); info.innerHTML = TX[0]; relancer();
+    T.choix(b1, [['N', 'Vers le nord'], ['S', 'Vers le sud']], 'N', function (x) { nord = x === 'N'; info.innerHTML = TX[nord ? 0 : 1]; relancer(); if (T.calme) while (!arrive()) avance(20); dessin(); });
+    T.choix(b1, [['e', 'Vu de l\'espace'], ['s', 'Vu du sol']], 'e', function (x) { espace = x === 'e'; dessin(); });
+    var an = T.animer(host, function (dt) {
+      if (arrive()) { if ((fin += dt) > 3) relancer(); else return; }
+      for (var i = 0, h = dt * 900 / 4; i < 4 && !arrive(); i++) avance(h);
+      if (t - (hist[hist.length - 1][3] || 0) > 60) hist.push([la, l1, l2, t]);
+      dessin();
+    }, b2);
+    D.bouton(b2, '↺ Relancer', function () { relancer(); an.marche(true); dessin(); });
+    if (T.calme) while (!arrive()) avance(20);
     T.suivre(S, dessin); dessin();
   }
 
@@ -178,5 +265,5 @@
     var an = T.animer(host, pas, b3); D.bouton(b3, '↺ Relancer', function () { lacher(); an.marche(true); });
     T.suivre(S, function () { cache = null; dessin(); }); lacher(); dessin(); if (T.calme) for (i = 0; i < 300; i++) pas(1 / 60);
   }
-  T.poser({ 'co-aplati': aplati, 'co-carte': carte, 'co-troyens': troyens });
+  T.poser({ 'co-aplati': aplati, 'co-virage': virage, 'co-pole': pole, 'co-carte': carte, 'co-troyens': troyens });
 })();

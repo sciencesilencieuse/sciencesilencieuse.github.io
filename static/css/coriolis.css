@@ -28,7 +28,13 @@
 }
 .co-cor { color: #7A4FC0; font-weight: bold; }
 .co-cen { color: #8A6700; font-weight: bold; }
-.ca-scene .fig-ctl input[type="range"]
+/* figures sans cadre : mêmes couleurs de commandes que les scènes */
+.co-pole .dyn-btns button[aria-pressed="true"]
+{
+    background: #1D3B66;
+    color: #fff;
+}
+.ca-scene .fig-ctl input[type="range"], .co-virage .fig-ctl input[type="range"]
 {
     accent-color: #1D3B66;
 }

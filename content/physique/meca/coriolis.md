@@ -117,27 +117,79 @@ Pour un palet qui glisse sur la vraie Terre, la force centrifuge est déjà comp
 
 ### Une retouche de la force centrifuge
 
-On peut comprendre la force de Coriolis sans calcul&nbsp;: c'est la part de la force centrifuge que la forme de la Terre n'a pas prévue. Le sol compense la force centrifuge d'un palet immobile. Si le palet bouge, il ne tourne plus tout à fait comme la Terre, et la compensation n'est plus exacte.
+On peut retrouver la force de Coriolis presque sans calcul. L'idée tient en une phrase&nbsp;: la forme de la Terre compense la force centrifuge **des objets immobiles**. Dès qu'un objet se déplace, il ne tourne plus tout à fait comme la Terre, et la compensation tombe à côté. Ce qui dépasse, ou ce qui manque, c'est la force de Coriolis.
+
+Pensons au virage relevé d'un vélodrome. Son inclinaison convient à une vitesse précise. Plus vite, on est emporté vers l'extérieur du virage&nbsp;; plus lentement, on glisse vers l'intérieur. La Terre est un immense virage relevé. À 46° de latitude, le sol nous emporte autour de l'axe à 322&nbsp;m/s, soit 1&nbsp;160&nbsp;km/h, et il est incliné juste pour cette vitesse. L'extérieur du virage est du côté de l'équateur, l'intérieur du côté du pôle.
+
+#### Vers l'est ou l'ouest&nbsp;: un virage pris trop vite, ou trop lentement
+
+Un palet lancé vers l'**est** ajoute sa vitesse à celle du sol. Tout se passe comme s'il était immobile sur une Terre qui tournerait plus vite&nbsp;: la force centrifuge l'emporte sur l'inclinaison du sol, et le palet part vers l'équateur, donc vers le **sud**. Lancé vers l'**ouest**, il tourne moins vite que le sol. L'inclinaison gagne, et le palet glisse vers le pôle, donc vers le **nord**.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un virage réglé pour une seule vitesse</div>
+<div class="co-virage"></div>
+<p class="dyn-cap">Coupe de la Terre, à l'aplatissement très exagéré. Seules sont dessinées les poussées le long du sol. Le trait pointillé marque la force centrifuge d'un palet immobile.</p>
+</div>
+
+À 10&nbsp;m/s vers l'est, le palet tourne à 332&nbsp;m/s au lieu de 322, et la force centrifuge augmente de 6&nbsp;%. Le long du sol, le surplus vaut 1&nbsp;mm/s², un dix-millième de la pesanteur. C'est minuscule, mais rien ne s'y oppose&nbsp;: au bout d'une heure, le palet a dévié de près de 7&nbsp;km pour 36&nbsp;km parcourus.
+
+#### Vers le nord ou le sud&nbsp;: un axe qui penche
+
+Ici, le palet ne tourne ni plus vite ni moins vite autour de l'axe des pôles. Mais glisser vers le nord sur une boule, c'est encore tourner&nbsp;: autour du centre de la Terre, et d'un axe couché qui pointe vers l'ouest. Le palet participe donc à deux rotations à la fois. Or deux rotations s'ajoutent comme deux flèches mises bout à bout. Leur somme est une rotation unique, autour d'un **axe un peu penché vers l'ouest**.
 
 <div class="dyn-fig">
 <div class="fig-titre">Quatre directions, une seule déviation</div>
 <div class="c3-axe"></div>
-<p class="dyn-cap">En gris et en doré sombre, l'axe et la force centrifuge d'un palet immobile. En blanc et en doré vif, ceux du palet en mouvement. En violet, la part non compensée, le long du sol. La vitesse est très exagérée.</p>
+<p class="dyn-cap">En gris et en doré sombre, l'axe et la force centrifuge d'un palet immobile. En blanc et en doré vif, ceux du palet en mouvement. Les traits fins, vus à travers la Terre, relient l'axe au palet. En violet, la part non compensée, le long du sol. La vitesse est très exagérée.</p>
 </div>
 
-- **Vers l'est**, le palet équivaut à un palet immobile sur une Terre qui tournerait plus vite. La force centrifuge en excès l'entraîne vers le sud.
-- **Vers l'ouest**, c'est l'inverse&nbsp;: la force centrifuge manque, et le palet part vers le nord.
-- **Vers le nord**, la rotation du palet autour du centre s'ajoute à celle de la Terre, et l'axe de la rotation totale penche vers l'ouest. La force centrifuge gagne une composante vers l'est.
-- **Vers le sud**, l'axe penche vers l'est, et la composante est dirigée vers l'ouest.
+La force centrifuge s'éloigne toujours de l'axe de rotation. Suivons les traits fins de la figure&nbsp;: dans l'hémisphère Nord, l'axe penché vers l'ouest passe à l'ouest de l'axe des pôles. La force qui s'en éloigne pousse donc un peu vers l'**est**, et le sol n'a rien prévu contre cette poussée-là. Vers le sud, tout s'inverse&nbsp;: l'axe penche vers l'est, et le palet dévie vers l'**ouest**.
 
-Dans tous les cas, dans l'hémisphère Nord, la déviation est à droite.
+Le même dessin règle deux autres cas. Un axe qui penche vers l'ouest au nord du centre de la Terre passe à l'est au sud du centre&nbsp;: dans l'hémisphère Sud, la déviation change de côté. Et à l'équateur, l'axe penché passe toujours par le centre&nbsp;: il n'y a plus de déviation du tout.
+
+#### Vers le nord, la moitié qui manque
+
+L'axe penché donne le bon sens, mais **seulement la moitié de la déviation**. On a en effet raisonné comme si cet axe restait fixe, alors qu'il accompagne le palet et tourne avec la Terre. Pour voir la déviation entière, plaçons-nous au-dessus du pôle. En montant vers le nord, le palet se rapproche de l'axe, et il se passe deux choses.
+
+- **Le sol ralentit.** Plus près de l'axe, il décrit un cercle plus petit dans la même journée&nbsp;: 322&nbsp;m/s à 46°, mais 232&nbsp;m/s à 60°. Le palet, lui, est parti avec la vitesse du sol de départ. Il prend de l'avance.
+- **Le palet accélère.** Une patineuse qui ramène les bras tourne plus vite. De même, le palet qui se rapproche de l'axe gagne de la vitesse vers l'est, car aucune force ne le pousse ni vers l'est ni vers l'ouest&nbsp;: son moment cinétique se conserve.
+
+Au début du mouvement, chacun des deux effets compte exactement pour la moitié de la déviation.
+
+<div class="dyn-fig">
+<div class="fig-titre">La Terre vue du dessus du pôle</div>
+<div class="co-pole"></div>
+<p class="dyn-cap">Le palet part à 400&nbsp;m/s, le long du méridien vert. Le point clair est un palet imaginaire, qui garderait sa vitesse de départ vers l'est. Les trois points sont toujours à la même latitude.</p>
+</div>
+
+#### Le bilan
+
+Dans l'hémisphère Nord, la déviation est **à droite** dans les quatre directions&nbsp;:
+
+<table class="tbl">
+<tr><th>Palet lancé</th><th>Par rapport au sol</th><th>Déviation</th></tr>
+<tr><td>vers l'est</td><td>il tourne trop vite</td><td>vers le sud</td></tr>
+<tr><td>vers l'ouest</td><td>il tourne trop lentement</td><td>vers le nord</td></tr>
+<tr><td>vers le nord</td><td>il prend de l'avance sur le sol</td><td>vers l'est</td></tr>
+<tr><td>vers le sud</td><td>il prend du retard sur le sol</td><td>vers l'ouest</td></tr>
+</table>
+
+Et elle a partout la même valeur&nbsp;: à vitesse égale, la force est la même dans toutes les directions.
 
 <details class="encadre">
-<summary class="encadre-titre">En chiffres&nbsp;: l'axe penché n'explique que la moitié de la déviation</summary>
+<summary class="encadre-titre">Le calcul&nbsp;: la même force dans les quatre directions</summary>
 
-Vers l'est, à la distance $d$ de l'axe, la force centrifuge par kilogramme passe de $\Omega^2 d$ à ${(\Omega d + v)^2/d = \Omega^2 d + 2\Omega v + v^2/d}$. Le terme en trop est bien celui de Coriolis, $2\Omega v$, dont la part le long du sol est ${2\Omega v\sin\varphi}$. Le dernier terme est négligeable tant que $v$ est petit devant la vitesse du sol.
+Le palet est à la distance $d$ de l'axe, à la latitude $\varphi$. Le sol y avance à la vitesse $\Omega d$.
 
-Vers le nord, l'axe penché donne le bon sens, mais seulement la moitié de la valeur, ${\Omega v\sin\varphi}$. L'autre moitié vient de ce que l'axe penché n'est pas fixe&nbsp;: attaché au palet, il est lui-même entraîné par la rotation de la Terre.
+**Vers l'est.** La force centrifuge par kilogramme passe de $\Omega^2 d$ à
+
+$$\frac{(\Omega d + v)^2}{d} = \Omega^2 d + 2\\,\Omega v + \frac{v^2}{d}.$$
+
+Le terme en trop est $2\\,\Omega v$, dont la part le long du sol est ${2\\,\Omega v\sin\varphi}$. Le dernier terme est négligeable tant que $v$ est petit devant la vitesse du sol. Vers l'ouest, on change $v$ en $-v$.
+
+**Vers le nord.** Pendant une seconde, le palet se rapproche de l'axe de ${v\sin\varphi}$. Le sol, à cette nouvelle distance, va moins vite de ${\Omega v\sin\varphi}$. Le moment cinétique $\Omega d^2$ se conserve&nbsp;: la vitesse du palet vers l'est, $\Omega d^2$ divisé par la distance à l'axe, augmente elle aussi de ${\Omega v\sin\varphi}$. Par rapport au sol, le palet gagne donc en tout ${2\\,\Omega v\sin\varphi}$ par seconde.
+
+**L'axe penché.** La rotation due à la vitesse vaut $v/R$, où $R$ est le rayon de la Terre. À 10&nbsp;m/s, l'axe ne penche que de 1,2°. La force centrifuge gagne vers l'est ${\Omega v\sin\varphi}$, la moitié du total. L'autre moitié est la force d'inertie qui apparaît quand un axe de rotation change de direction.
 
 </details>
 
