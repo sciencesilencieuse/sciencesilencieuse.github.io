@@ -39,14 +39,15 @@
         return p === 4 ? o('IAR', ['MAR', 'ACC'], 'L\'adresse du saut est rangée juste après l\'instruction.', avance) : p === 5 ? o('ACC', ['IAR'], 'Par défaut, on passe à l\'instruction d\'après.')
           : oui ? o('RAM', ['IAR'], 'Le drapeau est levé&nbsp;: l\'adresse du saut remplace celle d\'IAR.') : o('', [], 'Le drapeau est baissé&nbsp;: pas de saut, on continue tout droit.');
       case 6: return p === 4 ? o('', [], 'L\'UAL calcule 0 + 1, qui ne lève aucun drapeau&nbsp;: les quatre retombent à 0.', { b1: 1, d: 1 }) : o('', [], 'Rien à faire&nbsp;: l\'étape passe à vide.');
-      /* bit 3 : 1 pour sortir, 0 pour entrer ; ES désigne le périphérique, qui n'est pas simulé */
+      /* bit 3 : 1 pour sortir, 0 pour entrer ; ES désigne le monde extérieur : l'objet this.io, s'il existe,
+         dont on appelle ecrire(octet, adresse) et lire(adresse), où adresse vaut 1 pour Addr et 0 pour Data (voir peripheriques.js) */
       case 7:
         if (I & 8) return p === 4 ? o('R' + rb, ['ES'], 'R' + rb + ' parle, et le périphérique écoute.') : o('', [], 'Rien à faire&nbsp;: l\'étape passe à vide.');
         return p === 5 ? o('ES', ['R' + rb], 'Le périphérique parle, et R' + rb + ' écoute.') : o('', [], 'Rien à faire&nbsp;: l\'étape passe à vide.');
     }
   };
-  Machine.prototype.lire = function (n) { return n === 'RAM' ? this.ram[this.MAR] : n[0] === 'R' ? this.R[+n[1]] : n && n !== 'ES' ? this[n] : 0; };
-  Machine.prototype.ecrire = function (n, v) { if (n === 'RAM') this.ram[this.MAR] = v; else if (n[0] === 'R') this.R[+n[1]] = v; else this[n] = v; };
+  Machine.prototype.lire = function (n) { return n === 'RAM' ? this.ram[this.MAR] : n[0] === 'R' ? this.R[+n[1]] : n === 'ES' ? (this.io ? this.io.lire(this.IR >> 2 & 1) : 0) : n ? this[n] : 0; };
+  Machine.prototype.ecrire = function (n, v) { if (n === 'RAM') this.ram[this.MAR] = v; else if (n === 'ES') { if (this.io) this.io.ecrire(v, this.IR >> 2 & 1); } else if (n[0] === 'R') this.R[+n[1]] = v; else this[n] = v; };
   /* exécute une étape ; renvoie les ordres et la valeur qui a circulé sur le bus */
   Machine.prototype.etape = function () {
     var q = this.ordres(this.pas), v = this.lire(q.e), u = O.calcul(q.op, v, q.b1 ? 1 : this.TMP, q.r ? this.F.C : 0), moi = this;
@@ -68,6 +69,7 @@
     if (n === 'JMPR') return [48 | r(1)];
     if (n === 'JMP') return [64, +m[1]];
     if (n === 'CLF') return [96];
+    if (n === 'IN' || n === 'OUT') return [112 | (n === 'OUT' ? 8 : 0) | (m[1] === 'Addr' ? 4 : 0) | r(2)];
     if (n[0] === 'J') { var f = 0; n.slice(1).split('').forEach(function (d) { f |= { C: 8, A: 4, E: 2, Z: 1 }[d]; }); return [80 | f, +m[1]]; }
     return [0];
   }

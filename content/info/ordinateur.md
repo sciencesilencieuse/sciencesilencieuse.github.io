@@ -10,7 +10,7 @@ csscommun = ["maths.css", "dyn.css", "tqc.css", "ordinateur.css"]
 
 Un thermos garde le chaud au chaud et le froid au froid. Mais comment fait-il pour savoir&nbsp;? C'est une vieille blague américaine, et J. Clark Scott en a fait le titre d'un livre, *But How Do It Know?*, qui pose la même question à l'ordinateur. La réponse aussi est la même&nbsp;: **il ne sait rien**. Des fils s'allument, d'autres s'éteignent, et l'assemblage est assez bien conçu pour que cela ressemble à de la pensée.
 
-Cette page construit une machine complète, pièce par pièce, en suivant ce livre. Elle est minuscule, avec ses 256 octets de mémoire et ses quatre registres, mais il ne lui manque rien d'essentiel. À la fin, elle multipliera deux nombres sous vos yeux.
+Cette page construit une machine complète, pièce par pièce, en suivant ce livre. Elle est minuscule, avec ses 256 octets de mémoire et ses quatre registres, mais il ne lui manque rien d'essentiel. À la fin, elle multipliera deux nombres sous vos yeux, puis elle affichera ce que vous tapez au clavier.
 
 <div class="dyn-fig">
 <div class="fig-titre">Le plan de la machine</div>
@@ -18,7 +18,7 @@ Cette page construit une machine complète, pièce par pièce, en suivant ce liv
 <p class="dyn-cap">Les traits doubles sont le bus&nbsp;: huit fils qui font le tour de la machine. Les traits simples sont les fils de commande.</p>
 </div>
 
-Quatre questions suffisent pour en faire le tour&nbsp;: comment **se souvenir** d'un octet, comment **calculer** avec, comment **commander** le tout, et comment **programmer** l'ensemble.
+Cinq questions suffisent pour en faire le tour&nbsp;: comment **se souvenir** d'un octet, comment **calculer** avec, comment **commander** le tout, comment **programmer** l'ensemble, et enfin comment **parler au monde extérieur**.
 
 ## Portes et logique
 
@@ -262,7 +262,7 @@ Les suites de 0 et de 1 forment le **langage machine**. L'**assembleur** donne �
 </table>
 </div>
 
-Dans ce tableau, aa et bb sont les numéros des registres en binaire&nbsp;: 00 pour R0, 01 pour R1, 10 pour R2 et 11 pour R3. Quand il n'y a qu'un registre, on répète son numéro. Les deux dernières lignes servent à parler au clavier, à l'écran et aux autres périphériques&nbsp;: on désigne d'abord l'appareil par son adresse ($x=1$), puis on échange des données avec lui ($x=0$).
+Dans ce tableau, aa et bb sont les numéros des registres en binaire&nbsp;: 00 pour R0, 01 pour R1, 10 pour R2 et 11 pour R3. Quand il n'y a qu'un registre, on répète son numéro. Les deux dernières lignes servent à parler aux [périphériques](#parler-au-monde)&nbsp;: $x$ vaut $1$ pour Addr et $0$ pour Data.
 
 Le saut conditionnel mérite qu'on s'y arrête. Sans lui, la machine déroulerait son programme comme un piano mécanique déroule son rouleau. Avec lui, la suite dépend du résultat d'un calcul&nbsp;: c'est le «&nbsp;si&nbsp;» de tous les langages, et la boucle avec.
 
@@ -338,6 +338,59 @@ Le programme «&nbsp;Fibonacci&nbsp;» montre une boucle qui s'arrête d'elle-m�
 <p>Tout cela sert à aller plus vite, et n'ajoute rien à ce que la machine peut faire. Avec assez de mémoire et de patience, celle de cette page ferait tourner n'importe quel programme.</p>
 </details>
 
+## Parler au monde
+
+Notre machine calcule, mais elle est sourde et muette. Clavier, écran, disque, imprimante, réseau&nbsp;: tout ce qui la relie au dehors s'appelle un **périphérique**. Les vidéos n'en parlent pas, le livre de Scott leur consacre plusieurs chapitres.
+
+### Douze fils vers l'extérieur
+
+On pourrait craindre un circuit particulier pour chaque appareil. Il n'en est rien. Le processeur ne sort que **douze fils**, les mêmes pour tous&nbsp;:
+
+- les huit fils du bus&nbsp;;
+- un fil qui dit le **sens** de l'échange, entrée ou sortie&nbsp;;
+- un fil qui dit la **nature** de l'octet, adresse ou donnée&nbsp;;
+- les deux horloges, $s$ et $e$.
+
+Tous les périphériques sont branchés en parallèle sur ces douze fils, et chacun porte un numéro, son adresse. On retrouve la règle du bus&nbsp;: tout le monde entend, un seul répond. La conversation a donc deux temps. On **appelle** un appareil avec OUT Addr, puis on **échange** des octets avec lui, par IN Data ou OUT Data, jusqu'à en appeler un autre.
+
+Entre les fils et l'appareil se trouve un petit circuit, l'**adaptateur**. Voici celui du clavier, à qui l'on donne l'adresse 15.
+
+<div class="dyn-fig">
+<div class="fig-titre">Le clavier attend qu'on l'appelle</div>
+<div class="or-adaptateur"></div>
+<p class="dyn-cap">En haut à gauche, une porte ET à huit entrées ne s'allume que pour l'octet 0000&#8239;1111. Le bit de mémoire retient la réponse. Appelez une autre adresse, puis essayez de lire.</p>
+</div>
+
+On reconnaît des pièces déjà vues&nbsp;: une ligne de décodeur, un bit de mémoire, une barrière. Un écran, un disque ou une carte réseau se branchent de la même façon. Le processeur ne sait rien d'eux, seulement leur numéro.
+
+### Un clavier, un écran, trente-cinq octets
+
+Un clavier envoie des nombres. En code ASCII, `A` est 65, `B` est 66, et l'espace est 32. Un écran, lui, est une grille de points, et sa mémoire contient un bit par point. Entre les deux, il manque un dessin pour chaque lettre&nbsp;: c'est la **police** de caractères.
+
+Notre écran a 64 points sur 32, soit 32 cases de $8\times 8$ points. Une lettre tient donc en huit octets, un par ligne. L'écran, à l'adresse 7, suit une convention simple&nbsp;: le premier octet qu'il reçoit après l'appel est le numéro de la case, les huit suivants sont les lignes du dessin.
+
+<div class="dyn-fig">
+<div class="fig-titre">Ce que vous tapez s'affiche</div>
+<div class="or-dialogue"></div>
+<p class="dyn-cap">C'est la machine de cette page qui travaille, étape par étape. En surbrillance, les instructions en cours. Ralentissez pour suivre une lettre de bout en bout.</p>
+</div>
+
+La mémoire est presque pleine&nbsp;: l'espace occupe les adresses 0 à 7, les vingt-six lettres vont de 8 à 215, et le programme de 216 à 250. Il reste cinq octets.
+
+Cette disposition ne doit rien au hasard. Les cinq derniers bits du code ASCII donnent le rang de la lettre, de 1 pour `A` à 26 pour `Z`, et 0 pour l'espace. Un masque les isole, trois décalages multiplient par huit, et **le code de la touche est devenu l'adresse de son dessin**. Pour la machine, il n'y a jamais eu de lettre.
+
+<details class="encadre anecdote">
+<summary class="encadre-titre">On est bientôt arrivés&nbsp;?</summary>
+<p>Notre programme passe sa vie à demander au clavier s'il a quelque chose à dire, comme un enfant à l'arrière d'une voiture. Une touche frappée trop vite, pendant qu'il dessine, peut même en effacer une autre.</p>
+<p>Les vrais ordinateurs préfèrent la sonnette. Quand une touche est frappée, un fil prévient le processeur, qui met de côté l'adresse où il en était, exécute un petit programme pour lire la touche, puis reprend son travail là où il l'avait laissé. C'est une <b>interruption</b>. Il s'en produit des centaines ou des milliers par seconde, sans que l'on s'en aperçoive.</p>
+</details>
+
+<details class="encadre anecdote">
+<summary class="encadre-titre">Une mémoire plus lente, mais qui n'oublie pas</summary>
+<p>Un disque se branche comme le reste. On lui envoie le numéro d'un bloc, on attend, et l'on reçoit ses octets un à un, que l'on range dans la RAM. S'ils forment un programme, il ne reste qu'à sauter à leur première adresse. «&nbsp;Ouvrir une application&nbsp;» ne veut rien dire d'autre.</p>
+<p>Mais qui charge le premier programme, quand la RAM est vide à l'allumage&nbsp;? Un tout petit programme gravé dans une mémoire permanente, qui sait seulement aller chercher le suivant. Les Anglo-Saxons l'appellent <i>bootstrap</i>, d'après la languette de botte sur laquelle il faudrait tirer pour se soulever soi-même. De là vient le verbe «&nbsp;booter&nbsp;».</p>
+</details>
+
 ## En un coup d'œil
 
 <div class="tableau-large">
@@ -349,6 +402,7 @@ Le programme «&nbsp;Fibonacci&nbsp;» montre une boucle qui s'arrête d'elle-m�
 <tr><th>RAM</th><td>garder le programme et les données</td><td>256 registres, deux décodeurs et le MAR</td></tr>
 <tr><th>UAL</th><td>calculer et comparer</td><td>sept circuits et un décodeur</td></tr>
 <tr><th>Unité de contrôle</th><td>lever les bons fils au bon moment</td><td>une horloge, un pas-à-pas et une quarantaine de portes</td></tr>
+<tr><th>Périphérique</th><td>relier la machine au dehors</td><td>un adaptateur, qui reconnaît son adresse</td></tr>
 </table>
 </div>
 
@@ -366,3 +420,4 @@ Petzold, C. *Code: The Hidden Language of Computer Hardware and Software*, Micro
 <script src="/js/ordinateur/ual.js"></script>
 <script src="/js/ordinateur/machine.js"></script>
 <script src="/js/ordinateur/commande.js"></script>
+<script src="/js/ordinateur/peripheriques.js"></script>

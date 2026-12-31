@@ -48,6 +48,7 @@ csscommun = ["aquarelle.css"]
   <a href="./ordinateur/#calculer" class="math-btn">Calcul</a>
   <a href="./ordinateur/#commander" class="math-btn">Contrôle</a>
   <a href="./ordinateur/#programmer" class="math-btn">Programme</a>
+  <a href="./ordinateur/#parler-au-monde" class="math-btn">Périphériques</a>
 </div>
 </div>
 </div>

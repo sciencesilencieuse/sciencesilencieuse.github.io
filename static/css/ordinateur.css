@@ -86,3 +86,17 @@
     .or-liste { font-size: 0.8em; }
     #body-inner table.or-liste td, #body-inner table.or-liste th { padding: 0 0.4em; }
 }
+
+/* clavier, écran et listage commenté */
+.or-clavier { margin: 0.7em auto 0; max-width: 30rem; display: grid; gap: 0.3em; border-radius: 10px; }
+.or-clavier:focus-visible { outline: 2px solid #7FB0DB; outline-offset: 5px; }
+.or-clavier > div { display: flex; justify-content: center; gap: 0.3em; }
+.or-clavier button { flex: 0 1 2.5em; min-width: 0; height: 2.1em; padding: 0; border: 1.3px solid #9AA9BC; border-bottom-width: 3px; border-radius: 7px; background: #fff; color: #334155; font: inherit; font-size: 0.95em; line-height: 1; cursor: pointer; }
+.or-clavier button.espace { flex: 0 1 8em; color: #64748B; font-size: 0.85em; height: 2.35em; }
+.or-clavier button:hover { background: #EEF4FA; }
+.or-clavier button:active { border-bottom-width: 1.3px; background: #FBE9CB; border-color: #C2770B; }
+.or-dialogue-duo { align-items: flex-start; }
+.or-commente { margin: 0 auto !important; line-height: 1.42; }
+.or-commente td:nth-child(2) { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 0.94em; color: #334155; }
+.or-commente td:nth-child(3) { font-family: inherit; font-size: 1em; color: #64748B; }
+#body-inner table.or-commente td, #body-inner table.or-commente th { padding: 0 0.4em; }
