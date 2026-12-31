@@ -96,7 +96,7 @@
     // coupure au milieu d'une formule écrite en texte (« r = 0,81 »), ou entre un nombre et son unité
     var SIGNE = /^[=≈≃≠<>≤≥+−×÷∝±≪≫∈]+$/,
         NOMBRE = /(^|[^\p{L}])[\d][\d.,\u202f\u00a0]*$/u,
-        UNITE = /^(%|‰|°C?|[kcmµnpMGTd]?(m|s|g|W|V|A|J|N|K|C|T|Hz|Pa|eV|F|H|L|Ω|mol|rad)([²³]|\/.*)?|min|h|ans?|jours?|secondes?|minutes?|heures?|mètres?|kilomètres?|millions?|milliards?)[.,;:)]?$/;
+        UNITE = /^(%|‰|°C?|c|[kcmµnpMGTd]?(m|s|g|W|V|A|J|N|K|C|T|Hz|Pa|eV|F|H|L|Ω|mol|rad)([²³]|\/.*)?|min|h|ans?|jours?|secondes?|minutes?|heures?|mètres?|kilomètres?|millions?|milliards?)[.,;:)]?$/;
     function formule(av, ap) {
         var g = av.replace(/^[(«\s\u00a0]+/, ''), d = ap.replace(/[).,;:»\s\u00a0]+$/, '');
         return SIGNE.test(g) || SIGNE.test(d) || /[=≈≠≤≥×]$/.test(g) || /^[=≈≠≤≥×]/.test(d) || (NOMBRE.test(g) && UNITE.test(d));
