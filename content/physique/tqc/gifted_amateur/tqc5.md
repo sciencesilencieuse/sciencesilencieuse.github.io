@@ -436,6 +436,8 @@ Le spineur est l'objet mathématique qui se souvient de ce nombre de tours. Il t
 
 Un signe global ne se voit pas. Mais en séparant un faisceau de neutrons en deux, en ne faisant tourner le spin que d'un seul côté et en recombinant, on voit les interférences s'inverser après 360°, et revenir après 720°. L'expérience a été faite en 1975. Ce signe est dans la nature, pas dans nos mathématiques.
 
+Pour voir d'où sortent ces deux matrices par rotation et ce demi-angle, et pourquoi un tour ne se défait pas alors que deux se défont, allez voir la page sur les groupes&nbsp;: [Rotations, spineurs et SU(2)](../../../../maths/algebre/groupes/#rotations-spineurs-et-su2).
+
 ## À retenir
 
 1. Exiger qu'une symétrie de phase soit **locale** oblige à introduire un champ $A\_\mu$, qui sert à comparer les phases en des points voisins.
