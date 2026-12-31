@@ -70,9 +70,7 @@ La lumière n'a pas de masse. Newton hésite&nbsp;: la force est nulle, la rési
 
 Puisque la lumière tombe dans la fusée, **elle doit tomber aussi près de la Terre**. Elle tombe comme tout le reste, de 4,9 mètres pendant la première seconde. Mais en une seconde elle a déjà parcouru 300 000 kilomètres, et la Terre est loin. Il faudra le Soleil, et une éclipse, pour [voir l'effet](../tests/#la-lumiere-devie-deux-fois-plus).
 
-FloatHeadPhysics refait le chemin d'Einstein, à partir du livre de Lewis Epstein, *Relativity Visualized*&nbsp;:
-
-{{< youtube-plus id="05jFhuRs-w0" ratio="16x9" width="800" shadow="true" rounded="true" >}}
+La chaîne FloatHeadPhysics refait ce chemin, à partir du livre de Lewis Epstein, *Relativity Visualized*&nbsp;: [pourquoi la gravité courbe la lumière, même sans masse](https://www.youtube.com/watch?v=05jFhuRs-w0) (vidéo, en anglais).
 
 <h2 id="le-temps-aussi" class="rel-num">Et le temps ralentit vers le bas</h2>
 
@@ -106,9 +104,7 @@ L'objection est immédiate. Si le sol monte à Paris et monte aussi en Nouvelle-
 
 Sur une feuille plate, deux sols qui accélèrent dos à dos s'éloignent forcément. **Mais l'espace-temps n'est pas une feuille plate.** Sur une surface courbe, on peut braquer sans arrêt et rester à la même place, comme un avion qui suit un parallèle du globe doit sans cesse tourner un peu pour ne pas dériver vers l'équateur. Accélérer sans aller nulle part, voilà ce que la courbure permet. La version d'Epstein est [par ici](../../relatres/temps-propre/#cest-le-sol-qui-monte).
 
-La seconde vidéo raconte exactement cela&nbsp;: comment une masse courbe le temps, et pourquoi le sol monte sans que la Terre grossisse.
-
-{{< youtube-plus id="OpOER8Eec2A" ratio="16x9" width="800" shadow="true" rounded="true" >}}
+Une autre vidéo de FloatHeadPhysics raconte exactement cela&nbsp;: [comment une masse courbe le temps](https://www.youtube.com/watch?v=OpOER8Eec2A), et pourquoi le sol monte sans que la Terre grossisse.
 
 <h2 id="ce-que-la-chute-n-efface-pas" class="rel-num">Ce que la chute libre n'efface pas</h2>
 
