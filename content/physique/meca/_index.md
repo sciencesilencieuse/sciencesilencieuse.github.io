@@ -88,7 +88,15 @@ chapter = false
 <span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M3 43h42" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M6 40Q14 4 26 40" style="fill:none;stroke:#C9CFD7;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M6 40Q22 -2 42 40" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/><path d="M6 40Q28 22 46 40" style="fill:none;stroke:var(--acc2);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="6" cy="40" r="2.6" style="fill:#4B5563"/></svg></span>
 <h3><a href="./paraboles/">Chute libre et paraboles</a></h3>
 </div>
-<div class="carte-texte">Étudier la chute libre, c'est jouer avec des paraboles.</div>
+<div class="carte-texte">Où s'abriter d'un feu d'artifice, sous quel angle lancer le plus loin&nbsp;: des réponses en images, avec un cercle qui tombe, une feuille pliée et un triangle.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./paraboles/#avancer-et-tomber-à-la-fois" class="math-btn">Avancer et tomber</a>
+  <a href="./paraboles/#la-parabole-de-sûreté" class="math-btn">La parabole de sûreté</a>
+  <a href="./paraboles/#une-parabole-en-papier" class="math-btn">Une parabole en papier</a>
+  <a href="./paraboles/#lancer-le-plus-loin-possible" class="math-btn">Lancer le plus loin</a>
+</div>
+</div>
 </div>
 
 <div class="math-card c-rouge">
