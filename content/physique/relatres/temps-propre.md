@@ -280,7 +280,7 @@ Ce que la bosse fait à la lumière, elle le fait aussi aux planètes. Dessinez 
 <div class="dyn-fig">
 <div class="fig-titre">L'orbite de Mercure</div>
 <div class="ep-mercure"></div>
-<p class="dyn-cap">Les ronds violets marquent le point de l'orbite le plus éloigné du Soleil. À chaque tour, il se décale un peu, dans le sens du mouvement.</p>
+<p class="dyn-cap">Les ronds violets marquent le point de l'orbite le plus éloigné du Soleil. À chaque tour, il se décale un peu, dans le sens du mouvement. Le tour en cours est tracé en foncé.</p>
 </div>
 
 Mercure est la planète la plus proche du Soleil, et la plus concernée. Une fois retirée l'influence des autres planètes, il lui restait une avance inexpliquée de 43 secondes d'arc par siècle. On avait même cherché une planète cachée pour en rendre compte, et on l'avait baptisée Vulcain. La relativité générale retrouve ce nombre. Le chapeau de papier n'en explique toutefois qu'une partie, et le reste vient du temps.

@@ -445,14 +445,15 @@
     var an = T.animer(host, function (dt) { s += 1.3 * dt; if (s > dessiner() + 2) s = 0; }, T.boutons(ctl)); if (!an.anime) s = 99; dessiner(); T.suivre([A, B], dessiner);
   }
   function Mercure(host) {
-    var a = 0, tr = [], ex = 0.55, pa = 0.78, z = T.duo(host), o = bosse(z, 0.35), info = T.infos(host, 'Sur le papier, l\'ellipse ne se referme plus. À chaque tour, le point le plus éloigné avance de <b>00°</b>.'), ctl = T.commandes(host), A = o.A, B = o.B;
+    var a = 0, ex = 0.55, pa = 0.78, z = T.duo(host), o = bosse(z, 0.35), info = T.infos(host, 'Sur le papier, l\'ellipse ne se referme plus. À chaque tour, le point le plus éloigné avance de <b>00°</b>.'), ctl = T.commandes(host), A = o.A, B = o.B;
     function ray(x) { return pa / (1 + ex * Math.cos(x - Math.PI)); }                 // le plus éloigné en x = 0
     function papier(x) { var m = TAU - o.d, y = ((x % m) + m) % m, r = ray(x); return [r * Math.cos(TAU / 4 + o.d / 2 + y), r * Math.sin(TAU / 4 + o.d / 2 + y)]; }
     function dessiner() {
-      o.fond(); var m = TAU - o.d, k0 = Math.floor(a / m), j, q, k, n0 = Math.max(0, a - 5 * TAU);
-      for (j = Math.max(0, k0 - 1); j <= k0; j++) (function (d, f, c, ep) { if (f > d) o.ligne(A, function (w) { return papier(D.clamp(d + (f - d) * w, d + 1e-6, f - 1e-6)); }, 60, c, ep); })(j * m, Math.min(a, (j + 1) * m), j === k0 ? C.rose : '#E3BCCC', j === k0 ? 3.2 : 2);
-      if (a > 0) o.ligne(B, function (w) { var x = n0 + (a - n0) * w; return o.cone(ray(x), x); }, Math.ceil((a - n0) * 14) + 1, C.rose, 2.4);
-      for (k = Math.ceil(n0 / TAU); k * TAU <= a + 1e-6; k++) { q = o.cone(ray(k * TAU), k * TAU); T.rond(B, q[0], q[1], 5, '#fff', C.violet); }
+      o.fond(); var m = TAU - o.d, q, k, d0 = Math.max(0, a - TAU), PALE = '#DDA9C0';      // tout reste tracé ; le tour en cours est plus foncé
+      function surpapier(d, f, c, ep) { for (var j = Math.floor(d / m); j * m < f; j++) (function (u, v) { if (v > u) o.ligne(A, function (w) { return papier(D.clamp(u + (v - u) * w, j * m + 1e-6, (j + 1) * m - 1e-6)); }, 60, c, ep); })(Math.max(d, j * m), Math.min(f, (j + 1) * m)); }
+      function surbosse(d, f, c, ep) { if (f > d) o.ligne(B, function (w) { var x = d + (f - d) * w; return o.cone(ray(x), x); }, Math.ceil((f - d) * 14) + 1, c, ep); }
+      surpapier(0, d0, PALE, 1.8); surbosse(0, d0, PALE, 1.8); surpapier(d0, a, C.rose, 3); surbosse(d0, a, C.rose, 2.6);
+      for (k = 0; k * TAU <= a + 1e-6; k++) { q = papier(k * TAU); T.rond(A, q[0], q[1], 4.5, '#fff', C.violet); q = o.cone(ray(k * TAU), k * TAU); T.rond(B, q[0], q[1], 4.5, '#fff', C.violet); }
       o.soleil(); q = papier(a); T.rond(A, q[0], q[1], 6.5, C.rose, '#fff'); q = o.cone(ray(a), a); T.rond(B, q[0], q[1], 6.5, C.rose, '#fff');
       info.innerHTML = o.d < 0.01 ? 'Dans un espace plat, l\'ellipse <b>se referme</b> sur elle-même.' : 'Sur le papier, l\'ellipse ne se referme plus. À chaque tour, le point le plus éloigné avance de ' + b(nf(360 * (o.L / o.P - 1), 0) + '°') + '.';
     }
