@@ -30,16 +30,6 @@ aliases = ["/info/complexite/"]
 {
 overflow-x: auto; 
 }
-details > summary:first-of-type {
-  display: list-item;     
-  cursor: pointer;        
-}
-details > summary:first-of-type {
-  list-style: disclosure-closed inside;
-}
-details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
 </style>
 
 

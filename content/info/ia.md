@@ -20,10 +20,28 @@ chapter = false
   {
     color: #004D80;
   }
- #correcsum
+ /* encart repliable, comme dans maths.css (non chargée ici : elle recolore les titres) */
+ details.encadre
   {
-    color: #006C65;
+    max-width: 40rem;
+    margin: 1.4em auto;
+    border: 2px solid #006C65;
+    border-radius: 12px;
+    background: #F3F8F7;
+    padding: 0.6em 1.3em 0.4em 1.3em;
   }
+ details.encadre > summary
+  {
+    display: block;
+    cursor: pointer;
+    list-style: none;
+    font-weight: bold;
+    color: #006C65;
+    margin-bottom: 0.3em;
+  }
+ details.encadre > summary::-webkit-details-marker { display: none; }
+ details.encadre > summary::before { content: "\25B8\00A0"; }
+ details.encadre[open] > summary::before { content: "\25BE\00A0"; }
 </style>
 
 
@@ -616,9 +634,8 @@ Pour expliquer la corrélation entre deux évènements, on a trop vite fait de s
 
 Autres explications possibles de la corrélation&nbsp;?
 
-<details>
-<summary id="correcsum">
-Réponse (cliquer pour afficher)</summary>
+<details class="encadre">
+<summary class="encadre-titre">Réponse</summary>
 <blockquote id="correc">
 <ul>
 <li>Hasard.</li>

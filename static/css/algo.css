@@ -25,6 +25,8 @@
 }
 .quiz > p:first-child { margin-top: 0.4em; }
 .quiz summary { cursor: pointer; color: #5B6CB0; font-weight: 600; margin: 0.4em 0; }
+.quiz details > summary::before { content: "\25B8\00A0"; }
+.quiz details[open] > summary::before { content: "\25BE\00A0"; }
 
 .legende
 {

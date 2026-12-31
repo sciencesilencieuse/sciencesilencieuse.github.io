@@ -60,8 +60,8 @@ Trois animations montrant le champ rayonné (densité et lignes) pour diverses a
 <br>
 
 {{< rawhtml >}}
-<details>
-<summary><a>▶︎&nbsp;Code Python pour cette dernière vidéo</a></summary>
+<details class="encadre">
+<summary class="encadre-titre">Code Python pour cette dernière vidéo</summary>
 <pre><code class="language-python">import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import fsolve
