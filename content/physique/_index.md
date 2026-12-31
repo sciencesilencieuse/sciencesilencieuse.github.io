@@ -74,10 +74,11 @@ chapter = true
 <div class="carte-texte">L'espace-temps vu par la géométrie&nbsp;: cônes de lumière, paradoxe des jumeaux, masse du photon, champ magnétique.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./relatres/#vision-géométrique" class="math-btn">Vision géométrique</a>
-  <a href="./relatres/#masse-du-photon" class="math-btn">Masse du photon</a>
-  <a href="./relatres/#paradoxe-des-jumeaux" class="math-btn">Paradoxe des jumeaux</a>
-  <a href="./relatres/#champ-magnétique" class="math-btn">Champ magnétique</a>
+  <a href="./relatres/geometrie/" class="math-btn">Géométrie</a>
+  <a href="./relatres/temps-propre/" class="math-btn">Espace et temps propre</a>
+  <a href="./relatres/masse-photon/" class="math-btn">Masse du photon</a>
+  <a href="./relatres/jumeaux/" class="math-btn">Paradoxe des jumeaux</a>
+  <a href="./relatres/champ-magnetique/" class="math-btn">Champ magnétique</a>
 </div>
 </div>
 </div>

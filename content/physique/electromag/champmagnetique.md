@@ -11,6 +11,8 @@ Le champ magnétique n'est pas une entité à part&nbsp;: il apparaît dès que 
 
 {{< youtube-plus id="YQYytiD4MO0" ratio="16x9" width="800" shadow="true" rounded="true" >}}
 
+Cette page donne les calculs. Pour l'intuition, avec des animations, voir [Le champ magnétique](../../relatres/champ-magnetique/) dans la partie relativité restreinte.
+
 ## Le fil du raisonnement
 
 **1. Le champ électrique dépend du référentiel.** On suppose que, pour des sources au repos dans un référentiel, le champ dans un autre référentiel ne dépend que du champ local initial et de la vitesse relative. Un condensateur plan qui se déplace parallèlement à ses armatures les voit contractées, alors que leur charge ne change pas&nbsp;: la densité surfacique de charge est multipliée par $\gamma = 1/\sqrt{1-v^2/c^2}$, et la loi de Gauss donne un champ multiplié par $\gamma$. Pour la composante du champ perpendiculaire au mouvement, $E'\_\perp = \gamma E\_\perp$&nbsp;; la composante parallèle est inchangée. Le champ d'une charge ponctuelle en mouvement reste donc radial, centré sur la position actuelle de la charge, mais il est plus intense dans les directions transverses et plus faible dans la direction du mouvement.

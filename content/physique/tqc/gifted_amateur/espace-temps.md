@@ -408,7 +408,7 @@ Regardez-le bien. Vous l'avez déjà rencontré. C'est, à un facteur près, la 
 
 </div>
 
-Pour voir ces idées en mouvement, la page [Relativité restreinte](/physique/relatres/) propose des vidéos et une simulation des jumeaux où le demi-tour est progressif.
+Pour voir ces idées en mouvement, les pages sur la [relativité restreinte](/physique/relatres/) proposent des vidéos et des animations, dont une simulation des [jumeaux](/physique/relatres/jumeaux/) où le demi-tour est progressif.
 
 **Et maintenant&nbsp;?** Nous avons une balle qui suit la meilleure histoire, des ressorts dont les échelons sont des particules, et une géométrie. Que se passe-t-il si l'on exige que l'onde d'une particule respecte cette géométrie&nbsp;? On écrit $E^2=\boldsymbol{p}^2+m^2$. On prend la racine carrée. Une racine carrée a deux signes, et c'est là que tout s'effondre. C'est la [partie&nbsp;2](../tqc2/).
 
