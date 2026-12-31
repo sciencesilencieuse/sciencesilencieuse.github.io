@@ -28,6 +28,14 @@ Le miel qui coule d'une cuillère, la fumée d'une cigarette, une rivière, le v
 <div class="carte-texte">Pourquoi un moteur-fusée rétrécit puis évase le tube par lequel sortent ses gaz. Trois principes, la masse, la loi de Newton et la compression sans échange de chaleur, suffisent à expliquer le rôle du col, le blocage du débit à la vitesse du son, le rapport critique 0,528 de l'air, les ondes de choc et l'adaptation de la tuyère. Avec des simulations de tuyère convergente et de tuyère de Laval.</div>
 </div>
 
+<div class="math-card c-canard">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" style="fill:var(--acc);opacity:0.18"/><circle cx="24" cy="24" r="13" style="fill:#4B5563"/><path d="M11.8 19.5h24.4M11.8 28.5h24.4" style="fill:none;stroke:#C9CFD7;stroke-width:2;stroke-linecap:round"/><path d="M39.5 23C44 22 43.5 15.500 40 14.500M39.500 25C44 26 43.500 32.500 40 33.500M8.500 23C4 22 4.500 15.500 8 14.500M8.500 25C4 26 4.500 32.500 8 33.500" style="fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round"/><path d="M30.500 9.500C33.500 5.500 28 3 25 6M17.500 9.500C14.500 5.500 20 3 23 6M30.500 38.500C33.500 42.500 28 45 25 42M17.500 38.500C14.500 42.500 20 45 23 42" style="fill:none;stroke:var(--acc2);stroke-width:2.2;stroke-linecap:round"/></svg></span>
+<h3><a href="./cellules/">Cellules atmosphériques</a></h3>
+</div>
+<div class="carte-texte">Pourquoi les déserts sont à 30° de l'équateur et pourquoi Jupiter est rayée. Un toboggan d'air chaud, un anneau qui tourne trop vite et des dépressions qui brassent le reste&nbsp;: trois vitesses suffisent à prévoir la largeur et le nombre des cellules, à un facteur deux près. Avec un laboratoire où l'on règle la durée du jour, la taille et le gaz d'une planète.</div>
+</div>
+
 </div>
 
 </div>

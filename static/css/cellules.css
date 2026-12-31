@@ -1,0 +1,83 @@
+/* Cellules atmosphériques (physique/fluides/cellules, scripts cellules.js et cellules-bandes.js).
+   Style propre à la page : chaque scène est un hublot aux coins arrondis, ouvert sur un ciel de nuit ; l'air chaud
+   est corail, l'air froid azur. Sous la scène, les résultats en pastilles (.ca-lect), puis les curseurs.
+   À charger après maths.css et dyn.css. */
+.ca-scene .dyn-stage canvas
+{
+    border-radius: 18px;
+    box-shadow: 0 10px 28px -12px rgba(13, 27, 62, 0.55);
+}
+.ca-lect
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.6rem, 1fr));
+    gap: 0.5em;
+    margin: 0.9em 0 0.5em;
+}
+.ca-lect > div
+{
+    border-radius: 12px;
+    background: linear-gradient(160deg, #F3F7FC, #E6EEF8);
+    padding: 0.4em 0.7em 0.45em;
+    text-align: center;
+    line-height: 1.3;
+}
+.ca-lect .k
+{
+    display: block;
+    font-size: 0.8em;
+    color: #55657D;
+}
+.ca-lect .v
+{
+    display: block;
+    font-size: 1.12em;
+    font-weight: bold;
+    color: #14305C;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.ca-scene .fig-ctl input[type="range"]
+{
+    accent-color: #E2703A;
+}
+.ca-scene .dyn-btns button
+{
+    border-color: #1D3B66;
+    color: #1D3B66;
+}
+.ca-scene .dyn-btns button[aria-pressed="true"]
+{
+    background: #1D3B66;
+    color: #fff;
+}
+.tableau-large
+{
+    overflow-x: auto;
+}
+.tableau-large table
+{
+    width: auto;
+    min-width: 22rem;
+    margin: 0 auto;
+}
+.tableau-large td, .tableau-large th
+{
+    padding: 0.25em 0.6em;
+}
+mjx-container[display="true"]
+{
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+@media (max-width: 480px)
+{
+    #body-inner .anchor { display: none; }
+    .ca-lect { grid-template-columns: 1fr 1fr; }
+    .ca-lect > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .ca-lect > div { padding: 0.35em 0.3em; }
+    .ca-lect .v { font-size: 1em; }
+    .tableau-large table { font-size: 0.88em; }
+    .tableau-large td, .tableau-large th { padding: 0.25em 0.35em; }
+}
