@@ -41,6 +41,9 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 .tqc-duo { margin-top: 0.8em; display: flex; flex-wrap: wrap; gap: 0.8em; justify-content: center; }
 .tqc-duo > div { flex: 1 1 15rem; min-width: 0; }
 .dyn-info { max-width: none; }
+/* symbole mathématique dans une étiquette : même allure que les formules du texte (la police du site n'a ni vraie italique ni grec) */
+.sym { font-family: "STIX Two Text", "Latin Modern Roman", "Cambria Math", Cambria, "Times New Roman", serif; font-weight: 400; font-size: 1.18em; line-height: 1; margin: 0 0.1em 0 0; white-space: nowrap; }
+.sym i { margin-right: 0.08em; }
 .tqc-sous { text-align: center; font-size: 0.88em; color: #475569; margin: 0.2em 0 0.3em; }
 @media (max-width: 480px)
 {

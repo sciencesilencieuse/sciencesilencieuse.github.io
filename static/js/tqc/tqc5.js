@@ -223,7 +223,7 @@
       info.innerHTML = 'Par le haut : <b style="color:' + C.bleu + '">' + deg(fini ? H1 * RAD : h) + '</b>. Par le bas : <b style="color:' + C.vert + '">' + deg(fini ? B * RAD : b) + '</b>. Écart : <b style="color:' + C.rose + '">' + Math.round((b - h) / RAD) + '°</b>.<br>' +
         (!fini ? 'L\'électron est en route, des deux côtés.' : 'Au centre de l\'écran, les deux flèches ' + (e > 0.995 ? '<b>s\'ajoutent</b>.' : e < 0.005 ? '<b>s\'annulent</b>.' : e > 0.5 ? 's\'aident encore un peu.' : 'se contrarient.'));
     }
-    D.slider(T.grille(ctl), 'flux enfermé, <i>q</i>Φ', 0, 360, 5, 120, function (v) { return v + '°'; }, function (v) { flux = v * RAD; dessiner(); });
+    D.slider(T.grille(ctl), 'flux enfermé <span class="sym"><i>q</i>Φ</span>', 0, 360, 5, 120, function (v) { return v + '°'; }, function (v) { flux = v * RAD; dessiner(); });
     var b1 = T.boutons(ctl), b2 = T.boutons(ctl);
     T.choix(b1, [[0, 'A tout autour'], [1, 'A en haut seulement'], [-1, 'A en bas seulement']], 0, function (v) { but = v; if (T.calme) cote = v; dessiner(); });
     D.bouton(b2, 'Envoyer un électron', function () { p = 0; enRoute = true; if (T.calme) { p = 1; enRoute = false; } dessiner(); });
