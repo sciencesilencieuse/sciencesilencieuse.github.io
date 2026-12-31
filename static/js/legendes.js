@@ -10,8 +10,8 @@
     if (window.__legendes) return;
     window.__legendes = true;
 
-    var FIXES = '.schema-cap,.dyn-cap,.legende,.tqc-sous,.po-sous,.fd-sous,.fig-titre,p.sch-n,p.sch-h',
-        VIVANTS = '.fig-val,.dyn-info,figcaption,span.sch-n,div.sch-n,.sch-rt,' +
+    var FIXES = '.schema-cap,.dyn-cap,.legende,.tqc-sous,.po-sous,.fd-sous,.fig-titre,.sch-n,.sch-h,.fig-val.note',
+        VIVANTS = '.fig-val,.dyn-info,figcaption,.sch-rt,' +
             '.anim-info,p[class$="-message"],p[class$="-info"],p[class$="-etat"],p[class$="-note"],div.tu-etat';   // pages d'algorithmique
 
     // jamais en fin de ligne
@@ -28,12 +28,12 @@
     style.textContent =
         ':is(' + FIXES + ',' + VIVANTS + '){text-wrap:balance}' +
         '.dyn-info{font-variant-numeric:tabular-nums}' +      // les chiffres qui défilent ne déplacent pas les coupures
-        ':is(' + FIXES + ',' + VIVANTS + ') mjx-container{white-space:nowrap}' +
+        ':is(' + FIXES + ',' + VIVANTS + '):not(.lg-f) mjx-container{white-space:nowrap}' +
         // MathJax 4 glisse ses propres coupures entre les termes d'une formule
-        ':is(' + FIXES + ',' + VIVANTS + ') mjx-break{white-space:nowrap!important}' +
-        '.lg:is(' + FIXES + '){white-space:nowrap;text-wrap:nowrap}' +
+        ':is(' + FIXES + ',' + VIVANTS + '):not(.lg-f) mjx-break{white-space:nowrap!important}' +
+        '.lg:is(' + FIXES + '){white-space:nowrap!important;text-wrap:nowrap!important}' +   // l'emporte sur un style écrit dans la page
         '.lg-nb{white-space:nowrap}' +
-        '.lg-e.lg-c::after{content:"\\A";white-space:pre}';
+        '.lg-e.lg-c::before{content:"\\A";white-space:pre}';      // et non ::after, que le thème supprime dans les liens
     document.head.appendChild(style);
 
     // enferme chaque espace sécable (hors formules) dans un <span class="lg-e">
@@ -116,6 +116,13 @@
         return 0;
     }
 
+    // une formule plus large que son cadre doit bien se couper quelque part
+    function formulesLongues(p) {
+        p.classList.remove('lg-f');
+        var l = p.clientWidth;
+        if (l && [].some.call(p.querySelectorAll('mjx-container'), function (f) { return f.getBoundingClientRect().width > l + 1; })) p.classList.add('lg-f');
+    }
+
     // le mot av ne doit jamais finir une ligne : article, préposition, pronom…
     function lie(av) {
         return lies.has(av.toLowerCase().replace(/[«»()]/g, '').replace(/[\u00a0\s]+$/, '').replace(/^.*[\u00a0\s'’]/, ''));
@@ -155,18 +162,27 @@
             b.className = 'lg-nb'; b.textContent = m[1];
             a.data = a.data.slice(0, i); f.before(b); b.appendChild(f);
         });
+        formulesLongues(p);
     }
 
     function couper(p) {
         var esp = p._lg;
         if (!esp || !esp.length) return;
+        // la place disponible se mesure sans nos coupures : une colonne ajustée à son texte rétrécit avec elles
+        var avant = esp.filter(function (e) { return e.el.classList.contains('lg-c'); }), etait = p.classList.contains('lg');
+        avant.forEach(function (e) { e.el.classList.remove('lg-c'); });
+        p.classList.remove('lg');
         var st = getComputedStyle(p),
             max = p.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
-        if (max <= 0) return;
-        if (p._lgMax === max) return;
+        if (max <= 0 || p._lgMax === max) {
+            avant.forEach(function (e) { e.el.classList.add('lg-c'); });
+            p.classList.toggle('lg', etait);
+            return;
+        }
         p._lgMax = max;
         max += 1;                                // clientWidth est arrondi : un bloc ajusté à son texte paraîtrait trop étroit
 
+        formulesLongues(p);
         // mesure : toute la légende sur une seule ligne
         esp.forEach(function (e) { e.el.classList.remove('lg-c'); });
         p.classList.add('lg');
@@ -185,11 +201,12 @@
         for (i = 0; i < n; i++) { bout.push(pos[i][0]); deb.push(pos[i][1]); cout.push(esp[i].prix); }
         bout.push(fin); deb.push(fin); cout.push(0);
 
-        var nMin = Math.ceil(fin / max), choix = null;
-        for (var N = nMin; N <= nMin + 2; N++) {
+        // une ligne de plus coûte d'autant moins que la légende est longue
+        var nMin = Math.ceil(fin / max), choix = null, sup = 12 * Math.min(1, 4 / nMin);
+        for (var N = nMin; N <= nMin + 2 + Math.floor(nMin / 6); N++) {
             var essai = meilleur(N);
-            if (essai && (!choix || essai.c + 12 * (N - nMin) < choix.c)) {
-                choix = { c: essai.c + 12 * (N - nMin), t: essai.t };
+            if (essai && (!choix || essai.c + sup * (N - nMin) < choix.c)) {
+                choix = { c: essai.c + sup * (N - nMin), t: essai.t };
             }
         }
         // un morceau insécable dépasse la largeur : on rend la main au navigateur
@@ -245,7 +262,7 @@
 
     function lancer() {
         document.querySelectorAll(FIXES).forEach(adopter);
-        document.querySelectorAll(VIVANTS).forEach(souder);
+        document.querySelectorAll(VIVANTS).forEach(function (p) { if (!p._lg && !p._vif) souder(p); });
         // les largeurs changent quand la police du site arrive
         if (document.fonts) document.fonts.ready.then(function () {
             fixes.forEach(function (p) { p._lgMax = 0; couper(p); });
@@ -270,6 +287,7 @@
             });
             mo.takeRecords();                    // nos propres retouches
         });
+        window.__legendes = 'prêt';
         mo.observe(document.getElementById('body-inner') || document.body, { childList: true, characterData: true, subtree: true });
     }
 
