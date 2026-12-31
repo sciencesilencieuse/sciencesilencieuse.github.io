@@ -3,6 +3,7 @@ title = "Géométrie"
 date = 2021-03-06T14:20:50+01:00
 weight = 2
 chapter = false
+csscommun = ["aquarelle.css"]
 +++
 
 # Géométrie
@@ -16,7 +17,7 @@ Géométrie et physique sont intimement liées. Le développement de la géomét
 
 <div class="math-card c-bleu">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/prestriangle.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/geometrie/geo1.svg" alt="" width="120" height="120"></span>
 <h3><a href="./geo1/">Triangle</a></h3>
 </div>
 <div class="carte-texte">Les grands classiques du triangle.</div>
@@ -33,7 +34,7 @@ Géométrie et physique sont intimement liées. Le développement de la géomét
 
 <div class="math-card c-orange">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/prescercle.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/geometrie/geo2.svg" alt="" width="120" height="120"></span>
 <h3><a href="./geo2/">Cercle et triangle</a></h3>
 </div>
 <div class="carte-texte">Trigonométrie, lois des cosinus et des sinus, mesure du méridien, angles inscrits.</div>
@@ -48,7 +49,7 @@ Géométrie et physique sont intimement liées. Le développement de la géomét
 
 <div class="math-card c-vert">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/presaire.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/geometrie/geo3.svg" alt="" width="120" height="120"></span>
 <h3><a href="./geo3/">Aires et volumes</a></h3>
 </div>
 <div class="carte-texte">Calculer des aires et des volumes, jusqu'au triangle tracé sur une sphère.</div>
@@ -64,7 +65,7 @@ Géométrie et physique sont intimement liées. Le développement de la géomét
 
 <div class="math-card c-magenta">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/presdim.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/geometrie/geo4.svg" alt="" width="120" height="120"></span>
 <h3><a href="./geo4/">Curse of dimensionality</a></h3>
 </div>
 <div class="carte-texte">Le fléau de la dimension&nbsp;: en grande dimension, presque tout le volume se trouve près des bords.</div>
@@ -78,7 +79,7 @@ Géométrie et physique sont intimement liées. Le développement de la géomét
 
 <div class="math-card c-rouge">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/prespoursuite.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/geometrie/geo5.svg" alt="" width="120" height="120"></span>
 <h3><a href="./geo5/">Poursuites</a></h3>
 </div>
 <div class="carte-texte">Courbes de poursuite, interceptions et nuées d'oiseaux.</div>
@@ -96,7 +97,7 @@ Géométrie et physique sont intimement liées. Le développement de la géomét
 
 <div class="math-card c-canard">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/simplices.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/geometrie/simplexes.svg" alt="" width="120" height="120"></span>
 <h3><a href="./simplexes/">Simplexes et flèche du temps</a></h3>
 </div>
 <div class="carte-texte">Le volume d'un simplexe, $\frac{1}{k!}$, et ce qu'il dit de l'irréversibilité.</div>
@@ -110,7 +111,7 @@ Géométrie et physique sont intimement liées. Le développement de la géomét
 
 <div class="math-card c-vert">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/presprojective.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/geometrie/projective.svg" alt="" width="120" height="120"></span>
 <h3><a href="./projective/">Géométrie projective</a></h3>
 </div>
 <div class="carte-texte">Des parallèles qui se rejoignent à l'horizon au plan de Fano, ses sept points et son lien avec le code de Hamming.</div>
@@ -126,7 +127,7 @@ Géométrie et physique sont intimement liées. Le développement de la géomét
 
 <div class="math-card c-magenta">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/formes.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/geometrie/formes.svg" alt="" width="120" height="120"></span>
 <h3><a href="./formes/">Formes différentielles</a></h3>
 </div>
 <div class="carte-texte">Des mesureurs de flèches&nbsp;: gradient, aires orientées, théorème de Stokes, et ce qu'ils simplifient en mécanique, en thermodynamique et en électromagnétisme.</div>

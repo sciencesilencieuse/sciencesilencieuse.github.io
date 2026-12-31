@@ -37,7 +37,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">0</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc0.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc0.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc0/">Le principe de moindre action</a></h3>
 </div>
 <div class="carte-texte">Comment une balle trouve-t-elle le meilleur chemin&nbsp;? Elle les essaie tous.</div>
@@ -52,7 +52,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">1</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc1.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc1.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc1/">Des ressorts aux particules</a></h3>
 </div>
 <div class="carte-texte">Un ressort quantique monte par échelons. Compter les échelons, c'est compter des particules.</div>
@@ -69,7 +69,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">1½</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/espace-temps.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/espace-temps.svg" alt="" width="120" height="120"></span>
 <h3><a href="./espace-temps/">Une géométrie avec un signe moins</a></h3>
 </div>
 <div class="carte-texte">Intermède, pour qui débute en relativité. Une lampe et deux montres suffisent à construire l'espace-temps.</div>
@@ -87,7 +87,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">2</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc2.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc2.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc2/">Des champs, la relativité et un scandale</a></h3>
 </div>
 <div class="carte-texte">Un nombre en chaque point, la relativité, et des énergies négatives qui font scandale.</div>
@@ -103,7 +103,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">3</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc3.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc3.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc3/">Symétries&nbsp;: ce qui ne change pas quand tout change</a></h3>
 </div>
 <div class="carte-texte">Ce que l'on ne peut pas distinguer se conserve. L'énergie, par exemple.</div>
@@ -119,7 +119,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">4</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc4.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc4.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc4/">Un champ devient des particules</a></h3>
 </div>
 <div class="carte-texte">La recette qui change un champ en particules, antiparticules comprises.</div>
@@ -137,7 +137,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">5</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc5.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc5.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc5/">La lumière, fille d'une exigence</a></h3>
 </div>
 <div class="carte-texte">Laissez chacun choisir sa phase&nbsp;: la lumière devient obligatoire.</div>
@@ -164,7 +164,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-canard">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">6</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc6.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc6.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc6/">Frapper ici, écouter là</a></h3>
 </div>
 <div class="carte-texte">Deux billes creusent le même matelas et s'attirent. Voilà ce qu'est une force.</div>
@@ -179,7 +179,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-canard">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">7</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc7.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc7.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc7/">Dessiner pour calculer</a></h3>
 </div>
 <div class="carte-texte">Des dessins que l'on pourrait confier à un enfant, et dont chacun est un calcul.</div>
@@ -207,7 +207,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-ambre">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">8</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc8.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc8.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc8/">Chatouiller le vide</a></h3>
 </div>
 <div class="carte-texte">Une seule fonction contient toute la théorie. Encore faut-il la chatouiller.</div>
@@ -223,7 +223,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-ambre">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">9</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc9.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc9.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc9/">Toutes les histoires à la fois</a></h3>
 </div>
 <div class="carte-texte">Tous les chemins, le temps imaginaire, et des symétries qui se brisent.</div>
@@ -242,7 +242,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-ambre">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">10</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc10.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc10.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc10/">Des nœuds que rien ne défait</a></h3>
 </div>
 <div class="carte-texte">Des tourbillons indestructibles, et des particules qui se souviennent de leur tresse.</div>
@@ -257,7 +257,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-ambre">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">11</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/superfluides.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/superfluides.svg" alt="" width="120" height="120"></span>
 <h3><a href="./superfluides/">Le liquide qui ne sait pas s'arrêter</a></h3>
 </div>
 <div class="carte-texte">Il grimpe hors de son verre, refuse de tourner, et ne freine jamais.</div>
@@ -275,7 +275,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-ambre">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">12</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc11.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc11.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc11/">L'art de changer d'échelle</a></h3>
 </div>
 <div class="carte-texte">Les infinis venaient d'une question mal posée.</div>
@@ -292,7 +292,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-ambre">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">13</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc12.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc12.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc12/">Un même nombre pour le fer et le gaz</a></h3>
 </div>
 <div class="carte-texte">Pourquoi un aimant que l'on chauffe imite l'eau sur le point de bouillir.</div>
@@ -320,7 +320,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-magenta">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">14</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc13.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc13.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc13/">L'électron, racine carrée</a></h3>
 </div>
 <div class="carte-texte">La racine carrée de la relativité contient le spin et l'antimatière.</div>
@@ -335,7 +335,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-magenta">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">15</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc14.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc14.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc14/">La lumière n'était pas invitée</a></h3>
 </div>
 <div class="carte-texte">Les électrons, la lumière, et le premier vrai calcul.</div>
@@ -350,7 +350,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-magenta">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">16</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc15.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc15.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc15/">Voir avec des projectiles</a></h3>
 </div>
 <div class="carte-texte">Lancer des projectiles pour voir ce qui est trop petit pour être vu.</div>
@@ -367,7 +367,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-magenta">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">17</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc16.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc16.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc16/">Le vide laisse des traces</a></h3>
 </div>
 <div class="carte-texte">Le vide agit sur l'électron, et on le mesure avec douze chiffres.</div>
@@ -394,7 +394,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-vert">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">18</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc18.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc18.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc18/">Un vide que l'on tient dans la main</a></h3>
 </div>
 <div class="carte-texte">Toutes ces idées, réunies dans une pièce de cuivre.</div>
@@ -413,7 +413,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-vert">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">19</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/supraconducteurs.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/supraconducteurs.svg" alt="" width="120" height="120"></span>
 <h3><a href="./supraconducteurs/">Quand la lumière devient lourde</a></h3>
 </div>
 <div class="carte-texte">Un aimant flotte sur un morceau de plomb froid, et le Higgs montre le bout de son nez.</div>
@@ -432,7 +432,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-vert">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">20</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/tqc17.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/tqc17.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc17/">Quand les messagers se parlent</a></h3>
 </div>
 <div class="carte-texte">Des messagers qui portent eux-mêmes la charge, et l'origine de la masse.</div>
@@ -447,7 +447,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-vert">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">21</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/instantons.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/instantons.svg" alt="" width="120" height="120"></span>
 <h3><a href="./instantons/">Passer sous la montagne</a></h3>
 </div>
 <div class="carte-texte">Un noyau s'échappe, une molécule hésite, et le vide pourrait céder la place.</div>
@@ -465,7 +465,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-vert">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">22</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/monopoles.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/monopoles.svg" alt="" width="120" height="120"></span>
 <h3><a href="./monopoles/">Un pôle, un seul</a></h3>
 </div>
 <div class="carte-texte">Un aimant à un seul pôle, n'importe où dans l'Univers, et toutes les charges deviennent entières.</div>
@@ -482,7 +482,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-vert">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">23</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/hall.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/hall.svg" alt="" width="120" height="120"></span>
 <h3><a href="./hall/">Un tiers d'électron</a></h3>
 </div>
 <div class="carte-texte">Personne n'a jamais cassé un électron. Une foule d'électrons, pourtant, sait en faire des tiers.</div>
@@ -500,7 +500,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 <div class="math-card c-vert">
 <div class="math-card-head">
 <span class="tqc-num" aria-hidden="true">24</span>
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/majorana.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/majorana.svg" alt="" width="120" height="120"></span>
 <h3><a href="./majorana/">Son propre reflet</a></h3>
 </div>
 <div class="carte-texte">Une particule qui serait sa propre antiparticule. Le neutrino, peut-être. Une moitié d'électron, peut-être aussi.</div>
@@ -517,7 +517,7 @@ csscommun = ["maths.css", "tqc.css", "aquarelle.css"]
 
 <div class="math-card c-vert">
 <div class="math-card-head">
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/tqc/bilan.svg" alt="" width="120" height="120"></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc/gifted_amateur/bilan.svg" alt="" width="120" height="120"></span>
 <h3><a href="./bilan/">Bilan&nbsp;: ce que savait la balle</a></h3>
 </div>
 <div class="carte-texte">Six idées seulement, revenues sous vingt-cinq costumes. Et ce que nous ne savons pas.</div>

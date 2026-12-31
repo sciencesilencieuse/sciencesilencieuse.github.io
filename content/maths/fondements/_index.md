@@ -3,6 +3,7 @@ title = "Fondements"
 date = 2021-03-06T14:20:50+01:00
 weight = 1
 chapter = true
+csscommun = ["aquarelle.css"]
 +++
 
 # Fondements
@@ -14,7 +15,7 @@ Où l'on parle du langage de la logique (et des ensembles), des portes qui le fo
 
 <div class="math-card c-orange">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/illlog.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/fondements/boole.svg" alt="" width="120" height="120"></span>
 <h3><a href="./boole/">De Boole aux portes quantiques</a></h3>
 </div>
 <div class="carte-texte">L'algèbre de Boole, brique élémentaire de la pensée mathématique, et les portes qui la mettent en œuvre&nbsp;: logiques, réversibles, puis quantiques.</div>
@@ -30,7 +31,7 @@ Où l'on parle du langage de la logique (et des ensembles), des portes qui le fo
 
 <div class="math-card c-canard">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/illnomb.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/fondements/ensembles.svg" alt="" width="120" height="120"></span>
 <h3><a href="./ensembles/">Échafaudage des nombres</a></h3>
 </div>
 <div class="carte-texte">Des entiers aux complexes&nbsp;: chaque nouvel ensemble de nombres comble un manque du précédent.</div>
@@ -44,7 +45,7 @@ Où l'on parle du langage de la logique (et des ensembles), des portes qui le fo
 
 <div class="math-card c-rouge">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/illinf.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/fondements/infinis.svg" alt="" width="120" height="120"></span>
 <h3><a href="./infinis/">Les infinis</a></h3>
 </div>
 <div class="carte-texte">Cantor et la hiérarchie des infinis&nbsp;: autant d'entiers que de rationnels, mais strictement plus de réels.</div>

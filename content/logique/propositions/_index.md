@@ -3,6 +3,7 @@ title = "Calcul des propositions"
 date = 2021-03-06T14:20:50+01:00
 weight = 1
 chapter = true
+csscommun = ["aquarelle.css"]
 +++
 
 # Calcul des propositions
@@ -19,7 +20,7 @@ On le parcourt en trois temps&nbsp;: comment on **écrit** une formule, ce qu'el
 
 <div class="math-card c-bleu">
 <div class="math-card-head">
-<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M24 7L13 22" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M24 7L35 22" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M13 22L7 39" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M13 22L19 39" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="24" cy="7" r="4.4" style="fill:var(--acc);stroke:#fff;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="13" cy="22" r="4" style="fill:var(--acc2);stroke:#fff;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="35" cy="22" r="4" style="fill:var(--acc2);stroke:#fff;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="7" cy="39" r="3.6" style="fill:#C9CFD7;stroke:#fff;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/><circle cx="19" cy="39" r="3.6" style="fill:#C9CFD7;stroke:#fff;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"/></svg></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/logique/propositions/syntaxe.svg" alt="" width="120" height="120"></span>
 <h3><a href="./syntaxe/">Syntaxe</a></h3>
 </div>
 <div class="carte-texte">L'alphabet et la grammaire&nbsp;: quels assemblages de symboles forment une formule&nbsp;?</div>
@@ -34,7 +35,7 @@ On le parcourt en trois temps&nbsp;: comment on **écrit** une formule, ce qu'el
 
 <div class="math-card c-vert">
 <div class="math-card-head">
-<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><rect x="5.0" y="5.0" width="11.5" height="7.5" rx="1.5" style="fill:#C9CFD7"/><rect x="5.0" y="14.5" width="11.5" height="7.5" rx="1.5" style="fill:#E3E7EC"/><rect x="5.0" y="24.0" width="11.5" height="7.5" rx="1.5" style="fill:#E3E7EC"/><rect x="5.0" y="33.5" width="11.5" height="7.5" rx="1.5" style="fill:#E3E7EC"/><rect x="18.5" y="5.0" width="11.5" height="7.5" rx="1.5" style="fill:#C9CFD7"/><rect x="18.5" y="14.5" width="11.5" height="7.5" rx="1.5" style="fill:#E3E7EC"/><rect x="18.5" y="24.0" width="11.5" height="7.5" rx="1.5" style="fill:#E3E7EC"/><rect x="18.5" y="33.5" width="11.5" height="7.5" rx="1.5" style="fill:#E3E7EC"/><rect x="32.0" y="5.0" width="11.5" height="7.5" rx="1.5" style="fill:#C9CFD7"/><rect x="32.0" y="14.5" width="11.5" height="7.5" rx="1.5" style="fill:var(--acc2)"/><rect x="32.0" y="24.0" width="11.5" height="7.5" rx="1.5" style="fill:var(--acc2)"/><rect x="32.0" y="33.5" width="11.5" height="7.5" rx="1.5" style="fill:var(--acc)"/></svg></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/logique/propositions/semantique.svg" alt="" width="120" height="120"></span>
 <h3><a href="./semantique/">Sémantique</a></h3>
 </div>
 <div class="carte-texte">Le sens&nbsp;: dans quels modèles une formule est-elle vraie&nbsp;?</div>
@@ -55,7 +56,7 @@ On le parcourt en trois temps&nbsp;: comment on **écrit** une formule, ce qu'el
 
 <div class="math-card c-orange">
 <div class="math-card-head">
-<span class="math-icon" aria-hidden="true"><svg class="il" viewBox="0 0 48 48"><path d="M4 14h18M26 14h18M9 28h30" style="fill:none;stroke:#4B5563;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M15 42h18" style="fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M7 9h12" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M29 9h12" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M15 23h18" style="fill:none;stroke:#9AA3AE;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"/><rect x="17" y="33" width="14" height="4" rx="2" style="fill:var(--acc)"/></svg></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/logique/propositions/preuve.svg" alt="" width="120" height="120"></span>
 <h3><a href="./preuve/">Preuve</a></h3>
 </div>
 <div class="carte-texte">Le calcul&nbsp;: démontrer en appliquant des règles, en logique classique, intuitionniste ou minimale.</div>

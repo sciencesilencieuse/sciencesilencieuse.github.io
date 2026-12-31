@@ -3,6 +3,7 @@ title = "Probabilités"
 date = 2021-03-06T14:20:50+01:00
 weight = 5
 chapter = true
+csscommun = ["aquarelle.css"]
 +++
 
 # Probabilités
@@ -14,7 +15,7 @@ Les **probabilités** sont des calculs a priori, visant à prédire les issues d
 
 <div class="math-card c-bleu">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/preslois.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/proba/lois.svg" alt="" width="120" height="120"></span>
 <h3><a href="./lois/">Variables et lois</a></h3>
 </div>
 <div class="carte-texte">Les lois de probabilité usuelles, du discret au continu, de la binomiale à Poisson et au-delà.</div>
@@ -34,7 +35,7 @@ Les **probabilités** sont des calculs a priori, visant à prédire les issues d
 
 <div class="math-card c-orange">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/presmarkov.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/proba/markov.svg" alt="" width="120" height="120"></span>
 <h3><a href="./markov/">Chaînes de Markov</a></h3>
 </div>
 <div class="carte-texte">Un jeton qui saute de case en case sans se souvenir d'où il vient.</div>
@@ -49,7 +50,7 @@ Les **probabilités** sont des calculs a priori, visant à prédire les issues d
 
 <div class="math-card c-rouge">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/prescuriosites.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/proba/curiosites.svg" alt="" width="120" height="120"></span>
 <h3><a href="./curiosites/">Curiosités et énigmes</a></h3>
 </div>
 <div class="carte-texte">Des problèmes de probabilités qui défient l'intuition.</div>
@@ -66,7 +67,7 @@ Les **probabilités** sont des calculs a priori, visant à prédire les issues d
 
 <div class="math-card c-canard">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/simplexepres.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/proba/simplexes_proba.svg" alt="" width="120" height="120"></span>
 <h3><a href="./simplexes_proba/">Simplexes et probabilités</a></h3>
 </div>
 <div class="carte-texte">Deux problèmes où le nombre $\mathrm{e}$ surgit d'un volume de simplexe.</div>

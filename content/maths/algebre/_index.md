@@ -3,6 +3,7 @@ title = "Algèbre"
 date = 2021-03-06T14:20:50+01:00
 weight = 3
 chapter = true
+csscommun = ["aquarelle.css"]
 +++
 
 # Algèbre
@@ -14,7 +15,7 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 
 <div class="math-card c-bleu">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/presequations.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/algebre/equations.svg" alt="" width="120" height="120"></span>
 <h3><a href="./equations/">Équations</a></h3>
 </div>
 <div class="carte-texte">Des équations du second degré à la méthode de Newton&nbsp;: Cardan, Abel et Galois, les racines dans le plan complexe.</div>
@@ -32,7 +33,7 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 
 <div class="math-card c-orange">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/presalglin.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/algebre/lineaire.svg" alt="" width="120" height="120"></span>
 <h3><a href="./lineaire/">Algèbre linéaire</a></h3>
 </div>
 <div class="carte-texte">Des systèmes d'équations aux matrices de rotation, l'outil de base de la physique quantique&nbsp;; rang, noyau et syndrome illustrés par les codes correcteurs.</div>
@@ -49,7 +50,7 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 
 <div class="math-card c-vert">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/presgroupes.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/algebre/groupes.svg" alt="" width="120" height="120"></span>
 <h3><a href="./groupes/">Théorie des groupes</a></h3>
 </div>
 <div class="carte-texte">Miettes de théorie des groupes pour physicien&nbsp;: symétries, représentations, groupes de Lie, spin et moment cinétique.</div>
@@ -57,7 +58,7 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 
 <div class="math-card c-magenta">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/presgraphes.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/algebre/graphes.svg" alt="" width="120" height="120"></span>
 <h3><a href="./graphes/">Graphes</a></h3>
 </div>
 <div class="carte-texte">Des ponts de Königsberg aux matrices et aux chaînes de Markov, puis jeux, arbres, coloriage et théorème de Ramsey.</div>
@@ -78,7 +79,7 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 
 <div class="math-card c-rouge">
 <div class="math-card-head">
-<span class="math-illus" aria-hidden="true"><img src="/illus/presfft.svg" alt=""></span>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/algebre/fft.svg" alt="" width="120" height="120"></span>
 <h3><a href="./fft/">Multiplication de polynômes et FFT</a></h3>
 </div>
 <div class="carte-texte">Comment multiplier efficacement deux polynômes&nbsp;? Les maths cachées derrière l'un des algorithmes les plus importants.</div>
