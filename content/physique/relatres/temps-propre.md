@@ -368,11 +368,21 @@ La page est donc toujours celle de **quelqu'un**. Chaque flèche dit correctemen
 <div class="encadre pieges">
 <div class="encadre-titre">La raison de fond</div>
 
-Une coordonnée doit avoir une valeur en chaque évènement, quel que soit le chemin qui y mène. Le temps propre n'en est pas une&nbsp;: il se mesure **le long d'une ligne d'univers**,
+Une coordonnée doit avoir une valeur en chaque évènement, quel que soit le chemin qui y mène. Le temps propre n'en est pas une&nbsp;: il se mesure **le long d'une ligne d'univers**.
 
 <p>$$\tau=\frac1c\int\sqrt{g_{\mu\nu}\,\mathrm dx^\mu\,\mathrm dx^\nu}\qquad\text{avec la signature }(+,-,-,-)$$</p>
 
-et l'on ne peut pas écrire $\mathrm d\tau=f\_\mu(x)\\,\mathrm dx^\mu$. Autrement dit, $\mathrm d\tau$ n'est pas une différentielle exacte, et $\tau$ dépend du chemin suivi. Les jumeaux en sont la preuve vivante&nbsp;: même départ, même arrivée, deux âges.
+Dire que $\tau$ serait une coordonnée, c'est dire qu'il existerait une fonction $\tau(x)$ des coordonnées ${x^\mu=(ct,x,y,z)}$. Sa variation lors d'un petit pas serait alors
+
+<p>$$\mathrm d\tau=f_\mu(x)\,\mathrm dx^\mu\qquad\text{avec}\qquad f_\mu=\frac{\partial\tau}{\partial x^\mu}$$</p>
+
+Une expression $f\_\mu(x)\\,\mathrm dx^\mu$ qui est ainsi la variation d'une fonction s'appelle une **différentielle exacte**. Quand on l'additionne le long d'un chemin, on trouve la valeur de la fonction à l'arrivée, moins sa valeur au départ. Le chemin ne compte pas. C'est le cas de l'altitude en montagne&nbsp;: tous les sentiers entre deux refuges donnent le même dénivelé. Ce n'est pas le cas de la distance parcourue.
+
+Le temps propre ressemble à la distance parcourue. **$\mathrm d\tau$ n'est pas une différentielle exacte**, et il échoue même avant ce critère, car il ne peut pas s'écrire $f\_\mu(x)\\,\mathrm dx^\mu$, quelles que soient les fonctions $f\_\mu$. Cette écriture est en effet **linéaire** en $\mathrm dx^\mu$. Faites un petit pas vers la droite, $(\mathrm dt,\mathrm dx)$, puis un petit pas de retour, $(\mathrm dt,-\mathrm dx)$. Les deux termes en $\mathrm dx$ s'annuleraient, et l'on aurait vieilli exactement autant que quelqu'un resté sur place. Or le vrai temps propre contient un carré et une racine, et le signe de $\mathrm dx$ n'y compte pas&nbsp;:
+
+<p>$$\underbrace{2\sqrt{\mathrm dt^2-\mathrm dx^2/c^2}}_{\text{l'aller-retour}}\;<\;\underbrace{2\,\mathrm dt}_{\text{sur place}}$$</p>
+
+C'est le paradoxe des jumeaux, réduit à deux pas. Même départ, même arrivée, deux âges&nbsp;: la notation $\mathrm d\tau$ est donc trompeuse, car aucune fonction $\tau(x)$ ne se cache derrière. L'âge dépend du chemin, et il ne peut pas servir d'axe commun à tout le monde.
 
 </div>
 
