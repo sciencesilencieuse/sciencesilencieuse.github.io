@@ -99,7 +99,7 @@ L'objection est immédiate. Si le sol monte à Paris et monte aussi en Nouvelle-
 <div class="dyn-fig">
 <div class="fig-titre">Deux sols qui se tournent le dos</div>
 <div class="ge-antipodes"></div>
-<p class="dyn-cap">Le temps monte. À gauche, l'espace-temps découpé et posé à plat&nbsp;: les deux sols s'écartent. À droite, on recolle les bords. Chaque sol braque sans cesse vers l'extérieur, et reste pourtant à la même distance de l'autre.</p>
+<p class="dyn-cap">Le temps monte. À gauche, l'espace-temps découpé et posé à plat&nbsp;: les deux sols s'écartent. À droite, on recolle les bords. Chaque sol braque sans cesse vers l'extérieur, et reste pourtant à la même distance de l'autre. La forme recollée se tourne à la souris ou au doigt.</p>
 </div>
 
 Sur une feuille plate, deux sols qui accélèrent dos à dos s'éloignent forcément. **Mais l'espace-temps n'est pas une feuille plate.** Sur une surface courbe, on peut braquer sans arrêt et rester à la même place, comme un avion qui suit un parallèle du globe doit sans cesse tourner un peu pour ne pas dériver vers l'équateur. Accélérer sans aller nulle part, voilà ce que la courbure permet. La version d'Epstein est [par ici](../../relatres/temps-propre/#cest-le-sol-qui-monte).
@@ -147,3 +147,4 @@ La version détaillée, avec les calculs, est dans [mes notes, partie 1 (PDF)](h
 <script src="/js/relat/outils.js"></script>
 <script src="/js/relatge/outils.js"></script>
 <script src="/js/relatge/equivalence.js"></script>
+<script type="module" src="/js/relatge/espace.js"></script>

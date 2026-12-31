@@ -56,19 +56,22 @@
 
   /* ---------- le bord d'un bord ---------- */
   function Bord(host) {
-    var n = 2, S = G.cad(host, [-1.75, 1.75, -1.5, 1.5], 'Un cube dont les faces sont bordées de flèches.', 380), info = T.infos(host, 'Faces assemblées : <b>0</b>. Bords parcourus deux fois, en sens contraires : <b>00</b>. Bords restés seuls : <b>0</b>.'), ctl = T.commandes(host), V = G.vue(0.55, 0.45);
-    var FA = [[[1, -1, -1], [1, 1, -1], [1, 1, 1], [1, -1, 1]], [[1, 1, -1], [-1, 1, -1], [-1, 1, 1], [1, 1, 1]], [[1, -1, 1], [1, 1, 1], [-1, 1, 1], [-1, -1, 1]], [[-1, 1, -1], [-1, -1, -1], [-1, -1, 1], [-1, 1, 1]], [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]], [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]]], NO = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [-1, 0, 0], [0, -1, 0], [0, 0, -1]], COL = [C.bleu, C.vert, C.ocre, C.violet, C.rose, C.rouge], s = 0.78;
+    var n = 2, S = G.E.scene(host, { label: 'Un cube dont les faces sont bordées de flèches.', w: 400, ratio: 0.86, min: [-1, -1, -1], max: [1, 1, 1], az: 0.55, ha: 0.45 }), info = T.infos(host, 'Faces assemblées : <b>0</b>. Bords parcourus deux fois, en sens contraires : <b>00</b>. Bords restés seuls : <b>0</b>.'), ctl = T.commandes(host);
+    var FA = [[[1, -1, -1], [1, 1, -1], [1, 1, 1], [1, -1, 1]], [[1, 1, -1], [-1, 1, -1], [-1, 1, 1], [1, 1, 1]], [[1, -1, 1], [1, 1, 1], [-1, 1, 1], [-1, -1, 1]], [[-1, 1, -1], [-1, -1, -1], [-1, -1, 1], [-1, 1, 1]], [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]], [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]]], NO = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [-1, 0, 0], [0, -1, 0], [0, 0, -1]], COL = [C.bleu, C.vert, C.ocre, C.violet, C.rose, C.rouge], GRIS = '#A3B1C2', FL;
+    FA[0].concat(FA[3]).forEach(function (q, i, L) { L.forEach(function (w, j) { if (j > i && Math.abs(q[0] - w[0]) + Math.abs(q[1] - w[1]) + Math.abs(q[2] - w[2]) === 2) S.barre(q, w, 0.012, '#B6C3D1'); }); });
+    /* chaque face : une vitre, et quatre flèches posées juste au-dessus, le long des bords */
+    FL = FA.map(function (P, f) {
+      var vitre = S.surface(1, 1, { couleur: COL[f], opacite: 0.24, ombre: false }).tracer(function (p, q) { return [0, 1, 2].map(function (m) { return P[0][m] + (P[1][m] - P[0][m]) * q + (P[3][m] - P[0][m]) * p; }); });
+      return { vitre: vitre, fl: P.map(function (a, k) { var c = P[(k + 1) % 4]; function pt(w) { return [0, 1, 2].map(function (m) { return NO[f][m] ? 1.03 * a[m] : 0.84 * a[m] + (c[m] - a[m]) * w; }); } var u = pt(0.08), v = pt(0.76); return S.fleche(COL[f], 0.026).poser(u, [v[0] - u[0], v[1] - u[1], v[2] - u[2]]); }) };
+    });
     function dessiner() {
-      G.papier(S); var E = {}, f, k, nb = 0, seul = 0; for (f = 0; f < n; f++) for (k = 0; k < 4; k++) { var a = FA[f][k].join(), c = FA[f][(k + 1) % 4].join(), id = a < c ? a + '|' + c : c + '|' + a; E[id] = (E[id] || 0) + 1; } Object.keys(E).forEach(function (q) { if (E[q] === 2) nb++; else seul++; });
-      function p3(q) { return V([q[0] * s, q[1] * s, q[2] * s]); }
-      FA[0].concat(FA[3]).forEach(function (q) { FA[0].concat(FA[3]).forEach(function (w) { if (Math.abs(q[0] - w[0]) + Math.abs(q[1] - w[1]) + Math.abs(q[2] - w[2]) === 2) { var a = p3(q), c = p3(w); T.trait(S, a[0], a[1], c[0], c[1], '#CFDAE6', 1.4); } }); });
-      for (var o = 5; o >= 0; o--) if (o < n) (function (f) {
-        var P = FA[f], dev = V(NO[f])[2] > 0; S.ctx.globalAlpha = dev ? 0.3 : 0.12; R.poly(S, P.map(p3), COL[f], COL[f], 1); S.ctx.globalAlpha = 1;
-        for (k = 0; k < 4; k++) { var a = P[k], c = P[(k + 1) % 4], id = a.join() < c.join() ? a.join() + '|' + c.join() : c.join() + '|' + a.join(), dbl = E[id] === 2, i = 0.84, x = [0, 1, 2].map(function (m) { return NO[f][m] ? a[m] : a[m] * i + (c[m] - a[m]) * 0.08; }), y = [0, 1, 2].map(function (m) { return NO[f][m] ? c[m] : c[m] * i - (c[m] - a[m]) * 0.08; }), u = p3(x), w = p3(y); S.ctx.globalAlpha = dev ? 1 : 0.35; T.fleche(S, u[0], u[1], w[0], w[1], dbl ? '#8FA0B4' : COL[f], dbl ? 2 : 3.6, 9); S.ctx.globalAlpha = 1; }
-      })(o);
+      var E = {}, f, k, nb = 0, seul = 0; for (f = 0; f < n; f++) for (k = 0; k < 4; k++) { var a = FA[f][k].join(), c = FA[f][(k + 1) % 4].join(), id = a < c ? a + '|' + c : c + '|' + a; E[id] = (E[id] || 0) + 1; } Object.keys(E).forEach(function (q) { if (E[q] === 2) nb++; else seul++; });
+      FL.forEach(function (F, f) {
+        F.vitre.voir(f < n); F.fl.forEach(function (x, k) { var a = FA[f][k].join(), c = FA[f][(k + 1) % 4].join(); x.voir(f < n); x.matiere.color.set(E[a < c ? a + '|' + c : c + '|' + a] === 2 ? GRIS : COL[f]); });
+      });
       info.innerHTML = 'Faces assemblées : ' + b(n) + '. Bords parcourus deux fois, en sens contraires : ' + b(nb) + '. Bords restés seuls : ' + b(seul) + '.';
     }
-    D.slider(ctl, 'faces assemblées', 1, 6, 1, n, function (x) { return '' + x; }, function (x) { n = x; dessiner(); }); dessiner(); T.suivre(S, dessiner);
+    D.slider(ctl, 'faces assemblées', 1, 6, 1, n, function (x) { return '' + x; }, function (x) { n = x; dessiner(); }); dessiner();
   }
 
   /* ---------- l'univers en équilibre d'Einstein ---------- */
@@ -86,5 +89,5 @@
     D.slider(ctl, 'petit écart de départ', -0.05, 0.05, 0.01, e, function (x) { return Math.abs(x) < 0.001 ? 'aucun' : G.signe(100 * x, 0) + ' %'; }, function (x) { e = Math.abs(x) < 0.001 ? 0 : x; calcul(); F.t = F.an.anime ? 0 : 99; F.maj(); }); calcul();
     var F = G.film(host, T.boutons(ctl), [A, B], dessiner, function () { return TR.length / 40 + 1; }, 1, 99);
   }
-  T.poser({ 'ge-tenseur': Tenseur, 'ge-cafe': Cafe, 'ge-bord': Bord, 'ge-lambda': Lambda });
+  T.poser({ 'ge-tenseur': Tenseur, 'ge-cafe': Cafe, 'ge-lambda': Lambda }); G.en3d({ 'ge-bord': Bord });
 })();

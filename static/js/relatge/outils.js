@@ -16,27 +16,7 @@
     o.maj(); T.suivre(scenes, o.maj);
     return o;
   }
-  /* point de vue : az tourne autour de la verticale, el est la hauteur de la caméra ; rend [x, y, profondeur], profondeur > 0 vers nous */
-  function vue(az, el) {
-    var ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
-    return function (p) { var d = ca * p[0] + sa * p[1]; return [-sa * p[0] + ca * p[1], p[2] * ce - d * se, d * ce + p[2] * se]; };
-  }
-  /* ligne de l'espace : f(w), w de 0 à 1, rend un point 3D ; cache(p) dit si le point est derrière */
-  function ligne3(S, V, f, n, coul, ep, cache, tirets) {
-    var g = S.ctx, k, p = f(0), q, a = V(p), c, h = cache ? cache(p) : false, h2;
-    for (k = 1; k <= n; k++) { q = f(k / n); c = V(q); h2 = cache ? cache(q) : false; g.globalAlpha = h || h2 ? 0.2 : 1; T.trait(S, a[0], a[1], c[0], c[1], coul, ep, tirets); a = c; h = h2; }
-    g.globalAlpha = 1;
-  }
-  function fleche3(S, V, p, d, L, coul, ep, cache) { var a = V(p), c = V([p[0] + L * d[0], p[1] + L * d[1], p[2] + L * d[2]]); S.ctx.globalAlpha = cache && cache(p) ? 0.35 : 1; T.fleche(S, a[0], a[1], c[0], c[1], coul, ep || 3, 9); S.ctx.globalAlpha = 1; }
   function disque(S, x, y, r, fond, bord, ep) { var g = S.ctx; g.beginPath(); g.arc(S.px(x), S.py(y), Math.abs(S.px(r) - S.px(0)), 0, TAU); if (fond) { g.fillStyle = fond; g.fill(); } if (bord) { g.strokeStyle = bord; g.lineWidth = ep || 1.4; g.stroke(); } }
-  /* globe quadrillé de rayon 1 */
-  function globe(S, V) {
-    disque(S, 0, 0, 1, halo(S, S.px(-0.35), S.py(0.45), 0, 1.5 * Math.abs(S.px(1) - S.px(0)), '#FFFFFF', '#9DBFDC'), '#8FAAC0', 1.4);
-    function derriere(p) { return V(p)[2] < 0; }
-    var k; for (k = -2; k <= 2; k++) (function (l) { ligne3(S, V, function (w) { return sph(Math.PI / 2 - l, TAU * w); }, 60, k ? '#B3CADD' : '#8FAEC6', 1, derriere); })(k * Math.PI / 6);
-    for (k = 0; k < 12; k++) (function (l) { ligne3(S, V, function (w) { return sph(Math.PI * w, l); }, 30, '#B3CADD', 1, derriere); })(k * Math.PI / 6);
-    return derriere;
-  }
   function sph(col, lon) { return [Math.sin(col) * Math.cos(lon), Math.sin(col) * Math.sin(lon), Math.cos(col)]; }
   function rect(S, x0, y0, x1, y1, fond, bord, ep) { R.poly(S, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], fond, bord, ep); }
   function hasard(k) { var v = Math.sin(12.9898 * k + 4.1) * 43758.5453; return v - Math.floor(v); }
@@ -93,13 +73,11 @@
   function trounoir(S, x, y, r) { var g = S.ctx, q = Math.abs(S.px(r) - S.px(0)), X = S.px(x), Y = S.py(y); g.fillStyle = halo(S, X, Y, 0.9 * q, 1.75 * q, 'rgba(255,176,96,.85)', 'rgba(255,140,80,0)'); g.beginPath(); g.arc(X, Y, 1.75 * q, 0, TAU); g.fill(); disque(S, x, y, r, '#04060D', '#FFD9A8', 1.4); }
   /* trait lumineux : un cœur vif dans un halo de la même couleur (rgb : '255,196,60') */
   function lueur(S, xs, ys, rgb, coeur, ep) { S.ctx.lineCap = 'round'; T.courbe(S, xs, ys, 'rgba(' + rgb + ',.22)', 4 * ep); T.courbe(S, xs, ys, 'rgba(' + rgb + ',.45)', 2.2 * ep); T.courbe(S, xs, ys, coeur, ep); S.ctx.lineCap = 'butt'; }
-  /* surface de l'espace peinte face par face, de la plus lointaine à la plus proche ; c0 clair, c1 sombre : [r, v, b] */
-  function maille(S, V, f, nu, nv, c0, c1, al) {
-    var g = S.ctx, P = [], Q = [], i, j; for (i = 0; i <= nu; i++) { P.push([]); for (j = 0; j <= nv; j++) P[i].push(V(f(i / nu, j / nv))); }
-    for (i = 0; i < nu; i++) for (j = 0; j < nv; j++) { var a = P[i][j], b1 = P[i + 1][j], c = P[i + 1][j + 1], d = P[i][j + 1], u = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], w = [d[0] - b1[0], d[1] - b1[1], d[2] - b1[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], L = Math.hypot(n[0], n[1], n[2]) || 1; Q.push([a[2] + b1[2] + c[2] + d[2], [a, b1, c, d], Math.min(1, Math.abs(-0.42 * n[0] + 0.62 * n[1] + 0.66 * n[2]) / L)]); }
-    Q.sort(function (x, y) { return x[0] - y[0]; }); g.globalAlpha = al === undefined ? 1 : al; g.lineJoin = 'round';
-    Q.forEach(function (q) { var c = 'rgb(' + [0, 1, 2].map(function (m) { return Math.round(c1[m] + (c0[m] - c1[m]) * q[2]); }).join() + ')'; g.beginPath(); q[1].forEach(function (p, m) { if (m) g.lineTo(S.px(p[0]), S.py(p[1])); else g.moveTo(S.px(p[0]), S.py(p[1])); }); g.closePath(); g.fillStyle = c; g.fill(); if (al === undefined) { g.strokeStyle = c; g.lineWidth = 0.8; g.stroke(); } }); g.globalAlpha = 1;
-  }
-  window.RG = { b: b, signe: signe, film: film, vue: vue, ligne3: ligne3, fleche3: fleche3, disque: disque, globe: globe, sph: sph, rect: rect, hasard: hasard, onde: onde,
-    N: N, cadre: cadre, cad: cad, noir: noir, ech: ech, rampe: rampe, halo: halo, plein: plein, papier: papier, boite: boite, ovale: ovale, nuit: nuit, nuage: nuage, terre: terre, bille: bille, perle: perle, montre: montre, pomme: pomme, eclat: eclat, soleil: soleil, trounoir: trounoir, lueur: lueur, maille: maille };
+  /* figures en vraie 3D : posées quand le module espace.js a fourni G.E, et toujours après les autres figures de la page */
+  var attente = [], page = false;
+  function en3d(types) { if (types) attente.push(types); if (window.RG.E && page) { attente.forEach(T.poser); attente = []; } }
+  function pagePrete() { setTimeout(function () { page = true; en3d(); }, 0); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pagePrete); else pagePrete();
+  window.RG = { en3d: en3d, b: b, signe: signe, film: film, disque: disque, sph: sph, rect: rect, hasard: hasard, onde: onde,
+    N: N, cadre: cadre, cad: cad, noir: noir, ech: ech, rampe: rampe, halo: halo, plein: plein, papier: papier, boite: boite, ovale: ovale, nuit: nuit, nuage: nuage, terre: terre, bille: bille, perle: perle, montre: montre, pomme: pomme, eclat: eclat, soleil: soleil, trounoir: trounoir, lueur: lueur };
 })();

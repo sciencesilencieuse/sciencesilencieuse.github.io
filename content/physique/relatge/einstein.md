@@ -95,7 +95,7 @@ Existe-t-il une courbure qui se conserve automatiquement&nbsp;? Wheeler en donne
 <div class="dyn-fig">
 <div class="fig-titre">Un cube et ses flèches</div>
 <div class="ge-bord"></div>
-<p class="dyn-cap">Chaque face est entourée de flèches. Ajoutez les faces une à une&nbsp;: chaque arête finit par être parcourue deux fois, en sens contraires.</p>
+<p class="dyn-cap">Chaque face est entourée de flèches. Ajoutez les faces une à une&nbsp;: chaque arête finit par être parcourue deux fois, en sens contraires. Tournez le cube pour voir derrière.</p>
 </div>
 
 Sur chaque face du cube, on promène une flèche le long du bord, et elle revient tournée. Additionnons les six faces. Chaque arête a été suivie une fois dans un sens et une fois dans l'autre. Tout s'annule. La courbure **ne peut pas** faire autrement que d'obéir à une loi de conservation. Cette identité, celle de Bianchi, désigne une seule combinaison&nbsp;:
@@ -159,3 +159,4 @@ La version détaillée, avec les calculs, est dans [mes notes, partie 3 (PDF)](h
 <script src="/js/relat/outils.js"></script>
 <script src="/js/relatge/outils.js"></script>
 <script src="/js/relatge/einstein.js"></script>
+<script type="module" src="/js/relatge/espace.js"></script>

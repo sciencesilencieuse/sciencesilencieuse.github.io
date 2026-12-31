@@ -95,7 +95,7 @@ Sur une surface courbe, la règle change d'un endroit à l'autre. Le planisphèr
 <div class="dyn-fig">
 <div class="fig-titre">Un trait droit n'est pas un chemin court</div>
 <div class="ge-planisphere"></div>
-<p class="dyn-cap">Chaque tache est, en vrai, un rond de même taille. Leur déformation, c'est la métrique. Les deux villes sont sur le même parallèle&nbsp;: comparez le trait droit de la carte et le grand cercle.</p>
+<p class="dyn-cap">Chaque tache est, en vrai, un rond de même taille. Leur déformation, c'est la métrique. Les deux villes sont sur le même parallèle&nbsp;: comparez le trait droit de la carte et le grand cercle, en tournant le globe.</p>
 </div>
 
 Les taches **sont** la métrique. Elles disent, en chaque point, comment traduire la carte en kilomètres. Avec la latitude $\lambda$ et la longitude $\varphi$, sur une boule de rayon $R$&nbsp;:
@@ -179,3 +179,4 @@ La version détaillée, avec les calculs, est dans [mes notes, partie 1 (PDF)](h
 <script src="/js/relat/outils.js"></script>
 <script src="/js/relatge/outils.js"></script>
 <script src="/js/relatge/metrique.js"></script>
+<script type="module" src="/js/relatge/espace.js"></script>

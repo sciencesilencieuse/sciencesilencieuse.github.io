@@ -118,30 +118,27 @@
   /* ---------- Paris et les antipodes : deux sols qui montent sans s'éloigner ----------
      De chaque côté de la Terre, un cône qui se resserre vers le ciel. Mis à plat, le sol suit un cercle de rayon P. */
   function Antipodes(host) {
-    var P = 4.6, h = 1, a = 0.36, YM = Math.sqrt(P * P - (P - h) * (P - h)), z = T.duo(host), A = carte(z[0], [-3.2, 3.2, -0.45, 3.45], 'Mis à plat, les deux sols se courbent chacun vers son ciel.', 330), B = carte(z[1], [-3.2, 3.2, -1.95, 1.95], 'Recollés, les deux sols tournent en rond et gardent la même distance.', 330), info = T.infos(host, 'À plat, les deux sols se sont écartés de <b>0,00</b>. Recollés, ils sont toujours à la même distance, et <b>chaque pomme a rejoint son sol</b>.'), ctl = T.commandes(host), lx = Math.sqrt(1 - a * a);
+    var P = 4.6, h = 1, a = 0.36, YM = Math.sqrt(P * P - (P - h) * (P - h)), z = T.duo(host), A = carte(z[0], [-3.2, 3.2, -0.45, 3.45], 'Mis à plat, les deux sols se courbent chacun vers son ciel.', 330), B = G.E.scene(z[1], { label: 'Recollés, les deux sols tournent en rond et gardent la même distance.', w: 380, ratio: 0.66, min: [-2.95, -1.5, -1.65], max: [2.95, 1.5, 1.65], ha: 0.6, zoom: 1.12 }), info = T.infos(host, 'À plat, les deux sols se sont écartés de <b>0,00</b>. Recollés, ils sont toujours à la même distance, et <b>chaque pomme a rejoint son sol</b>.'), ctl = T.commandes(host), lx = Math.sqrt(1 - a * a);
     T.sous(z[0], 'découpé et mis à plat'); T.sous(z[1], 'recollé');
-    T.etq(A, 'Paris', -2.3, -0.22, null, C.encre); T.etq(A, 'antipodes', 2.3, -0.22, null, C.encre); T.etq(A, 'Terre', 0, 0.3, null, '#3F6B32'); T.etq(A, 'temps ↑', 0, 3.05, null, '#3F6B32'); T.etq(B, 'Terre', 0, 0, null, '#2F5524');
-    function rond3(e, d, th) { var r = (P - d) * a, ps = th / a; return [e * (1 + d * lx) + 0.22 * r * Math.cos(ps), r * Math.sin(ps), Math.cos(ps) >= 0]; }
-    function ligne(f, n, coul, ep, al) { var k, p = f(0), q; for (k = 1; k <= n; k++) { q = f(k / n); B.ctx.globalAlpha = p[2] && q[2] ? 1 : (al === undefined ? 0.3 : al); T.trait(B, p[0], p[1], q[0], q[1], coul, ep); p = q; } B.ctx.globalAlpha = 1; }
+    T.etq(A, 'Paris', -2.3, -0.22, null, C.encre); T.etq(A, 'antipodes', 2.3, -0.22, null, C.encre); T.etq(A, 'Terre', 0, 0.3, null, '#3F6B32'); T.etq(A, 'temps ↑', 0, 3.05, null, '#3F6B32'); B.etq('Terre', '#2F5524', [0, -P * a, 0]); B.surface(1, 96, { couleur: '#A9CF97', trait: '#E3F0DC', grille: [1, 12], ep: 5, ferme: true }).tracer(function (p, w) { return bande3(1, 0, w * TAU, 2 * p - 1); });
+    /* le côté e, à la distance d du sol, à l'instant th : l'axe est horizontal, et le temps tourne autour */
+    function rond3(e, d, th) { var r = (P - d) * a, ps = th / a; return [e * (1 + d * lx), -r * Math.cos(ps), r * Math.sin(ps)]; }
+    function bande3(e, d, ps, x) { var r = (P - d) * a; return [x, -r * Math.cos(ps), r * Math.sin(ps)]; }
     function chute(s) { return [P - Math.hypot(P - h, s), Math.atan2(s, P - h)]; }
-    /* une face entière (avant ou arrière) d'une bande, d'un seul tenant pour ne laisser aucun joint */
-    function bande(p0, p1, avant, fond) { var pts = [], k; for (k = 0; k <= 30; k++) pts.push(p0(a * ((avant ? -0.5 : 0.5) * Math.PI + Math.PI * k / 30))); for (k = 30; k >= 0; k--) pts.push(p1(a * ((avant ? -0.5 : 0.5) * Math.PI + Math.PI * k / 30))); R.poly(B, pts, fond); }
-    function bord(e, d) { return function (th) { return rond3(e, d, th); }; }
+    var TR = [-1, 1].map(function (e) {
+      B.surface(8, 96, { couleur: '#BFDDF1', trait: '#F6FBFE', grille: [4, 12], ep: 5, ferme: true }).tracer(function (p, w) { return rond3(e, 2.08 * p, a * TAU * w); }); B.tube('#6E9F5C', 0.022, 96).tracer(function (w) { return rond3(e, 0, a * TAU * w); });
+      return { sol: B.tube('#3E6130', 0.055, 80), chute: B.tube(C.rouge, 0.036, 80), ici: B.bille(0.1, '#3E6130'), pomme: B.pomme(0.13) };
+    });
     function sol(e, m, n) { var xs = [], ys = [], k; for (k = 0; k <= n; k++) { var q = m * k / n; xs.push(e * (1 + P * (1 - Math.cos(q)))); ys.push(P * Math.sin(q)); } return [xs, ys]; }
-    G.film(host, T.boutons(ctl), [A, B], function (t) {
-      var u = Math.min(t, YM), th = chute(u)[1] * u / YM + (u / P) * (1 - u / YM), k, e0 = ech(A), g = A.ctx, s, H0 = B.py(1.66), H1 = B.py(-1.66);
+    G.film(host, T.boutons(ctl), A, function (t) {
+      var u = Math.min(t, YM), th = chute(u)[1] * u / YM + (u / P) * (1 - u / YM), k, e0 = ech(A), g = A.ctx, s;
       g.fillStyle = rampe(A, 0, 0, A.W, 0, ['#C6DEF2', '#EDF5FB', '#EDF5FB', '#C6DEF2']); g.fillRect(0, 0, A.W, A.H); s = [sol(-1, 1.02, 30), sol(1, 1.02, 30)]; var f = []; for (k = 0; k <= 30; k++) f.push([s[1][0][k], s[1][1][k]]); for (k = 30; k >= 0; k--) f.push([s[0][0][k], s[0][1][k]]); R.poly(A, f, rampe(A, A.px(-3), 0, A.px(3), 0, ['#8DBB78', '#D5E8CA', '#D5E8CA', '#8DBB78']));
       for (k = 1; k < 5; k++) T.trait(A, -3.2, k, 3.2, k, 'rgba(100,116,139,.13)', 1); g.fillStyle = 'rgba(255,255,255,.72)'; g.fillRect(0, A.py(0), A.W, A.H); T.trait(A, -3.2, 0, 3.2, 0, '#8C9DB2', 1.4);
-      G.papier(B); var bleu = rampe(B, 0, H0, 0, H1, ['#E3F0FA', '#A9CBE6', '#6F9FC6']), bleuF = rampe(B, 0, H0, 0, H1, ['rgba(214,232,246,.72)', 'rgba(150,190,222,.62)', 'rgba(96,144,188,.72)']), vert = rampe(B, 0, H0, 0, H1, ['#CFE6C2', '#8FBC79']), vertF = rampe(B, 0, H0, 0, H1, ['rgba(203,228,190,.85)', 'rgba(148,193,126,.8)', 'rgba(94,143,74,.85)']);
-      [-1, 1].forEach(function (e) { bande(bord(e, 0), bord(e, 2.08), false, bleu); }); bande(bord(-1, 0), bord(1, 0), false, vert);
-      [-1, 1].forEach(function (e) { bande(bord(e, 0), bord(e, 2.08), true, bleuF); }); bande(bord(-1, 0), bord(1, 0), true, vertF);
-      [-1, 1].forEach(function (e) {
-        var c; for (k = 1; k <= 4; k++) (function (d) { ligne(function (w) { return rond3(e, d, a * (TAU * w - Math.PI)); }, 60, 'rgba(255,255,255,.85)', 1.1, 0.35); })(k * 0.52); for (k = 0; k < 12; k++) (function (ps) { ligne(function (w) { return rond3(e, 2.08 * w, a * ps); }, 8, 'rgba(255,255,255,.7)', 1, 0.3); })(TAU * k / 12);
-        ligne(function (w) { return rond3(e, 0, a * (TAU * w - Math.PI)); }, 60, '#6E9F5C', 2, 0.35);
+      [-1, 1].forEach(function (e, n) {
+        var c;
         c = sol(e, 1.02, 30); T.courbe(A, c[0], c[1], 'rgba(79,115,64,.4)', 2); T.trait(A, e * (1 + h), 0, e * (1 + h), YM, 'rgba(179,38,30,.35)', 1.6, [3, 4]); c = sol(e, th, 30); g.lineCap = 'round'; T.courbe(A, c[0], c[1], '#4F7340', 4.5 * e0); T.trait(A, e * (1 + h), 0, e * (1 + h), u, C.rouge, 3 * e0); g.lineCap = 'butt';
         if (Math.abs(c[0][30]) < 1.3) { var v = 0.45; T.fleche(A, c[0][30], c[1][30], c[0][30] + e * v, c[1][30], C.vert, 2.6, 8); } T.rond(A, c[0][30], c[1][30], 5.5 * e0, '#4F7340', '#fff'); pomme(A, e * (1 + h), u, 7.5 * e0);
-        ligne(function (w) { return rond3(e, 0, th * w); }, 50, '#3E6130', 4.5 * e0, 0.4); ligne(function (w) { var q = chute(u * w); return rond3(e, q[0], q[1]); }, 50, C.rouge, 3 * e0, 0.45);
-        c = rond3(e, 0, th); T.rond(B, c[0], c[1], 5.5 * e0, '#3E6130', '#fff'); c = chute(u); c = rond3(e, c[0], c[1]); pomme(B, c[0], c[1], 7 * e0);
+        TR[n].sol.voir(th > 0.004).tracer(function (w) { return rond3(e, 0, th * w); }); TR[n].chute.voir(u > 0.01).tracer(function (w) { var q = chute(u * w); return rond3(e, q[0], q[1]); }); TR[n].ici.poser(rond3(e, 0, th)); c = chute(u); TR[n].pomme.poser(rond3(e, c[0], c[1]));
       });
       info.innerHTML = 'À plat, les deux sols se sont écartés de ' + b(nf(2 * P * (1 - Math.cos(th)), 2)) + '. Recollés, ils sont toujours à la même distance' + (u >= YM ? ', et <b>chaque pomme a rejoint son sol</b>.' : '.');
     }, YM + 2, 0.8, YM);
@@ -166,5 +163,5 @@
     D.slider(ctl, 'taille de la cabine', 0.05, 0.8, 0.05, a, function (x) { return x < 0.11 ? 'petite' : nf(x, 2); }, function (x) { a = x; calcul(); F.maj(); }); calcul();
     var F = G.film(host, T.boutons(ctl), [A, B], dessiner, function () { return fin / 20 + 1.6; }, 1.1 * 3, 99);
   }
-  T.poser({ 'ge-chute': Chute, 'ge-cabines': Cabines, 'ge-photon': Photon, 'ge-antipodes': Antipodes, 'ge-marees': Marees });
+  T.poser({ 'ge-chute': Chute, 'ge-cabines': Cabines, 'ge-photon': Photon, 'ge-marees': Marees }); G.en3d({ 'ge-antipodes': Antipodes });
 })();

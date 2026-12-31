@@ -31,18 +31,18 @@
   /* ---------- le pont qui s'ouvre et se referme ----------
      Tranche T constante : (dz/dr)² = (e^r − T²) / (T² + (r − 1) e^r). */
   function Pont(host) {
-    var M = 2, z = T.duo(host), A = G.cad(z[0], [-M, M, -M, M], 'La carte, et la tranche de temps choisie.', 280), B = G.cad(z[1], [-3.1, 3.1, -3.1, 3.1], 'Deux univers reliés par un col.', 300), info = T.infos(host, 'Le col a un rayon de <b>0,00</b>. Le pont est ouvert, <b>mais il se refermera avant qu\'on l\'ait traversé</b>.'), ctl = T.commandes(host); T.sous(z[0], 'la tranche'); T.sous(z[1], 'l\'espace de cette tranche'); T.etq(B, 'univers I', -2.9, 2.8, 's', C.bleu); T.etq(B, 'univers III', -2.9, -2.8, 's', C.bleu); T.etq(A, 'I', 1.7, 0.2, null, C.bleu); T.etq(A, 'III', -1.7, 0.2, null, C.bleu);
+    var M = 2, z = T.duo(host), A = G.cad(z[0], [-M, M, -M, M], 'La carte, et la tranche de temps choisie.', 280), B = G.E.scene(z[1], { label: 'Deux univers reliés par un col.', w: 340, ratio: 1.05, min: [-2.5, -2.5, -3.2], max: [2.5, 2.5, 3.2], ha: 0.36, zoom: 0.95 }), info = T.infos(host, 'Le col a un rayon de <b>0,00</b>. Le pont est ouvert, <b>mais il se refermera avant qu\'on l\'ait traversé</b>.'), ctl = T.commandes(host); T.sous(z[0], 'la tranche'); T.sous(z[1], 'l\'espace de cette tranche'); B.etq('univers I', C.bleu, [0, 2.9, 2.9], 0, -12); B.etq('univers III', C.bleu, [0, -2.9, -2.9], 0, 16); var NA = [1, -1].map(function () { return B.surface(48, 96, { couleur: '#8FBBDD', trait: '#EAF4FB', grille: [10, 24], ep: 5, ferme: true }); }), COL = [1, -1].map(function () { return B.tube(C.rouge, 0.045, 72); }); T.etq(A, 'I', 1.7, 0.2, null, C.bleu); T.etq(A, 'III', -1.7, 0.2, null, C.bleu);
     function dessiner(t) {
-      var te = -1.3 + 2.6 * Math.min(1, t), t2 = te * te, ou = t2 < 1, r = ou ? rayon(-t2) : Math.log(t2), rm = r, W = [[r, 0]], zz = 0, h, m, k, i; fondKruskal(A, M); T.trait(A, -M, te, M, te, C.vert, 4);
+      var te = -1.3 + 2.6 * Math.min(1, t), t2 = te * te, ou = t2 < 1, r = ou ? rayon(-t2) : Math.log(t2), rm = r, W = [[r, 0]], zz = 0, h, m; fondKruskal(A, M); T.trait(A, -M, te, M, te, C.vert, 4);
       if (!ou) W = [[0, 0], [r, 0]]; while (r < 2.9) { h = 0.004 + 0.02 * Math.min(1, (r - rm) * 3); m = r + h / 2; var e = Math.exp(m), n2 = t2 + (m - 1) * e; zz += h * Math.sqrt(Math.max(0, (e - t2) / Math.max(1e-6, n2))); r += h; W.push([r, zz]); }
-      G.papier(B); var ec = ou ? 0.05 : 0.05 + 0.9 * (Math.abs(te) - 1); function pt(e, w, f) { return [w[0] * Math.cos(f), e * (w[1] * 0.62 + ec) + 0.3 * w[0] * Math.sin(f)]; }
-      var Q = [], nr = 12, nf0 = 40; function an(q) { return W[Math.round((W.length - 1) * Math.pow(q / nr, 0.8))]; }
-      [-1, 1].forEach(function (e) { for (k = 0; k < nr; k++) for (i = 0; i < nf0; i++) { var w0 = an(k), w1 = an(k + 1), f0 = TAU * i / nf0, f1 = TAU * (i + 1) / nf0, fm = (f0 + f1) / 2, avant = -Math.sin(fm); Q.push([avant * (w0[0] + w1[0]), [pt(e, w0, f0), pt(e, w1, f0), pt(e, w1, f1), pt(e, w0, f1)], D.clamp(0.52 - 0.34 * Math.cos(fm) + 0.2 * e * (avant < 0 ? 1 : -0.4), 0, 1), k]); } }); Q.sort(function (x, y) { return x[0] - y[0]; });
-      Q.forEach(function (q) { var c = 'rgb(' + [[46, 156], [92, 208], [150, 246]].map(function (m) { return Math.round(m[0] + (m[1] - m[0]) * q[2]); }).join() + ')'; R.poly(B, q[1], c, 'rgba(225,240,255,.28)', 0.8); });
-      [-1, 1].forEach(function (e) { var xs = [], ys = [], o; for (i = 0; i <= 60; i++) { o = pt(e, W[0], TAU * i / 60); xs.push(o[0]); ys.push(o[1]); } if (ou) T.courbe(B, xs, ys, C.rouge, 2.4); else T.rond(B, xs[0], ys[0], 3.5, C.rouge); });
+      var ec = ou ? 0 : 0.9 * (Math.abs(te) - 1), nw = W.length - 1;
+      [1, -1].forEach(function (e, k) {
+        NA[k].tracer(function (p, q) { var s = nw * Math.pow(1 - p, 1.3), j = Math.min(nw - 1, Math.floor(s)), u = s - j, x = W[j][0] + (W[j + 1][0] - W[j][0]) * u, y = W[j][1] + (W[j + 1][1] - W[j][1]) * u; return [x * Math.cos(TAU * q), x * Math.sin(TAU * q), e * (y + ec)]; });
+        COL[k].tracer(function (w) { var x = ou ? rm : 0.03; return [x * Math.cos(TAU * w), x * Math.sin(TAU * w), e * ec]; });
+      });
       info.innerHTML = ou ? 'Le col a un rayon de ' + b(nf(rm, 2)) + '. Le pont est ouvert, <b>mais il se refermera avant qu\'on l\'ait traversé</b>.' : te < 0 ? 'Les deux univers sont encore <b>séparés</b>, chacun avec sa singularité.' : 'Le col s\'est pincé. Les deux univers sont de nouveau <b>séparés</b>.';
     }
-    G.film(host, T.boutons(ctl), [A, B], dessiner, 1.2, 0.13, 0.5);
+    G.film(host, T.boutons(ctl), A, dessiner, 1.2, 0.13, 0.5);
   }
 
   /* ---------- faire tenir l'infini sur une feuille ---------- */
@@ -87,5 +87,5 @@
     }
     D.slider(ctl, 'densité (kg/m³, puissance de dix)', -15, 17.5, 0.5, d, function (x) { return G.signe(x, 1).replace(',0', ''); }, function (x) { d = x; dessiner(); }); dessiner(); T.suivre(S, dessiner);
   }
-  T.poser({ 'ge-kruskal': Kruskal, 'ge-pont': Pont, 'ge-penrose': Penrose, 'ge-formation': Formation, 'ge-zoo': Zoo });
+  T.poser({ 'ge-kruskal': Kruskal, 'ge-penrose': Penrose, 'ge-formation': Formation, 'ge-zoo': Zoo }); G.en3d({ 'ge-pont': Pont });
 })();

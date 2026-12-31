@@ -40,24 +40,25 @@
 
   /* ---------- le planisphère et ses taches ---------- */
   function Planisphere(host) {
-    var la = 50, dl = 60, z = T.duo(host), A = G.cad(z[0], [-96, 96, -7, 97], 'Un planisphère où les taches s\'étirent vers le pôle.', 420), B = G.cad(z[1], [-1.14, 1.14, -1.14, 1.14], 'Le même morceau de Terre, sur le globe.', 250), info = T.infos(host, 'Trait droit de la carte : <b>00 000 km</b>. Arc de grand cercle : <b>00 000 km</b>, soit <b>0 000 km</b> de moins.'), ctl = T.commandes(host), v = G.vue(0, 0.75);
+    var la = 50, dl = 60, z = T.duo(host), A = G.cad(z[0], [-96, 96, -7, 97], 'Un planisphère où les taches s\'étirent vers le pôle.', 420), B = G.E.scene(z[1], { label: 'Le même morceau de Terre, sur le globe.', w: 280, ratio: 1, min: [-0.93, -0.93, -0.93], max: [0.93, 0.93, 0.93], az: 0, ha: 0.75, zoom: 1.3 }), info = T.infos(host, 'Trait droit de la carte : <b>00 000 km</b>. Arc de grand cercle : <b>00 000 km</b>, soit <b>0 000 km</b> de moins.'), ctl = T.commandes(host), droit = B.tube(C.bleu, 0.02, 64), court = B.tube(C.rose, 0.02, 64), VI = [B.bille(0.05, C.encre), B.bille(0.05, C.encre)], q = 7; B.globe();
+    /* point du globe à l'altitude r, latitude et longitude en radians */
+    function pt(f, g, r) { return G.sph(Math.PI / 2 - f, g).map(function (x) { return r * x; }); }
+    [-60, -30, 0, 30, 60].forEach(function (i) { [0, 30, 60, 75].forEach(function (j) { function tache(p, w, r) { var a = TAU * w; return pt(Math.max(0, j + q * p * Math.sin(a)) * RAD, i * RAD + q * p * RAD * Math.cos(a) / Math.cos(j * RAD), r); } B.surface(3, 28, { couleur: '#3E9A93', opacite: 0.55, ombre: false }).tracer(function (p, w) { return tache(p, w, 1.005); }); B.tube(C.vert, 0.007, 28).tracer(function (w) { return tache(1, w, 1.003); }); }); });
     T.sous(z[0], 'la carte'); T.sous(z[1], 'le globe');
     function km(x) { return nf(x, 0).replace(/(\d)(\d{3})$/, '$1 $2') + ' km'; }
     function dessiner() {
-      var i, j, k, p = la * RAD, l = dl * RAD; G.papier(A); G.papier(B); G.rect(A, -90, 0, 90, 90, G.rampe(A, 0, 0, 0, A.H, ['#EFF7FD', '#BFDAEE']), '#8FAAC0', 1.5); for (i = -60; i <= 60; i += 30) T.trait(A, i, 0, i, 90, 'rgba(255,255,255,.95)', 1.2); for (j = 30; j <= 60; j += 30) T.trait(A, -90, j, 90, j, 'rgba(255,255,255,.95)', 1.2);
-      var der = G.globe(B, v), q = 7;
+      var i, j, k, p = la * RAD, l = dl * RAD; G.papier(A); G.rect(A, -90, 0, 90, 90, G.rampe(A, 0, 0, 0, A.H, ['#EFF7FD', '#BFDAEE']), '#8FAAC0', 1.5); for (i = -60; i <= 60; i += 30) T.trait(A, i, 0, i, 90, 'rgba(255,255,255,.95)', 1.2); for (j = 30; j <= 60; j += 30) T.trait(A, -90, j, 90, j, 'rgba(255,255,255,.95)', 1.2);
       for (i = -60; i <= 60; i += 30) for (j = 0; j <= 75; j += 15) if (j % 30 === 0 || j === 75) {
         var xs = [], ys = [], P = []; for (k = 0; k <= 40; k++) { var a = TAU * k / 40, f = j + q * Math.sin(a), g = i + q * Math.cos(a) / Math.cos(Math.min(86, Math.max(j, f)) * RAD); xs.push(D.clamp(g, -90, 90)); ys.push(D.clamp(f, 0, 90)); P.push([xs[k], ys[k]]); } R.poly(A, P, 'rgba(0,108,101,.3)', C.vert, 1.2);
-        (function (i, j) { G.ligne3(B, v, function (w) { var a = TAU * w, f = Math.max(0, j + q * Math.sin(a)) * RAD, g = i * RAD + q * RAD * Math.cos(a) / Math.cos(j * RAD); return G.sph(Math.PI / 2 - f, g); }, 24, C.vert, 1.4, der); })(i, j);
       }
       var M = [], c = Math.cos(p) * Math.cos(p) * Math.cos(2 * l) + Math.sin(p) * Math.sin(p), om = Math.acos(D.clamp(c, -1, 1)), U = G.sph(Math.PI / 2 - p, -l), W = G.sph(Math.PI / 2 - p, l);
       function gc(w) { var s = Math.sin(om) || 1, x = Math.sin((1 - w) * om) / s, y = Math.sin(w * om) / s; return [x * U[0] + y * W[0], x * U[1] + y * W[1], x * U[2] + y * W[2]]; }
       xs = []; ys = []; for (k = 0; k <= 60; k++) { M = gc(k / 60); xs.push(Math.atan2(M[1], M[0]) / RAD); ys.push(Math.asin(M[2]) / RAD); } T.courbe(A, xs, ys, C.rose, 3.4); T.trait(A, -dl, la, dl, la, C.bleu, 3.4);
-      G.ligne3(B, v, function (w) { return G.sph(Math.PI / 2 - p, -l + 2 * l * w); }, 60, C.bleu, 3.4, der); G.ligne3(B, v, gc, 60, C.rose, 3.4, der);
-      [-1, 1].forEach(function (e) { T.rond(A, e * dl, la, 6, C.encre, '#fff'); var o = v(G.sph(Math.PI / 2 - p, e * l)); T.rond(B, o[0], o[1], 6, C.encre, '#fff'); });
+      droit.tracer(function (w) { return pt(p, -l + 2 * l * w, 1.005); }); court.tracer(function (w) { return gc(w).map(function (x) { return 1.01 * x; }); });
+      [-1, 1].forEach(function (e, k) { T.rond(A, e * dl, la, 6, C.encre, '#fff'); VI[k].poser(pt(p, e * l, 1.01)); });
       var d1 = 6371 * 2 * l * Math.cos(p), d2 = 6371 * om; info.innerHTML = 'Trait droit de la carte : ' + b(km(d1)) + '. Arc de grand cercle : ' + b(km(d2)) + (d1 - d2 > 1 ? ', soit ' + b(km(d1 - d2)) + ' de moins.' : '. C\'est le même chemin.');
     }
-    D.slider(ctl, 'latitude des deux villes', 0, 75, 1, la, function (x) { return x + '°'; }, function (x) { la = x; dessiner(); }); dessiner(); T.suivre([A, B], dessiner);
+    D.slider(ctl, 'latitude des deux villes', 0, 75, 1, la, function (x) { return x + '°'; }, function (x) { la = x; dessiner(); }); dessiner(); T.suivre(A, dessiner);
   }
 
   /* ---------- le repère qui tourne sous la flèche ---------- */
@@ -76,5 +77,5 @@
     T.choix(T.boutons(ctl), [[true, 'Flèche constante'], [false, 'Coordonnées constantes']], true, function (x) { cst = x; F.maj(); });
     var F = G.film(host, T.boutons(ctl), [A, B], dessiner, TAU + 1.5, 0.9, 2.2);
   }
-  T.poser({ 'ge-carte': Carte, 'ge-obliques': Obliques, 'ge-planisphere': Planisphere, 'ge-reperes': Reperes });
+  T.poser({ 'ge-carte': Carte, 'ge-obliques': Obliques, 'ge-reperes': Reperes }); G.en3d({ 'ge-planisphere': Planisphere });
 })();

@@ -28,7 +28,7 @@ Partez du pôle Nord. Descendez jusqu'à l'équateur, suivez-le, puis remontez a
 <div class="dyn-fig">
 <div class="fig-titre">Un triangle trop ouvert</div>
 <div class="ge-triangle"></div>
-<p class="dyn-cap">La flèche est promenée sans jamais être tournée, comme l'axe d'un gyroscope. Comparez son orientation au départ et à l'arrivée.</p>
+<p class="dyn-cap">La flèche est promenée sans jamais être tournée, comme l'axe d'un gyroscope. Comparez son orientation au départ et à l'arrivée. On tourne le globe à la souris ou au doigt.</p>
 </div>
 
 La flèche raconte la même histoire autrement. On l'a transportée le plus honnêtement du monde, sans jamais la pivoter. Et elle revient tournée, précisément de l'angle en trop dans le triangle. Sur une feuille plate, elle serait revenue intacte.
@@ -48,7 +48,7 @@ Le cas le plus simple est un cône en papier. On enlève une part à un disque, 
 <div class="dyn-fig">
 <div class="fig-titre">Le gyroscope et la part manquante</div>
 <div class="ge-gyro"></div>
-<p class="dyn-cap">Une boucle qui contourne la pointe fait tourner la flèche. Une boucle à côté ne fait rien. Avec une part négative, on ajoute du papier&nbsp;: le cône devient une selle.</p>
+<p class="dyn-cap">Une boucle qui contourne la pointe fait tourner la flèche. Une boucle à côté ne fait rien. Avec une part négative, on ajoute du papier&nbsp;: le cône devient une selle, que l'on peut faire tourner.</p>
 </div>
 
 Partout ailleurs qu'à la pointe, le papier est plat. C'est du papier&nbsp;! La courbure est donc **concentrée en un point**. La flèche tourne exactement de l'angle de la part enlevée, quelle que soit la boucle, pourvu qu'elle fasse le tour. Si l'on ajoute du papier au lieu d'en enlever, elle tourne dans l'autre sens. On dit alors que la courbure est négative.
@@ -71,7 +71,7 @@ Et quand la courbure est étalée, comme sur une boule&nbsp;? On se ramène au c
 <div class="dyn-fig">
 <div class="fig-titre">La boule remplacée par un chapeau</div>
 <div class="ge-chapeau"></div>
-<p class="dyn-cap">Mettez le chapeau à plat, et lisez l'angle manquant. Il est proportionnel à l'aire de la calotte entourée.</p>
+<p class="dyn-cap">Mettez le chapeau à plat, et lisez l'angle manquant. Il est proportionnel à l'aire de la calotte entourée. La boule se tourne à la souris ou au doigt.</p>
 </div>
 
 L'angle dont tourne la flèche est proportionnel à **l'aire entourée**. Le coefficient de proportionnalité, c'est la courbure.
@@ -140,7 +140,7 @@ Voici la dernière façon de sentir la courbure, et la plus importante pour la p
 <div class="dyn-fig">
 <div class="fig-titre">Elles ne se sont rien dit</div>
 <div class="ge-voisines"></div>
-<p class="dyn-cap">Les deux fourmis avancent sans jamais tourner. Regardez leur distance, à droite.</p>
+<p class="dyn-cap">Les deux fourmis avancent sans jamais tourner. Regardez l'évolution de leur distance. La surface se tourne à la souris ou au doigt.</p>
 </div>
 
 Sur la feuille, elles gardent leur distance. Sur la boule, elles se rapprochent, de plus en plus vite. Sur la selle, elles s'éloignent. Une fourmi qui ignorerait la courbure jurerait qu'une **force** agit entre elles.
@@ -172,3 +172,4 @@ La version détaillée, avec les calculs, est dans [mes notes, partie 2 (PDF)](h
 <script src="/js/relat/outils.js"></script>
 <script src="/js/relatge/outils.js"></script>
 <script src="/js/relatge/courbure.js"></script>
+<script type="module" src="/js/relatge/espace.js"></script>

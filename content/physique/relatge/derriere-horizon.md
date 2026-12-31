@@ -68,7 +68,7 @@ Coupons cette carte par une ligne horizontale. C'est l'espace tout entier, à un
 <div class="dyn-fig">
 <div class="fig-titre">Le pont d'Einstein et Rosen</div>
 <div class="ge-pont"></div>
-<p class="dyn-cap">À gauche, la tranche choisie. À droite, la forme de l'espace à cet instant. Seule la surface compte, pas le vide autour.</p>
+<p class="dyn-cap">À gauche, la tranche choisie. À droite, la forme de l'espace à cet instant. Seule la surface compte, pas le vide autour. Tournez-la pour regarder dans le col.</p>
 </div>
 
 Einstein et Nathan Rosen ont trouvé ce pont en 1935. Wheeler lui a donné en 1957 un nom plus parlant, le **trou de ver**. Peut-on le traverser&nbsp;? Il s'ouvre, il s'élargit jusqu'au rayon $R\_S$, puis il se pince. La carte de Kruskal répond sans calcul&nbsp;: pour aller de la région I à la région III, il faudrait un trait plus penché que 45°. Même la lumière n'a pas le temps.
@@ -141,3 +141,4 @@ La version détaillée, avec les calculs, est dans [mes notes, partie 4 (PDF)](h
 <script src="/js/relat/outils.js"></script>
 <script src="/js/relatge/outils.js"></script>
 <script src="/js/relatge/derriere-horizon.js"></script>
+<script type="module" src="/js/relatge/espace.js"></script>
