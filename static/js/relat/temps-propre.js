@@ -1,5 +1,5 @@
 /* Relativité restreinte, diagrammes d'espace et de temps propre d'Epstein (physique/relatres/temps-propre). Nécessite outils.js.
-   ep-compteur, ep-deux, ep-regle, ep-symetrie, ep-jumeaux, ep-croisement, ep-trois, ep-cone */
+   ep-compteur, ep-deux, ep-regle, ep-symetrie, ep-jumeaux, ep-croisement, ep-trois, ep-fourmis, ep-voiture, ep-cone */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn, R = window.Rel;
@@ -129,33 +129,101 @@
     dessiner(); T.suivre(S, dessiner);
   }
 
-  /* ---------- le cylindre et le cône : pourquoi une pomme tombe ----------
-     À plat : profondeur d le long des rayons, temps le long des arcs de rayon ρ = 1/g + d.
-     Enroulé : le tour fait C0 à la hauteur de départ, le demi-angle α du cône vérifie sin α = g C0 / 2π. */
-  function Cone(host) {
-    var g = 0.09, s = 0, D0 = 0.7, H = 2.4, C0 = 7, z = T.duo(host), A = R.cad(z[0], [-0.5, 8.6, -3.2, 4.2], 'Le diagramme à plat : une ligne droite finit par rejoindre le sol, qui se courbe vers elle.', 380), B = R.cad(z[1], [-2.6, 2.6, -3.2, 1.6], 'Le même diagramme enroulé en cône.', 330), info = T.infos(host, 'La pomme lâchée suit une ligne droite. Elle est descendue de <b>0,00</b>, sans qu\'aucune force ne la tire.'), ctl = T.commandes(host);
-    T.sous(z[0], 'à plat'); T.sous(z[1], 'enroulé'); var eT = T.etq(A, 'branche', 0, 0, 's', C.bleu), eS = T.etq(A, 'sol', 0, 0, 's', '#8A5A3B'), eC = T.etq(A, 'temps →', 0.1, 1.1, 's', C.doux);
-    function plat(d, a) { if (g < 1e-4) return [a, -d]; var r0 = 1 / g, r = r0 + d; return [r * Math.sin(a * g), r0 - r * Math.cos(a * g)]; }   // a : longueur d'arc comptée à la hauteur d = 0
-    function chute(q) { if (g < 1e-4) return [0, q]; var r0 = 1 / g; return [Math.hypot(r0, q) - r0, Math.atan2(q, r0) / g]; }                    // chemin droit de longueur q → (d, a)
-    function rond3(d, a) { var sa = g * C0 / TAU, r = (g < 1e-4 ? C0 / TAU : (1 / g + d) * sa), psi = TAU * a / C0, zz = -d * Math.sqrt(1 - sa * sa); return [r * Math.sin(psi), zz - 0.28 * r * Math.cos(psi), Math.cos(psi) >= 0]; }
-    function ligneA(f, n, m, coul, ep, ti) { var xs = [], ys = [], k, q; for (k = 0; k <= n; k++) { q = f(m * k / n); xs.push(q[0]); ys.push(q[1]); } T.courbe(A, xs, ys, coul, ep, ti); }
-    function ligneB(f, n, m, coul, ep) { var k, q, p = null, c = B.ctx; for (k = 0; k <= n; k++) { q = f(m * k / n); if (p) { c.globalAlpha = q[2] && p[2] ? 1 : 0.22; T.trait(B, p[0], p[1], q[0], q[1], coul, ep); } p = q; } c.globalAlpha = 1; }
-    function fin() { return Math.min(8.2, g < 1e-4 ? 99 : Math.sqrt(2 * H / g + H * H)); }
+  /* ---------- deux fourmis de même vitesse : pourquoi un cône ----------
+     Un tour = un an. La fourmi du bas perd la fraction f du temps : sa piste est 1/(1 − f) fois plus longue. */
+  function fourmi(c, X, Y, ang, h, coul, a) {      // en pixels ; h : longueur du corps, ang : direction de la tête
+    var k; c.save(); c.globalAlpha = a; c.translate(X, Y); c.rotate(ang); c.strokeStyle = c.fillStyle = coul; c.lineWidth = Math.max(1.1, h / 16);
+    for (k = -1; k <= 1; k++) { c.beginPath(); c.moveTo((k * 0.2 - 0.05) * h, -0.36 * h); c.lineTo(k * 0.08 * h, 0); c.lineTo((k * 0.2 - 0.05) * h, 0.36 * h); c.stroke(); }
+    c.beginPath(); c.moveTo(0.58 * h, -0.2 * h); c.lineTo(0.34 * h, 0); c.lineTo(0.58 * h, 0.2 * h); c.stroke();
+    [[-0.32, 0.24, 0.17], [0, 0.14, 0.11], [0.29, 0.14, 0.13]].forEach(function (q) { c.beginPath(); c.ellipse(q[0] * h, 0, q[1] * h, q[2] * h, 0, 0, TAU); c.fill(); }); c.restore();
+  }
+  function Fourmis(host) {
+    var f = 0.25, s = 0, N = 4, R0 = 0.95, H = 2.3, z = T.duo(host), A = R.cad(z[0], [-2.75, 2.75, -1.95, 1.75], 'Deux fourmis tournent à la même vitesse autour d\'une surface évasée vers le bas.', 380), B = R.cad(z[1], [-1.3, 4.75, -1.75, 1.85], 'Les deux pistes déroulées : même chemin parcouru, mais des années plus longues en bas.', 380), info = T.infos(host, 'Même chemin parcouru, mais <b>0,0</b> ans au grenier et <b>0,0</b> ans à la cave.<br>La piste du bas est plus longue : la fourmi du bas <b>prend du retard</b>.'), ctl = T.commandes(host);
+    T.sous(z[0], 'les pistes, enroulées'); T.sous(z[1], 'les pistes, déroulées'); T.etq(A, 'grenier', -1.25, 1.35, 'e', C.bleu); var eC = T.etq(A, 'cave', 0, 0, 'e', C.rose), nb = [[], []], k;
+    T.etq(B, 'grenier', -0.42, 0.95, 'e', C.bleu); T.etq(B, 'cave', -0.42, -0.6, 'e', C.rose);
+    [0, 1].forEach(function (n) { for (k = 1; k <= N; k++) nb[n].push(T.etq(B, k + (k > 1 ? ' ans' : ' an'), 0, 0, null, n ? C.rose : C.bleu)); });
+    function pt(u, psi) { var r1 = R0 / (1 - f), r = R0 + (r1 - R0) * u, h = Math.sqrt(H * H - (r1 - R0) * (r1 - R0)); return [r * Math.sin(psi), 1.2 - h * u - 0.28 * r * Math.cos(psi), Math.cos(psi) >= 0]; }
+    function anneau(u, coul, ep) { var c = A.ctx, k, p = pt(u, 0), q; for (k = 1; k <= 72; k++) { q = pt(u, TAU * k / 72); c.globalAlpha = p[2] && q[2] ? 1 : 0.28; T.trait(A, p[0], p[1], q[0], q[1], coul, ep); p = q; } c.globalAlpha = 1; }
+    function marche(u, psi, coul) { var p = pt(u, psi), q = pt(u, psi + 0.02); fourmi(A.ctx, A.px(p[0]), A.py(p[1]), Math.atan2(A.py(q[1]) - A.py(p[1]), A.px(q[0]) - A.px(p[0])), Math.max(20, A.W * 0.075), coul, p[2] ? 1 : 0.35); }
     function dessiner() {
-      T.effacer(A); T.effacer(B); var u = Math.min(s, fin()), k, q, c, m = 8.3;
-      for (k = 0; k <= 8; k++) { var a0 = plat(-D0, k), a1 = plat(H, k); T.trait(A, a0[0], a0[1], a1[0], a1[1], '#E2E8F0', 1); }
-      [-D0, 0.8, 1.6].forEach(function (d) { ligneA(function (a) { return plat(d, a); }, 40, m, '#E2E8F0', 1); });
-      ligneA(function (a) { return plat(0, a); }, 40, m, '#BBD0E0', 2); ligneA(function (a) { return plat(H, a); }, 40, m, '#8A5A3B', 3.4);
-      ligneA(function (a) { return plat(0, a); }, 40, u, C.bleu, 3.4); T.trait(A, 0, 0, u, 0, C.rose, 3.4); q = plat(0, u); T.rond(A, q[0], q[1], 6.5, C.bleu, '#fff'); T.rond(A, u, 0, 7, C.rouge, '#fff'); T.rond(A, 0, 0, 4, C.encre, '#fff');
-      eT.pose(plat(0, 4.4)[0] - 0.2, plat(0, 4.4)[1] + 0.45, 'e'); eT.voir(g > 0.03); eS.pose(plat(H, 3)[0], plat(H, 3)[1] - 0.38);
-      [-D0, 0, 0.8, 1.6].forEach(function (d) { ligneB(function (a) { return rond3(d, a); }, 72, C0, '#C3CFDB', 1.1); }); ligneB(function (a) { return rond3(H, a); }, 72, C0, '#8A5A3B', 3); for (k = 0; k < 14; k++) ligneB(function (d) { return rond3(d - D0, k * C0 / 14); }, 1, H + D0, '#D5DEE8', 1);
-      ligneB(function (a) { return rond3(0, a); }, 80, u, C.bleu, 3.2); ligneB(function (l) { var p = chute(l); return rond3(p[0], p[1]); }, 80, u, C.rose, 3.4);
-      q = rond3(0, u); T.rond(B, q[0], q[1], q[2] ? 6 : 4, q[2] ? C.bleu : '#A9C0D1', '#fff'); c = chute(u); q = rond3(c[0], c[1]); T.rond(B, q[0], q[1], q[2] ? 7 : 4.5, q[2] ? C.rouge : '#E3B3B0', '#fff');
-      info.innerHTML = g < 0.003 ? 'Sans gravité, le diagramme est un cylindre. La pomme lâchée <b>reste où elle est</b>.' : 'La pomme lâchée suit une ligne droite. Elle est descendue de ' + b(nf(c[0], 2)) + ', sans qu\'aucune force ne la tire.';
+      T.effacer(A); T.effacer(B); var u = Math.min(s, N), a = [u, u * (1 - f)], c = A.ctx, k, p, q;
+      for (k = 0; k < 12; k++) { p = pt(0, TAU * k / 12); q = pt(1, TAU * k / 12); c.globalAlpha = p[2] ? 1 : 0.35; T.trait(A, p[0], p[1], q[0], q[1], k ? '#D5DEE8' : C.encre, k ? 1 : 2.2); } c.globalAlpha = 1;
+      anneau(0, C.bleu, 3); anneau(1, C.rose, 3); p = pt(1, -TAU / 4); eC.pose(p[0] - 0.12, p[1] - 0.32);
+      marche(0, TAU * a[0], C.bleu); marche(1, TAU * a[1], C.rose);
+      [[0.95, 1, C.bleu], [-0.6, 1 / (1 - f), C.rose]].forEach(function (l, n) {
+        T.trait(B, 0, l[0], 4.6, l[0], '#D5DEE8', 9); T.trait(B, 0, l[0], u, l[0], l[2], 3); T.trait(B, 0, l[0] - 0.22, 0, l[0] + 0.22, C.encre, 2.2);
+        for (k = 1; k <= N; k++) { var x = k * l[1], v = x <= 4.5; if (v) T.trait(B, x, l[0] - 0.2, x, l[0] + 0.2, l[2], 2.4); nb[n][k - 1].voir(v); if (v) { nb[n][k - 1].pose(x, l[0] - 0.45); nb[n][k - 1].e.style.opacity = x <= u + 1e-6 ? 1 : 0.4; } }
+      });
+      T.trait(B, u, 0.24, u, -0.34, C.vert, 1.8, [4, 4]); fourmi(B.ctx, B.px(u), B.py(0.95), 0, Math.max(20, B.W * 0.075), C.bleu, 1); fourmi(B.ctx, B.px(u), B.py(-0.6), 0, Math.max(20, B.W * 0.075), C.rose, 1);
+      info.innerHTML = 'Même chemin parcouru' + (f < 0.005 ? ' : ' : ', mais ') + b(nf(a[0], 1)) + ' ans au grenier et ' + b(nf(a[1], 1)) + ' ans à la cave.<br>' + (f < 0.005 ? 'Les deux pistes sont égales : les fourmis restent <b>côte à côte</b>.' : 'La piste du bas est plus longue : la fourmi du bas <b>prend du retard</b>.');
     }
-    D.slider(ctl, 'ralentissement du temps vers le bas', 0, 0.14, 0.005, g, function (x) { return x < 0.003 ? 'aucun' : nf(x * 100, 0) + ' %'; }, function (x) { g = x; dessiner(); });
-    var an = T.animer(host, function (dt) { s += 1.5 * dt; if (s > fin() + 2.5) s = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) s = 9; dessiner(); T.suivre([A, B], dessiner);
+    D.slider(ctl, 'temps perdu à la cave', 0, 0.45, 0.01, f, function (x) { return x < 0.005 ? 'aucun' : nf(x * 100, 0) + ' %'; }, function (x) { f = x; dessiner(); });
+    var an = T.animer(host, function (dt) { s += 0.3 * dt; if (s > N + 0.8) s = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) s = N; dessiner(); T.suivre([A, B], dessiner);
   }
 
-  T.poser({ 'ep-compteur': Compteur, 'ep-deux': Deux, 'ep-regle': Regle, 'ep-symetrie': Symetrie, 'ep-jumeaux': Jumeaux, 'ep-croisement': Croisement, 'ep-trois': Trois, 'ep-cone': Cone });
+  /* ---------- le cylindre et le cône, à plat (scène A) et enroulés (scène B) ----------
+     À plat : profondeur d le long des rayons, temps le long des arcs de rayon ρ = 1/g + d.
+     Enroulé : le tour fait C0 à la hauteur de départ, le demi-angle α du cône vérifie sin α = g C0 / 2π. */
+  function nappe(A, B, g0) {
+    var D0 = 0.7, H = 2.4, C0 = 7, o = { g: g0, H: H };
+    o.plat = function (d, a) { if (o.g < 1e-4) return [a, -d]; var r0 = 1 / o.g, r = r0 + d; return [r * Math.sin(a * o.g), r0 - r * Math.cos(a * o.g)]; };   // a : longueur d'arc comptée à la hauteur d = 0
+    o.inverse = function (X, Y) { if (o.g < 1e-4) return [-Y, X]; var r0 = 1 / o.g; return [Math.hypot(X, r0 - Y) - r0, Math.atan2(X, r0 - Y) / o.g]; };         // point du plan → (d, a)
+    o.rond3 = function (d, a) { var sa = o.g * C0 / TAU, r = (o.g < 1e-4 ? C0 / TAU : (1 / o.g + d) * sa), psi = TAU * a / C0, zz = -d * Math.sqrt(1 - sa * sa); return [r * Math.sin(psi), zz - 0.28 * r * Math.cos(psi), Math.cos(psi) >= 0]; };
+    o.ligneA = function (f, n, m, coul, ep, ti) { var xs = [], ys = [], k, q; for (k = 0; k <= n; k++) { q = f(m * k / n); xs.push(q[0]); ys.push(q[1]); } T.courbe(A, xs, ys, coul, ep, ti); };
+    o.ligneB = function (f, n, m, coul, ep) { var k, q, p = null, c = B.ctx; for (k = 0; k <= n; k++) { q = f(m * k / n); if (p) { c.globalAlpha = q[2] && p[2] ? 1 : 0.22; T.trait(B, p[0], p[1], q[0], q[1], coul, ep); } p = q; } c.globalAlpha = 1; };
+    o.duree = function (h) { return Math.min(8.2, o.g < 1e-4 ? 99 : Math.sqrt(2 * h / o.g + h * h)); };      // chemin droit pour descendre de h
+    o.fond = function () {
+      var k, m = 8.3; T.effacer(A); T.effacer(B);
+      for (k = 0; k <= 8; k++) { var a0 = o.plat(-D0, k), a1 = o.plat(H, k); T.trait(A, a0[0], a0[1], a1[0], a1[1], '#E2E8F0', 1); }
+      [-D0, 0.8, 1.6].forEach(function (d) { o.ligneA(function (a) { return o.plat(d, a); }, 40, m, '#E2E8F0', 1); });
+      o.ligneA(function (a) { return o.plat(0, a); }, 40, m, '#BBD0E0', 2); o.ligneA(function (a) { return o.plat(H, a); }, 40, m, '#8A5A3B', 3.4);
+      [-D0, 0, 0.8, 1.6].forEach(function (d) { o.ligneB(function (a) { return o.rond3(d, a); }, 72, C0, '#C3CFDB', 1.1); }); o.ligneB(function (a) { return o.rond3(H, a); }, 72, C0, '#8A5A3B', 3); for (k = 0; k < 14; k++) o.ligneB(function (d) { return o.rond3(d - D0, k * C0 / 14); }, 1, H + D0, '#D5DEE8', 1);
+    };
+    return o;
+  }
+  function pcent(x) { return x < 0.003 ? 'aucun' : nf(x * 100, 0) + ' %'; }
+
+  /* ---------- une petite voiture sur le cône : les deux côtés roulent autant ---------- */
+  function Voiture(host) {
+    var s = 0, droit = true, L = 1.25, E = 0.4, z = T.duo(host), A = R.cad(z[0], [-0.9, 8.6, -3.2, 4.2], 'À plat : la voiture roule tout droit, ou braque pour suivre la piste courbe.', 380), B = R.cad(z[1], [-2.6, 2.6, -3.2, 1.6], 'La même voiture sur le cône.', 330), N = nappe(A, B, 0.09), info = T.infos(host, 'Pour rester à la même hauteur, il faut <b>braquer sans cesse vers le haut</b>.<br>Roues du haut : <b>0,0</b>. Roues du bas : <b>0,0</b>.'), ctl = T.commandes(host);
+    T.sous(z[0], 'à plat'); T.sous(z[1], 'enroulé'); var eT = T.etq(A, 'même hauteur', 0, 0, 'e', C.doux), eS = T.etq(A, 'sol', 0, 0, 's', '#8A5A3B');
+    function versB(p) { var q = N.inverse(p[0], p[1]); return N.rond3(q[0], q[1]); }
+    function lieu(q, e) { if (droit) return [q, -e]; return N.plat(e, q); }                                         // côté e (positif vers le bas) après un chemin q
+    function duree() { if (!droit || N.g < 1e-4) return 8.2; var r0 = 1 / N.g, a = r0 + N.H, c = r0 + E + 0.1; return Math.min(8.2, Math.sqrt(a * a - c * c) - 0.8 * L); }   // la roue avant du bas touche le sol
+    function pave(x, y, th, x0, x1, y0, y1, fond, bord) {      // rectangle lié à la voiture, dessiné à plat et sur le cône
+      var c = Math.cos(th), n = Math.sin(th), P = [], k; [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].forEach(function (p, i, t) { var q = t[(i + 1) % 4]; for (k = 0; k < 4; k++) { var X = p[0] + (q[0] - p[0]) * k / 4, Y = p[1] + (q[1] - p[1]) * k / 4; P.push([x + X * c - Y * n, y + X * n + Y * c]); } });
+      R.poly(A, P, fond, bord, 1.2); var Q = P.map(versB); var mx = (x0 + x1) / 2, my = (y0 + y1) / 2, m = N.inverse(x + mx * c - my * n, y + mx * n + my * c); B.ctx.globalAlpha = N.rond3(m[0], m[1])[2] ? 1 : 0.3; R.poly(B, Q, fond, bord, 1.2); B.ctx.globalAlpha = 1;
+    }
+    function dessiner() {
+      N.fond(); var u = Math.min(s, duree()), p = lieu(u, 0), th = droit ? 0 : u * N.g, br = droit || N.g < 0.003 ? 0 : 0.12 + 3 * N.g, c = Math.cos(th), n = Math.sin(th), q = N.plat(0, 5.2);
+      [[-E, C.violet], [E, C.ocre]].forEach(function (r) { N.ligneA(function (l) { return lieu(l, r[0]); }, 60, u, r[1], 3); N.ligneB(function (l) { return versB(lieu(l, r[0])); }, 80, u, r[1], 3); });
+      [[-E, C.violet], [E, C.ocre]].forEach(function (r) { pave(p[0], p[1], th, -0.17, 0.17, -r[0] - 0.09, -r[0] + 0.09, r[1]); var X = L * 0.62, Y = -r[0]; pave(p[0] + X * c - Y * n, p[1] + X * n + Y * c, th + br, -0.17, 0.17, -0.09, 0.09, r[1]); });
+      pave(p[0], p[1], th, -0.3, L - 0.17, -0.3, 0.3, C.rose, '#fff'); pave(p[0], p[1], th, 0.42, 0.68, -0.23, 0.23, '#fff');
+      eT.pose(q[0], q[1] + 0.5); eT.voir(N.g > 0.05 && droit); q = N.plat(N.H, 3); eS.pose(q[0], q[1] - 0.38);
+      var hb = droit ? [u, u] : [u * (1 - N.g * E), u * (1 + N.g * E)], d = N.inverse(p[0], p[1])[0];
+      info.innerHTML = (N.g < 0.003 ? 'Sur un cylindre, rouler droit suffit pour <b>rester à la même hauteur</b>.' : droit ? 'Volant droit, la voiture est descendue de ' + b(nf(d, 1)) + '.' : 'Pour rester à la même hauteur, il faut <b>braquer sans cesse vers le haut</b>.') + '<br>Roues du haut : ' + b(nf(hb[0], 1)) + '. Roues du bas : ' + b(nf(hb[1], 1)) + '.';
+    }
+    T.choix(T.boutons(ctl), [[true, 'Volant droit'], [false, 'Rester à la même hauteur']], true, function (x) { droit = x; s = an.anime ? 0 : 6; dessiner(); });
+    D.slider(ctl, 'ralentissement du temps vers le bas', 0, 0.14, 0.005, N.g, pcent, function (x) { N.g = x; dessiner(); });
+    var an = T.animer(host, function (dt) { s += 1.3 * dt; if (s > duree() + 2) s = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) s = 6; dessiner(); T.suivre([A, B], dessiner);
+  }
+
+  /* ---------- la pomme : une ligne droite sur le cône ---------- */
+  function Cone(host) {
+    var s = 0, z = T.duo(host), A = R.cad(z[0], [-0.5, 8.6, -3.2, 4.2], 'Le diagramme à plat : une ligne droite finit par rejoindre le sol, qui se courbe vers elle.', 380), B = R.cad(z[1], [-2.6, 2.6, -3.2, 1.6], 'Le même diagramme enroulé en cône.', 330), N = nappe(A, B, 0.09), info = T.infos(host, 'La pomme lâchée suit une ligne droite. Elle est descendue de <b>0,00</b>, sans qu\'aucune force ne la tire.'), ctl = T.commandes(host);
+    T.sous(z[0], 'à plat'); T.sous(z[1], 'enroulé'); var eT = T.etq(A, 'branche', 0, 0, 's', C.bleu), eS = T.etq(A, 'sol', 0, 0, 's', '#8A5A3B'); T.etq(A, 'temps →', 0.1, 1.1, 's', C.doux);
+    function chute(q) { return N.inverse(q, 0); }                    // chemin droit de longueur q → (d, a)
+    function dessiner() {
+      N.fond(); var u = Math.min(s, N.duree(N.H)), q, c = chute(u);
+      N.ligneA(function (a) { return N.plat(0, a); }, 40, u, C.bleu, 3.4); T.trait(A, 0, 0, u, 0, C.rose, 3.4); q = N.plat(0, u); T.rond(A, q[0], q[1], 6.5, C.bleu, '#fff'); T.rond(A, u, 0, 7, C.rouge, '#fff'); T.rond(A, 0, 0, 4, C.encre, '#fff');
+      q = N.plat(0, 4.4); eT.pose(q[0] - 0.2, q[1] + 0.45, 'e'); eT.voir(N.g > 0.03); q = N.plat(N.H, 3); eS.pose(q[0], q[1] - 0.38);
+      N.ligneB(function (a) { return N.rond3(0, a); }, 80, u, C.bleu, 3.2); N.ligneB(function (l) { var p = chute(l); return N.rond3(p[0], p[1]); }, 80, u, C.rose, 3.4);
+      q = N.rond3(0, u); T.rond(B, q[0], q[1], q[2] ? 6 : 4, q[2] ? C.bleu : '#A9C0D1', '#fff'); q = N.rond3(c[0], c[1]); T.rond(B, q[0], q[1], q[2] ? 7 : 4.5, q[2] ? C.rouge : '#E3B3B0', '#fff');
+      info.innerHTML = N.g < 0.003 ? 'Sans gravité, le diagramme est un cylindre. La pomme lâchée <b>reste où elle est</b>.' : 'La pomme lâchée suit une ligne droite. Elle est descendue de ' + b(nf(c[0], 2)) + ', sans qu\'aucune force ne la tire.';
+    }
+    D.slider(ctl, 'ralentissement du temps vers le bas', 0, 0.14, 0.005, N.g, pcent, function (x) { N.g = x; dessiner(); });
+    var an = T.animer(host, function (dt) { s += 1.5 * dt; if (s > N.duree(N.H) + 2.5) s = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) s = 9; dessiner(); T.suivre([A, B], dessiner);
+  }
+
+  T.poser({ 'ep-compteur': Compteur, 'ep-deux': Deux, 'ep-regle': Regle, 'ep-symetrie': Symetrie, 'ep-jumeaux': Jumeaux, 'ep-croisement': Croisement, 'ep-trois': Trois, 'ep-fourmis': Fourmis, 'ep-voiture': Voiture, 'ep-cone': Cone });
 })();

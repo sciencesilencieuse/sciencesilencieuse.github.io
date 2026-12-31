@@ -100,9 +100,35 @@ La page sur [le paradoxe des jumeaux](../jumeaux/) raconte la même histoire ave
 
 C'est la plus belle page du livre, et elle dépasse la relativité restreinte. Près du sol, le temps passe un peu moins vite qu'en altitude. L'effet est infime&nbsp;: de la tête aux pieds, un dix-millionième de milliardième. Epstein montre que **cela suffit à faire tomber les pommes**.
 
-Enroulons le diagramme, avec le temps qui tourne et l'espace le long de l'axe. On obtient un cylindre. Un objet immobile en fait le tour, sans fin. Maintenant, ralentissons le temps vers le bas&nbsp;: il faut alors parcourir plus de chemin pour vieillir d'autant, et le cylindre s'évase. C'est un **cône**.
+### Pourquoi un cône&nbsp;: deux fourmis font la course
 
-Sur ce cône, une pomme qu'on lâche fait ce que fait tout objet livré à lui-même. Elle va tout droit.
+Enroulons le diagramme, avec le temps qui tourne et l'espace le long de l'axe. On obtient un cylindre. Un objet immobile en fait le tour, sans fin, et chaque tour le vieillit d'autant.
+
+Plaçons deux jumeaux immobiles, l'un au grenier, l'autre à la cave. Epstein les remplace par deux **fourmis**. Comme tout avance dans l'espace-temps à la même vitesse, elles marchent exactement au même pas. Sur un cylindre, elles restent côte à côte et vieillissent ensemble.
+
+Or on veut que celle de la cave vieillisse moins vite. Impossible de la ralentir&nbsp;: tout le monde a la même vitesse. Il ne reste qu'une solution, **allonger sa piste**. Le bas du cylindre s'évase, et c'est un **cône**. Un stade d'athlétisme fait pareil&nbsp;: à vitesse égale, le coureur du couloir extérieur prend du retard dans le virage.
+
+<div class="dyn-fig">
+<div class="fig-titre">Même pas, pas le même âge</div>
+<div class="ep-fourmis"></div>
+<p class="dyn-cap">Un tour vaut un an. À droite, les deux pistes sont déroulées&nbsp;: les fourmis sont toujours au même niveau, car elles ont marché autant, mais les années de la cave sont plus longues à parcourir. Mettez le curseur sur «&nbsp;aucun&nbsp;» pour retrouver le cylindre.</p>
+</div>
+
+### Pourquoi on descend&nbsp;: une voiture qui roule droit
+
+Posons maintenant sur le cône une petite voiture, volant bien droit. L'idée vient d'un [article de Rickard Jonsson](https://arxiv.org/abs/0708.2381), sur une surface cousine de celle d'Epstein. Les roues de gauche et les roues de droite sont nos deux fourmis&nbsp;: elles roulent autant les unes que les autres. Mais celles du bas ont une piste plus longue, donc elles prennent du retard sur le tour. **La voiture pivote vers le bas**, sans que personne ne touche au volant.
+
+<div class="dyn-fig">
+<div class="fig-titre">Volant droit, et pourtant elle descend</div>
+<div class="ep-voiture"></div>
+<p class="dyn-cap">En violet, la trace des roues du haut&nbsp;; en ocre, celle des roues du bas. Volant droit, les deux traces ont la même longueur. Pour rester à la même hauteur, il faut que les roues du bas roulent davantage, donc braquer.</p>
+</div>
+
+Essayez «&nbsp;Rester à la même hauteur&nbsp;»&nbsp;: il faut braquer vers le haut, tout le temps. C'est ce que fait la branche avec la pomme, et le sol avec nous. La force que nous sentons sous nos pieds ne nous empêche pas d'être tirés vers le bas. Elle nous **détourne de la ligne droite**.
+
+### La pomme
+
+Une pomme qu'on lâche fait ce que fait tout objet livré à lui-même. Elle va tout droit. Et sur le cône, aller tout droit, c'est tomber.
 
 <div class="dyn-fig">
 <div class="fig-titre">Aller tout droit, et tomber</div>
@@ -120,6 +146,8 @@ Au niveau de la branche, le temps court sur un arc de rayon $\rho$. La pomme par
 <p>$$d=\sqrt{\rho^2+c^2t^2}-\rho\approx\frac{c^2t^2}{2\rho}$$</p>
 
 C'est $\frac12gt^2$ si $\rho=c^2/g$. Pour la Terre, $\rho$ vaut environ une année-lumière&nbsp;: le cône est presque un cylindre. Mais en une seconde, la pomme parcourt 300 000 km le long du temps, et cela suffit pour descendre de 4,9 mètres.
+
+Un vrai cône correspond à une pesanteur uniforme. Autour de la Terre, elle faiblit avec l'altitude, et la surface s'évase plutôt comme le pavillon d'une trompette.
 
 </details>
 
