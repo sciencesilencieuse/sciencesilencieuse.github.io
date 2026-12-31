@@ -162,7 +162,7 @@ Sur une carte de Minkowski, un point est un évènement, un endroit et un instan
 <div class="dyn-fig">
 <div class="fig-titre">Se croiser sans se rencontrer</div>
 <div class="ep-croisement"></div>
-<p class="dyn-cap">À droite, surveillez l'instant où Bob franchit le point de croisement, puis celui où Alice arrive vraiment devant lui.</p>
+<p class="dyn-cap">Avancez étape par étape. Chez Epstein, Bob franchit d'abord le point de croisement, seul&nbsp;; Alice n'arrive devant lui qu'ensuite.</p>
 </div>
 
 C'était déjà vrai des retrouvailles des jumeaux, plus haut&nbsp;: un seul point à gauche, deux points distants de 2 ans à droite.

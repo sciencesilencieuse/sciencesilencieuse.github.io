@@ -18,3 +18,8 @@
     line-height: 1;
     vertical-align: 0.18em;
 }
+.dyn-btns button:disabled
+{
+    opacity: 0.4;
+    cursor: default;
+}

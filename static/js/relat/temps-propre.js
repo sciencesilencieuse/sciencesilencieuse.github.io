@@ -100,19 +100,31 @@
   }
 
   /* ---------- deux lignes qui se croisent ne se rencontrent pas ---------- */
-  function Croisement(host) {
-    var v = 0.6, t = 0, d = 2, z = T.duo(host), A = R.cad(z[0], [-0.5, 5.2, -0.6, 5.4], 'Minkowski : le croisement des lignes est la rencontre.', 330), B = R.cad(z[1], [-0.5, 5.2, -0.6, 5.4], 'Epstein : le croisement des lignes n\'est pas la rencontre.', 330), info = T.infos(host, '<b>Alice passe devant Bob.</b> À gauche, un seul point. À droite, deux points à la même distance, à des hauteurs différentes.'), ctl = T.commandes(host);
+  function Croisement(host) {      // trois arrêts : le départ, Bob au croisement des lignes, la rencontre
+    var v = 0.6, t = 0, d = 2, e = 0, continu = false, pause = 0, EPS = 1e-6, z = T.duo(host), A = R.cad(z[0], [-0.5, 5.2, -0.6, 5.4], 'Minkowski : le croisement des lignes est la rencontre.', 330), B = R.cad(z[1], [-0.5, 5.2, -0.6, 5.4], 'Epstein : le croisement des lignes n\'est pas la rencontre.', 330), info = T.infos(host, 'Chez Epstein, Bob franchit le point où les lignes se croisent. Alice est encore à la distance <b>0,0</b> de lui : <b>il ne s\'y passe rien</b>.'), ctl = T.commandes(host);
     T.sous(z[0], 'Minkowski'); T.sous(z[1], 'Epstein'); T.etq(A, 'notre temps', 0.12, 5.2, 's', C.doux); T.etq(B, 'temps propre', 0.12, 5.2, 's', C.doux);[A, B].forEach(function (S) { T.etq(S, 'espace', 5.1, -0.33, 'e', C.doux); T.etq(S, 'Bob', 1.85, 4.9, 'e', C.bleu); }); var a1 = T.etq(A, 'Alice', 0, 0, 's', C.rose), a2 = T.etq(B, 'Alice', 0, 0, 's', C.rose);
     function dessiner() {
       T.effacer(A); T.effacer(B); var w = lent(v), u = Math.min(t, 5), m = d / v;
       [A, B].forEach(function (S, n) { var f = n ? w : 1; R.quadrillage(S, 0, 5, 0, 5); T.trait(S, 0, 0, 5.2, 0, C.gris, 1.2); T.trait(S, 0, 0, 0, 5.4, C.gris, 1.2); T.trait(S, d, 0, d, 5, '#CBDCE8', 2.4); T.trait(S, 0, 0, 5 * v, 5 * f, '#E9CFDC', 2.4); T.trait(S, d, 0, d, u, C.bleu, 4); T.trait(S, 0, 0, u * v, u * f, C.rose, 4); });
-      if (t >= m) { T.rond(A, d, m, 12, 'rgba(0,108,101,.25)', C.vert); T.rond(B, d, m, 12, 'rgba(0,108,101,.25)', C.vert); T.rond(B, d, m * w, 12, 'rgba(0,108,101,.25)', C.vert); T.trait(B, d + 0.0, m * w, d, m, C.vert, 2, [4, 4]); }
+      var bob = u >= m * w - EPS, vu = u >= m - EPS; if (bob && !vu) { T.rond(B, d, m * w, 13, 'rgba(184,104,10,.15)', C.ocre); [A, B].forEach(function (S, n) { T.trait(S, u * v, n ? u * w : u, d, u, C.ocre, 2, [4, 4]); }); }
+      if (vu) { T.rond(A, d, m, 12, 'rgba(0,108,101,.25)', C.vert); T.rond(B, d, m, 12, 'rgba(0,108,101,.25)', C.vert); T.rond(B, d, m * w, 12, 'rgba(0,108,101,.25)', C.vert); T.trait(B, d + 0.0, m * w, d, m, C.vert, 2, [4, 4]); }
       T.rond(A, d, u, 6.5, C.bleu, '#fff'); T.rond(B, d, u, 6.5, C.bleu, '#fff'); T.rond(A, u * v, u, 6.5, C.rose, '#fff'); T.rond(B, u * v, u * w, 6.5, C.rose, '#fff');
       a1.pose(Math.min(4.1, 4.6 * v + 0.25), 4.45); a2.pose(Math.min(4.1, 4.6 * v + 0.2), 4.6 * w - 0.35);
-      info.innerHTML = u >= m * w && u < m - 0.02 ? 'À droite, Bob a déjà franchi le point où les lignes se croisent. Alice n\'est pas là : <b>rien ne s\'y passe</b>.' : t >= m ? '<b>Alice passe devant Bob.</b> À gauche, un seul point. À droite, deux points à la même distance, à des hauteurs différentes.' : 'Bob est immobile à la distance 2. Alice vient vers lui.';
+      info.innerHTML = bob && !vu ? 'Chez Epstein, Bob ' + (u > m * w + 0.02 ? 'a franchi' : 'franchit') + ' le point où les lignes se croisent. Alice est encore à la distance ' + b(nf(d - u * v, 1)) + ' de lui : <b>il ne s\'y passe rien</b>.' : vu ? '<b>Alice passe devant Bob.</b> Un seul point chez Minkowski, mais deux points chez Epstein, à des hauteurs différentes.' : 'Bob est immobile à la distance 2. Alice vient vers lui.';
+      bP.disabled = t < EPS; bS.textContent = vu ? '↺ Recommencer' : 'Étape suivante ›'; bC.textContent = continu ? '❚❚ Pause' : '▶ En continu';
     }
-    D.slider(ctl, 'vitesse d\'Alice', 0.45, 0.95, 0.01, v, R.txt, function (x) { v = x; dessiner(); });
-    var an = T.animer(host, function (dt) { t += 0.8 * dt; if (t > 7) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = 5; dessiner(); T.suivre([A, B], dessiner);
+    function arrets() { return [0, d / v * lent(v), d / v]; }
+    function aller(k) { continu = false; e = k; if (T.calme || k === 0) { t = arrets()[k]; an.marche(false); dessiner(); } else an.marche(true); }
+    function pas(dt) {
+      var q = arrets(), k, t0 = t;
+      if (!continu) { t += D.clamp(q[e] - t, -3 * dt, dt); if (Math.abs(q[e] - t) < EPS) { t = q[e]; an.marche(false); } }
+      else if (pause > 0) pause -= dt;
+      else { t += 0.8 * dt; for (k = 1; k < 3; k++) if (t0 < q[k] - EPS && t >= q[k] - EPS) { t = q[k]; pause = 2.5; } if (t > 6) { t = 0; pause = 1; } }
+      dessiner();
+    }
+    var bts = T.boutons(ctl), bP = D.bouton(bts, '‹ Étape précédente', function () { var q = arrets(), k = 2; while (k > 0 && q[k] > t - EPS) k--; aller(k); }), bS = D.bouton(bts, '', function () { var q = arrets(), k = 0; while (k < 3 && q[k] < t + EPS) k++; aller(k % 3); }), bC = D.bouton(bts, '', function () { continu = !continu; e = null; pause = 0; an.marche(continu); dessiner(); });
+    D.slider(ctl, 'vitesse d\'Alice', 0.45, 0.95, 0.01, v, R.txt, function (x) { v = x; if (e !== null && !an.anime) t = arrets()[e]; dessiner(); });
+    var an = T.animer(host, pas, null, false); dessiner(); T.suivre([A, B], dessiner);
   }
 
   /* ---------- trois observateurs : les angles ne s'ajoutent pas ---------- */
