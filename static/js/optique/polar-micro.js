@@ -3,8 +3,7 @@
                  po-tranches  l'onde traverse des plans d'atomes : chacun la retarde un peu
                  po-huygens   ondelettes sphériques et ellipsoïdales, rayon extraordinaire
                  po-calcite   l'image double, à travers un cristal et un polariseur que l'on tourne
-                 po-grille    un réseau de fils : les électrons ne se déplacent que le long des fils
-                 po-brewster  réflexion sur le verre selon la polarisation
+   La grille de fils et le reflet sur le verre sont dans polar3d.js.
    Nécessite dynsys.js et optique/commun.js. */
 (function () {
   'use strict';
@@ -278,74 +277,5 @@
     var b = D.bouton(p, 'Poser un polariseur sur le cristal', function () { P.pol = !P.pol; b.textContent = P.pol ? 'Retirer le polariseur' : 'Poser un polariseur sur le cristal'; rangee(); dessiner(); });
     D.observer(host, function () { if (S.mesurer()) { page = null; dessiner(); } });
     dessiner(); D.reserver(info, 'L\'image extraordinaire est décalée selon la <b>petite diagonale</b> du losange.');
-  });
-
-  /* ================================================================ 5. la grille de fils */
-  O.figure('po-grille', function (host) {
-    var S = carre(host, 0.42, 'Un champ électrique oblique arrive sur une grille de fils verticaux : seule sa composante horizontale traverse.'), E = O.etiquettes(S), t = 0, P = { a: 40 };
-    function dessiner(dt) {
-      t += dt * 2.6;
-      var c = S.ctx, W = S.W, H = S.H, f = Math.cos(t), s = Math.sin(P.a * RAD), co = Math.cos(P.a * RAD), cy = H * 0.53, R = Math.min(H * 0.36, W * 0.115), X = [W * 0.14, W * 0.5, W * 0.86], k, j;
-      c.clearRect(0, 0, W, H);
-      [X[0], X[2]].forEach(function (x) { c.strokeStyle = '#DDE4EC'; c.lineWidth = 1; c.beginPath(); c.arc(x, cy, R, 0, TAU); c.stroke(); });
-      trait(c, X[0] - R * s, cy + R * co, X[0] + R * s, cy - R * co, 'rgba(11,79,124,.35)', 1.2, [4, 4]);
-      O.fleche(c, X[0], cy, X[0] + R * s * f, cy - R * co * f, BL, 3, 10);
-      for (k = -4; k <= 4; k++) {
-        var x = X[1] + k * R * 0.32, h = R * 1.15; c.strokeStyle = '#C98F5A'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, cy - h); c.lineTo(x, cy + h); c.stroke();
-        for (j = -2; j <= 2; j++) boule(c, x + 1.2 * s * Math.sin(t), cy + j * h * 0.42 + R * 0.2 * co * Math.sin(t), 2.7, MA, '#fff');
-      }
-      O.fleche(c, X[0] + R * 1.12, cy, X[1] - R * 1.55, cy, GR, 1.6, 8); O.fleche(c, X[1] + R * 1.5, cy, X[2] - R * 1.12, cy, GR, 1.6, 8);
-      trait(c, X[2] - R * s, cy, X[2] + R * s, cy, 'rgba(0,108,101,.35)', 1.2, [4, 4]);
-      O.fleche(c, X[2], cy, X[2] + R * s * f, cy, VE, 3, 10);
-      E.pose('a', X[0], 9, 'champ incident', BL); E.pose('b', X[1], 9, 'fils métalliques', '#8A5A2B'); E.pose('c', X[2], 9, 'champ transmis', VE);
-    }
-    var g = O.grille(host), info = el('p', 'fig-val dyn-info');
-    D.slider(g, 'angle entre le champ et les fils', 0, 90, 1, P.a, deg, function (v) { P.a = v; dire(); });
-    host.appendChild(info);
-    function dire() { info.innerHTML = 'La grille transmet <b>' + nf(100 * Math.pow(Math.sin(P.a * RAD), 2), 0) + '&nbsp;%</b> de l\'intensité' + (P.a === 0 ? '&nbsp;: un champ parallèle aux fils est arrêté.' : P.a === 90 ? '&nbsp;: un champ perpendiculaire aux fils passe.' : '.'); dessiner(0); }
-    dire(); D.reserver(info, 'La grille transmet <b>100&nbsp;%</b> de l\'intensité&nbsp;: un champ perpendiculaire aux fils passe.');
-    O.animer(host, [S], dessiner);
-  });
-
-  /* ================================================================ 6. Brewster */
-  O.figure('po-brewster', function (host) {
-    var duo = el('div', 'dyn-duo'), h1 = el('div'), h2 = el('div'); duo.appendChild(h1); duo.appendChild(h2); host.appendChild(duo);
-    var A = carre(h1, 0.86, 'Un rayon arrive sur du verre ; les électrons du verre oscillent perpendiculairement au rayon réfracté.'), G = carre(h2, 0.86, 'Part de la lumière réfléchie en fonction de l\'angle d\'incidence, pour les deux polarisations.'), EA = O.etiquettes(A), EG = O.etiquettes(G);
-    var P = { i: 40, m: 'plan', n: 1.5 }, t = 0;
-    function R(i, n) { var ci = Math.cos(i), r = Math.asin(Math.sin(i) / n), cr = Math.cos(r), s = (ci - n * cr) / (ci + n * cr), p = (n * ci - cr) / (n * ci + cr); return { s: s * s, p: p * p, r: r }; }
-    function dessiner(dt) {
-      t += dt * 3;
-      var c = A.ctx, W = A.W, H = A.H, x = W / 2, y = H * 0.52, L = H * 0.46, i = P.i * RAD, q = R(i, P.n), ref = P.m === 'plan' ? q.p : q.s, col = P.m === 'plan' ? MA : BL, k, f = Math.sin(t);
-      c.clearRect(0, 0, W, H); c.fillStyle = 'rgba(103,190,214,.18)'; c.fillRect(0, y, W, H - y); trait(c, 0, y, W, y, '#0E7490', 1.5); trait(c, x, y - L, x, y + L, '#94A3B8', 1, [4, 4]);
-      var I = [-Math.sin(i), -Math.cos(i)], Rf = [Math.sin(i), -Math.cos(i)], T = [Math.sin(q.r), Math.cos(q.r)];
-      O.fleche(c, x + L * I[0], y + L * I[1], x, y, col, 3.4, 11);
-      c.globalAlpha = Math.max(0.12, Math.min(1, Math.sqrt(ref) * 1.6)); if (ref > 2e-4) O.fleche(c, x, y, x + L * Rf[0], y + L * Rf[1], col, 0.8 + 5 * Math.sqrt(ref), 11); c.globalAlpha = 1;
-      if (ref <= 2e-4) trait(c, x, y, x + L * Rf[0], y + L * Rf[1], '#94A3B8', 1.2, [3, 5]);
-      O.fleche(c, x, y, x + L * T[0], y + L * T[1], col, 3.2 * Math.sqrt(1 - ref), 11);
-      // électrons du verre : ils oscillent selon le champ du rayon réfracté
-      for (k = 1; k <= 4; k++) {
-        var u = L * k * 0.2, ex = x + u * T[0], ey = y + u * T[1], g = 9 * Math.sin(t - k * 0.8);
-        if (P.m === 'plan') { trait(c, ex - 11 * T[1], ey + 11 * T[0], ex + 11 * T[1], ey - 11 * T[0], 'rgba(184,104,10,.6)', 1.4); boule(c, ex + g * T[1], ey - g * T[0], 4, AM, '#fff'); }
-        else { boule(c, ex, ey, 4 + 1.4 * Math.sin(t - k * 0.8), AM, '#fff'); }
-      }
-      c.strokeStyle = GR; c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, L * 0.36, -Math.PI / 2 - i, -Math.PI / 2); c.stroke();
-      EA.pose('i', x - 0.5 * L * Math.sin(i / 2), y - 0.5 * L * Math.cos(i / 2), nf(P.i, P.i % 1 ? 1 : 0) + '°', GR, { t: '0.8em' });
-      EA.pose('v', 6, H - 8, 'verre', '#0E7490', { ax: 0, ay: 1 });
-      EA.pose('r', W - 4, 6, ref < 2e-4 ? 'réflexion nulle' : 'réfléchi&nbsp;: ' + nf(100 * ref, ref < 0.1 ? 1 : 0) + '&nbsp;%', col, { ax: 1, ay: 0 });
-      // courbes
-      c = G.ctx; W = G.W; H = G.H; var ox = 34, oy = H - 24, w = W - ox - 8, h = oy - 18; c.clearRect(0, 0, W, H);
-      function X(d) { return ox + w * d / 90; } function Y(v) { return oy - h * v; }
-      trait(c, ox, oy, W - 4, oy, '#94A3B8', 1.2); trait(c, ox, oy, ox, 12, '#94A3B8', 1.2);
-      [['s', BL], ['p', MA]].forEach(function (z) { c.strokeStyle = z[1]; c.lineWidth = 2.4; c.beginPath(); for (var d = 0; d <= 89.9; d += 0.5) { var v = R(d * RAD, P.n)[z[0]]; if (d) c.lineTo(X(d), Y(v)); else c.moveTo(X(d), Y(v)); } c.stroke(); boule(c, X(P.i), Y(q[z[0]]), 4.5, z[1], '#fff'); });
-      var ib = Math.atan(P.n) / RAD; trait(c, X(ib), oy, X(ib), Y(0.42), '#64748B', 1, [3, 4]);
-      EG.pose('b', X(ib), Y(0.44), 'Brewster<br>' + nf(ib, 1) + '°', GR, { ay: 1, t: '0.8em' });
-      EG.pose('y', ox + 6, 4, 'part réfléchie', GR, { ax: 0, ay: 0, t: '0.8em' }); EG.pose('x', W - 6, oy + 5, 'angle d\'incidence', GR, { ax: 1, ay: 0, t: '0.8em' });
-      EG.pose('u', ox - 5, Y(1), '1', GR, { ax: 1, t: '0.8em' }); EG.pose('z', ox - 5, Y(0), '0', GR, { ax: 1, t: '0.8em' }); EG.pose('d', X(30), oy + 5, '30°', GR, { ay: 0, t: '0.8em' });
-    }
-    var g = O.grille(host);
-    var s = D.slider(g, 'angle d\'incidence', 0, 88, 0.1, P.i, function (v) { return nf(v, 1) + '°'; }, function (v) { P.i = Math.round(v * 10) / 10; dessiner(0); });
-    O.choix(g.parentNode, [['plan', 'champ dans le plan de la figure'], ['perp', 'champ perpendiculaire']], P.m, function (v) { P.m = v; dessiner(0); });
-    var p = el('p', 'dyn-btns'); g.parentNode.appendChild(p); D.bouton(p, 'Angle de Brewster', function () { P.i = 56.3; s.set(56.3); dessiner(0); });
-    O.animer(host, [A, G], dessiner, p);
   });
 })();

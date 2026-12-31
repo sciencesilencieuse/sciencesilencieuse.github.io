@@ -155,7 +155,7 @@ Partons du sel de cuisine&nbsp;: un cube où alternent deux sortes d'ions. Rempl
 <div class="dyn-fig">
 <div class="fig-titre">Des ions plats, tous parallèles</div>
 <div class="po-ions"></div>
-<p class="dyn-cap">Faites tourner le bloc à la souris ou au doigt. Les distances et les angles sont ceux de la vraie calcite&nbsp;: une arête mesure 0,64&nbsp;nanomètre. Seule la taille des boules est réduite, pour que l'on voie à travers. Les deux flèches croisées sont les polarisations possibles d'un rayon qui vient vers nous, d'autant plus longues que les électrons y répondent bien (l'écart est très exagéré).</p>
+<p class="dyn-cap">Faites tourner le bloc à la souris ou au doigt&nbsp;; un double-clic ramène la vue de départ. Les distances et les angles sont ceux de la vraie calcite&nbsp;: une arête mesure 0,64&nbsp;nanomètre. Seule la taille des boules est réduite, pour que l'on voie à travers. Les deux flèches croisées sont les polarisations possibles d'un rayon qui vient vers nous, d'autant plus longues que les électrons y répondent bien (l'écart est très exagéré).</p>
 </div>
 
 Les électrons sont plus mobiles dans le plan des ions. Le champ de la lumière décale les électrons de chaque oxygène, qui devient un petit dipôle et agit sur ses deux voisins. Si le champ est dans le plan du triangle, les trois oxygènes se renforcent en moyenne. S'il lui est perpendiculaire, les trois dipôles sont côte à côte et se contrarient. William Lawrence Bragg a retrouvé ainsi les deux indices de la calcite en 1924, à partir de la position des atomes et de la réponse de chacun.
@@ -200,7 +200,7 @@ Prenons des fils métalliques parallèles, plus serrés que la longueur d'onde. 
 <div class="dyn-fig">
 <div class="fig-titre">Ce qui traverse une grille</div>
 <div class="po-grille"></div>
-<p class="dyn-cap">Les électrons (en magenta) courent le long des fils sous l'effet de la composante verticale du champ, qui est arrêtée.</p>
+<p class="dyn-cap">Les électrons (en magenta) courent le long des fils sous l'effet de la composante verticale du champ, qui est arrêtée. L'onde réfléchie n'est pas dessinée. On tourne la scène à la souris ou au doigt&nbsp;; un double-clic ramène la vue de départ.</p>
 </div>
 
 **La lumière transmise vibre donc perpendiculairement aux fils.** C'est le contraire de l'image souvent donnée, celle d'une corde qui oscille entre les barreaux d'une clôture&nbsp;: la corde passe entre les barreaux quand elle vibre le long d'eux, l'onde lumineuse quand elle vibre en travers.
@@ -228,7 +228,7 @@ La lumière réfléchie est émise par les électrons du verre, que le rayon ré
 <div class="dyn-fig">
 <div class="fig-titre">Réflexion sur le verre</div>
 <div class="po-brewster"></div>
-<p class="dyn-cap">En orangé, les électrons du verre, qui oscillent perpendiculairement au rayon réfracté. À l'angle de Brewster, le rayon réfléchi partirait dans leur direction d'oscillation&nbsp;: il s'éteint, pour cette polarisation seulement.</p>
+<p class="dyn-cap">En orangé, les électrons du verre, qui oscillent perpendiculairement au rayon réfracté. Autour du premier, l'anneau montre ce qu'il émet dans chaque direction&nbsp;: beaucoup sur les côtés, rien le long de son oscillation (en tirets). À l'angle de Brewster, le rayon réfléchi tombe dans ce creux et s'éteint, pour cette polarisation seulement. On tourne la scène à la souris ou au doigt.</p>
 </div>
 
 <div class="bloc bloc-prop">
@@ -409,10 +409,10 @@ Il n'y a ici aucun axe, contrairement au scotch&nbsp;: tourner le tube sur lui-m
 <div class="dyn-fig">
 <div class="fig-titre">La lumière tourne dans le sirop</div>
 <div class="po-sucre"></div>
-<p class="dyn-cap">Sous le tube, la direction de vibration du rouge, du vert et du bleu, vue par quelqu'un qui reçoit la lumière, à la distance indiquée. Les couleurs sont calculées, sans la teinte propre du sirop. La dispersion est celle du saccharose, très voisine.</p>
+<p class="dyn-cap">Tournez autour du tube, à la souris, au doigt ou en changeant la hauteur de votre œil&nbsp;: les bandes défilent, comme quand on tourne le polariseur. Dessous, la direction de vibration du rouge, du vert et du bleu, vue par quelqu'un qui reçoit la lumière, à la distance indiquée. Les couleurs sont calculées, sans la teinte propre du sirop. La dispersion est celle du saccharose, très voisine.</p>
 </div>
 
-**Pourquoi voit-on des couleurs de côté, sans analyseur&nbsp;?** Le liquide diffuse un peu de lumière, et un électron n'émet rien dans la direction de son oscillation. Là où le rouge vibre vers vous, il ne vous envoie rien&nbsp;; là où il vibre en travers de votre regard, il est au plus fort. Votre position joue le rôle de l'analyseur. Comme chaque couleur a sa direction, chaque endroit du tube a sa teinte.
+**Pourquoi voit-on des couleurs de côté, sans analyseur&nbsp;?** Le liquide diffuse un peu de lumière, et un électron n'émet rien dans la direction de son oscillation. Là où le rouge vibre vers vous, il ne vous envoie rien&nbsp;; là où il vibre en travers de votre regard, il est au plus fort. Votre position joue le rôle de l'analyseur&nbsp;: regardez le tube d'en haut plutôt que de côté, et chaque teinte est remplacée par sa complémentaire. Comme chaque couleur a sa direction, chaque endroit du tube a sa teinte.
 
 **Pourquoi des bandes obliques&nbsp;?** À une distance donnée de l'entrée, le champ a la même direction en haut et en bas du tube, et l'on attendrait des bandes verticales. Mais le tube rempli se comporte comme une lentille&nbsp;: les rayons qui viennent à votre œil du haut et du bas n'ont pas traversé le liquide sous le même angle. Vous regardez donc le haut et le bas de deux directions un peu différentes, et la même teinte s'y trouve un peu plus loin ou un peu plus près.
 
@@ -475,7 +475,8 @@ Il n'y a ici aucun axe, contrairement au scotch&nbsp;: tourner le tube sur lui-m
 <script src="/js/dynsys.js"></script>
 {{< script "js/optique/commun.js" >}}
 {{< script "js/optique/polar-micro.js" >}}
-{{< script "js/optique/polar-ions.js" >}}
 {{< script "js/optique/polar-onde.js" >}}
 {{< script "js/optique/polar-exp.js" >}}
+{{< script "js/optique/polar3d.js" "module" >}}
+{{< script "js/optique/polar-ions3d.js" "module" >}}
 {{< script "js/legendes.js" >}}

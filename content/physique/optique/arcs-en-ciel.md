@@ -19,7 +19,7 @@ La vidéo construit l'arc-en-ciel avec de petites modélisations en VPython, un 
 
 {{< youtube-plus id="AmoV0LIUjTk" ratio="16x9" width="800" shadow="true" rounded="true" >}}
 
-Les deux animations qui suivent en reprennent les deux idées&nbsp;: ce qui se passe dans une goutte, puis ce que l'on voit quand il y en a des millions.
+Les animations qui suivent en reprennent les deux idées&nbsp;: ce qui se passe dans une goutte, puis ce que l'on voit quand il y en a des millions.
 
 ## Dans une goutte
 
@@ -72,7 +72,15 @@ Avec **deux réflexions** dans la goutte, l'angle passe par un minimum, vers 51�
 
 ## Dans le ciel
 
-L'angle de 42° se mesure à partir du **point antisolaire**, la direction exactement opposée au Soleil, où se trouve l'ombre de votre tête. Toutes les gouttes situées à 42° de cette direction envoient du rouge vers votre œil. L'ensemble de ces directions est un cercle.
+L'angle de 42° se mesure à partir du **point antisolaire**, la direction exactement opposée au Soleil, où se trouve l'ombre de votre tête. Toutes les gouttes situées à 42° de cette direction envoient du rouge vers votre œil, qu'elles soient à dix mètres ou à un kilomètre. L'ensemble de ces directions est un cône dont votre œil est le sommet, et un cône vu de son sommet est un cercle.
+
+<div class="dyn-fig">
+<div class="fig-titre">Le cône de l'arc-en-ciel, vu de l'extérieur</div>
+<div class="oa-cone"></div>
+<p class="dyn-cap">La pluie tombe, et une goutte n'est colorée que pendant qu'elle traverse le cône&nbsp;: les gouttes passent, l'arc reste. Trois d'entre elles sont grossies, avec la lumière qu'elles reçoivent et la couleur qu'elles nous envoient. On tourne la scène à la souris ou au doigt&nbsp;; un double-clic ramène la vue de départ.</p>
+</div>
+
+Voici maintenant ce que voit l'œil placé au sommet du cône.
 
 <div class="dyn-fig">
 <div class="fig-titre">Un ciel de pluie, goutte après goutte</div>
@@ -100,4 +108,5 @@ Au fond de la goutte, le rayon de l'arc-en-ciel arrive avec un angle de 40°. Or
 <script src="/js/dynsys.js"></script>
 {{< script "js/optique/commun.js" >}}
 {{< script "js/optique/arcenciel.js" >}}
+{{< script "js/optique/arcenciel3d.js" "module" >}}
 {{< script "js/legendes.js" >}}

@@ -2,7 +2,7 @@
    Conteneurs :  po-scotch   bandes de scotch entre deux polariseurs, couleurs calculées
                  po-miroir   ce que l'on voit dans un miroir, un œil fermé, avec des lunettes polarisées
                  po-cinema   deux images superposées, séparées par les lunettes, tête penchée ou non
-                 po-sucre    rotation de la polarisation dans une solution de glucose, vue de côté
+   Le tube de sirop est dans polar3d.js.
    Nécessite dynsys.js et optique/commun.js. */
 (function () {
   'use strict';
@@ -308,75 +308,5 @@
     host.appendChild(info);
     D.observer(host, function () { if (S.mesurer()) { vues = null; dessiner(); } });
     dessiner(); D.reserver(info, 'Le sens de rotation du champ ne dépend pas de l\'inclinaison de la tête&nbsp;: <b>chaque œil ne reçoit que son image</b>.');
-  });
-
-  /* ================================================================ 4. le sucre
-     Une solution de glucose fait tourner la polarisation de [α](λ)·z·c. On suppose la dispersion [α] ∝ 1/(λ² − λ0²), λ0 = 146 nm,
-     et [α] = 52,7° par dm et par g/cm³ dans le jaune. Le liquide diffuse un peu de lumière sur le côté : un électron n'émet pas
-     le long de son oscillation, la part diffusée vers l'observateur est donc cos²(θ − ε), où θ est l'angle du champ avec la verticale et
-     ε l'inclinaison du regard dans le liquide, après réfraction à l'entrée du tube (rayon arrivant à la hauteur y : ε = i − r). */
-  O.figure('po-sucre', function (host) {
-    var etroit = (host.clientWidth || 600) < 480, LONG = 10, NZ = 420, NY = 56, N = etroit ? 5 : 8;   // tube de 10 dm
-    var S = toile(host, etroit ? 0.56 : 0.27, 'Un tube d\'eau sucrée traversé par une lumière blanche polarisée, vu de côté : des bandes colorées obliques le parcourent.'), E = O.etiquettes(S);
-    var S2 = toile(host, etroit ? 0.23 : 0.115, 'Direction de vibration du rouge, du vert et du bleu en plusieurs points du tube.'), E2 = O.etiquettes(S2);
-    S.cv.style.borderRadius = '14px'; S.cv.style.boxShadow = '0 8px 26px rgba(15,23,42,.28)'; S2.wrap.style.marginTop = '0.7em';
-    var P = { a: 0, c: 70, b: 90 }, tmp = document.createElement('canvas'), im, C = null, eps = [], ROSE = '#E0559B', CIEL = '#8EC5EE', TROIS = [[650, '#D92B2B'], [540, '#12924A'], [450, '#2456D6']], j;
-    tmp.width = NZ; tmp.height = NY; im = tmp.getContext('2d').createImageData(NZ, NY);
-    for (j = 0; j < NY; j++) { var q = 1 - 2 * (j + 0.5) / NY; eps.push(Math.asin(q) - Math.asin(q / 1.45)); }
-    function tour(l) { var u = l * l / 1e6; return 52.7 * (0.34744 - 0.0213) / (u - 0.0213) * P.c / 100; }   // degrés par dm
-    function calculer() {
-      C = []; var rho = O.L.map(function (l) { return 2 * RAD * tour(l) * LONG; });
-      for (var i = 0; i < NZ; i++) { var s = [0, 0, 0, 0, 0, 0]; for (var k = 0; k < rho.length; k++) { var co = Math.cos(rho[k] * i / NZ), si = Math.sin(rho[k] * i / NZ), p = O.P[k]; for (var n = 0; n < 3; n++) { s[n] += p[n] * co; s[n + 3] += p[n] * si; } } C.push(s); }
-    }
-    function filtre(c, x, y, r, a, col, fond) {
-      c.fillStyle = fond; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.strokeStyle = col; c.lineWidth = 2.2; c.stroke();
-      O.double(c, x, y, 0.8 * r * Math.sin(a * RAD), -0.8 * r * Math.cos(a * RAD), col, 2.4, 9);
-    }
-    function dessiner() {
-      if (!C) calculer();
-      var c = S.ctx, W = S.W, H = S.H, d = im.data, o = 0, i, n, g;
-      for (var y = 0; y < NY; y++) {
-        var ph = 2 * (P.a * RAD - eps[y]), cp = Math.cos(ph), sp = Math.sin(ph), v = 1 - 2 * (y + 0.5) / NY, f = 0.25 + 0.75 * Math.sqrt(1 - v * v);
-        for (i = 0; i < NZ; i++, o += 4) {
-          var s = C[i], u = O.versRGB([0, 1, 2].map(function (n) { return f * (0.5 + 0.5 * (s[n] * cp - s[n + 3] * sp)); })); d[o] = u[0]; d[o + 1] = u[1]; d[o + 2] = u[2]; d[o + 3] = 255;
-        }
-      }
-      tmp.getContext('2d').putImageData(im, 0, 0);
-      g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0A0F1C'); g.addColorStop(1, '#141B2D'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-      var ym = etroit ? H * 0.38 : H * 0.47, r = etroit ? W * 0.07 : W * 0.045, x0 = etroit ? W * 0.2 : W * 0.17, x1 = etroit ? W * 0.8 : W * 0.83, R = etroit ? W * 0.075 : W * 0.05, xp = x0 - r - (etroit ? 10 : 22), xa = x1 + r + (etroit ? 10 : 22);
-      // le faisceau, puis le tube
-      c.fillStyle = 'rgba(255,250,225,.55)'; c.fillRect(0, ym - 3, x0, 6);
-      c.save(); c.shadowColor = 'rgba(160,190,255,.35)'; c.shadowBlur = 18; c.fillStyle = '#000'; c.beginPath(); c.roundRect(x0, ym - R, x1 - x0, 2 * R, 7); c.fill(); c.restore();
-      c.save(); c.beginPath(); c.roundRect(x0, ym - R, x1 - x0, 2 * R, 7); c.clip(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(tmp, x0, ym - R, x1 - x0, 2 * R);
-      g = c.createLinearGradient(0, ym - R, 0, ym + R); g.addColorStop(0.06, 'rgba(255,255,255,0)'); g.addColorStop(0.17, 'rgba(255,255,255,.34)'); g.addColorStop(0.27, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(x0, ym - R, x1 - x0, 2 * R); c.restore();
-      c.strokeStyle = 'rgba(203,213,225,.75)'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x0, ym - R, x1 - x0, 2 * R, 7); c.stroke();
-      // les deux polariseurs ; celui de sortie prend la couleur transmise
-      var I = O.L.map(function (l) { return Math.pow(Math.cos((P.a + tour(l) * LONG - P.b) * RAD), 2); }), u = O.versRGB(O.somme(I));
-      c.fillStyle = O.css(u, 0.75); c.fillRect(xa, ym - 3, W - xa, 6);
-      filtre(c, xp, ym, r, P.a, CIEL, '#1E2A40'); filtre(c, xa, ym, r, P.b, '#fff', O.css(u)); c.strokeStyle = ROSE; c.lineWidth = 2.6; c.beginPath(); c.arc(xa, ym, r, 0, TAU); c.stroke();
-      var T = { t: '0.82em', ay: 0, ombre: false }, yl = ym + Math.max(r, R) + 8;
-      E.pose('p', xp, yl, 'polariseur', CIEL, T); E.pose('a', xa, yl, 'analyseur', '#F08DB9', T); E.pose('t', (x0 + x1) / 2, etroit ? H - 30 : yl, 'solution de glucose, 1 m, vue de côté', '#CBD5E1', T);
-      // les cadrans
-      c = S2.ctx; W = S2.W; H = S2.H; c.clearRect(0, 0, W, H); var rr = Math.max(2, Math.min((H - 26) / 2, (x1 - x0) / N * 0.42)), yy = rr + 4;
-      for (i = 0; i < N; i++) {
-        var z = i / (N - 1), x = x0 + rr * 0.4 + (x1 - x0 - rr * 0.8) * z; c.fillStyle = '#F8FAFC'; c.strokeStyle = '#CBD5E1'; c.lineWidth = 1.2; c.beginPath(); c.arc(x, yy, rr, 0, TAU); c.fill(); c.stroke();
-        TROIS.forEach(function (q) { var a = (P.a + tour(q[0]) * LONG * z) * RAD; O.double(c, x, yy, 0.86 * rr * Math.sin(a), -0.86 * rr * Math.cos(a), q[1], 2, 6); });
-        E2.pose('z' + i, x, yy + rr + 4, i === N - 1 ? '100 cm' : Math.round(100 * z) + '', GR, { t: '0.78em', ay: 0 });
-      }
-      info.innerHTML = P.c ? 'Au bout, le <b style="color:#D92B2B">rouge</b> a tourné de ' + Math.round(tour(650) * LONG) + '°, le <b style="color:#12924A">vert</b> de ' + Math.round(tour(540) * LONG) + '° et le <b style="color:#2456D6">bleu</b> de ' + Math.round(tour(450) * LONG) + '°.' : 'Dans l\'eau pure, la polarisation ne tourne pas&nbsp;: pas de couleurs.';
-    }
-    var g = O.grille(host), info = el('p', 'fig-val dyn-info');
-    var sa = D.slider(g, 'direction du polariseur', 0, 180, 1, P.a, deg, function (v) { tourner(false); P.a = v; dessiner(); });
-    var sc = D.slider(g, 'glucose dissous', 0, 80, 1, P.c, function (v) { return Math.round(v) + ' g pour 100 mL'; }, function (v) { P.c = v; C = null; dessiner(); });
-    D.slider(g, 'direction de l\'analyseur', 0, 180, 1, P.b, deg, function (v) { P.b = v; dessiner(); });
-    var p = el('p', 'dyn-btns'); g.parentNode.appendChild(p); host.appendChild(info);
-    var avant = 0, self = { surveille: host, visible: true, anime: false, pas: function () { var t = performance.now(), dt = Math.min(0.5, (t - avant) / 1000); avant = t; P.a = (P.a + 24 * dt) % 180; sa.set(P.a); dessiner(); } };
-    function tourner(oui) { self.anime = oui; bt.textContent = oui ? 'Arrêter le polariseur' : 'Tourner le polariseur'; if (oui) { avant = performance.now(); D.lancer(); } }
-    var bt = D.bouton(p, 'Tourner le polariseur', function () { tourner(!self.anime); });
-    D.bouton(p, 'Eau pure', function () { P.c = 0; sc.set(0); C = null; dessiner(); });
-    D.bouton(p, 'Sirop', function () { P.c = 70; sc.set(70); C = null; dessiner(); });
-    D.enregistrer(self);
-    D.observer(host, function () { var a = S.mesurer(), b = S2.mesurer(); if (a || b) dessiner(); });
-    dessiner(); D.reserver(info, 'Au bout, le rouge a tourné de 1000°, le vert de 1000° et le bleu de 1000°.');
   });
 })();
