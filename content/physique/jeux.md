@@ -311,7 +311,7 @@ Pour une petite inclinaison, l'épaisseur d'air est de l'ordre de $a\alpha$ et l
 
 Pour $m = 400$&nbsp;g, $a = 3{,}75$&nbsp;cm et une inclinaison de départ de 6°, on obtient $t_0\approx 100$&nbsp;s, ce qui est la durée observée. C'est cette loi que suit l'animation, avec une durée raccourcie.
 
-La vraie cadence ne devient pas infinie. Pour suivre la formule jusqu'au bout, le centre devrait descendre plus vite qu'en chute libre, ce qu'une table ne peut pas imposer, elle qui ne sait que pousser. Le disque perd le contact environ un centième de seconde avant la fin, à quelques centaines de tours par seconde.
+La vraie cadence ne devient pas infinie. Pour suivre la formule jusqu'au bout, le centre devrait descendre plus vite qu'en chute libre, ce qu'une table ne peut pas imposer, elle qui ne sait que pousser. D'après cette loi, le disque perd le contact un à deux millièmes de seconde avant la fin, quand le point de contact fait une centaine de tours par seconde.
 </details>
 
 L'explication était belle, et l'expérience l'a en grande partie démentie. Quelques mois plus tard, Ger van den Engh et ses collègues font tourner des disques dans le vide, et ils s'arrêtent à peu près au même moment. L'essentiel de l'énergie part dans le contact lui-même, par frottement de roulement et de petits glissements. L'air ne pourrait dominer que dans les derniers instants. L'emballement, lui, ne dépend pas du coupable&nbsp;: dès que l'énergie baisse, la cadence monte.
