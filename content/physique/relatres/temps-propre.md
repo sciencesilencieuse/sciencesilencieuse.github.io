@@ -114,6 +114,25 @@ La lumière porte de l'énergie, donc elle [pèse](../masse-photon/#peser-de-l-e
 
 Catastrophe&nbsp;: la lumière irait donc moins vite à la cave&nbsp;? Toute la relativité repose sur l'idée que chacun mesure la même vitesse *c*. Einstein s'en sort par une pirouette. Si la lumière traîne, et que l'habitant de la cave ne remarque rien, c'est que **sa montre traîne d'autant**. Et avec elle son cœur, ses pensées, tout. Ce n'est pas la lumière qui ralentit, c'est le temps.
 
+<details class="encadre calcul">
+<summary class="encadre-titre">De combien&nbsp;? Les deux triangles d'Epstein</summary>
+
+Un faisceau de hauteur $h$ part à l'horizontale. En haut, une durée $T$ s'écoule. En bas, il ne s'écoule que $T-\Delta T$. Cherchons $\Delta T/T$.
+
+<div class="schema"><div class="sch-wrap"><div class="sch-card" style="--w:350px"><p class="sch-h"><b>Le front penche</b></p><div class="sch-fig" style="--w:350px"><svg viewBox="0 0 370 176" role="img" aria-label="Le bord du haut du faisceau a pris de l'avance sur le bord du bas : le front est penché, et dessine un triangle rectangle de côtés h et c fois delta T."><path d="M36 40L320 40L286 140L36 140Z" fill="#E0A21B" fill-opacity="0.13"/><path d="M320 40L286 140L320 140Z" fill="#006C65" fill-opacity="0.2"/><line x1="83.3" y1="40" x2="77.7" y2="140" stroke="#E0A21B" stroke-width="1.1"/><line x1="130.7" y1="40" x2="119.3" y2="140" stroke="#E0A21B" stroke-width="1.1"/><line x1="178.0" y1="40" x2="161.0" y2="140" stroke="#E0A21B" stroke-width="1.1"/><line x1="225.3" y1="40" x2="202.7" y2="140" stroke="#E0A21B" stroke-width="1.1"/><line x1="272.7" y1="40" x2="244.3" y2="140" stroke="#E0A21B" stroke-width="1.1"/><line x1="36.0" y1="40" x2="36.0" y2="140" stroke="#E0A21B" stroke-width="4"/><line x1="36" y1="40" x2="309.0" y2="40.0" stroke="#6B4FA0" stroke-width="3"/><path d="M320 40L309.0 45.0L309.0 35.0Z" fill="#6B4FA0"/><line x1="36" y1="140" x2="275.0" y2="140.0" stroke="#B8680A" stroke-width="3"/><path d="M286 140L275.0 144.9L275.0 135.1Z" fill="#B8680A"/><line x1="320.0" y1="40" x2="320.0" y2="140" stroke="#006C65" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="286.0" y1="140" x2="320.0" y2="140" stroke="#006C65" stroke-width="3"/><line x1="320.0" y1="40" x2="286.0" y2="140" stroke="#E0A21B" stroke-width="4"/><path d="M320 82A42 42 0 0 1 306.5 79.8" fill="none" stroke="#006C65" stroke-width="1.6"/></svg><span class="sch-l" style="left:48.1%;top:12.5%;color:#6B4FA0">$cT$</span><span class="sch-l" style="left:40.5%;top:90.9%;color:#B8680A">$c\,(T-\Delta T)$</span><span class="sch-l" style="left:82.4%;top:90.9%;color:#006C65">$c\,\Delta T$</span><span class="sch-l s" style="left:89.2%;top:51.1%;color:#006C65">$h$</span><span class="sch-l" style="left:83.6%;top:58.5%;color:#006C65">$\theta$</span></div><p class="sch-n">le haut a pris une avance $c\,\Delta T$</p></div><div class="sch-card" style="--w:275px"><p class="sch-h"><b>La vitesse penche</b></p><div class="sch-fig" style="--w:275px"><svg viewBox="0 0 290 176" role="img" aria-label="La vitesse du faisceau, penchée du même angle : un triangle rectangle de côtés c et g fois T."><path d="M30 50L230 50L230 118Z" fill="#006C65" fill-opacity="0.2"/><line x1="30.0" y1="50" x2="230.0" y2="50" stroke="#006C65" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="230" y1="50" x2="230.0" y2="107.0" stroke="#B3261E" stroke-width="3"/><path d="M230 118L225.1 107.0L234.9 107.0Z" fill="#B3261E"/><line x1="30" y1="50" x2="217.7" y2="113.8" stroke="#E0A21B" stroke-width="4"/><path d="M230 118L215.8 119.4L219.6 108.3Z" fill="#E0A21B"/><path d="M86 50A56 56 0 0 1 83.0 68.0" fill="none" stroke="#006C65" stroke-width="1.6"/></svg><span class="sch-l" style="left:44.8%;top:18.2%;color:#006C65">$c$</span><span class="sch-l s" style="left:82.8%;top:47.7%;color:#B3261E">$gT$</span><span class="sch-l" style="left:33.8%;top:34.7%;color:#006C65">$\theta$</span></div><p class="sch-n">elle a pris une vitesse de chute $gT$</p></div></div><p class="schema-cap">Deux triangles rectangles avec le même angle $\theta$. Le second est le premier, tourné d'un quart de tour et agrandi. Les angles sont énormément exagérés.</p></div>
+
+**Le front.** Le bord du haut a parcouru $cT$, celui du bas $c\\,(T-\Delta T)$. Le haut a donc une avance $c\\,\Delta T$, et le front penche.
+
+**La vitesse.** La lumière tombe comme une pomme. Après la durée $T$, elle a pris vers le bas la vitesse $gT$, en plus de sa vitesse $c$ vers l'avant.
+
+Or une onde avance toujours perpendiculairement à son front. Si le front penche d'un angle $\theta$, la vitesse penche du même angle. Les deux triangles sont **semblables**, et leurs côtés sont proportionnels&nbsp;:
+
+<p>$$\frac{c\,\Delta T}{h}=\frac{gT}{c}\qquad\text{donc}\qquad\frac{\Delta T}{T}=\frac{gh}{c^2}$$</p>
+
+La durée $T$ a disparu&nbsp;: le retard s'accumule toujours au même rythme. Et c'est exactement le résultat que donnera la fusée, un peu plus bas, avec un tout autre raisonnement. Ici la lumière traverse à l'horizontale, là-bas elle descend.
+
+</details>
+
 ### Parce que le plancher vient à la rencontre des éclairs
 
 On peut se demander si ce n'est pas un simple tour de passe-passe. La fusée d'Einstein montre que non. Dans une fusée qui accélère, on est plaqué au sol, et rien ne distingue cette poussée [du poids](../jumeaux/#de-l-acceleration-a-la-gravite). Ce qui arrive entre son plafond et son plancher doit donc arriver aussi entre un grenier et une cave.
@@ -135,7 +154,7 @@ Entre un plafond et un plancher distants de $h$, la lumière met environ $h/c$. 
 
 <p>$$\frac{\Delta T}{T}\approx\frac{v}{c}=\frac{gh}{c^2}$$</p>
 
-Pour dix mètres, c'est $10^{-15}$, soit une seconde en trente millions d'années. Cela se mesure&nbsp;: Pound et Rebka l'ont fait dès 1960, avec des rayons gamma, dans une tour de 22,5 mètres à Harvard. Des horloges atomiques ont ensuite vu l'écart entre deux étagères séparées de 33 centimètres.
+C'est bien ce que donnaient les deux triangles d'Epstein. Pour dix mètres, c'est $10^{-15}$, soit une seconde en trente millions d'années. Cela se mesure&nbsp;: Pound et Rebka l'ont fait dès 1960, avec des rayons gamma, dans une tour de 22,5 mètres à Harvard. Des horloges atomiques ont ensuite vu l'écart entre deux étagères séparées de 33 centimètres.
 
 </details>
 
