@@ -75,3 +75,7 @@
 })();
 </script>
 <script src="{{ "js/arrowfix.js" | relURL }}"></script>
+{{/* Textes des figures : lignes équilibrées, jamais coupées après un article ni dans une formule */}}
+{{ if and (findRE `dyn-|schema-cap|sch-[nh]|fig-|legende|figcaption|dynsys|class="anim` .RawContent 1) (not (in .RawContent "legendes.js")) }}
+<script src="{{ "js/legendes.js" | relURL }}{{ if not .Site.Params.disableAssetsBusting }}?{{ now.Unix }}{{ end }}"></script>
+{{ end }}

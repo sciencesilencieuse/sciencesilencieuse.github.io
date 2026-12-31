@@ -1,15 +1,24 @@
-/* legendes.js : coupe harmonieusement les légendes de figures (.schema-cap, .dyn-cap).
-   Pour chaque légende, on cherche parmi toutes les coupures possibles celle qui donne des lignes
-   de longueurs voisines, sans couper après un article ni dans une formule, et de préférence
-   après une ponctuation. Le calcul est refait quand la largeur change. */
+/* legendes.js : coupe harmonieusement les textes des figures, animations et schémas.
+   Chargé par layouts/partials/custom-footer.html sur toute page qui contient une figure.
+   - Légendes fixes (FIXES) : on cherche parmi toutes les coupures possibles celle qui donne des lignes
+     de longueurs voisines, sans couper après un article ni dans une formule, et de préférence
+     après une ponctuation. Le calcul est refait quand la largeur change.
+   - Textes réécrits par une animation (VIVANTS) : trop changeants pour ce calcul. On y rend insécables
+     les espaces interdites, et le navigateur équilibre les lignes (text-wrap: balance). */
 (function () {
     'use strict';
+    if (window.__legendes) return;
+    window.__legendes = true;
+
+    var FIXES = '.schema-cap,.dyn-cap,.legende,.tqc-sous,.po-sous,.fd-sous,.fig-titre,p.sch-n,p.sch-h',
+        VIVANTS = '.fig-val,.dyn-info,figcaption,span.sch-n,div.sch-n,.sch-rt,' +
+            '.anim-info,p[class$="-message"],p[class$="-info"],p[class$="-etat"],p[class$="-note"],div.tu-etat';   // pages d'algorithmique
 
     // jamais en fin de ligne
     var LIES = ("le la les l un une des du de d au aux à en et ou où ni y ce cet cette ces mon ma mes ton ta tes " +
         "son sa ses notre nos votre vos leur leurs que qu qui dont ne n se s si on il elle ils elles je nous vous " +
         "celui celle ceux celles chaque quelques deux trois quatre cinq six sept huit neuf dix par sur sous dans pour sans avec vers " +
-        "entre chez dès très trop plus moins aussi m").split(' ');
+        "entre chez dès très trop plus moins aussi m aucun aucune plusieurs certains certaines onze douze").split(' ');
     // à éviter
     var FAIBLES = ("est sont a ont était soit comme mais car donc puis quand lorsque depuis jusqu'à selon contre " +
         "tout tous toute toutes même mêmes autre autres pas peu bien tant après avant fait font peut doit").split(' ');
@@ -17,11 +26,13 @@
 
     var style = document.createElement('style');
     style.textContent =
-        '.schema-cap,.dyn-cap{text-wrap:balance}' +
-        '.schema-cap mjx-container,.dyn-cap mjx-container{white-space:nowrap}' +
+        ':is(' + FIXES + ',' + VIVANTS + '){text-wrap:balance}' +
+        '.dyn-info{font-variant-numeric:tabular-nums}' +      // les chiffres qui défilent ne déplacent pas les coupures
+        ':is(' + FIXES + ',' + VIVANTS + ') mjx-container{white-space:nowrap}' +
         // MathJax 4 glisse ses propres coupures entre les termes d'une formule
-        '.schema-cap mjx-break,.dyn-cap mjx-break{white-space:nowrap!important}' +
-        '.schema-cap.lg,.dyn-cap.lg{white-space:nowrap;text-wrap:nowrap}' +
+        ':is(' + FIXES + ',' + VIVANTS + ') mjx-break{white-space:nowrap!important}' +
+        '.lg:is(' + FIXES + '){white-space:nowrap;text-wrap:nowrap}' +
+        '.lg-nb{white-space:nowrap}' +
         '.lg-e.lg-c::after{content:"\\A";white-space:pre}';
     document.head.appendChild(style);
 
@@ -80,19 +91,70 @@
         return t;
     }
 
+    // coupure au milieu d'une formule écrite en texte (« r = 0,81 »), ou entre un nombre et son unité
+    var SIGNE = /^[=≈≃≠<>≤≥+−×÷∝±≪≫∈]+$/,
+        NOMBRE = /(^|[^\p{L}])[\d][\d.,\u202f\u00a0]*$/u,
+        UNITE = /^(%|‰|°C?|[kcmµnpMGTd]?(m|s|g|W|V|A|J|N|K|C|T|Hz|Pa|eV|F|H|L|Ω|mol|rad)([²³]|\/.*)?|min|h|ans?|jours?|secondes?|minutes?|heures?|mètres?|kilomètres?|millions?|milliards?)[.,;:)]?$/;
+    function formule(av, ap) {
+        var g = av.replace(/^[(«\s\u00a0]+/, ''), d = ap.replace(/[).,;:»\s\u00a0]+$/, '');
+        return SIGNE.test(g) || SIGNE.test(d) || /[=≈≠≤≥×]$/.test(g) || /^[=≈≠≤≥×]/.test(d) || (NOMBRE.test(g) && UNITE.test(d));
+    }
+
     function prix(av, ap) {
+        if (formule(av, ap)) return 60;
         if (/[.!?…](\s?»)?\)?$/.test(av)) return -3;
         if (/:$/.test(av) && /^◆/.test(ap)) return 4;   // « trois lignes : | S = 6 »
         if (/[;:]$/.test(av)) return -2.5;
         if (/,$/.test(av)) return -1.5;
         if (/^\(/.test(ap)) return -1;
-        var c = av.toLowerCase().replace(/[«»()\u00a0\s]/g, '').replace(/^.*['’]/, '');
-        if (lies.has(c) || /^\d+$/.test(c)) return 60;
+        var c = av.toLowerCase().replace(/[«»()]/g, '').replace(/[\u00a0\s]+$/, '').replace(/^.*[\u00a0\s'’]/, '');
+        if (lie(av) || /^\d+$/.test(c)) return 60;
         if (/^◆/.test(ap)) return 6;             // « la masse | m »
         if (faibles.has(c)) return 3;
         if (/◆$/.test(av)) return 3;             // « n | particules »
         if (/^(et|ou|mais|donc|car|puis|qui|que|dont|où|quand|pour|avec|sans|dans)$/.test(ap.toLowerCase())) return -0.7;
         return 0;
+    }
+
+    // le mot av ne doit jamais finir une ligne : article, préposition, pronom…
+    function lie(av) {
+        return lies.has(av.toLowerCase().replace(/[«»()]/g, '').replace(/[\u00a0\s]+$/, '').replace(/^.*[\u00a0\s'’]/, ''));
+    }
+
+    // texte vivant : espaces interdites rendues insécables, sans toucher aux nœuds eux-mêmes
+    function souder(p) {
+        var w = document.createTreeWalker(p, NodeFilter.SHOW_ALL, {
+                acceptNode: function (n) { return n.parentElement && n.parentElement.closest('mjx-container') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+            }), plat = '', ou = [], n, k;
+        while (w.nextNode()) {
+            n = w.currentNode;
+            if (n.nodeType === 3) for (k = 0; k < n.data.length; k++) { plat += n.data[k]; ou.push([n, k]); }
+            else if (n.nodeType === 1 && n.nodeName.toLowerCase() === 'mjx-container') { plat += '◆'; ou.push(null); }
+            else if (n.nodeType === 1 && /^(BR|P|DIV|LI)$/.test(n.nodeName)) { plat += '\n'; ou.push(null); }
+        }
+        var mots = [], re = /[^ \n\t]+/g, m;
+        while ((m = re.exec(plat))) mots.push([m.index, m[0]]);
+        var long = 0, neufs = new Map();
+        for (k = 0; k + 1 < mots.length; k++) {
+            var fin = mots[k][0] + mots[k][1].length, av = mots[k][1], ap = mots[k + 1][1];
+            long += av.length + 1;
+            var colle = mots[k + 1][0] - fin === 1 && ou[fin] && (lie(av) || formule(av, ap));
+            if (!colle) { long = 0; continue; }
+            if (long + ap.length > 34) { long = 0; continue; }          // au-delà, le morceau déborderait sur un téléphone
+            var q = ou[fin], t = neufs.get(q[0]) || q[0].data;
+            neufs.set(q[0], t.slice(0, q[1]) + '\u00a0' + t.slice(q[1] + 1));
+        }
+        neufs.forEach(function (t, nd) { if (nd.data !== t) nd.data = t; });
+        // une espace insécable ne retient pas une formule : le mot qui la précède est enfermé avec elle
+        p.querySelectorAll('mjx-container:not([display="true"])').forEach(function (f) {
+            var a = f.previousSibling, m;
+            if (!a || a.nodeType !== 3 || f.parentElement.classList.contains('lg-nb')) return;
+            m = /(?:^|[ \n\t])([^ \n\t]+)$/.exec(a.data.replace(/[ \n\t\u00a0]$/, '\u00a0'));
+            if (!m || !(lie(m[1]) || formule(m[1], '◆'))) return;
+            var i = a.data.length - m[1].length, b = document.createElement('span');
+            b.className = 'lg-nb'; b.textContent = m[1];
+            a.data = a.data.slice(0, i); f.before(b); b.appendChild(f);
+        });
     }
 
     function couper(p) {
@@ -103,6 +165,7 @@
         if (max <= 0) return;
         if (p._lgMax === max) return;
         p._lgMax = max;
+        max += 1;                                // clientWidth est arrondi : un bloc ajusté à son texte paraîtrait trop étroit
 
         // mesure : toute la légende sur une seule ligne
         esp.forEach(function (e) { e.el.classList.remove('lg-c'); });
@@ -156,15 +219,58 @@
         }
     }
 
+    var obs = new ResizeObserver(function (es) { es.forEach(function (e) { couper(e.target); }); }), fixes = [], mo;
+
+    // une image, un retour à la ligne, un bouton… mais pas le SVG que MathJax fabrique pour une formule
+    function composite(p) {
+        return [].some.call(p.querySelectorAll('br,img,svg,canvas,button,input,p,div,ul'), function (e) { return !e.closest('mjx-container'); });
+    }
+
+    // légende fixe : calcul complet. Contenu composite ou en colonnes : simple soudure
+    function adopter(p) {
+        if (p._lg || p._vif) return;
+        if (composite(p) || getComputedStyle(p).display !== 'block') { p._vif = true; souder(p); return; }
+        p._lg = preparer(p); fixes.push(p); couper(p); obs.observe(p);
+    }
+
+    // remet les espaces à nu et oublie les coupures
+    function defaire(p) {
+        obs.unobserve(p); p._lg = null; p._lgMax = 0; p.classList.remove('lg');
+        p.querySelectorAll('.lg-e').forEach(function (e) { e.replaceWith(' '); });
+        p.normalize();
+        var k = fixes.indexOf(p); if (k >= 0) fixes.splice(k, 1);
+    }
+
+    function formuleSeule(n) { return n.nodeType === 1 && /^mjx-/i.test(n.nodeName); }
+
     function lancer() {
-        var ps = [].slice.call(document.querySelectorAll('.schema-cap, .dyn-cap'));
-        ps.forEach(function (p) { p._lg = preparer(p); });
-        var obs = new ResizeObserver(function (es) { es.forEach(function (e) { couper(e.target); }); });
-        ps.forEach(function (p) { couper(p); obs.observe(p); });
+        document.querySelectorAll(FIXES).forEach(adopter);
+        document.querySelectorAll(VIVANTS).forEach(souder);
         // les largeurs changent quand la police du site arrive
         if (document.fonts) document.fonts.ready.then(function () {
-            ps.forEach(function (p) { p._lgMax = 0; couper(p); });
+            fixes.forEach(function (p) { p._lgMax = 0; couper(p); });
         });
+        mo = new MutationObserver(function (ms) {
+            var vus = new Map();                 // élément → son texte a été réécrit
+            ms.forEach(function (m) {
+                var e = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+                if (!e || e.closest('mjx-container')) return;            // MathJax complète ses formules après coup
+                var p = e.closest(FIXES + ',' + VIVANTS), ns = [].slice.call(m.addedNodes).concat([].slice.call(m.removedNodes));
+                if (p) vus.set(p, vus.get(p) || !(ns.length && ns.every(formuleSeule)));
+                else m.addedNodes.forEach(function (a) {
+                    if (a.nodeType !== 1) return;
+                    if (a.matches(FIXES + ',' + VIVANTS)) vus.set(a, false);
+                    a.querySelectorAll(FIXES + ',' + VIVANTS).forEach(function (q) { if (!vus.has(q)) vus.set(q, false); });
+                });
+            });
+            vus.forEach(function (reecrit, p) {
+                if (!p.isConnected) return;
+                if (p._lg) { defaire(p); if (reecrit) p._vif = true; }   // réécrite par un script : elle devient vivante
+                if (p._vif || !p.matches(FIXES)) souder(p); else adopter(p);
+            });
+            mo.takeRecords();                    // nos propres retouches
+        });
+        mo.observe(document.getElementById('body-inner') || document.body, { childList: true, characterData: true, subtree: true });
     }
 
     // on attend que les formules soient composées
