@@ -226,6 +226,37 @@ En dépliant $D=\partial+{\mathrm{i}} qA$, on retrouve les deux théories libres
 
 avec $j^\mu = {\mathrm{i}}\left\[\psi^\dagger\partial^\mu\psi-(\partial^\mu\psi^\dagger)\psi\right\]$, notre vieux courant de Noether. Le premier terme est le $-J^\mu A\_\mu$ que nous avions ajouté à la main, avec $J^\mu=q\\,j^\mu$. Il est ici sorti tout seul de $D$. Le champ électromagnétique se couple à la charge conservée. La force de ce couplage, $q$, est la **charge électrique**.
 
+<details class="encadre calcul">
+<summary class="encadre-titre">Déplier le calcul</summary>
+
+Seul le premier terme du lagrangien contient $D$. Dans $(D^\mu\psi)^\dagger$, la conjugaison change ${\mathrm{i}}$ en $-{\mathrm{i}}$, et laisse tranquilles $q$ et $A^\mu$, qui sont réels&nbsp;:
+
+<p>$$\begin{aligned}
+D_\mu\psi&amp;=\partial_\mu\psi+{\mathrm{i}} q\,A_\mu\psi\\
+(D^\mu\psi)^\dagger&amp;=\partial^\mu\psi^\dagger-{\mathrm{i}} q\,A^\mu\psi^\dagger
+\end{aligned}$$</p>
+
+Multiplions la seconde ligne par la première. Deux termes fois deux termes, il en sort quatre&nbsp;:
+
+<p>$$\begin{aligned}
+(D^\mu\psi)^\dagger(D_\mu\psi)={}&amp;\partial^\mu\psi^\dagger\,\partial_\mu\psi\\
+&amp;+{\mathrm{i}} q\,A_\mu\,(\partial^\mu\psi^\dagger)\,\psi\\
+&amp;-{\mathrm{i}} q\,A_\mu\,\psi^\dagger\,\partial^\mu\psi\\
+&amp;+q^2A_\mu A^\mu\,\psi^\dagger\psi
+\end{aligned}$$</p>
+
+(On a écrit $A^\mu\\,\partial\_\mu\psi=A\_\mu\\,\partial^\mu\psi$&nbsp;: dans une somme sur $\mu$, peu importe lequel des deux indices est en haut.)
+
+La première ligne est celle du champ libre. Les deux suivantes contiennent $A$ une seule fois. Mettons-y $-qA\_\mu$ en facteur&nbsp;:
+
+<p>$$-q\,A_\mu\;{\mathrm{i}}\left[\psi^\dagger\partial^\mu\psi-(\partial^\mu\psi^\dagger)\,\psi\right] = -q\,A_\mu\,j^\mu$$</p>
+
+Le crochet est le courant de Noether de la [partie&nbsp;3](../tqc3/), au signe près, qui est affaire de convention. Ce signe-ci compte positivement les particules. Pour une onde plane $\psi={\mathrm{e}}^{-{\mathrm{i}} p\cdot x}$, chaque dérivée fait descendre un $p^\mu$, et $j^\mu=2p^\mu$&nbsp;: le courant suit l'impulsion.
+
+La dernière ligne, en $q^2$, vient des deux $A$ multipliés l'un par l'autre. On ne peut pas s'en débarrasser. Quand chacun change son origine, chacune des quatre lignes change, puisqu'elles contiennent des dérivées ordinaires ou des $A$ tout nus. Seule leur somme est indifférente&nbsp;: ôtez-en une, et les écarts ne se compensent plus.
+
+</details>
+
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Principe de jauge</div>
 
