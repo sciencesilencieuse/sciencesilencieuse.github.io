@@ -1,0 +1,36 @@
+/* Relativité générale (physique/relatge) : complète maths.css, dyn.css, tqc.css et relat.css. */
+/* le tenseur énergie-impulsion, seize boutons en carré */
+.dyn-btns.ge-mat
+{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 3.6em));
+    gap: 0.3em;
+    justify-content: center;
+}
+.dyn-btns.ge-mat button
+{
+    margin: 0;
+    padding: 0.45em 0;
+    border-radius: 8px;
+    border-color: var(--k);
+    color: var(--k);
+}
+.dyn-btns.ge-mat button[aria-pressed="true"]
+{
+    background: var(--k);
+    color: #fff;
+}
+/* le portrait et son texte, sur le sommaire */
+.ge-duo
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em 1.6em;
+    align-items: center;
+    margin: 1.2em 0;
+}
+.ge-duo > :first-child { flex: 0 0 auto; width: 170px; max-width: 100%; margin: 0 auto; }
+.ge-duo > :last-child { flex: 1 1 18rem; min-width: 0; }
+#body .ge-duo img { width: 100%; height: auto; margin: 0; border-radius: 14px; }
+.ge-pdf { list-style: none; margin: 1em 0 !important; padding: 0 !important; }
+.ge-pdf li { border-bottom: 1px solid #e2e5ea; padding: 0.55em 0; }

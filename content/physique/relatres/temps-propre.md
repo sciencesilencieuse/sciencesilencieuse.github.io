@@ -223,11 +223,11 @@ Regardez encore le dessin déroulé. Qui va tout droit&nbsp;? La pomme. Qui suit
 
 Epstein le résume ainsi&nbsp;: «&nbsp;les choses ne tombent pas, c'est le plancher qui monte&nbsp;». Ce n'est pas qu'une façon de parler, car un instrument tranche entre les deux dessins. L'accéléromètre d'un téléphone posé sur la table indique 9,8 m/s² **vers le haut**. Lâchez le téléphone&nbsp;: pendant la chute, il indique zéro. Du coup, il n'y a plus de mystère à ce que le marteau et la plume tombent ensemble. Ils ne font rien, ni l'un ni l'autre, et c'est le même sol qui les rejoint.
 
-Une objection vient aussitôt&nbsp;: si le sol monte à Paris et en Nouvelle-Zélande, la Terre devrait gonfler. Dans un espace-temps plat, oui. Sur le cône, non. Rappelez-vous la voiture qui braque sans cesse vers le haut et **garde pourtant la même hauteur**. Accélérer sans jamais aller nulle part, voilà ce que la courbure permet, et ce que chacun de nous fait en ce moment sur sa chaise.
+Une objection vient aussitôt&nbsp;: si le sol monte à Paris et en Nouvelle-Zélande, la Terre devrait gonfler. Dans un espace-temps plat, oui. Sur le cône, non. Rappelez-vous la voiture qui braque sans cesse vers le haut et **garde pourtant la même hauteur**. Accélérer sans jamais aller nulle part, voilà ce que la courbure permet, et ce que chacun de nous fait en ce moment sur sa chaise. La même objection, dessinée [aux deux antipodes à la fois](../../relatge/equivalence/#le-sol-qui-monte).
 
 <h2 id="vers-la-relativite-generale" class="rel-num">Vers la relativité générale</h2>
 
-Epstein ne s'arrête pas à la pomme. Les trois derniers chapitres de son livre poussent la même image jusqu'aux trous noirs. Il suffit de changer la forme de la surface, et d'y tracer des lignes droites.
+Epstein ne s'arrête pas à la pomme. Les trois derniers chapitres de son livre poussent la même image jusqu'aux trous noirs. Il suffit de changer la forme de la surface, et d'y tracer des lignes droites. Les pages de [relativité générale](../../relatge/) reprennent ces idées une à une, en commençant par le [principe d'équivalence](../../relatge/equivalence/).
 
 ### Un puits à travers la Terre
 
@@ -262,7 +262,7 @@ Un cercle au diamètre trop long, cela se fabrique avec du papier. On découpe u
 <p class="dyn-cap">À plat, le rayon traverse le papier en ligne droite. Recollez les bords&nbsp;: il ressort dans une autre direction. En pointillé, le trajet sans le Soleil. L'effet est énormément exagéré.</p>
 </div>
 
-Cette déviation s'ajoute à celle de la lumière qui tombe, dont nous sommes partis. Pour un rayon qui frôle le Soleil, le temps ralenti donne 0,87 seconde d'arc, la bosse de l'espace en donne autant, et le total est de 1,75. Ce **facteur deux** a départagé Newton et Einstein pendant l'éclipse de 1919.
+Cette déviation s'ajoute à celle de la lumière qui tombe, dont nous sommes partis. Pour un rayon qui frôle le Soleil, le temps ralenti donne 0,87 seconde d'arc, la bosse de l'espace en donne autant, et le total est de 1,75. Ce **facteur deux** a départagé Newton et Einstein pendant [l'éclipse de 1919](../../relatge/tests/#la-lumiere-devie-deux-fois-plus).
 
 Pourquoi la pomme ne sent-elle pas cette bosse&nbsp;? Parce qu'elle ne bouge presque pas dans l'espace. Il faut parcourir une bosse pour s'apercevoir qu'elle existe. La pomme voyage dans le temps, et seul le temps la fait tomber. La lumière voyage dans l'espace, et subit les deux.
 
@@ -283,7 +283,7 @@ Ce que la bosse fait à la lumière, elle le fait aussi aux planètes. Dessinez 
 <p class="dyn-cap">Les ronds violets marquent le point de l'orbite le plus éloigné du Soleil. À chaque tour, il se décale un peu, dans le sens du mouvement. Le tour en cours est tracé en foncé.</p>
 </div>
 
-Mercure est la planète la plus proche du Soleil, et la plus concernée. Une fois retirée l'influence des autres planètes, il lui restait une avance inexpliquée de 43 secondes d'arc par siècle. On avait même cherché une planète cachée pour en rendre compte, et on l'avait baptisée Vulcain. La relativité générale retrouve ce nombre. Le chapeau de papier n'en explique toutefois qu'une partie, et le reste vient du temps.
+Mercure est la planète la plus proche du Soleil, et la plus concernée. Une fois retirée l'influence des autres planètes, il lui restait une avance inexpliquée de 43 secondes d'arc par siècle. On avait même cherché une planète cachée pour en rendre compte, et on l'avait baptisée Vulcain. La relativité générale retrouve ce nombre. Le chapeau de papier n'en explique toutefois qu'une partie, et le reste vient du temps. Le compte exact est sur la page des [trois tests](../../relatge/tests/#l-ellipse-qui-tourne).
 
 ### Le bord du temps
 
@@ -295,13 +295,13 @@ Ajoutons encore de la masse. Le temps ralentit de plus en plus, et la surface s'
 <p class="dyn-cap">Sur la surface, la longueur du chemin est notre temps, et l'angle dont il tourne est le sien. Le dessin n'en montre que le début. Sur le graphique, la même chute, lue à chacune des deux montres.</p>
 </div>
 
-Vous vous souvenez des deux règles du jeu&nbsp;: la longueur du chemin est *notre* durée, et l'angle dont il tourne est *son* âge. Ici, le chemin est infiniment long, mais il ne fait qu'un nombre fini de tours. Pour nous, le voyageur n'en finit pas de tomber. Pour lui, l'horizon arrive **en un temps fini**, et il le traverse. La surface d'Epstein, elle, s'arrête au bord. Elle ne dit rien de ce qu'il trouve derrière.
+Vous vous souvenez des deux règles du jeu&nbsp;: la longueur du chemin est *notre* durée, et l'angle dont il tourne est *son* âge. Ici, le chemin est infiniment long, mais il ne fait qu'un nombre fini de tours. Pour nous, le voyageur n'en finit pas de tomber. Pour lui, l'horizon arrive **en un temps fini**, et il le traverse. La surface d'Epstein, elle, s'arrête au bord. Elle ne dit rien de ce qu'il trouve derrière. Pour passer, il faut une autre image, celle de [la rivière](../../relatge/trous-noirs/#la-riviere).
 
 On comprend au passage pourquoi une chute, même interminable, ne dépasse jamais la vitesse de la lumière. Tomber n'ajoute pas de vitesse, cela **change sa direction**. Le voyageur avançait tout entier dans le temps, le voilà qui avance de plus en plus dans l'espace. Au mieux, il n'avance plus que là.
 
-Quand Epstein écrivait, il prévenait que l'existence des trous noirs restait une question ouverte. Elle ne l'est plus guère. On a enregistré en 2015 les ondes gravitationnelles de deux trous noirs qui fusionnent, et publié en 2019 l'image de l'ombre de celui de la galaxie M87.
+Quand Epstein écrivait, il prévenait que l'existence des trous noirs restait une question ouverte. Elle ne l'est plus guère. On a enregistré en 2015 les [ondes gravitationnelles](../../relatge/ondes/) de deux trous noirs qui fusionnent, et publié en 2019 l'image de l'ombre de celui de la galaxie M87.
 
-Son livre finit en jeu de couture. Les bords déchirés, on peut les coudre entre eux, et l'on obtient un «&nbsp;trou de ver&nbsp;» ou un pont vers un autre univers. On peut aussi refermer l'espace sur lui-même, comme un beignet ou un ballon. Rien n'y oblige, prévient-il&nbsp;: pour courber l'Univers, il faut de la masse, et c'est au ciel de répondre.
+Son livre finit en jeu de couture. Les bords déchirés, on peut les coudre entre eux, et l'on obtient un «&nbsp;trou de ver&nbsp;» ou un [pont vers un autre univers](../../relatge/derriere-horizon/#un-pont-qui-se-referme). On peut aussi refermer l'espace sur lui-même, comme un beignet ou un ballon. Rien n'y oblige, prévient-il&nbsp;: pour courber l'Univers, il faut de la masse, et c'est au ciel de répondre.
 
 <h2 id="la-ou-le-dessin-casse" class="rel-num">Là où le dessin casse</h2>
 

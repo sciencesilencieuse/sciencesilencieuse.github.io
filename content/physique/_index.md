@@ -89,6 +89,18 @@ chapter = true
 <h3><a href="./relatge/">Relativité générale</a></h3>
 </div>
 <div class="carte-texte">La gravitation comme géométrie de l'espace-temps, à la manière de Wheeler&nbsp;: le bord d'un bord est vide.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./relatge/equivalence/" class="math-btn">Principe d'équivalence</a>
+  <a href="./relatge/metrique/" class="math-btn">Métrique et tenseurs</a>
+  <a href="./relatge/courbure/" class="math-btn">Courbure</a>
+  <a href="./relatge/einstein/" class="math-btn">Équation d'Einstein</a>
+  <a href="./relatge/tests/" class="math-btn">Les trois tests</a>
+  <a href="./relatge/trous-noirs/" class="math-btn">L'horizon</a>
+  <a href="./relatge/derriere-horizon/" class="math-btn">Derrière l'horizon</a>
+  <a href="./relatge/ondes/" class="math-btn">Ondes gravitationnelles</a>
+</div>
+</div>
 </div>
 
 <div class="math-card c-rouge">
