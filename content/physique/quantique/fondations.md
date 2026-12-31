@@ -361,7 +361,7 @@ Chaque paire est une base orthonormée de $\mathcal{H}\_2$ et définit l'un des 
 <div class="dyn-fig">
 <div class="fig-titre">La sphère de Bloch, en main</div>
 <div class="fo-bloch"></div>
-<p class="dyn-cap">Faites glisser la sphère pour la voir sous un autre angle. Une <b>porte</b> la fait tourner autour d'un axe (en ocre)&nbsp;: c'est continu et réversible. Une <b>mesure</b> fait sauter la flèche sur un pôle&nbsp;: c'est brutal, et l'état de départ est perdu. Raccourcissez la flèche&nbsp;: les probabilités se rapprochent toutes de 50 %.</p>
+<p class="dyn-cap">Faites glisser la sphère pour la voir sous un autre angle. Une <b>porte</b> la fait tourner autour d'un axe (en ocre)&nbsp;: la flèche glisse sur un cercle, c'est continu et réversible. Une <b>mesure</b> la fait sauter sur un pôle&nbsp;: c'est brutal, et l'état de départ (la flèche pâle) est perdu. Raccourcissez la flèche&nbsp;: les probabilités se rapprochent toutes de 50 %.</p>
 </div>
 
 Attention&nbsp;: ces trois axes sont perpendiculaires sur la sphère, mais cela ne veut pas dire que les trois bases sont «&nbsp;orthogonales&nbsp;» entre elles dans l'espace de Hilbert (cela n'aurait pas de sens, puisque chacune engendre déjà tout l'espace). D'après la règle du demi-angle, un angle droit sur la sphère correspond à une fidélité de $\frac12$&nbsp;: par exemple $\bigl|\langle 0\vert +\rangle\bigr|^2 = \frac12$. Les trois bases sont **mutuellement non biaisées**[^3]&nbsp;: un état de l'une donne des résultats parfaitement aléatoires lorsqu'on le mesure dans une autre. C'est exactement ce qu'on a vu en mesurant $\hat X$ sur $\lvert0\rangle$.
@@ -717,7 +717,8 @@ Trois remarques pour finir.
 
 La suite&nbsp;: cette intrication est-elle une simple corrélation, comme celle de deux gants séparés&nbsp;? C'est la question d'[EPR](../epr/).
 
-<script src="/js/dynsys.js"></script>
-<script src="/js/tqc/commun.js"></script>
-<script src="/js/quantique/outils.js"></script>
-<script src="/js/quantique/fondations.js"></script>
+{{< script "js/dynsys.js" >}}
+{{< script "js/tqc/commun.js" >}}
+{{< script "js/quantique/outils.js" >}}
+{{< script "js/quantique/fondations.js" >}}
+{{< script "js/quantique/fondations3d.js" "module" >}}

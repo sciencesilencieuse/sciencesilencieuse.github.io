@@ -29,7 +29,7 @@ De quoi rêver de voyages. Envoyons donc un photon, le plus rapide des voyageurs
 <div class="dyn-fig">
 <div class="fig-titre">Le goulot se referme devant le photon</div>
 <div class="er-pont"></div>
-<p class="dyn-cap">Une tranche d'espace, dessinée comme une surface. En tirets, les deux horizons. Donnez au photon toute l'avance que vous voulez&nbsp;: il entre, passe parfois le goulot, mais ne franchit jamais l'horizon d'en face. La forme est calculée à partir de la solution exacte.</p>
+<p class="dyn-cap">Une tranche d'espace, dessinée comme une surface&nbsp;: tournez-la pour regarder dans le goulot. En tirets, les deux horizons. Donnez au photon toute l'avance que vous voulez&nbsp;: il entre, passe parfois le goulot, mais ne franchit jamais l'horizon d'en face. La forme est calculée à partir de la solution exacte.</p>
 </div>
 
 Le pont n'est pas une chose posée là, qu'on emprunterait à son heure. Il **s'étire et se pince**, et il le fait plus vite que la lumière ne le parcourt. John Wheeler et Robert Fuller l'ont montré en 1962.
@@ -81,7 +81,7 @@ Moins d'intrication, c'est donc une surface plus petite. Par ailleurs, moins d'i
 <div class="dyn-fig">
 <div class="fig-titre">Tirer sur les fils</div>
 <div class="er-decoud"></div>
-<p class="dyn-cap">Chaque fil violet figure une paire intriquée entre les deux moitiés. L'aire du col suit leur nombre. Ce dessin est une image, pas un calcul, mais elle résume l'argument de Van Raamsdonk&nbsp;: sans fils, plus d'espace commun.</p>
+<p class="dyn-cap">Chaque fil violet figure une paire intriquée entre les deux moitiés. Chacun occupe la même place dans le col&nbsp;: retirez-en la moitié, et l'aire du disque violet est divisée par deux. Ce dessin est une image, pas un calcul, mais elle résume l'argument de Van Raamsdonk&nbsp;: sans fils, plus d'espace commun.</p>
 </div>
 
 L'image s'inverse alors. L'espace ne serait pas une scène vide où des particules s'intriquent. Ce serait **un tissu dont l'intrication est le fil**.
@@ -186,7 +186,8 @@ Gao, P., Jafferis, D. et Wall, A. «&nbsp;Traversable wormholes via a double tra
 
 Et deux articles de *Quanta Magazine* pour une lecture sans équations&nbsp;: [sur le paradoxe de l'information et sa résolution](https://www.quantamagazine.org/the-most-famous-paradox-in-physics-nears-its-end-20201029/), et [sur les trous de ver, l'intrication et les murs de feu](https://www.quantamagazine.org/wormhole-entanglement-and-the-firewall-paradox-20150424/).
 
-<script src="/js/dynsys.js"></script>
-<script src="/js/tqc/commun.js"></script>
-<script src="/js/quantique/outils.js"></script>
-<script src="/js/quantique/erepr.js"></script>
+{{< script "js/dynsys.js" >}}
+{{< script "js/tqc/commun.js" >}}
+{{< script "js/quantique/outils.js" >}}
+{{< script "js/quantique/erepr.js" >}}
+{{< script "js/quantique/erepr3d.js" "module" >}}

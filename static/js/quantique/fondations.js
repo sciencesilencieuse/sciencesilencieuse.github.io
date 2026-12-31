@@ -1,10 +1,11 @@
 /* Notions fondamentales (physique/quantique/fondations). Nécessite outils.js.
-   fo-melange : superposition ou mélange ; fo-bloch : la sphère ; fo-clone : la photocopieuse ; fo-tele : la téléportation */
+   fo-melange : superposition ou mélange ; fo-clone : la photocopieuse ; fo-tele : la téléportation.
+   La sphère de Bloch (fo-bloch) est en 3D, dans fondations3d.js */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn, Q = window.Qu;
   if (!Q) return;
-  var C = T.C, nf = D.nf, b = Q.b, RD = Math.PI / 180, R12 = Math.SQRT1_2;
+  var C = T.C, nf = D.nf, b = Q.b, RD = Math.PI / 180;
 
   /* ---------- superposition ou mélange ---------- */
   function Melange(host) {
@@ -24,34 +25,6 @@
     T.choix(T.boutons(ctl), [[0, 'Mesurer 0 ou 1'], [1, 'Mesurer + ou −']], 0, function (v) { base = v; raz(); dessiner(); });
     var bs = T.boutons(ctl); D.bouton(bs, 'Une mesure', function () { an.marche(false); un(); dessiner(); }); D.bouton(bs, '+ 500 mesures', function () { for (var k = 0; k < 500; k++) un(); dessiner(); });
     var an = T.animer(host, function (dt) { acc += dt * 25; while (acc > 1) { un(); acc--; } if (n[0][0] + n[0][1] > 20000) raz(); dessiner(); }, bs, false); raz(); dessiner(); T.suivre(SC, dessiner);
-  }
-
-  /* ---------- la sphère de Bloch ---------- */
-  function Bloch(host) {
-    var th = 60, ph = 50, r = 1, v, vue = [0.62, 0.32], mvt = null, dep = null, d = T.duo(host); d[0].style.flex = '3 1 16rem'; d[1].style.flex = '2 1 12rem'; d[1].style.alignSelf = 'center';
-    var S = T.cadre(d[0], 0.92, [-1.5, 1.5, -1.38, 1.38], 'La sphère de Bloch : un état de qubit est une flèche partant du centre. Glisser pour tourner la vue.', 380), S2 = T.cadre(d[1], 0.86, [-0.5, 1.28, -0.35, 3.05], 'Les probabilités des résultats pour les mesures X, Y et Z.', 270);
-    var info = T.infos(host, 'État pur : ' + Q.s('0,000 |0⟩ + e<sup>i 000°</sup> × 0,000 |1⟩') + '. La mesure de <i>Z</i> a donné <b>0</b> : l\'état a <b>sauté</b> au pôle nord, il n\'a pas tourné.'), ctl = T.commandes(host), msg = '';
-    var pts = [['0', [0, 0, 1]], ['1', [0, 0, -1]], ['+', [1, 0, 0]], ['−', [-1, 0, 0]], ['+i', [0, 1, 0]], ['−i', [0, -1, 0]]].map(function (o) { return [T.etq(S, Q.ket(o[0]), 0, 0, null, C.encre), o[1]]; });
-    var ax = ['X', 'Y', 'Z'].map(function (a, k) { var y = 2.5 - k; return [T.etq(S2, Q.s('<i>' + a + '</i>'), -0.36, y, null, C.encre), T.etq(S2, '', -0.12, y + 0.36, 's', C.bleu), T.etq(S2, '', 1.12, y + 0.36, 'e', C.rose)]; }), nom = [['+', '−'], ['+i', '−i'], ['0', '1']];
-    function depuis() { v = [r * Math.sin(th * RD) * Math.cos(ph * RD), r * Math.sin(th * RD) * Math.sin(ph * RD), r * Math.cos(th * RD)]; }
-    function vers() { r = Math.min(1, Math.hypot(v[0], v[1], v[2])); if (r > 0.005) { th = Math.acos(D.clamp(v[2] / r, -1, 1)) / RD; if (Math.hypot(v[0], v[1]) > 0.005) ph = (Math.atan2(v[1], v[0]) / RD + 360) % 360; } sT.set(Math.round(th)); sP.set(Math.round(ph) % 360); sR.set(r); }
-    function dessiner() {
-      T.effacer(S); T.effacer(S2); Q.sphere(S, 0, 0, 1, vue);
-      pts.forEach(function (o) { var p = Q.proj(o[1], vue); T.rond(S, p[0], p[1], 3.5, p[2] > -0.01 ? C.encre : '#B6C2CF'); var m = Math.max(0.25, Math.hypot(p[0], p[1])), q = 0.24 / m; o[0].pose(p[0] * (1 + q), p[1] * (1 + q) - (p[1] < 0.3 && m < 0.9 ? 0.06 : 0)); o[0].e.style.opacity = p[2] > -0.01 ? 1 : 0.5; });
-      [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach(function (a) { var p = Q.proj(a, vue); T.trait(S, -p[0], -p[1], p[0], p[1], '#D5DEE7', 1.1); });
-      if (mvt && mvt.n && mvt.n.length) { var q = Q.proj(mvt.n, vue); T.trait(S, -1.15 * q[0], -1.15 * q[1], 1.15 * q[0], 1.15 * q[1], C.ocre, 2.2, [6, 4]); }
-      var p = Q.proj(v, vue), z = Q.proj([v[0], v[1], 0], vue); T.trait(S, p[0], p[1], z[0], z[1], '#C9A3B7', 1.3, [3, 3]); T.trait(S, 0, 0, z[0], z[1], '#C9A3B7', 1.3, [3, 3]); if (r > 0.03) T.fleche(S, 0, 0, p[0], p[1], C.rose, 3.4, 12); T.rond(S, p[0], p[1], 5, C.rose, '#fff');
-      ax.forEach(function (o, k) { var y = 2.5 - k, P = (1 + v[k]) / 2; Q.rect(S2, 0, y - 0.17, P, y + 0.17, C.bleu); Q.rect(S2, P, y - 0.17, 1, y + 0.17, '#D9A5BD'); o[1].texte(Q.ket(nom[k][0]) + ' ' + Q.pct(P)); o[2].texte(Q.pct(1 - P) + ' ' + Q.ket(nom[k][1])); });
-      info.innerHTML = (r > 0.995 ? 'État pur : ' + Q.s(th < 0.6 ? '|0⟩' : th > 179.4 ? '|1⟩' : nf(Math.cos(th * RD / 2), 2) + ' |0⟩ + e<sup>i ' + Math.round(ph) + '°</sup> × ' + nf(Math.sin(th * RD / 2), 2) + ' |1⟩') + '.' : r < 0.01 ? 'Au centre : l\'état maximalement mixte. Toute mesure est un pile ou face.' : 'État mixte : la flèche a pour longueur ' + b(nf(r, 2)) + '.') + (msg ? ' ' + msg : '');
-    }
-    var sT = D.slider(ctl, 'colatitude ' + Q.s('<i>θ</i>'), 0, 180, 1, th, function (x) { return Math.round(x) + '°'; }, function (x) { th = x; man(); }), sP = D.slider(ctl, 'longitude ' + Q.s('<i>φ</i>'), 0, 359, 1, ph, function (x) { return Math.round(x) + '°'; }, function (x) { ph = x; man(); }), sR = D.slider(ctl, 'longueur de la flèche', 0, 1, 0.01, 1, function (x) { return nf(x, 2); }, function (x) { r = x; man(); });
-    function man() { mvt = null; msg = ''; an.marche(false); depuis(); dessiner(); }
-    function porte(n, a, nm) { return function () { if (mvt) finir(); mvt = { n: n, a: a, t: 0, v0: v.slice() }; msg = 'La porte ' + Q.s('<i>' + nm + '</i>') + ' fait <b>tourner</b> la sphère' + (Math.abs(a) > 3 ? ' d\'un demi-tour.' : ' d\'un quart de tour.'); if (T.calme) finir(); else an.marche(true); }; }
-    function mesurer() { if (mvt) finir(); var h = Math.random() < (1 + v[2]) / 2; mvt = null; v = [0, 0, h ? 1 : -1]; msg = 'La mesure de ' + Q.s('<i>Z</i>') + ' a donné ' + b(h ? 0 : 1) + ' : l\'état a <b>sauté</b> au pôle ' + (h ? 'nord' : 'sud') + ', il n\'a pas tourné.'; vers(); dessiner(); }
-    function finir() { v = Q.tourner(mvt.v0, mvt.n, mvt.a); mvt = null; an.marche(false); vers(); dessiner(); }
-    var g = T.boutons(ctl); [['X', [1, 0, 0], Math.PI], ['Y', [0, 1, 0], Math.PI], ['Z', [0, 0, 1], Math.PI], ['H', [R12, 0, R12], Math.PI], ['S', [0, 0, 1], Math.PI / 2]].forEach(function (o) { D.bouton(g, 'Porte ' + o[0], porte(o[1], o[2], o[0])); }); D.bouton(g, 'Mesurer Z', mesurer);
-    var an = T.animer(host, function (dt) { if (!mvt) { an.marche(false); return; } mvt.t += dt / 1.1; if (mvt.t >= 1) { finir(); return; } v = Q.tourner(mvt.v0, mvt.n, mvt.a * Q.lisse(mvt.t)); vers(); dessiner(); }, null, false);
-    T.glisser(S, function (x, y) { dep = [x, y, vue[0], vue[1]]; }, function (x, y) { vue = [dep[2] - 1.3 * (x - dep[0]), D.clamp(dep[3] - 1.3 * (y - dep[1]), -1.4, 1.4)]; dessiner(); }); depuis(); dessiner(); T.suivre([S, S2], dessiner);
   }
 
   /* ---------- la photocopieuse ---------- */
@@ -97,5 +70,5 @@
     var an = T.animer(host, function (dt) { t += dt / 1.3; if (t >= 1) { t = 1; an.marche(false); } dessiner(); }, null, false); dessiner(); T.suivre(S, dessiner);
   }
 
-  T.poser({ 'fo-melange': Melange, 'fo-bloch': Bloch, 'fo-clone': Clone, 'fo-tele': Tele });
+  T.poser({ 'fo-melange': Melange, 'fo-clone': Clone, 'fo-tele': Tele });
 })();

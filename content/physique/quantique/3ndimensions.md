@@ -31,12 +31,12 @@ Dans l'article qui sert de fil à cette page, Alyssa Ney examine les trois argum
 
 Décrire la position de $N$ particules, c'est donner les trois coordonnées de chacune, soit $3N$ nombres $(\mathbf r\_1, \mathbf r\_2, \dots, \mathbf r\_N)$. Chaque disposition possible des particules est donc un **point** d'un espace à $3N$ dimensions, l'**espace des configurations**. Cette idée n'est pas propre à la quantique&nbsp;: c'est l'«&nbsp;arène&nbsp;» de la mécanique de Lagrange, où l'évolution de tout un système devient le mouvement d'un seul point (voir [Trois arènes pour un même mouvement](../../meca/hamilton/#trois-arènes-pour-un-même-mouvement)).
 
-Pour le voir, prenons un monde minuscule&nbsp;: deux billes sur un fil. Leur disposition tient en deux nombres, donc en un point du plan.
+Pour le voir, prenons un monde minuscule&nbsp;: deux billes sur un fil. Leur disposition tient en deux nombres, donc en un point du plan. Avec une troisième bille, il faut un cube. Avec une quatrième, on ne sait déjà plus dessiner.
 
 <div class="dyn-fig">
-<div class="fig-titre">Deux billes, un seul point</div>
+<div class="fig-titre">Plusieurs billes, un seul point</div>
 <div class="tn-billes"></div>
-<p class="dyn-cap">À gauche, le monde tel qu'on le voit. À droite, le même monde dans l'espace des configurations. Glissez les billes ou le point, puis lancez le mouvement&nbsp;: deux billes qui se heurtent, c'est un point qui rebondit dans un triangle.</p>
+<p class="dyn-cap">À gauche, le monde tel qu'on le voit. À droite, le même monde dans l'espace des configurations. Glissez les billes ou le point, puis lancez le mouvement&nbsp;: deux billes qui se heurtent, c'est un point qui rebondit dans un triangle. Avec trois billes, il rebondit dans un tétraèdre, que vous pouvez tourner.</p>
 </div>
 
 En mécanique quantique, la fonction d'onde de $N$ particules attribue un nombre complexe $\psi(\mathbf r\_1, \dots, \mathbf r\_N)$ à chaque configuration, et non à chaque point de l'espace ordinaire. D'après la règle de Born, $|\psi(\mathbf r\_1, \dots, \mathbf r\_N)|^2$ donne la densité de probabilité de trouver **à la fois** la particule 1 en $\mathbf r\_1$, la particule 2 en $\mathbf r\_2$, etc. C'est la traduction, pour des positions, du produit tensoriel qui sert à décrire un système composé (axiome 3 des [Notions fondamentales](../fondations/#un-jeu-daxiomes)).
@@ -115,7 +115,7 @@ Vus comme des champs sur cet espace, $\psi$ et $\psi^{\prime}$ sont bien différ
 <div class="dyn-fig">
 <div class="fig-titre">Mêmes ombres, objets différents</div>
 <div class="tn-ombres"></div>
-<p class="dyn-cap">Au centre, la probabilité de trouver la particule 1 ici <b>et</b> la particule 2 là. Sur les bords, ce que voit chacun de son côté. Faites passer la corrélation de 0 à 100 %&nbsp;: la carte change du tout au tout, les ombres ne frémissent pas. (Un simple mélange de AD et de BC donnerait la même carte&nbsp;: ce qui le distingue de l'état intriqué, c'est la phase, que cette figure ne montre pas.)</p>
+<p class="dyn-cap">La hauteur du relief est la probabilité de trouver la particule 1 ici <b>et</b> la particule 2 là. Sur les murs, ce que voit chacun de son côté&nbsp;: tout le relief, additionné dans une direction. Faites passer la corrélation de 0 à 100 %&nbsp;: deux sommets disparaissent, les ombres ne frémissent pas. (Un simple mélange de AD et de BC donnerait le même relief&nbsp;: ce qui le distingue de l'état intriqué, c'est la phase, que cette figure ne montre pas.)</p>
 </div>
 
 On retrouve ici la grille de la [théorie-jouet de Spekkens](../spekkens/#deux-systèmes-élémentaires), qui n'est rien d'autre que l'espace des configurations d'une paire de systèmes élémentaires&nbsp;: un état produit et un état corrélé y sont bien distincts, alors que leurs marginales, projetées sur chaque axe, peuvent être identiques.
@@ -209,7 +209,8 @@ Mais elle ne peut pas s'appuyer sur l'argument de la séparabilité&nbsp;: un ve
 4. Prendre cette carte pour la réalité rend le monde de nouveau **séparable et local**. Le prix&nbsp;: notre espace n'est plus fondamental.
 5. Rien n'y oblige. D'autres descriptions gardent nos trois dimensions, et sacrifient la séparabilité ou la localité.
 
-<script src="/js/dynsys.js"></script>
-<script src="/js/tqc/commun.js"></script>
-<script src="/js/quantique/outils.js"></script>
-<script src="/js/quantique/dimensions.js"></script>
+{{< script "js/dynsys.js" >}}
+{{< script "js/tqc/commun.js" >}}
+{{< script "js/quantique/outils.js" >}}
+{{< script "js/quantique/dimensions.js" >}}
+{{< script "js/quantique/dimensions3d.js" "module" >}}

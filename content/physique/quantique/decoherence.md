@@ -253,14 +253,13 @@ Ce dernier point est important&nbsp;: la décohérence n'est pas un effacement. 
 
 Dans ce modèle, l'interaction ne modifie pas les états $|0\rangle$ et $|1\rangle$ du système&nbsp;: elle change seulement l'état de l'environnement selon que le système est en $|0\rangle$ ou en $|1\rangle$. Ces deux états sont donc les «&nbsp;états pointeurs&nbsp;»&nbsp;; les superpositions, elles, s'intriquent avec $E$ et perdent leur cohérence. Si l'interaction était de la forme $\sigma\_x\otimes\cdots$, les états pointeurs seraient $|\pm\rangle$.
 
-**C'est donc la forme de l'interaction avec l'environnement, et non le système, ni l'observateur, qui fixe la base**&nbsp;: c'est la réponse à l'ambiguïté de base. L'animation suivante la visualise sur le disque de Bloch. Tous les états purs d'un plan sont représentés par des points sur le cercle&nbsp;; on choisit l'axe de couplage, puis on laisse l'environnement agir.
+**C'est donc la forme de l'interaction avec l'environnement, et non le système, ni l'observateur, qui fixe la base**&nbsp;: c'est la réponse à l'ambiguïté de base. L'animation suivante la visualise sur la [sphère de Bloch](../fondations/#sphère-de-bloch) entière. Tous les états purs y sont, un par point de la surface&nbsp;; on choisit l'axe de couplage, puis on laisse l'environnement agir.
 
-<div class="svg-container">
-<svg id="ei-svg" viewBox="0 0 600 300" role="img" aria-label="Disque de Bloch : des états purs sur le cercle. Sous l'effet de la décohérence, ils glissent perpendiculairement vers l'axe de couplage choisi. Seuls les deux états de cet axe, les états pointeurs, restent purs." style="width:100%;max-width:600px;height:auto;"></svg>
-<div class="fig-commandes"><label for="ei-phi">axe de couplage&nbsp;:</label> <input type="range" id="ei-phi" min="-90" max="90" step="5" value="0"> <span id="ei-phi-val">0°</span></div>
-<div class="fig-commandes"><label for="ei-t">temps&nbsp;:</label> <input type="range" id="ei-t" min="0" max="100" step="1" value="0"> <button type="button" id="ei-go">▶ Décohérence</button></div>
+<div class="dyn-fig">
+<div class="fig-titre">Une sphère qui devient aiguille</div>
+<div class="de-aiguille"></div>
+<p class="dyn-cap">Chaque point de la surface est un état pur du qubit. L'environnement fait fondre les cohérences par rapport à l'axe de couplage&nbsp;: les points glissent perpendiculairement à cet axe et s'écrasent dessus (un point à l'intérieur de la sphère est un état mixte). Seuls les deux bouts de l'axe, en orange, ne bougent pas&nbsp;: ce sont les <b>états pointeurs</b>. Inclinez l'axe&nbsp;: la base privilégiée suit.</p>
 </div>
-<p class="legende">Chaque point est un état pur du qubit. L'environnement fait fondre les cohérences par rapport à l'axe de couplage&nbsp;: les points glissent perpendiculairement à cet axe et s'écrasent dessus (un point à l'intérieur du disque est un état mixte). Seuls les deux états de l'axe (en orange) ne bougent pas&nbsp;: ils sont les <b>états pointeurs</b>. Déplacez l'axe&nbsp;: la base privilégiée suit.</p>
 
 ### Combien de temps&nbsp;?
 
@@ -627,65 +626,6 @@ window.QU = (function () {
 
 <script>
 (function () {
-  /* Einselection : les états purs glissent vers l'axe de couplage */
-  var svg = document.getElementById('ei-svg');
-  if (!svg) return;
-  var Q = window.QU, el = Q.el, txt = Q.txt;
-  var cx = 190, cy = 150, R = 112, NP = 24, phi = 0, tt = 0, raf = null;
-  el('circle', { cx: cx, cy: cy, r: R, fill: '#F8FAFC', stroke: '#94a3b8', 'stroke-width': 1.5 }, svg);
-  el('line', { x1: cx - R, y1: cy, x2: cx + R, y2: cy, stroke: '#e2e8f0' }, svg);
-  el('line', { x1: cx, y1: cy - R, x2: cx, y2: cy + R, stroke: '#e2e8f0' }, svg);
-  txt(svg, '|0⟩', cx, cy - R - 8, Q.BLEU); txt(svg, '|1⟩', cx, cy + R + 20, Q.BLEU);
-  txt(svg, '|+⟩', cx + R + 22, cy + 4, Q.BLEU); txt(svg, '|−⟩', cx - R - 22, cy + 4, Q.BLEU);
-  var ax = el('line', { stroke: Q.ORANGE, 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, svg);
-  var dots = [];
-  for (var i = 0; i < NP; i++) dots.push(el('circle', { r: 5, stroke: '#fff', 'stroke-width': 0.8 }, svg));
-  var p1 = el('circle', { r: 9, fill: 'none', stroke: Q.ORANGE, 'stroke-width': 3 }, svg), p2 = el('circle', { r: 9, fill: 'none', stroke: Q.ORANGE, 'stroke-width': 3 }, svg);
-  txt(svg, 'états encore purs :', 455, 105, '#334155', 'middle', 13);
-  var nPur = txt(svg, '', 455, 132, Q.MAG, 'middle', 18);
-  var dsc = txt(svg, '', 455, 175, Q.ORANGE, 'middle', 13), dsc2 = txt(svg, '', 455, 194, Q.ORANGE, 'middle', 13);
-  function rr(t) { return Math.exp(-4.5 * t); }
-  function mix(L) {
-    var k = Math.max(0, Math.min(1, (1 - L) / 0.6));
-    return 'rgb(' + Math.round(151 + (148 - 151) * k) + ',' + Math.round(14 + (163 - 14) * k) + ',' + Math.round(83 + (184 - 83) * k) + ')';
-  }
-  function update() {
-    var n = [Math.sin(phi), Math.cos(phi)], r = rr(tt), pur = 0;
-    ax.setAttribute('x1', cx - 1.12 * R * n[0]); ax.setAttribute('y1', cy + 1.12 * R * n[1]);
-    ax.setAttribute('x2', cx + 1.12 * R * n[0]); ax.setAttribute('y2', cy - 1.12 * R * n[1]);
-    p1.setAttribute('cx', cx + R * n[0]); p1.setAttribute('cy', cy - R * n[1]);
-    p2.setAttribute('cx', cx - R * n[0]); p2.setAttribute('cy', cy + R * n[1]);
-    for (var i = 0; i < NP; i++) {
-      var a = 2 * Math.PI * i / NP, v = [Math.sin(a), Math.cos(a)], d = v[0] * n[0] + v[1] * n[1];
-      var w = [d * n[0] + r * (v[0] - d * n[0]), d * n[1] + r * (v[1] - d * n[1])], L = Math.hypot(w[0], w[1]);
-      if (L > 0.985) pur++;
-      dots[i].setAttribute('cx', cx + R * w[0]); dots[i].setAttribute('cy', cy - R * w[1]); dots[i].setAttribute('fill', mix(L));
-    }
-    nPur.textContent = pur + ' sur ' + NP;
-    var deg = Math.round(phi * 180 / Math.PI);
-    if (deg === 0) { dsc.textContent = 'couplage en σz'; dsc2.textContent = 'états pointeurs : |0⟩ et |1⟩'; }
-    else if (Math.abs(deg) === 90) { dsc.textContent = 'couplage en σx'; dsc2.textContent = 'états pointeurs : |+⟩ et |−⟩'; }
-    else { dsc.textContent = 'couplage incliné de ' + Math.abs(deg) + '°'; dsc2.textContent = 'états pointeurs : sur l\'axe'; }
-  }
-  var sPhi = document.getElementById('ei-phi'), sT = document.getElementById('ei-t'), vPhi = document.getElementById('ei-phi-val');
-  sPhi.addEventListener('input', function () { phi = parseFloat(sPhi.value) * Math.PI / 180; vPhi.textContent = sPhi.value + '°'; update(); });
-  sT.addEventListener('input', function () { tt = parseFloat(sT.value) / 100; update(); });
-  document.getElementById('ei-go').addEventListener('click', function () {
-    if (raf) cancelAnimationFrame(raf);
-    var t0 = null;
-    function f(now) {
-      if (t0 === null) t0 = now;
-      tt = Math.min(1, (now - t0) / 3500); sT.value = Math.round(100 * tt); update();
-      raf = tt < 1 ? requestAnimationFrame(f) : null;
-    }
-    tt = 0; raf = requestAnimationFrame(f);
-  });
-  update();
-})();
-</script>
-
-<script>
-(function () {
   /* Envariance : agir sur S, puis annuler en agissant sur E */
   var ligne = document.getElementById('ev-ligne');
   if (!ligne) return;
@@ -807,3 +747,8 @@ window.QU = (function () {
   draw();
 })();
 </script>
+
+{{< script "js/dynsys.js" >}}
+{{< script "js/tqc/commun.js" >}}
+{{< script "js/quantique/outils.js" >}}
+{{< script "js/quantique/decoherence3d.js" "module" >}}

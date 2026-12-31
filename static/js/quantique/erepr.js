@@ -1,38 +1,10 @@
 /* ER = EPR (physique/quantique/erepr). Nécessite outils.js.
-   er-pont (coupes de Kruskal, exactes), er-penrose, er-page, er-decoud */
+   er-penrose, er-page. Les surfaces er-pont et er-decoud sont en 3D, dans erepr3d.js */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn, Q = window.Qu;
   if (!Q) return;
   var C = T.C, nf = D.nf, b = Q.b, LUM = '#E0A21B';
-
-  /* ---------- le goulot se referme devant le photon ----------
-     Unités 2GM/c² = 1. Sur la coupe T = cste des coordonnées de Kruskal, (r-1)e^r = X²-T², et la métrique est
-     ds² = (4/r)e^{-r} dX² + r² dφ² : on la plonge en intégrant dz² = ds² - dr². */
-  function rayon(q) { var r = q > 0 ? 1 + Math.log(1 + q) * 0.6 : Math.max(0.02, 1 - Math.sqrt(Math.min(1, -q)) * 0.98), k; for (k = 0; k < 30; k++) { var e = Math.exp(r), d = ((r - 1) * e - q) / (r * e); r = Math.max(0.004, r - d); if (Math.abs(d) < 1e-7) break; } return r; }
-  function Pont(host) {
-    var c0 = 0.55, t = 0, fin = 0.985, S = T.cadre(host, 0.56, [-3.5, 3.5, -1.96, 1.96], 'Le pont d\'Einstein et Rosen vu comme une surface : deux évasements reliés par un goulot qui se resserre pendant qu\'un photon tente de le traverser.', 620);
-    var info = T.infos(host, 'Le photon a passé le goulot, mais la sortie s\'éloigne plus vite que lui.<br>Rayon du goulot : <b>0,00</b> fois celui de l\'horizon.'), ctl = T.commandes(host);
-    T.etq(S, 'côté Alice', -1.15, 1.72, null, C.rose); T.etq(S, 'côté Bob', 1.15, 1.72, null, C.bleu);
-    function dessiner() {
-      T.effacer(S); var g = S.ctx, N = 240, XM = 3.4, dX = XM / N, P = [[0, rayon(-t * t)]], z = 0, i, r0 = P[0][1], xp = t - c0, k;
-      for (i = 1; i <= N; i++) { var X = i * dX, r = rayon(X * X - t * t), m = X - dX / 2, rm = rayon(m * m - t * t), dr = 2 * m / (rm * Math.exp(rm)); z += Math.sqrt(Math.max(0, 4 / rm * Math.exp(-rm) - dr * dr)) * dX; P.push([z, r]); }
-      function lire(X) { var a = Math.min(N - 1e-6, Math.abs(X) / dX), j = Math.floor(a), f = a - j, z = P[j][0] + (P[j + 1][0] - P[j][0]) * f, r = P[j][1] + (P[j + 1][1] - P[j][1]) * f; return [X < 0 ? -z : z, r]; }
-      var e = 0.8, haut = [], bas = []; for (i = N; i >= 0; i--) { haut.push([-P[i][0], P[i][1] * e]); } for (i = 1; i <= N; i++) haut.push([P[i][0], P[i][1] * e]); bas = haut.map(function (p) { return [p[0], -p[1]]; }).reverse();
-      var gr = g.createLinearGradient(S.px(-3), 0, S.px(3), 0); gr.addColorStop(0, '#F3D9E5'); gr.addColorStop(0.5, '#E9E4EF'); gr.addColorStop(1, '#D5E4EF'); Q.poly(S, haut.concat(bas), gr);
-      [[-1, '#F3D9E5'], [1, '#D5E4EF']].forEach(function (o) { var p = P[N]; g.beginPath(); g.ellipse(S.px(o[0] * p[0]), S.py(0), Math.abs(S.px(p[1] * e * 0.26) - S.px(0)), Math.abs(S.py(p[1] * e) - S.py(0)), 0, 0, D.TAU); g.fillStyle = o[1]; g.fill(); g.strokeStyle = 'rgba(71,85,105,.45)'; g.lineWidth = 1.2; g.stroke(); });
-      function anneau(X, coul, ep, tir) { var p = lire(X), rx = p[1] * e * 0.26, Rx = Math.abs(S.px(rx) - S.px(0)), Ry = Math.abs(S.py(p[1] * e) - S.py(0)); g.strokeStyle = coul; g.lineWidth = ep; g.setLineDash(tir || []); g.beginPath(); g.ellipse(S.px(p[0]), S.py(0), Rx, Ry, 0, 0, D.TAU); g.stroke(); g.setLineDash([]); }
-      for (k = 0.35; k < XM; k += 0.35) { anneau(k, 'rgba(71,85,105,.28)', 1); anneau(-k, 'rgba(71,85,105,.28)', 1); }
-      if (t > 0.02) { anneau(t, C.bleu, 2, [5, 4]); anneau(-t, C.rose, 2, [5, 4]); } anneau(0, C.encre, 2);
-      g.strokeStyle = '#64748B'; g.lineWidth = 1.6; [1, -1].forEach(function (s) { g.beginPath(); haut.forEach(function (p, j) { var x = S.px(p[0]), y = S.py(s * p[1]); if (j) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); });
-      var p = lire(xp); for (k = 5; k > 0; k--) { var q = lire(Math.max(xp - 0.05 * k, -c0)); g.globalAlpha = 0.5 - 0.08 * k; T.rond(S, q[0], -q[1] * e * 0.55, 5, LUM); } g.globalAlpha = 1; T.rond(S, p[0], -p[1] * e * 0.55, 6.5, LUM, '#fff');
-      info.innerHTML = (t >= fin - 1e-6 ? 'Le goulot s\'est pincé. ' + (xp > 0 ? 'Le photon l\'avait passé, mais n\'est jamais ressorti.' : 'Le photon est arrivé trop tard.') : xp < -t ? 'Le photon approche de l\'horizon d\'Alice.' : xp < 0 ? 'Il est entré : le voilà dans le pont.' : 'Il a passé le goulot, mais la sortie s\'éloigne plus vite que lui.') + '<br>Rayon du goulot : ' + b(nf(r0, 2)) + ' fois celui de l\'horizon.';
-    }
-    var bs = T.boutons(ctl), pause = 0, an;
-    D.bouton(bs, '↺ Relancer le photon', function () { t = 0; pause = 0; an.marche(true); });
-    D.slider(ctl, 'avance du photon', 0.05, 0.95, 0.05, 1 - c0, function (x) { return nf(x, 2); }, function (x) { c0 = 1 - x; t = 0; pause = 0; dessiner(); });
-    an = T.animer(host, function (dt) { if (t < fin) t = Math.min(fin, t + 0.17 * dt); else { pause += dt; if (pause > 3) { t = 0; pause = 0; } } dessiner(); }, bs); if (!an.anime) t = 0.8; dessiner(); T.suivre(S, dessiner);
-  }
 
   /* ---------- diagramme de Penrose : deux plongeurs ---------- */
   function Penrose(host) {
@@ -76,21 +48,5 @@
     D.slider(ctl, 'évaporation', 0, 0.99, 0.01, t, function (x) { return Q.pct(x); }, function (x) { t = x; dessiner(); }); dessiner(); T.suivre(S, dessiner);
   }
 
-  /* ---------- découdre l'espace ---------- */
-  function Decoud(host) {
-    var a = 1, S = T.cadre(host, 0.42, [-3.1, 3.1, -1.3, 1.3], 'Un espace d\'un seul tenant, cousu par des fils d\'intrication. Quand on retire les fils, le goulot s\'amincit, s\'allonge et finit par rompre.', 620), info = T.infos(host, 'Fils d\'intrication entre les deux moitiés : <b>24</b>. Aire du col : <b>100 %</b>. Distance entre les deux moitiés : <b>0,00</b>, et elle s\'allonge.'), ctl = T.commandes(host), N = 24;
-    var eg = T.etq(S, 'moitié gauche', -1.6, 0, null, C.rose), ed = T.etq(S, 'moitié droite', 1.6, 0, null, C.bleu);
-    function dessiner() {
-      T.effacer(S); var g = S.ctx, n = Math.round(N * a), f = n / N, dl = f > 0 ? Math.min(0.9, 0.24 * -Math.log(f)) : 1.05, w = f * 0.92, cx = 1.05 + dl, R = 1.05, k, x, h = [], M = 120, demi = cx + R; eg.pose(-cx, 0); ed.pose(cx, 0);
-      function prof(x) { var u = Math.abs(x), d = Math.abs(u - cx), disque = d < R ? Math.sqrt(R * R - d * d) : 0; if (f === 0) return disque; return u < cx ? Math.max(disque, w + (R - w) * Math.pow(u / cx, 2 + 2.2 * (1 - f))) : disque; }
-      function forme(x0, x1, coul) { h = []; for (k = 0; k <= M; k++) { x = x0 + (x1 - x0) * k / M; h.push([x, prof(x)]); } Q.poly(S, h.concat(h.slice().reverse().map(function (p) { return [p[0], -p[1]]; })), coul, '#64748B', 1.6); }
-      var gr = g.createLinearGradient(S.px(-demi), 0, S.px(demi), 0); gr.addColorStop(0, '#F3D9E5'); gr.addColorStop(0.5, '#ECEAF1'); gr.addColorStop(1, '#D5E4EF');
-      if (f > 0) forme(-demi, demi, gr); else { forme(-demi, -cx + R, '#F3D9E5'); forme(cx - R, demi, '#D5E4EF'); }
-      for (k = 0; k < n; k++) { var y = n > 1 ? -1 + 2 * k / (n - 1) : 0, X = cx - 0.1 - 0.35 * Math.abs(y), xs = [], ys = [], j; for (j = 0; j <= 30; j++) { x = -X + 2 * X * j / 30; xs.push(x); ys.push(y * 0.86 * Math.min(prof(x), 0.92)); } T.courbe(S, xs, ys, 'rgba(107,79,160,.55)', 1.2); T.rond(S, -X, ys[0], 2.6, C.rose); T.rond(S, X, ys[30], 2.6, C.bleu); }
-      eg.pose(-cx - 0.42, f > 0.05 ? 1.2 : 0); ed.pose(cx + 0.42, f > 0.05 ? 1.2 : 0);
-      info.innerHTML = 'Fils d\'intrication entre les deux moitiés : ' + b(n) + '. ' + (n ? 'Aire du col : ' + b(Q.pct(f)) + '. ' + (f < 0.999 ? 'Les deux moitiés s\'éloignent.' : 'L\'espace est d\'un seul tenant.') : b('Deux espaces séparés') + ' : aucun chemin ne va plus de l\'un à l\'autre.');
-    }
-    D.slider(ctl, 'intrication entre les deux moitiés', 0, 1, 1 / N, a, function (x) { return Q.pct(x); }, function (x) { a = x; dessiner(); }); dessiner(); T.suivre(S, dessiner);
-  }
-  T.poser({ 'er-pont': Pont, 'er-penrose': Penrose, 'er-page': Page, 'er-decoud': Decoud });
+  T.poser({ 'er-penrose': Penrose, 'er-page': Page });
 })();
