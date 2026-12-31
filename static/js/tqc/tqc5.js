@@ -236,5 +236,86 @@
       if (bouge) dessiner();
     }, null, true);
   }
-  T.poser({ 'tq-jauge': Jauge, 'tq-tour': Tour, 'tq-solenoide': Solenoide });
+  /* Interféromètre à neutrons : le même neutron prend les deux chemins, celui du haut fait tourner son spin d'un angle al.
+     Le spineur tourne de al/2 : les deux moitiés se retrouvent avec les flèches [0, 1] et [sin(al/2), cos(al/2)] ;
+     la part qui sort en haut est |(a + b)/2|² = (1 + cos(al/2))/2, quel que soit le spin de départ. */
+  function Neutrons(host) {
+    var RAD = Math.PI / 180, PI = Math.PI, al = 0, but = null, p = 0, sortie = 0, eclair = [0, 0], d = T.duo(host);
+    var X1 = 0.5, X2 = 1.5, X3 = 2.5, H = 0.6, Z1 = 1.58, Z2 = 2.08;
+    d[0].style.flex = '2.3 1 19rem'; d[1].style.flex = '1 1 10rem'; d[1].style.alignSelf = 'center';
+    var S = T.cadre(d[0], 1.8 / 3.57, [-0.12, 3.45, -0.92, 0.88], 'Trois lames de silicium séparent un neutron en deux moitiés, puis les réunissent. Sur le chemin du haut, un champ magnétique fait tourner le spin. Deux détecteurs attendent à la sortie.', 500);
+    var L = T.cadre(d[1], 1, [-1.1, 1.1, -1.1, 1.1], 'Les flèches des deux moitiés du neutron à leurs retrouvailles : celle du chemin du haut a tourné moitié moins que le spin.', 180);
+    var K = T.cadre(host, 0.27, [-34, 748, -0.3, 1.12], 'Part des neutrons reçus en haut selon la rotation du spin : maximale à 0°, nulle à 360°, de nouveau maximale à 720°.', 560);
+    var info = T.infos(host, 'Spin tourné de <b>000°</b>, flèche du neutron tournée de <b>000°</b>.<br>En haut : <b>000 %</b> des neutrons. En bas : <b>000 %</b>.'), ctl = T.commandes(host);
+    T.etq(S, '<span class="sym"><b><i>B</i></b></span>', (Z1 + Z2) / 2, 0.76, 'c', '#8A4B00');
+    T.etq(S, 'haut', 3.2, 0.72, 'c', C.rose); T.etq(S, 'bas', 3.2, -0.78, 'c', C.encre);
+    [0, 360, 720].forEach(function (v) { T.etq(K, v + '°', v, -0.17, v === 720 ? 'e' : v ? 'c' : 's', C.doux); });
+    function part() { return (1 + Math.cos(al / 2)) / 2; }
+    // hauteur du chemin du haut à l'abscisse x ; celui du bas est son symétrique
+    function haut(x) { return x < X1 ? H * (x - X1) : x < X2 ? H * (x - X1) : H * (X3 - x); }
+    function tourne(x) { return al * Math.max(0, Math.min(1, (x - Z1) / (Z2 - Z1))); }
+    function spin(x, y, a, coul, c, plein) {
+      var u = Math.abs(S.px(1) - S.px(0)), t = PI / 2 - a; T.rond(S, x, y, c * u, plein || '#fff', coul);
+      T.fleche(S, x - 0.75 * c * Math.cos(t), y - 0.75 * c * Math.sin(t), x + 0.85 * c * Math.cos(t), y + 0.85 * c * Math.sin(t), coul, 2.2, 7);
+    }
+    function dessiner() {
+      T.effacer(S); var g = S.ctx, u = Math.abs(S.px(1) - S.px(0)), P = part(), i, x, y;
+      // zone de champ
+      g.fillStyle = 'rgba(224,161,27,' + (0.12 + 0.3 * al / (4 * PI)).toFixed(3) + ')'; g.strokeStyle = C.ocre; g.lineWidth = 1.2;
+      g.beginPath(); g.rect(S.px(Z1), S.py(0.66), (Z2 - Z1) * u, 0.52 * u); g.fill(); g.stroke();
+      // chemins et lames
+      T.trait(S, 0, haut(0), X1, 0, C.gris, 2); T.trait(S, X1, 0, X2, H, C.bleu, 2); T.trait(S, X2, H, X3, 0, C.bleu, 2);
+      T.trait(S, X1, 0, X2, -H, C.vert, 2); T.trait(S, X2, -H, X3, 0, C.vert, 2);
+      g.globalAlpha = 0.12 + 0.88 * P; T.trait(S, X3, 0, 3.12, 0.62 * H, C.rose, 2.5); g.globalAlpha = 0.12 + 0.88 * (1 - P); T.trait(S, X3, 0, 3.12, -0.62 * H, C.encre, 2.5); g.globalAlpha = 1;
+      [X1, X2, X3].forEach(function (x) { g.fillStyle = '#CBD5E1'; g.fillRect(S.px(x) - 0.035 * u, S.py(0.82), 0.07 * u, 1.64 * u); });
+      // détecteurs : une jauge remplie selon la part reçue
+      [[0.37, P, C.rose], [-0.37, 1 - P, C.encre]].forEach(function (q, k) {
+        var h = 0.44, x0 = S.px(3.12), y0 = S.py(q[0] - h / 2); g.fillStyle = '#fff'; g.fillRect(x0, y0 - h * u, 0.16 * u, h * u);
+        g.fillStyle = q[2]; g.globalAlpha = 0.75; g.fillRect(x0, y0 - q[1] * h * u, 0.16 * u, q[1] * h * u); g.globalAlpha = 1;
+        g.strokeStyle = q[2]; g.lineWidth = 1.4; g.strokeRect(x0, y0 - h * u, 0.16 * u, h * u);
+        if (eclair[k] > 0) { g.globalAlpha = eclair[k]; g.strokeStyle = '#E0A21B'; g.lineWidth = 5; g.strokeRect(x0 - 2, y0 - h * u - 2, 0.16 * u + 4, h * u + 4); g.globalAlpha = 1; }
+      });
+      // spins posés le long des chemins
+      [0.95, 1.72, 1.94, 2.27].forEach(function (x) { spin(x, haut(x), tourne(x), C.bleu, 0.078); });
+      [0.95, 2.05].forEach(function (x) { spin(x, -haut(x), 0, C.vert, 0.078); });
+      // le neutron en route
+      if (!T.calme) {
+        x = 3.12 * p;
+        if (x < X1) spin(x, haut(x), 0, C.encre, 0.1, '#FFF6DD');
+        else if (x < X3) { spin(x, haut(x), tourne(x), C.bleu, 0.1, '#FFF6DD'); spin(x, -haut(x), 0, C.vert, 0.1, '#FFF6DD'); }
+        else { y = 0.62 * H * (x - X3) / 0.62; T.rond(S, x, sortie ? -y : y, 0.06 * u, '#E0A21B', sortie ? C.encre : C.rose); }
+      }
+      cadran(); graphe(P);
+      info.innerHTML = 'Spin tourné de <b>' + Math.round(al / RAD) + '°</b>, flèche du neutron tournée de <b style="color:' + C.bleu + '">' + Math.round(al / RAD / 2) + '°</b>.<br>En haut : <b style="color:' + C.rose + '">' + Math.round(100 * P) + ' %</b> des neutrons. En bas : <b>' + (100 - Math.round(100 * P)) + ' %</b>.';
+    }
+    function cadran() {
+      var u = Math.abs(L.px(1) - L.px(0)), g = L.ctx, t = PI / 2 - al / 2;
+      T.effacer(L); T.rond(L, 0, 0, u, '#fff', C.gris);
+      if (al > 0.01) { g.fillStyle = 'rgba(11,79,124,.13)'; g.beginPath(); g.moveTo(L.px(0), L.py(0)); g.arc(L.px(0), L.py(0), 0.45 * u, -PI / 2, -PI / 2 + al / 2); g.closePath(); g.fill(); }
+      T.fleche(L, 0, 0, 0.47 * Math.cos(t), 0.47 * (1 + Math.sin(t)), C.rose, 4.5, 13);
+      T.fleche(L, 0, 0, 0, 0.94, C.vert, 3, 12); T.fleche(L, 0, 0, 0.94 * Math.cos(t), 0.94 * Math.sin(t), C.bleu, 3, 12);
+    }
+    function graphe(P) {
+      T.effacer(K); var a = al / RAD;
+      T.trait(K, 0, 0, 720, 0, C.gris, 1.2); [0, 360, 720].forEach(function (v) { T.trait(K, v, 0, v, 1, C.pale, 1.2); });
+      T.trace(K, function (x) { return (1 + Math.cos(x * RAD)) / 2; }, 0, 720, 160, C.gris, 1.6, [5, 5]);
+      T.trace(K, function (x) { return (1 + Math.cos(x * RAD / 2)) / 2; }, 0, 720, 160, C.rose, 2.4);
+      T.rond(K, a, P, 5.5, C.rose, '#fff');
+    }
+    var cur = D.slider(T.grille(ctl), 'rotation du spin <span class="sym"><i>θ</i></span>', 0, 720, 10, 0, function (v) { return v + '°'; }, function (v) { but = null; al = v * RAD; dessiner(); });
+    var b = T.boutons(ctl);
+    [[0, 'Aucun tour'], [360, 'Un tour'], [720, 'Deux tours']].forEach(function (q) {
+      D.bouton(b, q[1], function () { but = q[0] * RAD; if (!anim.anime) { al = but; but = null; cur.set(q[0]); dessiner(); } });
+    });
+    dessiner(); T.suivre([S, L, K], dessiner);
+    var anim = T.animer(host, function (dt) {
+      if (but !== null) { al = but > al ? Math.min(but, al + 2.2 * dt) : Math.max(but, al - 2.2 * dt); if (al === but) but = null; cur.set(Math.round(al / RAD / 10) * 10); }
+      var x = 3.12 * p; p += dt / 3.4;
+      if (x < X3 && 3.12 * p >= X3) sortie = Math.random() < part() ? 0 : 1;
+      if (p >= 1) { p = 0; eclair[sortie] = 1; }
+      eclair = eclair.map(function (e) { return Math.max(0, e - 1.6 * dt); });
+      dessiner();
+    }, b);
+  }
+  T.poser({ 'tq-jauge': Jauge, 'tq-tour': Tour, 'tq-solenoide': Solenoide, 'tq-neutrons': Neutrons });
 })();

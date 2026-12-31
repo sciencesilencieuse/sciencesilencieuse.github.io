@@ -434,7 +434,15 @@ Le spineur est l'objet mathématique qui se souvient de ce nombre de tours. Il t
 
 </div>
 
-Un signe global ne se voit pas. Mais en séparant un faisceau de neutrons en deux, en ne faisant tourner le spin que d'un seul côté et en recombinant, on voit les interférences s'inverser après 360°, et revenir après 720°. L'expérience a été faite en 1975. Ce signe est dans la nature, pas dans nos mathématiques.
+Un signe global ne se voit pas. Pour le voir, il faut comparer un neutron qui a tourné à un neutron qui n'a pas tourné, et le plus simple est que ce soit **le même**. L'expérience a été faite en 1975. Une lame de cristal de silicium offre au neutron deux chemins, qu'il prend tous les deux à la fois. Sur l'un, un petit aimant fait tourner son spin. Une dernière lame réunit les deux moitiés et envoie le neutron vers l'un ou l'autre de deux détecteurs, selon que ses deux moitiés s'ajoutent ou se contrarient. Les neutrons passent un par un, à des centaines de mètres les uns des autres&nbsp;: chacun n'interfère qu'avec lui-même.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un tour, et le neutron change de sortie</div>
+<div class="tq-neutrons"></div>
+<p class="dyn-cap">Les petites flèches le long des chemins sont le spin. Dans le cercle, les flèches des deux moitiés à leurs retrouvailles&nbsp;: la bleue a tourné du demi-angle $\theta/2$. La rose est leur moyenne&nbsp;: plus elle est longue, plus le neutron a de chances de sortir en haut. La courbe rose donne cette part selon $\theta$. En tirets, ce qu'on verrait si un tour ramenait tout à l'identique.</p>
+</div>
+
+Regardez ce qui se passe à 360°. Le spin est revenu exactement dans sa position de départ, et rien, sur le chemin du haut, ne trahit qu'il a tourné. Pourtant tous les neutrons sortent maintenant de l'autre côté&nbsp;: les deux moitiés sont opposées, $+1$ et $-1$. Il faut un second tour pour que tout rentre dans l'ordre. Dans la vraie expérience, le basculement est moins complet, mais la période est bien de deux tours. **Ce signe est dans la nature, pas dans nos mathématiques.**
 
 Pour voir d'où sortent ces deux matrices par rotation et ce demi-angle, et pourquoi un tour ne se défait pas alors que deux se défont, allez voir la page sur les groupes&nbsp;: [Rotations, spineurs et SU(2)](../../../../maths/algebre/groupes/#rotations-spineurs-et-su2).
 
