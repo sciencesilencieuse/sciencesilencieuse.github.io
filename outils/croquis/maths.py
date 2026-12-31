@@ -52,6 +52,35 @@ def _(c):
     c.devant(20, 94, 98, 12, 108, 8, 104, 19, 26, 100); c.devant(12, 92, 22, 88, 32, 100, 28, 110)
     c.courbe('M28 34C42 34 52 30 62 22C72 30 82 34 96 34C98 70 84 92 62 106C40 92 26 70 28 34', FORT); c.courbe('M36 41C46 40 55 37 62 32C69 37 78 40 88 41C88 66 78 84 62 95C46 84 36 66 36 41', FIN); c.ligne(62, 33, 62, 94, w=FIN)
 
+# ---------------------------------------------------------------- Théorie des jeux
+@dessin('maths/jeux/attaque')                         # un bouclier et une flèche
+def _(c):
+    c.courbe('M38 26C50 26 60 23 70 15C80 23 90 26 102 26C104 60 92 84 70 98C48 84 36 60 38 26', FORT); c.courbe('M46 33C55 32 63 29 70 24C77 29 85 32 94 33C94 58 85 76 70 87C55 76 46 58 46 33', FIN)
+    c.fleche(8, 108, 58, 58, FORT, 10); c.ligne(8, 108, 8, 98); c.ligne(8, 108, 18, 108); c.ligne(13, 103, 13, 93); c.ligne(13, 103, 23, 103)
+
+@dessin('maths/jeux/equilibres')                      # quatre cases, quatre flèches, une bille dans un coin
+def _(c):
+    c.rect(14, 14, 92, 92, FORT); c.ligne(60, 14, 60, 106); c.ligne(14, 60, 106, 60)
+    c.fleche(42, 32, 78, 32, MOYEN, 7); c.fleche(32, 42, 32, 78, MOYEN, 7); c.fleche(42, 88, 72, 88, MOYEN, 7); c.fleche(88, 42, 88, 72, MOYEN, 7); c.rond(88, 88, 9, FORT); c.point(88, 88, 3)
+
+@dessin('maths/jeux/cooperation')                     # deux anneaux passés l'un dans l'autre
+def _(c):
+    c.arc(44, 60, 30, w=FORT, a0=-20, a1=318); c.arc(44, 60, 22, w=FORT, a0=-26, a1=312); c.arc(76, 60, 30, w=FORT, a0=160, a1=498); c.arc(76, 60, 22, w=FORT, a0=154, a1=492)
+    for a in range(200, 260, 12): t = math.radians(a); c.ligne(44 + 23 * math.cos(t), 60 + 23 * math.sin(t), 44 + 29 * math.cos(t), 60 + 29 * math.sin(t), w=FIN)
+
+@dessin('maths/jeux/evolution')                       # un faucon au-dessus d'une colombe
+def _(c):
+    c.courbe('M60 30C74 12 92 12 112 24C96 24 86 32 72 44L66 58L60 52L54 58L48 44C34 32 24 24 8 24C28 12 46 12 60 30', FORT); c.courbe('M60 30L60 24', FORT)
+    for k in (-1, 1): c.ligne(60 + k * 22, 24, 60 + k * 16, 36, w=FIN); c.ligne(60 + k * 32, 20, 60 + k * 26, 30, w=FIN)
+    c.courbe('M22 92C32 90 38 84 46 84C52 76 66 74 74 82C82 82 92 78 102 70C98 86 84 98 66 100C48 102 34 98 22 92', FORT); c.courbe('M54 88C60 96 72 96 78 88', FIN); c.point(36, 89, 1.6)
+
+@dessin('maths/jeux/culture')                         # un harpon barbelé et ses copies, de moins en moins fidèles
+def _(c):
+    for k, n in enumerate((5, 3, 1)):
+        x = 26 + 34 * k; c.ligne(x, 108, x, 22, w=FORT); c.poly(x - 5, 24, x, 10, x + 5, 24)
+        for i in range(n): y = 34 + 11 * i; c.ligne(x, y, x + 9, y + 9); c.ligne(x, y, x - 9, y + 9)
+        if k < 2: c.fleche(x + 11, 98, x + 25, 98, FIN, 5)
+
 # ---------------------------------------------------------------- Algèbre
 @dessin('maths/algebre/equations')                    # une parabole et ses racines
 def _(c):

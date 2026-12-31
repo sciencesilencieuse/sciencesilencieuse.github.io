@@ -1,115 +1,18 @@
 +++
-title = "Théorie des jeux"
+title = "Attaque et défense"
 date = 2021-03-06T14:20:50+01:00
-weight = 7
+weight = 1
 chapter = false
-css = "algo.css"
-csscommun = ["maths.css"]
+csscommun = ["maths.css", "dyn.css", "tqc.css", "jeux.css"]
 +++
 
-<style>
-.jeu-tab-wrap
-{
-    width: 500px;
-    max-width: 100%;
-    margin: 1em auto;
-    overflow-x: auto;
-}
-.jeu-tab
-{
-    border: none;
-    border-collapse: collapse;
-    margin: 0;
-    width: 100%;
-    table-layout: fixed;
-}
-.jeu-tab th, .jeu-tab td
-{
-    border: 1px solid #A3A3A3;
-    text-align: center;
-    padding: 0.7em 0.3em;
-    font-size: 1.25em;
-}
-.jeu-tab th { border-color: #FFFFFF; font-weight: normal; }
-.jeu-tab th.r1 { background: #E8948B; }
-.jeu-tab th.r2 { background: #E0654F; }
-.jeu-tab th.b1 { background: #82BFFC; }
-.jeu-tab th.b2 { background: #5CA1FD; }
-.jeu-tab td { background: #FEFEFE; }
-.jeu-tab th:empty { background: transparent !important; border: none !important; }
-@media (max-width: 480px)
-{
-    .jeu-tab th, .jeu-tab td { font-size: 1.05em; padding: 0.55em 0.15em; }
-}
-.jeu-tab td.jeu-res { background: #E6F2F1; border: 3px solid #006C65; font-weight: bold; }
-.selle-legende
-{
-    max-width: 40rem;
-    margin: 0.4em auto 1.4em auto;
-    font-size: 0.95em;
-    color: #334155;
-    text-align: center;
-}
-.jeu-matrice
-{
-    border: none;
-    border-collapse: separate;
-    border-spacing: 3px;
-    margin: 1em auto 0.4em auto;
-}
-.jeu-matrice th, .jeu-matrice td
-{
-    text-align: center;
-    padding: 0.2em 0.5em;
-    border: none;
-    font-weight: normal;
-}
-.jeu-matrice th.jb { background: #BFDBFE; font-weight: bold; }
-.jeu-matrice th.jr { background: #FECACA; font-weight: bold; }
-.jeu-matrice th.jm { font-size: 0.85em; color: #64748B; }
-.jeu-matrice td { background: #FFFFFF; border: 1px solid #CBD5E1; }
-.jeu-matrice th:empty, .jeu-matrice td:empty { background: transparent !important; border: none !important; }
-.jeu-matrice td.jeu-col { border: 3px solid #006C65; background: #E6F2F1; }
-.jeu-matrice input[type="number"]
-{
-    width: 4.5em;
-    font-size: 1em;
-    text-align: center;
-    border: none;
-    background: transparent;
-}
-.anim[data-anim="labo-jeu"]
-{
-    max-width: 100%;
-    overflow-x: auto;
-}
-@media (max-width: 480px)
-{
-    .jeu-matrice input[type="number"] { width: 3.4em; }
-    .jeu-matrice th, .jeu-matrice td { padding: 0.2em 0.25em; }
-}
-.jeu-resultat
-{
-    max-width: 40rem;
-    margin: 0.6em auto 1.4em auto;
-    padding: 0.5em 1em;
-    border-radius: 8px;
-    background: #F1F5F9;
-    color: #1E293B;
-}
-.anim
-{
-    max-width: 800px;
-}
-</style>
+# Attaque et défense
 
-# Un peu de théorie des jeux
+Un adversaire vous observe, réfléchit aussi bien que vous, et gagne exactement ce que vous perdez. Que faire&nbsp;? La réponse de John von Neumann surprend toujours&nbsp;: **le meilleur coup est parfois de tirer au sort**, à condition de bien truquer la pièce.
 
-<p style="text-align:center;color:#475569;">Cette page est très inspirée du livre <em>Chases and Escapes: The Mathematics of Pursuit and Evasion</em> de Paul Nahin.</p>
+<p style="text-align:center;color:#475569;">Le début de cette page est très inspiré du livre <em>Chases and Escapes: The Mathematics of Pursuit and Evasion</em> de Paul Nahin.</p>
 
-## Attaque - Défense
-
-### Le problème
+## Le problème des bombardiers
 
 Un petit problème mathématique qui fleure bon la Guerre Froide&nbsp;:
 
@@ -142,7 +45,7 @@ Un **jeu à somme nulle** à deux joueurs est décrit par une **matrice de gains
 
 On a imaginé ainsi un «&nbsp;**jeu**&nbsp;» **à somme nulle**. Dans la nomenclature de la théorie des jeux, il s'agit d'un jeu **injuste** puisque toutes les entrées sont positives $\Rightarrow$ bleu repart forcément «&nbsp;gagnant&nbsp;» (même si ça n'a pas vraiment de sens ici).
 
-### Stratégies pures et point col
+## Stratégies pures et point col
 
 La stratégie optimale pour deux joueurs rationnels va consister à minimiser le «&nbsp;score&nbsp;» maximum que l'autre joueur peut faire en suivant ainsi un principe du moindre mal. En effet, chaque joueur sait que l'autre va chercher à maximiser ses gains et va donc s'évertuer à rendre cette maximisation la plus faible possible.
 
@@ -185,7 +88,24 @@ La surface $z = x^2 - y^2$ est l'exemple type. L'origine y est un point col&nbsp
 
 <div class="anim" data-anim="selle1"></div>
 
-### Quand il n'y a pas de point col : les stratégies mixtes
+<div class="encadre anecdote">
+<div class="encadre-titre">Un point col dans la mer de Bismarck</div>
+
+Mars 1943. Un convoi japonais doit rejoindre la Nouvelle-Guinée, par le nord ou par le sud de la Nouvelle-Bretagne. Le général américain Kenney doit choisir où envoyer ses avions de reconnaissance. Au nord, le temps est mauvais. On compte les jours de bombardement possibles&nbsp;:
+
+<div class="jeu-tab-wrap">
+<table class="jeu-tab petit" aria-label="Jours de bombardement : avions au nord, 2 et 2 ; avions au sud, 1 et 3">
+<tr><th></th><th class="r1">convoi au nord</th><th class="r2">convoi au sud</th></tr>
+<tr><th class="b1">avions au nord</th><td class="jeu-res">2</td><td>2</td></tr>
+<tr><th class="b2">avions au sud</th><td>1</td><td>3</td></tr>
+</table>
+</div>
+
+Le nord est un point col, et c'est ce que les deux camps ont choisi. Le convoi fut presque entièrement détruit. Le commandement japonais n'avait pourtant pas commis d'erreur&nbsp;: **bien jouer ne protège pas d'un mauvais jeu.** Le colonel Haywood a tiré cet exemple des archives en 1954.
+
+</div>
+
+## Quand il n'y a pas de point col&nbsp;: les stratégies mixtes
 
 Changeons de matrice de gain&nbsp;:
 
@@ -250,7 +170,7 @@ On les obtient en annulant les dérivées partielles de $V(p, q)$&nbsp;: $\frac{
 <p>Dans la figure précédente, la ligne bleue suit le gain de Bleu quand il fait varier $p$ alors que Rouge joue sa stratégie optimale $q^{\ast} = \frac{1}{2}$. La ligne est horizontale&nbsp;: quelle que soit la valeur de $p$, Bleu gagne $4{,}5$. De même, la ligne rouge est horizontale. À l'équilibre, chaque joueur choisit ses probabilités pour que <b>l'autre ne puisse tirer aucun avantage de sa propre stratégie</b>. C'est pourquoi une stratégie mixte optimale ne se déduit pas des gains du joueur lui-même, mais de ceux de son adversaire. Dans la surface, cela se lit par une pente nulle dans les deux directions au point col.</p>
 </details>
 
-### Retour à la guerre froide
+## Retour aux bombardiers
 
 Revenons maintenant à notre problème de guerre froide.
 
@@ -262,7 +182,15 @@ Revenons maintenant à notre problème de guerre froide.
 </table>
 </div>
 
-Il n'y a clairement pas de point col pour des stratégies pures puisque le plus grand minimum pour les lignes est $80$ alors que le plus petit maximum pour les colonnes est $100$. Il faut donc jouer des stratégies mixtes.
+Avant de calculer, dessinons. Bleu choisit la part du temps où il joue B1. Pour chaque choix, Rouge a deux réponses, donc il y a deux droites. Un Rouge malin prend toujours la plus basse. Ce qui reste à Bleu est la ligne brisée épaisse&nbsp;: un toit, et Bleu veut monter sur le faîte.
+
+<div class="dyn-fig">
+<div class="fig-titre">Monter sur le toit</div>
+<div class="je-droites"></div>
+<p class="dyn-cap">Glissez le point bleu. Tout le reste de la page tient dans ce dessin&nbsp;: au sommet, les deux réponses de Rouge se valent, et il n'a plus rien à deviner.</p>
+</div>
+
+Passons au calcul. Il n'y a clairement pas de point col pour des stratégies pures puisque le plus grand minimum pour les lignes est $80$ alors que le plus petit maximum pour les colonnes est $100$. Il faut donc jouer des stratégies mixtes.
 
 Supposons, comme dans l'exemple précédent, que la stratégie mixte de Bleu soit $(p\ ; 1-p)$ et que celle de Rouge soit $(q\ ; 1-q)$.
 
@@ -282,7 +210,70 @@ La valeur du gain au point minimax vaut $\displaystyle V\left(\frac{2}{3},\frac{
 Et que se passe-t-il si Bleu applique la stratégie mais pas Rouge&nbsp;?<br>
 On a alors $\displaystyle V\left(\frac{2}{3},q\right) = 60+40\left(\frac{2}{3}\right)+40q-60\left(\frac{2}{3}\right)q=\frac{260}{3}+40q-40q=\frac{260}{3}$. Le résultat est indépendant de $q$&nbsp;! Quelle que soit la stratégie de Rouge, le gain est assuré par Bleu. Et à l'inverse, si Rouge applique la stratégie mais pas Bleu, on obtient à nouveau le même résultat, indépendant de $p$.
 
-### Un laboratoire : essayez avec vos matrices
+## Le hasard est une arme
+
+Un tireur de penalty et un gardien jouent exactement à ce jeu. Tirer toujours de son meilleur côté&nbsp;? Le gardien y sera. Il faut mélanger, et surtout mélanger **sans régularité**. Or c'est très difficile&nbsp;: l'être humain est un piètre générateur de hasard.
+
+Essayez. La machine choisit son côté *avant* votre tir. Elle ne triche pas&nbsp;: elle se contente de chercher des habitudes dans vos tirs passés.
+
+<div class="dyn-fig">
+<div class="fig-titre">Êtes-vous imprévisible&nbsp;?</div>
+<div class="je-tir"></div>
+<p class="dyn-cap">Tirez une cinquantaine de fois, vite, en essayant de tromper le gardien. Puis laissez une pièce tirer à votre place&nbsp;: la courbe revient vers la moitié.</p>
+</div>
+
+La plupart des gens alternent trop. Ils évitent les longues séries, qui leur semblent peu naturelles, et la machine s'en aperçoit. Face à une pièce, elle ne peut rien. **Le hasard n'est pas ici un renoncement&nbsp;: c'est le seul plan que l'adversaire ne peut pas lire.**
+
+<div class="encadre anecdote">
+<div class="encadre-titre">Les machines à lire dans les pensées</div>
+
+Au début des années 1950, aux laboratoires Bell, David Hagelbarger construit une machine qui joue à pile ou face contre ses collègues, et gagne. Claude Shannon, le père de la théorie de l'information, en fabrique une version plus simple, avec une toute petite mémoire. On finit par les brancher l'une contre l'autre, avec une troisième machine pour arbitre. C'est la plus simple qui l'emporte.
+
+</div>
+
+<div class="encadre anecdote">
+<div class="encadre-titre">Les footballeurs sont de bons mathématiciens</div>
+
+L'économiste Ignacio Palacios-Huerta a étudié plus de 1400 penalties tirés par des professionnels. Voici le pourcentage de buts, selon que chacun choisit le côté fort du tireur ou l'autre&nbsp;:
+
+<div class="jeu-tab-wrap">
+<table class="jeu-tab petit" aria-label="Pourcentage de buts : tir côté fort 70 si le gardien y va, 93 sinon ; tir côté faible 95 si le gardien va du côté fort, 58 sinon">
+<tr><th></th><th class="r1">gardien côté fort</th><th class="r2">gardien côté faible</th></tr>
+<tr><th class="b1">tir côté fort</th><td>70</td><td>93</td></tr>
+<tr><th class="b2">tir côté faible</th><td>95</td><td>58</td></tr>
+</table>
+</div>
+
+La théorie conseille au tireur de viser son côté fort 61&nbsp;% du temps. Les joueurs le font 60&nbsp;% du temps. Pour les gardiens, 58&nbsp;% conseillés, 58&nbsp;% observés. Aucun n'a fait le calcul&nbsp;: des années d'entraînement y mènent tout seuls. Ce sera aussi [l'idée de l'évolution](../evolution/).
+
+</div>
+
+## Progresser d'un côté pour jouer de l'autre
+
+Voici plus étrange. Remontez à la figure du toit et entrez les nombres des penalties&nbsp;: 70, 93, 95 et 58. Le sommet est à 62&nbsp;% (les nombres sont arrondis). Le tireur s'entraîne ensuite dur de son côté fort, et ne rate plus jamais quand le gardien part à l'opposé&nbsp;: portez 93 à 100. Le sommet glisse à 55&nbsp;%.
+
+**Il est devenu meilleur de son côté fort, et il doit l'utiliser moins souvent.** Le gardien, qui le sait, surveille davantage ce côté. Le progrès se récolte donc de l'autre&nbsp;! Un joueur de tennis qui améliore son revers se sert de même davantage de son coup droit&nbsp;: l'adversaire n'ose plus viser le revers.
+
+## L'art du bluff
+
+Au poker, vous misez. Votre adversaire hésite&nbsp;: avez-vous de bonnes cartes&nbsp;? Simplifions. Une fois sur deux, vos cartes sont les meilleures, et vous misez. Sinon, elles ne valent rien&nbsp;: vous pouvez abandonner, ou bluffer.
+
+<div class="dyn-fig">
+<div class="fig-titre">Ni saint ni menteur</div>
+<div class="je-droites" data-mode="bluff"></div>
+<p class="dyn-cap">À gauche, on ne bluffe jamais&nbsp;; à droite, toujours. Les deux rapportent autant, et peu. Augmentez la mise&nbsp;: il faut alors bluffer davantage.</p>
+</div>
+
+Qui ne bluffe jamais ne gagne rien avec ses bonnes cartes, car tout le monde se couche. Qui bluffe toujours est suivi à chaque fois. Au sommet, avec une mise égale au pot, on bluffe avec la moitié des mauvaises cartes. Le bluff ne sert pas tant à voler des pots qu'à **se faire payer quand on dit la vérité**.
+
+<div class="encadre anecdote">
+<div class="encadre-titre">Le poker de von Neumann</div>
+
+Von Neumann aimait le poker, sans y être très fort. C'est en pensant à ce jeu, et non aux échecs, qu'il a construit sa théorie. Il l'expliquait ainsi au mathématicien Jacob Bronowski, dans un taxi londonien&nbsp;: aux échecs, il existe un bon coup, qu'il suffirait de calculer. La vraie vie n'est pas ainsi. Elle est faite de bluff, de petites ruses, et de questions sur ce que l'autre croit que l'on va faire.
+
+</div>
+
+## Un laboratoire&nbsp;: essayez avec vos matrices
 
 Saisissez les quatre gains de Bleu. La page repère le point col s'il existe, sinon calcule les stratégies mixtes optimales, et trace la surface $V(p, q)$ avec son point minimax. Les valeurs de départ sont celles du problème de la guerre froide.
 
@@ -297,8 +288,15 @@ Il n'y a pas de point col (les gains minimaux des lignes valent $-1$, les gains 
 
 <details class="encadre">
 <summary class="encadre-titre">Des jeux à somme nulle à l'équilibre de Nash</summary>
-<p>Les jeux à somme nulle sont un cas particulier. Dans la plupart des situations réelles, ce que l'un gagne n'est pas ce que l'autre perd (commerce, coopération, dilemme du prisonnier). John von Neumann et Oskar Morgenstern ont fondé la théorie des jeux en 1944 avec <i>Theory of Games and Economic Behavior</i>. En 1950, John Nash a généralisé la notion de stratégie optimale à un nombre quelconque de joueurs et à des gains quelconques&nbsp;: un <b>équilibre de Nash</b> est un ensemble de stratégies (éventuellement mixtes) où aucun joueur n'a intérêt à changer de stratégie seul. Pour un jeu à somme nulle à deux joueurs, c'est exactement le couple de stratégies du théorème du minimax, c'est-à-dire le point col de la surface $V(p, q)$.</p>
+<p>Les jeux à somme nulle sont un cas particulier. Dans la plupart des situations réelles, ce que l'un gagne n'est pas ce que l'autre perd (commerce, coopération, dilemme du prisonnier)&nbsp;: c'est le sujet de <a href="../equilibres/">la page suivante</a>. John von Neumann et Oskar Morgenstern ont fondé la théorie des jeux en 1944 avec <i>Theory of Games and Economic Behavior</i>. En 1950, John Nash a généralisé la notion de stratégie optimale à un nombre quelconque de joueurs et à des gains quelconques&nbsp;: un <b>équilibre de Nash</b> est un ensemble de stratégies (éventuellement mixtes) où aucun joueur n'a intérêt à changer de stratégie seul. Pour un jeu à somme nulle à deux joueurs, c'est exactement le couple de stratégies du théorème du minimax, c'est-à-dire le point col de la surface $V(p, q)$.</p>
 </details>
+
+## À retenir
+
+1. Quand ce que l'un gagne, l'autre le perd, chacun se prépare au pire&nbsp;: c'est le principe du minimax.
+2. S'il y a un point col, une stratégie pure suffit, même si l'adversaire la connaît.
+3. Sinon, il faut tirer au sort, avec des probabilités qui rendent l'adversaire indifférent.
+4. Ces probabilités dépendent des gains de l'adversaire autant que des vôtres. D'où des surprises&nbsp;: un coup que l'on améliore peut servir moins souvent.
 
 <details class="exercice">
 <summary class="exercice-titre">Trois exercices</summary>
@@ -319,4 +317,10 @@ Il n'y a pas de point col (les gains minimaux des lignes valent $-1$, les gains 
 </details>
 </details>
 
+<div class="tqc-nav"><a class="tqc-som" href="../">Théorie des jeux</a><a href="../equilibres/">Équilibres et dilemmes →</a></div>
+
+{{< script "js/dynsys.js" >}}
+{{< script "js/tqc/commun.js" >}}
+{{< script "js/jeux/outils.js" >}}
+{{< script "js/jeux/attaque.js" >}}
 {{< script "js/selles3d.js" "module" >}}

@@ -165,7 +165,11 @@ td, th {
 </div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./jeux/" class="math-btn">Attaque / Défense</a>
+  <a href="./jeux/attaque/" class="math-btn">Attaque et défense</a>
+  <a href="./jeux/equilibres/" class="math-btn">Équilibres et dilemmes</a>
+  <a href="./jeux/cooperation/" class="math-btn">Coopération</a>
+  <a href="./jeux/evolution/" class="math-btn">Évolution</a>
+  <a href="./jeux/culture/" class="math-btn">Culture</a>
 </div>
 </div>
 </div>
