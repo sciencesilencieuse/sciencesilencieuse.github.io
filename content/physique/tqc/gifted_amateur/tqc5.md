@@ -152,11 +152,26 @@ C'est la parenthèse du commutateur, multipliée par l'aire du carré. Un taux $
 
 C'est le tenseur de la [partie&nbsp;2](../tqc2/). Un champ magnétique est une phase qui ne revient pas à sa valeur de départ quand on fait un petit tour dans l'espace&nbsp;; un champ électrique, quand on fait un petit tour dans un plan contenant le temps.
 
-Pour le lagrangien, il faut un nombre invariant par changement de référentiel&nbsp;: le plus simple est le carré de cette courbure.
+Pour le lagrangien, il faut un nombre invariant par changement de référentiel&nbsp;: le plus simple est le carré de cette courbure, $-\frac14F\_{\mu\nu}F^{\mu\nu}$. Voilà pour la lumière seule.
+
+Il reste à la relier aux charges. Ce terme-là, nous l'avons construit à la [partie&nbsp;2](../tqc2/)&nbsp;: des charges de densité $\rho$, qui forment un courant $\boldsymbol{J}=\rho\boldsymbol{v}$, apportent $-\rho V+\boldsymbol{J}\cdot\boldsymbol{A}$, c'est-à-dire $-J^\mu A\_\mu$ avec $J^\mu=(\rho,\boldsymbol{J})$. En tout&nbsp;:
 
 <p>$${\mathcal{L}} = -\tfrac14F_{\mu\nu}F^{\mu\nu}-J^\mu A_\mu$$</p>
 
-Ses équations du mouvement sont celles de Maxwell ([partie&nbsp;2](../tqc2/)). Récapitulons ce qui vient de se passer. Nous n'avons fait aucune expérience d'électricité. Nous avons demandé que chacun puisse choisir l'origine de ses angles. **La lumière est ce qu'il a fallu inventer pour que ce soit possible.**
+Mais dans ce second terme, $A\_\mu$ apparaît tout nu, et non plus à travers $F\_{\mu\nu}$. Ne dépend-il pas des choix de chacun&nbsp;? Suivons une charge. Tout au long de sa trajectoire, ce terme additionne les taux des routes qu'elle emprunte. Quand une ville change son origine, la route qui y arrive gagne ce que perd celle qui en part, et la somme ne bouge pas. Seuls les bouts du voyage pourraient trahir le changement. Or le voyage d'une charge n'a pas de bout, puisqu'elle ne peut ni naître ni disparaître. Ce terme est donc permis **parce que la charge se conserve**.
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Le même argument en deux lignes</summary>
+
+Remplaçons $A\_\mu$ par $A\_\mu-\frac1q\\,\partial\_\mu\alpha$. Le lagrangien gagne
+
+<p>$$\frac1q\,J^\mu\partial_\mu\alpha = \frac1q\,\partial_\mu\big(\alpha J^\mu\big)-\frac1q\,\alpha\,\partial_\mu J^\mu$$</p>
+
+Le premier morceau est une divergence&nbsp;: une fois additionné sur tout l'espace-temps, il ne dépend que des bords, et ne change pas les équations. Le second est nul si $\partial\_\mu J^\mu=0$, la conservation de la charge ([partie&nbsp;3](../tqc3/)).
+
+</details>
+
+Les équations du mouvement de ce lagrangien sont celles de Maxwell ([partie&nbsp;2](../tqc2/)). Récapitulons ce qui vient de se passer. Nous n'avons fait aucune expérience d'électricité. Nous avons demandé que chacun puisse choisir l'origine de ses angles. **La lumière est ce qu'il a fallu inventer pour que ce soit possible.**
 
 <div class="encadre">
 <div class="encadre-titre">Pourquoi le photon n'a pas de masse</div>
@@ -168,7 +183,7 @@ La masse nulle du photon n'est pas un heureux hasard que l'on aurait mesuré, el
 </div>
 
 <details class="encadre calcul">
-<summary class="encadre-titre">Pourquoi ce terme-là, et pas un autre&nbsp;?</summary>
+<summary class="encadre-titre">Pourquoi le carré de F, et pas autre chose&nbsp;?</summary>
 
 Le signe moins garantit que l'énergie $\frac12(\boldsymbol{E}^2+\boldsymbol{B}^2)$ est positive. Le $\frac14$ compense les doubles comptes de la somme sur $\mu$ et $\nu$. D'autres expressions sont invariantes, comme $(F\_{\mu\nu}F^{\mu\nu})^2$&nbsp;; la [partie&nbsp;12](../tqc11/) montrera que leurs effets s'effacent aux basses énergies. $F^2$ est le seul qui survive.
 
@@ -201,7 +216,7 @@ En dépliant $D=\partial+{\mathrm{i}} qA$, on retrouve les deux théories libres
 
 <p>$${\mathcal{L}}_{\text{int}} = -q\,A_\mu\,j^\mu+q^2\,\psi^\dagger\psi\,A_\mu A^\mu$$</p>
 
-avec $j^\mu = {\mathrm{i}}\left\[\psi^\dagger\partial^\mu\psi-(\partial^\mu\psi^\dagger)\psi\right\]$, notre vieux courant de Noether. Le champ électromagnétique se couple à la charge conservée. La force de ce couplage, $q$, est la **charge électrique**.
+avec $j^\mu = {\mathrm{i}}\left\[\psi^\dagger\partial^\mu\psi-(\partial^\mu\psi^\dagger)\psi\right\]$, notre vieux courant de Noether. Le premier terme est le $-J^\mu A\_\mu$ que nous avions ajouté à la main, avec $J^\mu=q\\,j^\mu$. Il est ici sorti tout seul de $D$. Le champ électromagnétique se couple à la charge conservée. La force de ce couplage, $q$, est la **charge électrique**.
 
 <div class="bloc bloc-prop">
 <div class="bloc-titre">Principe de jauge</div>
