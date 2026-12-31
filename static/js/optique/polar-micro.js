@@ -267,9 +267,15 @@
     ['pointerup', 'pointercancel'].forEach(function (n) { S.cv.addEventListener(n, function () { if (tire) curseur(tire.t); tire = null; }); });
     var g = O.grille(host), info = el('p', 'fig-val dyn-info');
     var sr = D.slider(g, 'rotation du cristal', 0, 360, 1, P.r, deg, function (v) { P.r = v; dessiner(); });
-    var sp = D.slider(g, 'rotation du polariseur', 0, 180, 1, P.p, deg, function (v) { P.p = v; dessiner(); }); sp.inp.parentNode.style.visibility = 'hidden';
+    var sp = D.slider(g, 'rotation du polariseur', 0, 180, 1, P.p, deg, function (v) { P.p = v; dessiner(); });
+    function rangee() {                 // seul, le curseur du cristal est centré ; sinon, les deux sont côte à côte
+      var a = sr.inp.parentNode.style;
+      sp.inp.parentNode.style.display = P.pol ? '' : 'none';
+      a.gridColumn = P.pol ? '' : '1 / -1'; a.justifySelf = P.pol ? '' : 'center'; a.width = P.pol ? '' : 'min(100%, max(50%, 16rem))';
+    }
+    rangee();
     var p = el('p', 'dyn-btns'); g.parentNode.appendChild(p); host.appendChild(info);
-    var b = D.bouton(p, 'Poser un polariseur sur le cristal', function () { P.pol = !P.pol; b.textContent = P.pol ? 'Retirer le polariseur' : 'Poser un polariseur sur le cristal'; sp.inp.parentNode.style.visibility = P.pol ? '' : 'hidden'; dessiner(); });
+    var b = D.bouton(p, 'Poser un polariseur sur le cristal', function () { P.pol = !P.pol; b.textContent = P.pol ? 'Retirer le polariseur' : 'Poser un polariseur sur le cristal'; rangee(); dessiner(); });
     D.observer(host, function () { if (S.mesurer()) { page = null; dessiner(); } });
     dessiner(); D.reserver(info, 'L\'image extraordinaire est décalée selon la <b>petite diagonale</b> du losange.');
   });
