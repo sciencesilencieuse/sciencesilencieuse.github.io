@@ -27,6 +27,14 @@ Aux confins des maths et de la physique, une des plus belles choses qui soient&n
 <div class="carte-texte">Portraits de phase, points fixes, cycles limites, bifurcations, doublements de période et attracteurs étranges&nbsp;: du ressort amorti à l'attracteur de Lorenz, avec des dessins et des figures manipulables.</div>
 </div>
 
+<div class="math-card c-bleu">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/chaos/route.svg" alt="" width="120" height="120"></span>
+<h3><a href="./route/">La route vers le chaos</a></h3>
+</div>
+<div class="carte-texte">Une touche de calculatrice, des libellules dans un étang, et une règle d'une ligne qui devient imprévisible. Pourquoi les branches du figuier se dédoublent, et pourquoi le nombre 4,669 de Feigenbaum est le même partout.</div>
+</div>
+
 <div class="math-card c-vert">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/chaos/morphogenese.svg" alt="" width="120" height="120"></span>
