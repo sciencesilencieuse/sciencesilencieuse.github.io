@@ -2,7 +2,7 @@
 # schémas des fiches de colle : une seule encre, traits fins d'épaisseur irrégulière, hachures, flèches.
 #
 #   encre.py       les instruments                      info.py, logique.py, maths.py, physique.py,
-#   __main__.py    ce fichier                           gifted_amateur.py : les dessins
+#   __main__.py    ce fichier                           jouets.py, gifted_amateur.py : les dessins
 #
 # Un dessin s'appelle page/carte : @dessin('physique/meca/energie') est la carte « energie » de /physique/meca/.
 # Usage : python3 outils/croquis                          (réécrit static/aquarelle/croquis/)

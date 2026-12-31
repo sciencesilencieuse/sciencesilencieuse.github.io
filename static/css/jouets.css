@@ -1,0 +1,26 @@
+/* Curiosités (physique/jeux) : photos et vidéos des pages de jouets.
+   S'ajoute après maths.css et dyn.css : csscommun = ["maths.css", "dyn.css", "jouets.css"]. */
+/* le thème entoure chaque image d'un lien, lui donne ses marges et un width: auto en ligne :
+   seule la largeur maximale compte, en vw pour les téléphones */
+#body .jo-image
+{
+    display: block;
+    max-width: min(600px, calc(100vw - 2rem));
+    height: auto;
+    margin: 1.4em auto 0.4em;
+    border-radius: 12px;
+}
+#body .jo-image.etroite { max-width: 300px; }
+.video-shortcode
+{
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: 1.4em auto;
+}
+@media (max-width: 480px)
+{
+    #body-inner .anchor { display: none; }
+    .bloc, .encadre { padding-left: 0.8em; padding-right: 0.8em; }
+}

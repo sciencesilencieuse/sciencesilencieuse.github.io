@@ -133,7 +133,7 @@ Le grondement continu est le bruit des détecteurs. Le «&nbsp;woup&nbsp;» qui 
 
 ### Le même emballement, sur une table
 
-Un jouet fait presque ce bruit&nbsp;: [le disque d'Euler](../../jeux/#le-disque-deuler), cette lourde pièce qui se couche en ronronnant de plus en plus vite, puis se tait d'un coup. L'astrophysicien Lars Bildsten l'a proposé en 2001 comme maquette de bureau pour les dernières minutes de deux étoiles à neutrons.
+Un jouet fait presque ce bruit&nbsp;: [le disque d'Euler](../../jeux/disque-euler/), cette lourde pièce qui se couche en ronronnant de plus en plus vite, puis se tait d'un coup. L'astrophysicien Lars Bildsten l'a proposé en 2001 comme maquette de bureau pour les dernières minutes de deux étoiles à neutrons.
 
 La ressemblance vient de loin. En perdant de l'énergie, une toupie ordinaire ralentit. **Le disque et les deux astres, eux, accélèrent**, parce qu'ils tombent. Le disque s'abaisse vers la table, les astres descendent l'un vers l'autre, et dans les deux cas, plus bas veut dire plus vite. Plus vite veut dire aussi plus de pertes. L'emballement finit donc à un instant précis, et le silence tombe.
 

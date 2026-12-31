@@ -209,11 +209,12 @@ csscommun = ["aquarelle.css"]
 <div class="carte-texte">Des jouets qui défient l'intuition&nbsp;: la toupie tippe-top, l'anagyre, le disque d'Euler, la Powerball, l'oiseau buveur.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./jeux/#la-toupie-tippe-top" class="math-btn">Toupie tippe-top</a>
-  <a href="./jeux/#lanagyre" class="math-btn">Anagyre</a>
-  <a href="./jeux/#le-disque-deuler" class="math-btn">Disque d'Euler</a>
-  <a href="./jeux/#la-powerball" class="math-btn">Powerball</a>
-  <a href="./jeux/#loiseau-buveur" class="math-btn">Oiseau buveur</a>
+  <a href="./jeux/gyroscope/" class="math-btn">Pousser un objet qui tourne</a>
+  <a href="./jeux/tippe-top/" class="math-btn">Toupie tippe-top</a>
+  <a href="./jeux/anagyre/" class="math-btn">Anagyre</a>
+  <a href="./jeux/disque-euler/" class="math-btn">Disque d'Euler</a>
+  <a href="./jeux/powerball/" class="math-btn">Powerball</a>
+  <a href="./jeux/oiseau-buveur/" class="math-btn">Oiseau buveur</a>
 </div>
 </div>
 </div>
