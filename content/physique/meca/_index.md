@@ -94,6 +94,15 @@ chapter = false
 <h3><a href="./coriolis/">Force de Coriolis</a></h3>
 </div>
 <div class="carte-texte">Une force qui n'en est pas une&nbsp;: la galère d'aller droit dans un référentiel tournant. Cyclones, anticyclones et troyens de Jupiter.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./coriolis/#un-palet-sur-une-patinoire-qui-tourne" class="math-btn">La patinoire qui tourne</a>
+  <a href="./coriolis/#doù-viennent-ces-deux-forces" class="math-btn">Les forces d'inertie</a>
+  <a href="./coriolis/#et-sur-la-terre" class="math-btn">Sur la Terre</a>
+  <a href="./coriolis/#coriolis-et-la-météo" class="math-btn">Météo</a>
+  <a href="./coriolis/#des-points-de-lagrange-aux-troyens" class="math-btn">Points de Lagrange</a>
+</div>
+</div>
 </div>
 
 <div class="math-card c-magenta">

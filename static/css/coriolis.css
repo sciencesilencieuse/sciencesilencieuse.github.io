@@ -1,0 +1,34 @@
+/* Force de Coriolis (physique/meca/coriolis, scripts coriolis.js et coriolis3d.js).
+   Les pastilles de résultats (.ca-lect) et l'arrondi des scènes viennent de cellules.css, à charger avant.
+   Dans toute la page : Coriolis en violet, force centrifuge en doré, vitesse en rose. */
+.anim-scene
+{
+    display: block;
+    width: 100%;
+    touch-action: pan-y;
+}
+.co-leg
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2em 1.2em;
+    margin: 0.7em 0 0;
+    font-size: 0.9em;
+    color: #475569;
+}
+.co-leg i
+{
+    display: inline-block;
+    width: 1.5em;
+    height: 4px;
+    border-radius: 2px;
+    margin-right: 0.4em;
+    vertical-align: middle;
+}
+.co-cor { color: #7A4FC0; font-weight: bold; }
+.co-cen { color: #8A6700; font-weight: bold; }
+.ca-scene .fig-ctl input[type="range"]
+{
+    accent-color: #1D3B66;
+}
