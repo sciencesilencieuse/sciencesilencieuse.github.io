@@ -142,7 +142,7 @@ Au plafond, une lampe lance un éclair par seconde. Pendant qu'un éclair descen
 <div class="dyn-fig">
 <div class="fig-titre">Un éclair par seconde, vraiment&nbsp;?</div>
 <div class="ep-fusee"></div>
-<p class="dyn-cap">Les deux lignes de droite sont graduées chacune par la montre de l'endroit. Au plancher, les éclairs arrivent plus serrés. Sans accélération, l'écart est le même en haut et en bas.</p>
+<p class="dyn-cap">Chaque trait doré relie le départ d'un éclair à son arrivée. Aucun ne se perd, mais ils arrivent plus serrés au plancher. Ramenez l'accélération à zéro&nbsp;: les traits deviennent parallèles.</p>
 </div>
 
 Est-ce une illusion, comme la sirène qui monte dans les aigus quand l'ambulance approche&nbsp;? Non, car ici la lampe **ne se rapproche pas**&nbsp;: pour les passagers, le plafond reste toujours à la même distance. Les éclairs ne peuvent ni s'accumuler en route, ni se perdre. Si le plafond en a lancé cent et que le plancher les a tous reçus, c'est cent éclairs des deux côtés. Mais cent secondes ont passé en haut, et moins de cent en bas. **Les deux montres ne battent pas au même rythme.**

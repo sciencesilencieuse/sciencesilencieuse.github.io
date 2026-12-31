@@ -23,3 +23,7 @@
     opacity: 0.4;
     cursor: default;
 }
+/* la fusée d'Einstein : le ciel à gauche, étroit, et les deux lignes de temps à mi-hauteur */
+.tqc-duo.duo-fusee { align-items: center; gap: 1em 1.8em; }
+.tqc-duo.duo-fusee > div:first-child { flex: 0 1 232px; }
+.tqc-duo.duo-fusee > div:last-child { flex: 1 1 20rem; }

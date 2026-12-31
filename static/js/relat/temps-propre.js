@@ -220,25 +220,50 @@
      Calcul exact (plancher et plafond à X et X + H de l'horizon de Rindler, X = 1/g, c = 1).
      L'éclair émis à l'heure k du plafond est reçu à l'heure X (k/(X + H) + ln(1 + H/X)) du plancher. */
   function Fusee(host) {
-    var g = 0.1, t = 0, H = 2.4, FIN = 9.2, z = T.duo(host), A = R.cad(z[0], [-2.3, 2.3, -1.2, 7.4], 'Une fusée accélère vers le haut ; des éclairs descendent du plafond vers le plancher.', 250), B = R.cad(z[1], [-0.6, 7.2, -2.7, 2.3], 'Les éclairs envoyés par le plafond et reçus par le plancher, sur deux lignes de temps.', 400), info = T.infos(host, 'Le plancher fonce à la rencontre des éclairs. Le plafond en envoie un toutes les <b>1,00</b> s, le plancher en reçoit un toutes les <b>0,00</b> s.'), ctl = T.commandes(host);
-    T.sous(z[0], 'la fusée, vue de l\'extérieur'); T.sous(z[1], 'les éclairs, chacun à sa montre'); T.etq(B, 'envoyés, au plafond', 0, 1.85, 's', C.violet); T.etq(B, 'reçus, au plancher', 0, -0.45, 's', C.ocre); var e1 = T.etq(B, b('1,00 s'), 0.5, 0.35, null, C.violet), e2 = T.etq(B, '', 0, 0, null, C.ocre);
+    var g = 0.1, t = 0, H = 2.4, FIN = 9.2, YH = 4, YB = 1.4, z = T.duo(host), A = R.cad(z[0], [-2.4, 2.4, -1.5, 7.1], 'Une fusée accélère vers le haut dans un ciel étoilé ; des éclairs descendent du plafond vers le plancher.', 232), B = R.cad(z[1], [-0.35, 7.55, 0, 5.4], 'Chaque éclair relie son départ, sur la ligne du plafond, à son arrivée, sur la ligne du plancher. Les arrivées sont plus serrées.', 480);
+    z[0].parentNode.classList.add('duo-fusee'); T.sous(z[0], 'la fusée, vue de l\'extérieur'); T.sous(z[1], 'secondes écoulées depuis le premier éclair');
+    var info = T.infos(host, ['Du premier au huitième éclair, il s\'écoule ' + b('0,00&nbsp;s') + ' au plafond, et seulement ' + b('0,00&nbsp;s') + ' au plancher.', 'La fusée n\'accélère pas. Les éclairs arrivent au rythme où ils partent, <b>un par seconde</b>.']), ctl = T.commandes(host), RANG = ['', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième'], ETOILES = [], k0;
+    T.etq(B, 'le plafond en envoie un toutes les ' + b('1,00&nbsp;s'), -0.1, 5, 's', C.violet); var e2 = T.etq(B, '', -0.1, 0.4, 's', C.ocre);
+    for (k0 = 0; k0 < 46; k0++) ETOILES.push([hasard(k0), hasard(k0 + 71.3), 0.5 + 0.9 * hasard(k0 + 193.7)]);
+    function hasard(k) { var v = Math.sin(12.9898 * k + 4.1) * 43758.5453; return v - Math.floor(v); }         // toujours les mêmes étoiles
     function haut(X, q) { return g < 1e-4 ? 0 : q * q / (Math.sqrt(X * X + q * q) + X); }                  // chemin parcouru à l'instant q
     function envoi(k) { return g < 1e-4 ? k : (1 / g + H) * Math.sinh(k / (1 / g + H)); }
     function recu(k) { if (g < 1e-4) return [k + H, k + H]; var X = 1 / g, m = X * (k / (X + H) + Math.log(1 + H / X)); return [m, X * Math.sinh(m / X)]; }   // [heure du plancher, instant vu de l'extérieur]
-    function dessiner() {
-      T.effacer(A); T.effacer(B); var u = Math.min(t, FIN), X = g < 1e-4 ? 1 : 1 / g, bas = haut(X, u), pl = H + haut(X + H, u), c = A.ctx, k, y, m, r = 1 / (1 + g * H), n1 = 0, n2 = 0, l = 0.85;
-      for (k = 0; k <= 14; k++) T.trait(A, -2.3, k / 2 - 0.5, k % 2 ? -2.05 : -1.9, k / 2 - 0.5, C.gris, 1.2);
-      if (g > 1e-4) { var f = 0.35 + 5 * g + 0.12 * Math.sin(23 * t); R.poly(A, [[-0.42, bas - 0.16], [0, bas - 0.16 - f], [0.42, bas - 0.16]], '#E9A13B'); R.poly(A, [[-0.2, bas - 0.16], [0, bas - 0.16 - 0.55 * f], [0.2, bas - 0.16]], '#F8DC9A'); }
-      R.poly(A, [[-l, bas + 0.5], [-l - 0.5, bas - 0.25], [-l, bas - 0.1]], '#94A3B8'); R.poly(A, [[l, bas + 0.5], [l + 0.5, bas - 0.25], [l, bas - 0.1]], '#94A3B8'); R.poly(A, [[-l, pl], [0, pl + 0.95], [l, pl]], '#CBD5E1', C.encre, 1.6); R.poly(A, [[-l, bas - 0.12], [l, bas - 0.12], [l, pl], [-l, pl]], '#fff', C.encre, 1.8);
-      T.trait(B, 0, 1.2, 7.1, 1.2, '#D5DEE8', 7); T.trait(B, 0, -1.1, 7.1, -1.1, '#D5DEE8', 7); var deb = recu(0)[0];
-      for (k = 0; k < 14; k++) {
-        var te = envoi(k), q = recu(k); if (te > u + EPS) break; y = H + haut(X + H, te) - (u - te); if (k <= 7) { T.trait(B, k, 0.95, k, 1.45, R.LUM, 5); n1 = k; }
-        if (u >= q[1]) { m = q[0] - deb; if (m <= 7.1) { T.trait(B, m, -1.35, m, -0.85, R.LUM, 5); n2 = k; } if (u - q[1] < 0.22) T.trait(A, -l, bas, l, bas, R.LUM, 9); } else { c.globalAlpha = 0.35; T.trait(A, -l + 0.08, y, l - 0.08, y, R.LUM, 9); c.globalAlpha = 1; T.trait(A, -l + 0.08, y, l - 0.08, y, R.LUM, 3); }
-      }
-      T.trait(A, -l, pl, l, pl, C.violet, 5); T.trait(A, -l, bas - 0.05, l, bas - 0.05, C.ocre, 5);
-      e1.voir(n1 >= 1); if (n1 >= 1) T.trait(B, 0.06, 0.75, 0.94, 0.75, C.violet, 2); e2.voir(n2 >= 1); if (n2 >= 1) { T.trait(B, 0.06, -1.6, r - 0.06, -1.6, C.ocre, 2); e2.texte(b(nf(r, 2) + ' s')); e2.pose(r / 2, -2); }
-      info.innerHTML = g < 0.003 ? 'La fusée n\'accélère pas. Les éclairs arrivent au rythme où ils partent, <b>un par seconde</b>.' : 'Le plancher fonce à la rencontre des éclairs. Le plafond en envoie un toutes les ' + b('1,00') + ' s, le plancher en reçoit un toutes les ' + b(nf(r, 2)) + ' s.';
+    function heure(X, q) { return g < 1e-4 ? q : X * Math.asinh(q / X); }                                     // montre posée à la distance X de l'horizon
+    function forme(S, f, fond, bord, ep) { var c = S.ctx; c.beginPath(); f(c, function (x) { return S.px(x); }, function (y) { return S.py(y); }); c.closePath(); if (fond) { c.fillStyle = fond; c.fill(); } if (bord) { c.strokeStyle = bord; c.lineWidth = ep; c.stroke(); } }
+    function degrade(S, y0, y1, c0, c1) { var d = S.ctx.createLinearGradient(0, S.py(y0), 0, S.py(y1)); d.addColorStop(0, c0); d.addColorStop(1, c1); return d; }
+    function ciel() {
+      var c = A.ctx; c.beginPath(); if (c.roundRect) c.roundRect(0, 0, A.W, A.H, 12); else c.rect(0, 0, A.W, A.H); c.fillStyle = degrade(A, 7.1, -1.5, '#14213D', '#3B5B87'); c.fill();
+      c.fillStyle = '#fff'; ETOILES.forEach(function (e) { c.globalAlpha = 0.35 + 0.4 * e[2] / 1.4; c.beginPath(); c.arc(5 + e[0] * (A.W - 10), 5 + e[1] * (A.H - 10), e[2], 0, TAU); c.fill(); }); c.globalAlpha = 1;
     }
+    function flamme(bas, w, f, coul) { forme(A, function (c, x, y) { c.moveTo(x(-w), y(bas)); c.quadraticCurveTo(x(-w), y(bas - 0.55 * f), x(0), y(bas - f)); c.quadraticCurveTo(x(w), y(bas - 0.55 * f), x(w), y(bas)); }, coul); }
+    function vaisseau(bas, pl) {
+      var l = 0.9, d = bas - 0.32;
+      if (g > 1e-4) { var f = 0.3 + 5 * g + 0.08 * Math.sin(23 * t); flamme(d, 0.4, f, '#E9A13B'); flamme(d, 0.22, 0.6 * f, '#FCE9B8'); }
+      [-1, 1].forEach(function (e) { forme(A, function (c, x, y) { c.moveTo(x(e * l), y(bas + 0.85)); c.quadraticCurveTo(x(e * (l + 0.5)), y(bas + 0.45), x(e * (l + 0.5)), y(bas - 0.4)); c.quadraticCurveTo(x(e * (l + 0.2)), y(bas - 0.12), x(e * l), y(bas - 0.1)); }, '#8FA3BC'); });
+      forme(A, function (c, x, y) { c.moveTo(x(-0.5), y(bas)); c.lineTo(x(-0.42), y(d)); c.lineTo(x(0.42), y(d)); c.lineTo(x(0.5), y(bas)); }, '#64748B');
+      forme(A, function (c, x, y) { c.moveTo(x(-l), y(pl)); c.quadraticCurveTo(x(-l), y(pl + 0.75), x(0), y(pl + 1.15)); c.quadraticCurveTo(x(l), y(pl + 0.75), x(l), y(pl)); }, '#CBD5E1');
+      R.poly(A, [[-l, bas - 0.1], [l, bas - 0.1], [l, pl + 0.02], [-l, pl + 0.02]], '#F8FAFC'); T.rond(A, 0, pl + 0.5, A.W * 0.042, '#5B83B0', '#fff');
+    }
+    function dessiner() {
+      T.effacer(A); T.effacer(B); ciel(); var u = Math.min(t, FIN), X = g < 1e-4 ? 1 : 1 / g, bas = haut(X, u), pl = H + haut(X + H, u), c = A.ctx, k, y, m, r = 1 / (1 + g * H), n2 = 0, l = 0.9, deb = recu(0)[0], eclat = 0, h = Math.max(9, A.W * 0.055), L = [];
+      vaisseau(bas, pl);
+      T.trait(B, 0, YH, 7.35, YH, '#E3DBF1', 8); T.trait(B, 0, YB, 7.35, YB, '#F3E3CC', 8);
+      for (k = 0; k <= 7; k++) { T.rond(B, k, YH, 1.6, C.violet); T.rond(B, k, YB, 1.6, C.ocre); }
+      for (k = 0; k <= 7; k++) {
+        var te = envoi(k), q = recu(k), w = Math.min(1, (u - te) / (q[1] - te)); if (te > u + EPS) break; m = q[0] - deb;
+        T.trait(B, k, YH, k + (m - k) * w, YH + (YB - YH) * w, w < 1 ? R.LUM : '#EBD49B', w < 1 ? 2.4 : 1.6); L.push([k, m, w]);
+        if (w >= 1) { n2 = k; eclat = Math.max(eclat, 1 - (u - q[1]) / 0.35); }
+        else { y = H + haut(X + H, te) - (u - te); var d = c.createLinearGradient(0, A.py(Math.min(pl, y + 0.75)), 0, A.py(y)); d.addColorStop(0, 'rgba(224,162,27,0)'); d.addColorStop(1, 'rgba(224,162,27,.5)'); R.poly(A, [[-l, y], [l, y], [l, Math.min(pl, y + 0.75)], [-l, Math.min(pl, y + 0.75)]], d); T.trait(A, -l, y, l, y, R.LUM, 3); }
+      }
+      L.forEach(function (q) { T.trait(B, q[0], YH - 0.2, q[0], YH + 0.2, C.violet, 4); if (q[2] >= 1) T.trait(B, q[1], YB - 0.2, q[1], YB + 0.2, C.ocre, 4); else T.rond(B, q[0] + (q[1] - q[0]) * q[2], YH + (YB - YH) * q[2], 5, R.LUM, '#fff'); });
+      T.trait(A, -l, pl, l, pl, C.violet, 5); T.trait(A, -l, bas, l, bas, C.ocre, 5); if (eclat > 0) { c.globalAlpha = eclat; T.trait(A, -l, bas, l, bas, '#FFE08A', 7); c.globalAlpha = 1; }
+      T.trait(A, l, pl, 1.85, pl, '#B9A5E0', 1.6); T.trait(A, l, bas, 1.85, bas, '#E0A867', 1.6); R.horloge(A, 1.85, pl, h, heure(X + H, u), 12, C.violet); R.horloge(A, 1.85, bas, h, heure(X, u), 12, C.ocre);
+      if (L.length > 1) cote(0, 1, YH + 0.45, C.violet); if (n2 >= 1) cote(0, g < 1e-4 ? 1 : r, YB - 0.45, C.ocre);
+      e2.texte('le plancher en reçoit un toutes les ' + b(nf(r, 2) + '&nbsp;s'));
+      info.innerHTML = g < 0.003 ? 'La fusée n\'accélère pas. Les éclairs arrivent au rythme où ils partent, <b>un par seconde</b>.' : n2 < 1 ? 'Pendant que l\'éclair descend, <b>le plancher fonce à sa rencontre</b>.' : 'Du premier au ' + RANG[n2] + ' éclair, il s\'écoule ' + b(nf(n2, 2) + '&nbsp;s') + ' au plafond, et seulement ' + b(nf(n2 * r, 2) + '&nbsp;s') + ' au plancher.';
+    }
+    function cote(x0, x1, y, coul) { T.trait(B, x0, y, x1, y, coul, 1.6); T.trait(B, x0, y - 0.1, x0, y + 0.1, coul, 1.6); T.trait(B, x1, y - 0.1, x1, y + 0.1, coul, 1.6); }
     D.slider(ctl, 'accélération (énormément exagérée)', 0, 0.12, 0.005, g, function (x) { return x < 0.003 ? 'aucune' : nf(x * 100, 0); }, function (x) { g = x; dessiner(); });
     var an = T.animer(host, function (dt) { t += dt; if (t > FIN + 2) t = 0; dessiner(); }, T.boutons(ctl)); if (!an.anime) t = FIN; dessiner(); T.suivre([A, B], dessiner);
   }
