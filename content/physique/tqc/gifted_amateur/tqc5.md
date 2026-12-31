@@ -278,7 +278,7 @@ C'est l'équation d'une onde que l'on excite. Pensez à la surface d'un étang&n
 
 Et il y a encore du jeu. Rien n'oblige l'étang à être calme avant qu'on le frappe&nbsp;: on peut ajouter à $\alpha$ n'importe quelle onde libre $\chi$, avec $\partial^2\chi=0$, sans rien changer à $\partial\_\mu A^\mu$. Servons-nous-en pour annuler $A^0$. Il faut pour cela $\partial\_t\chi=q\\,A^0$, et c'est possible, car $A^0$ est lui-même une onde libre. La condition devient $\boldsymbol{\nabla}\cdot\boldsymbol{A}=0$, la **jauge de Coulomb**. Restent **deux** composantes.
 
-Pour une onde plane, $\boldsymbol{\nabla}\cdot\boldsymbol{A}=0$ s'écrit $\boldsymbol{p}\cdot\boldsymbol{\epsilon}=0$&nbsp;: la polarisation est perpendiculaire à la direction de propagation. La lumière est **transverse**, comme Fresnel l'avait deviné avec des cristaux de calcite.
+Pour une onde plane, $\boldsymbol{\nabla}\cdot\boldsymbol{A}=0$ s'écrit $\boldsymbol{p}\cdot\boldsymbol{\epsilon}=0$&nbsp;: la polarisation est perpendiculaire à la direction de propagation. La lumière est **transverse**, comme Fresnel l'avait [deviné avec des cristaux de calcite](../../../optique/polarisation/#lumiere-transverse).
 
 La [partie&nbsp;4](../tqc4/) nous avait laissés sur une énigme&nbsp;: un champ vectoriel massif a trois polarisations, dont une qui explose quand la masse s'annule. Voici la réponse. Cette polarisation se colle à $p^\mu$&nbsp;; or ajouter à $A^\mu$ quelque chose de proportionnel à $p^\mu$ est un pur changement de jauge. **La polarisation manquante était un changement de monnaie.**
 

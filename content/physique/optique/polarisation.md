@@ -25,6 +25,7 @@ csscommun = ["maths.css", "dyn.css"]
     line-height: 1;
     vertical-align: 0.18em;
 }
+#body-inner h2, #body-inner h3, #lumiere-transverse { scroll-margin-top: 5rem; }
 .dyn-btns button[aria-pressed="true"] { background: #E0ECF7; }
 .tableau-large { overflow-x: auto; }
 .tableau-large table { width: auto; min-width: 16rem; margin: 0 auto; }
@@ -163,6 +164,19 @@ Huygens avait trouvé en 1690 la construction géométrique qui rend compte de c
 Les fronts d'onde restent donc parallèles à la face, et ils obéissent à la loi de Descartes. C'est le rayon, le trajet de l'énergie, qui ne leur est plus perpendiculaire. Dans un morceau de calcite naturel, l'axe optique est à environ 45° de la normale à la face, et l'écart vaut un peu plus de 6°&nbsp;: les deux images sont séparées d'environ un dixième de l'épaisseur du cristal.
 
 Quand l'axe optique est dans la face, il n'y a plus de déviation, seulement deux vitesses différentes&nbsp;: c'est ainsi que l'on taille une lame à retard. **Rayon extraordinaire et lame quart d'onde sont le même phénomène, vu sous deux angles.**
+
+<div class="encadre" id="lumiere-transverse">
+<div class="encadre-titre">Deux lumières incapables de s'éteindre</div>
+
+Comment a-t-on su que la lumière vibre perpendiculairement à son trajet&nbsp;? Grâce à ces deux images. En 1816, Augustin Fresnel et François Arago placent un cristal de calcite devant un point lumineux. Ils obtiennent deux sources jumelles, dont les lumières se croisent un peu plus loin. Elles devraient former des franges, brillantes là où les deux vibrations s'ajoutent, sombres là où elles s'opposent. Or ils n'en voient pas «&nbsp;la plus légère trace, même avec une loupe&nbsp;».
+
+Si la lumière vibrait le long de son trajet, comme le son, les deux vibrations se feraient sur la même droite, et elles s'annuleraient par endroits. Mais deux vibrations perpendiculaires ne peuvent jamais s'annuler. D'après Pythagore, le carré de leur somme est la somme de leurs carrés, quel que soit le retard de l'une sur l'autre&nbsp;: l'éclairement est le même partout. Et comme il n'y a aucune frange, même pâle, il ne reste aucune part de vibration le long du trajet. **La lumière est entièrement transverse.**
+
+La conclusion fait peur. À l'époque, on pense que la lumière est portée par un fluide très subtil, l'éther. Or un fluide ne transmet dans sa masse que des vibrations longitudinales&nbsp;: il faudrait un éther rigide comme un solide, que les planètes traversent pourtant sans ralentir. Arago racontera plus tard qu'il n'avait pas eu le courage de publier une telle idée. Fresnel la publie donc seul, en 1821.
+
+L'éther a disparu depuis, la transversalité est restée. La théorie quantique des champs la retrouve par un tout autre chemin, sans cristal ni franges&nbsp;: le champ de la lumière y a quatre composantes, et une symétrie n'en laisse que deux, perpendiculaires au trajet ([Combien de polarisations&nbsp;?](../../tqc/gifted_amateur/tqc5/#combien-de-polarisations)).
+
+</div>
 
 
 ## Fabriquer de la lumière polarisée
@@ -336,7 +350,7 @@ Avec une lame de retard $\Gamma$ dont les axes sont à l'angle $\theta$ du polar
 
 **Dans le film de l'écran, la grande plage du haut passe par toutes les teintes**&nbsp;: magenta, violet, bleu, vert, jaune, orange, puis de nouveau magenta. Une lame seule en est incapable. La formule de l'encadré, étendue à toutes les directions de l'analyseur, ne donne que deux teintes complémentaires, plus ou moins pâles. Il faut au moins deux lames **dont les axes ne sont pas alignés**. La première donne à chaque couleur sa propre ellipse, et la seconde en change l'orientation, différemment pour chaque couleur. À la sortie, chaque couleur a donc sa direction préférée, et l'analyseur les sélectionne l'une après l'autre. Le bouton *Comme dans le film* le reproduit&nbsp;: en haut, deux couches de plus, tournées de 30°, et les teintes défilent. En bas, sans elles, la plage passe d'une couleur à sa complémentaire, et rien d'autre.
 
-François Arago découvre ces couleurs en 1811, avec une lame de mica et la lumière du ciel. Leur explication par Fresnel, une dizaine d'années plus tard, imposera l'idée que la lumière est une vibration transversale.
+François Arago découvre ces couleurs en 1811, avec une lame de mica et la lumière du ciel. Leur explication par Fresnel, une dizaine d'années plus tard, imposera l'idée que la lumière est une [vibration transversale](#lumiere-transverse).
 
 Avec des ciseaux et de la patience, on en fait des tableaux. Il suffit d'un écran, de lunettes de soleil polarisées et de ruban adhésif transparent. Le physicien Aaron Slepkov montre comment s'y prendre (4&nbsp;min, en anglais)&nbsp;:
 
@@ -434,6 +448,8 @@ Il n'y a ici aucun axe, contrairement au scotch&nbsp;: tourner le tube sur lui-m
 > Feynman, R., Leighton, R. et Sands, M. *Le cours de physique de Feynman, Mécanique 1*, chapitres 31 (l'origine de l'indice de réfraction) et 33 (la polarisation).<br>
  Hecht, E. *Optique*, 4<sup>e</sup> édition, Pearson (2005), chapitre 8.<br>
  Huygens, C. *Traité de la lumière* (1690), chapitre V, «&nbsp;De l'étrange réfraction du cristal d'Islande&nbsp;».<br>
+ Arago, F. et Fresnel, A. «&nbsp;Mémoire sur l'action que les rayons de lumière polarisés exercent les uns sur les autres&nbsp;» (1819). [🌐](https://fr.wikisource.org/wiki/M%C3%A9moires_scientifiques_(Arago)/M%C3%A9moire_sur_l%E2%80%99action_que_les_rayons_de_lumi%C3%A8re_polaris%C3%A9s_exercent_les_uns_sur_les_autres)<br>
+ Whewell, W. *History of the Inductive Sciences*, 3<sup>e</sup> édition, volume 2 (1857), livre IX, pour le récit d'Arago. [🌐](https://archive.org/details/bub_gb_cBSrVEkaR8EC)<br>
  Sharma, V., Crne, M., Park, J. O. et Srinivasarao, M. «&nbsp;Structural Origin of Circularly Polarized Iridescence in Jeweled Beetles&nbsp;», *Science* 325, 449 (2009). [🌐](https://ui.adsabs.harvard.edu/abs/2009Sci...325..449S)<br>
  Événement M87\* en lumière polarisée&nbsp;: communiqué de l'ESO, mars 2021. [🌐](https://www.eso.org/public/news/eso2105/)<br>
  BICEP2/Keck et Planck, «&nbsp;Joint Analysis of BICEP2/Keck Array and Planck Data&nbsp;» (2015). [🌐](https://arxiv.org/abs/1502.00612)<br>
