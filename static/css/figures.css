@@ -52,6 +52,27 @@
 {
     grid-column: 1 / -1;
 }
+/* Curseurs côte à côte : les noms partagent une rangée, les curseurs la suivante, donc ils restent alignés */
+:is(.ctl-grid, .ctl-grid2, .ctl-grid3) > .fig-ctl:has(> label:first-child + input[type="range"]:last-child)
+{
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+}
+.fig-ctl label
+{
+    text-wrap: balance;
+}
+/* et leurs noms tiennent sur autant de lignes (classe posée par curseurs.js) : la valeur passe sous le nom */
+.fig-ctl label.val-dessous .badge
+{
+    display: grid;
+    width: max-content;
+    max-width: 100%;
+    margin: 0.15em auto 0;
+}
 /* chiffres tous de même largeur : une valeur ne pousse pas la ligne */
 .fig-val, .jm-carte
 {

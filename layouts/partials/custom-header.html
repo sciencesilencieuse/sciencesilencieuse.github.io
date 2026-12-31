@@ -1,6 +1,10 @@
 <link rel="stylesheet" href="{{ "css/notice.css" | relURL }}">
 <link rel="stylesheet" href="{{ "css/cartes.css" | relURL }}{{ if not .Site.Params.disableAssetsBusting }}?{{ now.Unix }}{{ end }}">
 <link rel="stylesheet" href="{{ "css/figures.css" | relURL }}{{ if not .Site.Params.disableAssetsBusting }}?{{ now.Unix }}{{ end }}">
+{{/* Curseurs côte à côte : leurs noms occupent tous le même nombre de lignes */}}
+{{ if findRE `dyn-|fig-ctl|dynsys|ctl-grid|script` .RawContent 1 }}
+<script defer src="{{ "js/curseurs.js" | relURL }}{{ if not .Site.Params.disableAssetsBusting }}?{{ now.Unix }}{{ end }}"></script>
+{{ end }}
 
 <script 
 src="https://cdn.jsdelivr.net/npm/quizdown@latest/public/build/quizdown.js">
