@@ -5,6 +5,8 @@ weight = 2
 csscommun = ["maths.css", "dyn.css"]
 +++
 
+# Champ magnétique
+
 Le champ magnétique n'est pas une entité à part&nbsp;: il apparaît dès que l'on tient compte de la contraction des longueurs dans les forces électriques entre charges en mouvement. La vidéo suit les leçons 1 à 3 des notes de Daniel Schroeder, *Magnetism, Radiation, and Relativity*, qui reprennent l'approche d'Edward Purcell&nbsp;: retrouver la force magnétique d'un fil sur une charge à partir du seul champ électrique, de la loi de Gauss et de la relativité restreinte, sans passer par la loi de Biot et Savart.
 
 > Source&nbsp;: Schroeder, D. V. *Magnetism, Radiation, and Relativity. Supplementary notes for a calculus-based introductory physics course*, Weber State University, 1999. [🌐](https://physics.weber.edu/schroeder/mrr/MRRnotes.pdf)

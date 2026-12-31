@@ -7,38 +7,6 @@ hidden = false
 +++
 
 <style>
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-  #preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
   details > summary:first-of-type {
   display: list-item;     
   cursor: pointer;      
@@ -49,39 +17,6 @@ details > summary:first-of-type {
 }
 details[open] > summary:first-of-type {
   list-style-type: disclosure-open;
-}
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-details.encadre > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.encadre > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.encadre > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.encadre[open] > summary::before
-{
-    content: "\25BE\00A0";
 }
 </style>
 
@@ -106,7 +41,7 @@ La petite énigme suivante va nous familiariser avec ces bizarreries.
 
 <br>
 
-### Petite énigme
+## Petite énigme
 
 > On prend un $n$-cube (cube de dimension $n$) de côté $4$ et on y place à l'intérieur autant de  $n$-boules de rayon $1$ que l'on peut.<br>Quel sera le rayon de la plus grande $n$-boule possible que l'on pourra placer au centre de la boite, dans l'espace laissé libre par les autres boules&nbsp;?
 
@@ -129,12 +64,12 @@ Mais regardons maintenant ce que cela signifie.<br>
 
 <br>
 
-### Volume d'une $n$-boule
+## Volume d'une $n$-boule
 
 Le volume $V_n$ d'une $n$-boule de rayon $R$ peut se déterminer grâce à la formule de récurrence suivante&nbsp;: $\displaystyle V_n(R)=\frac{2\pi R^2}{n} V_{n-2}(R)$<br>
 En prenant $V_0(R) =1$ (à partir de la formule du cube $a^n$) et $V_1(R)=2R$, on peut déterminer le volume en toute dimension.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 <details>
 <summary>
 Démonstration de la formule de récurrence&nbsp;:
@@ -205,7 +140,7 @@ Essayons de mieux comprendre son origine.
 
 <br>
 
-### Boule dans boite
+## Boule dans boite
 
 Plaçons maintenant la $n$-boule de rayon 1 dans un $n$-cube de côté 2 et calculons la proportion de volume occupé par la boule (il suffit de diviser par $2^n$ le volume de la boule).
 
@@ -227,7 +162,7 @@ Or plus la dimension augmente, plus le cube a de coins... En effet, un $n$-cube 
 
 <br>
 
-### Concentration sur les bords
+## Concentration sur les bords
 
 En tirant des points au hasard dans un hypercube, on va vérifier que plus la dimension augmente, plus le volume se concentre sur les bords.
 
@@ -261,7 +196,7 @@ Cela permet d'ailleurs d'expliquer que le volume de l'hypersphère de rayon 1 se
 
 <br>
 
-###  The "Average man"
+##  The "Average man"
 
 Ce résultat a une conséquence très importante en science des données&nbsp;: augmenter le nombre de variables descriptives revient à augmenter le nombre de dimensions et donc à renforcer dans le même mouvement la probabilité d'obtenir des valeurs hors normes. Si ces variables décrivent différents aspects d'un individu, on en arrive à la conclusion que l'**individu moyen n'existe pas** puisqu'il y aura presque toujours au moins une de ces variables qui sortira des standards.
 
@@ -278,7 +213,7 @@ Cela fit changer son fusil d'épaule à l'armée américaine qui se mit à adapt
 
 <br>
 
-### Distance entre les points
+## Distance entre les points
 
 Une autre bizarrerie apparaît lorsqu'on regarde la distance séparant deux points pris au hasard dans un hypercube.
 

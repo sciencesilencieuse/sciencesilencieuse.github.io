@@ -6,16 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-mjx-container[display="true"]
-{
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-}
-.tableau-large
-{
-    overflow-x: auto;
-}
 .tableau-large table
 {
     width: auto;
@@ -77,11 +67,6 @@ mjx-container[display="true"]
     fill: currentColor;
     vertical-align: -1px;
     margin-right: 0.4em;
-}
-.dyn-btns button[aria-pressed="true"]
-{
-    background: #004D80;
-    color: #fff;
 }
 .dyn-info
 {

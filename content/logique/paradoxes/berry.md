@@ -6,24 +6,6 @@ weight = 1
 
 
 <style>
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 /* Pour rétablir le comportement de details */
 details > summary:first-of-type {
   display: list-item;     /* remet le triangle + l’accessibilité */
@@ -34,14 +16,6 @@ details > summary:first-of-type {
 }
 details[open] > summary:first-of-type {
   list-style-type: disclosure-open;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
 }
 </style>
 
@@ -71,9 +45,8 @@ On pourrait s'arrêter là et ranger Berry parmi les jeux de mots. Mais que se p
 
 Remplaçons «&nbsp;phrase&nbsp;» par «&nbsp;programme&nbsp;» et «&nbsp;définir un entier&nbsp;» par «&nbsp;l'afficher&nbsp;».
 
-<div id="def">
-
-<b>Complexité de Kolmogorov</b>
+<div class="bloc bloc-def">
+<div class="bloc-titre">Complexité de Kolmogorov</div>
 
 La complexité de Kolmogorov $K(x)$ d'un objet $x$ (un entier, un texte, une image...) est la longueur du plus court programme qui affiche $x$ puis s'arrête.
 
@@ -111,7 +84,7 @@ Appelons $n$ l'entier affiché. Par construction, $K(n)$ dépasse le milliard. M
 
 Notre programme n'est rien d'autre que la phrase de Berry, «&nbsp;le plus petit entier non affichable par un programme d'au plus un milliard de caractères&nbsp;», écrite en bien moins d'un milliard de caractères. Sauf que cette fois, il n'y a plus d'ambiguïté derrière laquelle se réfugier. Une seule hypothèse a été faite, et c'est elle qui doit tomber&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 La complexité de Kolmogorov n'est pas calculable&nbsp;: aucun programme ne peut, pour tout $x$, renvoyer $K(x)$.
 

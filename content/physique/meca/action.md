@@ -5,48 +5,6 @@ weight = 3
 +++
 
 <style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#axiom
-{
-    background-color:#E5F3E0;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 #gros
 {
     overflow-x: auto;
@@ -58,22 +16,6 @@ weight = 3
     text-align: center;
     margin-top: 15px;
     margin-bottom: 2px;
-}
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
 }
 /* Pour rétablir le comportement de details */
 details > summary:first-of-type {
@@ -90,10 +32,6 @@ details[open] > summary:first-of-type {
 ul
 {
 margin-top:0em;
-}
-.tableau-large
-{
-    overflow-x: auto;
 }
 .tableau-large table
 {
@@ -176,46 +114,6 @@ margin-top:0em;
 .bio p
 {
     margin: 0.2em 0 0.3em 0;
-}
-.fig-commandes
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #334155;
-    margin: 0.2em 0 0.4em 0;
-}
-.fig-commandes button
-{
-    font: inherit;
-    padding: 0.2em 0.9em;
-    margin: 0.2em 0.3em;
-    border: 1px solid #94a3b8;
-    border-radius: 6px;
-    background: #fff;
-    color: #004D80;
-    cursor: pointer;
-}
-.fig-commandes button:hover
-{
-    background: #F1F5F9;
-}
-.fig-commandes label
-{
-    display: inline;
-    font-weight: normal !important;
-}
-.fig-commandes input[type=range]
-{
-    display: inline-block;
-    accent-color: #970E53;
-    vertical-align: middle;
-    width: 11em;
-    max-width: 60%;
-    margin: 0 0.4em;
-    padding: 0;
-    border: none;
-    box-shadow: none;
-    height: auto;
 }
 .tableau-large td:nth-child(n+2)
 {
@@ -671,7 +569,7 @@ En 1859, Helmholtz résume quasiment toute l'optique en une unique équation d'o
 <p>Médecin militaire devenu l'un des physiciens les plus influents du XIX<sup>e</sup> siècle&nbsp;: formulation générale de la conservation de l'énergie (1847), première mesure de la vitesse de l'influx nerveux, invention de l'ophtalmoscope, théorie de la perception des sons et des couleurs. L'équation qui porte son nom naît de l'étude des tuyaux d'orgue (1859).</p>
 </div>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 <p style="text-align:center;">
 <b style="color:#970E53;">$\displaystyle \nabla^2 \Psi(\vec{r})+k_0^2\, n^2(\vec{r})\, \Psi(\vec{r})=0$</b>
 </p>
@@ -695,7 +593,7 @@ L'optique géométrique n'est maintenant plus que la limite aux courtes longueur
 
 En injectant dans l'équation de Helmholtz une solution de la forme $\Psi(\vec{r})=A(\vec{r}) e^{i k_0 S(\vec{r})}$ (où la phase réduite $S$ et l'amplitude $A$ changent peu sur des distances de l'ordre de $\lambda$) et en ne gardant que le plus grand ordre en $k_0$ (ordre 2), on obtient l'**équation éikonale**&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 <p style="text-align:center;">
 $\displaystyle
 |\vec{\nabla} S|^2=n^2(\vec{r})
@@ -842,7 +740,7 @@ Galilée, dès 1638, avait deviné qu'un peu de courbure aide (un arc de cercle 
 
 La raison pour laquelle $\frac{\sin \theta}{\sqrt{y}}=\text{cste}$ correspond à une cycloïde est exposée avec élégance par Steven Strogatz et Grant Sanderson dans [cette vidéo de 3Blue1Brown](https://www.youtube.com/watch?v=Cld0p3a43fU&t=660s), à partir d'un argument géométrique du mathématicien Mark Levi. Le voici en résumé.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 <details>
 <summary>Pourquoi $\sin\theta/\sqrt{y}=\text{cste}$ décrit une cycloïde</summary>
 Faisons rouler une roue de diamètre $D$ sous un plafond&nbsp;: un point P de sa jante décrit une cycloïde.
@@ -932,7 +830,7 @@ La définition lagrangienne de l'action généralise celle de Maupertuis tout en
 
 Le principe de stationnarité $\delta S_L= 0$ pour des extrémités fixées en temps conduit aux équations d'Euler-Lagrange&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 <p style="text-align:center;overflow-x:auto;">
 $\displaystyle
 \frac{\mathrm{d}}{\mathrm{d} t}\frac{\partial L}{\partial \dot{q}_i} - \frac{\partial L}{\partial q_i} = 0
@@ -1019,7 +917,7 @@ L'espace des configurations (l'espace des coordonnées $\\{q\\}$) où prend raci
 
 L'action devient pour Hamilton&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 <p style="text-align:center;">
 $\displaystyle
 S_H=\int_{t_1}^{t_2}\left(\sum_i p_i \dot{q}_i-H\right) \mathrm{d} t
@@ -1029,7 +927,7 @@ $
 
 La stationnarité $\delta S_H = 0$, pour des extrémités fixes en $(q,t)$ fournit les équations canoniques&nbsp;:<br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 <p style="text-align:center;">
 $\displaystyle
 \dot{q}_i=\frac{\partial H}{\partial p_i}
@@ -1052,7 +950,7 @@ Huygens ayant réussi à reproduire les résultats de Fermat avec ses ondelettes
 
 Hamilton y parvient en envisageant l'action sous un nouvel aspect. Plutôt que de fixer les points de départ ($q_0,t_0$) et d'arrivée ($q_F,t_F$), il laisse ce dernier libre ($q,t$)&nbsp;: l'action calculée le long de la vraie trajectoire devient alors une **fonction** $S(q,t)$ du point d'arrivée, exactement comme la fonction caractéristique de Huygens était une fonction du point atteint par la lumière. Il obtient alors&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 <p style="text-align:center;">
 $\displaystyle
@@ -1067,7 +965,7 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 <details>
 <summary>démonstration&nbsp;:</summary>
 Imaginons qu'on fasse varier la position finale en gardant $t$ fixé&nbsp;:<br>
@@ -1099,7 +997,7 @@ En combinant les deux relations, on obtient l'équation de Hamilton-Jacobi propr
 
 Dans le cas d'un système conservatif, on en déduit&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 <p style="text-align:center;">
 $\displaystyle
 S(q, t)=S_{0}(q)-E t
@@ -1186,7 +1084,7 @@ où $\ell$ est l'abscisse curviligne. Un indice uniforme ne dévie donc rien du 
 <b style="color:#970E53;">$\displaystyle \dot{\vec{p}}=-\vec{\nabla}V$</b>
 </p>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 <details>
 <summary>démonstration&nbsp;:</summary>
 
@@ -1344,7 +1242,7 @@ En substituant dans Helmholtz, on impose une relation du type $\nabla^2 \Psi+K(q
 
 Pour une particule soumise à un potentiel $V(q)$, on obtient&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 <p style="text-align:center;overflow-x:auto;">
 $\displaystyle
 {\color{#970E53}-\frac{\hbar^2}{2 m} \nabla^2 \Psi(q)+V(q) \Psi(q)=E \Psi(q)}
@@ -1354,7 +1252,7 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 <details>
 <summary>démonstration&nbsp;:</summary>
 
@@ -1385,7 +1283,7 @@ Par identification, on voit que l'énergie $E$ agit sur la fonction d'onde comme
 
 On obtient alors l’équation de Schrödinger dépendant du temps&nbsp;:<br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 <p style="text-align:center;overflow-x:auto;">
 $\displaystyle
 {\color{#970E53}\mathrm{i} \hbar \frac{\partial}{\partial t} \Psi(q, t)=\left(-\frac{\hbar^2}{2 m} \nabla^2+V(q)\right) \Psi(q, t)}

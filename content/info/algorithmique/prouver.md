@@ -349,7 +349,7 @@ Il devient alors possible de faire vérifier une preuve par un logiciel, qui ne 
 - le compilateur C **CompCert**, conçu à l'Inria par Xavier Leroy, est accompagné d'une preuve, vérifiée par l'assistant de preuve Coq, que le code produit fait exactement ce que dit le code source&nbsp;;
 - c'est en tentant de prouver formellement **Timsort**, l'algorithme de tri de Python et de Java, que des chercheurs ont découvert en 2015 [un bug](../trier/#le-tri-de-python) passé inaperçu pendant treize ans.
 
-<div class="encadre bug-long">
+<div class="encadre pieges">
 <div class="encadre-titre">Ariane 501</div>
 
 Le 4 juin 1996, trente-sept secondes après son décollage, le premier exemplaire de la fusée Ariane 5 se met en travers de sa trajectoire et se désintègre. En cause, une ligne du logiciel de navigation, repris tel quel d'Ariane 4&nbsp;: la conversion d'une mesure de vitesse horizontale, stockée dans un nombre à virgule sur $64$ bits, en un entier signé sur $\color{#DC2626}{16}$ bits, qui ne peut pas dépasser $\color{#DC2626}{32\\,767}$. Ariane 5, plus puissante, accélérait beaucoup plus vite qu'Ariane 4, et la valeur a débordé. Le calcul fautif ne servait même plus à rien après le décollage.
@@ -358,7 +358,7 @@ L'algorithme était juste. C'est l'hypothèse implicite sur les nombres qui éta
 
 </div>
 
-<div class="encadre retenir">
+<div class="encadre">
 <div class="encadre-titre">À retenir</div>
 
 - On prouve un algorithme par rapport à une **spécification**&nbsp;: des préconditions sur les entrées, des postconditions sur la sortie.

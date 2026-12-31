@@ -8,46 +8,6 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-#correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
-#comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
-#commsum
-  {
-    color: #004D80;
-  }
-#correcsum
-  {
-    color: #006C65;
-  }
-#grosseformule 
-{
-    overflow-x: auto; 
-}
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 ul
 {
 margin-top:-0.5em;
@@ -76,7 +36,7 @@ margin-top:-0.5em;
   Comme son nom l’indique, un groupe désigne un ensemble d’éléments. Mais pour que cet ensemble soit promu groupe, on doit le munir d’une loi de composition interne (un truc qui dit comment les éléments jouent entre eux et rien qu’entre eux). Quand on compose un élément du groupe avec un autre élément du groupe, on obtient encore un élément du groupe. C’est surtout ça un groupe&nbsp;!
 
 
-<div id="def">
+<div class="bloc bloc-def">
 <br>
   Techniquement, un groupe $G=\{a,b,c\}$ est bien un groupe si&nbsp;:
 <br><br>
@@ -91,7 +51,7 @@ margin-top:-0.5em;
   Remarque : on dira indifféremment "loi de composition interne" ou "loi de multiplication interne".
 
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple de groupe ultra simple&nbsp;:
 <br>$\boldsymbol{C_2} = \{1,-1\}$ avec la multiplication ordinaire comme loi de composition interne. En effet, $1\times1,\; 1\times(-1),\; (-1)\times(-1)$ font tous partie de $\boldsymbol{C_2}$ puisque le résultat est toujours 1 ou -1. La permutation entre deux éléments associée à l’identité forme un groupe en tout point similaire, c’est aussi $\boldsymbol{C_2}$. De la même façon, l’identité et l’inversion spatiale (parité), i.e. $x \mapsto -x,$ forment encore $\boldsymbol{C_2}$. Un même groupe peut donc être décrit différemment !
   </p>
@@ -113,19 +73,19 @@ Exemple de groupe ultra simple&nbsp;:
 
 ### Vocabulaire
 
-<div id="def">
+<div class="bloc bloc-def">
   L’<b>ordre</b> ou le <b>cardinal</b> d’un groupe est son nombre d’éléments.
   </div>
   
   <br>
   
-  <div id="def">
+  <div class="bloc bloc-def">
   Un groupe est dit <b>abélien</b> lorsque la loi de composition est commutative, c’est-à-dire $ab = ba, \forall a,b \in G$.
   </div>
   
   $\boldsymbol{C_2}$ est à l’évidence abélien.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
   <b>Exemple :</b> Le plus petit groupe non abélien est le groupe des symétries du triangle équilatéral, appelé groupe diédral $\boldsymbol{D_3}$.
   
 <div style="position:relative;margin-left:auto;margin-right:auto;width:300px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
@@ -140,13 +100,13 @@ Exemple de groupe ultra simple&nbsp;:
 
 <br>
 
-<div id="def">
+<div class="bloc bloc-def">
   La <b>table de multiplication</b> d’un groupe permet de savoir comment chacun des éléments interagit et permet donc de le décrire entièrement.
   </div>
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Pour $\boldsymbol{D_3}$, la table de multiplication est la suivante<span id="ancre">&nbsp;:
 
@@ -177,7 +137,7 @@ Le groupe cyclique $\boldsymbol{C_n}$ (dont on a déjà côtoyé un membre avec 
 
 L'élément $a$ générant tous les éléments du groupe est appelé... **générateur** du groupe.
 
-<div id="def">
+<div class="bloc bloc-def">
 On appelle <b>période</b> ou <b>ordre</b> d’un élément $a$ d’un groupe le plus petit entier positif $m$ tel que $a^m=e$. Si $m$ n’existe pas, $a$ est dit d’ordre infini.
 </div>
 
@@ -188,13 +148,13 @@ L’ordre d’un groupe cyclique coïncide avec l’ordre de son générateur (c
 
 Tous les groupes cycliques sont abéliens (car $a^i a^j=a^j a^i=a^{i+j}$).
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Les racines $n$-ièmes de l’unité $\{\exp{^{i2\pi/n}}\}$ munies de la règle usuelle de multiplication sont l’exemple concret le plus direct d’un groupe cyclique.
 </div>
 
 Les lignes et colonnes de la table de multiplication de ces groupes sont en permutation circulaire (telle que l’ordre reste le même) les unes par rapport aux autres, d’où son nom.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Table de multiplication de $\boldsymbol{C_2}$&nbsp;:
 <div style="position:relative;margin-left:auto;margin-right:auto;width:220px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
 <img src="/tabgroupe2.png" style="box-shadow:none;background:none;">
@@ -237,12 +197,12 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple : 
 
 $\boldsymbol{S_3}$ est d’ordre $3!=6$. Les 6 permutations sont :
 
-<div id="grosseformule" style="margin-top:-1em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-1em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -278,7 +238,7 @@ Le premier élément n’est autre que $e$ (rien n’a bougé). Les trois élém
 
 Pour une écriture plus compacte, on décompose les permutations en 1-cycle (pas de permutations), 2-cycle (permutations 2 à 2), 3-cycle (permutations circulaires à 3 éléments), etc. 
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Cela donne pour les 6 permutations du groupe $\boldsymbol{S_3}$&nbsp;:<br>
 
 $$\begin{aligned}
@@ -294,7 +254,7 @@ L’ordre d’écriture est indifférent et il est d’usage d’omettre les 1-c
 
 Lorsqu’on multiplie deux permutations, on part de la permutation la plus à droite et on regarde où arrive successivement chacun des éléments. 
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple :
 
 $(23)\cdot(13)=\\,?$
@@ -327,13 +287,13 @@ Autre exemple : $(321)\cdot (12) = (1)(23)(2) = (23)$
 
 ### Sous-groupes
 
-<div id="def">
+<div class="bloc bloc-def">
 Un sous-ensemble de $G$ qui forme un groupe avec la même loi de multiplication est un <b>sous-groupe</b> de $G$.
 </div>
 
 Tout élément $a$ différent de $e$ d’un groupe $G$ d’ordre fini forme un sous-groupe cyclique de $G$.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve : 
 
 $a\cdot a=a^2$ est dans $G$ par propriété des groupes et vaut soit $e$ soit un élément différent de $a$ (car seul $a\cdot e$ donne $a$).<br>
@@ -342,7 +302,7 @@ De même, si $a^2≠e$, alors $a^2\cdot a=a^3$ vaut soit $e$, soit un élément 
 
 ### Morphismes
 
-<div id="def">
+<div class="bloc bloc-def">
 Un <b>homomorphisme</b> entre un groupe $G$ et un groupe $G^{\prime}$ est une application envoyant les éléments de $G$ vers $G^{\prime}$ tout en préservant la loi de composition&nbsp;:
 
 si $g_i \in G \mapsto g_i^{\prime} \in G^{\prime}$ et $g_1g_2=g_3$, alors $g_1^{\prime} g_2^{\prime}=g_3^{\prime}$.
@@ -362,13 +322,13 @@ Quand l’application est bijective, un élément pour un élément, on parle d�
 
   Cela montre que&nbsp;:
   
-  <div id="theo">
+  <div class="bloc bloc-theo">
 L’<b>image</b> de l'<b>homomorphisme</b> $f$, notée $\mathrm{Im}(f) \equiv f(G) \equiv \{ f(g) ; g \in G \}$, est un <b>sous-groupe</b> de $G'$.
   </div>
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve :
 <br><br>
   <ul>
@@ -380,7 +340,7 @@ Preuve :
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Construisons la table de multiplication du groupe $\boldsymbol{S_3}$ :
 
@@ -399,14 +359,14 @@ On remarque qu’en identifiant les deux permutations circulaires aux rotations 
 <p>
   L’exemple précédent est généralisable&nbsp;:
 
-<div id="theo">
-<b>Théorème de Cayley&nbsp;</b>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Cayley</div>
 
 Tout groupe $G$ d’ordre $n$ est isomorphe à un sous-groupe de $\boldsymbol{S_n}$.
 </div>      
 
 </p>
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve :
 
 Les éléments de $G$ sont étiquetés $\\{g_i \\, ; i = 1, \dots, n\\}$.<br>
@@ -427,7 +387,7 @@ $
 
 Si $ab=c$ dans $G$, on a&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $\begin{aligned}
  p_a p_b&=\left(\begin{array}{cccc}
@@ -469,31 +429,31 @@ L’ensemble des $p_a$ (pour tous les $a$ de $G$) forme donc un sous-groupe de $
 
 ### Classes
 
-<div id="def">
+<div class="bloc bloc-def">
 Deux éléments $a$ et $b$ de $G$ sont dits <b>conjugués</b> s’il existe un troisième élément $p$ de $G$ tel que $b=pap^{-1}$. On écrit $b\sim a$ car il s’agit d’une <b>relation d’équivalence</b>. 
 </div>
 
 Une relation d’équivalence se doit d’être symétrique ($a\sim b \Rightarrow b\sim a$), réflexive ($a\sim a$) et transitive (si on a $a\sim b$ et $b\sim c$ alors $a\sim c$), ce qu’on vérifie bien avec la relation de conjugaison.
 
-<div id="def">
+<div class="bloc bloc-def">
 Des éléments conjugués les uns par rapport aux autres forment une <b>classe de conjugaison</b>.
 </div>
 
 <br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 L’identité (élément neutre) forme une classe à elle seule.
 </div>
 
 <br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 Dans un groupe symétrique, les cycles d’une même longueur appartiennent à une même classe.
 </div>
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve :
 
 soit $p$ un cycle de longueur donnée et $q$ une permutation quelconque du même groupe de symétrie alors :
@@ -529,7 +489,7 @@ L’ordre change mais pas ce que devient chacune des valeurs. La structure des c
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple :
 
 $\boldsymbol{S_3}$ est donc constitué de 3 classes&nbsp;:
@@ -551,7 +511,7 @@ Chaque élément d’un groupe appartient à une et une seule classe puisque l�
 Et d’autre part, deux classes différentes sont disjointes par transitivité (si elles ne sont pas disjointes, elles coïncident).
 Par conséquent, l’union de toutes les classes d’un groupe reforme le groupe, ou dit autrement, <b>les classes forment une partition du groupe</b>.
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Un sous-groupe $H$ de $G$ est dit <b>invariant</b>, ou <b>normal</b>, ou <b>distingué</b>, s’il est identique à ses sous-groupes conjugués ($H=g^{-1} H g$ pour $g\in G$).
 
@@ -560,7 +520,7 @@ Un sous-groupe $H$ de $G$ est dit <b>invariant</b>, ou <b>normal</b>, ou <b>dist
 Remarque&nbsp;:<br>
 un sous-groupe invariant est nécessairement une union de classes conjuguées dont l’identité (un groupe doit la contenir).
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple : 
 
 Le sous-groupe $\{e, (123), (321)\}$ de $\boldsymbol{S_3}$ forme un sous-groupe invariant puisqu’il contient l’identité et la classe entière des 3-cycles. Tout élément conjugué de cet ensemble appartient à une de ces deux classes et se trouve donc dans l’ensemble de départ.
@@ -570,7 +530,7 @@ Les classes de conjugaison ne sont pas les seules à savoir découper un groupe.
 
 Cette partition diffère de la précédente sur deux points : elle n’est pas nécessairement unique et les classes latérales entrant dans la partition comportent chacune le même nombre d’éléments. 
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Soit $H=\\{h_1,h_2,\ldots\\}$ un sous-groupe de $G$ et $p$ un élément de $G$ (qui n’est pas dans $H$). Alors l’ensemble $pH=\\{ph_1,ph_2,\ldots\\}$ est appelé <b>classe à gauche</b> de $G$ suivant $H$.<br>
 De même, $Hp$ est une <b>classe à droite</b> suivant $H$.
@@ -583,7 +543,7 @@ Remarques&nbsp;:
 <li>une classe à gauche (ou à droite), comme une classe tout court, n’est généralement pas un groupe (on doit contenir l’identité pour en être un !).</li>
 </ul>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Deux classes à gauche (ou à droite) d’un même sous-groupe soit coïncident complètement, soit n’ont aucun élément en commun. 
 
@@ -591,7 +551,7 @@ Deux classes à gauche (ou à droite) d’un même sous-groupe soit coïncident 
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve :
 
 Soient $pH$ et $qH$ deux classes à gauche et supposons qu’on ait, pour un certain $h_i$, et un certain $h_j$ pris dans $H$, $ph_i=qh_j$, donc $pH$ et $qH$ ont au moins un élément en commun.
@@ -611,7 +571,7 @@ Pour ne pas être dans ce cas, il ne faut aucun $h_i$ et $h_j$ tels que $ph_i=qh
 Et chaque classe à gauche (ou à droite) suivant un sous-groupe $H$ a nécessairement autant d’éléments que $H$.
 
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 On en déduit que pour un sous-groupe $H$ d’ordre $n_H$, l’ensemble des classes à gauche (ou à droite) forme une partition des éléments de $G$ en ensembles disjoints de $n_H$ éléments chacun.
 
@@ -619,7 +579,7 @@ On en déduit que pour un sous-groupe $H$ d’ordre $n_H$, l’ensemble des clas
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple :
 
 Le sous-groupe $\left\\{H_1: e,(123),(321)\right\\}$ de $\boldsymbol{S_3}$ possède une classe à gauche $\\{M:(12),(23),(31)\\}$ obtenue en multipliant à gauche les éléments de $H_1$ par $(12)$, ou par $(23)$, ou encore par $(31)$.
@@ -641,7 +601,7 @@ Le sous-groupe $\left\\{H_2: e,(12)\right\\}$ de $\boldsymbol{S_3}$ possède, lu
 
 <br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Le <b>théorème de Lagrange</b> en découle&nbsp;:
 
@@ -651,7 +611,7 @@ l’ordre d’un groupe fini doit être un multiple entier de l’ordre de n’i
 
 Cela entraîne que tout groupe d’ordre premier est cyclique et donc abélien. Plutôt joli, non&nbsp;?
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve :
 
 Soit $a$ un élément de $G$ différent de $e$.<br>Alors $a$ forme un sous-groupe cyclique de $G$ d’ordre au moins 2.<br>
@@ -664,7 +624,7 @@ Seule solution, il vaut l’ordre $G$, ce qui implique que $G$ soit cyclique et 
 
 Les classes à gauche ou à droite issues d’un sous-groupe invariant sont particulièrement simples et utiles. Déjà, classes à gauche et classes à droite coïncident ($pHp^{-1}=H$ implique $pH=Hp$). De plus, la partition obtenue est unique et une «factorisation» de $G$ basée sur cette partition devient naturelle. 
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 L’ensemble des classes issues d’un sous-groupe invariant $H$ d’un groupe $G$ a la propriété de former lui-même un groupe, appelé <b>groupe quotient</b> $G/H$, d’ordre $n_G/n_H$.
 
@@ -672,7 +632,7 @@ L’ensemble des classes issues d’un sous-groupe invariant $H$ d’un groupe $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve :
 <br><br>
 <ul>
@@ -687,7 +647,7 @@ Plus simplement&nbsp;: $pHqH=pqH$. </li>
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple 1 :
 
 Considérons $\mathbb{Z}/2\mathbb{Z}$ où $\mathbb{Z}$ est l’ensemble des entiers relatifs muni de l’addition comme loi de composition interne. $2\mathbb{Z}$ est donc l’ensemble des entiers relatifs pairs. Et par conséquent, $\mathbb{Z}/2\mathbb{Z}$ est formé de deux classes distinctes&nbsp;: les entiers pairs et les entiers impairs. Le groupe quotient $\mathbb{Z}/2\mathbb{Z}$ est donc isomorphe au groupe cyclique à deux éléments $\boldsymbol{C_2}$. Il correspond aussi à l’ensemble $\\{0,1\\}$ muni de l’addition modulo 2.
@@ -697,7 +657,7 @@ On peut généraliser en disant que $\mathbb{Z}/n\mathbb{Z}$ est isomorphe au gr
 
 L’exemple précédent permet de mieux comprendre pourquoi $G/H$ se lit $G$ <b>modulo</b> $H$.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple 2 :
 
 Dans le cas de $\boldsymbol{S_3}$, $H=\\{e,(123),(321)\\}$ est un sous-groupe invariant.
@@ -718,7 +678,7 @@ Le morphisme  $f: G \rightarrow G / H, g \mapsto g H$ est appelé <b>morphisme c
 
 Le deuxième exemple illustre un théorème qui va se révéler bien utile mais définissons d’abord le noyau d’un homomorphisme&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Soit f un homomorphisme de $G$ à $G^{\prime}$. On appelle <b>noyau</b> $K$ de cet homomorphisme l’ensemble des éléments de $G$ qui sont envoyés sur l’élément neutre de $G’$ ($K=\\{g \in G ; g \stackrel{f}{\longmapsto} e^{\prime} \in G^{\prime}\\}$).
 
@@ -726,9 +686,8 @@ Soit f un homomorphisme de $G$ à $G^{\prime}$. On appelle <b>noyau</b> $K$ de c
 
 <br>
 
-<div id="theo">
-
-<b>Théorème d’isomorphisme</b> (premier)&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème d’isomorphisme (premier)</div>
 
 Soit $f$ un homomorphisme de $G$ à $G^{\prime}$ de noyau $K$.<br>
 $K$ forme alors un sous-groupe invariant de $G$.<br> 
@@ -746,7 +705,7 @@ Cela se note symboliquement $G / K \simeq G^{\prime}$
  
  <br>
  
- <div id="preuve">
+ <div class="bloc bloc-preuve">
  Preuve :<br><br>
 
 <ul>
@@ -817,7 +776,7 @@ L’application est bien bijective.
 
 Le dessin ci-dessus illustre le cas d’un groupe $G$ contenant 15 éléments avec un noyau $K$ en contenant 3. $G/K$ et $G^{\prime}$ sont alors tous deux d’ordre 5.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple :
 
 on a vu dans un exemple précédent que l’homomorphisme de $\boldsymbol{S_3}$ sur $\boldsymbol{C_2}$ devient un isomorphisme si on quotiente $\boldsymbol{S_3}$ par le sous-groupe invariant $H=\\{e,(123),(321)\\}$&nbsp;: $\boldsymbol{S_3} / H \simeq \boldsymbol{C_2}$. Or $H$ est bien le noyau $K$ de l’homomorphisme comme le prévoit le théorème d’isomorphisme.
@@ -829,7 +788,7 @@ on a vu dans un exemple précédent que l’homomorphisme de $\boldsymbol{S_3}$ 
 Image et noyau nous disent beaucoup sur les homomorphismes.<br>
 En effet :
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Pour un homomorphisme $f$ tel que $G \xrightarrow{f} G^{\prime}$&nbsp;:
 <ul>
@@ -842,7 +801,7 @@ Pour un homomorphisme $f$ tel que $G \xrightarrow{f} G^{\prime}$&nbsp;:
 
 ## Produit direct de deux groupes
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Soit $H_1$ et $H_2$ deux sous-groupes du groupe $G$ avec les deux propriétés suivantes&nbsp;:
 <ul>
@@ -854,7 +813,7 @@ Soit $H_1$ et $H_2$ deux sous-groupes du groupe $G$ avec les deux propriétés s
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple :
 
 Décomposons $\boldsymbol{C_6}=\\{e=a^6, a, a^2, a^3, a^4, a^5\\}$ en $\color{red} H_1=\\{e, a^3\\}$ et $\color{blue} H_2=\\{e, a^2,a^4\\}$.
@@ -869,7 +828,7 @@ $H_1 \simeq C_2$ et $H_2 \simeq C_3$ donc $C_6 \simeq C_2 \otimes C_3$.
 
 <br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Si $G=H_1 \otimes H_2$, alors $H_1$ et $H_2$ doivent être invariants.
 
@@ -877,7 +836,7 @@ Si $G=H_1 \otimes H_2$, alors $H_1$ et $H_2$ doivent être invariants.
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve :
 
 Pour $a_1\in H_1$, $g a_1 g^{-1}=h_1 h_2 a_1\left(h_1 h_2\right)^{-1}=h_1 h_2 a_1 h_2^{-1} h_1^{-1}=h_1 a_1 h_1^{-1} \in H_1$  (et on peut bien sûr faire pareil avec $a_2$ dans $H_2$). 

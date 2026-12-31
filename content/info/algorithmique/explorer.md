@@ -57,7 +57,7 @@ for c in solutions[0]:
     print(" ".join("♛" if j == c else "·" for j in range(8)))
 {{< /runpython >}}
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Le schéma du retour sur trace</div>
 
 Tous les algorithmes de retour sur trace ont la même forme&nbsp;: une fonction récursive qui reçoit une solution partielle et essaie de la prolonger.
@@ -177,14 +177,14 @@ Le choix de l'étape 2 est l'**élagage**&nbsp;: plutôt que d'ouvrir l'arbre de
 <div class="anim" data-anim="sudoku-x"></div>
 {{< script "js/sudoku-x.js" >}}
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Les techniques des joueurs, sans les avoir programmées</div>
 
 Les amateurs de Sudoku connaissent deux réflexes de base. Le **singleton nu**&nbsp;: une case n'a plus qu'un candidat. Le **singleton caché**&nbsp;: dans une ligne, une colonne ou un bloc, un chiffre n'a plus qu'une place possible. Personne ne les a appris à l'algorithme X, et pourtant il les applique&nbsp;: une contrainte «&nbsp;case&nbsp;» à une seule option, c'est un singleton nu&nbsp;; une contrainte «&nbsp;ligne × chiffre&nbsp;», «&nbsp;colonne × chiffre&nbsp;» ou «&nbsp;bloc × chiffre&nbsp;» à une seule option, c'est un singleton caché. Sur la grille «&nbsp;Facile&nbsp;», il ne fait que cela&nbsp;: aucun pari, aucun retour en arrière. Les techniques humaines apparaissent d'elles-mêmes, comme les cas particuliers d'une seule règle&nbsp;: aller au plus contraint.
 
 </div>
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Une symétrie cachée</div>
 
 Regardons les trois premières familles&nbsp;: elles correspondent aux couples $(l, c)$, $(l, n)$ et $(c, n)$. Les trois coordonnées de l'option $(l, c, n)$ y jouent des rôles parfaitement symétriques&nbsp;: sans les blocs, une grille de Sudoku est un **carré latin**, c'est-à-dire $81$ triplets tels que deux coordonnées quelconques déterminent toujours la troisième. Le joueur, lui, privilégie les cases, parce que c'est là qu'il écrit. Pour l'algorithme, «&nbsp;quel chiffre dans la case $(3, 5)$&nbsp;?&nbsp;» et «&nbsp;où va le $7$ dans la ligne $3$&nbsp;?&nbsp;» sont la même question, posée selon un autre couple de coordonnées. C'est pourquoi il trouve les singletons cachés, réputés plus difficiles à repérer, aussi facilement que les singletons nus. Seuls les blocs brisent la symétrie.
@@ -300,7 +300,7 @@ print("positions perdantes :", [n for n in range(40) if not gagnante(n)])
 
 Les positions perdantes sont les multiples de $4$. La stratégie gagnante s'en déduit&nbsp;: laisser toujours un multiple de $4$ à l'adversaire. Celui qui commence devant un multiple de $4$ a perdu d'avance, si l'autre ne se trompe pas. La définition est récursive, et le dictionnaire `memo` évite de recalculer une position déjà rencontrée&nbsp;: c'est de la [programmation dynamique](../gloutons-dynamique/#quand-les-sous-problèmes-se-répètent-la-programmation-dynamique).
 
-<div class="encadre bref">
+<div class="encadre">
 <div class="encadre-titre">À Fort Boyard</div>
 
 Dans le jeu des bâtonnets de *Fort Boyard*, on part de $20$ bâtonnets, on en retire de $1$ à $3$, et c'est celui qui prend le dernier qui **perd**. Quelles sont alors les positions perdantes, et faut-il commencer&nbsp;? Il suffit de changer une ligne du programme&nbsp;: devant un tas vide, c'est maintenant celui qui doit jouer qui a gagné.
@@ -346,7 +346,7 @@ print(len(memo), "positions examinées,", ecarts, "écart avec la règle de Bout
 print("perdante (1, 3, 5, 7) ?", not gagnante((1, 3, 5, 7)), "  somme de Nim :", 1 ^ 3 ^ 5 ^ 7)
 {{< /runpython >}}
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Tous les jeux sont des jeux de Nim</div>
 
 Un jeu est dit **impartial** quand les coups permis ne dépendent que de la position, et pas du joueur qui doit jouer&nbsp;: c'est le cas du jeu de bâtonnets et de Nim, pas des échecs, où chacun ne déplace que ses pièces. Dans les années 1930, Roland Sprague et Patrick Grundy démontrent, chacun de leur côté, que **toute** position d'un jeu impartial se comporte comme une rangée de Nim d'une certaine taille. Pour jouer à plusieurs jeux impartiaux à la fois, où l'on choisit à chaque tour dans lequel jouer, il suffit alors de faire la somme de Nim de ces tailles.
@@ -422,7 +422,7 @@ print("Eve perd pour n =", perdu)
 
 Quand Eve gagne, une règle simple donne son coup&nbsp;: tout entier s'écrit d'une seule façon comme somme de nombres de Fibonacci non consécutifs (théorème de Zeckendorf, par exemple $12 = 8 + 3 + 1$), et il suffit de prendre le plus petit terme de cette somme, ici $1$.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Gagner sans savoir comment</div>
 
 Au **Chomp**, deux joueurs mangent tour à tour une tablette de chocolat rectangulaire dont le carré en bas à gauche est empoisonné. Chacun choisit un carré et le mange, avec tous ceux situés au-dessus et à sa droite&nbsp;; celui qui doit manger le carré empoisonné a perdu.
@@ -577,7 +577,7 @@ for nom in sorted(scores, key=scores.get, reverse=True):
     print(f"{nom:16} {scores[nom]:6}")
 {{< /runpython >}}
 
-<div class="encadre retenir">
+<div class="encadre">
 <div class="encadre-titre">À retenir</div>
 
 - Le **retour sur trace** construit une solution pas à pas, abandonne une branche dès qu'elle viole une contrainte, et revient au dernier choix.

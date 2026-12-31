@@ -13,9 +13,7 @@ Une charge qui accélère émet de l'énergie sous forme d'onde électromagnéti
 {{<youtube jqwOif-TwrM>}}
 </div>
 
-<style>
-mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; }
-</style>
+
 
 ## Le fil du raisonnement
 

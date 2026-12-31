@@ -8,24 +8,6 @@ aliases = ["/info/complexite/"]
 +++
 
 <style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
  #debord
 {
 overflow-x: auto; 
@@ -43,7 +25,7 @@ overflow-x: auto;
 
 Chronométrer un programme renseigne sur une machine, un langage, un jour donné. Pour comparer des **algorithmes**, on compte plutôt le nombre d'opérations élémentaires (comparaisons, additions, accès à une case…) en fonction de la taille $n$ de l'entrée, dans le pire des cas. Et l'on ne garde de ce décompte que son **ordre de grandeur**&nbsp;: $3n^2+10n+7$ opérations, c'est «&nbsp;du $n^2$&nbsp;».
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">La notation $\mathcal{O}$</div>
 
 **Intuition.** $f=\mathcal{O}(g)$ signifie que, pour $n$ assez grand, $f$ ne croît pas plus vite que $g$, à une constante multiplicative près.
@@ -70,11 +52,11 @@ Faites varier la taille de l'entrée ci-dessous&nbsp;: à $n=100$, un algorithme
 <div class="anim" data-anim="complexites"></div>
 {{< script "js/complexites.js" >}}
 
-<div class="quiz">
+<div class="exercice">
 
 Un algorithme en $n^2$ tourne sur une machine mille fois plus rapide qu'un algorithme en $n\log\_2 n$. Lequel l'emporte&nbsp;?
 
-<details><summary>Réponse</summary>
+<details class="solution"><summary>Réponse</summary>
 
 Le premier fait $n^2/1000$ opérations «&nbsp;à l'échelle&nbsp;» du second, qui en fait $n\log\_2 n$. Il gagne tant que $n<1000\log\_2 n$, c'est-à-dire jusqu'à $n\approx 14\\,000$. Au-delà, il perd, et de plus en plus nettement&nbsp;: pour $n=10^9$, il est déjà 30&nbsp;000 fois plus lent. Une meilleure classe de complexité finit toujours par battre une meilleure machine.
 
@@ -194,7 +176,7 @@ def doublon_floyd(t):
 print(doublon_floyd([2, 6, 4, 1, 3, 1, 5]))
 {{< /runpython >}}
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Pourquoi la phase 2 tombe-t-elle pile sur l'entrée&nbsp;?</div>
 
 Notons $\mu$ la longueur de la queue et $\lambda$ celle de la boucle. Supposons que la rencontre ait lieu après $k$ pas&nbsp;: la tortue a fait $k$ pas, le lièvre $2k$. Ils sont sur la même case de la boucle, donc la différence $2k-k=k$ est un multiple de $\lambda$.
@@ -215,14 +197,14 @@ Lors de la phase 2, après $\mu$ pas, la tortue (repartie de $0$) arrive à l'en
 </table>
 </div>
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Floyd, Pollard et le paradoxe des anniversaires</div>
 
 L'algorithme du lièvre et de la tortue est attribué à Robert Floyd, sans qu'on lui connaisse de publication&nbsp;: Donald Knuth le mentionne à la fin des années 1960 dans *The Art of Computer Programming*. Il a trouvé son application la plus spectaculaire en arithmétique. En 1975, John Pollard l'utilise pour **factoriser** des entiers&nbsp;: on itère une fonction comme $x\mapsto x^2+1$ modulo le nombre à factoriser, et le chemin obtenu dessine, lui aussi, un ρ, d'où le nom de «&nbsp;méthode rho de Pollard&nbsp;». Le paradoxe des anniversaires garantit que la boucle arrive vite, après environ la racine carrée du nombre de valeurs possibles. En 1980, Richard Brent et Pollard factorisent ainsi le huitième nombre de Fermat, $2^{256}+1$.
 
 </div>
 
-<div class="encadre bref">
+<div class="encadre">
 <div class="encadre-titre">En bref</div>
 
 - Chaque barreau gagne quelque chose&nbsp;: du temps, de la mémoire, ou le respect des données.
@@ -238,7 +220,7 @@ L'échelle du doublon n'est pas une exception. Voici un autre problème, tout au
 
 **Le problème.** On dispose d'un tableau de nombres, positifs et négatifs, par exemple les gains et pertes quotidiens d'une action. Quelle est la plus grande somme d'une **tranche** (une suite de cases consécutives)&nbsp;? Par convention, la tranche vide, de somme $0$, est permise&nbsp;: si tout est négatif, mieux vaut ne rien acheter.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Une course de quelques années</div>
 
 En 1977, Ulf Grenander, statisticien à l'université Brown, cherche des motifs dans des images numérisées. Il ramène son problème à cette version à une dimension, écrit un algorithme en $\mathcal{O}(n^3)$, puis l'améliore en $\mathcal{O}(n^2)$. Michael Shamos trouve ensuite, en une nuit, un algorithme «&nbsp;diviser pour régner&nbsp;» en $\mathcal{O}(n\log n)$. Peu après, lors d'un séminaire à Carnegie-Mellon où Shamos raconte cette histoire, le statisticien Jay Kadane trouve en une minute un algorithme **linéaire**. On ne peut pas faire mieux&nbsp;: il faut au moins lire chaque case une fois.
@@ -347,14 +329,14 @@ for n in [20, 40, 80, 160, 320]:
 </div>
 <p class="legende">Nombre d'additions des quatre algorithmes, en échelles logarithmiques sur les deux axes.</p>
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Lire une complexité sur un graphe log-log</div>
 
 Si un algorithme fait environ $c\\,n^k$ opérations, alors $\log(c\\,n^k)=\log c+k\log n$&nbsp;: en échelles logarithmiques, sa courbe est une **droite de pente $k$**. La constante $c$ ne fait que la décaler verticalement. On lit donc directement l'exposant sur le graphe&nbsp;: pente 3, pente 2, et pente 1 pour les deux dernières. La courbe en $n\log n$ est à peine plus pentue que celle en $n$&nbsp;: le facteur $\log n$ croît si lentement qu'il se voit à peine.
 
 </div>
 
-<div class="encadre bref">
+<div class="encadre">
 <div class="encadre-titre">En bref</div>
 
 - $n^3\to n^2$&nbsp;: réutiliser un calcul au lieu de le refaire.

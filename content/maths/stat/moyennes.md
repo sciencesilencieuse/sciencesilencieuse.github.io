@@ -4,81 +4,7 @@ date = 2021-03-06T14:20:50+01:00
 weight = 1
 +++
 
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-  #grosseformule 
-{
-    overflow-x: auto; 
-}
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-details.encadre > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.encadre > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.encadre > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.encadre[open] > summary::before
-{
-    content: "\25BE\00A0";
-}
-</style>
+
 
 
 
@@ -98,8 +24,8 @@ details.encadre[open] > summary::before
 
 Dans la vidéo, on a défini la **moyenne généralisée**&nbsp;:
 
-<div id="def">
-<div id="grosseformule">
+<div class="bloc bloc-def">
+<div class="gros">
 
 
 $$
@@ -119,8 +45,8 @@ Et on a vu que&nbsp;:
 
 Prouvons le dernier point, un peu plus délicat&nbsp;:
 
-<div id="theo">
-<div id="grosseformule">
+<div class="bloc bloc-theo">
+<div class="gros">
 
 
 $$
@@ -132,11 +58,11 @@ $$
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 On passe au logarithme&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$\ln(M_p) = \frac{1}{p} \ln\left( \frac{1}{n} \sum_{i=1}^n a_i^p \right)$$
 
@@ -148,7 +74,7 @@ $$f(p) = \ln\left( \frac{1}{n} \sum_{i=1}^n a_i^p \right)$$
 
 Regardons la valeur de cette fonction en $p = 0$ (sachant que $a_i^0 = 1$) :
 
-<div id="grosseformule">
+<div class="gros">
 
 $$f(0) = \ln\left( \frac{1}{n} \sum_{i=1}^n 1 \right) = \ln\left( \frac{1}{n} \cdot n \right) = \ln(1) = 0$$
 
@@ -167,7 +93,7 @@ $$f'(p) = \frac{\frac{1}{n} \sum_{i=1}^n \ln(a_i) a_i^p}{\frac{1}{n} \sum_{i=1}^
 
 Évaluons en $p=0$&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$f'(0) = \frac{\frac{1}{n} \sum_{i=1}^n \ln(a_i) \cdot 1}{\frac{1}{n} \sum_{i=1}^n 1} = \frac{\frac{1}{n} \sum_{i=1}^n \ln(a_i)}{1} = \frac{1}{n} \sum_{i=1}^n \ln(a_i)$$
 
@@ -175,7 +101,7 @@ $$f'(0) = \frac{\frac{1}{n} \sum_{i=1}^n \ln(a_i) \cdot 1}{\frac{1}{n} \sum_{i=1
 
 Et en utilisant les propriétés des logarithmes $\ln(a)+\ln(b)=\ln(a\cdot b)$ et $c\ln(a) = \ln(a^c)$, on peut réécrire&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$f'(0) = \frac{1}{n} \ln\left( \prod_{i=1}^n a_i \right) = \ln \left( \prod_{i=1}^n a_i \right)^{\\!\\!1/n} $$
 
@@ -183,7 +109,7 @@ $$f'(0) = \frac{1}{n} \ln\left( \prod_{i=1}^n a_i \right) = \ln \left( \prod_{i=
 
 La fonction exponentielle étant continue sur $\mathbb{R}$, on peut passer la limite à l'intérieur de l'exponentielle&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$\lim_{p \to 0} M_p = \lim_{p \to 0} \exp\left(\ln(M_p)\right)  = \exp\left( \lim_{p \to 0} \ln(M_p)\right) =\exp\left[ \ln\left( \left( \prod_{i=1}^n a_i \right)^{\\!\\!1/n} \right) \right] = \left( \prod_{i=1}^n a_i \right)^{\\!\\! 1/n} = \sqrt[n]{a_1 \cdot a_2 \dotsm a_n}$$
 

@@ -18,55 +18,11 @@ ul
     margin-top: 0;
     margin-bottom: 0.5em;
 }
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-.tableau-large
-{
-    overflow-x: auto;
-}
 .tableau-large table
 {
     width: auto;
     min-width: 34rem;
     margin: 0 auto;
-}
-.fig-btn
-{
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
-    margin: 0;
-    padding: 0.4em 1em;
-    font: inherit;
-    font-size: 0.9em;
-    line-height: 1.2;
-    color: #334155;
-    background: #fff;
-    border: 1px solid #cbd5e1;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background-color .15s, border-color .15s, color .15s;
-}
-.fig-btn:hover
-{
-    color: #004D80;
-    background: #f1f5f9;
-    border-color: #94a3b8;
-}
-.fig-btn:active
-{
-    background: #e2e8f0;
-}
-.fig-btn:focus-visible
-{
-    outline: 2px solid #004D80;
-    outline-offset: 2px;
 }
 .fig-btn svg
 {

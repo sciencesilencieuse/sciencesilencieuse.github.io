@@ -6,28 +6,6 @@ chapter = false
 +++
 
 <style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-  #grosseformule 
-{
-    overflow-x: auto; 
-  }
   /* 1. Rétablir la déclaration que votre reset a écrasée */
 details > summary:first-of-type {
   display: list-item;     /* remet le triangle + l’accessibilité */
@@ -46,7 +24,7 @@ details[open] > summary:first-of-type {
 
 #  Inférence bayésienne
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tes/bayes">Présentation</a></p>
+<p class="lien-diapo"><a href="https://presentationssite.github.io/tes/bayes">Présentation</a></p>
 
 >En s'appuyant sur le théorème de Bayes, l'inférence bayésienne permet de structurer et mathématiser le <b>raisonnement inductif</b>.
 
@@ -91,7 +69,7 @@ L'inférence bayésienne est considérée par des chercheurs en neuroscience com
 
 <br>
 
-### Bibliothécaire vs agriculteur
+## Bibliothécaire vs agriculteur
 
 On trouve dans le livre "*Système 1 / Système 2. Les deux vitesses de la pensée*" du prix Nobel d'économie Daniel Kahneman une expérience illustrant ce que peut nous apporter une meilleure familiarité avec le bayésianisme. 
 
@@ -193,7 +171,7 @@ Pour un **bayésien**, la probabilité change de nature&nbsp;; c'est un état de
 
 <br>
 
-### Le paradoxe des deux enfants
+## Le paradoxe des deux enfants
 
 Un couple a deux enfants. On nous informe que l'un des deux est une fille. Quelle est la probabilité que les deux enfants soient des filles&nbsp;?
 
@@ -203,17 +181,15 @@ Un couple a deux enfants. On nous informe que l'un des deux est une fille. Quell
 
 > Utilisez le théorème de Bayes pour répondre en précisant d'abord $H$ et $I$, puis en déterminant les différentes probabilités $P(H)$, $P(I)$ et $P(I|H)$.
 
-<details>
-<summary id="correcsum">
-Correction (cliquer pour afficher)</summary>
-<blockquote id="correc">
+<details class="exercice">
+<summary class="exercice-titre">Correction</summary>
 $H$ : les deux enfants sont des filles.<br>
 $I$ : l'un des deux enfants est une fille.<br>
 $P(H) = 1/4$ (dans l'hypothèse où il y a autant de chances d'avoir une fille qu'un garçon).<br>
 $P(I) = 3/4$ (puisque cela correspond à 3 possibilités parmi 4 équiprobables&nbsp;: GG, FF, FG et GF). <br>
 $P(I|H)$ : la probabilité qu'un des deux enfants soit une fille sachant que les deux enfants sont des filles est bien sûr de 100%.<br>
 C'est tout l'intérêt du théorème de Bayes de permettre de retourner $P(I|H)$ qui est évident en $P(H|I)$ que l'on cherche&nbsp;:<br>
-<div id="grosseformule" style="color:#006C65;">
+<div class="gros" style="color:#006C65;">
 
 $$
 \begin{aligned}
@@ -224,7 +200,6 @@ $$
 $$
 
 </div>
-</blockquote>
 </details>
 
 Convainquons-nous avec le petit programme ci-dessous&nbsp;:
@@ -253,24 +228,19 @@ Un couple a deux enfants. On aperçoit une fille dans le jardin. Quelle est la p
 
 > La réponse change-t-elle ?
 
-<details>
-<summary id="correcsum">
-Correction (cliquer pour afficher)</summary>
-<blockquote id="correc">
+<details class="exercice">
+<summary class="exercice-titre">Correction</summary>
 Oui !<br>
 Dans l'hypothèse $H$ où il y a deux filles (1 chance sur 4), il y a 100% de chances de voir une fille dans le jardin. On a donc comme précédemment $P(I|H)=1$.<br> 
 Mais dans l'hypothèse où les deux enfants ne sont pas deux filles ($P(\bar{H})=3/4$), la probabilité de voir une fille dans le jardin vaut $P(I|\bar{H})=1/3$. En effet, il faut à la fois que les parents aient un garçon et une fille (2 chances sur 3 dans l'hypothèse $\bar{H}$), et il faut que cela soit la fille dans le jardin et non le garçon (1 chance sur 2).<br>
 Par conséquent $P(I)$ devient&nbsp;: $P(I)=P(I|H)\times P(H) + P(I|\bar{H})\times P(\bar{H})=1\times 1/4 + 1/3\times 3/4 = 1/2 $<br>
 On a donc $P(H|I)=\frac{1\times 1/4}{1\times 1/4 + 1/3\times 3/4}=\frac{1}{2}$.
-</blockquote>
 </details>
 
 > Comment modifier le code pour qu'il corresponde à cette situation&nbsp;?
 
-<details>
-<summary id="correcsum">
-Correction (cliquer pour afficher)</summary>
-<blockquote id="correc">
+<details class="exercice">
+<summary class="exercice-titre">Correction</summary>
 <pre><code class="language-python">from random import randint
 vufillejardin = 0
 deuxfilles = 0
@@ -286,7 +256,6 @@ for i in range(n):
 P = deuxfilles/vufillejardin*100
 print(f"Probabilité qe les parents aient deux filles sachant qu'on a vu une fille dans le jardin : {P:.1f}%")
 </code></pre>
-</blockquote>
 </details>
 
 
@@ -299,7 +268,7 @@ Dans le premier cas, l'information supplémentaire laisse trois possibilités é
 
 <br>
 
-### Problème de Monty Hall
+## Problème de Monty Hall
 
 Dans un ancien jeu télévisé américain, présenté par Monty Hall, un candidat devait choisir une porte parmi trois. Derrière l'une d'elles se cache une voiture et derrière les deux autres une chèvre.
 
@@ -312,14 +281,11 @@ Doit-il changer de porte ?
 
 > <span style="font-size: 1.1rem;color: #999;">Supposons que vous ayez préalablement choisi la porte 1 et que Monty ouvre la porte 2. Montrez en utilisant le théorème de Bayes que le candidat a intérêt à changer de porte.<br>Pour raisonner, on va prendre pour hypothèse $H$ "il y a une voiture derrière la porte 3" et pour information $I$  : "Monty ouvre la porte 2".</span>
 
-<details>
-<summary id="correcsum">
-Correction (cliquer pour afficher)</summary>
-<blockquote id="correc">
+<details class="exercice">
+<summary class="exercice-titre">Correction</summary>
 <div style="position:relative; width:800px; max-width:100%; margin-left: auto; margin-right: auto; border-radius:10px; aspect-ratio:800/450;">
 <iframe width="800" height="450"  src="https://www.youtube.com/embed/J94PPS0qkAw?si=y-DGc1EiTtr3oNZs&amp;start=318" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width:100%;border-radius:10px; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); aspect-ratio:800/450; height:auto;"></iframe>
 </div>
-</blockquote>
 </details>
 
 
@@ -332,7 +298,7 @@ Correction (cliquer pour afficher)</summary>
 
 <br>
 
-### L'argument de l'Apocalypse
+## L'argument de l'Apocalypse
 
 Le philosophe Nick Bostrom présente sa version du "Doomsday Argument" à peu près ainsi&nbsp;:
 
@@ -343,12 +309,9 @@ L'extérieur des boites est peint en bleu pour 90 d'entre elles et en rouge pour
 
 > Que répondez-vous ?
 
-<details>
-<summary id="correcsum">
-Correction (cliquer pour afficher)</summary>
-<blockquote id="correc">
+<details class="exercice">
+<summary class="exercice-titre">Correction</summary>
 Si vous supposez qu'il y a 90% de chances que votre boite soit bleue, vous êtes SSA (self-sampling assumption) dans la terminologie de Bostrom. Et si vous pensez plutôt qu'il n'y a que 50% de chances qu'elle soit bleue, vous échappez à la conclusion du Doomsday.
-</blockquote>
 </details>
 
 <br>
@@ -366,10 +329,8 @@ Supposons maintenant que vous sortiez de votre boite pour découvrir que son num
 
 > On vous demande alors d'estimer la probabilité que la pièce soit tombée sur pile maintenant que vous connaissez le numéro de votre boite.
 
-<details>
-<summary id="correcsum">
-Correction (cliquer pour afficher)</summary>
-<blockquote id="correc">
+<details class="exercice">
+<summary class="exercice-titre">Correction</summary>
 <div style="overflow-x:auto;">
 
 $$
@@ -383,7 +344,6 @@ P(\text{Pile}|7)&=\frac{P(7|\text{Pile})P(\text{pile})}{P(7|\text{Pile})P(\text{
 $$
 
 </div>
-</blockquote>
 </details>
 
 
@@ -403,13 +363,10 @@ Vous n'êtes pas loin d'être l'humain n°100 milliards (en termes d'ordre de na
 
 
 
-<details>
-<summary id="commsum">
-Commentaire (cliquer pour afficher)</summary>
-<blockquote id="comm">
+<details class="encadre calcul">
+<summary class="encadre-titre">Commentaire</summary>
 On peut échapper à cette conclusion sinistre en rejetant SSA. On peut en effet considérer qu'il y a plus de chances qu'il y ait 100 personnes que 10 car le fait que j'existe devient alors plus probable.<br>
 Sans connaître le numéro de la boite, on peut donc penser qu'il y a 10 fois plus de chances que le dieu ait tiré face. Cela rééquilibre <i>a posteriori</i> les deux hypothèses car maintenant, $P(\text{Pile}|7)$ vaut 1/2 et de même, les deux scénarios d'apocalypse retrouvent leurs probabilités <i>a priori</i>.
-</blockquote>
 </details>
 
 <img src="/doomsday.png" style="border-radius:20px">
@@ -420,7 +377,7 @@ Nick Bostrom a aussi développé des arguments semblables sur la probabilité qu
 <br>
 <br>
 
-### Bayes et cote
+## Bayes et cote
 
 Le théorème de Bayes peut se réexprimer en termes de cotes. Cela permet de simplifier à la fois son calcul et son interprétation.
 
@@ -456,7 +413,7 @@ La cote de $H$ correspond au ratio bibliothécaires/agriculteurs (soit 1/20) et 
 
 
 
-### Inférence bayésienne et diagnostic médical
+## Inférence bayésienne et diagnostic médical
 
 Le psychologue Gerd Gigerenzer présente le problème suivant dans un séminaire de statistique à des gynécologues en activité&nbsp;:
 
@@ -507,16 +464,13 @@ Tout ce qu'il fait, c'est **mettre à jour** les chances d'avoir une maladie&nbs
 
 > Que vaut le facteur de Bayes dans cet exemple&nbsp;?<br>
 
-<details>
-<summary id="correcsum">
-Réponse (cliquer pour afficher)</summary>
-<blockquote id="correc">
+<details class="exercice">
+<summary class="exercice-titre">Réponse</summary>
 <div style="overflow-x:auto;">
 $$
 \frac{P(+|\text{Cancer})}{P(+|\overline{\text{Cancer}})}=\frac{\text{probabilité de vrais positifs}}{\text{probabilité de faux positifs}}=\frac{\text{sensibilité}}{\text{1-spécificité}}
 $$
 </div>
-</blockquote>
 </details>
 
 
@@ -599,7 +553,7 @@ Et si le test est négatif ?
 <br>
 
 
-#### Moustiques
+### Moustiques
 
 Trois maladies virales peuvent être transmises par les moustiques&nbsp;: 
 - dengue 

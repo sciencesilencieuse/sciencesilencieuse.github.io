@@ -26,8 +26,6 @@ csscommun = ["maths.css", "dyn.css"]
     vertical-align: 0.18em;
 }
 #body-inner h2, #body-inner h3, #lumiere-transverse { scroll-margin-top: 5rem; }
-.dyn-btns button[aria-pressed="true"] { background: #E0ECF7; }
-.tableau-large { overflow-x: auto; }
 .tableau-large table { width: auto; min-width: 16rem; margin: 0 auto; }
 #body-inner .po-photo img, #body-inner .po-photo video { display: block; width: 100%; height: auto; margin: 0 auto; border-radius: 10px; }
 @media (max-width: 480px)

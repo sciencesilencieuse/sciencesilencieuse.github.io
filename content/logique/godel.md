@@ -6,51 +6,11 @@ hidden = true
 +++
 
 <style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-  #preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
   td, th {
   text-align: center;
   vertical-align: middle;
   min-width: 3em;
 }
-#grosseformule 
-{
-    overflow-x: auto; 
-  }
 </style>
 
 
@@ -70,13 +30,13 @@ Le **premier théorème d'incomplétude de Gödel** s'appuie sur une formule aff
 
 La démonstration de Gödel est un impressionnant tour de force de 30 pages, mais elle devient bien plus triviale avec la notion de machine de Turing. La plupart des langages de programmation (comme Python) sont Turing-complets, ce qui signifie qu'ils sont équivalents à une machine de Turing universelle capable de calculer tout ce qui est calculable. Or Turing a aussi découvert ce qu'une telle machine ne sait pas faire&nbsp;: déterminer (en un temps fini) si un programme (une suite d'instructions) va tourner à l'infini ou finir par s'arrêter. C'est le **problème de l'arrêt**.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Pour prouver qu'aucun programme ne peut résoudre le problème de l'arrêt, Turing a raisonné par l'absurde&nbsp;:<br>
 supposons qu'un tel programme $\text{P}$ existe. <br>
 On peut alors construire un programme $\text{P'}$ à partir de $\text{P}$ qui, lorsqu'on lui fournit le code d'un programme $\text{Q}$ en entrée
 </div>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Le <b>théorème de Löb</b> stipule que les formules dont on peut prouver que $\Box\phi\rightarrow\phi$ sont les formules prouvables&nbsp;: 
 <div style="position:relative;width:fit-content;margin-right:auto;margin-left:auto">
@@ -88,7 +48,7 @@ $\Box(\Box\phi\rightarrow\phi)\rightarrow\Box\phi$.
 La logique de la prouvabilité de Gödel-Löb consiste à partir du système $\text{\bf K}$ (d'ailleurs la formule $\text{K}$ ne décrit ici rien d'autre que le *modus ponens*&nbsp;; si j'ai une preuve de $\phi\rightarrow\psi$ et une preuve de $\phi$, alors j'ai une preuve de $\psi$) auquel on ajoute l'axiome $\text{(4)}=\Box P\rightarrow \Box\Box P$ (si j'ai une preuve de $P$, alors j'ai une preuve du fait que j'ai une preuve de $P$) ainsi que le théorème de Löb ($\text{L}$).
 
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 En appelant $\mathscr{C}_{tr.,b.d.}$ la classe des modèles de Kripke à la fois transitifs et bornés à droite (sans suite infinie de mondes), alors on a le résultat suivant&nbsp;:
 <div style="position:relative;width:fit-content;margin-right:auto;margin-left:auto">

@@ -5,24 +5,6 @@ weight = 2
 +++
 
 <style>
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 /* Pour rétablir le comportement de details */
 details > summary:first-of-type {
   display: list-item;     /* remet le triangle + l’accessibilité */
@@ -33,14 +15,6 @@ details > summary:first-of-type {
 }
 details[open] > summary:first-of-type {
   list-style-type: disclosure-open;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
 }
 </style>
 
@@ -102,7 +76,7 @@ $$\frac{1}{1-10^{-7}}\approx 1{,}0000001$$
 
 Chaque chaussure blanche multiplie bien la cote de $H$ par un nombre plus grand que 1&nbsp;: elle confirme. Mais il en faut environ 46 millions pour obtenir le même effet que 44 corbeaux.
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Le paradoxe n'était pas une erreur de logique. La chaussure blanche confirme réellement que tous les corbeaux sont noirs. Simplement, elle le fait un million de fois moins qu'un corbeau noir. Notre intuition arrondit ce presque rien à zéro, et en pratique elle a bien raison.
 

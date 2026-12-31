@@ -43,12 +43,12 @@
 }
 .ca-scene .dyn-btns button
 {
-    border-color: #1D3B66;
-    color: #1D3B66;
+    border-color: #004D80;
+    color: #004D80;
 }
 .ca-scene .dyn-btns button[aria-pressed="true"]
 {
-    background: #1D3B66;
+    background: #004D80;
     color: #fff;
 }
 .tableau-large

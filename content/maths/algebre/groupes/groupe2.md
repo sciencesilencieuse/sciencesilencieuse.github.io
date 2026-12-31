@@ -8,46 +8,6 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-#correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
-#comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
-#commsum
-  {
-    color: #004D80;
-  }
-#correcsum
-  {
-    color: #006C65;
-  }
-#grosseformule 
-{
-    overflow-x: auto; 
-}
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 ul
 {
 margin-top:-0.5em;
@@ -92,7 +52,7 @@ On peut vérifier que les matrices carrées d’un ordre donné forment bien des
 
 Définition "technique" d'une représentation&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 Une représentation est une application $g \in G \stackrel{U}{\longmapsto} U(g)$ où $U(g)$ est un opérateur linéaire sur un espace vectoriel $V$, tel que&nbsp;:
 
 $U\left(g_1\right) U\left(g_2\right)=U\left(g_1 \cdot g_2\right)$
@@ -105,7 +65,7 @@ $U(g)\left|e_i\right\rangle=\left|e_j\right\rangle D(g)^j_{\\,i}$
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Exemple du groupe de symétrie de la molécule d’ammoniac $\ce{NH3}$&nbsp;:
 <div style="position:relative;margin-left:auto;margin-right:auto;width:150px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
@@ -142,7 +102,7 @@ En munissant le plan d’un repère orthonormé, on peut aussi écrire les matri
 <li>
 l’identité est alors représentée par&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \left(\begin{array}{ll}
@@ -157,7 +117,7 @@ $$
 <li>
 les deux permutations circulaires (ou rotation de $\pm2\pi/3$) par&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \left(\begin{array}{cc}
@@ -178,7 +138,7 @@ $$
 <li>
 et les 3 permutations deux à deux (réflexions) par&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \left(\begin{array}{cc}
@@ -207,7 +167,7 @@ On aurait aussi pu simplement partir de la base formée des 4 orbitales ($\mathr
 <li>
 l’identité s'écrit ainsi&nbsp;:<br>
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \left(\begin{array}{llll}
@@ -224,7 +184,7 @@ $$
  <li>
 les deux permutations circulaires (ou rotations)&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \left(\begin{array}{llll}
@@ -248,7 +208,7 @@ $$
 <li>
 et les 3 permutations deux à deux (réflexions)&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \left(\begin{array}{llll}
@@ -290,7 +250,7 @@ Pour la plupart des groupes susceptibles d’intéresser un physicien, les diver
 
 Afin de classer les représentations, il faut d’abord être sûr qu’elles sont bien différentes. Pour cela, il faut vérifier qu’elles n’appartiennent pas à la même <b>classe d’équivalence</b>&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Soit $U(G)$ une représentation du groupe $G$ sur l’espace vectoriel $V$ et $S$ n’importe quel opérateur inversible sur $V$.<br>
 Alors la représentation $U^{\prime}(G)$ telle que $U^{\prime}(G)=S U(G) S^{-1}$ (les matrices associées sont alors semblables) forme aussi une représentation de $G$ sur $V$, de même dimension. On dit que $U(G)$ et $U^{\prime}(G)$ sont <b>équivalentes</b> (on note alors $U \sim U^{\prime}$).
@@ -307,7 +267,7 @@ Et pour s’assurer que deux représentations sont équivalentes ou non, il faut
 
 Mais chez les représentations, le vocabulaire s’enrichit&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Le <b>caractère</b> $\chi(g)$ d’un élément $g$ de $G$ dans une représentation $U(G)$ est défini comme $\chi(g)=\operatorname{Tr} U(g)$. Tous les éléments du groupe d’une même classe ont le même caractère. 
 
@@ -323,7 +283,7 @@ C’est l’opération inverse qui va nous intéresser&nbsp;: quand une représe
 
 Précisons le vocabulaire&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Un <b>sous-espace</b> $V_1$ de $V$ est dit <b>stable</b> par l’action de $U(G)$ si pour tout $g\in G$, et pour tout $x \in V_1$, $U(g) x \in V_1$.
 
@@ -332,7 +292,7 @@ Un <b>sous-espace</b> $V_1$ de $V$ est dit <b>stable</b> par l’action de $U(G)
 
 <br>
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Une <b>représentation</b> $U(G)$ sur $V$ est dite <b>irréductible</b> s’il n’y a dans $V$ aucun sous-espace <b>propre non trivial</b> (c’est-à-dire autre que $\{0\}$ et $V$ lui-même) laissé stable par l’action de $U(G)$.
 
@@ -340,7 +300,7 @@ Une <b>représentation</b> $U(G)$ sur $V$ est dite <b>irréductible</b> s’il n
 
 <br>
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Si un tel sous-espace invariant existe et si le sous-espace orthogonal est aussi invariant, alors la représentation est dite <b>complètement réductible</b>.
 
@@ -348,7 +308,7 @@ Si un tel sous-espace invariant existe et si le sous-espace orthogonal est aussi
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple de représentation réductible non complètement réductible&nbsp;:
 
 c’est le cas des représentations du groupe des translations  à une dimension&nbsp;:
@@ -370,7 +330,7 @@ Une <b>représentation unitaire</b> $U(g)$ est définie sur un espace vectoriel 
 
 La représentation unitaire doit respecter $U^{\dagger} U=1$ (où $U^\dagger$ est l’opérateur adjoint de $U$). Elle préserve les longueurs, les angles et le produit scalaire, et est donc <b>naturellement associée aux transformations de symétrie</b> (d’où son intérêt).
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Techniquement, une représentation $U(g)$ sur un espace préhilbertien $V$ est <b>unitaire</b> si pour tout $g\in G$, $\langle U(g) x \mid U(g) y\rangle=\langle x \mid y\rangle$ pour tout $x,y \in V$, avec $\langle x \mid y\rangle$ désignant le produit scalaire entre les vecteurs $|x\rangle$ et $|y\rangle$.
 
@@ -384,7 +344,7 @@ De plus, toute observable physique doit rester invariante sous la transformation
 
 Les représentations unitaires ont une propriété remarquable qui va beaucoup nous occuper&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Si une <b>représentation unitaire</b> est <b>réductible</b> alors elle est <b>complètement réductible</b>.
 
@@ -392,14 +352,14 @@ Si une <b>représentation unitaire</b> est <b>réductible</b> alors elle est <b>
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 Soit $U(G)$ une représentation unitaire réductible sur $G$ et soit $V_1$ un sous-espace stable par l’action de $U(G)$, et $V_2$ le complément orthogonal à $V_1$. Il faut montrer que $V_2$ est lui aussi stable par l’action de $U(G)$.
  
 Quels que soient $x\in V_1$ et $y\in V_2$,
 
-<div  id="grosseformule" style="margin-top:-1em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-1em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -421,9 +381,9 @@ Conclusion, l’espace $V_2$ est stable sous l’action de $G$.
 
 Donc une représentation unitaire pourra toujours s’écrire comme la somme directe de ses représentations irréductibles et non équivalentes (des représentations équivalentes vivent dans le même sous-espace)&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-2em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-2em;">
 
 $$
 \begin{aligned}
@@ -442,7 +402,7 @@ Tout ce qui va suivre découle de cette décomposition...
 
 Avec le bon choix de base, les matrices de la représentation $U(g)$ apparaîtront donc **diagonales par bloc**.
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 D(g)=\left(\begin{array}{cccc}
@@ -457,7 +417,7 @@ $$
 
 Pour tout $g,g^\prime \in G$,
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 D(g) D(g^{\prime})=\left(\begin{array}{cccc}
@@ -474,7 +434,7 @@ Le non-croisement des termes montre que $D(G)$ ne contient pas de nouvelles info
 
 Cette décomposition n’est a priori possible que pour des représentations unitaires mais c’est finalement peu restreignant car outre le fait que les groupes de symétrie qui intéressent le physicien sont naturellement associés à des transformations unitaires, toute représentation d’un groupe fini ou compact (éléments variant sur un espace compact) est équivalente à une représentation unitaire.
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 En effet, <b>toute représentation d’un groupe fini</b> sur un espace doté d’un produit scalaire est <b>équivalente à une représentation unitaire</b>.
 
@@ -482,7 +442,7 @@ En effet, <b>toute représentation d’un groupe fini</b> sur un espace doté d�
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 À partir du produit scalaire $\langle x \mid y\rangle$ défini sur l’espace vectoriel $V$, on en construit un nouveau, toujours sur $V$, en opérant une sorte de moyennage sur l’action du groupe $G$ (cette astuce de passage par la moyenne va beaucoup nous servir)&nbsp;:
@@ -499,7 +459,7 @@ La représentation $U(g)=S D(g) S^{-1}$, équivalente à $D(g)$, est alors unita
 
 En effet&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 $\begin{aligned}
 \langle U(g) x \mid U(g) y\rangle & =\left\langle S D(g) S^{-1} x \mid S D(g) S^{-1} y\right\rangle \\
 & =\left(D(g) S^{-1} x, D(g) S^{-1} y\right) \\
@@ -525,7 +485,7 @@ Une propriété capitale de la théorie des représentations va nous donner les 
 
 On obtient de haute lutte les relations suivantes&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 <ul style="margin-top:1em; margin-bottom:0em;">
 <li>Une condition d’orthonormalité entre les représentations irréductibles (le «produit scalaire» entre deux représentations irréductibles identiques vaut 1, c’est ce qu’on nomme normalité, et est nul dans les autres cas, c’est l’orthogonalité)&nbsp;:
 
@@ -551,7 +511,7 @@ Les conditions d’orthonormalité sont élevées au rang de **Great Orthogonali
 
 On peut les réécrire en notant à la manière quantique $\langle g \mid \nu, j, l\rangle=\sqrt{\frac{n_\nu}{n_G}} D^\nu(g)^j_l$ pour insister sur la nature «vectorielle» de ces relations&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 $$\displaystyle\sum_g\langle\mu, i, k \mid g\rangle\langle g \mid \nu, j, l\rangle=\delta^\nu_\mu \\,\delta^j_i \\, \delta^k_l$$
 
@@ -560,7 +520,7 @@ $$\displaystyle\sum_g\langle\mu, i, k \mid g\rangle\langle g \mid \nu, j, l\rang
 
 Cette forme permet d'appréhender plus facilement son interprétation géométrique. Il faut s’imaginer un espace vectoriel complexe à $n_G$ dimensions où chaque axe correspond à un élément du groupe.<br>
 Chaque $D^\mu(g)^j_i$ peut donc être vu comme un «vecteur» à $n_G$ composantes (avec $g$ parcourant $G$), tous orthogonaux entre eux. Le premier de ces vecteurs serait par exemple&nbsp;:<br>
-<div id="grosseformule" style="margin-top:-2em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-2em;margin-bottom:-1em;">
 
 $
 \left(D^1(e)^1_1, D^1\left(g_1\right)^1_1, D^1\left(g_2\right)^1_1, \ldots, D^1\left(g\_{n_G}\right)^1_1\right)
@@ -570,7 +530,7 @@ $
 
 On peut aussi réécrire à la manière quantique la relation de complétude&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 $$\sum_{\mu, l, k}\langle g \mid \mu, l, k\rangle\left\langle\mu, l, k \mid g^{\prime}\right\rangle=\delta^g\_{g^{\prime}}$$
 
@@ -615,8 +575,8 @@ L’ensemble de tous les opérateurs d’entrelacement de $U_1$ à $U_2$ est not
 
 ### Lemme de Schur
 
-<div id="theo">
-<b>Lemme de Schur</b>&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Lemme de Schur</div>
 
 Soit $U_1(G)$ et $U_2(G)$ deux représentations irréductibles d’un groupe $G$ sur des espaces vectoriels $V_1$ et $V_2$ et $A \in \operatorname{Hom}\_G\left(U_1, U_2\right)$, un opérateur d’entrelacement.<br>
 On a alors : soit $A=0$, soit $V_1$ et $V_2$ sont isomorphes et les représentations $U_1$ et $U_2$ sont équivalentes.
@@ -625,7 +585,7 @@ On a alors : soit $A=0$, soit $V_1$ et $V_2$ sont isomorphes et les représentat
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 Si $A=0$, il n’y a rien à démontrer. Supposons alors $A≠0$.<br>
@@ -649,7 +609,7 @@ Les deux représentations sont bien équivalentes.
 
 On tire un intéressant corollaire du lemme de Schur&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Soit $U(G)$ une représentation irréductible et de dimension finie de $G$ dans l’espace vectoriel $V$ complexe. Alors, un homomorphisme de la représentation de $U$ sur elle-même (automorphisme appartenant à $\operatorname{Hom}_G(U, U)$) est un multiple de la matrice identité $E$.
 
@@ -657,7 +617,7 @@ Soit $U(G)$ une représentation irréductible et de dimension finie de $G$ dans 
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 soit $A$ un opérateur de cet homomorphisme et soit une valeur propre $λ \in \mathbb{C}$  de $A$ (comme $A$ est inversible et de dim finie sur un espace vectoriel complexe, il y en a forcément au moins une). $A- λE$ appartient aussi à l’automorphisme puisque $E$ en fait partie et qu’on joue avec des applications linéaires (la loi de composition de groupe, si on peut encore l’appeler ainsi, est justement la combinaison linéaire d’éléments).<br>
@@ -672,7 +632,7 @@ Et cela marche aussi pour un espace vectoriel complexe de dimension infinie mais
 Notons que l’automorphisme d’une représentation commute, par définition, avec tous les éléments de cette représentation.<br>
 Par conséquent, la propriété peut se reformuler ainsi&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
  
  Soit $U(G)$ une représentation irréductible d’un groupe $G$ dans un espace vectoriel $V$.<br>
 Un opérateur $A$ de $V$ commutant avec tous les opérateurs $\{U(g), g \in G\}$ est un multiple de l’identité.
@@ -683,7 +643,7 @@ On utilise cette propriété pour débusquer les opérateurs de Casimir comme $\
 
 Et on en déduit aussi (corollaire du corollaire)&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Toute représentation irréductible d’un groupe abélien est de dimension 1.
 
@@ -691,7 +651,7 @@ Toute représentation irréductible d’un groupe abélien est de dimension 1.
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 Soit $U(G)$ une représentation irréductible du groupe abélien $G$. Soit $p$ un élément de $G$. Comme $G$ est abélien, on a $U(p) U(g)=U(g) U(p)$ pour tout $g\in G$.<br>
@@ -713,14 +673,14 @@ Cette valeur propre de l’hamiltonien n’est autre que l’énergie du systèm
 
 On est maintenant armé pour prouver l’**orthonormalité** des représentations irréductibles&nbsp;:
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 On veut prouver $ \frac{n_\mu}{n_G} \sum_g  D_\mu^{\dagger}(g)^k_i  \, D^\nu(g)^j_l=\delta^\nu_\mu \, \delta^j_i \,\delta^k_l$.
 
 Soit $X$ une matrice $n_\mu \times n_\nu$ quelconque à partir de laquelle on forme&nbsp;:<br>
  $M_X=\sum_g D_\mu^{\dagger}(g) X D^\nu(g)$ où  $D_\mu(g)$ (resp. $D_\nu(g)$) est une matrice de la représentation irréductible unitaire de $G$ d’ordre $\mu$ (resp. $\nu$). L'unitarité implique $D_\mu^{\dagger}(g)=D_\mu^{-1}(g)$.<br>
 
 En découle&nbsp;:
-<div id="grosseformule" style="margin-top:-2em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-2em;margin-bottom:-1em;">
 $$
  \begin{aligned}
 D_\mu^{-1}(p) M_X D^\nu(p) & =D_\mu^{-1}(p)\left[\sum_g D_\mu^{\dagger}(g) X D^\nu(g)\right] D^\nu(p) \\
@@ -776,7 +736,7 @@ Bien qu’anticipant la preuve, on sait déjà que l’inégalité est en réali
 
 Voyons maintenant comment utiliser l’orthogonalité pour construire de nouvelles représentations irréductibles. 
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple&nbsp;:
 
 $\mathrm{C}_2$, groupe le plus simple, a, comme tous les groupes, une représentation évidente&nbsp;: l’identité $d_1$ définie comme $(e, a) \xrightarrow{d_1}(1,1)$ (notation signifiant $d_1(e)=1$ et $d_1(a)=1$). La notation réduite prend tout son sens avec la relation d’orthogonalité où les représentations sont vues comme des vecteurs. Si une deuxième représentation non équivalente $d_2$ est aussi regardée comme un vecteur à deux composantes, alors il doit être orthogonal à $(1,1)$. $(1,-1)$ est la seule possibilité à la fois orthogonale et normalisable. Donc le seul candidat pour une seconde représentation irréductible est $(e, a) \xrightarrow{d_2}(1,-1)$.<br>
@@ -789,7 +749,7 @@ Pour faire progresser l’investigation sur des groupes plus gros, on va avoir r
 
 Les [groupes quotients](../groupe1/#groupes-quotients) fournissent de nouvelles représentations et permettent en outre de rendre fidèle une représentation dégénérée.
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Représentations d’un groupe quotient&nbsp;:
 
@@ -799,7 +759,7 @@ Si un groupe $G$ a un sous-groupe invariant $H$ non trivial, alors toute représ
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple&nbsp;:
 
 On a déjà vu que $\mathrm{S_3}$ a un sous-groupe invariant $H=\\{e,(123),(321)\\}$. Le groupe quotient est isomorphe à $\mathrm{C_2}=\\{e,a\\}$. Or $\mathrm{C_2} $ a une représentation assez simple $\\{(e, a) \rightarrow(1,-1)\\}$ (on reviendra plus loin sur ce type de notation et la méthode pour trouver une représentation autrement que par tâtonnement).<br>
@@ -811,7 +771,7 @@ les représentations dégénérées et la manière de les rendre fidèles (ces c
 
 Ce nouvel outil peut faciliter grandement la recherche de représentations irréductibles comme on va le voir dans l’exemple suivant.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple&nbsp;: 
 
 considérons le groupe diédral $\mathrm{D_2}$ dont la table de multiplication est&nbsp;:
@@ -858,7 +818,7 @@ Grâce aux caractères, indépendants de la base, on pourrait maintenir un trait
 
 Rappelons à toutes fins utiles que les caractères d’une représentation $U(G)$ sont les traces des opérateurs $U(g)$. Ils sont indépendants du choix de la base dans l’espace des représentations. Tous les éléments d’un groupe appartenant à une même classe ont par conséquent le même caractère dans une représentation donnée.
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Soit $U^\mu(G)$ une représentation irréductible de $G$.<br>
 Alors la somme des $U^\mu(g)$ sur l’ensemble des éléments d’une classe donnée vaut&nbsp;:
@@ -875,7 +835,7 @@ où $\zeta_i$ est la classe $i$, $E$ l’opérateur identité, $n_\mu$ la dimens
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 Notons $A_i$ le membre de gauche de l’équation. On a alors $U^\mu(g) A_i U^\mu(g)^{-1}=A_i$ puisque le produit ne fait que réarranger l’ordre de la sommation (en utilisant le fait que si $h \in \zeta_i$, alors $g h g^{-1} \in \zeta_i$ pour tout $g\in G$). Donc $A_i$ commute avec toutes les représentations, ce qui, d’après le lemme de Schur, impose d’être proportionnel à l’opérateur identité&nbsp;: $A_i=c_i E$. On trouve $c_i$  en évaluant la trace des deux membres de l’équation. À gauche, ça donne $n_i \chi_i^\mu$, et à droite $c_i n_\mu$.
@@ -884,11 +844,11 @@ Notons $A_i$ le membre de gauche de l’équation. On a alors $U^\mu(g) A_i U^\m
 
 Ça va nous permettre de  démontrer les relations d’orthonormalité et de complétude sur le groupe des caractères. Mais d’abord, énonçons-les...
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Les caractères de représentations irréductibles non équivalentes d’un groupe $G$ satisfont les relations suivantes&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 \sum_i \frac{n_i}{n_G} \chi_\mu^{\dagger i} \chi_i^\nu=\delta_\mu^\nu \quad \text { orthonormalité }
@@ -896,7 +856,7 @@ $$
 
 </div>
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 \frac{n_i}{n_G} \sum_\mu \chi_i^\mu \chi_\mu^{\dagger j}=\delta_i^j \quad \text { complétude }
@@ -909,13 +869,13 @@ $$
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 On part de la condition d’orthonormalité des représentations irréductibles en imposant $i=k$ et $j=l$ pour obtenir les traces.
 
 À gauche, on obtient&nbsp;:
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \left(n\_\mu / n\_G\right) \sum\_g \chi\_\mu^{\dagger}(g) \chi^\nu(g)=\left(n\_\mu / n\_G\right) \sum\_i n\_i \chi\_\mu^{\dagger i}(g) \chi\_i^\nu(g)
@@ -930,7 +890,7 @@ En simplifiant par $n_\mu$, il reste bien la condition d’orthonormalité annon
 
 Partons maintenant de la relation de complétude entre représentations irréductibles&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 \sum\_{\mu, l, k} \frac{n\_\mu}{n\_G} D^\mu(g)\_k^l D\_\mu^{\dagger}\left(g^{\prime}\right)^k\_l=\delta\_{g g^{\prime}}
@@ -940,7 +900,7 @@ $$
 
 et sommons les $g$ parmi les éléments de la classe $\zeta_i$, et les $g^\prime$ parmi les éléments de la classe $\zeta_j$&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 \sum\_{\mu, l, k} \frac{n\_\mu}{n\_G} \sum\_{g \in \zeta\_i} D^\mu(g)\_k^l \sum\_{g^{\prime} \in \zeta\_j} D\_\mu^{\dagger}\left(g^{\prime}\right)^k\_l=\sum\_{g \in \zeta\_i} \sum\_{g^{\prime} \in \zeta\_j} \delta\_{g g^{\prime}}
@@ -951,7 +911,7 @@ $$
 
 On obtient&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 \sum\_{\mu, l, k} \frac{n\_\mu}{n\_G} \frac{n\_i}{n\_\mu} \chi\_i^\mu E\_k^l \frac{n\_j}{n\_\mu} \chi\_\mu^{\dagger j} E\_l^k=\sum\_{\mu, l, k} \frac{n\_i n\_j}{n\_\mu n\_G} \chi\_i^\mu \chi\_\mu^{\dagger j} E\_k^l E\_l^k
@@ -961,7 +921,7 @@ $$
 
 Or $\sum\_{l, k} E^l\_k E^k\_l=\sum\_l E\_l^l=\operatorname{Tr} E=n\_\mu$. D'où&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 \sum\_{\mu, l, k} \frac{n\_\mu}{n\_G} \frac{n\_i}{n\_\mu} \chi\_i^\mu E\_k^l \frac{n\_j}{n\_\mu} \chi\_\mu^{\dagger j} E\_l^k=\sum\_\mu \frac{n\_i n\_j}{n\_G} \chi\_i^\mu \chi\_\mu^{\dagger j}
@@ -975,7 +935,7 @@ En identifiant les deux membres, $\sum_\mu \frac{n_i n_j}{n_G} \chi_i^\mu \chi_\
 
 On peut compactifier les relations en utilisant la règle de sommation implicite et en notant $\tilde{\chi}_i\equiv (n_i/n_G)^{1/2}\chi_i$&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 <ul style="margin-top:-0.5em; margin-bottom:-0.5em;padding-top:1em;padding-bottom:1em;">
 <li>$\tilde{\chi}^{\dagger i}_\mu \, \tilde{\chi}^\nu_i=\delta^\nu_\mu$</li>
@@ -986,7 +946,7 @@ On peut compactifier les relations en utilisant la règle de sommation implicite
 
 Si on interprète les $\\\{\tilde{\chi}_i,i=1,2,\cdots,n_c \\\}$ comme les composantes d’un vecteur $\tilde{\chi}$ on peut encore simplifier la notation en&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 $$\tilde{\chi}^\dagger_\mu\cdot \tilde{\chi}^\nu = \delta^\nu_\mu$$
 </div>
 
@@ -994,7 +954,7 @@ où le $\cdot$ représente un produit scalaire dans l’espace vectoriel de dime
 
 On tire de ces relations sur les caractères une information très intéressante sur leurs grandes sœurs, les représentations irréductibles&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Le nombre de représentations irréductibles non équivalentes d’un groupe fini  est égal au nombre de classes distinctes de $G$&nbsp;: $n_c$. 
 
@@ -1004,7 +964,7 @@ En effet, les relations précédentes montrent que les $\chi^\mu_i$ sont les él
 
 La matrice des caractères est donc $n_c\times n_c$. Mais en général, on préfère répertorier l’ensemble des caractères irréductibles d’un groupe $G$ donné dans un tableau, appelé **table de caractères**.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple :
 
 pour les groupes abéliens, chaque élément forme une classe à lui tout seul et toutes les représentations irréductibles sont unidimensionnelles. Donc $D^\mu(g)=\chi^\mu_i$. 
@@ -1028,7 +988,7 @@ Par conséquent les «vecteurs» $D^\mu(g)$ formés pour chaque $g$ dans les exe
 Les caractères $\chi^\mu_i$ sont beaucoup plus pratiques que les matrices $D^\mu (g)^k_{\\;\\,l}$ dans l’étude des représentations irréductibles d’un groupe (car plus simples et indépendants de la base).<br>
 Leur utilité est telle (spécialement en chimie pour l’étude des spectres et des orbitales moléculaires) que les tables de caractères de la plupart des groupes de symétrie ont été compilées et se retrouvent un peu partout ([ici](https://en.wikipedia.org/wiki/List_of_character_tables_for_chemically_important_3D_point_groups) par exemple).
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Autre exemple :
 
 regardons ce que les caractères ont à nous dire sur notre exemple fil rouge, la molécule $\ce{NH3}$, ou de façon équivalente, le groupe $\mathrm{S_3}$.
@@ -1084,7 +1044,7 @@ Et grâce aux relations précédentes, on connaît pas mal de choses sur cette d
 
 C’est là que les caractères abattent leur atout maître&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Dans la réduction d’une représentation $U(G)$ d’un groupe $G$ en ses composantes irréductibles, le nombre de fois ($a_\nu$) qu’une représentation irréductible $U^\nu(G)$ apparaît est donné par&nbsp;:
 
@@ -1098,7 +1058,7 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 Prenons la trace de $U(G)=\sum_{\mu \oplus} a_\mu U^\mu(g)$. On obtient $\chi_i=\sum_\mu a_\mu \chi_i^\mu$.
@@ -1117,7 +1077,7 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple&nbsp;:
 
 Une représentation matricielle 2D du groupe $\mathrm{C_2}$ peut ressembler à ça&nbsp;:
@@ -1165,7 +1125,7 @@ Et il n’est pas trop dur de voir que $D^{\prime}(G)$ s’écrit effectivement 
 
 Les caractères nous donnent aussi une condition nécessaire et suffisante pour affirmer qu’une représentation $U(G)$ de caractères $\\\{\chi_i\\\}$ est bien irréductible&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 <p style="text-align:center;">
 $\displaystyle
@@ -1180,7 +1140,7 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 Soit $a_\mu$ le nombre de fois que la représentation irréductible $U^\mu(G)$ est contenue dans $U(G)$&nbsp;:
@@ -1200,7 +1160,7 @@ Réciproquement, si $\tilde{\chi}^{\dagger} \cdot \tilde{\chi}=1$, alors $\sum_\
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple 1&nbsp;:
 
 Montrons que la représentation 2D de $\mathrm{S_3}$ ($\mu=3$) est bien irréductible&nbsp;:
@@ -1211,7 +1171,7 @@ $n_1 \chi_1{ }^2+n_2 \chi_2{ }^2+n_3 \chi_3{ }^2=1 \times 2^2+3 \times 0+2 \time
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple 2&nbsp;:
 
 Terminons par la dernière représentation non disséquée de l’exemple introductif sur la molécule $\ce{NH3}$, celle correspondant à la permutation des orbitales par les éléments du groupe. Les caractères associés sont $\chi=(4,2,1)$.
@@ -1220,7 +1180,7 @@ On peut d’abord vérifier la réductibilité&nbsp;: $1 \times 4^2+3 \times 2^2
 
 Ensuite, on peut chercher combien de fois chacune des 3 représentations irréductibles du groupe se trouve dans cette représentation&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -1257,7 +1217,7 @@ On peut maintenant finir d’écrire le dernier bloc $2\times 2$ des matrices de
 <ul>
 <li>pour l’élément neutre&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \left(\begin{array}{cccc}
@@ -1273,7 +1233,7 @@ $$
 
 <li>pour les 3 réflexions d’axe passant respectivement par les sommets 1, 2 et 3&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \left(\begin{array}{cccc}
@@ -1301,7 +1261,7 @@ $$
 
 <li>et enfin pour les 2 rotations ($+2\pi/3$ et $-2\pi/3$)&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \left(\begin{array}{cccc}
@@ -1344,7 +1304,7 @@ La représentation du dernier exemple, partant d’une base formée d’élémen
 
 Elle consiste à utiliser les éléments mêmes du groupe comme base. Chacune des matrices, de dimension $n_G$, décrit alors les permutations que subit l’ensemble des éléments du groupe sous l’action d’un élément donné. On l’appelle <b>représentation régulière</b>&nbsp;: elle reproduit, en l’éclatant, la table de multiplication du groupe (élément par élément). Elle va nous permettre d’enfin démontrer la complétude des représentations irréductibles.
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Soit $G$ un groupe fini d’éléments $\\\{g_i, i=1, \cdots, n_G\\\}$. La loi de composition interne du groupe, $g_i g_j=g_k$, peut se réécrire formellement&nbsp;:
 
@@ -1363,7 +1323,7 @@ Les matrices $\left(\Delta_i\right)\_j^k=\Delta_{i j}^k$, $i=1, \cdots, n_G$, fo
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 pour alléger l’écriture, on se permettra de confondre nom de l’élément et indice (par exemple $a=g_a$, tel que $a g_k=g_m \Delta_{a k}^m$).
@@ -1376,7 +1336,7 @@ Par conséquent $\left(\Delta_a\right)\left(\Delta_b\right)=\left(\Delta_c\right
 
 La représentation régulière est une illustration du <b>théorème de Cayley</b> stipulant que tout groupe est isomorphe à un sous-groupe du groupe des permutations. En effet, la représentation régulière n’est rien d’autre que la représentation des permutations du groupe&nbsp;: elle dit à la place de qui chaque élément permute sous l’action d’un élément donné. Dans les deux cas, on représente bien l’action de $G$ sur lui-même par translation à gauche.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Détaillons un peu&nbsp;:
 
 le théorème de Cayley dit qu’à tout $a\in G$ on peut faire correspondre un $p_a \in S_n$ défini par $p_a(g)=a g$, pour tout $g\in G$.
@@ -1408,7 +1368,7 @@ où la troisième égalité découle de $g_{a b i}=a g_{b i}=a\left(b g_i\right)
 Remarque&nbsp;:<br>
 la matrice d’une représentation régulière contient un $1$ par ligne et un $1$ par colonne, tous les autres éléments étant nuls. C’est une sorte de Sudoku ultra simple. On peut aussi la voir comme une table de multiplication éclatée, où on regarde l’action de chaque élément séparément sur le groupe.
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 La représentation régulière contient chacune des représentations irréductibles inéquivalentes $\mu$ un nombre $n_\mu$ de fois ($n_\mu$ est la dimension de la représentation $\mu$).
 
@@ -1416,7 +1376,7 @@ La représentation régulière contient chacune des représentations irréductib
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 Calculons les caractères de la représentation régulière.
@@ -1433,7 +1393,7 @@ $a_\mu=\sum_i\left(n_i / n_G\right) \chi_\mu^{\dagger i} \chi_i=\left(n_e / n_G\
 
 On en déduit la relation si longuement promise&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 <p style="text-align:center;">
 $\displaystyle
@@ -1445,7 +1405,7 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 D’après ce qui précède, $\Delta_e=\sum_\mu n_\mu U^\mu(e)$ et en récupérant la trace, $\chi_e=n_G=\sum_\mu n_\mu^2$.
@@ -1458,7 +1418,7 @@ En réduisant systématiquement la représentation régulière de n’importe qu
 <img src="/matparblocs.png" style="box-shadow:none;background:none;">
 </div>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple&nbsp;:
 
 La représentation de $\mathrm{C_2}=\\\{e,a\\\}$ présentée plus haut était déjà une représentation régulière puisqu’on a bien, dans une base formée par les éléments du groupe&nbsp;:
@@ -1516,7 +1476,7 @@ En physique, on a plus souvent affaire à des produits directs d’espaces vecto
 
 On va donc s’attarder un peu sur les produits directs de représentations.
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Soient $U$ et $V$ deux espaces préhilbertiens (espaces vectoriels réels ou complexes munis d’un produit scalaire) munis chacun d’une base orthonormale $\\\{\left|u_i\right\rangle ; i=1, \cdots, n_U\\\}$ et $\\\{\left|v_j\right\rangle ; j=1, \cdots, n_V\\\}$.
 
@@ -1533,7 +1493,7 @@ Par définition&nbsp;:
 
 <br>
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Pour des opérateurs $A$ et $B$ définis respectivement sur $U$ et $V$, on associe sur le produit tensoriel $W=U \otimes V$ l’opérateur $D \equiv A \otimes B$ tel que $D\left|w_k\right\rangle=\left|w_{k^{\prime}}\right\rangle D_k^{k^{\prime}}$ avec $D_k^{k^{\prime}} \equiv A_i^{i^{\prime}} B_j^{j^{\prime}}$.
 
@@ -1543,7 +1503,7 @@ Dans la plupart des applications, les opérateurs $A$ et $B$ correspondent au m�
 
 Adaptons aux représentations&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Soit $G$ un groupe de symétrie, $D^\mu(G)$ et $D^\nu(G)$ des représentations de $G$ sur les espaces vectoriels $U$ et $V$.<br>
 Alors les opérateurs $D^{\mu \times \nu}(g)=D^\mu(g) \otimes D^\nu(g)$ sur $W=U \otimes V$, pour tout $g\in G$, forment aussi une représentation de $G$.
@@ -1554,12 +1514,12 @@ $D^{\mu \times \nu}(G)$ est le <b>produit tensoriel</b> (ou produit direct) des 
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 le produit direct conserve l’homomorphisme des représentations&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -1575,7 +1535,7 @@ $$
 
 <br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Les caractères du produit tensoriel des représentations sont égaux au produit des caractères de chacune des représentations&nbsp;: $\chi^{\mu \times \nu}=\chi^\mu \chi^\nu$
 
@@ -1583,7 +1543,7 @@ Les caractères du produit tensoriel des représentations sont égaux au produit
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 $\chi^{\mu \times \nu}=\operatorname{Tr} D^{\mu \times \nu}(g)=D^\mu(g)_i^i D^\nu(g)_j^j=\chi^\mu \chi^\nu$ où $g$ est un élément quelconque du groupe appartenant à la classe considérée.
@@ -1594,7 +1554,7 @@ Si $D^\mu(G)$ et $D^\nu(G)$ sont des représentations irréductibles de $G$ de d
 
 Le nombre de fois $a_\lambda$ qu’une représentation $D^\lambda(G)$ apparaît dans la décomposition de $D^{\mu \times \nu}(G)$ est donné par la relation vue plus haut&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 a_\lambda^{\mu \times \nu}=\tilde{\chi}_\lambda^{\dagger} \cdot \tilde{\chi}^{\mu \times \nu}=\sum_i\left(n_i / n_G\right)\left(\chi_i^\lambda\right)^* \chi_i^\mu \chi_i^\nu
@@ -1602,7 +1562,7 @@ $$
 
 </div>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple&nbsp;:
 
 Étudions le produit des représentations irréductibles de $\mathrm{S_3}$. D’après la table de caractères vue plus haut, on déduit&nbsp;:
@@ -1611,7 +1571,7 @@ $D^{1 \times 1} \sim D^1$, $D^{1 \times 2} \sim D^2$, $D^{2 \times 2} \sim D^1$,
 
 Pour $D^{3 \times 3}$, c’est moins immédiat&nbsp;: la représentation est à 4 dimensions et peut donc être réduite. Appliquons la formule détaillant la décomposition&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -1631,7 +1591,7 @@ Les représentations $D^1$, $D^2$ et $D^3$ apparaissent donc chacune une fois da
 
 ### Coefficients de Clebsch-Gordan
 
-<div id="def">
+<div class="bloc bloc-def">
 
 On peut écrire en général $D^{\mu \times \nu}=\sum_{\lambda \oplus} a_\lambda D^\lambda$.
 
@@ -1647,7 +1607,7 @@ $\left|w_{\alpha l}^\lambda\right\rangle=\sum_{i, j}\left|w_{i, j}\right\rangle\
 
 ou plus simplement $|\alpha, \lambda, l\rangle=\sum_{i, j}|i, j\rangle\langle i, j \mid \alpha, \lambda, l\rangle$, ou encore plus simple (sommation implicite sur les indices répétés)&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 <p style="text-align:center;">
 $\displaystyle
@@ -1662,11 +1622,11 @@ Les $\langle i, j \mid \alpha, \lambda, l\rangle$ sont les éléments de la matr
 Remarque&nbsp;:<br>
 attention, avec cette dernière notation on perd de vue que la transformation s’occupe du passage de $D^{\mu \times \nu}$ à $D^\lambda$. Il faut donc se rappeler que les $|i\rangle$ pavent l’espace $U$ où joue $D^\mu$ et les $|j\rangle$ l’espace $V$ où joue $D^\nu$.
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Les coefficients de Clebsch-Gordan sont eux-mêmes orthonormaux et complets&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -1685,13 +1645,12 @@ Ces relations sont la conséquence directe de l’orthonormalité et de la compl
 
 On peut rendre plus explicite la forme diagonale par bloc de la représentation produit tensoriel dans la nouvelle base grâce au théorème suivant (les sommes sur indices répétés sont implicites)&nbsp;:
 
-<div id="theo">
-
-<b>Réduction de la représentation produit tensoriel</b>&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Réduction de la représentation produit tensoriel</div>
 
 la matrice semblable composée des coefficients de Clebsch-Gordan décompose la représentation produit tensoriel $D^{\mu \times \nu}$ en ses composantes irréductibles. On a alors les relations réciproques suivantes&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -1708,7 +1667,7 @@ $$
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 L’inverse de $|\alpha, \lambda, l \rangle=|i, j \rangle\langle i, j \mid \alpha, \lambda, l \rangle$&nbsp;<b style="color:#0076BA">(a)</b> est bien sûr $|i, j\rangle=|\alpha, \lambda, l\rangle\langle\alpha, \lambda, l \mid i, j\rangle$ &nbsp;<b style="color:#0076BA">(b)</b>.
@@ -1721,7 +1680,7 @@ $U(g)|\alpha, \lambda, l\rangle=\left|\alpha, \lambda, l^{\prime}\right\rangle D
 
 Utilisons <b style="color:#0076BA">(b)</b> sur le membre de gauche de <b style="color:#0076BA">(c)</b>, cela donne&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -1739,7 +1698,7 @@ En comparant au membre de droite de <b style="color:#0076BA">(c)</b>, on obtient
 
 Pour obtenir la relation réciproque, on peut utiliser la même méthode en substituant <b style="color:#0076BA">(a)</b> dans <b style="color:#0076BA">(d)</b>, ou partir de la première relation et utiliser la complétude des coefficients de Clebsch-Gordan&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -1772,7 +1731,7 @@ Il en est de même des observables physiques telles que la position, l’impulsi
 
 Savoir décomposer un jeu arbitraire de vecteurs d’état et d’opérateurs censés rester invariants sous l’effet d’une certaine symétrie en leurs composantes irréductibles permettrait donc d’obtenir la description la plus adaptée du système physique au problème donné.
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Soit $U(G)$ une représentation unitaire définie sur un espace vectoriel préhilbertien $V$, et soit $V_\mu$ un sous-espace invariant sous l’action de $U(G)$ avec $\\\{\hat{e}\_i^\mu ; i=1, \ldots, n_\mu\\\}$ une base orthonormée de $V_\mu$. Par définition&nbsp;:
 
@@ -1788,7 +1747,7 @@ Ces vecteurs $\hat{e}_i^\mu$, engendrant l’espace sur lequel joue la représen
 
 <br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Soit $\\\{\hat{u}\_i^\mu ; i=1, \ldots, n_\mu\\\}$ et $\\\{\hat{v}\_i^\nu ; i=1, \ldots, n_\nu\\\}$ deux bases de vecteurs irréductibles selon deux représentations $\mu$ et $\nu$. Si les deux représentations irréductibles $\mu$ et $\nu$ ne sont pas équivalentes, alors les deux sous-espaces invariants qu’engendrent les deux bases sont orthogonaux entre eux.
 
@@ -1796,10 +1755,10 @@ Soit $\\\{\hat{u}\_i^\mu ; i=1, \ldots, n_\mu\\\}$ et $\\\{\hat{v}\_i^\nu ; i=1,
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -1837,7 +1796,7 @@ Reste à savoir comment construire une base de vecteurs irréductibles à partir
 
 À l’image de l’opérateur de projection $E_i=\left|e_i\right\rangle\left\langle e_i\right|$ qui décompose un vecteur quelconque $|x\rangle$ sur la base $\left|e_i\right\rangle$, on va construire un opérateur de projection qui transforme un vecteur quelconque $|x\rangle$ en un vecteur de base irréductible selon une représentation irréductible donnée.
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Soit $U(G)$ une représentation du groupe $G$ sur un espace vectoriel $V$, et $D^\mu(G)$ la matrice d’une représentation irréductible de $G$. On construit un <b>opérateur de projection généralisé</b> de la manière suivante&nbsp;:
 
@@ -1861,12 +1820,12 @@ Alors pour tout vecteur $|x\rangle$ de $V$, l’ensemble des vecteurs $\\\{P_{\m
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 En oubliant le facteur de normalisation $\left(n_\mu / n_G\right)$, on a&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -1884,7 +1843,7 @@ $$
 
 <br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Soit $\\\{\hat{e}\_k^\nu ; k=1, \ldots, n_\nu\\\}$ une base de vecteurs irréductibles, alors&nbsp;:
 
@@ -1898,10 +1857,10 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -1922,7 +1881,7 @@ Cela montre que $P_{\mu i}^j$ n’est pas tout à fait un opérateur de projecti
 
 Précisons d’abord quelques propriétés de ce premier opérateur.
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 <p style="text-align:center;">
 $\displaystyle
@@ -1934,7 +1893,7 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 $\\\{P_{\nu k}^l|x\rangle ; k=1, \ldots, n_\nu\\\}$ étant une base de vecteurs irréductibles, $P_{\mu i}^j P_{\nu k}^l|x\rangle=P_{\nu i}^l|x\rangle \delta_\nu^\mu \delta_k^j$ pour tout $|x\rangle \in V$.
@@ -1943,7 +1902,7 @@ $\\\{P_{\nu k}^l|x\rangle ; k=1, \ldots, n_\nu\\\}$ étant une base de vecteurs 
 
 <br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Les $n_G$ opérateurs $U(g)$ peuvent s’écrire comme des combinaisons linéaires des $P_{\mu i}^j$ ($\mu=1, \ldots, n_c ; i, j=1, \ldots, n_\mu$)&nbsp;:
 
@@ -1957,7 +1916,7 @@ $
 
 Ce n’est que l’inverse de la définition de $P_{\mu i}^j$. On en déduit&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 <p style="text-align:center;">
 $\displaystyle
@@ -1971,7 +1930,7 @@ Qu’on démontre avec $P_{\mu i}^j P_{\nu k}^l=\delta_\nu^\mu \delta_k^j P_{\mu
 
 Construisons maintenant de vrais opérateurs de projection&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 <ul style="margin-top:1em; margin-bottom:1em;">
 <li>$P_{\mu i} \equiv P_{\mu i}^{j=i}$ est l’opérateur de projection sur le vecteur de base $\hat{e}_i^\mu$.</li>
@@ -1983,7 +1942,7 @@ Construisons maintenant de vrais opérateurs de projection&nbsp;:
 Remarque&nbsp;:<br>
 $P_\mu$ s’écrit en fonction du caractère de la représentation $\mu$&nbsp;: $\displaystyle P_\mu=\frac{n_\mu}{n_G} \sum_g \chi^{\dagger}(g)\, U(g)$
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve que ce sont là de vrais projecteurs&nbsp;:
 
 $P_{\mu i} P_{\nu k}=P_{\mu i}^i P_{\nu k}^k=P_{\mu i}^i \delta_\nu^\mu \delta_i^k=P_{\mu i} \delta_\nu^\mu \delta_i^k$ (exceptionnellement, on ne somme pas sur les indices répétés).
@@ -1994,7 +1953,7 @@ Et $\displaystyle P_\mu P_\nu=\sum_{i, k} P_{\mu i} P_{\nu k}=\sum_{i, k} P_{\mu
 
 <br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Les opérateurs de projection $P_{\mu i}$ et $P_\mu$ sont complets&nbsp;: $\displaystyle \sum_\mu P_\mu=E$
 
@@ -2002,7 +1961,7 @@ Les opérateurs de projection $P_{\mu i}$ et $P_\mu$ sont complets&nbsp;: $\disp
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 Si $\\\{\hat{e}\_k^\nu\\\}$ désignent la base de n’importe quel sous-espace invariant irréductible de $V$, on a $P_{\mu i}\left|e_k^\nu\right\rangle=P_{\mu i}^i\left|e_k^\nu\right\rangle=\left|e_i^\nu\right\rangle \delta_\nu^\mu \delta_k^i$ et $P_\mu\left|e_k^\nu\right\rangle=\left|e_k^\nu\right\rangle \delta_\nu^\mu$, d’où $\sum_\mu P_\mu\left|e_k^\nu\right\rangle=\left|e_k^\nu\right\rangle$.
@@ -2027,9 +1986,9 @@ Par conséquent, il faut 3 indices pour construire un ensemble complet de vecteu
 
 Et l’action des opérateurs de projection sur ces vecteurs s’écrit&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:0em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:0em;">
 
 $$
 \begin{aligned}
@@ -2051,7 +2010,7 @@ $P_{\mu i}$ choisit un seul vecteur irréductible, $|\alpha, \mu, i\rangle$, par
 
 $P_{\mu i}^j$ fournit lui aussi le vecteur irréductible $|\alpha, \mu, i\rangle$ mais seulement si on le fait agir sur $|\alpha, \mu, j\rangle$&nbsp;!
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple 1&nbsp;:
 
 Soit $V$ l’espace des fonctions de carré sommable $f(x)$, et $G$ le groupe $\\\{e, I_S\\\}$ où $I_S$ est l’opérateur de parité (inversion spatiale changeant $x$ en $-x$). Comme $G$ est isomorphe à $\mathrm{C_2}$, il contient deux représentations irréductibles unidimensionnelles.
@@ -2068,7 +2027,7 @@ On aboutit donc à l’évidente conclusion que pour un système avec une symét
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple 2&nbsp;:
 
 Revenons à notre exemple fil rouge&nbsp;: la molécule de $\ce{NH3}$. Les projecteurs vont permettre de retrouver les vecteurs irréductibles de base de chacune des représentations.
@@ -2077,7 +2036,7 @@ On reprend la démarche entreprise plus haut consistant à partir d’une base c
 
 Pour obtenir un vecteur irréductible d’une représentation donnée, il suffit d’appliquer $P_{\mu i}$ sur une des orbitales atomiques de départ. Dans le cas des représentations 1 et 2, unidimensionnelles, le vecteur obtenu sera logiquement unique. Les représentations unidimensionnelles permettent une autre simplification puisque $P_{\mu i}$ se confond alors avec $P_\mu$&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 P_{\mu i}=P_{\mu i}^i=\frac{n_\mu}{n_G} \sum_g D_\mu^{\dagger}(g)\_i^i\, U(g)=\frac{n_\mu}{n_G} \sum_g \chi_\mu^{\dagger}(g)\, U(g)=P_\mu
@@ -2087,7 +2046,7 @@ $$
 
 Commençons par la première représentation. On obtient, en notant $e$, $a$, $b$, $c$, $d$, $f$ respectivement l’élément neutre, les réflexions (permutations deux à deux) $s_2 \leftrightarrow s_3$, $s_1 \leftrightarrow s_3$, $s_1 \leftrightarrow s_2$, et les rotations $s_1 \rightarrow s_2 \rightarrow s_3$ et $s_1 \rightarrow s_3 \rightarrow s_2$&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -2103,7 +2062,7 @@ On obtient bien le vecteur irréductible de la représentation 1 que l’on avai
 
 La représentation 2 est elle aussi unidimensionnelle donc $P_2 s_1=\frac{n_2}{n_G} \sum_g \chi_2^{\dagger}(g) U(g) s_1$ doit pouvoir nous donner le vecteur irréductible recherché. On obtient&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -2123,7 +2082,7 @@ Il reste la représentation 3, qui est cette fois-ci bidimensionnelle. Deux solu
 
 Commençons avec $P_{31} s_1$&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -2137,7 +2096,7 @@ $$
 
 Et pour l’autre&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -2153,7 +2112,7 @@ Malheur, où se cache le deuxième vecteur&nbsp;? On vient en fait de montrer qu
 
 Essayons d’appliquer $P_{32}$ sur $s_2$ pour le montrer&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -2169,7 +2128,7 @@ Ah, le voilà. Et on l’obtiendrait aussi à partir de $s_3$.
 
 L’utilisation de $P_{32}^1$ sur $\left[2 s_1-s_2-s_3\right]$ est certes, ici, plus longue mais aboutit à coup sûr&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -2190,7 +2149,7 @@ On obtient effectivement le même vecteur (à la normalisation près).
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple 3&nbsp;:
 
 Comme cela sera décrit dans un prochain chapitre, les représentations irréductibles du groupe des translations discrètes $\mathrm{T_d}$ sur l’espace des vecteurs d’état pour une particule (disons un électron) sur un réseau unidimensionnel de pas $b$ sont étiquetées par un nombre réel $k$ compris entre $-\pi / b$ et $\pi / b$, et sont incarnées par les fonctions $\\\{e^{-i k n b}, n \in \mathbb{Z}\\\}$.
@@ -2230,7 +2189,7 @@ En sélectionnant différents ensembles de $(\lambda, j, k, l)$, on peut ainsi g
 
 Les opérateurs sur l’espace vectoriel des solutions physiques se transforment aussi de manière spécifique sous les symétries, et ils seront eux aussi classés selon les représentations irréductibles du groupe de symétrie, comme les vecteurs de base. L’exploitation des propriétés de transformation des opérateurs et des vecteurs d’état permet une immense simplification de la structure des quantités mesurables physiquement.
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Si un ensemble d’opérateurs $\\\{O_i^\mu ; i=1, \ldots, n_\mu\\\}$ sur un espace vectoriel $V$ se transforment sous un groupe de symétrie $G$ comme&nbsp;:
 
@@ -2246,7 +2205,7 @@ où $D^\mu(G)$ est une matrice d’une représentation irréductible, alors ces 
 
 Et comment l’ensemble des vecteurs $O_i^\mu\left|e_j^\nu\right\rangle$ se comporte-t-il sous une transformation de groupe&nbsp;?
 
-<div id="grosseformule" style="margin-top:-0em;margin-bottom:-1em;">
+<div class="gros" style="margin-top:-0em;margin-bottom:-1em;">
 
 $$
 \begin{aligned}
@@ -2269,9 +2228,8 @@ $
 
 Ce qui nous permet d’arriver au théorème de Wigner-Eckart&nbsp;:
 
-<div id="theo">
-
-<b>Théorème de Wigner-Eckart</b>&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Wigner-Eckart</div>
 
 soit $\\\{O_i^\mu\\\}$ un ensemble d’opérateurs tensoriels irréductibles, alors&nbsp;:
 
@@ -2287,7 +2245,7 @@ où $\left\langle\lambda\|O^\mu\| \nu\right\rangle_\alpha \equiv \frac{1}{n_\lam
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Preuve&nbsp;:
 
 Par rapport à la relation précédente, on ne fait qu’utiliser l’orthogonalité des sous-espaces irréductibles engendrés par des vecteurs irréductibles de représentations différentes (ici $\left|e_l^\lambda\right\rangle$ et $\left|e_j^\nu\right\rangle$), ce qui permet de fixer $\lambda$ et $l$ dans la somme.
@@ -2300,7 +2258,7 @@ La multitude d’éléments de matrice du membre de gauche sont tous déterminé
 
 Dans beaucoup d’applications importantes, telles que la symétrie de rotation 3D, chaque représentation irréductible $\lambda$ n’apparaît qu’une fois dans la réduction du produit direct $\mu \times \nu$&nbsp;; alors $\alpha=1$ et il n’y a qu’un élément de matrice réduit pour chaque $(\mu, \nu, \lambda)$.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 Exemple&nbsp;:
 
 L’une des principales utilisations du théorème de Wigner-Eckart concerne l’étude des couplages de moments angulaires en mécanique quantique.

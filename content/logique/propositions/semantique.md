@@ -32,7 +32,7 @@ Une formule bien formée ne dit encore rien&nbsp;: c'est un dessin. Lui donner u
 
 La sémantique concerne l'interprétation des formules. Le calcul propositionnel est très fruste à cet égard. Une variable propositionnelle vaut soit 1, soit 0, c'est-à-dire qu'elle est soit vraie, soit fausse. Et il en est de même pour une formule dont l'interprétation se déduit de celles des variables et des règles qu'impliquent les connecteurs.
 
-<div class="def">
+<div class="bloc bloc-def">
 
 À partir de l'ensemble des variables $VAR$, on peut construire une fonction $\delta$ qui associe une valeur de vérité à chaque variable de $VAR$&nbsp;:<br>$\delta :\\;VAR\rightarrow\set{0,1}$<br>
 $\delta$ est une **distribution de valeurs de vérité**.
@@ -52,13 +52,13 @@ Imaginons qu'un ensemble de formules ne possède que deux variables $P$ et $Q$. 
 - $\mathcal{M}_3$ pour lequel la distribution de valeur de vérité $\delta_3$ est définie par&nbsp;: $\delta_3(P) = 1$ et $\delta_3(Q)=0$
 - $\mathcal{M}_4$ pour lequel la distribution de valeur de vérité $\delta_4$ est définie par&nbsp;: $\delta_4(P) = 1$ et $\delta_4(Q)=1$
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Pour un modèle $\mathcal{M}$, si $\delta(P)=1$, on note $\mathcal{M}\models P$. Cela signifie que $P$ est vraie dans le modèle $\mathcal{M}$.<br>
 À l'inverse, si $\delta(P)=0$, on écrira $\mathcal{M}\not\models P$.
 
 </div>
-<div class="theo">
+<div class="bloc bloc-theo">
 
 Si  $\mathcal{M}\not\models P$ alors $\mathcal{M}\models \neg P$.
 
@@ -73,7 +73,7 @@ si $\mathcal{M}\models P,\neg Q,R$, cela signifie que dans le modèle $\mathcal{
 
 Pour évaluer des formules, il faut pouvoir étendre la fonction de distribution de valeurs de vérité des seules variables propositionnelles à toutes les formules de $\mathcal{F}$. $\delta$ devient alors $\delta_\mathcal{F}$ et on construit $\delta_\mathcal{F}$ à partir de $\delta$ en utilisant les règles suivantes&nbsp;:
 
-<div class="def">
+<div class="bloc bloc-def">
 <ul>
 <li>$\delta_\mathcal{F}(\phi) = \delta(\phi)$ si $\phi$ est une variable propositionnelle.</li>
 
@@ -98,7 +98,7 @@ Pour évaluer des formules, il faut pouvoir étendre la fonction de distribution
 
 Deux de ces règles heurtent l'intuition.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Un «&nbsp;ou&nbsp;» qui n'exclut rien</div>
 
 La femme d'un logicien vient d'accoucher. Un ami accourt&nbsp;: «&nbsp;Alors, c'est un garçon ou une fille&nbsp;?&nbsp;» Le logicien, radieux&nbsp;: «&nbsp;Oui.&nbsp;»
@@ -142,7 +142,7 @@ Si la hauteur $n$ de la formule est grande, le coloriage devient vite impraticab
 
 ### Formules logiquement équivalentes
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>Une formule $\phi$ est <b>satisfaite</b> dans un modèle $\mathcal{M}$ si elle y est vraie. On note alors $\mathcal{M}\models\phi$, et $\mathcal{M}\not\models\phi$ dans le cas contraire.</p>
 <p>Deux formules $\phi$ et $\psi$ sont <b>équivalentes</b>, ce qu'on note $\phi\equiv\psi$, si elles sont satisfaites exactement dans les mêmes modèles.</p>
 </div>
@@ -156,7 +156,7 @@ Le lien entre les deux&nbsp;: $\phi\equiv\psi$ exactement quand la formule $\phi
 
 ### Théorie et conséquence sémantique
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>Une <b>théorie</b> $\mathcal{T}$ est un ensemble de formules, qu'on voit comme une liste d'hypothèses.</p>
 <ul>
 <li>$\mathcal{M}$ est un <b>modèle de</b> $\mathcal{T}$, noté $\mathcal{M}\models\mathcal{T}$, s'il satisfait toutes les formules de $\mathcal{T}$.</li>
@@ -166,7 +166,7 @@ Le lien entre les deux&nbsp;: $\phi\equiv\psi$ exactement quand la formule $\phi
 
 Une théorie est inconsistante lorsqu'elle se contredit&nbsp;: elle dit une chose et son contraire, ce qu'aucun modèle ne peut réaliser.
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>Une formule $\phi$ est une <b>conséquence sémantique</b> de $\mathcal{T}$, noté $\mathcal{T} \models \phi$, si tout modèle de $\mathcal{T}$ satisfait aussi $\phi$.</p>
 <p>Plus généralement, $\mathcal{T} \models \mathcal{T'}$ si tout modèle de $\mathcal{T}$ est un modèle de $\mathcal{T'}$, et les deux théories sont <b>équivalentes</b> si elles ont exactement les mêmes modèles.</p>
 </div>
@@ -179,7 +179,7 @@ Plus une théorie raconte de choses, moins elle a de modèles&nbsp;; si elle en 
 
 Quatre propriétés résument le comportement de la conséquence sémantique.
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <ul>
 <li><b>Ajouter des hypothèses ne fait rien perdre.</b> Si $\mathcal{T'}\subseteq\mathcal{T}$ et $\mathcal{T'}\models\phi$, alors $\mathcal{T}\models\phi$.</li>
 <li><b>Du faux, on déduit ce qu'on veut</b> (<i>ex falso quodlibet</i>). $\mathcal{T}$ est inconsistante si et seulement si $\mathcal{T}\models\phi$ pour toute formule $\phi$&nbsp;: faute de modèle à examiner, tout est vrai «&nbsp;dans tous les modèles de $\mathcal{T}$&nbsp;».</li>
@@ -199,25 +199,25 @@ L'intérêt des substitutions est de simplifier la formule pour rendre son inter
 
 Une simplification forte (bien qu'elle agrandisse l'arbre) consiste à restreindre le nombre de symboles utilisés.
 
-<div class="theo">
+<div class="bloc bloc-theo">
 
 On peut ainsi toujours transformer une formule $\phi$ par une formule $\phi_{\neg,\lor,\land}\equiv\phi$ avec tous ses connecteurs logiques dans $\set{\neg,\lor,\land}$.
 
 </div>
-<div class="preuve"> 
+<div class="bloc bloc-preuve"> 
 
 Il suffit en effet de substituer les nœuds $\rightarrow$ et $\leftrightarrow$&nbsp;:
 
 ![](/substit1.png?width=700px)
 
 </div>
-<div class="theo">
+<div class="bloc bloc-theo">
 
 On peut aller encore plus loin en transformant une formule $\phi$ par une formule $\phi_{\neg,\lor}\equiv\phi$ avec tous ses connecteurs logiques dans $\set{\neg,\lor}$.<br>
 Ou bien en transformant une formule $\phi$ par une formule $\phi_{\neg,\land}\equiv\phi$ avec tous ses connecteurs logiques dans $\set{\neg,\land}$.
 
 </div>
-<div class="preuve"> 
+<div class="bloc bloc-preuve"> 
 
 On utilise pour cela les deux substitutions suivantes&nbsp;:
 
@@ -234,7 +234,7 @@ Dans l'exemple suivant, on détermine une formule équivalente avec $\neg$ et $\
 
 Évaluer une formule peut aussi se voir comme une partie entre deux joueurs. Il faut d'abord un résultat général sur les jeux.
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Ernst Zermelo a démontré (dans un article de 1913 consacré aux échecs) que les jeux finis à deux joueurs, joués tour à tour, à information parfaite (pas comme la bataille navale), sans hasard et sans match nul, sont tous <b>déterminés</b>&nbsp;: l'un des deux joueurs a une <b>stratégie gagnante</b>.</p>
 </div>
 
@@ -250,7 +250,7 @@ Les deux joueurs sont le **V**érificateur (<b style="color:#1DB100">V</b>), qui
 - sur une négation $\neg$, les deux joueurs échangent leurs rôles&nbsp;;
 - arrivé sur une variable, <b style="color:#1DB100">V</b> gagne si elle est vraie dans $\mathcal{M}$, <b style="color:#EE220C">F</b> si elle est fausse.
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>$\mathcal{M}\models\phi$ si et seulement si <b style="color:#1DB100">V</b> a une stratégie gagnante dans le jeu d'évaluation, et $\mathcal{M}\not\models\phi$ si et seulement si c'est <b style="color:#EE220C">F</b> qui en a une.</p>
 </div>
 
@@ -319,7 +319,7 @@ Un seul modèle survit&nbsp;: $A$ est un chevalier et $B$ un filou. (Sans table&
 
 ### Tautologies et contradictions
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>$\phi$ est une <b>tautologie</b> si elle est vraie dans tous les modèles, ce qu'on note $\models \phi$ ou $\phi \equiv \top$.</p>
 <p>$\phi$ est une <b>contradiction</b> si elle est fausse dans tous les modèles, autrement dit si $\neg\phi$ est une tautologie. On note $\phi\equiv\bot$.</p>
 </div>
@@ -399,7 +399,7 @@ Les tautologies sont le carburant du **raisonnement**&nbsp;: si $\phi$ est une t
 
 Le **raisonnement par l'absurde** n'est pas plus mystérieux&nbsp;: si supposer $\neg\phi$ mène à une contradiction, c'est que $\neg\phi$ n'est vraie dans aucun modèle, et donc que $\phi$ est vraie dans tous.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Le poisson d'avril de Smullyan</div>
 
 Smullyan racontait que sa vocation de logicien datait du 1<sup>er</sup> avril 1925. Il a six ans, il est au lit avec la grippe, et son frère Émile lui annonce le matin&nbsp;: «&nbsp;Aujourd'hui, je vais te faire un poisson d'avril comme on ne t'en a jamais fait&nbsp;!&nbsp;» Raymond attend toute la journée. Rien. Le soir, incapable de dormir, il réclame des explications.
@@ -418,14 +418,14 @@ Et Smullyan de rester éveillé à se demander s'il avait été dupé ou non. S'
 
 Toute formule, si tarabiscotée soit-elle, peut se ramener à deux formes standard très régulières. Appelons **littéral** une variable ou sa négation ($P$, $\neg Q$…).
 
-<div class="def">
+<div class="bloc bloc-def">
 <ul>
 <li>Une formule est sous <b>forme normale disjonctive</b> si c'est une disjonction de conjonctions de littéraux, comme $(P\land\neg Q)\lor(\neg P\land R)$.</li>
 <li>Elle est sous <b>forme normale conjonctive</b> si c'est une conjonction de disjonctions de littéraux, comme $(P\lor Q)\land(\neg Q\lor R)$.</li>
 </ul>
 </div>
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Toute formule est équivalente à une formule sous forme normale disjonctive, et à une formule sous forme normale conjonctive.</p>
 </div>
 
@@ -436,7 +436,7 @@ Il suffit de **lire la table de vérité**. Prenons $P\leftrightarrow Q$, vraie 
 
 On peut aussi procéder par réécriture, sans dresser la table&nbsp;: on élimine $\rightarrow$ et $\leftrightarrow$, on pousse les négations jusqu'aux variables grâce aux lois de De Morgan, puis on distribue $\lor$ sur $\land$ (ou l'inverse, selon la forme visée).
 
-<div class="exemple">
+<div class="bloc bloc-ex">
 <p><b>Exemple.</b> Soit $\phi = \neg((\neg P \rightarrow Q)\rightarrow \neg (Q\leftrightarrow P))$.</p>
 <div style="overflow-x: auto;">
 $$\begin{aligned}
@@ -505,11 +505,11 @@ On y reconnaît nos quatre connecteurs binaires ($\lor$, $\land$, $\rightarrow$,
 
 Aucun n'apporte de pouvoir expressif supplémentaire. La lecture de la table de vérité, qui nous a donné les formes normales, fonctionne pour n'importe quel connecteur, binaire ou non&nbsp;: tous s'expriment avec $\neg$, $\lor$ et $\land$. La vraie question est plutôt de savoir de combien de connecteurs on peut se passer.
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>Un ensemble de connecteurs est un <b>système complet de connecteurs</b> si toute formule est équivalente à une formule écrite avec ces seuls connecteurs. Il est <b>minimal</b> si on ne peut lui retirer aucun connecteur sans perdre cette propriété.</p>
 </div>
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>$\set{\neg,\lor,\land,\rightarrow,\leftrightarrow}$, $\set{\neg,\lor}$ et $\set{\neg,\land}$ sont des systèmes complets de connecteurs. Les deux derniers sont minimaux.</p>
 </div>
 
@@ -517,11 +517,11 @@ La complétude a été vue au moment des substitutions. Pour la minimalité de $
 
 On peut faire encore mieux, avec un seul connecteur&nbsp;!
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>$\set{\downarrow}$ et $\set{\uparrow}$ sont des systèmes complets de connecteurs.</p>
 </div>
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 <p>Puisque $\set{\neg,\lor}$ est complet, il suffit de fabriquer $\neg$ et $\lor$ avec $\downarrow$&nbsp;:</p>
 <p style="text-align:center;">$\neg\phi\equiv\phi\downarrow\phi$ &nbsp;&nbsp;&nbsp;et&nbsp;&nbsp;&nbsp; $\phi\lor\psi\equiv(\phi\downarrow\psi)\downarrow(\phi\downarrow\psi)$</p>
 <p>La première dit «&nbsp;ni $\phi$ ni $\phi$&nbsp;», la seconde est la négation, obtenue par le même procédé, de «&nbsp;ni $\phi$ ni $\psi$&nbsp;». De la même façon, $\neg\phi\equiv\phi\uparrow\phi$ et $\phi\land\psi\equiv(\phi\uparrow\psi)\uparrow(\phi\uparrow\psi)$.</p>

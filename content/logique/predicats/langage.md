@@ -68,7 +68,7 @@ $$\forall x\,\big(\mathit{Homme}(x)\rightarrow \mathit{Mortel}(x)\big),\ \ \math
 
 et cette fois, la conclusion découle bien des prémisses&nbsp;: la première affirme que, pour **chaque** objet, être un homme entraîne être mortel, en particulier pour Socrate.
 
-<div class="encadre prune">
+<div class="encadre pieges">
 <div class="encadre-titre">Deux pièges classiques</div>
 
 «&nbsp;Tous les hommes sont mortels&nbsp;» s'écrit $\forall x\\,(\mathit{Homme}(x)\rightarrow \mathit{Mortel}(x))$, et non $\forall x\\,(\mathit{Homme}(x)\land \mathit{Mortel}(x))$. Cette dernière formule affirme que **tout** est un homme mortel, y compris les chaises et les nombres premiers.
@@ -118,7 +118,7 @@ Les trois autres côtés sont plus délicats&nbsp;:
 - I et O sont **sous-contraires**&nbsp;: elles ne peuvent pas être fausses ensemble, mais elles peuvent être vraies ensemble&nbsp;;
 - I est **subalterne** de A&nbsp;: si tout P est Q, alors au moins un P est Q. De même, O est subalterne de E.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Le carré et les dragons</div>
 
 Ces trois côtés reposent tous sur l'hypothèse écrite en haut de la figure&nbsp;: il existe au moins un P. Sans elle, ils s'effondrent.
@@ -138,7 +138,7 @@ Quand plusieurs quantificateurs se suivent, leur ordre change tout le sens de la
 </div>
 <p class="legende">À gauche, chacun aime quelqu'un, mais pas forcément la même personne. À droite, une même personne (ici Chloé) est aimée de tous. La formule de droite entraîne celle de gauche, mais pas l'inverse.</p>
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Il faut retrouver cette femme</div>
 
 On prête à l'humoriste américain Sam Levenson cette annonce alarmée&nbsp;: «&nbsp;Toutes les quinze secondes, une femme met un enfant au monde quelque part. Il faut absolument retrouver cette femme et l'arrêter&nbsp;!&nbsp;»
@@ -162,7 +162,7 @@ Une formule sans variable libre est un **énoncé** (on dit aussi une formule cl
 
 Une formule **avec** une variable libre n'est ni vraie ni fausse tant qu'on n'a pas choisi la valeur de cette variable&nbsp;: elle exprime une **propriété**. Ainsi $\exists y\\,(x=y+y)$, où $x$ est libre et $y$ liée, dit «&nbsp;$x$ est pair&nbsp;». Elle est vraie pour $x=6$ et fausse pour $x=7$.
 
-<div class="encadre prune">
+<div class="encadre pieges">
 <div class="encadre-titre">Le piège de la capture</div>
 
 On ne remplace pas une variable libre n'importe comment. Dans $\exists y\\,(x=y+y)$, remplacer $x$ par $y$ donne $\exists y\\,(y=y+y)$, qui ne dit plus «&nbsp;$y$ est pair&nbsp;» mais «&nbsp;zéro existe&nbsp;»&nbsp;: la variable $y$ s'est fait **capturer** par le quantificateur. Il faut d'abord renommer la variable muette, par exemple en $\exists u\\,(x=u+u)$, comme on le ferait avec un indice de sommation.

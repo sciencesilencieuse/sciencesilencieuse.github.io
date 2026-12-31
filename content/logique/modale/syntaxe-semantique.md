@@ -54,7 +54,7 @@ On va être amené à non pas définir un seul $\Box$ et $\Diamond$ mais potenti
 On écrira alors $[i]$ et $\langle i \rangle$, où $i$ varie dans un ensemble $I$. Dans l'histoire des dragons, par exemple, il y aura une boîte par dragon&nbsp;: $[A]$ pour «&nbsp;Apophis sait que&nbsp;», $[B]$ pour «&nbsp;Bahamut sait que&nbsp;», etc.
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Le <b>langage</b> $\mathcal{L}$ de la logique modale est l'ensemble suivant&nbsp;:
 
@@ -63,7 +63,7 @@ $\mathcal{L}=VAR\cup\set{\top,\bot,\neg,\lor,\land\rightarrow,\leftrightarrow,(,
 </div>
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Soient $\phi$, $\psi$, $\theta$ trois formules, on note $\phi[\theta/\psi]$ la <b>substitution uniforme</b> de la formule $\theta$ à toutes les occurrences de $\psi$ dans $\phi$.
 
@@ -91,7 +91,7 @@ La réponse vient d'un adolescent du Nebraska, Saul Kripke, qui rédige à dix-s
 
 On appelle ces graphes dirigés des **systèmes de transition** (*frame* en anglais)&nbsp;:
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Pour $I$ un ensemble non vide, un système de transition étiqueté par $I$ (ou de signature $I$) est une structure relationnelle (un graphe dirigé étiqueté) 
 $$\mathcal{S}=(N,A)$$
@@ -100,7 +100,7 @@ où $N$ est un ensemble non vide dont les éléments sont appelés nœuds
 </div>
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Un système de transition $\mathcal{S}(N,A)$ (avec $A=\set{A_i\subseteq N\times N|i\in I}$) est dit
 <ul>
@@ -120,7 +120,7 @@ Un système de transition $\mathcal{S}(N,A)$ (avec $A=\set{A_i\subseteq N\times 
 
 Un système de transition se mue en **modèle de la logique modale** (modèle de Kripke) dès qu'il est équipé d'une valuation portant sur les variables étudiées. Une valuation indique pour chaque nœud du graphe les variables qui sont forcées en ce nœud.
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Soient $I$ un ensemble non vide et $\mathcal{S}=(N,A)$ un système de transition étiqueté par $I$.<br>
 Une <b>valuation</b> sur ce système de transition $\mathcal{S}$ est une fonction&nbsp;:
@@ -132,7 +132,7 @@ $$
 $$
 </div>
 
-<div class="def">
+<div class="bloc bloc-def">
 
 La <b>satisfaction</b> d'une formule $\phi$ au nœud $a$ (au sein de $\mathcal{S}$ et pour la valuation $\mathcal{V}$) est notée $a\Vdash\phi$ et se définit par induction sur la hauteur de $\phi$&nbsp;:
 <ul>
@@ -156,7 +156,7 @@ Attention au cas d'un nœud sans voisin (un cul-de-sac)&nbsp;:
 
 - Par contre, s'il n'existe pas de nœud $b$ tel que $a\xrightarrow{i}b$, alors $a\Vdash[i]\phi$ est toujours vraie quelle que soit la formule $\phi$. En effet pour que $a\Vdash[i]\phi$ soit vérifiée il faut que si $a\xrightarrow{i}b$, alors $b\Vdash\phi$. Mais s'il n'y a aucun $a\xrightarrow{i}b$ alors l'implication est toujours vérifiée. Dans un cul-de-sac, tout est nécessaire et rien n'est possible&nbsp;: même $[i]\bot$ y est vraie&nbsp;!
 
-<div class="def">
+<div class="bloc bloc-def">
 
 La satisfaction d'une formule en un nœud $a$ d'un système de transition $\mathcal{S}$ équipé d'une valuation $\mathcal{V}$ dépend de ces trois ingrédients et on notera donc $\langle \mathcal{S},\mathcal{V},a\rangle\Vdash\phi$.
 
@@ -169,7 +169,7 @@ Revenons à nos dragons&nbsp;:
 ### Exemple des dragons aux yeux bleus
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Les mondes possibles (les nœuds du graphe) vont correspondre aux différentes combinaisons possibles de couleurs d'yeux pour les trois dragons $A$, $B$ et $C$. On a deux possibilités (yeux bleus ou non) pour chacun des trois dragons. Cela fait 8 mondes possibles. 
 
@@ -218,7 +218,7 @@ La situation de départ correspondait donc au monde 8.
 </div>
 
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Mais qu'a donc appris l'étranger&nbsp;?</div>
 
 Dans le monde 8, chaque dragon voit deux paires d'yeux bleus. Tous savaient donc déjà qu'«&nbsp;au moins l'un de nous a les yeux bleus&nbsp;». L'étranger n'a rien dit de neuf, et pourtant sa phrase déclenche tout.
@@ -248,7 +248,7 @@ Pour A, croire possible quelque chose revient à ne pas savoir le contraire de c
 
 Jusqu'ici, on a parlé de vérité **en un nœud**. On peut prendre de la hauteur, par paliers successifs.
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>Un <b>modèle</b> de la logique modale (modèle de Kripke) est un système de transition équipé d'une valuation&nbsp;: $\mathcal{M}=\langle\mathcal{S},\mathcal{V}\rangle$.</p>
 <div class="tableau-large">
 <table class="tab-recap">
@@ -277,13 +277,13 @@ Une formule **valide** dans un système, elle, ne dépend plus du tout de ce que
 Voici maintenant le phénomène le plus remarquable de la logique modale&nbsp;: certaines formules «&nbsp;voient&nbsp;» la **forme du graphe**. Peu importe la valuation&nbsp;: telle formule est valide exactement quand les flèches sont disposées de telle manière. Commençons par la réflexivité, croisée dans l'histoire des dragons.
 
 <div id="refl" class="ancre"></div>
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Un système de transition est <b>réflexif</b> si et seulement s'il valide $\Box\phi\rightarrow\phi$ pour toute formule $\phi$.</p>
 </div>
 
 ![](/exrefl.png?width=500px)
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 <ul>
 <li><b>Si le système est réflexif.</b> Supposons $a\Vdash\Box \phi$&nbsp;: tous les successeurs de $a$ forcent $\phi$. Or $a$ est l'un de ses propres successeurs, donc $a\Vdash\phi$.</li>
 <li><b>S'il ne l'est pas.</b> Il existe un nœud $a$ sans boucle. On choisit la valuation qui rend $P$ vraie exactement chez les successeurs de $a$. Alors $a\Vdash\Box P$, mais $a\nVdash P$ puisque $a$ n'est pas son propre successeur&nbsp;: la formule $\Box P\rightarrow P$ est en défaut.</li>
@@ -293,40 +293,40 @@ Voici maintenant le phénomène le plus remarquable de la logique modale&nbsp;: 
 Toutes les correspondances se démontrent sur ce modèle&nbsp;: dans un sens, on suit les flèches&nbsp;; dans l'autre, on fabrique une valuation sur mesure qui fait échouer la formule là où une flèche manque. On se contente donc, pour les suivantes, de l'énoncé et de l'idée.
 
 <div id="trans" class="ancre"></div>
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Un système de transition est <b>transitif</b> si et seulement s'il valide $\Box\phi\rightarrow \Box\Box\phi$ pour toute formule $\phi$.</p>
 <div style="position:relative;width:700px;max-width:100%;margin:0.6em auto;"><img src="/extrans.png"></div>
 <p>Si $\phi$ est vraie chez tous mes voisins, l'est-elle chez les voisins de mes voisins&nbsp;? Oui, pourvu que ceux-ci soient aussi mes voisins.</p>
 </div>
 
 <div id="syme" class="ancre"></div>
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Un système de transition est <b>symétrique</b> si et seulement s'il valide $\phi\rightarrow \Box\Diamond\phi$ pour toute formule $\phi$.</p>
 <div style="position:relative;width:500px;max-width:100%;margin:0.6em auto;"><img src="/exsyme.png"></div>
 <p>Si $\phi$ est vraie ici, alors chacun de mes voisins peut revenir vers moi, et voit donc un monde où $\phi$ est vraie.</p>
 </div>
 
 <div id="nbd" class="ancre"></div>
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Un système de transition est <b>non borné à droite</b> si et seulement s'il valide $\Box\phi\rightarrow \Diamond\phi$ pour toute formule $\phi$.</p>
 <div style="position:relative;width:850px;max-width:100%;margin:0.6em auto;"><img src="/exnbd.png"></div>
 <p>La formule n'échoue que dans un cul-de-sac, où tout est nécessaire et rien n'est possible. La valider, c'est ne pas avoir de cul-de-sac.</p>
 </div>
 
 <div id="eucl" class="ancre"></div>
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Un système de transition est <b>euclidien</b> si et seulement s'il valide $\Diamond\phi\rightarrow \Box\Diamond\phi$ pour toute formule $\phi$.</p>
 <div style="position:relative;width:700px;max-width:100%;margin:0.6em auto;"><img src="/exeucl.png"></div>
 <p>Si $\phi$ est vraie chez l'un de mes voisins, tous mes voisins doivent pouvoir s'y rendre&nbsp;: deux voisins d'un même nœud sont reliés entre eux.</p>
 </div>
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Un système de transition est <b>dense</b> si et seulement s'il valide $\Box\Box\phi\rightarrow \Box\phi$ pour toute formule $\phi$.</p>
 <div style="position:relative;width:700px;max-width:100%;margin:0.6em auto;"><img src="/exdense.png"></div>
 <p>Ce qui est vrai à deux pas d'ici l'est à un pas, pourvu que tout pas puisse se décomposer en deux.</p>
 </div>
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Un système de transition est <b>famélique</b> si et seulement s'il valide $\phi\rightarrow\Box\phi$ pour toute formule $\phi$.</p>
 <div style="position:relative;width:400px;max-width:100%;margin:0.6em auto;"><img src="/exfame.png"></div>
 <p>Ce qui est vrai ici ne l'est chez tous mes voisins, quelle que soit la valuation, que si je suis mon seul voisin possible.</p>
@@ -349,14 +349,14 @@ En résumé&nbsp;:
 
 Ces formules deviendront, au chapitre suivant, les **axiomes** des principaux systèmes de logique modale.
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>On note $\mathscr{C}$ la classe de tous les systèmes de transition, et $\mathscr{C}_{ref.}$, $\mathscr{C}_{tr.}$, $\mathscr{C}_{sym.}$, $\mathscr{C}_{n.b.d.}$ les classes des systèmes respectivement réflexifs, transitifs, symétriques et non bornés à droite.</p>
 </div>
 
 ### Conséquences sémantiques
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Soient $\Gamma$ un ensemble de formules et $\mathscr{C}$ une classe de systèmes de transition.<br>
 $\phi$ est une <b>conséquence sémantique globale</b> de $\Gamma$ (noté $\Gamma\models^{\forall a}_\mathscr{C}\phi$) si et seulement si pour tout système de transition $\mathcal{S}\in \mathscr{C}$, et toute valuation $\mathcal{V}$, si $\langle\mathcal{S},\mathcal{V}\rangle\Vdash^{\forall a}\Gamma$ alors $\langle\mathcal{S},\mathcal{V}\rangle\Vdash^{\forall a}\phi$
@@ -366,7 +366,7 @@ $\phi$ est une <b>conséquence sémantique globale</b> de $\Gamma$ (noté $\Gamm
 Plus simplement, une formule est conséquence d'un ensemble d'hypothèses si chaque fois que ces hypothèses sont vraies dans un modèle de la classe considérée, alors cette formule est également vraie dans ce modèle.
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Soient $\Gamma$ un ensemble de formules et $\mathscr{C}$ une classe de systèmes de transition.<br>
 $\phi$ est une <b>conséquence sémantique locale</b> de $\Gamma$ (noté $\Gamma\models_\mathscr{C}\phi$) si et seulement si pour tout système de transition $\mathcal{S}\in \mathscr{C}$, toute valuation $\mathcal{V}$, et tout nœud $a\in N$, si $\langle\mathcal{S},\mathcal{V},a\rangle\Vdash\Gamma$ alors $\langle\mathcal{S},\mathcal{V},a\rangle\Vdash\phi$
@@ -375,7 +375,7 @@ $\phi$ est une <b>conséquence sémantique locale</b> de $\Gamma$ (noté $\Gamma
 
 La conséquence sémantique locale est plus forte que la globale au sens où si $\Gamma\models_\mathscr{C}\phi$ alors $\Gamma\models^{\forall a}_\mathscr{C}\phi$. L'inverse est généralement faux comme le montre l'exemple suivant&nbsp;:
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Soient $\mathscr{C}$ la classe de tous les systèmes de transition, $\Gamma=\set{P}$ et $\phi=\Box P$.<br>
 On a  $\Gamma\models^{\forall a}_\mathscr{C}\phi$.<br>
@@ -400,7 +400,7 @@ Dans la suite, c'est la conséquence **locale** qui servira à énoncer les thé
 
 Quand deux modèles sont-ils «&nbsp;les mêmes&nbsp;» aux yeux de la logique modale&nbsp;? Quand aucune formule ne les départage.
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>La <b>théorie</b> d'un modèle $\mathcal{M}$ est l'ensemble des formules qui y sont vraies. Sa <b>théorie locale</b> au nœud $a$ est l'ensemble des formules satisfaites en $a$.</p>
 <ul>
 <li>Deux modèles $\mathcal{M}$ et $\mathcal{N}$ sont <b>équivalents</b>, noté $\mathcal{M} \equiv \mathcal{N}$, s'ils ont la même théorie.</li>
@@ -408,7 +408,7 @@ Quand deux modèles sont-ils «&nbsp;les mêmes&nbsp;» aux yeux de la logique m
 </ul>
 </div>
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Les deux modèles suivants sont équivalents ($\mathcal{M} \equiv \mathcal{N}$).
 <div style="position:relative;width:800px;max-width:100%;margin-left:auto;margin-right:auto;">
@@ -429,7 +429,7 @@ Un jeu à deux joueurs à information parfaite, le jeu de bisimulation, est déf
 Plus besoin de passer en revue toutes les formules possibles pour déterminer si deux mondes sont ou non discernables...
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Soient $\mathcal{M}=\langle\mathcal{S}=(N,A) , \mathcal{V}\rangle$ et  $\mathcal{N}=\langle\mathcal{T}=(M,B),\mathcal{W}\rangle$ deux modèles de la logique modale et soient $a\in N$ et $b\in M$ deux nœuds.
 
@@ -455,7 +455,7 @@ Un coup, pour chacun des joueurs, consiste à choisir un nœud dans un système 
 </div>
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Exemple 1&nbsp;:
 <div style="position:relative;width:1000px;max-width:100%;margin-left:auto;margin-right:auto;">
@@ -472,7 +472,7 @@ Le Corrupteur possède une stratégie gagnante&nbsp;:
 </div>
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Exemple 2&nbsp;:
 <div style="position:relative;width:800px;max-width:100%;margin-left:auto;margin-right:auto;">
@@ -488,7 +488,7 @@ Le Corrupteur ne peut pas jouer son deuxième coup et perd la partie.
 </div>
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Exemple 3&nbsp;:
 <div style="position:relative;width:1200px;max-width:100%;margin-left:auto;margin-right:auto;">
@@ -511,9 +511,8 @@ De la sorte, le jeu continue indéfiniment.
 </div>
 
 
-<div class="theo">
-
-<b>Théorème de Hennessy-Milner</b>&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Hennessy-Milner</div>
 <ul>
 <li>Si $\text{D}_{up}$ a une stratégie gagnante dans $\mathbb{Bis}((\mathcal{M},a),(\mathcal{N},b))$, alors $(\mathcal{M},a)\equiv(\mathcal{N},b)$.</li>
 <li>La réciproque est vraie dès que, dans les deux modèles, chaque nœud n'a qu'un nombre fini de successeurs (c'est le cas en particulier de tous les modèles finis).</li>

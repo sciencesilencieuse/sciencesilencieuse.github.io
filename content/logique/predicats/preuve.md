@@ -20,8 +20,8 @@ Bonne nouvelle&nbsp;: pour démontrer en calcul des prédicats, on garde **tout*
 
 Dans ce qui suit, $\phi(t)$ désigne la formule $\phi(x)$ dans laquelle on a remplacé la variable libre $x$ par le terme $t$.
 
-<div class="def">
-<p><b>Les deux règles faciles</b></p>
+<div class="bloc bloc-def">
+<div class="bloc-titre">Les deux règles faciles</div>
 <div class="defile arbre">
 $$
 \begin{prooftree}
@@ -43,8 +43,8 @@ $$
 </ul>
 </div>
 
-<div class="def">
-<p><b>Les deux règles délicates</b></p>
+<div class="bloc bloc-def">
+<div class="bloc-titre">Les deux règles délicates</div>
 <div class="defile arbre">
 $$
 \begin{prooftree}
@@ -67,7 +67,7 @@ $$
 </ul>
 </div>
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Tous les nombres sont pairs</div>
 
 «&nbsp;Soit $x$ un nombre quelconque. Supposons $x=2$. Alors $x$ est pair. Comme $x$ était quelconque, tous les nombres sont pairs.&nbsp;»
@@ -76,8 +76,9 @@ L'erreur saute aux yeux en français, et la règle $\forall i$ la rend mécaniqu
 
 </div>
 
-<div class="exemple">
-<p><b>Socrate, enfin.</b> Avec $H$ pour «&nbsp;homme&nbsp;», $M$ pour «&nbsp;mortel&nbsp;» et $s$ pour Socrate&nbsp;:</p>
+<div class="bloc bloc-ex">
+<div class="bloc-titre">Socrate, enfin</div>
+<p>Avec $H$ pour «&nbsp;homme&nbsp;», $M$ pour «&nbsp;mortel&nbsp;» et $s$ pour Socrate&nbsp;:</p>
 <div class="defile arbre">
 $$
 \begin{prooftree}
@@ -96,8 +97,9 @@ $$
 </div>
 </div>
 
-<div class="exemple">
-<p><b>Échanger les quantificateurs.</b> S'il existe quelqu'un que tout le monde aime, alors tout le monde aime quelqu'un&nbsp;:</p>
+<div class="bloc bloc-ex">
+<div class="bloc-titre">Échanger les quantificateurs</div>
+<p>S'il existe quelqu'un que tout le monde aime, alors tout le monde aime quelqu'un&nbsp;:</p>
 <div class="defile arbre">
 $$
 \begin{prooftree}
@@ -125,8 +127,9 @@ $$
 
 Le calcul des prédicats a donc ses preuves (le symbole $\vdash$) et sa sémantique (le symbole $\models$, «&nbsp;vrai dans toutes les structures où les hypothèses sont vraies&nbsp;»). Coïncident-ils, comme en calcul des propositions&nbsp;?
 
-<div class="theo">
-<p><b>Théorème de complétude</b> (Gödel, 1929)&nbsp;: pour tout ensemble d'énoncés $\Gamma$ et tout énoncé $\phi$,</p>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de complétude (Gödel, 1929)</div>
+<p>Pour tout ensemble d'énoncés $\Gamma$ et tout énoncé $\phi$,</p>
 <p style="text-align:center;">$\Gamma\models\phi$ si et seulement si $\Gamma\vdash\phi$.</p>
 </div>
 
@@ -134,7 +137,7 @@ Tout ce qui est vrai dans toutes les structures se démontre, et rien d'autre. L
 
 La preuve qu'on enseigne aujourd'hui, due à Leon Henkin (1949), suit la même idée que la [complétude des logiques modales](../../modale/systemes/#pourquoi-cest-complet)&nbsp;: fabriquer une structure à partir de la syntaxe elle-même. Les objets du domaine sont les termes du langage, et, pour que chaque «&nbsp;il existe&nbsp;» ait de quoi se réaliser, on ajoute au langage une nouvelle constante, un témoin, pour chaque formule $\exists x\\,\phi(x)$.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Complétude et incomplétude ne se contredisent pas</div>
 
 Malgré les noms et l'auteur commun, les deux énoncés ne portent pas sur la même chose. Le théorème de complétude (1929) dit que les règles de preuve attrapent toutes les **conséquences logiques** d'un ensemble d'axiomes. Les théorèmes d'incomplétude (1931) disent qu'un ensemble d'axiomes pour l'arithmétique ne **décide** jamais tous les énoncés&nbsp;: il en reste qui ne sont ni démontrables ni réfutables. Les deux se concilient très bien&nbsp;: un tel énoncé est vrai dans certaines structures qui satisfont les axiomes et faux dans d'autres, donc il n'est pas une conséquence logique des axiomes, et la complétude n'oblige pas à le démontrer.
@@ -145,8 +148,9 @@ Malgré les noms et l'auteur commun, les deux énoncés ne portent pas sur la m�
 
 Une preuve n'utilise qu'un nombre fini d'hypothèses. Grâce à la complétude, cette banalité devient un théorème surprenant sur les structures.
 
-<div class="theo">
-<p><b>Théorème de compacité</b>&nbsp;: si chaque partie finie d'un ensemble d'énoncés $\Gamma$ a une structure qui la rend vraie, alors $\Gamma$ tout entier en a une.</p>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de compacité</div>
+<p>Si chaque partie finie d'un ensemble d'énoncés $\Gamma$ a une structure qui la rend vraie, alors $\Gamma$ tout entier en a une.</p>
 </div>
 
 <div class="svg-container" style="text-align:center;margin:1em 0 0.4em;">
@@ -192,8 +196,9 @@ Thoralf Skolem construit de tels modèles non standard de l'arithmétique dès 1
 
 ## Löwenheim-Skolem&nbsp;: l'infini devient relatif
 
-<div class="theo">
-<p><b>Théorème de Löwenheim-Skolem</b>&nbsp;: un ensemble d'énoncés écrits dans un langage dénombrable qui possède une structure infinie possède aussi une structure <b>dénombrable</b>.</p>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Löwenheim-Skolem</div>
+<p>Un ensemble d'énoncés écrits dans un langage dénombrable qui possède une structure infinie possède aussi une structure <b>dénombrable</b>.</p>
 </div>
 
 Or la théorie des ensembles s'écrit au premier ordre, dans un langage qui ne contient qu'un symbole, $\in$. Elle démontre, avec l'argument diagonal de Cantor, qu'il existe des ensembles [non dénombrables](../../../maths/fondements/infinis/), comme l'ensemble des réels. Et pourtant, d'après Löwenheim-Skolem, elle possède un modèle dénombrable&nbsp;! C'est le **paradoxe de Skolem** (1922).
@@ -275,7 +280,7 @@ $\text{PA}$ compte donc une infinité d'axiomes&nbsp;: les six premiers, plus un
 
 L'instance de $\text{(R)}$ pour cette formule donne $\forall x\\,(0+x=x)$. La commutativité de l'addition, $x+y=y+x$, demande de la même façon deux récurrences emboîtées.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Une arithmétique sans récurrence</div>
 
 Retirons le schéma $\text{(R)}$ et gardons seulement (A1) à (A6), plus l'axiome «&nbsp;tout nombre non nul est un successeur&nbsp;», que la récurrence rendait inutile. On obtient l'**arithmétique de Robinson**, notée $\text{Q}$&nbsp;: sept axiomes en tout. Elle calcule parfaitement, $2+2=4$ comme $17\times 23=391$, mais elle est incapable de démontrer $0+x=x$ ou $x+y=y+x$. Il en existe des modèles bizarres, avec des «&nbsp;nombres&nbsp;» qui ne commutent pas.

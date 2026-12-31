@@ -5,46 +5,6 @@ weight = 7
 +++
 
 <style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-    #grosseformule 
-{
-    overflow-x: auto; 
-}
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 
 ul
 {
@@ -72,7 +32,7 @@ Il fait partie de la vieille collection [*Scientific American Library*](https://
 L'**entropie** est une notion passionnante qui se ramifie dans différents champs. 
 
 
-<div id="def">
+<div class="bloc bloc-def">
 
 En théorie de l'information, Claude **Shannon** a appelé entropie la mesure de la quantité d'**information** contenue dans un message. Ramenée à la physique, l'entropie de Shannon mesure le nombre de questions binaires (dont la réponse est oui ou non) auxquelles il faudrait répondre pour spécifier le microétat du système pour un macroétat donné.
 
@@ -82,7 +42,7 @@ Cherchant une réponse au paradoxe de Maxwell, Leó Szilárd a formulé en 1929 
 
 {{< youtube-plus id="XY-mbr-aAZE" ratio="16x9" width="800" shadow="true" rounded="true" >}}
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 <b>Lien entre l'entropie de Shannon et l'entropie thermodynamique</b> dans le cas d'un gaz parfait à l'équilibre (composé de $N$ particules) dans une enceinte de volume $V$ à la température $T$&nbsp;:<br><br>
 L'information sur une particule consiste à connaître sa position et sa vitesse. L'additivité de l'entropie permet de distinguer ces deux contributions.<br><br>

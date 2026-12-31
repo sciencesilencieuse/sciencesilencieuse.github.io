@@ -6,12 +6,6 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-mjx-container[display="true"]
-{
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-}
 .bloc ul, .bloc ol
 {
     margin-top: 0.3em;

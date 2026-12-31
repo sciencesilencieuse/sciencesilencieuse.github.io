@@ -6,11 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.dyn-btns button[aria-pressed="true"]
-{
-    background: #004D80;
-    color: #fff;
-}
 .jo-image
 {
     display: block;

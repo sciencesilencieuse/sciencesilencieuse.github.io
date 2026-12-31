@@ -7,23 +7,12 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-mjx-container[display="true"]
-{
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-}
 .oh-bande
 {
     font-size: 0.85em;
     color: #64748B;
     text-align: center;
     margin: 0.7em 0 0.25em;
-}
-.dyn-btns button[aria-pressed="true"]
-{
-    background: #004D80;
-    color: #fff;
 }
 table
 {

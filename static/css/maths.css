@@ -1,5 +1,9 @@
-/* Styles communs des pages de maths : blocs (définition, théorème, démonstration), encadrés repliables,
-   exercices, figures interactives, tableaux. Chargé par les pages qui déclarent csscommun = ["maths.css"]. */
+/* LA CHARTE DU SITE : titres, cadres (définition, théorème, démonstration), encadrés, exercices, légendes, boutons,
+   tableaux. Chargée sur toutes les pages par layouts/partials/custom-header.html, avant les styles propres à chaque thème.
+   Ne pas recopier ces règles dans une page ni dans une autre feuille : c'est ici qu'on change l'allure du site.
+   Titres : h2 prune, h3 bleu, h4 sarcelle.
+   Cadres : .bloc + bloc-def (bleu), -theo (prune), -prop (orange), -ex (sarcelle), -preuve (ardoise), -axiome (vert).
+   Encadrés : .encadre (sarcelle), .anecdote (orange), .pieges (rouge), .calcul (ardoise, repliable), .intuition (violet). */
 mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; }
 h2
 {
@@ -8,6 +12,10 @@ color:#970E53 !important;
 h3
 {
 color:#004D80 !important;
+}
+#body-inner h4
+{
+    color: #006C65 !important;
 }
 .bloc
 {
@@ -32,6 +40,8 @@ color:#004D80 !important;
 .bloc-preuve > .bloc-titre { color: #475569; }
 .bloc-ex { border-color: #006C65; background: #F3F8F7; }
 .bloc-ex > .bloc-titre { color: #006C65; }
+.bloc-axiome { border-color: #4C7A34; background: #F2F8EE; }
+.bloc-axiome > .bloc-titre { color: #3F6B29; }
 /* le genre du cadre (définition, propriété, théorème...) se lit à sa couleur ; un titre vide ne prend pas de place */
 .bloc-titre:empty { display: none; }
 .encadre
@@ -49,6 +59,14 @@ color:#004D80 !important;
     color: #006C65;
     margin-bottom: 0.3em;
 }
+.encadre.anecdote { border-color: #C2770B; background: #FDF8EF; }
+.encadre.anecdote > .encadre-titre { color: #A65F05; }
+.encadre.pieges { border-color: #B3261E; background: #FDF4F3; }
+.encadre.pieges > .encadre-titre { color: #B3261E; }
+.encadre.calcul { border-color: #64748B; background: #F6F8FA; }
+.encadre.calcul > .encadre-titre { color: #475569; }
+.encadre.intuition { border-color: #6B4FA0; background: #F7F4FB; }
+.encadre.intuition > .encadre-titre { color: #6B4FA0; }
 details.encadre > summary
 {
     display: block;
@@ -161,17 +179,6 @@ details.solution > summary
     font-size: 1em;
     padding: 0.1em 0.4em;
     max-width: 100%;
-}
-.fig-ctl button
-{
-    font-size: 0.9em;
-    padding: 0.1em 0.7em;
-    margin: 0.15em 0.1em;
-    border: 2px solid #004D80;
-    border-radius: 8px;
-    background: #EEF4FA;
-    color: #004D80;
-    cursor: pointer;
 }
 .fig-ctl select.sel-seul
 {
@@ -353,32 +360,40 @@ details.solution > summary
     outline: 2px solid #7FB0DB;
     outline-offset: 1px;
 }
-.fig-ctl button
+/* une seule allure de bouton, dans toutes les figures et animations ; dyn.css la reprend pour .dyn-btns */
+.fig-ctl button, .fig-commandes button, .fig-btn, .anim button
 {
-    border: 1px solid #9DB8D3;
+    max-width: 100%;
+    font: inherit;
+    font-size: 0.9em;
+    line-height: 1.3;
+    padding: 0.3em 1.05em;
+    margin: 0.15em 0.2em;
+    border: 1.5px solid #004D80;
     border-radius: 999px;
     background: #fff;
     color: #004D80;
-    padding: 0.2em 0.9em;
-    margin: 0.2em 0.15em;
-    box-shadow: 0 1px 2px rgba(15, 40, 80, 0.1);
-    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+    cursor: pointer;
+    transition: background-color 0.15s;
 }
-.fig-ctl button:hover
+:is(.fig-ctl button, .fig-commandes button, .fig-btn, .anim button):hover:not(:disabled)
 {
-    background: #E8F1FA;
-    border-color: #004D80;
+    background: #EEF4FA;
 }
-.fig-ctl button:active
+:is(.fig-ctl button, .fig-commandes button, .fig-btn, .anim button):focus-visible
 {
-    transform: translateY(1px);
-    box-shadow: none;
-}
-.fig-ctl button:focus-visible
-{
-    outline: 2px solid #7FB0DB;
+    outline: 2px solid #004D80;
     outline-offset: 2px;
 }
+:is(.fig-ctl, .fig-commandes, .dyn-btns) button[aria-pressed="true"], .fig-btn[aria-pressed="true"]
+{
+    background: #004D80;
+    color: #fff;
+}
+.anim button:disabled { opacity: 0.5; cursor: default; }
+.fig-commandes { text-align: center; font-size: 0.92em; color: #334155; margin: 0.4em 0; }
+.fig-commandes label { display: inline; font-weight: normal !important; }
+.fig-commandes input[type="range"] { display: inline-block; vertical-align: middle; width: 11em; max-width: 60%; height: auto; margin: 0 0.4em; padding: 0; border: none; box-shadow: none; accent-color: #004D80; }
 .fig-val
 {
     margin: 0.55em auto 0.2em;
@@ -847,4 +862,51 @@ details.solution > summary
     background: none;
     box-shadow: none;
     border-radius: 10px;
+}
+/* légendes écrites sous un dessin ou une photo : comme .schema-cap et .dyn-cap */
+.legende
+{
+    font-size: 0.88em;
+    color: #64748B;
+    text-align: center;
+    max-width: 38rem;
+    margin: 0.3em auto 1.4em !important;
+}
+/* ce qui peut dépasser défile dans son cadre */
+.tableau-large { overflow-x: auto; margin: 1.2em 0; }
+.gros, .defile { overflow-x: auto; }
+.svg-container { text-align: center; }
+/* tableaux récapitulatifs */
+#body-inner .tab-recap { width: auto; margin: 0 auto; border-collapse: collapse; border: 0; font-size: 0.95em; }
+#body-inner .tab-recap th { padding: 0.45em 0.9em; border: 0; border-bottom: 2px solid #004D80; background: #EEF4FA; color: #004D80; font-weight: 600; text-align: center; }
+#body-inner .tab-recap td { padding: 0.4em 0.9em; border: 0; border-bottom: 1px solid #E2E8F0; background: #fff; text-align: center; }
+#body-inner .tab-recap td.g { text-align: left; }
+/* lien vers une présentation, isolé au milieu de la page : <p class="lien-diapo"><a …> */
+.lien-diapo { text-align: center; margin: 1.6em 0; }
+#body-inner .lien-diapo a { display: inline-block !important; padding: 0.45em 1.4em !important; border: 1.5px solid #004D80; border-radius: 999px; background: #fff; color: #004D80 !important; font-weight: 600; text-decoration: none !important; transition: background 0.15s; }
+#body-inner .lien-diapo a:hover { background: #EEF4FA; }
+/* page suivante, page précédente */
+.suite-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8em; margin: 3em 0 1em; padding-top: 1.2em; border-top: 1px solid #E2E8F0; }
+#body-inner .suite-nav a
+{
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.55em;
+    padding: 0.4em 1.1em !important;
+    border: 1.5px solid #004D80;
+    border-radius: 999px;
+    background: #fff;
+    color: #004D80 !important;
+    text-decoration: none !important;
+    line-height: 1.25;
+    transition: background 0.15s;
+}
+#body-inner .suite-nav a:hover { background: #EEF4FA; }
+#body-inner .suite-nav a :is(span, b) { padding: 0 !important; line-height: 1.25; }
+#body-inner .suite-nav a span { font-size: 0.85em; color: #64748B; }
+#body-inner .suite-nav a.suivant { margin-left: auto; }
+@media (max-width: 480px)
+{
+    .bloc, .encadre, .exercice { padding-left: 0.8em; padding-right: 0.8em; }
+    #body-inner .anchor { display: none; }
 }

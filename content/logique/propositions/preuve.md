@@ -78,7 +78,7 @@ Exemple d'un système axiomatique reposant sur le système complet de connecteur
 </table>
 </div>
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Pourquoi une règle n'est pas un axiome&nbsp;: Achille et la Tortue</div>
 
 En 1895, Lewis Carroll, logicien à Oxford quand il n'écrivait pas *Alice*, publie dans la revue *Mind* un dialogue de trois pages. La Tortue accorde à Achille deux prémisses&nbsp;: $A$, et «&nbsp;si $A$ alors $B$&nbsp;». Achille triomphe&nbsp;: donc $B$&nbsp;!
@@ -130,7 +130,7 @@ C'est précisément ce divorce entre les preuves formelles et la pratique des ma
 Pour garder la trace des hypothèses en cours, on ne manipule plus des formules mais des séquents.
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 <p style="margin-bottom:-0.5em;">Un <b>séquent</b>, noté $\Gamma\vdash\phi$, est un couple où&nbsp;:</p>
 <ul>
@@ -147,7 +147,7 @@ Pour garder la trace des hypothèses en cours, on ne manipule plus des formules 
 - $\vdash$ se lit "**démontre**" ou "**prouve**".
 - On écrit $\vdash\phi$ si $\phi$ se démontre sans hypothèse ($\Gamma=\emptyset $).
 
-<div class="def">
+<div class="bloc bloc-def">
 <ul>
 <li>Un séquent est <b>prouvable</b> s'il peut être obtenu par une application finie de règles de démonstration.</li>
 <li>Une formule $\phi$ est prouvable si le séquent $\vdash\phi$ est prouvable.
@@ -198,12 +198,12 @@ Chaque règle se lit de haut en bas&nbsp;: si les séquents du dessus sont prouv
 - $\neg e$&nbsp;: avoir prouvé à la fois $\phi$ et $\neg\phi$, c'est avoir prouvé l'absurde&nbsp;;
 - l'**affaiblissement** et la **contraction** sont de l'intendance&nbsp;: on a le droit d'ajouter des hypothèses qui ne servent pas et de fusionner celles qui font double emploi. On les passera souvent sous silence.
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>Une <b>déduction</b> est un arbre fini de séquents dont les feuilles sont des axiomes et dont chaque autre nœud s'obtient à partir de ceux qui le surmontent par l'une des règles.</p>
 <p>On note $\Gamma\vdash_m \phi$ lorsqu'il existe une déduction en logique minimale dont la racine est le séquent $\Delta\vdash\phi$, pour un ensemble d'hypothèses $\Delta \subseteq \Gamma$.</p>
 </div>
 
-<div class="exemple">
+<div class="bloc bloc-ex">
 <p><b>Exemple.</b> Voici une preuve de $\phi\rightarrow\neg\neg\phi$. Elle se lit de bas en haut comme on la chercherait&nbsp;: pour prouver une implication, je suppose $\phi$&nbsp;; pour prouver une négation, je suppose $\neg\phi$ et je cherche une contradiction&nbsp;; or elle saute aux yeux.</p>
 <div class="defile">
 $$
@@ -234,9 +234,8 @@ Notons enfin que, pour ces règles, $\neg\phi$ se comporte exactement comme $\ph
 
 Certains raisonnements ne sont pas possibles avec la logique minimale. On l'enrichit d'une règle qui dit quoi faire d'une contradiction $\bot$.
 
-<div class="def">
-
-**Absurdité intuitionniste** (ou **élimination de la contradiction**)<br>
+<div class="bloc bloc-def">
+<div class="bloc-titre">Absurdité intuitionniste (ou élimination de la contradiction)</div>
 <br>
 $
 \begin{prooftree}
@@ -250,7 +249,7 @@ $
 Si une contradiction découle d'un jeu d'hypothèses, alors n'importe quelle formule est démontrable avec ces mêmes hypothèses. Les médiévaux disaient <i>ex falso quodlibet</i>&nbsp;: du faux, on déduit ce qu'on veut.
 </div>
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Bertrand Russell est le pape</div>
 
 On raconte que Russell, expliquant lors d'un dîner qu'une proposition fausse implique n'importe quoi, fut mis au défi&nbsp;: «&nbsp;Alors, de $2+2=5$, démontrez donc que vous êtes le pape&nbsp;!&nbsp;» Il aurait répondu sans se démonter&nbsp;: «&nbsp;Si $2+2=5$, alors $4=5$. Retranchons 3 de chaque côté&nbsp;: $1=2$. Or le pape et moi sommes deux. Donc le pape et moi sommes un.&nbsp;»
@@ -265,9 +264,8 @@ La règle n'est pas démontrable en logique minimale, et elle apporte réellemen
 #### La logique classique
 
 
-<div class="def">
-
-**Absurdité classique**<br>
+<div class="bloc bloc-def">
+<div class="bloc-titre">Absurdité classique</div>
 <br>
 $
 \begin{prooftree}
@@ -286,7 +284,7 @@ En ajoutant à la logique minimale non pas la règle de l'absurdité intuitionni
 
 C'est le **raisonnement par l'absurde** des cours de mathématiques. Il contient l'absurdité intuitionniste comme cas particulier&nbsp;:
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 <div class="defile">
 $$
 \begin{prooftree}
@@ -304,8 +302,8 @@ Tout ce que prouve la logique intuitionniste, la logique classique le prouve don
 
 Le tiers exclu et l'élimination des doubles négations deviennent enfin démontrables.
 
-<div class="preuve">
-<b>Loi du tiers exclu</b> $\vdash\phi\lor\neg\phi$
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Loi du tiers exclu $\vdash\phi\lor\neg\phi$</div>
 <div class="defile arbre">
 $$
 \begin{prooftree}
@@ -335,8 +333,8 @@ $$
 </div>
 </div>
 
-<div class="preuve">
-<b>Élimination des doubles négations</b> $\vdash\neg\neg\phi\rightarrow\phi$
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Élimination des doubles négations $\vdash\neg\neg\phi\rightarrow\phi$</div>
 <div style="position:relative;width:280px;max-width:100%;margin-left:auto;margin-right:auto;">
 <img src="/preuvedbleneg.png">
 </div>
@@ -344,7 +342,7 @@ $$
 
 L'absurdité classique n'est d'ailleurs qu'une porte d'entrée parmi d'autres. Chacun des principes suivants, ajouté comme axiome, redonne exactement la même logique&nbsp;:
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <ol>
 <li>logique classique = logique intuitionniste + <b>tiers exclu</b> $\phi\lor\neg\phi$</li>
 <li>logique classique = logique intuitionniste + <b><i>consequentia mirabilis</i></b> $(\neg\phi\rightarrow\phi)\rightarrow\phi$</li>
@@ -382,9 +380,8 @@ L'histoire a donné un peu raison à chacun&nbsp;: les mathématiques courantes 
 
 Les règles de la logique classique permettent de faire coïncider les notions de conséquence syntaxique et de conséquence sémantique.
 
-<div class="theo">
-
-<b>Correction</b> de la logique classique&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Correction de la logique classique</div>
 
 Soient $\Gamma$ un ensemble fini de formules et $\phi$ une formule du calcul des propositions,<br>
 Si $\Gamma\vdash_{\\!c}\phi$ alors $\Gamma\models\phi$ 
@@ -396,9 +393,8 @@ L'idée de la preuve est simple&nbsp;: on vérifie, règle par règle, que si le
 
 Tout ce que l'on peut déduire syntaxiquement d'une théorie est donc vrai dans tous les modèles de cette théorie. La réciproque est plus profonde.
 
-<div class="theo">
-
-<b>Complétude</b> de la logique classique&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Complétude de la logique classique</div>
 
 Soient $\Gamma$ un ensemble fini de formules et $\phi$ une formule du calcul des propositions,<br>
 Si $\Gamma\models\phi$ alors $\Gamma\vdash_{\\!c}\phi$
@@ -418,7 +414,7 @@ De façon informelle, la correction stipule que toute formule prouvable est vrai
 Et dit autrement encore, on peut prouver **toute la vérité** (**complétude**) et **rien que la vérité** (**correction**).
 {{%/notice%}}
 
-<div class="theo">
+<div class="bloc bloc-theo">
 
 Corollaire&nbsp;:<br>
 
@@ -442,7 +438,7 @@ L'idée, proposée par Saul Kripke en 1965, se raconte bien. Un modèle classiqu
 - ne pas avoir établi $P$ n'est pas avoir établi $\neg P$&nbsp;: pour affirmer $\neg P$, il faut être sûr que $P$ ne sera *jamais* établie, quelle que soit la suite de l'histoire.
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Soit $\set{P_1,\ldots,P_k}$ un ensemble de variables propositionnelles.<br>
 $\mathcal{K}=(\mathcal{T}_\mathcal{K},\Vdash)$ est un <b>modèle de Kripke</b> arborescent fini sur les variables $P\_1,\ldots,P\_k$ si&nbsp;:
@@ -469,7 +465,7 @@ Un modèle de Kripke avec un seul nœud peut être vu comme un modèle de la log
 La relation de forcing fait en sorte que si une formule est vraie dans un nœud (qui représente un monde, comme on le verra en logique modale), alors elle reste vraie dans tous les nœuds accessibles depuis le nœud de départ (tous les mondes accessibles).
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Soit $\mathcal{K}=(\mathcal{T}_\mathcal{K},\Vdash)$ un modèle de Kripke arborescent fini sur les variables $P\_1,\ldots,P\_k$, $\alpha$ un nœud de $\mathcal{T}\_\mathcal{K}$ et $\phi$, $\psi$ des formules du calcul des propositions dont les variables sont parmi $\set{P\_1,\ldots,P\_k}$,
 
@@ -500,7 +496,7 @@ On y trouve les relations de forcing suivantes&nbsp;:
 - $\alpha\not\Vdash P$, $\alpha\not\Vdash \neg P$ et $\alpha\not\Vdash \neg\neg P$
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Soit $\mathcal{K}=(\mathcal{T}_\mathcal{K},\Vdash)$ un modèle de Kripke arborescent fini sur les variables $P\_1,\ldots,P\_k$, $\alpha$ un nœud de $\mathcal{T}\_\mathcal{K}$, $\phi$ une formule et $\Gamma$ un ensemble fini de formules dont les variables sont parmi $\set{P\_1,\ldots,P\_k}$,
 
@@ -529,16 +525,15 @@ En effet&nbsp;:
 Cela permet de constater l'adaptation des modèles de Kripke à la logique intuitionniste&nbsp;; il peut exister des modèles où ni $\phi$, ni $\neg\phi$ ne sont établis comme vrais.
 
 
-<div class="theo">
-
-<b>Correction et complétude de la logique intuitionniste</b>&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Correction et complétude de la logique intuitionniste</div>
 
 Soient $\Gamma$ un ensemble fini de formules et $\phi$ une formule du calcul des propositions,<br>
 $\Gamma\Vdash_i\phi$ ssi $\Gamma\vdash_{\\!i} \phi$
 </div>
 
 
-<div class="theo">
+<div class="bloc bloc-theo">
 
 Corollaire&nbsp;:
 
@@ -561,7 +556,7 @@ Comme la déduction naturelle, le calcul des séquents a été mis au point par 
 Les différences principales avec la déduction naturelle sont que la partie droite des séquents n'est plus une seule formule conclusion mais un ensemble fini de formules, et les règles d'élimination sont remplacées par des règles d'introduction à gauche afin de rendre le système de démonstration symétrique.
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Un <b>séquent</b> (noté $\Gamma\vdash\Delta$) est un couple où&nbsp;:
 
@@ -607,7 +602,7 @@ L'**affaiblissement à droite** reflète l'idée que si on a une preuve que quel
 En remplaçant $\Delta$ par $\emptyset$, on retrouve la règle d'**absurdité intuitionniste**.
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 Preuve du tiers exclu&nbsp;:
 
 <div class="defile">
@@ -626,7 +621,7 @@ $$
 </div>
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 Preuve de $\vdash\phi\rightarrow\neg\neg\phi$&nbsp;:
 
 <div class="defile">
@@ -647,7 +642,7 @@ $$
 </div>
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 Preuve de l'élimination des doubles négations&nbsp;:
 
 <div class="defile">
@@ -672,7 +667,7 @@ Les deux formules précédentes se ressemblent fortement mais seule la première
 Les deux preuves en calcul des séquents sont quasiment les mêmes, mais l'ordre d'introduction des négations est inversé (gauche-droite pour la première et droite-gauche pour la deuxième).
 
 
-<div class="theo">
+<div class="bloc bloc-theo">
 
 La <b>logique intuitionniste</b> est la version du calcul des séquents dont les règles sont restreintes aux séquents avec au plus une formule à droite, la contraction à droite étant considérée comme implicite.
 
@@ -683,7 +678,7 @@ L'idée est d'obliger une preuve à indiquer spécifiquement la conclusion déri
 Et la négation est interprétée comme l'absence de preuve puisque c'est maintenant seulement $\phi\vdash\bot$ qui donne $\vdash\neg\phi$. Cela rend par conséquent l'utilisation de la négation à droite impossible dans la deuxième preuve alors qu'il n'y a pas de problème dans la première.
 
 
-<div class="theo">
+<div class="bloc bloc-theo">
 
 La <b>logique minimale</b> est la version du calcul des séquents sans la règle de l'affaiblissement à droite et dont les règles sont restreintes aux séquents avec au plus une formule à droite (la contraction à droite n'est ici pas considérée comme implicite).
 
@@ -710,9 +705,8 @@ Cette règle est essentielle pour tenir compte de la manière dont nous raisonno
 Mais si notre objectif est d'automatiser les preuves, de les algorithmiser, les règles de coupure deviennent un handicap.
 
 
-<div class="theo">
-
-<b>Élimination des coupures</b> (le <i>Hauptsatz</i>, «&nbsp;théorème principal&nbsp;», de Gentzen)
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Élimination des coupures (le <i>Hauptsatz</i>, «&nbsp;théorème principal&nbsp;», de Gentzen)</div>
 
 S'il existe, en calcul des séquents classique (respectivement intuitionniste), une preuve du séquent $\Gamma\vdash\Delta$, alors il existe une preuve en calcul des séquents classique (respectivement intuitionniste) de ce séquent sans utilisation de la règle de coupure.
 
@@ -722,7 +716,7 @@ S'il existe, en calcul des séquents classique (respectivement intuitionniste), 
 Tout séquent est donc prouvable par utilisation des seuls axiomes, règles logiques et règles structurelles. La démonstration du théorème consiste alors  justement à remplacer dans une preuve donnée chaque utilisation de la règle de coupure par d'autres règles.
 
 
-<div class="theo">
+<div class="bloc bloc-theo">
 
 <b>Corollaire</b>&nbsp;: le séquent "$\vdash$" n'est pas prouvable en logique classique.
 
@@ -732,22 +726,21 @@ Tout séquent est donc prouvable par utilisation des seuls axiomes, règles logi
 "$\vdash$" signifie que le vrai entraîne le faux. Nous voilà plutôt soulagés d'être dans l'incapacité de prouver ce résultat qui ferait s'effondrer tout l'édifice logique patiemment construit. Si $\vdash$ était prouvable, alors par affaiblissement, tout séquent $\vdash\Delta$ le serait également...
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 S'il existait une preuve du séquent $\vdash$, il en existerait aussi une sans utilisation de la règle de coupure. Or toutes les autres règles introduisent une formule soit à droite, soit à gauche, soit des deux côtés à la fois. La seule règle permettant de faire disparaître une formule est la règle de contraction, mais elle ne la fait pas disparaître complètement puisqu'elle se contente d'en faire disparaître les occurrences. On ne pourra donc jamais aboutir à "$\vdash$" sans la règle de coupure et donc d'après le théorème d'élimination des coupures, on ne peut pas démontrer $\vdash$ en calcul des séquents. Youpi.
 </div>
 
 
-<div class="theo">
-
-<b>Propriété de la sous-formule</b>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Propriété de la sous-formule</div>
 
 Si le séquent $\Gamma\vdash\Delta$ est prouvable en logique classique (respectivement intuitionniste), alors il existe une preuve en logique classique (respectivement intuitionniste) de ce séquent dans laquelle n'apparaissent que des séquents constitués de sous-formules des formules de $\Gamma$ et de $\Delta$.
 
 </div>
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Il existe une preuve sans coupure de $\Gamma\vdash\Delta$. Or on peut vérifier règle par règle, par induction sur la hauteur de cette preuve sans coupure, qu'elle peut ne faire apparaître que des sous-formules de $\Gamma$ et de $\Delta$.
 </div>
@@ -763,7 +756,7 @@ Par exemple, prouver une instance du tiers exclu $\vdash_i\phi\lor\neg\phi$ en l
 
 La conséquence majeure de la propriété de la sous-formule est de permettre (tout particulièrement en logique intuitionniste) une **recherche de preuve automatique**. La production mécanique de preuve comme par exemple la preuve de correction de programmes informatiques devient en effet possible une fois qu'on se débarrasse du caractère abstrait des preuves par coupures. Cela donne des preuves longues mais simples ne faisant appel qu'aux sous-formules des formules du séquent qu'il s'agit de prouver.
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Des preuves aux programmes</div>
 
 L'élimination des coupures a une postérité inattendue. Dans les années 1960, on s'aperçoit (c'est la **correspondance de Curry-Howard**) qu'une preuve en logique intuitionniste et un programme informatique sont un seul et même objet, vu sous deux angles&nbsp;:

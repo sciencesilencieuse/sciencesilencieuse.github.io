@@ -12,21 +12,9 @@ csscommun = ["maths.css"]
     margin-top: 15px;
     margin-bottom: 2px;
 }
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
 ul
 {
 margin-top:0em;
-}
-.tableau-large
-{
-    overflow-x: auto;
 }
 .tableau-large table
 {
@@ -37,46 +25,6 @@ margin-top:0em;
 @media (max-width: 480px)
 {
     #body-inner .anchor { display: none; }
-}
-.fig-commandes
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #334155;
-    margin: 0.2em 0 0.4em 0;
-}
-.fig-commandes button
-{
-    font: inherit;
-    padding: 0.2em 0.9em;
-    margin: 0.2em 0.3em;
-    border: 1px solid #94a3b8;
-    border-radius: 6px;
-    background: #fff;
-    color: #004D80;
-    cursor: pointer;
-}
-.fig-commandes button:hover
-{
-    background: #F1F5F9;
-}
-.fig-commandes label
-{
-    display: inline;
-    font-weight: normal !important;
-}
-.fig-commandes input[type=range]
-{
-    display: inline-block;
-    accent-color: #970E53;
-    vertical-align: middle;
-    width: 11em;
-    max-width: 60%;
-    margin: 0 0.4em;
-    padding: 0;
-    border: none;
-    box-shadow: none;
-    height: auto;
 }
 .tableau-large td:nth-child(n+2)
 {

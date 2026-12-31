@@ -12,7 +12,7 @@ Cette rubrique réunit les deux fils des précédentes. L'**arithmétique de Pea
 
 Voici sans doute l'usage le plus étonnant de la boîte. On lit désormais $\Box\phi$ comme «&nbsp;**$\phi$ est prouvable**&nbsp;» (dans une théorie fixée, par exemple l'arithmétique), et $\Diamond\phi=\neg\Box\neg\phi$ comme «&nbsp;on ne peut pas réfuter $\phi$&nbsp;», c'est-à-dire «&nbsp;$\phi$ est compatible avec la théorie&nbsp;». Avec ce simple changement de lecture, les théorèmes d'incomplétude de Gödel, réputés ardus, tiennent en quelques lignes de logique modale.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Gödel sur l'île des chevaliers et des filous</div>
 
 Dans *Forever Undecided* (1987), Raymond Smullyan fait tenir toute l'affaire dans une énigme. Un logicien visite l'île où les chevaliers disent toujours vrai et où les filous mentent toujours. Ce logicien est **fiable**&nbsp;: il ne croit jamais rien de faux. Un habitant lui déclare&nbsp;:
@@ -62,7 +62,7 @@ L'astuce consiste à ne jamais citer le tout, mais seulement un **gabarit**, acc
 
 La phrase a deux morceaux&nbsp;: un gabarit, entre guillemets, et une recette qui dit quoi en faire («&nbsp;le faire précéder de sa propre citation&nbsp;»). Appliquée au gabarit, la recette reconstitue exactement la phrase entière. La phrase parle donc d'elle-même sans jamais se contenir.
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Un programme qui s'affiche lui-même</div>
 
 Les informaticiens appellent ***quine***, en hommage au philosophe, un programme qui affiche son propre code. En Python, deux lignes suffisent (lancez-le, puis comparez le résultat au code)&nbsp;:
@@ -89,16 +89,18 @@ C'est exactement le lemme qui suit&nbsp;: pour n'importe quelle propriété $S$ 
 
 </div>
 
-<div class="theo">
-<p><b>Lemme de diagonalisation</b>&nbsp;:<br>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Lemme de diagonalisation</div>
+<p>
 Pour toute formule arithmétique $S(x)$ à une variable libre, il existe un énoncé $\phi$ tel que</p>
 <p style="text-align:center;">$\vdash\phi\leftrightarrow S(\ulcorner\phi\urcorner)$.</p>
 </div>
 
 Une formule $S(x)$ à une [variable libre](../predicats/langage/#variables-libres-variables-liées) exprime une **propriété** des nombres&nbsp;: en remplaçant $x$ par un nombre $n$, on obtient un énoncé $S(n)$ qui dit si $n$ a cette propriété, comme «&nbsp;$x$ est pair&nbsp;» ou «&nbsp;$x$ est le code d'une formule prouvable&nbsp;». Et puisque chaque formule a un code, une propriété des nombres devient du même coup une propriété des formules&nbsp;: $S(\ulcorner\phi\urcorner)$ dit que la formule $\phi$ a la propriété $S$. Le lemme affirme donc que, quelle que soit la propriété $S$, il existe une formule qui dit d'elle-même «&nbsp;j'ai la propriété $S$&nbsp;». La preuve suit pas à pas la recette de Quine.
 
-<div class="preuve">
-<p><b>Étape 1 : la recette $d$.</b> Si $n$ est le code d'une formule $A(x)$ à une variable libre, on note $d(n)$ le code de la formule obtenue en appliquant $A$ à son propre code&nbsp;:</p>
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Étape 1 : la recette $d$</div>
+<p>Si $n$ est le code d'une formule $A(x)$ à une variable libre, on note $d(n)$ le code de la formule obtenue en appliquant $A$ à son propre code&nbsp;:</p>
 <p style="text-align:center;">$d(\ulcorner A(x)\urcorner)=\ulcorner A(\ulcorner A(x)\urcorner)\urcorner$.</p>
 <p>Par exemple $d(\ulcorner x=0 \urcorner)=\ulcorner\,\ulcorner x=0 \urcorner = 0\,\urcorner$&nbsp;: la formule «&nbsp;$x$ est nul&nbsp;», appliquée à son propre code, affirme que son code est nul (ce qui est faux, mais peu importe). C'est le «&nbsp;précédé de sa propre citation&nbsp;» de Quine, ou le <code>s % s</code> du programme. La fonction $d$ se calcule mécaniquement (décoder, substituer, recoder)&nbsp;: l'arithmétique sait donc en parler.</p>
 <p><b>Étape 2 : le gabarit $g$.</b> On pose $g(x)=S(d(x))$, qui affirme «&nbsp;la diagonale de $x$ a la propriété $S$&nbsp;». C'est le gabarit entre guillemets de la phrase de Quine, ou la chaîne <code>s</code> du programme.</p>
@@ -186,8 +188,9 @@ Appliquons le lemme à la propriété «&nbsp;ne pas être prouvable&nbsp;», c'
 
 Elle ressemble au paradoxe du menteur, «&nbsp;cette phrase est fausse&nbsp;», à une nuance près qui change tout. Le menteur parle de *vérité* et mène à une contradiction. $G$ parle de *prouvabilité* et ne mène qu'à une surprise. En effet, si $G$ était prouvable, on aurait $\vdash G$, donc $\vdash\Box G$ par nécessitation&nbsp;; mais $G$ entraîne $\neg\Box G$, et la théorie prouverait une chose et son contraire. Dans une théorie cohérente, $G$ n'est donc pas prouvable. Or c'est exactement ce qu'elle affirme&nbsp;: **$G$ est vraie et non prouvable**.
 
-<div class="theo">
-<p><b>Premier théorème d'incomplétude</b>&nbsp;:<br>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Premier théorème d'incomplétude</div>
+<p>
 Dans toute théorie cohérente (on ne peut pas y prouver le faux), dont on sait reconnaître mécaniquement les axiomes et assez expressive pour décrire l'arithmétique, il existe un énoncé vrai qui n'est pas prouvable. La prouvabilité est plus faible que la vérité.</p>
 </div>
 
@@ -199,7 +202,7 @@ Le premier théorème supposait la théorie cohérente. Peut-elle au moins démo
 
 Pour le savoir, Gödel retourne son argument contre la théorie elle-même. Le raisonnement du premier théorème se formalise en effet entièrement dans la logique $\textbf{K4}$&nbsp;: à partir de $\vdash G\leftrightarrow\neg\Box G$, on arrive à $\vdash\neg\Box\bot\rightarrow\neg\Box G$, «&nbsp;si aucune contradiction n'est prouvable, alors $G$ n'est pas prouvable&nbsp;». C'est le premier théorème, démontré cette fois *par* la théorie.
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 <ol>
 <li>$G\leftrightarrow\neg\Box G$</li>
 <li>$\Box G\rightarrow\neg G$ (à partir de 1.)</li>
@@ -215,12 +218,13 @@ Pour le savoir, Gödel retourne son argument contre la théorie elle-même. Le r
 
 Combinée à la ligne 1, la ligne 9 donne $\vdash\neg\Box\bot\rightarrow G$. Si la théorie prouvait sa cohérence, elle prouverait donc $G$, ce qui est impossible.
 
-<div class="theo">
-<p><b>Second théorème d'incomplétude</b>&nbsp;:<br>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Second théorème d'incomplétude</div>
+<p>
 Une théorie cohérente, dont on sait reconnaître mécaniquement les axiomes et qui contient l'arithmétique, ne peut pas prouver sa propre cohérence. Les seules théories de ce type qui «&nbsp;prouvent&nbsp;» leur cohérence sont celles qui sont incohérentes, et qui prouvent donc n'importe quoi…</p>
 </div>
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Qui raisonne sur quoi&nbsp;?</div>
 
 Le second théorème semble plus «&nbsp;méta&nbsp;» que le premier, puisqu'il parle de la cohérence de la théorie. Pour y voir clair, distinguons trois niveaux&nbsp;:
@@ -271,14 +275,14 @@ En 1952, le logicien Leon Henkin pose la question miroir. On sait ce que vaut la
 
 La réponse, donnée par Martin Löb en 1955, est une surprise&nbsp;: $H$ est prouvable, et donc vraie. C'est un cas particulier d'un résultat général.
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Le <b>théorème de Löb</b> stipule que les seules formules $\phi$ pour lesquelles on peut prouver $\Box\phi\rightarrow\phi$ sont les formules prouvables&nbsp;:</p>
 <p style="text-align:center;">Si $\vdash\Box\phi\rightarrow\phi$, alors $\vdash \phi$.</p>
 </div>
 
 Le théorème affirme donc que si on peut prouver une formule en admettant qu'elle est prouvable, alors on peut la prouver tout court. C'est une sorte de méthode Coué logique, une prophétie autoréalisatrice&nbsp;: «&nbsp;si tu crois en toi, ça va le faire&nbsp;». C'est bizarre, mais ça se démontre.
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 <p>Preuve du théorème de Löb&nbsp;:</p>
 <p style="margin-bottom:-1.1em;">
 On suppose $\vdash \Box\phi\rightarrow\phi$.<br>
@@ -297,7 +301,7 @@ $\vdash\sigma\leftrightarrow (\Box\sigma\rightarrow\phi)$ («&nbsp;si je suis pr
 </ol>
 </div>
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Le père Noël existe</div>
 
 Smullyan adorait «&nbsp;démontrer&nbsp;» l'existence du père Noël à l'aide de la phrase suivante&nbsp;:
@@ -343,7 +347,7 @@ On a déjà croisé ce passage de l'externe à l'interne. Le tableau des conditi
 
 Et la théorie démontre bel et bien cette formule. La preuve de Löb n'utilise que le lemme de diagonalisation et les trois conditions de dérivabilité, que l'arithmétique connaît d'elle-même&nbsp;: elle peut donc refaire toute la preuve «&nbsp;sous la boîte&nbsp;», en raisonnant sur ses propres démonstrations. C'est en ce sens que le théorème est **internalisé**&nbsp;: la théorie le sait d'elle-même. La version interne contient d'ailleurs la version externe&nbsp;: si $\vdash\Box\phi\rightarrow\phi$, la nécessitation donne $\vdash\Box(\Box\phi\rightarrow\phi)$, l'axiome $\text{(L)}$ donne $\vdash\Box\phi$, et l'hypothèse donne enfin $\vdash\phi$.
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Un théorème peut-il devenir un axiome&nbsp;?</div>
 
 Un axiome n'est pas un énoncé indémontrable par nature&nbsp;: c'est un **point de départ**, choisi à l'intérieur d'un système donné. Or deux systèmes coexistent ici.
@@ -356,7 +360,7 @@ Il n'y a là rien d'étrange&nbsp;: un même énoncé peut être axiome dans un 
 
 </div>
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>La <b>logique de la prouvabilité de Gödel-Löb</b> ($\textbf{GL}$) est formée à partir du système $\textbf{K}$ auquel on ajoute l'axiome de Löb $\text{(L)}=\Box(\Box\phi\rightarrow\phi)\rightarrow\Box\phi$ (la version interne du théorème de Löb).</p>
 </div>
 
@@ -364,12 +368,12 @@ Avec $\phi=\bot$, l'axiome $\text{(L)}$ donne $\Box\neg\Box\bot\rightarrow\Box\b
 
 On remarque que l'axiome $\text{(4)}$, dont on s'est tant servi, ne figure pas dans la définition. C'est qu'il est devenu superflu.
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>$\vdash_\textbf{GL}\text{(4)}=\Box\phi\rightarrow\Box\Box \phi$</p>
 <p>Et donc $\textbf{K4}≤\textbf{GL}$ ($\textbf{K4}$ se réduit à $\textbf{GL}$).</p>
 </div>
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Obtention d'un premier théorème&nbsp;: $\vdash_\textbf{K}\Box P\rightarrow \Box ((\Box P\land \Box\Box P)\rightarrow(P\land \Box P))$
 <div style="position:relative;width:1100px;max-width:100%;margin-left:auto;margin-right:auto">
@@ -410,7 +414,7 @@ Tout système de transition qui valide $\textbf{GL}$ valide donc $\text{(4)}$&nb
 
 À quoi ressemblent les mondes de la prouvabilité&nbsp;? Certainement pas à ceux de la connaissance. Le modèle ci-dessous valide $\color{#1DB100}\text{(L)}$ en chacun de ses nœuds, mais on y voit échouer, au nœud $a$, l'axiome $\color{#F27200}\text{(T)}=\Box P \rightarrow  P$ ainsi que $\color{#FF42A1}\neg P\rightarrow \Box\Diamond\neg P$, une instance de l'axiome $\text{(B)}$.
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 <div style="position:relative;width:800px;max-width:100%;margin-left:auto;margin-right:auto">
 <img src="/glnontetb.png">
@@ -420,12 +424,12 @@ Tout système de transition qui valide $\textbf{GL}$ valide donc $\text{(4)}$&nb
 
 Les deux échecs ont un sens. Celui de $\text{(T)}$ confirme que $\textbf{GL}$ ne prouve pas «&nbsp;ce qui est prouvable est vrai&nbsp;». Celui de $\text{(B)}$ tient à l'absence de retour&nbsp;: $a$ voit $b$, mais $b$, cul-de-sac, ne voit rien du tout, et rien n'y est donc possible, pas même $\neg P$. Dans un cul-de-sac, tout est nécessaire et rien n'est possible&nbsp;: $\textbf{GL}$ ne prouve donc ni l'axiome $\text{(D)}$, ni même $\Diamond\top$, sa propre cohérence. Les culs-de-sac ne sont pas un accident, ils sont indispensables, comme le montre la caractérisation suivante.
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Un système de transition valide $\text{(L)}$ si et seulement s'il est <b>transitif</b> et ne contient <b>aucun chemin infini</b> $a_0\longrightarrow a_1\longrightarrow a_2\longrightarrow\cdots$</p>
 <p>En particulier, un tel système est <b>irréflexif</b> (une boucle $a\longrightarrow a$ est un chemin infini $a\longrightarrow a\longrightarrow a\longrightarrow\cdots$) et <b>asymétrique</b> (un aller-retour $a\longrightarrow b\longrightarrow a$ aussi), et tout chemin finit dans un cul-de-sac.</p>
 </div>
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 <p>Montrons le sens qui nous importe&nbsp;: dans un système $\mathcal{T}=(N,A)$ transitif et sans chemin infini, l'axiome de Löb est valide.</p>
 <p>Supposons au contraire qu'il ne soit pas satisfait en un nœud $a$, pour une certaine valuation. On a donc $\langle \mathcal{T},a\rangle \not\models \Box(\Box P\rightarrow P)\rightarrow \Box P$, ce qui implique&nbsp;:</p>
 <ol>
@@ -445,8 +449,8 @@ Les exemples les plus simples de tels systèmes sont les **arbres finis**, où u
 
 Notons $\mathscr{C}\_{\text{arbres finis}}$ la classe de ces arbres finis transitifs.
 
-<div class="theo">
-<p><b>Correction et complétude</b>&nbsp;:</p>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Correction et complétude</div>
 <p style="text-align:center;">$\vdash_\textbf{GL} \phi$ si et seulement si $\models_{\mathscr{C}_{\text{arbres finis}}}\phi$.</p>
 </div>
 
@@ -458,8 +462,9 @@ Reste la question essentielle. On a justifié les axiomes de $\textbf{GL}$ par d
 
 Pour donner un sens précis à la question, on appelle **traduction arithmétique** d'une formule modale le résultat obtenu en remplaçant chaque variable $P$, $Q$,… par un énoncé arithmétique de son choix, et chaque $\Box$ par $\text{Bew}$.
 
-<div class="theo">
-<p><b>Théorème de Solovay</b> (1976)&nbsp;:<br>
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Solovay (1976)</div>
+<p>
 Une formule modale est un théorème de $\textbf{GL}$ si et seulement si <i>toutes</i> ses traductions arithmétiques sont prouvables dans $\text{PA}$.</p>
 </div>
 

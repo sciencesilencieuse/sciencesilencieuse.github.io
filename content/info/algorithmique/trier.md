@@ -66,11 +66,11 @@ Les trois tris reposent sur deux boucles imbriquées, et le pire cas le montre&n
 - le tri par insertion s'adapte aux données. Sur une liste déjà triée, chaque élément est comparé une seule fois à son voisin, et le tri ne coûte que $n-1$ comparaisons. Sur une liste presque triée, il reste très rapide&nbsp;;
 - le tri par sélection fait toujours le même nombre de comparaisons, mais au plus $n-1$ échanges. Quand écrire coûte cher, sur une mémoire qui s'use à chaque écriture par exemple, c'est un avantage.
 
-<div class="quiz">
+<div class="exercice">
 
 Combien de comparaisons le tri par insertion fait-il pour une liste de $200$ éléments rangés en ordre inverse&nbsp;?
 
-<details><summary>Réponse</summary>
+<details class="solution"><summary>Réponse</summary>
 
 C'est son pire cas&nbsp;: le $i$-ème élément doit remonter jusqu'au début, au prix de $i$ comparaisons. Au total, $1+2+\cdots+199=\dfrac{200\times 199}{2}=19\\,900$ comparaisons.
 
@@ -156,11 +156,11 @@ Des danseurs hongrois exécutent ci-dessous une variante sans hasard, où le pre
 
 Prendre toujours le premier élément comme pivot a un défaut grave&nbsp;: sur une liste déjà triée, le pivot est le plus petit élément, la partition laisse un côté vide et l'autre amputé d'un seul élément, et le tri devient quadratique. Le hasard règle le problème&nbsp;: avec un pivot tiré au sort, le coût **moyen** est de l'ordre de $n\log\_2 n$ quelle que soit la liste de départ (environ $1{,}39\\,n\log\_2 n$ comparaisons). Il n'y a plus de mauvaise entrée, seulement de mauvais tirages, et ils sont rarissimes.
 
-<div class="quiz">
+<div class="exercice">
 
 Avec le premier élément pour pivot, quelle hauteur la pile d'exécution atteint-elle pour trier une liste déjà triée de $500$ éléments&nbsp;?
 
-<details><summary>Réponse</summary>
+<details class="solution"><summary>Réponse</summary>
 
 $500$&nbsp;: chaque appel ne retire qu'un élément, le pivot, et relance le tri sur les $499$ autres. Python, qui refuse par défaut de dépasser un millier d'appels imbriqués, échouerait sur une liste triée de quelques milliers d'éléments.
 
@@ -256,7 +256,7 @@ print(tri_denombrement([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5], 9))
 print(tri_base([170, 45, 75, 902, 24, 2, 66, 802, 351], 3))
 {{< /runpython >}}
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Le recensement de 1890</div>
 
 Le recensement américain de 1880 a demandé près de huit ans de dépouillement. Pour celui de 1890, Herman Hollerith propose de reporter les réponses sur des cartes perforées, lues par des machines électriques&nbsp;: les résultats essentiels sont connus en quelques mois. Les trieuses de cartes qu'il conçoit ensuite, et toutes celles qui leur succèdent pendant un demi-siècle, trient exactement comme l'animation&nbsp;: une colonne de la carte à la fois, en commençant par le dernier chiffre, en distribuant les cartes dans des casiers. L'entreprise de Hollerith deviendra IBM.
@@ -353,7 +353,7 @@ for nom, L in cas.items():
 
 Une liste déjà triée ne coûte que $n-1$ comparaisons&nbsp;: Timsort y voit un seul tronçon. Une liste en ordre inverse aussi&nbsp;: il repère un unique tronçon décroissant, qu'il retourne. Deux moitiés triées l'une après l'autre ne demandent que de repérer deux tronçons puis de les fusionner. Seule la liste au hasard s'approche de la borne $n\log\_2 n$.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Une erreur trouvée en tentant une preuve</div>
 
 En 2015, une équipe de chercheurs néerlandais et allemands entreprend de prouver formellement, à l'aide d'un logiciel, que Timsort est correct. La preuve échoue&nbsp;: les règles qui maintiennent les fusions équilibrées ne garantissent pas toujours ce qu'elles sont censées garantir. Dans la version Java, l'erreur permettait de construire des tableaux qui faisaient planter le tri. Le correctif ne tient qu'en quelques lignes, mais il a fallu treize ans et une tentative de preuve pour le trouver.
@@ -368,7 +368,7 @@ for nom, note in par_note:
     print(f"{note}  {nom}")
 {{< /runpython >}}
 
-<div class="encadre retenir">
+<div class="encadre">
 <div class="encadre-titre">À retenir</div>
 
 - Les tris simples (sélection, insertion, bulles) coûtent $\mathcal{O}(n^2)$&nbsp;; le tri par insertion excelle sur des données presque triées.

@@ -5,46 +5,6 @@ weight = 4
 +++
 
 <style>
-  #grosseformule
-  {
-   overflow-x:auto;
-  }
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-  #preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 .svg-container {
     position: relative;
     margin-left: auto;
@@ -53,14 +13,6 @@ weight = 4
     text-align: center;
     margin-top: 15px;
     margin-bottom: 15px;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
 }
 ul
 {
@@ -79,56 +31,10 @@ details > summary:first-of-type {
 details[open] > summary:first-of-type {
   list-style-type: disclosure-open;
 }
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-.tableau-large
-{
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
 .tableau-large table
 {
     width: auto;
     margin: 0 auto;
-}
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-details.encadre > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.encadre > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.encadre > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.encadre[open] > summary::before
-{
-    content: "\25BE\00A0";
 }
 </style>
 
@@ -138,7 +44,7 @@ details.encadre[open] > summary::before
 
 Pourquoi le nombre $\mathrm{e} \approx 2,718\\,281\\,8\dots$, découvert par Jacob Bernoulli en 1683 en cherchant le plafond d'un placement à intérêts composés, $\displaystyle \mathrm{e} = \lim\_{n \to +\infty} \left(1 + \frac{1}{n}\right)^n$, est-il exactement égal à la somme infinie des inverses des factorielles&nbsp;?
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \mathrm{e} = \sum_{k=0}^{+\infty} \frac{1}{k!} = 1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \frac{1}{4!} + \cdots
@@ -287,7 +193,7 @@ On pourrait croire qu'en capitalisant un million de fois par seconde, on finirai
 
 Chaque génération étant plafonnée, le capital ne peut pas dépasser $1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \cdots$&nbsp;: **voilà le mur de Bernoulli, et voilà d'où sortent les factorielles.** Pourquoi exactement $\frac{1}{k!}$&nbsp;? Parce que choisir $k$ périodes rangées dans l'ordre chronologique revient à choisir un point d'un simplexe, dont le volume vaut $\frac{1}{k!}$&nbsp;: c'est l'objet de la page [Simplexes et flèche du temps](../../geometrie/simplexes/).
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 **Remarque.** Si le taux annuel est $r$ au lieu de $100\\,\\% = 1$, chaque période rapporte $\frac{r}{n}$ et la $k$-ième génération d'intérêts tend vers $\frac{r^k}{k!}$, ce qui donne $\displaystyle \lim\_{n \to +\infty}\left(1 + \frac{r}{n}\right)^n = \sum\_{k=0}^{+\infty} \frac{r^k}{k!} = \mathrm{e}^r$.
 
@@ -306,11 +212,11 @@ Chaque génération étant plafonnée, le capital ne peut pas dépasser $1 + 1 +
 
 Démontrons maintenant rigoureusement que la série des factorielles et la suite de Bernoulli convergent chacune de leur côté, puis qu'elles partagent exactement la même limite, en utilisant uniquement des outils d'algèbre élémentaire.
 
-<div id="def">
+<div class="bloc bloc-def">
 
 On pose, pour tout entier $n \ge 1$&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 u_n = \left(1 + \frac{1}{n}\right)^n \qquad \text{et} \qquad S_n = \sum_{k=0}^n \frac{1}{k!} = 1 + 1 + \frac{1}{2!} + \cdots + \frac{1}{n!}
@@ -369,11 +275,11 @@ En passant aux inverses, le terme général est écrasé par une progression gé
 </div>
 <p class="legende">Les termes $\frac{1}{k!}$ (en magenta) décroissent bien plus vite que ceux de la suite géométrique $\frac{1}{2^{k-1}}$ (en pointillés), dont la somme vaut $2$.</p>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Pour tout $k \ge 1$, on a $\frac{1}{k!} \le \frac{1}{2^{k-1}}$ (avec inégalité stricte dès que $k \ge 3$). En sommant de $k = 1$ à $n$ et en isolant le terme initial $\frac{1}{0!} = 1$&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 S_n = 1 + \sum_{k=1}^n \frac{1}{k!} \le 1 + \sum_{k=1}^n \frac{1}{2^{k-1}} = 1 + \sum_{j=0}^{n-1} \left(\frac{1}{2}\right)^j = 1 + 2\left(1 - \frac{1}{2^n}\right) < 3
@@ -404,7 +310,7 @@ $\displaystyle u_n = \sum_{k=0}^n \binom{n}{k} \frac{1}{n^k}$ $\displaystyle = 1
 
 Idée clé&nbsp;: au lieu de laisser le facteur $n^k$ groupé au dénominateur, **distribuons chacun des $k$ facteurs $n$ sous chacun des $k$ facteurs du numérateur** $n(n-1)\cdots(n-k+1)$&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \frac{n(n-1)(n-2)\cdots(n-k+1)}{k!\\,n^k} = \frac{1}{k!} \cdot \frac{n}{n} \cdot \frac{n-1}{n} \cdot \frac{n-2}{n} \cdots \frac{n-(k-1)}{n} = \frac{1}{k!}\left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right)
@@ -414,11 +320,11 @@ $$
 
 On obtient ainsi une écriture lumineuse de $u\_n$&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Pour tout entier $n \ge 1$, le développement binomial de la suite de Bernoulli s'écrit&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 u_n = 1 + 1 + \sum_{k=2}^n \frac{1}{k!} \prod_{j=1}^{k-1} \left(1 - \frac{j}{n}\right)
@@ -432,7 +338,7 @@ $$
 
 Cette seule formule livre simultanément la **croissance** et la **majoration** de $(u\_n)$&nbsp;:
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 <ol>
 <li><b>Croissance stricte ($u_n < u_{n+1}$)&nbsp;:</b><br>
@@ -459,8 +365,8 @@ La suite $(u\_n)$ étant strictement croissante et majorée par $3$, le théorè
 
 Peut-on prouver la convergence de $u\_n$ sans même développer de somme binomiale&nbsp;? Oui, grâce à la seule **inégalité de Bernoulli**&nbsp;: pour tout réel $x > -1$ non nul et tout entier $m \ge 2$, on a $\displaystyle (1 + x)^m > 1 + mx$ *(qui se vérifie par une récurrence immédiate, car $(1+mx)(1+x) = 1 + (m+1)x + mx^2 > 1 + (m+1)x$ puisque $mx^2 > 0$)*.
 
-<details style="background-color:#F4F4F4;border-radius:8px;padding:8px 15px;margin-bottom:1em;">
-<summary>Démonstration détaillée par l'inégalité de Bernoulli</summary>
+<details class="encadre calcul">
+<summary class="encadre-titre">Démonstration détaillée par l'inégalité de Bernoulli</summary>
 
 <div style="margin-top:0.5em;">
 
@@ -517,13 +423,12 @@ Parce qu'il y a un piège classique d'analyse&nbsp;: dans cette somme, l'entier 
 
 On peut contourner cet obstacle par une astuce&nbsp;: **découpler la taille de la somme (notée $m$) et le paramètre $n$**, puis procéder par double inégalité.
 
-<div id="theo">
-
-<b>Égalité de Bernoulli-Euler</b> 
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Égalité de Bernoulli-Euler</div>
 
 La suite de Bernoulli et la série des inverses de factorielles convergent vers la même limite&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 \lim_{n \to +\infty} \left(1 + \frac{1}{n}\right)^n = \sum_{k=0}^{+\infty} \frac{1}{k!} = \mathrm{e}
@@ -535,7 +440,7 @@ $$
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Notons $\mathrm{e} = \lim\_{n \to +\infty} u\_n$ et $L = \lim\_{n \to +\infty} S\_n = \sum\_{k=0}^{+\infty} \frac{1}{k!}$. Montrons successivement que $\mathrm{e} \le L$ puis que $L \le \mathrm{e}$.
 
@@ -648,11 +553,11 @@ Chacun des dénominateurs $(n+2)$, $(n+3)$, $(n+4)\dots$ étant strictement sup�
 $\displaystyle \mathrm{e} - S_n < \frac{1}{(n+1)!} \sum_{j=0}^{+\infty} \frac{1}{(n+1)^j}$ $\displaystyle = \frac{1}{(n+1)!} \cdot \frac{1}{1 - \frac{1}{n+1}}$ $\displaystyle = \frac{1}{(n+1)\,n!} \cdot \frac{n+1}{n} = \frac{1}{n \cdot n!}$
 </p>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Pour tout entier $n \ge 1$, la distance entre $\mathrm{e}$ et la somme partielle $S\_n = \sum\_{k=0}^n \frac{1}{k!}$ vérifie&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 0 < \mathrm{e} - \sum_{k=0}^n \frac{1}{k!} < \frac{1}{n \cdot n!}
@@ -666,7 +571,7 @@ $$
 
 ### Preuve par l'absurde et «&nbsp;loupe factorielle&nbsp;»
 
-<div id="theo">
+<div class="bloc bloc-theo">
 <p style="text-align:center;">
 $\mathrm{e}$ est un <b>nombre irrationnel</b> ($\mathrm{e} \notin \mathbb{Q}$).
 </p>
@@ -674,7 +579,7 @@ $\mathrm{e}$ est un <b>nombre irrationnel</b> ($\mathrm{e} \notin \mathbb{Q}$).
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Supposons par l'absurde que $\mathrm{e}$ soit rationnel&nbsp;: il existerait deux entiers strictement positifs $p$ et $q$ tels que $\mathrm{e} = \frac{p}{q}$ (avec $q \ge 2$ puisque $2 < \mathrm{e} < 3$).
 
@@ -710,11 +615,11 @@ Pourquoi la somme $\sum\_{k=0}^q \frac{q!}{k!}$ est-elle un entier&nbsp;? Parce 
 
 <hr style="margin:2em 0;border:none;border-top:1px solid #cbd5e1;">
 
-<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:6px solid #006C65;border-radius:10px;padding:14px 18px;font-size:0.95em;">
-<b>Suite de l'exploration&nbsp;: d'où viennent géométriquement les factorielles $\frac{1}{k!}$&nbsp;?</b><br>
+<div class="encadre">
+<div class="encadre-titre">D'où viennent géométriquement les factorielles $\frac{1}{k!}$&nbsp;?</div>
 Les preuves algébriques de la section «&nbsp;<a href="#pourquoi-convergent-elles-vers-la-même-limite">Pourquoi convergent-elles vers la même limite&nbsp;?</a>&nbsp;» nous ont convaincus <i>que</i> $\left(1+\frac{1}{n}\right)^n$ et $\sum \frac{1}{k!}$ convergent vers la même limite, mais que représente géométriquement la fraction $\frac{1}{k!}$ dans un espace de dimension $k$&nbsp;?
 <ul style="margin:0.5em 0 0 0;">
-<li>👉 <b><a href="../../geometrie/simplexes/">Simplexes et flèche du temps</a>&nbsp;:</b> découvrez pourquoi $\frac{1}{k!}$ est le volume du simplexe canonique $\Delta_k$, comment l'hypercube dilaté se découpe en 2D et en 3D, pourquoi la causalité impose ce même facteur dans la série de Dyson en physique quantique, et en quoi le $k!$ est la signature des processus sans mémoire.</li>
-<li>👉 <b><a href="../../proba/simplexes_proba/">Simplexes et probabilités</a>&nbsp;:</b> résolvez sans calcul deux problèmes célèbres de probabilités (rupture de monotonie et seuil de Gnedenko) grâce au volume du simplexe.</li>
+<li><b><a href="../../geometrie/simplexes/">Simplexes et flèche du temps</a>&nbsp;:</b> découvrez pourquoi $\frac{1}{k!}$ est le volume du simplexe canonique $\Delta_k$, comment l'hypercube dilaté se découpe en 2D et en 3D, pourquoi la causalité impose ce même facteur dans la série de Dyson en physique quantique, et en quoi le $k!$ est la signature des processus sans mémoire.</li>
+<li><b><a href="../../proba/simplexes_proba/">Simplexes et probabilités</a>&nbsp;:</b> résolvez sans calcul deux problèmes célèbres de probabilités (rupture de monotonie et seuil de Gnedenko) grâce au volume du simplexe.</li>
 </ul>
 </div>

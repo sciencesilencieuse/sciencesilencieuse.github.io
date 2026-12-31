@@ -6,7 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.dyn-btns button[aria-pressed="true"] { background: #E0ECF7; }
 .tableau-etroit table { width: auto; margin: 0 auto; }
 @media (max-width: 480px) { #body-inner .anchor { display: none; } }
 </style>

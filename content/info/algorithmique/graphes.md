@@ -24,7 +24,7 @@ En 1736, Leonhard Euler règle la question, et fonde du même coup la théorie d
 
 Le nombre d'arêtes qui partent d'un sommet est son **degré**. Euler a montré qu'une promenade passant une fois par chaque arête, aujourd'hui appelée **chemin eulérien**, existe si et seulement si le graphe est connexe et compte zéro ou deux sommets de degré impair. Le critère se vérifie d'un coup d'œil, quelle que soit la taille du graphe&nbsp;: inutile d'essayer toutes les promenades.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Königsberg aujourd'hui</div>
 
 Königsberg est devenue Kaliningrad, ville russe. Deux des sept ponts ont été détruits par les bombardements de 1944, et deux autres remplacés par une voie rapide. Il en reste cinq, et le problème a changé de réponse&nbsp;: deux zones seulement ont désormais un nombre impair de ponts. La promenade d'Euler est enfin possible, à condition de partir d'une île pour finir sur l'autre.
@@ -196,7 +196,7 @@ Dans l'animation des quartiers, le parcours en largeur rejoint le Stade par l'H�
 
 Pourquoi est-ce juste&nbsp;? Quand un sommet sort de la file de priorité, tous ceux qui attendent sont au moins aussi loin du départ&nbsp;; comme les poids sont positifs, aucun détour par l'un d'eux ne pourra faire mieux. La distance de ce sommet est donc définitive. L'argument tombe si certains poids sont négatifs, et l'algorithme peut alors se tromper.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Vingt minutes à une terrasse de café</div>
 
 En 1956, Edsger Dijkstra, jeune programmeur au Centre mathématique d'Amsterdam, cherche une démonstration frappante pour l'inauguration d'un nouvel ordinateur, l'ARMAC. Il choisit de calculer le plus court trajet entre deux villes des Pays-Bas. «&nbsp;Un matin, je faisais des courses à Amsterdam avec ma jeune fiancée, et, fatigués, nous nous sommes assis à la terrasse d'un café pour boire une tasse de café. J'ai juste réfléchi à la façon de le faire, et j'ai alors conçu l'algorithme du plus court chemin. C'était une invention de vingt minutes.&nbsp;» Sans papier ni crayon, ce qui l'oblige, dira-t-il, à éviter toute complication inutile.
@@ -320,7 +320,7 @@ for a, b, p in arbre:
 print("total :", total, "km")
 {{< /runpython >}}
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">L'électrification de la Moravie</div>
 
 Le premier algorithme d'arbre couvrant minimal n'est dû ni à Kruskal ni à Prim, mais au mathématicien tchèque Otakar Borůvka, en 1926. Une compagnie d'électricité lui demande comment relier au moindre coût les villes de la Moravie du Sud. Vojtěch Jarník publie en 1930 la méthode que Prim redécouvrira en 1957, et que Dijkstra retrouvera encore deux ans plus tard. Le labyrinthe de l'animation des parcours, plus haut, est lui-même, à quelques murs près, un arbre couvrant minimal&nbsp;: celui que construit Kruskal sur une grille dont chaque mur a reçu un poids tiré au hasard. On y a ensuite percé quelques murs de plus, pour créer des boucles.
@@ -338,7 +338,7 @@ En 1857, l'astronome et mathématicien irlandais William Rowan Hamilton invente 
 
 Le dodécaèdre compte trente cycles hamiltoniens. Pour les trouver, l'ordinateur n'a pas mieux qu'une exploration systématique&nbsp;: prolonger le chemin tant que c'est possible, et revenir en arrière dans les impasses. On ne connaît aucun critère simple, comparable à celui d'Euler, pour décider si un graphe possède un cycle hamiltonien&nbsp;: le problème est **NP-complet**. Chercher le plus court d'entre eux, quand les arêtes ont des longueurs, c'est le célèbre [problème du voyageur de commerce](../gloutons-dynamique/#le-voyageur-de-commerce-held-karp).
 
-<div class="encadre retenir">
+<div class="encadre">
 <div class="encadre-titre">À retenir</div>
 
 - Un graphe, ce sont des **sommets** reliés par des **arêtes**&nbsp;; on le range le plus souvent en **liste d'adjacence**.

@@ -41,13 +41,15 @@ window.addEventListener('load', function () {
 });
 </script>
 
+{{/* La charte du site (titres, cadres, encadrés, boutons, tableaux), avant les styles de la page */}}
+<link rel="stylesheet" href="{{ "css/maths.css" | relURL }}{{ if not .Site.Params.disableAssetsBusting }}?{{ now.Unix }}{{ end }}">
 {{ with .Params.css }}
 <link rel="stylesheet" href="{{ printf "css/%s" . | relURL }}{{ if not $.Site.Params.disableAssetsBusting }}?{{ now.Unix }}{{ end }}">
 {{ end }}
 
-{{ range .Params.csscommun }}
+{{ range .Params.csscommun }}{{ if ne . "maths.css" }}
 <link rel="stylesheet" href="{{ printf "css/%s" . | relURL }}{{ if not $.Site.Params.disableAssetsBusting }}?{{ now.Unix }}{{ end }}">
-{{ end }}
+{{ end }}{{ end }}
 
 {{ if .Params.js }}
 <script src="{{ .Params.js }}"></script>

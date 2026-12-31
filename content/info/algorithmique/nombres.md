@@ -126,7 +126,7 @@ Le code de Gray se construit par **réflexion**&nbsp;: on écrit la liste à $n$
 
 Il existe aussi une formule directe&nbsp;: le code de Gray de $n$ est $n \oplus \lfloor n/2 \rfloor$, le ou exclusif de $n$ et de $n$ décalé d'un rang vers la droite, `n ^ (n >> 1)` en Python.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Les tours de Hanoï en code de Gray</div>
 
 Le code porte le nom de Frank Gray, ingénieur aux laboratoires Bell, qui le brevette en 1953, mais Émile Baudot l'utilisait déjà pour le télégraphe dans les années 1870. On le retrouve dans un jeu familier&nbsp;: les [tours de Hanoï](../recursivite/#les-tours-de-hanoï). Numérotons les disques à partir du plus petit et comptons en code de Gray, avec autant de bits que de disques. À chaque étape, le bit qui change indique le disque à déplacer&nbsp;: le bit de droite pour le plus petit disque, le suivant pour le deuxième, et ainsi de suite. Les $2^n - 1$ codes successifs donnent exactement les $2^n - 1$ déplacements de la solution optimale.
@@ -381,7 +381,7 @@ Une erreur d'arrondi de $10^{-16}$ semble sans conséquence. Mais répétée des
 <div class="bug flottant"><span class="bug-an">2007</span><div class="bug-titre">Excel et 65 535</div><p>À sa sortie, Excel 2007 affiche <span class="bug-nb">100 000</span> pour 850 × 77,1, dont le résultat est 65 535. Le calcul était juste&nbsp;; c'est la conversion du flottant en texte décimal qui se trompait, pour quelques nombres très proches de 65 535.</p></div>
 </div>
 
-<div class="encadre bug-long">
+<div class="encadre pieges">
 <div class="encadre-titre">Le Patriot, en chiffres</div>
 
 L'horloge de la batterie comptait le temps en dixièmes de seconde, et le logiciel multipliait ce compteur par $\color{#2563EB}{0{,}1}$, stocké en **virgule fixe** sur $24$ bits, avec $23$ chiffres après la virgule. Le développement binaire infini de $0{,}1$ était donc coupé après le $23^\text{e}$ chiffre&nbsp;:
@@ -415,7 +415,7 @@ print(Decimal("0.1") + Decimal("0.2"))
 print(Fraction(0.1))                    # la fraction exacte que représente le flottant 0.1
 {{< /runpython >}}
 
-<div class="encadre retenir">
+<div class="encadre">
 <div class="encadre-titre">À retenir</div>
 
 - Sur $n$ bits, on écrit $2^n$ valeurs, pas une de plus&nbsp;: les entiers de $0$ à $2^n - 1$, ou de $-2^{n-1}$ à $2^{n-1} - 1$ en complément à deux.

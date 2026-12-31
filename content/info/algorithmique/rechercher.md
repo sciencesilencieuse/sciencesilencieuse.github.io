@@ -43,7 +43,7 @@ def deux_plus_grands(L):
 print(deux_plus_grands([4, 17, 9, 17, 12, 3, 15]))
 {{< /runpython >}}
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Lewis Carroll et le tournoi de tennis</div>
 
 En 1883, l'auteur d'*Alice au pays des merveilles*, Charles Dodgson de son vrai nom, mathématicien à Oxford, publie un pamphlet sur les tournois de tennis. Le vainqueur d'un tournoi à élimination directe est bien le meilleur joueur&nbsp;; mais le finaliste malheureux, qui reçoit le second prix, n'est souvent pas le second meilleur. Celui-ci a très bien pu perdre dès le premier tour… contre le futur vainqueur.
@@ -88,11 +88,11 @@ print(f"{n} joueurs : {comparaisons} comparaisons, contre {2 * n - 3} en deux pa
 
 Pour savoir si un mot de $m$ lettres apparaît dans un texte de $n$ lettres, l'idée naturelle est de faire glisser le mot le long du texte et de comparer, à chaque position, les lettres une à une. Il y a $n-m+1$ positions, et jusqu'à $m$ comparaisons pour chacune&nbsp;: dans le pire des cas, de l'ordre de $n\times m$ comparaisons. Ce pire cas n'a rien d'exotique&nbsp;: chercher `aaaab` dans une longue suite de `a` le réalise, et les textes très répétitifs, comme l'ADN, s'en approchent.
 
-<div class="quiz">
+<div class="exercice">
 
 Combien de comparaisons de caractères faut-il au minimum pour s'assurer qu'un mot de $3$ lettres est absent d'un texte de $10$ lettres, avec la méthode naïve&nbsp;?
 
-<details><summary>Réponse</summary>
+<details class="solution"><summary>Réponse</summary>
 
 Il y a $10-3+1=8$ positions, et dans le pire des cas $3$ comparaisons à chacune, soit $24$. Attention&nbsp;: en Python, `texte[i:i+m] == mot` ressemble à une seule opération, mais cache bien $m$ comparaisons.
 
@@ -147,7 +147,7 @@ for m in [3, 6, 12, 24]:
 
 Le pire cas de Horspool reste de l'ordre de $n\times m$ (le dernier exemple de l'animation le montre). D'autres algorithmes garantissent un coût proportionnel à $n+m$ quoi qu'il arrive, comme celui de Knuth, Morris et Pratt (1977), qui ne relit jamais une lettre du texte. Mais pour des textes ordinaires, les grands sauts de Boyer et Moore font merveille&nbsp;: c'est pourquoi l'outil `grep` des systèmes Unix, qui fouille des fichiers entiers en un clin d'œil, n'examine même pas la plupart des caractères qu'il parcourt.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Le fichier rockyou</div>
 
 En 2009, l'entreprise RockYou se fait dérober les mots de passe de 32 millions de comptes, stockés en clair. La liste des 14 millions de mots de passe distincts, le fichier `rockyou.txt`, est devenue un outil classique des tests de sécurité&nbsp;: un mot de passe qui y figure se casse en une fraction de seconde. Le premier de la liste, par nombre d'utilisateurs&nbsp;? `123456`.
@@ -195,7 +195,7 @@ for essai in range(1000):
 
 Un seul caractère manque&nbsp;: la boucle doit continuer tant que `g <= d`. Avec `g < d`, quand l'intervalle se réduit à une seule case, on sort de la boucle sans l'avoir examinée. Le test automatique ci-dessus, qui confronte la fonction à `in` sur des milliers de cas tirés au hasard, débusque l'erreur en un instant.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Presque toutes les recherches dichotomiques sont fausses</div>
 
 La recherche dichotomique apparaît dans la littérature en 1946, mais il faut attendre le début des années 1960 pour en lire une version correcte pour toutes les tailles de tableau. Dans les années 1980, Jon Bentley demande à des programmeurs professionnels de l'écrire, avec deux heures devant eux&nbsp;: environ 90&nbsp;% des programmes rendus contiennent une erreur.
@@ -268,7 +268,7 @@ print(contient(table, "chien"), contient(table, "loup"))
 print("longueurs des listes :", [len(case) for case in table])
 {{< /runpython >}}
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Les collisions arrivent plus tôt qu'on ne croit</div>
 
 Dans une classe de $23$ élèves, la probabilité que deux d'entre eux soient nés le même jour dépasse $50\\,\\%$&nbsp;: c'est le **paradoxe des anniversaires**. Avec $365$ cases, les collisions apparaissent dès une vingtaine de clés, bien avant que la table soit pleine. On ne peut donc pas les éviter&nbsp;: on doit les gérer.
@@ -285,7 +285,7 @@ for k in range(1, 61):
         print(f"{k} personnes : probabilité d'une date commune = {1 - p:.1%}")
 {{< /runpython >}}
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Une idée née chez IBM</div>
 
 Le hachage est imaginé en 1953 par Hans Peter Luhn, ingénieur chez IBM, à qui l'on doit aussi la «&nbsp;formule de Luhn&nbsp;», qui vérifie aujourd'hui encore les numéros de carte bancaire. Le mot anglais *hash* désigne un hachis&nbsp;: on hache la clé en morceaux et on les mélange, pour que des clés voisines atterrissent dans des cases éloignées.
@@ -353,7 +353,7 @@ for e in classement[:5]:
 
 Chercher, au fond, c'est toujours réduire une incertitude. La recherche séquentielle n'élimine qu'un candidat par question&nbsp;; la dichotomie en élimine la moitié, et ne peut pas faire mieux avec des réponses binaires&nbsp;; le hachage pose une question dont la réponse, l'adresse de la case, contient d'un coup presque toute l'information.
 
-<div class="encadre retenir">
+<div class="encadre">
 <div class="encadre-titre">À retenir</div>
 
 - **Parcourir** fonctionne sur n'importe quelles données, au prix de $n$ comparaisons dans le pire cas.

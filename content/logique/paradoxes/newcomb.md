@@ -5,24 +5,6 @@ weight = 3
 +++
 
 <style>
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 /* Pour rétablir le comportement de details */
 details > summary:first-of-type {
   display: list-item;     /* remet le triangle + l’accessibilité */
@@ -33,14 +15,6 @@ details > summary:first-of-type {
 }
 details[open] > summary:first-of-type {
   list-style-type: disclosure-open;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
 }
 </style>
 
@@ -138,7 +112,7 @@ contenu de B &nbsp;⟵&nbsp; prédiction &nbsp;⟵&nbsp; <b>ce que je suis</b> &
 Le partisan des deux boîtes en conclut&nbsp;: «&nbsp;ce que je suis est déjà joué, autant ramasser les 1&nbsp;000&nbsp;€&nbsp;». Le partisan de la boîte unique lui répond&nbsp;: «&nbsp;justement, sois quelqu'un qui n'en prend qu'une&nbsp;».
 
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Les deux camps n'évaluent pas la même chose. Si l'on juge un **acte isolé**, une fois les boîtes remplies, prendre les deux est imbattable. Si l'on juge une **disposition**, une règle de conduite adoptée une fois pour toutes, «&nbsp;ne prendre qu'une boîte&nbsp;» rapporte bien davantage. Le paradoxe se loge exactement dans cet écart&nbsp;: la meilleure règle prescrit un acte qui, pris isolément, n'est pas le meilleur.
 

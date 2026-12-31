@@ -94,36 +94,6 @@ label.case
 {
     color: #004D80;
 }
-#body-inner h2[data-teinte]
-{
-    color: #970E53 !important;
-    background: none;
-    padding-bottom: 0;
-    margin-top: 1em !important;
-}
-#body-inner h3[data-teinte]
-{
-    color: #004D80 !important;
-    padding-left: 0;
-    border-left: none;
-    line-height: 1.1;
-}
-.encadre
-{
-    box-shadow: none;
-}
-.encadre .encadre-titre::before
-{
-    content: none !important;
-}
-details.encadre > summary.encadre-titre::before
-{
-    content: "\25B8\00A0" !important;
-}
-details.encadre[open] > summary.encadre-titre::before
-{
-    content: "\25BE\00A0" !important;
-}
 table.dico
 {
     border-collapse: collapse;

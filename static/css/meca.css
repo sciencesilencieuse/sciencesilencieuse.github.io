@@ -62,32 +62,6 @@
     border-radius: 6px;
     background: #fff;
 }
-.anim button
-{
-    font: inherit;
-    font-size: 0.95em;
-    line-height: 1.3;
-    padding: 0.35em 1.05em;
-    border: 1px solid #1D3B66;
-    border-radius: 999px;
-    background: #1D3B66;
-    color: #fff;
-    cursor: pointer;
-}
-.anim button.sec
-{
-    background: #fff;
-    color: #1D3B66;
-}
-.anim button:hover:not(:disabled)
-{
-    filter: brightness(1.12);
-}
-.anim button:disabled
-{
-    opacity: 0.5;
-    cursor: default;
-}
 .anim-info
 {
     min-height: 1.5em;
@@ -119,38 +93,6 @@
     .anim-duo { grid-template-columns: 1fr; }
 }
 
-/* ---------- Tableaux ------------------------------------------------------- */
-.tableau-large
-{
-    overflow-x: auto;
-    margin: 1em 0;
-}
-#body-inner .tab-recap
-{
-    width: auto;
-    margin: 0 auto;
-    border-collapse: collapse;
-    border: 0;
-    font-size: 0.95em;
-}
-#body-inner .tab-recap th
-{
-    padding: 0.45em 0.9em;
-    border: 0;
-    border-bottom: 2px solid #004D80;
-    background: #EEF3F7;
-    color: #004D80;
-    font-weight: 600;
-    text-align: center;
-}
-#body-inner .tab-recap td
-{
-    padding: 0.4em 0.9em;
-    border: 0;
-    border-bottom: 1px solid #e2e8f0;
-    background: #fff;
-    text-align: center;
-}
 .sources
 {
     font-size: 0.88em;

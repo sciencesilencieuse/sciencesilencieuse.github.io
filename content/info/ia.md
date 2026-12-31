@@ -5,44 +5,7 @@ weight = 4
 chapter = false
 +++
 
-<style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- /* encart repliable, comme dans maths.css (non chargée ici : elle recolore les titres) */
- details.encadre
-  {
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-  }
- details.encadre > summary
-  {
-    display: block;
-    cursor: pointer;
-    list-style: none;
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-  }
- details.encadre > summary::-webkit-details-marker { display: none; }
- details.encadre > summary::before { content: "\25B8\00A0"; }
- details.encadre[open] > summary::before { content: "\25BE\00A0"; }
-</style>
+
 
 
 
@@ -70,7 +33,7 @@ Les psychologues Kahneman et Tversky ont montré à partir des années 1960 que 
 
 <br>
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tes/biais">Quelques exemples de biais cognitifs</a></p>
+<p class="lien-diapo"><a href="https://presentationssite.github.io/tes/biais">Quelques exemples de biais cognitifs</a></p>
 
 <br>
 
@@ -373,6 +336,10 @@ L'algorithme permet aussi de trancher des débats de la plus haute importance su
       font-size: 1em;
       width: 100%;
       max-width: 100%;
+      border: 1.5px solid #004D80;
+      border-radius: 999px;
+      background: #fff;
+      color: #004D80;
     }
   </style>
 
@@ -636,7 +603,6 @@ Autres explications possibles de la corrélation&nbsp;?
 
 <details class="encadre">
 <summary class="encadre-titre">Réponse</summary>
-<blockquote id="correc">
 <ul>
 <li>Hasard.</li>
 <li>Un troisième facteur cause les deux autres (exemple classique de la corrélation entre la vente de glace et les attaques de requins ou entre le nombre d'enfants et le nombre de cigognes - on parle d'ailleurs parfois d'effet cigogne).</li>
@@ -645,7 +611,6 @@ Autres explications possibles de la corrélation&nbsp;?
 <div style="position:relative; width:700px; max-width: 100%; margin-left: auto;margin-right: auto;">
 <img src="https://images.prismic.io/sketchplanations/f1f6cafb-6444-453f-a5c5-8f603ab41a23_SP+562+-+Correlation+is+not+causation.png" 
 </div>
-</blockquote>
 </details>
 
 [Ce chouette site](https://tylervigen.com/spurious-correlations) recense un tas de corrélations amusantes.

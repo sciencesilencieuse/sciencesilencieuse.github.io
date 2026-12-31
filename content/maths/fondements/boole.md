@@ -6,11 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.dyn-btns button[aria-pressed="true"]
-{
-    background: #004D80;
-    color: #fff;
-}
 .dyn-btns button.po-bit
 {
     min-width: 5em;
@@ -109,10 +104,6 @@ csscommun = ["maths.css", "dyn.css"]
     font-size: 0.92em;
     color: #64748B;
     margin: 0.6em 0 0;
-}
-.tableau-large
-{
-    overflow-x: auto;
 }
 .tableau-large .tbl
 {

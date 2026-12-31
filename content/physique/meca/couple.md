@@ -6,10 +6,6 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-.tableau-large
-{
-    overflow-x: auto;
-}
 .tableau-large table
 {
     width: auto;

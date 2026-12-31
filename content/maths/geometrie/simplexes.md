@@ -6,46 +6,6 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-#grosseformule
-  {
-   overflow-x:auto;
-  }
-#correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
-#comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
-#commsum
-  {
-    color: #004D80;
-  }
-#correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 .svg-container {
     position: relative;
     margin-left: auto;
@@ -69,19 +29,6 @@ details > summary:first-of-type {
 }
 details[open] > summary:first-of-type {
   list-style-type: disclosure-open;
-}
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
-.tableau-large
-{
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
 }
 .tableau-large table
 {
@@ -114,11 +61,11 @@ En géométrie, un **simplexe** de dimension $k$ est l'analogue le plus simple d
 
 Parmi tous les simplexes possibles, il en existe un qui apparaît naturellement dès que l'on range $k$ nombres compris entre $0$ et $1$ dans l'**ordre croissant**&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 On appelle <b>simplexe canonique (ou simplexe ordonné) de dimension $k$</b> le sous-ensemble $\Delta\_k$ de l'hypercube unité $[0, 1]^k$ formé des points dont les coordonnées sont rangées par ordre croissant&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 \Delta_k = \left\\{ (t_1, t_2, \dots, t_k) \in [0, 1]^k \\;\middle|\\; 0 \le t_1 \le t_2 \le \dots \le t_k \le 1 \right\\}
@@ -144,9 +91,10 @@ D'où sortent ce $\frac{1}{2}$ et ce $\frac{1}{3}$&nbsp;? Et si l'on continuait 
 
 **L'idée : couper en tranches.** Plutôt que de chercher une formule toute faite, découpons le simplexe en fines tranches horizontales, comme une pièce montée, puis additionnons le volume des tranches.
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Principe de Cavalieri</div>
 
-<b>Principe de Cavalieri.</b> Pour une partie $A$ de l'hypercube $[0, 1]^k$, notons $A\_z$ sa **tranche à la hauteur** $t\_k = z$ (l'ensemble des points de $A$ dont la dernière coordonnée vaut $z$). Alors
+Pour une partie $A$ de l'hypercube $[0, 1]^k$, notons $A\_z$ sa **tranche à la hauteur** $t\_k = z$ (l'ensemble des points de $A$ dont la dernière coordonnée vaut $z$). Alors
 
 $$
 \operatorname{Vol}\_k(A) = \int\_0^1 \operatorname{Vol}\_{k-1}(A\_z)\\,\mathrm{d}z.
@@ -260,7 +208,7 @@ Pourquoi $\frac{1}{3}$ cette fois, et plus $\frac{1}{2}$&nbsp;? Parce que les tr
 
 **Étape $k$ — Et ainsi de suite.** Le même mécanisme se reproduit à chaque nouvelle dimension. $\Delta\_k$ est une hyperpyramide de hauteur $1$, de pointe l'origine, dont la base au plafond $t\_k = 1$ est $\Delta\_{k-1}$. À la hauteur $z$, la tranche $\\{0 \le t\_1 \le \dots \le t\_{k-1} \le z\\}$ est une copie de $\Delta\_{k-1}$ réduite d'un facteur $z$ dans ses $k - 1$ directions&nbsp;; son volume est donc $z^{k-1} \operatorname{Vol}\_{k-1}(\Delta\_{k-1})$ (une homothétie de rapport $z$ multiplie les volumes de dimension $d$ par $z^d$). Comme $\int\_0^1 z^{k-1}\\,\mathrm{d}z = \frac{1}{k}$, chaque nouvelle dimension apporte un facteur $\frac{1}{k}$&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \operatorname{Vol}\_k(\Delta\_k) = \frac{1}{k} \times \operatorname{Vol}\_{k-1}(\Delta\_{k-1}) = \frac{1}{k} \times \frac{1}{k-1} \times \cdots \times \frac{1}{3} \times \frac{1}{2} \times 1 = \mathbf{\frac{1}{k!}}
@@ -366,9 +314,10 @@ Géométriquement, les trois plans $t\_1 = t\_2$, $t\_2 = t\_3$ et $t\_1 = t\_3$
 </div>
 <p class="legende">Le cube unité éclaté en ses $3! = 6$ tétraèdres, vu dans l'axe de la grande diagonale (en pointillés)&nbsp;; en magenta, le simplexe canonique $\Delta_3$.</p>
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Pavage de l'hypercube en simplexes de permutation</div>
 
-<b>Pavage de l'hypercube en simplexes de permutation.</b> L'hypercube unité $[0, 1]^k$ est partitionné (à des hyperplans diagonaux $t\_i = t\_j$ de volume nul près) en $k!$ simplexes isométriques $D\_\sigma$ indexés par les permutations $\sigma \in \mathfrak{S}\_k$&nbsp;:
+L'hypercube unité $[0, 1]^k$ est partitionné (à des hyperplans diagonaux $t\_i = t\_j$ de volume nul près) en $k!$ simplexes isométriques $D\_\sigma$ indexés par les permutations $\sigma \in \mathfrak{S}\_k$&nbsp;:
 
 <p style="text-align:center;overflow-x:auto;">
 $\displaystyle D_\sigma = \left\{ (t_1, \dots, t_k) \in [0, 1]^k \;\middle|\; 0 \le t_{\sigma(1)} \le t_{\sigma(2)} \le \dots \le t_{\sigma(k)} \le 1 \right\}$
@@ -376,7 +325,7 @@ $\displaystyle D_\sigma = \left\{ (t_1, \dots, t_k) \in [0, 1]^k \;\middle|\; 0 
 
 Chacun de ces $k!$ simplexes a exactement le même volume, qui vaut donc la $k!$-ième partie du volume de l'hypercube&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 \operatorname{Vol}\_k(\Delta_k) = \int_{0 \le t_1 \le t_2 \le \dots \le t_k \le 1} \mathrm{d}t_1\\,\mathrm{d}t_2\cdots\mathrm{d}t_k = \frac{1}{k!}
@@ -388,7 +337,7 @@ $$
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Pour toute permutation $\sigma \in \mathfrak{S}\_k$, l'application linéaire $\Phi\_\sigma : (t\_1, \dots, t\_k) \mapsto (t\_{\sigma(1)}, \dots, t\_{\sigma(k)})$ ne fait qu'échanger les noms des axes de coordonnées orthogonaux du cube. C'est une isométrie (sa matrice est une matrice de permutation, donc orthogonale) qui conserve les volumes, et qui envoie bijectivement le secteur $D\_\sigma$ sur le simplexe canonique $\Delta\_k = D\_{\mathrm{id}}$.
 
@@ -495,7 +444,7 @@ On reconnaît au passage la formule du binôme&nbsp;: $\left(1 + \frac{1}{n}\rig
 
 **En dimension $n$**, l'hypercube dilaté $\left[0, 1 + \frac{1}{n}\right]^n$ se découpe de la même façon en $2^n$ pavés. Un pavé de la **couche $k$** est obtenu en choisissant les $k$ axes (parmi $n$) le long desquels il mesure $\frac{1}{n}$&nbsp;: il y en a $\binom{n}{k}$, chacun de volume $\frac{1}{n^k}$. (En 3D, par exemple, les $3$ baguettes correspondent aux $\binom{3}{2} = 3$ façons de choisir $2$ axes parmi $3$.) Le volume total de la couche $k$ vaut donc&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 V\_{n,k} = \binom{n}{k}\frac{1}{n^k} = \frac{n(n-1)\cdots(n-k+1)}{k!\\;n^k} = \frac{1}{k!}\left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right) \xrightarrow[n \to +\infty]{} \mathbf{\frac{1}{k!}}
@@ -866,7 +815,7 @@ $$
 
 Le second morceau est la tranche $[1, b]$ décalée en multipliant par $a$&nbsp;: il a donc la même aire, $\mathcal{A}(1, b)$. D'où&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 $$
 \mathcal{A}(1, ab) = \mathcal{A}(1, a) + \mathcal{A}(1, b).
@@ -1022,7 +971,7 @@ $$
 
 ce qui se lit&nbsp;: «&nbsp;la quantité à l'instant $t$ est la quantité initiale plus tout ce qui a été produit entre $0$ et $t$&nbsp;». On ne connaît pas $L$ sous l'intégrale... alors **remplaçons-la par sa propre expression**, et recommençons&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 L(t) = 1 + \int\_0^t \mathrm{d}t\_1 + \int\_0^t \mathrm{d}t\_1 \int\_0^{t\_1} \mathrm{d}t\_2 + \int\_0^t \mathrm{d}t\_1 \int\_0^{t\_1} \mathrm{d}t\_2 \int\_0^{t\_2} \mathrm{d}t\_3 + \cdots
@@ -1048,11 +997,11 @@ $\displaystyle \mathrm{i}\,\partial_t \hat U_I(t, t') = \hat H_I(t)\,\hat U_I(t,
 
 C'est la même équation que $L' = L$, à deux différences près&nbsp;: un facteur $-\mathrm{i}$, et surtout le fait que $\hat H\_I(t)$ est un **opérateur** (penser à une matrice) qui dépend du temps. On l'écrit sous forme intégrale, $\hat U\_I(t, t') = \hat{\mathbb{1}} - \mathrm{i}\int\_{t'}^{t} \mathrm{d}t\_1 \\, \hat H\_I(t\_1)\\,\hat U\_I(t\_1, t')$, puis on itère exactement comme Picard (voir les notes de lecture [TQC 6](/physique/tqc/gifted_amateur/tqc6/#théorie-des-perturbations-et-équation-de-dyson) et [TQC 7](/physique/tqc/gifted_amateur/tqc7/#la-série-de-dyson))&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 La **série de Dyson** est le développement de l'opérateur d'évolution en puissances de l'interaction $\hat{H}\_I$&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 \hat U_I(t, t') = \hat{\mathbb{1}} + \sum_{n=1}^{+\infty} (-\mathrm{i})^n \int_{t'}^{t}\mathrm{d}t_1 \int_{t'}^{t_1}\mathrm{d}t_2 \cdots \int_{t'}^{t_{n-1}}\mathrm{d}t_n \\; \hat H_I(t_1)\hat H_I(t_2)\cdots\hat H_I(t_n)
@@ -1107,11 +1056,11 @@ C'est comme pour les rotations d'un livre&nbsp;: tourner d'un quart de tour auto
 
 Regardons ce qui se passe à l'ordre $n = 2$, sur le carré des temps $[t', t]^2$. Dyson n'intègre que sur le triangle causal $t\_1 \ge t\_2$, avec l'intégrande $\hat H\_I(t\_1)\hat H\_I(t\_2)$ (le plus récent à gauche). Pour étendre l'intégrale à tout le carré, il faut que l'autre triangle, où $t\_2 > t\_1$, contienne lui aussi le produit **rangé chronologiquement**, soit $\hat H\_I(t\_2)\hat H\_I(t\_1)$. C'est exactement ce que fait l'opérateur d'ordonnancement chronologique introduit par Freeman Dyson (1949) et Gian-Carlo Wick (1950)&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Pour deux instants $t\_1$ et $t\_2$, le <b>produit chronologique $T$</b> est défini par&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 T\big[\hat H_I(t_1)\hat H_I(t_2)\big] = \begin{cases}
@@ -1149,11 +1098,12 @@ Plus généralement, si $\sigma \in \mathfrak{S}\_n$ est la permutation qui rang
 
 Le produit $T[\cdots]$ ne dépend plus de l'ordre dans lequel on écrit ses arguments&nbsp;: il est **symétrique**. La symétrie de l'approche 2 est restaurée, les $n!$ simplexes de l'hypercube $[t', t]^n$ donnent tous la même contribution, et le facteur $\frac{1}{n!}$ réapparaît&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Exponentielle ordonnée dans le temps</div>
 
-<b>Exponentielle ordonnée dans le temps.</b> Pour tout $n \ge 1$, l'intégrale sur le simplexe causal vaut $\frac{1}{n!}$ fois l'intégrale sur l'hypercube complet $[t', t]^n$ du produit chronologique&nbsp;:
+Pour tout $n \ge 1$, l'intégrale sur le simplexe causal vaut $\frac{1}{n!}$ fois l'intégrale sur l'hypercube complet $[t', t]^n$ du produit chronologique&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 \int_{t'}^{t}\mathrm{d}t_1 \int_{t'}^{t_1}\mathrm{d}t_2 \cdots \int_{t'}^{t_{n-1}}\mathrm{d}t_n \\; \hat H_I(t_1)\cdots\hat H_I(t_n) = \frac{1}{n!} \int_{t'}^{t}\mathrm{d}t_1 \cdots \int_{t'}^{t}\mathrm{d}t_n \\; T\big[\hat H_I(t_1)\cdots\hat H_I(t_n)\big]
@@ -1163,7 +1113,7 @@ $$
 
 En sommant sur $n \ge 0$, l'opérateur d'évolution et la matrice de diffusion $\hat S = \hat U\_I(+\infty, -\infty)$ s'écrivent comme des **exponentielles ordonnées dans le temps**&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 \hat U_I(t, t') = T\exp\left(-\mathrm{i}\int_{t'}^{t}\mathrm{d}t_1\\,\hat H_I(t_1)\right) \quad \Longrightarrow \quad \hat{S} = T\exp\left(-\mathrm{i}\int \mathrm{d}^4x\\,\hat{\mathcal H}_I(x)\right)
@@ -1200,7 +1150,7 @@ Or les étiquettes $x\_1, \dots, x\_n$ des sommets sont des variables d'intégra
 
 Revenons à notre population qui croît génération par génération. Une hypothèse y est passée inaperçue&nbsp;: **chaque morceau de matière produit au même rythme quel que soit son âge**, dès sa naissance. Le processus ne garde aucune trace de son histoire&nbsp;; pour prévoir la suite, il suffit de connaître la quantité présente. On dit qu'il est **sans mémoire**.
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Une croissance $L$ (avec $L(0) = 1$) est **sans mémoire** lorsque, pour tous $s, t \ge 0$,
 
@@ -1255,9 +1205,10 @@ Il en va de même en dimension $k$&nbsp;: le simplexe est **rogné** près de se
 
 En résumé&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Le $\frac{1}{k!}$ est la signature commune de la causalité et de l'absence de mémoire</div>
 
-**Le $\frac{1}{k!}$ est la signature commune de la causalité et de l'absence de mémoire.** La causalité découpe le simplexe dans l'hypercube des instants&nbsp;; l'absence de mémoire garantit que toutes les histoires y pèsent pareil. Si l'on ajoute de la mémoire, le simplexe est toujours là, mais il n'est plus compté uniformément, et le $\frac{1}{k!}$ se déforme. En mécanique quantique, l'évolution d'un système isolé reste sans mémoire&nbsp;: la seule difficulté supplémentaire est l'ordre des opérateurs, que le produit chronologique $T$ suffit à régler.
+La causalité découpe le simplexe dans l'hypercube des instants&nbsp;; l'absence de mémoire garantit que toutes les histoires y pèsent pareil. Si l'on ajoute de la mémoire, le simplexe est toujours là, mais il n'est plus compté uniformément, et le $\frac{1}{k!}$ se déforme. En mécanique quantique, l'évolution d'un système isolé reste sans mémoire&nbsp;: la seule difficulté supplémentaire est l'ordre des opérateurs, que le produit chronologique $T$ suffit à régler.
 
 </div>
 
@@ -1270,7 +1221,7 @@ La croissance exponentielle, la série de Dyson, le processus de Poisson... Derr
 
 Notons $U(t)$ l'opération qui fait évoluer un système pendant une durée $t$&nbsp;: multiplication d'un capital, opérateur d'évolution quantique, probabilités de transition d'un processus aléatoire... Dire que le processus est **sans mémoire** (et que ses règles ne changent pas au cours du temps), c'est dire qu'évoluer pendant $s$, puis pendant $t$, revient à évoluer pendant $s + t$, d'un seul coup&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Une famille $(U(t))\_{t \ge 0}$ d'opérateurs est un **semi-groupe** lorsque
 
@@ -1307,7 +1258,7 @@ Ce cadre englobe en particulier les **processus de Markov**&nbsp;: un système q
 
 Même les $\frac{1}{k!}$ de la formule de Taylor viennent de là. Écrivons $f(t) = f(0) + \int\_0^t f'(t\_1)\\,\mathrm{d}t\_1$, puis recommençons avec $f'$, puis $f''$, etc.&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 f(t) = \sum\_{k=0}^{n-1} f^{(k)}(0)\\,\frac{t^k}{k!} + \int\_{t \ge t\_1 \ge \dots \ge t\_n \ge 0} f^{(n)}(t\_n)\\,\mathrm{d}t\_n \cdots \mathrm{d}t\_1.
@@ -1319,7 +1270,7 @@ Les $\frac{t^k}{k!}$ sont des volumes de simplexes, et le reste est une intégra
 
 **Une précision pour finir.** L'absence de mémoire n'est pas une propriété du phénomène seul, mais de la façon dont on le décrit. La population avec temps de maturation n'est pas sans mémoire si l'on ne suit que sa quantité totale&nbsp;; elle le redevient si l'on suit toute sa pyramide des âges, car celle-ci contient tout ce qui compte pour l'avenir.
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 **En résumé&nbsp;:** la propriété fondamentale est la loi de composition $U(t + s) = U(t)\\,U(s)$, qui impose l'exponentielle. Quand on la développe, la **causalité** se lit dans les bornes emboîtées des intégrales (les pas se succèdent dans le temps&nbsp;: on intègre sur un simplexe), et l'**absence de mémoire** dans l'intégrande (tous les pas sont identiques&nbsp;: le poids est uniforme). Le $\frac{1}{k!}$ est le volume de ce simplexe&nbsp;: la part de l'hypercube des instants qui respecte l'ordre chronologique.
 
@@ -1330,9 +1281,9 @@ Les $\frac{t^k}{k!}$ sont des volumes de simplexes, et le reste est une intégra
 
 <hr style="margin:2em 0;border:none;border-top:1px solid #cbd5e1;">
 
-<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:6px solid #970E53;border-radius:10px;padding:14px 18px;font-size:0.95em;">
-<b>Que donne la géométrie du simplexe en probabilités&nbsp;?</b><br>
+<div class="encadre">
+<div class="encadre-titre">Que donne la géométrie du simplexe en probabilités&nbsp;?</div>
 Puisque le volume du simplexe canonique $\Delta_k = \{0 \le t_1 \le \dots \le t_k \le 1\}$ vaut $\frac{1}{k!}$, tout événement aléatoire qui revient à imposer un ordre croissant entre $k$ tirages indépendants a automatiquement une probabilité égale à $\frac{1}{k!}$&nbsp;!
 
-👉 <b><a href="../../proba/simplexes_proba/">Simplexes et probabilités</a>&nbsp;:</b> découvrez comment le simplexe $\Delta_k$ résout presque sans calcul la rupture de monotonie ($\mathbb{E}[N] = \mathrm{e}$) et le problème du seuil de Gnedenko ($\mathbb{E}[M] = \mathrm{e}$).
+<b><a href="../../proba/simplexes_proba/">Simplexes et probabilités</a>&nbsp;:</b> découvrez comment le simplexe $\Delta_k$ résout presque sans calcul la rupture de monotonie ($\mathbb{E}[N] = \mathrm{e}$) et le problème du seuil de Gnedenko ($\mathbb{E}[M] = \mathrm{e}$).
 </div>

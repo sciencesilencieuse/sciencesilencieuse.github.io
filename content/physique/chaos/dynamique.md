@@ -6,7 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 @media (max-width: 480px)
 {
     #body-inner .anchor { display: none; }

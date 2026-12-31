@@ -7,9 +7,6 @@ csscommun = ["aquarelle.css"]
 +++
 
 <style>
-h2 {
-  text-align: center;
-}
 table {
   border-collapse: collapse;
   border: 0;
@@ -19,9 +16,6 @@ td, th {
   text-align: center;
   vertical-align: middle;
 }
- #gris {
-     border: 0;
-  }
 </style>
 
 

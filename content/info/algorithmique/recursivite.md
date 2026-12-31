@@ -44,11 +44,11 @@ L'arbre des appels de `somme` n'est qu'une chaîne&nbsp;: chaque appel n'en prov
 <div class="anim" data-anim="pile-appels" data-fonctions="fib,puiss"></div>
 {{< script "js/pile-appels.js" >}}
 
-<div class="quiz">
+<div class="exercice">
 
 Combien d'appels à `somme` l'expression `somme(100)` provoque-t-elle&nbsp;? Et quelle hauteur maximale la pile atteint-elle pendant le calcul de `fib(100)`&nbsp;?
 
-<details><summary>Réponse</summary>
+<details class="solution"><summary>Réponse</summary>
 
 $101$ appels, de `somme(100)` à `somme(0)`. Pour `fib(100)`, la pile ne dépasse pas $100$ appels&nbsp;: la plus longue branche descend de `fib(100)` à `fib(1)` en retirant $1$ à chaque étage. Le nombre total d'appels, lui, est astronomique (voir [plus bas](#quand-larbre-explose)).
 
@@ -57,7 +57,7 @@ $101$ appels, de `somme(100)` à `somme(0)`. Pour `fib(100)`, la pile ne dépass
 
 La pile a une taille limitée. Python refuse par défaut de dépasser environ mille appels imbriqués et lève alors une `RecursionError`&nbsp;: `somme(5000)` échoue, alors qu'une simple boucle `for` calcule la même chose sans le moindre souci.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Pour comprendre la récursivité…</div>
 
 … il faut d'abord comprendre la récursivité. Les informaticiens adorent ce genre de clin d'œil. Le système GNU doit son nom à un acronyme récursif, *GNU's Not Unix* («&nbsp;GNU n'est pas Unix&nbsp;»), dont la première lettre se déplie sans fin. Et le moteur de recherche Google, à qui l'on demande *recursion*, suggère malicieusement&nbsp;: «&nbsp;*Did you mean: recursion*&nbsp;».
@@ -84,7 +84,7 @@ def hanoi(n, depart, cible, inter):
 hanoi(3, "A", "C", "B")
 {{< /runpython >}}
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">La tour de Brahma</div>
 
 Le casse-tête est inventé en 1883 par le mathématicien Édouard Lucas, sous le pseudonyme de «&nbsp;N. Claus de Siam&nbsp;», anagramme de «&nbsp;Lucas d'Amiens&nbsp;». Il l'accompagne d'une légende&nbsp;: dans un temple de Bénarès, des prêtres déplaceraient sans relâche 64 disques d'or, et le monde finirait quand ils auraient terminé.
@@ -169,7 +169,7 @@ En géométrie, l'algorithme découpe un rectangle&nbsp;: on y retire autant de 
 
 {{< youtube-plus id="70jd0Mthyl8" ratio="16x9" width="800" shadow=true rounded=true loading="lazy" >}}
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Lamé, 1844&nbsp;: la première analyse de complexité</div>
 
 Combien de divisions l'algorithme d'Euclide demande-t-il&nbsp;? Le pire cas est atteint pour deux termes consécutifs de la suite de Fibonacci, où chaque quotient vaut $1$ et où l'on ne recule que d'un cran à chaque étape&nbsp;: essayez $89$ et $55$ dans l'animation. En 1844, Gabriel Lamé en déduit que le nombre de divisions ne dépasse jamais cinq fois le nombre de chiffres du plus petit des deux nombres. C'est souvent considéré comme le premier théorème de l'histoire de la complexité algorithmique.
@@ -267,7 +267,7 @@ On l'a vu avec le [plus grand sous-tableau](../complexite/#mathcalonlog-n-divise
 <div class="anim" data-anim="arbre-recursion"></div>
 {{< script "js/arbre-recursion.js" >}}
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Le théorème maître</div>
 
 Plus généralement, si l'on coupe en $a$ sous-problèmes de taille $n/b$ et que la combinaison coûte $\mathcal{O}(n^d)$, on compare $a$ à $b^d$&nbsp;:
@@ -353,7 +353,7 @@ print(hanoi_sans_recursivite(4))
 
 La suite des disques déplacés, $1, 2, 1, 3, 1, 2, 1, 4, 1, 2, 1, 3\ldots$, est la «&nbsp;suite de la règle&nbsp;»&nbsp;: elle donne la hauteur des graduations d'une règle, plus longues aux centimètres, moyennes aux demi-centimètres, courtes aux millimètres. Le grand disque ne bouge qu'une fois, au milieu&nbsp;; les deux moitiés de la suite, de part et d'autre, sont deux copies de la solution pour $n-1$ disques. La récursivité était là depuis le début, dessinée dans la règle.
 
-<div class="encadre retenir">
+<div class="encadre">
 <div class="encadre-titre">À retenir</div>
 
 - Une fonction récursive a deux ingrédients&nbsp;: un **cas de base**, résolu directement, et des **appels sur des problèmes plus petits**, qui s'en rapprochent.

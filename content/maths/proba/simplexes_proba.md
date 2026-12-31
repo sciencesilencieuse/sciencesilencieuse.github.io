@@ -6,46 +6,6 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-#grosseformule
-  {
-   overflow-x:auto;
-  }
-#correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
-#comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
-#commsum
-  {
-    color: #004D80;
-  }
-#correcsum
-  {
-    color: #006C65;
-  }
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 .svg-container {
     position: relative;
     margin-left: auto;
@@ -70,14 +30,6 @@ details:not(.encadre) > summary:first-of-type {
 details[open]:not(.encadre) > summary:first-of-type {
   list-style-type: disclosure-open;
 }
-.legende
-{
-    text-align: center;
-    font-size: 0.9em;
-    color: #64748b;
-    font-style: italic;
-    margin-top: -0.6em;
-}
 </style>
 
 
@@ -96,9 +48,10 @@ En probabilités, cette propriété produit un effet spectaculaire. Tirons $k$ n
 
 ### Le jeu des tirages croissants
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Énoncé du problème</div>
 
-<b>Énoncé du problème.</b> On tire successivement des nombres aléatoires $U\_1, U\_2, U\_3, \dots$ de manière indépendante et uniforme sur l'intervalle $[0, 1]$. On continue les tirages tant que les nombres tirés forment une suite croissante ($U\_1 \le U\_2 \le U\_3 \le \dots$), et l'on s'arrête dès qu'un tirage est strictement inférieur au précédent.<br>
+On tire successivement des nombres aléatoires $U\_1, U\_2, U\_3, \dots$ de manière indépendante et uniforme sur l'intervalle $[0, 1]$. On continue les tirages tant que les nombres tirés forment une suite croissante ($U\_1 \le U\_2 \le U\_3 \le \dots$), et l'on s'arrête dès qu'un tirage est strictement inférieur au précédent.<br>
 Notons $N$ le nombre total de tirages effectués au moment de l'arrêt&nbsp;: $\displaystyle N = \min\left\\{ k \ge 2 \\;\middle|\\; U\_k < U\_{k-1} \right\\}$.
 
 <b>Question&nbsp;:</b> En moyenne, combien de nombres doit-on tirer avant que la croissance ne se brise&nbsp;? Autrement dit, que vaut l'espérance $\mathbb{E}[N]$&nbsp;?
@@ -136,11 +89,11 @@ Notons $N$ le nombre total de tirages effectués au moment de l'arrêt&nbsp;: $\
 
 Avant même de calculer les probabilités liées aux $U\_i$, rappelons une identité très générale et extrêmement commode pour toute variable aléatoire $N$ à valeurs dans les entiers naturels ($\mathbb{N}$)&nbsp;: au lieu de calculer $\mathbb{E}[N] = \sum\_{k=1}^{+\infty} k\\,\mathbb{P}(N = k)$, on peut exprimer l'espérance comme la **somme des probabilités de survie** $\mathbb{P}(N > k)$.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Pourquoi a-t-on $\mathbb{E}[N] = \sum\_{k=0}^{+\infty} \mathbb{P}(N > k)$&nbsp;? Parce que tout entier $m \ge 1$ est la somme de $m$ fois le nombre $1$ ($m = \sum\_{k=0}^{m-1} 1$). Écrivons les termes de la somme $\sum\_{m=1}^{+\infty} m\\,\mathbb{P}(N = m)$ sous forme d'un tableau triangulaire et sommons colonne par colonne plutôt que ligne par ligne&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 \begin{aligned}
@@ -174,13 +127,13 @@ Or, comme les variables $U\_1, \dots, U\_k$ sont indépendantes et uniformément
 
 La probabilité que l'expérience survive au-delà du tirage $k$ est donc tout simplement le **volume du simplexe canonique $\Delta\_k$**&nbsp;!
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Pour tout entier $k \ge 0$, la probabilité que les $k$ premiers tirages uniformes soient croissants vaut $\displaystyle \mathbb{P}(N > k) = \operatorname{Vol}\_k(\Delta\_k) = \frac{1}{k!}$.
 
 Le nombre moyen de tirages avant la première baisse vaut donc exactement $\mathrm{e}$&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 \mathbb{E}[N] = \sum_{k=0}^{+\infty} \mathbb{P}(N > k) = \sum_{k=0}^{+\infty} \frac{1}{k!} = 1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \cdots = \mathrm{e} \approx 2,71828
@@ -206,9 +159,10 @@ Et la probabilité de s'arrêter exactement au $k$-ième tirage ($k \ge 2$) vaut
 
 Changeons maintenant complètement la règle d'arrêt, tout en conservant la même suite de tirages uniformes $U\_1, U\_2, \dots \in [0, 1]$.
 
-<div id="def">
+<div class="bloc bloc-def">
+<div class="bloc-titre">Énoncé du problème (Gnedenko / Forsythe)</div>
 
-<b>Énoncé du problème (Gnedenko / Forsythe).</b> On tire des variables aléatoires $U\_1, U\_2, U\_3, \dots$ indépendantes et uniformes sur $[0, 1]$ et on les additionne au fur et à mesure. On s'arrête dès que la **somme cumulée dépasse strictement $1$**.<br>
+On tire des variables aléatoires $U\_1, U\_2, U\_3, \dots$ indépendantes et uniformes sur $[0, 1]$ et on les additionne au fur et à mesure. On s'arrête dès que la **somme cumulée dépasse strictement $1$**.<br>
 Notons $M$ le nombre de tirages nécessaires pour franchir le seuil $1$&nbsp;: $\displaystyle M = \min\left\\{ k \ge 1 \\;\middle|\\; U\_1 + U\_2 + \dots + U\_k > 1 \right\\}$.
 
 <b>Question&nbsp;:</b> Que vaut le nombre moyen de tirages $\mathbb{E}[M]$&nbsp;?
@@ -310,7 +264,7 @@ On pourrait calculer son volume en empilant des tranches, comme pour $\Delta\_k$
 Pourquoi ce coin $\Omega\_k$ a-t-il exactement le même volume $\frac{1}{k!}$ que notre simplexe ordonné $\Delta\_k = \\{0 \le t\_1 \le t\_2 \le \dots \le t\_k \le 1\\}$&nbsp;?
 Associons à tout $k$-uplet d'incréments $(u\_1, u\_2, \dots, u\_k)$ la suite de ses **sommes cumulées** $(t\_1, t\_2, \dots, t\_k)$&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \begin{cases}
@@ -357,7 +311,7 @@ $$
 </div>
 <p class="legende">Le cisaillement $t_1 = u_1$, $t_2 = u_1 + u_2$ fait glisser chaque tranche verticale du coin $\Omega_2$ vers le haut, d'autant plus qu'elle est à droite&nbsp;: les tranches gardent leur longueur, et le coin devient le triangle $\Delta_2$.</p>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Analysons cette transformation linéaire $\Psi : (u\_1, \dots, u\_k) \mapsto (t\_1, \dots, t\_k)$&nbsp;:
 <ol>
@@ -386,7 +340,7 @@ Généralisons le problème en notant $m(x)$ le nombre moyen de tirages uniforme
 $\displaystyle m(x) = \mathbb{E}[M_x], \qquad \text{où}$ $\displaystyle \quad M_x = \min\left\{ k \ge 1 \;\middle|\; U_1 + \dots + U_k > x \right\}$
 </p>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Suivons ce qui se passe lors du **tout premier tirage** $U\_1 = u \in [0, 1]$&nbsp;:
 <ul>
@@ -396,7 +350,7 @@ Suivons ce qui se passe lors du **tout premier tirage** $U\_1 = u \in [0, 1]$&nb
 
 En intégrant sur toutes les valeurs possibles $u \in [0, 1]$ du premier tirage uniforme, l'espérance conditionnelle donne&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 m(x) = \int_0^x \big(1 + m(x - u)\big)\\,\mathrm{d}u + \int_x^1 1\\,\mathrm{d}u = \underbrace{\int_0^1 1\\,\mathrm{d}u}\_{=\\,1} + \int_0^x m(x - u)\\,\mathrm{d}u
@@ -406,7 +360,7 @@ $$
 
 En posant $t = x - u$ dans l'intégrale, on obtient l'**équation intégrale de renouvellement** (identique à l'équation de Picard-Dyson vue [ici](../../geometrie/simplexes/#itération-de-picard))&nbsp;:
 
-<div id="grosseformule" style="margin-top:-0.5em;margin-bottom:-0.5em;">
+<div class="gros" style="margin-top:-0.5em;margin-bottom:-0.5em;">
 
 $$
 \forall x \in [0, 1], \qquad m(x) = 1 + \int_0^x m(t)\\,\mathrm{d}t
@@ -495,8 +449,8 @@ $$
 
 Conséquence&nbsp;: $m$ cesse d'être une exponentielle. Entre $1$ et $2$, on vérifie que $m(x) = \mathrm{e}^x - (x - 1)\\,\mathrm{e}^{x-1}$, d'où $m(2) = \mathrm{e}^2 - \mathrm{e} \approx 4,67$. Et pour les grands seuils, $m(x) \approx 2x + \frac{2}{3}$&nbsp;: chaque tirage fait avancer de $\frac{1}{2}$ en moyenne, d'où environ $2x$ tirages, plus une petite correction due au dépassement final (le bloc ci-dessous explique cette allure et l'origine du $\frac{2}{3}$).
 
-<details style="background-color:#F4F4F4;border-radius:8px;padding:8px 15px;margin-bottom:1em;">
-<summary>Pour aller plus loin&nbsp;: l'allure de $m(x)$, sa rupture de pente en $1$ et l'origine du $\frac{2}{3}$</summary>
+<details class="encadre calcul">
+<summary class="encadre-titre">Pour aller plus loin&nbsp;: l'allure de $m(x)$, sa rupture de pente en $1$ et l'origine du $\frac{2}{3}$</summary>
 
 <div style="margin-top:0.5em;">
 

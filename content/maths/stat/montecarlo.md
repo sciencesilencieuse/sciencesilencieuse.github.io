@@ -4,186 +4,7 @@ date = 2021-03-06T14:20:50+01:00
 weight = 2
 +++
 
-<style>
-mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; }
-#grosseformule
-{
-    overflow-x: auto;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
-.bloc
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid;
-    border-radius: 12px;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.bloc-titre
-{
-    font-weight: bold;
-    margin-bottom: 0.3em;
-}
-.bloc-def { border-color: #004D80; background: #EEF4FA; }
-.bloc-prop { border-color: #C2770B; background: #FDF6EC; }
-.bloc-theo { border-color: #970E53; background: #FBF1F5; }
-.bloc-preuve { border-color: #64748B; background: #F1F5F9; }
-.bloc-def > .bloc-titre { color: #004D80; }
-.bloc-prop > .bloc-titre { color: #C2770B; }
-.bloc-theo > .bloc-titre { color: #970E53; }
-.bloc-preuve > .bloc-titre { color: #475569; }
-.encadre
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #006C65;
-    border-radius: 12px;
-    background: #F3F8F7;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.encadre-titre
-{
-    font-weight: bold;
-    color: #006C65;
-    margin-bottom: 0.3em;
-}
-details.encadre > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.encadre > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.encadre > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.encadre[open] > summary::before
-{
-    content: "\25BE\00A0";
-}
-.exercice
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    border: 2px solid #6B4FA0;
-    border-radius: 12px;
-    background: #F6F3FA;
-    padding: 0.6em 1.3em 0.4em 1.3em;
-}
-.exercice-titre
-{
-    font-weight: bold;
-    color: #6B4FA0;
-    margin-bottom: 0.3em;
-}
-details.exercice > summary
-{
-    display: block;
-    cursor: pointer;
-    list-style: none;
-}
-details.exercice > summary::-webkit-details-marker
-{
-    display: none;
-}
-details.exercice > summary::before
-{
-    content: "\25B8\00A0";
-}
-details.exercice[open] > summary::before
-{
-    content: "\25BE\00A0";
-}
-details.solution > summary
-{
-    cursor: pointer;
-    color: #6B4FA0;
-    font-style: italic;
-}
-.fig
-{
-    max-width: 40rem;
-    margin: 1.4em auto;
-    text-align: center;
-}
-.fig > svg
-{
-    display: block;
-    margin: 0 auto;
-    width: 100%;
-    max-width: 460px;
-    height: auto;
-}
-.fig-ctl
-{
-    margin: 0.4em 0 0.2em;
-    text-align: center;
-}
-.fig-ctl label
-{
-    display: block;
-}
-.fig-ctl select
-{
-    font-size: 1em;
-    padding: 0.1em 0.4em;
-}
-.fig-ctl button
-{
-    font-size: 0.9em;
-    padding: 0.1em 0.7em;
-    margin: 0.15em 0.1em;
-    border: 2px solid #004D80;
-    border-radius: 8px;
-    background: #EEF4FA;
-    color: #004D80;
-    cursor: pointer;
-}
-.fig-val
-{
-    font-size: 0.95em;
-    color: #334155;
-    margin: 0.2em 0;
-}
-.tbl
-{
-    border-collapse: collapse;
-    margin: 0.6em auto;
-    font-size: 0.95em;
-    max-width: 100%;
-}
-.tbl td, .tbl th
-{
-    border-bottom: 1px solid #C7DDDC;
-    padding: 0.2em 0.6em;
-    text-align: right;
-}
-.tbl th
-{
-    text-align: left;
-    font-weight: normal;
-}
-.tbl tr:first-child th
-{
-    font-weight: bold;
-    vertical-align: bottom;
-}
-.tbl tr:first-child th:not(:first-child)
-{
-    text-align: right;
-}
-</style>
+
 
 # Monte Carlo
 
@@ -388,7 +209,7 @@ On obtient $C_A=\pu{1,250e-2 mol*L-1}$.
 
 La formule de propagation des incertitudes donne alors&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \begin{aligned}
@@ -403,7 +224,7 @@ $$
 
 Finalement, en ne gardant qu'un seul chiffre significatif pour l'incertitude-type&nbsp;:
 
-<div id="grosseformule" style="border:solid red 2px;width:fit-content;margin:auto;padding:0 10px; border-radius: 5px;">
+<div class="gros" style="border:solid red 2px;width:fit-content;margin:auto;padding:0 10px; border-radius: 5px;">
 $$C_A=(1,250 \pm 0,009)\cdot 10^{-2}\; \pu{mol*L-1}$$
 </div>
 

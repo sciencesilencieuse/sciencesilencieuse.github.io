@@ -10,11 +10,6 @@ h2 a
 {
 color: inherit !important;
 }
-.tableau-large
-{
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
 .tableau-large table
 {
     min-width: 36rem;
@@ -38,9 +33,9 @@ color: inherit !important;
     font-size: 0.95em;
     padding: 0.15em 0.7em;
     margin: 0.2em 0.2em 0.2em 0;
-    border: 2px solid #004D80;
-    border-radius: 8px;
-    background: #EEF4FA;
+    border: 1.5px solid #004D80;
+    border-radius: 999px;
+    background: #fff;
     color: #004D80;
     cursor: pointer;
 }

@@ -31,7 +31,7 @@ On verra que oui, et qu'à chaque choix d'axiomes correspond une famille de grap
 
 Nous cherchons l'équivalent en logique modale des tautologies pour le calcul des propositions&nbsp;; des formules vraies dans tous les modèles, ou plutôt dans toute une classe de modèles car comme on va le voir, la topologie d'un modèle contraint la vérité à l'intérieur de celui-ci.
 
-<div class="def">
+<div class="bloc bloc-def">
 
 La <b>logique de la classe $\mathscr{C}$</b> est la classe de toutes les formules qui sont valides dans tous les systèmes de transition de $\mathscr{C}$&nbsp;: $\mathbb{Log}_\mathscr{C}=\set{\phi|\text{pour tout }\mathcal{S}\in\mathscr{C},\mathcal{S}\Vdash^{\forall a,\forall \mathcal{V}} \phi}$
 
@@ -50,7 +50,7 @@ Cette logique doit contenir toutes les formules qui sont des tautologies du calc
 
 Pour déterminer de nouvelles tautologies en calcul des propositions, on a utilisé des systèmes de déduction (à la Hilbert, déduction naturelle, calcul des séquents). La modalité complique un peu les choses et seul le système à la Hilbert va pouvoir s'adapter facilement.
 
-<div class="def">
+<div class="bloc bloc-def">
 
 <ul>
 <li>Un <b>axiome</b> est une formule.</li>
@@ -60,7 +60,7 @@ Pour déterminer de nouvelles tautologies en calcul des propositions, on a utili
 </div>
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Soient $I$ un ensemble non vide, $\phi$ une formule et $\textbf{S}$ un système formel.<br>
 Une <b>preuve</b> de la formule $\varphi$ dans le système formel $\textbf{S}$ est une suite finie de formules $\langle\varphi_1,\varphi_2,\ldots,\varphi_n\rangle$ telle que&nbsp;:
@@ -80,7 +80,7 @@ Une <b>preuve</b> de la formule $\varphi$ dans le système formel $\textbf{S}$ e
 </div>
 
 
-<div class="exemple">
+<div class="bloc bloc-ex">
 <p><b>Exemple.</b> Prenons pour $\textbf{S}$ l'ensemble des tautologies du calcul des propositions. Voici, sous forme d'arbre, une preuve de $\Box (\Diamond  \phi\rightarrow(\Diamond \phi\lor\neg\Diamond \phi))$&nbsp;: on part d'une tautologie, on y substitue $\Diamond Q$ à $P$, on applique la nécessitation, puis on substitue $\phi$ à $Q$.</p>
 <div class="defile">
 $$
@@ -99,7 +99,7 @@ $$
 </div>
 </div>
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Soient $\textbf{S}$ un système formel et $\Gamma$ un ensemble de formules appelées hypothèses.<br>
 On écrit $\Gamma\vdash_\textbf{S}\phi$ s'il existe un ensemble fini de formules $\set{\psi_1,\psi_2,\ldots,\psi_n}\subseteq\Gamma$ tel que la formule $(\psi_1\land\psi_2\land\ldots\land\psi_n)\rightarrow\phi$ puisse être prouvée dans le système formel $\textbf{S}$. Autrement dit le séquent $\vdash_\textbf{S}(\psi_1\land\psi_2\land\ldots\land\psi_n)\rightarrow\phi$ est vérifié pour un nombre fini de formules bien choisies de $\Gamma$.
@@ -117,7 +117,7 @@ Si on pouvait faire comme en logique des propositions, prouver $\phi\vdash_\text
 ### Le système K
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Le système $\textbf{K}$ est le plus petit système formel qui contient&nbsp;:
 <ul>
@@ -128,21 +128,21 @@ Le système $\textbf{K}$ est le plus petit système formel qui contient&nbsp;:
 </div>
 
 
-<div class="theo">
+<div class="bloc bloc-theo">
 
 Le système $\textbf{K}$ est **minimal** en ce sens que ses axiomes sont valides dans tout système de transition&nbsp;: il n'impose aucune contrainte à la forme du graphe.
 
 </div>
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Pour tout modèle $\mathcal{M}=\langle\mathcal{S},\mathcal{V}\rangle$ et tout nœud $a$, si $a\Vdash\Box(P\rightarrow Q)$ et $a\Vdash\Box P$, cela signifie que pour tout nœud $b$ tel que $a\longrightarrow b$, $b\Vdash P\rightarrow Q$ et $b\Vdash P$, par conséquent $b\Vdash Q$ et donc $a\Vdash \Box Q$.<br> Cela montre que l'axiome $\text{(K)}$ est valide dans tous les systèmes de transition.
 
 </div>
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Pour montrer que $P\rightarrow\Box P$ n'est pas prouvable dans $\textbf{K}$, il suffit donc de présenter un modèle (et le système $\textbf{K}$ autorise tous les systèmes de transition) où l'implication est fausse pour au moins un nœud. Or on a déjà vu un tel modèle&nbsp;:
 <div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;">
@@ -166,7 +166,7 @@ Mais ce système formel n'est pas encore suffisamment riche pour contenir toutes
 ### Logique modale normale
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Une <b>logique modale normale</b> $\mathbb{L}$ est un ensemble de formules qui contient le système formel $\textbf{K}$ et qui est clos par&nbsp;:
 <ul>
@@ -211,7 +211,7 @@ La plus petite logique modale normale est construite sur la base du système for
 ### Quelques axiomes usuels
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 $\text{(K) :}$ $\Box(P\rightarrow Q)\rightarrow(\Box P\rightarrow \Box Q)$
 
@@ -220,7 +220,7 @@ $\text{(K) :}$ $\Box(P\rightarrow Q)\rightarrow(\Box P\rightarrow \Box Q)$
 On l'a vu, l'axiome $\text{(K)}$ est à la base des logiques modales normales.
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 $\text{(D) :}$ $\Box P\rightarrow \Diamond P$
 
@@ -232,7 +232,7 @@ $\text{(D)}$ est parfois appelé axiome de consistance.
 [Comme on l'a vu plus tôt](../syntaxe-semantique/#nbd), un système de transition qui valide $\text{(D)}$ n'admet **pas d'impasse**. Autrement dit, les arcs doivent être **non bornés à droite**.
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 $\text{(T) :}$ $\Box P\rightarrow P$
 
@@ -247,7 +247,7 @@ On voit au passage qu'un axiome n'est pas une vérité universelle mais un **cho
 Et [nous avons vu](../syntaxe-semantique/#refl) qu'un système de transition valide $\text{(T)}$ si et seulement si ce système est **réflexif**. $\text{(T)}$ est donc aussi l'axiome de réflexivité.
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 $\text{(B) :}$ $P\rightarrow \Box\Diamond P$
 
@@ -261,7 +261,7 @@ En logique doxastique&nbsp;: si $P$ est avéré, alors je crois que je ne crois 
 Et [nous avons vu](../syntaxe-semantique/#syme) qu'un système de transition valide $\text{(B)}$ si et seulement si ce système est **symétrique**. $\text{(B)}$ est donc aussi l'axiome de symétrie.
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 $\text{(4) :}$ $\Box P\rightarrow \Box\Box P$
 
@@ -275,7 +275,7 @@ On appelle $\text{(4)}$ l'axiome d'introspection positive dans le cadre de la lo
 Et [nous avons vu](../syntaxe-semantique/#trans) qu'un système de transition valide $\text{(4)}$ si et seulement si ce système est **transitif**. $\text{(4)}$ est donc aussi l'axiome de transitivité.
 
 
-<div class="def">
+<div class="bloc bloc-def">
 
 $\text{(5) :}$ $\Diamond P\rightarrow \Box\Diamond P$
 
@@ -319,7 +319,7 @@ Cette nomenclature hétéroclite, où des lettres côtoient des chiffres, est un
 
 En prenant ensemble les formules $\text{(5)}$ et $\text{(T)}$, on regarde des systèmes de transition à la fois **euclidiens** et **réflexifs**. Or la conjonction de ces deux propriétés est équivalente à la conjonction des trois propriétés d'une relation d'équivalence&nbsp;!
 
-<div class="theo">
+<div class="bloc bloc-theo">
 
 Un système de transition est à la fois **euclidien** et **réflexif** si et seulement s'il est à la fois **réflexif**, **symétrique** et **transitif**.
 
@@ -327,7 +327,7 @@ Un système de transition est à la fois **euclidien** et **réflexif** si et se
 
 Autrement dit, un graphe euclidien et réflexif est en fait ni plus ni moins qu'un graphe dans lequel la relation d'accessibilité est une **relation d'équivalence** (relation définie par les trois propriétés réflexivité, symétrie et transitivité).
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 <ul>
 <li>$\Rightarrow$&nbsp;:<br>
 <ul>
@@ -352,7 +352,7 @@ Autrement dit, un graphe euclidien et réflexif est en fait ni plus ni moins qu'
 
 Par la suite, nous confondrons un système formel et la logique qu'il induit par clôture. Les systèmes formels qu'on va introduire sont tous des extensions du système $\textbf{K}$.
 
-<div class="def">
+<div class="bloc bloc-def">
 
 <div style="pos:relative;margin-right:auto;margin-left:auto;width:fit-content;">
 <ul>
@@ -374,7 +374,7 @@ Par la suite, nous confondrons un système formel et la logique qu'il induit par
 
 Convainquons-nous dans un premier temps que ces axiomes apportent bien quelque chose de plus en montrant par exemple que la logique $\textbf{KB}$ ne permet pas de prouver l'axiome $\text{(4)}$.
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Comme $\text{(B)}$ est vraie dans tout système de transition symétrique, il suffit de trouver un modèle symétrique où au moins un nœud ne satisfait pas $\text{(4)}=\Box P\rightarrow\Box\Box P$ pour montrer que $\textbf{K4}\not\subseteq \textbf{KB}$.
 <div style="position:relative;width:350px;max-width:100%;margin-left:auto;margin-right:auto;">
@@ -386,7 +386,7 @@ Comme $P$ est satisfait dans tous les successeurs de $a$, $a\Vdash\Box P$. Mais 
 
 De même, montrons que $\textbf{KTB}$ ne peut prouver ni $\text{(4)}$ ni $\text{(5)}$.
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 $\text{(T)}$ et $\text{(B)}$ seront vraies ensemble dans tout système de transition à la fois réflexif et symétrique. Exhibons un tel modèle où au moins un nœud ne satisfait ni $\text{(4)}=\Box P\rightarrow\Box\Box P$ ni $\text{(5)}=\Diamond P\rightarrow\Box\Diamond P$.
 <div style="position:relative;width:600px;max-width:100%;margin-left:auto;margin-right:auto;">
@@ -398,13 +398,13 @@ On constate que dans ce modèle réflexif et symétrique, $a$ ne satisfait pas $
 
 Il reste à comparer ces systèmes entre eux.
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>Un système formel $\textbf{S}$ <b>se réduit à</b> $\textbf{S'}$, noté $\textbf{S}≤\textbf{S'}$, si tout ce qui est prouvable dans $\textbf{S}$ l'est aussi dans $\textbf{S'}$.</p>
 </div>
 
 Ajouter des axiomes ne peut que faire prouver davantage&nbsp;: on a donc gratuitement $\textbf{K}≤\textbf{KD}$, $\textbf{K4}≤\textbf{S4}$, $\textbf{KB}≤\textbf{KTB}$, etc. D'autres réductions sont moins visibles, parce que l'axiome à retrouver ne figure pas dans la liste.
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <ul>
 <li>$\textbf{KD}≤\textbf{KT}$&nbsp;: l'axiome $\text{(D)}$ se prouve à partir de $\text{(T)}$.</li>
 <li>$\textbf{KTB}≤\textbf{S5}$, $\textbf{S4}≤\textbf{S5}$ et $\textbf{KB4}≤\textbf{S5}$&nbsp;: les axiomes $\text{(B)}$ et $\text{(4)}$ se prouvent à partir de $\text{(T)}$ et $\text{(5)}$.</li>
@@ -427,7 +427,7 @@ Le projet est maintenant de préciser le rapport entre axiomatique et sémantiqu
 Dit autrement, on doit pouvoir déduire du système formel **tout le vrai** (**complétude**) et **rien que le vrai** (**correction**).
 
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>Soient $\mathscr{C}$ une classe de systèmes de transition et $\mathbb{L}$ une logique modale normale.</p>
 <ul>
 <li>$\mathbb{L}$ est <b>correcte</b> pour $\mathscr{C}$ si tout ce qu'elle prouve est valide dans $\mathscr{C}$&nbsp;: si $\vdash_\mathbb{L}\phi$ alors $\models_{\mathscr{C}}\phi$.</li>
@@ -437,7 +437,7 @@ Dit autrement, on doit pouvoir déduire du système formel **tout le vrai** (**c
 
 Le résultat central du chapitre tient en un tableau.
 
-<div class="theo">
+<div class="bloc bloc-theo">
 <p>Chacun des onze systèmes est <b>correct et fortement complet</b> pour la classe de graphes que dessinent ses axiomes&nbsp;:</p>
 <div class="tableau-large">
 <table class="tab-recap">
@@ -475,7 +475,7 @@ C'est la partie difficile, et l'idée qui en vient à bout est l'une des plus jo
 
 **Des mondes faits de formules.** L'astuce, due à Leon Henkin (1949), est de modeler les nœuds directement à partir d'ensembles de formules&nbsp;! La sémantique détourne ainsi la syntaxe à son profit en donnant vie à une sorte de Golem syntaxique. Encore faut-il que ces ensembles se comportent comme de vrais mondes, où toute question a une réponse. On prend donc des ensembles **maximaux consistants**&nbsp;: consistants, mais auxquels on ne peut plus rien ajouter sans les rendre contradictoires. Un tel ensemble contient, pour chaque formule $\phi$, soit $\phi$ soit $\neg\phi$. Et tout ensemble consistant peut être complété en un ensemble maximal consistant (c'est le **lemme de Lindenbaum**&nbsp;: on passe en revue toutes les formules une à une, en ajoutant chacune ou sa négation).
 
-<div class="def">
+<div class="bloc bloc-def">
 <p>Le <b>modèle canonique</b> d'une logique modale normale $\mathbb{L}$ est défini ainsi&nbsp;:</p>
 <ul>
 <li>ses nœuds sont les ensembles maximaux $\mathbb{L}$-consistants&nbsp;;</li>

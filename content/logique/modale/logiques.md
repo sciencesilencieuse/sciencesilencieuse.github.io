@@ -22,7 +22,7 @@ css = "logique.css"
 </div>
 
 
-<div class="def">
+<div class="bloc bloc-def">
 <i>Petit condensé de logique modale&nbsp;:</i>
 
 En logique modale, un "<b>monde possible</b>" contient les propositions qui sont vraies dans ce monde. Il correspond à un modèle du calcul des propositions (à une ligne d'une table de vérité). Ces mondes possibles sont connectés entre eux par des <b>relations d'accessibilité</b>, et les <b>opérateurs de modalité</b> permettent d'explorer ces relations. Si $P$ est vraie dans tous les mondes accessibles depuis le monde $a$, alors on écrit $a\Vdash \Box P$ et si $P$ est vraie dans au moins un de ces mondes, on utilise $a\Vdash \Diamond P$. Un modèle de la logique modale est alors un <b>graphe orienté</b>, appelé système de transition ou structure de Kripke.
@@ -92,7 +92,7 @@ Avec l'implication stricte (implication ordinaire renforcée de la nécessité),
 
 ![](/implicationstricte.png?width=450px)
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 Le métaphysicien Charles Hartshorne a produit une "preuve" de l'existence de Dieu qui repose sur la logique $\textbf{{KB}}$ et qui nécessite un théorème de la logique modale $\vdash_\textbf{K} \Box(P\rightarrow Q)\rightarrow(\Diamond P\rightarrow\Diamond Q)$, l'axiome d'Anselme $G\rightarrow\Box G$ (si Dieu existe, il est nécessaire que Dieu existe) et l'axiome de Leibniz $\Diamond G$ (il est possible que Dieu existe).
 <p><b>Lemme 1</b>&nbsp;: si Dieu est possible, il est possible qu'il soit nécessaire.</p>
@@ -196,7 +196,7 @@ Le système formel correspondant est donc $\textbf{KD}$ et la classe de système
 Plusieurs paradoxes découlent de cette formalisation de l'obligation et de la permission. Penchons-nous d'abord sur le **paradoxe de Ross** (dû à... Ross).<br>
 L'énoncé "Il est obligatoire de poster la lettre" ($\Box P$ où $P$ correspond à poster la lettre) entraîne "il est obligatoire de poster la lettre ou de la brûler" ($\Box(P\lor B)$ où $B$ correspond à brûler la lettre). En effet $\Box P\rightarrow \Box(P\lor B)$ est prouvable sans hypothèse et est donc vérifiée en tout nœud de tout modèle de Kripke d'une logique modale normale (puisque l'axiome $\text{(D)}$ n'est même pas nécessaire à la preuve).
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 On part de la tautologie $P\rightarrow (P\lor Q)$ et de l'axiome $\text{(K)}$&nbsp;:
 <div style="position:relative;width:600px;max-width:100%;margin-left:auto;margin-right:auto">
@@ -210,7 +210,7 @@ Si l'obligation de poster une lettre implique l'obligation de la poster ou de la
 
 On rencontre un autre problème en affaiblissant une conjonction comme le montre le **paradoxe du Bon Samaritain** (dû à Prior)&nbsp;: l'énoncé "il est obligatoire qu'Alice aide Bob qui a été volé" peut se traduire par $\Box(A\land B)$ où $A$ est "Alice aide Bob" et $B$ est "Bob a été volé". Le problème est que $\Box(A\land B)\rightarrow\Box B$ est prouvable dans le système $\textbf{K}$ ($\text{(D)}$ n'est toujours pas nécessaire à la preuve).
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 On part de la tautologie $(A\land B)\rightarrow B$ et de l'axiome $\text{(K)}$&nbsp;:
 <div style="position:relative;width:620px;max-width:100%;margin-left:auto;margin-right:auto">
@@ -238,7 +238,7 @@ Le **dilemme du libre choix** (étudié par von Wright, puis par Kamp) est une a
 "Tu peux soit dormir sur le sofa soit dans la chambre d'amis" semble impliquer que "tu peux dormir sur le sofa et tu peux dormir dans la chambre d'amis". On imagine ainsi que l'implication $\Diamond(A\lor B)\rightarrow(\Diamond A\land\Diamond B)$ est prouvable dans le système. Mais ce n'est pas le cas (voir ci-dessous). Qu'à cela ne tienne&nbsp;! Ajoutons-la aux hypothèses. Cela serait dommage de se passer d'une implication si naturelle... Mais là, patatras, tout devient possible&nbsp;! Imaginons en effet qu'il existe une quelconque possibilité $\Diamond A$, alors $\Diamond (A\lor B)$ aussi est vraie, et ce quel que soit $B$ (s'il y a un monde accessible où $A$ est vraie, alors dans ce même monde, $A\lor B$ est vraie) et grâce à notre pernicieux nouvel axiome, on déduit la vérité de $\Diamond A\land\Diamond B$ qui se réduit à celle de $\Diamond B$ (puisque par hypothèse $\Diamond A$ est vraie). On a finalement $\Diamond A\rightarrow \Diamond B$ pour tout $B$. La possibilité de $A$ rend tout possible grâce à cet axiome diabolique.
 
 
-<div class="preuve">
+<div class="bloc bloc-preuve">
 
 On prouve que $\Diamond(A\lor B)\rightarrow(\Diamond A\land\Diamond B)$ n'est pas prouvable dans le système $\textbf{KD}$ en trouvant un modèle appartenant à $\mathscr{C}_{n.b.d.}$ et tel qu'au moins un de ses nœuds ne satisfait pas la formule.
 <div style="position:relative;width:500px;max-width:100%;margin-left:auto;margin-right:auto">

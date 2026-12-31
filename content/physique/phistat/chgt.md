@@ -5,46 +5,6 @@ weight = 9
 +++
 
 <style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-    #grosseformule 
-{
-    overflow-x: auto; 
-}
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
 
 ul
 {
@@ -71,7 +31,7 @@ Cet état possède à la fois des propriétés d'un gaz et d'un liquide&nbsp;; c
 
 On comprend assez bien les propriétés du fluide supercritique au vu des conditions pour y parvenir. La grande température rend l'agitation cinétique supérieure aux liaisons intermoléculaires, empêchant l'agglomération, mais la grande pression donne malgré tout au fluide une densité de liquide. Les molécules sont très proches mais ne "collent" pas.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 En agitant un extincteur par une journée fraiche, on sent et entend le liquide remuer à l'intérieur. Mais si on répète l'expérience par une journée très chaude, on ne sent plus aucun liquide à l'intérieur de l'extincteur. Où est-il passé&nbsp;?<br>
 À une température supérieure à la température critique du $\ce{CO2}$ (31&nbsp;°C), aucune pression n'est plus suffisante pour le liquéfier.
@@ -82,7 +42,7 @@ On voit dans la vidéo que la proximité du point critique peut se traduire (lor
 
 Techniquement, la transition de phase du deuxième ordre que subit alors le fluide supercritique est caractérisée par la divergence de la longueur de corrélation $\xi$ qui traduit la distance sur laquelle une perturbation locale peut influencer le système. Près du point critique, les fluctuations deviennent corrélées sur des distances de plus en plus grandes. Plus précisément, la longueur de corrélation évolue alors en loi de puissance&nbsp;: $\xi\propto|T-T_C|^{-\nu}$ ($\nu$ est appelé exposant critique). Au point critique, la longueur de corrélation devient théoriquement infinie&nbsp;; il y a des fluctuations (ici de densité) à toutes les échelles.
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Les transitions du premier ordre sont des transitions *avec sauts* alors que celles du deuxième ordre sont des transitions *avec divergences*. 
 

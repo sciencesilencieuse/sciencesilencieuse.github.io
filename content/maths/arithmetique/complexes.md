@@ -6,12 +6,6 @@ csscommun = ["maths.css"]
 +++
 
 <style>
-#grosseformule
-{
-    overflow-x: auto;
-    margin-top: -0.5em;
-    margin-bottom: -0.5em;
-}
 .mj-grille
 {
     display: grid;
@@ -390,7 +384,7 @@ On obtient des droites verticales plantées aux abscisses $-\frac{b}{2a}$. Ce so
 
 Prenons le module au carré de nos racines complexes&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$|z|^2 = \left(-\frac{b}{2a}\right)^2 + \left(\frac{\sqrt{4ac - b^2}}{2a}\right)^2 = \frac{b^2 + 4ac - b^2}{4a^2} = \frac{c}{a}$$
 
@@ -404,13 +398,13 @@ Cette valeur est aussi celle que donnent les relations de Viète (page [Équatio
 
 En injectant $z = x + iy$ dans $az^2+bz+c=0$, on obtient&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$a(x + iy)^2 + b(x + iy) + c = 0$$
 
 </div>
 
-<div id="grosseformule">
+<div class="gros">
 
 $$a(x^2 - y^2 + 2ixy) + bx + iby + c = 0$$
 
@@ -418,7 +412,7 @@ $$a(x^2 - y^2 + 2ixy) + bx + iby + c = 0$$
 
 En séparant les parties réelle et imaginaire, on aboutit au système suivant&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \begin{cases}
@@ -464,7 +458,7 @@ $$\left|z - \frac{p}{q}\right|^2 = \left(x - \frac{p}{q}\right)^2 + y^2$$
 
 Nous savons d'autre part que $x = -\frac{b}{2a}$ et $y^2 = \frac{4ac - b^2}{4a^2}$. Injectons ces expressions&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$
 \begin{aligned}
@@ -478,7 +472,7 @@ $$
 
 Développons le numérateur&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 $$b^2q^2 + 4abpq + 4a^2p^2 + 4acq^2 - b^2q^2 = 4a^2p^2 + 4abpq + 4acq^2$$
 

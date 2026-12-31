@@ -6,54 +6,6 @@ hidden = true
 +++
 
 <style>
- #correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
- #comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
- #commsum
-  {
-    color: #004D80;
-  }
- #correcsum
-  {
-    color: #006C65;
-  }
-  #grosseformule 
-{
-    overflow-x: auto; 
-}
-#preuve
-{
-    background-color:#EAEAEA;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#def
-{
-    background-color:#DCEFFE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-#theo
-{
-    background-color:#FBE1DE;
-    border-radius:10px;
-    padding:5px 20px 5px 20px;
-}
-h2
-{
-color:#970E53 !important;
-}
-h3
-{
-color:#004D80 !important;
-}
 ul
 {
 margin-top:0em;
@@ -107,7 +59,7 @@ Interlude et remboursement de dette. Les chapitres précédents ont laissé deux
 
 ### Condensé de physique statistique
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Un système de hamiltonien $\hat H_0$, d'états propres $|\alpha\rangle$ d'énergies $E_\alpha$, à la température $T$.<br>
 La probabilité d'occuper l'état $|\alpha\rangle$ est donnée par la distribution de Gibbs&nbsp;:
@@ -141,7 +93,7 @@ On définit le <b>champ à valeurs opérateurs</b> $\hat\phi_i$&nbsp;: on entre 
 
 Que vaut, à la température $T$, la <b>moyenne thermique</b> du spin au site $i$&nbsp;?
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 <p style="text-align:center;">
 $\displaystyle
@@ -156,7 +108,7 @@ où $\hat\rho$ est l'<b>opérateur densité</b> (ses éléments de matrice forme
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 On somme les valeurs propres pondérées par les probabilités de Gibbs&nbsp;:
 
@@ -187,7 +139,7 @@ Le jumeau côté théorie des champs ($\langle\Omega|\hat\phi|\Omega\rangle \neq
 
 Il existe une façon plus élégante (et plus généralisable) d'obtenir $\langle\hat\phi_i\rangle_t$. On ajoute au hamiltonien un terme <b>source</b>, couplant un nombre $J_k$ au champ en chaque site&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 <p style="text-align:center;">
 $\displaystyle
@@ -205,7 +157,7 @@ La source n'a rien de fictif&nbsp;: pour un aimant, $J_k$ est (à un facteur pr�
 
 Recette pour obtenir $\langle\hat\phi_i\rangle_t$&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 Dériver par rapport à la source, puis l'éteindre&nbsp;:
 
@@ -231,7 +183,7 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Chaque dérivée $\partial/\partial J_i$ fait descendre un $\hat\phi_i$ de l'exponentielle sous la trace, et poser $J = 0$ referme la boutique&nbsp;: on retombe sur $\mathrm{Tr}[\hat\phi_{i_1}\cdots\hat\phi_{i_n} e^{-\beta\hat H_0}]/Z$.<br>
 Subtilité&nbsp;: $\hat\phi_i$ ne commute pas avec $\hat H_0$ en général, donc dériver une exponentielle d'opérateurs produit a priori $\hat\phi_i$ inséré <i>à toutes les positions possibles</i> dans l'exponentielle&nbsp;; c'est la <i>cyclicité de la trace</i> qui ramène toutes ces insertions à une seule, $\mathrm{Tr}[\hat\phi_i\\, e^{\cdots}]$. Pour l'aimant, les $\hat\phi_k$ de sites différents commutent entre eux et la question ne se pose pas.
@@ -284,7 +236,7 @@ La correspondance profonde entre les deux colonnes, le temps imaginaire, $\beta 
 
 On secoue un système avec une force $f(t)$ (ici l'oscillateur $\hat H' = -f(t)\hat x$). Comment sa moyenne répond-elle&nbsp;? On définit la <b>fonction de réponse</b> $\chi$ par $\langle\hat x(t)\rangle = \int\mathrm{d}t'\\,\chi(t-t')\\,f(t')$.
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 On se place en représentation d'interaction et on développe au premier ordre (la série de Dyson, tronquée)&nbsp;:
 
@@ -324,7 +276,7 @@ La formule de Kubo est le socle de toute la physique de la réponse linéaire (s
 
 Quelle est la fonction de Green de la diffusion, et que nous raconte son pôle unique&nbsp;?
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Un <b>mode hydrodynamique</b> est la fluctuation d'une quantité conservée (le nombre de particules, l'énergie, l'impulsion). 
 
@@ -368,7 +320,7 @@ Et la <i>position</i> de ce nouveau pôle encode la physique hydrodynamique&nbsp
 
 On retourne la même manivelle en ajoutant une source au lagrangien, couplée linéairement au champ&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 $$
 \mathcal L[\phi(x)] \\;\longrightarrow\\; \mathcal L[\phi(x)] + J(x)\\,\phi(x)
@@ -382,7 +334,7 @@ Pourquoi «&nbsp;source&nbsp;»&nbsp;? Parce qu'en théorie quantique des champs
 
 <br>
 
-<div id="def">
+<div class="bloc bloc-def">
 
 La <b>fonctionnelle génératrice</b> est l'amplitude vide $\to$ vide en présence de la source&nbsp;:
 
@@ -427,7 +379,7 @@ $
 
 Les coefficients du développement sont précisément les objets convoités&nbsp;:
 
-<div id="def">
+<div class="bloc bloc-def">
 
 Les <b>fonctions de Green</b> de la théorie en interaction&nbsp;:
 
@@ -443,9 +395,8 @@ Toute l'information de la théorie est dans la collection des $G^{(n)}$. On a d'
 
 Pour les cueillir, il faut savoir dériver par rapport à une <i>fonction</i>&nbsp;:
 
-<div id="def">
-
-<b>La dérivée fonctionnelle</b>
+<div class="bloc bloc-def">
+<div class="bloc-titre">La dérivée fonctionnelle</div>
 
 C'est la limite continue de la dérivée partielle&nbsp;: là où le réseau donnait $\partial J_j/\partial J_i = \delta_{ij}$, le continuum donne
 
@@ -470,11 +421,11 @@ Dériver par $\delta/\delta J(x)$, c'est demander «&nbsp;comment la quantité r
 
 <br>
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 La recette d'extraction&nbsp;:
 
-<div id="grosseformule">
+<div class="gros">
 
 <p style="text-align:center;">
 $\displaystyle
@@ -493,7 +444,7 @@ $
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Chaque $\delta/\delta J(x_k)$ consomme un $J$ et une intégrale (en épinglant le point $x_k$) et laisse le $\mathrm{i}$ correspondant&nbsp;; à $J = 0$, tous les termes gardant au moins un $J$ meurent, <b>seul le terme d'ordre exactement $n$ survit</b>. 
 
@@ -515,7 +466,7 @@ Le problème en une phrase&nbsp;: $\mathcal Z[J]$ est <i>exacte mais incalculabl
 
 Proposition&nbsp;:
 
-<div id="grosseformule" style="margin:-0.5em 0;">
+<div class="gros" style="margin:-0.5em 0;">
 
 $$
 \mathcal Z[J] = \frac{Z[J]}{Z[0]}
@@ -526,11 +477,10 @@ $$
 
 Même structure que l'expression exacte, mais tout y est <b>libre</b>&nbsp;: vide libre $|0\rangle$, champs $\hat\phi_I$, et le dénominateur n'est autre que $\langle 0|\hat S|0\rangle$. 
 
-En appliquant la recette d'extraction ($n$ dérivées, $1/i^n$, $J = 0$), la proposition équivaut à l'énoncé suivant&nbsp;:
+En appliquant la recette d'extraction ($n$ dérivées, $1/i^n$, $J = 0$), la proposition équivaut à l'énoncé suivant[^g2]&nbsp;:
 
-<div id="theo">
-
-<b>Théorème de Gell-Mann–Low</b>[^g2]&nbsp;:
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Théorème de Gell-Mann–Low</div>
 
 $$
 \langle\Omega|\\, T\hat\phi_H(x_1)\cdots\hat\phi_H(x_n)\\, |\Omega\rangle
@@ -551,7 +501,7 @@ Que contient chaque membre précisément&nbsp;?
 
 Le théorème dit&nbsp;: <b>l'exact est égal au calculable, à condition de diviser par $\langle 0|\hat S|0\rangle$</b>. 
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 <details>
 <summary>
@@ -576,7 +526,7 @@ On reconnaît l'hypothèse adiabatique du chapitre sur la matrice $S$. C'est ici
 
 Gell-Mann–Low est un <b>quotient</b>, et les deux étages parlent en diagrammes&nbsp;: il doit y avoir des simplifications. Il y en a, et elles sont totales.
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 $$
 G^{(n)}(x_1, \ldots, x_n)
@@ -589,7 +539,7 @@ Les diagrammes du vide ont disparu, et les diagrammes déconnectés avec eux.
 
 <br>
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 L'argument est purement combinatoire. Un diagramme déconnecté quelconque du numérateur se factorise en (sa partie connexe à pattes externes) $\times$ (des copies de diagrammes du vide connexes). 
 
@@ -622,7 +572,7 @@ Donc numérateur $= \big[\sum \text{connexes à pattes}\big] \times e^{\sum_i V_
 
 Même jeu pour la génératrice elle-même&nbsp;:
 
-<div id="theo">
+<div class="bloc bloc-theo">
 
 <p style="text-align:center;overflow-x:auto;">
 $\displaystyle
@@ -644,9 +594,8 @@ $$
 
 <br>
 
-<div id="preuve">
-
-<b>Le sens diagrammatique de la normalisation</b>
+<div class="bloc bloc-preuve">
+<div class="bloc-titre">Le sens diagrammatique de la normalisation</div>
 
 Appliquons le théorème aux deux étages du quotient.<br>
 À $J = 0$, seuls les vides subsistent&nbsp;: $Z[0] = \exp\big[\sum(\text{vides connexes})\big]$. Avec la source, l'exponentielle se scinde&nbsp;: un diagramme connexe est soit source-à-source, soit du vide, jamais les deux&nbsp;:
@@ -682,7 +631,7 @@ La fonctionnelle normalisée gagne ainsi son identité propre&nbsp;: <b>l'expone
 $Z[J]$ les somme tous. $\ln(Z[J])$ ne garde que les connexes. La normalisation efface (c) et (d).
 
 
-<div id="preuve">
+<div class="bloc bloc-preuve">
 
 Deux clous dans le vide&nbsp;: la troisième dérivation du <b>potentiel de Yukawa</b>
 

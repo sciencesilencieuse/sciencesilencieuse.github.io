@@ -46,7 +46,7 @@ print("289 c :", glouton(289, euros), "contre", optimal(289, euros))
 print("48 d  :", glouton(48, pence), "contre", optimal(48, pence))
 {{< /runpython >}}
 
-<div class="encadre bleu">
+<div class="encadre">
 <div class="encadre-titre">Quand peut-on faire confiance à un glouton&nbsp;?</div>
 
 Il faut le **démontrer**, et l'argument classique est un **échange**. On part d'une solution optimale quelconque, et l'on montre qu'on peut la modifier, sans la dégrader, pour qu'elle commence par le choix du glouton. On recommence sur la suite, et, de proche en proche, la solution du glouton se révèle elle-même optimale. Pour les euros, l'échange marche&nbsp;: deux pièces de 1 centime se remplacent par une pièce de 2, trois pièces de 2 par une de 5 et une de 1, et ainsi de suite. Pour les anciens pence, il échoue sur 48. Les systèmes monétaires modernes sont conçus pour que le glouton de la caissière soit optimal.
@@ -137,7 +137,7 @@ La suite de Fibonacci, $F\_n=F\_{n-1}+F\_{n-2}$, appelle une fonction récursive
 
 L'idée de la programmation dynamique est de replier l'arbre&nbsp;: résoudre chaque sous-problème **une seule fois**, ranger la réponse, et la réutiliser. On peut le faire de haut en bas, en mémorisant les résultats de la fonction récursive (c'est la **mémoïsation**), ou de bas en haut, en remplissant un tableau des plus petits sous-problèmes vers les plus grands, comme la bande du rendu de monnaie. Beaucoup de problèmes qui semblent exiger d'explorer un nombre exponentiel de possibilités ne comportent en réalité qu'un petit nombre de sous-problèmes distincts, rencontrés un très grand nombre de fois.
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Un nom choisi pour ne rien dire</div>
 
 Richard Bellman, qui invente la méthode au début des années 1950 à la RAND Corporation, a raconté d'où vient son nom. Le secrétaire à la Défense de l'époque, Charles Wilson, dont dépendait le financement de la RAND, avait «&nbsp;une peur et une haine pathologiques du mot *recherche*&nbsp;». Bellman cherche donc un nom qui ne sente pas les mathématiques. *Programming*, au sens de planifier, convient. Et *dynamic* a cet avantage qu'il est impossible de l'employer dans un sens péjoratif&nbsp;: «&nbsp;c'était quelque chose à quoi même un membre du Congrès ne pourrait rien objecter&nbsp;».
@@ -302,7 +302,7 @@ Les deux stratégies répondent à la même question, posée face à l'arbre de 
 <div class="pv-cas" style="background:#EFF6FF;border-color:#93C5FD"><b style="color:#1D4ED8">Programmation dynamique</b>Toutes les branches, mais chaque sous-problème n'est résolu <strong>qu'une fois</strong> et rangé dans une table. Toujours exacte, rapide tant que les sous-problèmes ne sont pas trop nombreux.</div>
 </div>
 
-<div class="encadre retenir">
+<div class="encadre">
 <div class="encadre-titre">À retenir</div>
 
 - Un algorithme **glouton** fait à chaque étape le choix localement le meilleur, sans jamais revenir en arrière. Il est optimal pour le rendu de monnaie en euros, les réservations, le code de Huffman, mais pas pour le sac à dos.

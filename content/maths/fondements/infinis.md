@@ -5,26 +5,7 @@ weight = 1
 csscommun = ["maths.css"]
 +++
 
-<style>
-#correc
-  {
-    color: #006C65;
-    border-left: solid 10px #C7DDDC;
-  }
-#comm
-  {
-    color: #004D80;
-    border-left: solid 10px #B3CAD9;
-  }
-#commsum
-  {
-    color: #004D80;
-  }
-#correcsum
-  {
-    color: #006C65;
-  }
-</style>
+
 
 
 # Infinis dénombrables et indénombrables

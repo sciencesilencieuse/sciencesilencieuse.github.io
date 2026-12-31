@@ -6,10 +6,6 @@ csscommun = ["maths.css", "dyn.css"]
 +++
 
 <style>
-.tableau-large
-{
-    overflow-x: auto;
-}
 .tableau-large table
 {
     width: auto;
@@ -19,12 +15,6 @@ csscommun = ["maths.css", "dyn.css"]
 .tableau-large td, .tableau-large th
 {
     padding: 0.25em 0.6em;
-}
-mjx-container[display="true"]
-{
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
 }
 @media (max-width: 480px)
 {

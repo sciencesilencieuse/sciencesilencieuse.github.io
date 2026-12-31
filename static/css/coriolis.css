@@ -32,20 +32,20 @@
 /* figures sans cadre : mêmes couleurs de commandes que les scènes */
 .co-pole .dyn-btns button[aria-pressed="true"]
 {
-    background: #1D3B66;
+    background: #004D80;
     color: #fff;
 }
 .ca-scene .fig-ctl input[type="range"], .co-virage .fig-ctl input[type="range"]
 {
-    accent-color: #1D3B66;
+    accent-color: #004D80;
 }
 /* figures sans cadre des pages curiosites (cu-), energie (en-) et paraboles (pa-) */
 :is([class^="cu-"], [class^="en-"], [class^="pa-"]) .dyn-btns button[aria-pressed="true"]
 {
-    background: #1D3B66;
+    background: #004D80;
     color: #fff;
 }
 :is([class^="cu-"], [class^="en-"], [class^="pa-"]) .fig-ctl input[type="range"]
 {
-    accent-color: #1D3B66;
+    accent-color: #004D80;
 }

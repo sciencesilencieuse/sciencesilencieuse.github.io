@@ -1,12 +1,6 @@
 /* Notes de lecture de théorie quantique des champs (physique/tqc/gifted_amateur) : complète maths.css et dyn.css. */
 .bloc p, .encadre p { overflow-wrap: break-word; }
 #body-inner h2, #body-inner h3 { scroll-margin-top: 5rem; }
-.encadre.anecdote { border-color: #C2770B; background: #FDF8EF; }
-.encadre.anecdote > .encadre-titre { color: #A65F05; }
-.encadre.pieges { border-color: #B3261E; background: #FDF4F3; }
-.encadre.pieges > .encadre-titre { color: #B3261E; }
-details.encadre.calcul { border-color: #64748B; background: #F6F8FA; }
-details.encadre.calcul > summary { color: #475569; }
 .tqc-source
 {
     text-align: center;

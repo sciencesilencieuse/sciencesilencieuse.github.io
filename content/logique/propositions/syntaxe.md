@@ -30,7 +30,7 @@ Avant de se demander si une formule est vraie, il faut savoir ce qu'est une form
 
 ### Langage
 
-<div class="def">
+<div class="bloc bloc-def">
 
 Le **langage** du calcul des propositions est constitué&nbsp;:
 <ul>
@@ -45,7 +45,7 @@ C'est donc l'ensemble de symboles $\mathcal{L} = VAR\cup\Set{\neg,\lor,\land,\ri
 
 Une variable propositionnelle représente une affirmation élémentaire, qu'on ne cherche pas à décortiquer&nbsp;: «&nbsp;il pleut&nbsp;», «&nbsp;7 est premier&nbsp;», «&nbsp;le dragon a les yeux bleus&nbsp;». Les connecteurs servent à en fabriquer de plus compliquées.
 
-<div class="def">
+<div class="bloc bloc-def">
 <ul>
 <li>Le connecteur $\neg$ est <b>unaire</b> (ou d'arité 1) puisqu'il transforme à lui seul une formule en une autre formule. C'est le symbole de <b>négation</b> et il se lit «&nbsp;<b>non</b>&nbsp;».</li>
 <li>Les autres connecteurs sont <b>binaires</b> (d'arité 2) puisqu'ils lient deux formules en une nouvelle&nbsp;:
@@ -78,7 +78,7 @@ Le dernier exemple est un piège classique&nbsp;: «&nbsp;$A$ seulement si $B$&n
 
 Toutes les suites de symboles ne sont pas des formules&nbsp;: $)\lor\neg P($ ne ressemble à rien. Pour dire lesquelles sont bien formées, le plus propre est de voir une formule comme un **arbre** dont les feuilles sont des variables propositionnelles et les nœuds des connecteurs.
 
-<div class="def">
+<div class="bloc bloc-def">
 
 <p style="margin-bottom:-1.1em;">L'ensemble $\mathcal{F}$ des <b>formules</b> du calcul propositionnel est le plus petit ensemble d'arbres qui</p>
 <ul>
@@ -119,7 +119,7 @@ La linéarisation d'une formule $\theta$ s'obtient par induction&nbsp;:
 - les linéarisations des formules suivantes ![](/ensformules.png?width=500px)
 sont données respectivement par $\theta=\left(\color{#B51700}{\neg}\color{#007100}{\phi}\color{#000} \right)$, $\theta=\left(\color{#007100}{\phi} \color{#B51700}{\lor} \color{#007100}{\psi} \color{#000} \right)$, $\theta=\left( \color{#007100}{\phi} \color{#B51700}{\land} \color{#007100}{\psi} \color{#000} \right)$, $\theta=\left( \color{#007100}{\phi} \color{#B51700}{\rightarrow} \color{#007100}{\psi} \color{#000} \right)$, $\theta=\left( \color{#007100}{\phi} \color{#B51700}{\leftrightarrow} \color{#007100} \psi  \color{#000} \right)$.
 
-<div class="exemple">
+<div class="bloc bloc-ex">
 
 **Exemple.** La linéarisation de cette formule $\phi$ donne&nbsp;:
 
@@ -131,7 +131,7 @@ $$
 
 </div>
 
-<div class="encadre prune">
+<div class="encadre anecdote">
 <div class="encadre-titre">Fromage ou dessert et café</div>
 
 Sans parenthèses, «&nbsp;fromage ou dessert et café&nbsp;» désigne deux menus différents&nbsp;: $(F\lor(D\land C))$, où le café ne vient qu'avec le dessert, et $((F\lor D)\land C)$, où il est servi à tout le monde. Ce sont deux arbres distincts, et c'est exactement pour cela qu'on définit les formules comme des arbres&nbsp;: un arbre n'est jamais ambigu.
