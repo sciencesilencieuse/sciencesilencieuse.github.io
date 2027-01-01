@@ -1,172 +1,215 @@
 /* ==========================================================================
-   bandeaux/maths.js : le plan hyperbolique pavé d'heptagones réguliers, trois par sommet.
-   Tous ont la même taille : c'est la carte qui les écrase vers les bords.
+   bandeaux/maths.js : trois pages du site en une seule métamorphose, en boucle.
 
-   Carte      modèle de la bande : ζ = x + iy, |y| < π/2, puis disque de Poincaré w = th(ζ/2).
-   Pavage     groupe de réflexions du triangle (π/2, π/3, π/7) ; chaque pixel est replié dans
-              ce triangle par des réflexions successives.
-   Couleurs   les mêmes réflexions agissent sur les huit points de la droite projective du corps
-              à 7 éléments : z → −z, z → z + k, z → 1/z. Huit points, huit couleurs, et chaque
-              heptagone touche les sept autres couleurs (c'est le coloriage de la quartique de Klein).
-   Voyage     glissement le long de l'axe d'une translation T du groupe. Après une période, le pavage
-              se superpose à lui-même et seules les couleurs sont permutées : le voyage est sans fin.
+   1. Murmuration (Poursuites) : une nuée d'oiseaux se plie et se déplie dans le ciel.
+   2. Les oiseaux se posent, chacun à la place d'une graine de tournesol (Nombres particuliers,
+      phyllotaxie) : la n-ième à la distance √n du centre, tournée de n fois l'angle d'or.
+   3. Chaque graine prend la couleur du point qu'elle recouvre dans l'ensemble de Mandelbrot
+      (Nombres complexes). La mosaïque s'affine et l'on plonge au centre d'une spirale :
+      un point de Misiurewicz, trouvé par la méthode de Newton (23 pas, puis un point fixe).
+   4. La spirale se change en cœur de tournesol. L'angle s'écarte un instant de l'angle d'or,
+      de quelques centièmes de degré : les spirales se défont, puis se reforment.
+   5. Les graines s'envolent : ce sont les oiseaux.
+
+   Deux programmes WebGL : le fond (ciel et Mandelbrot) et les oiseaux-graines (un point chacun).
+   Tout est fonction du temps, sans simulation pas à pas.
    ========================================================================== */
 (function () {
     'use strict';
     if (!window.Bandeau) return;
 
-    // --- la translation T = R³ S R⁴ S, en matrices [[a, b], [b̄, ā]] ; complexes = [re, im]
-    var mul = function (a, b) { return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; },
-        add = function (a, b) { return [a[0] + b[0], a[1] + b[1]]; },
-        conj = function (a) { return [a[0], -a[1]]; };
-    function comp(m, n) { return [add(mul(m[0], n[0]), mul(m[1], conj(n[1]))), add(mul(m[0], n[1]), mul(m[1], conj(n[0])))]; }
-    var s7 = Math.sin(Math.PI / 7), C = 1 / Math.sqrt(1 - 4 * s7 * s7), RHO = 2 * C * s7, E = C - RHO;
-    function rot(k) { var a = k * Math.PI / 7; return [[Math.cos(a), Math.sin(a)], [0, 0]]; }
-    var D = 1 - E * E, S = [[0, (1 + E * E) / D], [0, -2 * E / D]];       // demi-tour autour du milieu d'un côté
-    var T = comp(comp(rot(3), S), comp(rot(4), S));
-    var tr = T[0][0], L = 2 * Math.acosh(Math.abs(tr));
-    // points fixes sur le cercle : b̄ z² + (ā − a) z − b = 0
-    var fixes = (function () {
-        var b = T[1], n = b[0] * b[0] + b[1] * b[1], im = T[0][1], q = Math.sqrt(tr * tr - 1);
-        // z = (i·im ± q) / b̄  =  (i·im ± q)·b / |b|²
-        return [1, -1].map(function (s) { var z = mul([s * q, im], b); return [z[0] / n, z[1] / n]; });
-    })();
-    function appliquer(m, z) {
-        var n = add(mul(m[0], z), m[1]), d = add(mul(conj(m[1]), z), conj(m[0])), k = d[0] * d[0] + d[1] * d[1];
-        n = mul(n, conj(d)); return [n[0] / k, n[1] / k];
-    }
-    // le point attractif d'abord
-    (function () {
-        var z = appliquer(T, appliquer(T, [0, 0])), d = function (p) { return Math.hypot(p[0] - z[0], p[1] - z[1]); };
-        if (d(fixes[0]) > d(fixes[1])) fixes.reverse();
-    })();
-    // A : isométrie du disque qui envoie (−1, 1) sur l'axe de T ; A(w) = e^{iφ} (w + m)/(1 + m̄ w)
-    var A = (function () {
-        var p = Math.atan2(fixes[0][1], fixes[0][0]), q = Math.atan2(fixes[1][1], fixes[1][0]),
-            mil = [fixes[0][0] + fixes[1][0], fixes[0][1] + fixes[1][1]], h = Math.hypot(mil[0], mil[1]) / 2,
-            dir = [mil[0] / (2 * h), mil[1] / (2 * h)], dist = (1 - Math.sqrt(1 - h * h)) / h,
-            o = [dir[0] * dist, dir[1] * dist];                         // pied de la perpendiculaire issue du centre
-        // direction de l'axe en o : de q vers p, perpendiculaire à dir
-        var v = [-dir[1], dir[0]];
-        if (v[0] * (Math.cos(p) - Math.cos(q)) + v[1] * (Math.sin(p) - Math.sin(q)) < 0) v = [-v[0], -v[1]];
-        var k = 1 / Math.sqrt(1 - dist * dist), a = Math.atan2(v[1], v[0]) / 2;
-        return comp([[k, 0], [o[0] * k, o[1] * k]], [[Math.cos(a), Math.sin(a)], [0, 0]]);
-    })();
-    // --- la même translation, modulo 7 : R → z + 1, S = c∘a → −1/z
-    function mod7(m, n) {
-        var f = function (x) { return ((x % 7) + 7) % 7; };
-        return [f(m[0] * n[0] + m[1] * n[2]), f(m[0] * n[1] + m[1] * n[3]), f(m[2] * n[0] + m[3] * n[2]), f(m[2] * n[1] + m[3] * n[3])];
-    }
-    var S7 = [0, 6, 1, 0], T7 = mod7(mod7([1, 3, 0, 1], S7), mod7([1, 4, 0, 1], S7)), M7 = [[1, 0, 0, 1]];
-    for (var i = 1; i < 336; i++) M7.push(mod7(M7[i - 1], T7));
-    var ORDRE = 1;
-    while (M7[ORDRE][1] || M7[ORDRE][2] || M7[ORDRE][0] !== M7[ORDRE][3]) ORDRE++;
+    var ID = 'bandeau-maths', BOUCLE = 46,
+        CIBLE = [-0.7791808681, 0.1345224349], VUE = [-0.74, 0], DEMI0 = 1.3, DEMI1 = 0.0011;
 
-    var frag = `
-uniform vec4 uA; uniform ivec4 uM; uniform float uGlisse;
-const float PI=3.14159265, SEPT=PI/7., C=${C.toFixed(7)}, RHO=${RHO.toFixed(7)};
-vec2 m(vec2 a,vec2 b){ return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x); }
-vec2 cj(vec2 a){ return vec2(a.x,-a.y); }
-vec2 inv(vec2 a){ return cj(a)/dot(a,a); }
-vec3 pigment(int i){
-  if(i==0) return vec3(.10,.30,.86);
-  if(i==1) return vec3(.00,.58,.66);
-  if(i==2) return vec3(.16,.66,.30);
-  if(i==3) return vec3(.98,.74,.10);
-  if(i==4) return vec3(.97,.43,.08);
-  if(i==5) return vec3(.87,.13,.18);
-  if(i==6) return vec3(.86,.16,.55);
-  return vec3(.42,.16,.76);
+    var commun = `
+uniform vec2 uTaille; uniform float uT, uDemi, uPalette; uniform vec2 uCentre;
+vec3 roue(float x){
+  const vec3 P[8]=vec3[8](vec3(.05,.20,.62),vec3(.00,.50,.70),vec3(.10,.72,.58),vec3(.78,.88,.36),
+                          vec3(1.,.80,.22),vec3(1.,.45,.14),vec3(.88,.12,.40),vec3(.38,.10,.62));
+  x=fract(x)*8.; int i=int(x)%8; float f=fract(x); f=f*f*(3.-2.*f);
+  return mix(P[i],P[(i+1)%8],f);
 }
-// (z ↦ (a z + b)/(b̄ z + ā)) et l'argument de sa dérivée, cumulé dans J
-vec2 iso(vec2 a,vec2 b,vec2 z,inout vec2 J){ vec2 d=inv(m(cj(b),z)+cj(a)); J=m(J,m(d,d)); return m(m(a,z)+b,d); }
-
-vec3 couleur(vec2 px){
-  vec2 q=(px-.5*uTaille)/uTaille.y;
-  vec2 ze=q*PI*.955;
-  float fond=cos(ze.y);                                     // échelle locale de la carte
-  // w = th(ζ/2)
-  float ex=exp(ze.x), cy=cos(ze.y), sy=sin(ze.y);
-  vec2 e=ex*vec2(cy,sy), w=m(e-vec2(1,0),inv(e+vec2(1,0)));
-  vec2 J=m(e,m(inv(e+vec2(1,0)),inv(e+vec2(1,0))));
-  // léger roulis, puis glissement le long de l'axe, puis passage au repère du pavage
-  vec2 o=vec2(.10*uSouris.x,.26*sin(uT*.17)-.22*uSouris.y); float k=1./sqrt(1.-dot(o,o));
-  w=iso(vec2(k,0),o*k,w,J);
-  w=iso(vec2(cosh(uGlisse*.5),0),vec2(sinh(uGlisse*.5),0),w,J);
-  vec2 z=iso(uA.xy,uA.zw,w,J);
-  J=normalize(J);
-  ivec4 M=uM; bool anti=false;
-  for(int i=0;i<26;i++){
-    float a=atan(z.y,z.x); int n=int(round(a/(2.*SEPT)));
-    vec2 r=vec2(cos(float(n)*2.*SEPT),-sin(float(n)*2.*SEPT));
-    z=m(z,r); J=m(J,r);
-    int kk=((n%7)+7)%7;
-    M=ivec4(M.x,(M.x*kk+M.y)%7,M.z,(M.z*kk+M.w)%7);
-    if(z.y<0.){ z.y=-z.y; J=cj(J); anti=!anti; M=ivec4((7-M.x)%7,M.y,(7-M.z)%7,M.w); }
-    vec2 u=z-vec2(C,0);
-    if(dot(u,u)>=RHO*RHO) break;
-    vec2 iv=inv(cj(u));
-    z=vec2(C,0)+RHO*RHO*iv; J=normalize(-m(m(iv,iv),cj(J))); anti=!anti;
-    M=ivec4(M.y,M.x,M.w,M.z);
+// couleur d'un point du plan complexe : temps de fuite lissé, et relief éclairé grâce à la dérivée
+vec3 mandelbrot(vec2 c,float pixel){
+  float q=(c.x-.25)*(c.x-.25)+c.y*c.y;
+  vec3 dedans=vec3(.05,.03,.15);
+  // cardioïde et grand disque : le multiplicateur λ du cycle attractif a une formule ; anneaux de |λ| constant
+  bool car=q*(q+c.x-.25)<.25*c.y*c.y;
+  if(car||(c.x+1.)*(c.x+1.)+c.y*c.y<.0625){
+    float l;
+    if(car){ vec2 k=vec2(1.-4.*c.x,-4.*c.y); float m=length(k); l=length(vec2(1.-sqrt(max(.5*(m+k.x),0.)),sqrt(max(.5*(m-k.x),0.)))); }
+    else l=4.*length(c+vec2(1,0));
+    float o=.5+.5*cos(6.2831853*1.5*log2(max(1.-l,1e-6))-uT*.8);
+    return mix(dedans,vec3(.24,.12,.50),o*.6);
   }
-  // couleur : image du point ∞ = (1 : 0), soit M.x / M.z modulo 7
-  int teinte=7;
-  if(M.z!=0){ int iv=1; for(int i=1;i<7;i++) if((M.z*i)%7==1) iv=i; teinte=(M.x*iv)%7; }
+  vec2 z=vec2(0),d=vec2(0); float n=0.; bool sorti=false;
+  for(int i=0;i<420;i++){
+    d=2.*vec2(z.x*d.x-z.y*d.y,z.x*d.y+z.y*d.x)+vec2(1,0);
+    z=vec2(z.x*z.x-z.y*z.y,2.*z.x*z.y)+c; n+=1.;
+    if(dot(z,z)>400.){ sorti=true; break; }
+  }
+  if(!sorti) return dedans;
+  float m2=dot(z,z), v=n-log2(log2(m2)*.5)+2.;
+  float dist=sqrt(m2/dot(d,d))*.5*log(m2);
+  vec2 u=vec2(z.x*d.x+z.y*d.y,z.y*d.x-z.x*d.y); u/=max(length(u),1e-20);
+  float l=clamp((dot(u,normalize(vec2(-.6,.8)))+1.25)/2.25,0.,1.);
+  vec3 col=roue(.62*log2(max(v,1.)+1.)-.62+uPalette);
+  col=col*(.42+.85*l)+vec3(1.,.92,.78)*pow(l,18.)*.28;
+  return mix(dedans,col,smoothstep(0.,1.6,dist/pixel));
+}`;
 
-  float n2=dot(z,z), cf=2./(1.-n2);
-  vec2 u=z-vec2(C,0);
-  float cote=asinh((dot(u,u)-RHO*RHO)/(RHO*(1.-n2)));       // distances hyperboliques : au côté,
-  float axe=asinh(cf*z.y), centre=2.*atanh(sqrt(n2));       // à l'axe de symétrie, au centre
-  float ang=atan(z.y,z.x)/SEPT;                             // 0 au milieu d'un côté, 1 vers un sommet
-  float px1=PI*.955/uTaille.y/max(fond,.02);                // taille d'un pixel, en distance hyperbolique
-  float net=1.-smoothstep(.05,.34,px1);
-
-  // relief : biseau au bord, dôme au centre ; le gradient est ramené à l'écran par J
-  vec2 versBord=-normalize(u);                              // du côté vers l'intérieur
-  float biseau=1.-smoothstep(.085,.115,cote);
-  vec2 g0=versBord*biseau*1.25-normalize(z+1e-5)*(1.-biseau)*smoothstep(.05,.45,centre)*.55;
-  float petale=abs(centre-(.29-.10*cos(ang*PI)))-.0;
-  float fl=smoothstep(.0,.035,.29-.10*cos(ang*PI)-centre);  // fleur à sept pétales
-  g0+=normalize(z+1e-5)*exp(-petale*petale*1500.)*.9*(1.-biseau);
-  vec2 g=anti?m(J,cj(g0)):m(cj(J),g0);
-  vec3 N=normalize(vec3(-g*net,1.));
-  vec2 lp=vec2(1.9*sin(uT*.31),.25+.5*cos(uT*.23))+uSouris*vec2(1.2,-.6);
-  vec3 Lu=normalize(vec3(lp-ze*.55,1.15)), H=normalize(Lu+vec3(0,0,1));
-  float dif=max(dot(N,Lu),0.), spec=pow(max(dot(N,H),0.),90.);
-
-  vec3 base=pigment(teinte), clair=mix(base,vec3(1),.42);
-  vec3 c=mix(base,mix(base*.62,clair,.5+.5*sin(centre*9.-uT*.9+float(teinte))),.55*(1.-biseau));
-  c=mix(c,mix(vec3(1.,.93,.74),clair,.30),fl*.86);
-  c=mix(c,base*.55,smoothstep(.012+px1,.012,abs(axe)-.004)*fl*.55*net);
-  c=mix(c,vec3(1.,.80,.34),smoothstep(.075+px1*.6,.075,centre)*net);   // cœur doré
-  c*=.36+.86*dif;
-  c+=spec*.42*net*vec3(1.,.96,.88);
-  // joints d'or
-  float joint=smoothstep(.016+px1,.016,cote);
-  c=mix(c,vec3(1.,.83,.45)*(.55+.75*dif),joint*mix(.25,1.,net));
-  // vers l'infini, les heptagones se fondent dans la nuit
-  vec3 loin=mix(vec3(.10,.07,.26),base,.35);
-  c=mix(loin,c,.35+.65*net);
-  c*=mix(.25,1.,smoothstep(.06,.5,fond));
+    var fond = commun + `
+uniform float uNuit, uFin; out vec4 sortie;
+float h1(float x){ return fract(sin(x*127.1)*43758.5453); }
+float colline(float x,float k){ return .5*sin(x*1.3+k)+.28*sin(x*2.9+k*2.3)+.12*sin(x*6.7+k*4.1); }
+vec3 ciel(vec2 q){
+  float y=q.y+.5;
+  vec3 c=mix(vec3(1.,.90,.64),vec3(.98,.76,.55),smoothstep(.10,.34,y));
+  c=mix(c,vec3(.50,.76,.76),smoothstep(.28,.62,y));
+  c=mix(c,vec3(.10,.42,.60),smoothstep(.58,1.05,y));
+  vec2 s=q-vec2(.62,-.17); float e=length(s);
+  c+=vec3(1.,.80,.45)*(.55*exp(-e*3.6)+.30*exp(-e*11.));
+  c=mix(c,vec3(2.3,2.0,1.45),smoothstep(.083,.078,e));
+  // voiles de nuages
+  float n=sin(q.x*2.1+uT*.03+2.2*sin(q.y*5.+.6))*sin(q.y*21.+2.5*sin(q.x*1.7-uT*.02));
+  c=mix(c,vec3(1.,.90,.80),smoothstep(.15,1.,n)*.26*smoothstep(.3,.5,y)*smoothstep(1.02,.7,y));
+  // collines, de la plus lointaine à la plus proche
+  for(int i=0;i<4;i++){
+    float k=float(i), b=.215-.048*k+.040*colline(q.x*(1.1+.35*k)+k*3.1,k*2.);
+    vec3 t=mix(vec3(.80,.66,.62),vec3(.10,.22,.36),(k+.6)/3.8);
+    c=mix(c,t+vec3(.20,.12,.03)*exp(-abs(q.x-.62)*2.2)*(1.-k/4.),smoothstep(-.002,.002,b-y));
+  }
   return c;
 }
 void main(){
-  vec2 p=gl_FragCoord.xy;
-  // suréchantillonnage en quinconce, plus serré vers les bords où tout rapetisse
-  vec3 c=couleur(p+vec2(.125,.375))+couleur(p+vec2(-.375,.125))+couleur(p+vec2(.375,-.125))+couleur(p+vec2(-.125,-.375));
-  c*=.25;
-  c=c/(1.+.18*c)*1.12;
-  sortie=vec4(pow(clamp(c,0.,1.),vec3(1./1.55)),1.);
+  vec2 q=(gl_FragCoord.xy-.5*uTaille)/uTaille.y;
+  vec3 c=vec3(0);
+  if(uFin<1.) c=vec3(.045,.03,.11)*uNuit+(uNuit<1.?ciel(q)*pow(vec3(1.-uNuit),vec3(1.15,1.5,1.3)):vec3(0));
+  if(uFin>0.) c=mix(c,mandelbrot(uCentre+2.*uDemi*q,2.*uDemi/uTaille.y),uFin);
+  vec2 w=gl_FragCoord.xy/uTaille-.5; c*=1.-.30*dot(w,w);
+  sortie=vec4(c,1.);
 }`;
 
-    Bandeau.ombreur('bandeau-maths', {
-        frag: frag, pixels: 900000, debut: 6,
-        avant: function (gl, u, e) {
-            var x = e.t * 0.16, k = Math.floor(x / L), m = M7[k % ORDRE];
-            gl.uniform4f(u('uA'), A[0][0], A[0][1], A[1][0], A[1][1]);
-            gl.uniform4i(u('uM'), m[0], m[1], m[2], m[3]);
-            gl.uniform1f(u('uGlisse'), x - k * L);
-        }
-    });
-    if (window.Bandeau.liste['bandeau-maths']) window.Bandeau.liste['bandeau-maths'].periode = L / 0.16;
+    var sommets = commun + `
+uniform float uN, uR, uVol, uEcart, uFleur, uGraines, uDepart; uniform vec2 uSouris;
+out vec3 vC; out vec2 vDir; out float vOiseau, vAile, vA;
+float h(float n){ return fract(sin(n*12.9898)*43758.5453); }
+mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,s,-s,c); }
+// la nuée : une boule de points, pliée par des ondes qui la parcourent
+vec3 nuee(vec3 b,float t){
+  t-=.55*b.x;
+  vec3 p=b*vec3(.74,.27,.50);
+  p.xy=rot(.35*sin(t*.31))*p.xy; p.xz=rot(t*.23)*p.xz;
+  p+=.20*sin(p.yzx*4.3+vec3(t*.83,t*.61+1.,t*.72+2.));
+  p+=.095*sin(p.zxy*8.1+vec3(t*1.13+3.,t*.97,t*1.21+5.));
+  p.y+=.11*sin(p.x*3.4-t*1.05); p.y*=.80;
+  p+=.022*sin(b.zxy*37.+t*vec3(1.9,2.3,1.7));
+  return p+vec3(.42*sin(t*.27),.115+.05*sin(t*.41+1.),0.);
+}
+void main(){
+  float n=float(gl_VertexID), asp=uTaille.x/uTaille.y;
+  // place de la graine
+  float r=uR*sqrt((n+.5)/uN), a=n*(2.39996323+uEcart);
+  vec2 loge=r*vec2(cos(a),sin(a));
+  // point de la boule
+  float u=2.*h(n+.7)-1., f=6.2831853*h(n+3.1), rr=pow(h(n+9.4),.42);
+  vec3 b=rr*vec3(u,sqrt(1.-u*u)*vec2(cos(f),sin(f)));
+  // chacun part et se pose à son heure : par vagues depuis le centre, et un peu au hasard
+  float retard=.55*mix(r/uR,1.-r/uR,uDepart)+.17*h(n+5.);
+  float w=clamp(uVol*1.72-retard,0.,1.); w=w*w*w*(w*(w*6.-15.)+10.);
+  vec3 o=nuee(b,uT), o2=nuee(b,uT-.05);
+  o.x*=min(1.,asp/2.3); o2.x*=min(1.,asp/2.3);
+  o.xy+=uSouris*vec2(.06,-.04);
+  float prof=clamp(.5+.8*o.z,0.,1.);
+  vec2 arc=vec2(-loge.y,loge.x)*.9*w*(1.-w)+vec2(0.,.5*w*(1.-w));
+  vec2 p=mix(loge,o.xy,w)+arc;
+  gl_Position=vec4(p.x*2./asp,p.y*2.,0.,1.);
+
+  float pas=uR*sqrt(3.14159265/uN), vole=smoothstep(.02,.30,w);
+  vec2 dir=normalize(o.xy-o2.xy+1e-5);
+  vDir=normalize(mix(normalize(loge+1e-5),dir,vole));
+  vOiseau=vole; vAile=sin(uT*13.+n*2.4);
+  float taille=mix(pas*1.30,mix(.014,.034,prof),vole);
+  gl_PointSize=max(taille*uTaille.y*(vole>.99?1.:mix(uGraines,1.,vole)),0.);
+  vA=mix(smoothstep(0.,.25,uGraines),mix(.45,.95,prof),vole);
+  if(vole<.01&&(abs(p.x)>asp*.5+.04||abs(p.y)>.54)){ gl_Position=vec4(3.,3.,0.,1.); return; }
+
+  // couleurs : Mandelbrot sous la graine, tournesol, plumage
+  vec3 cM=vole<1.&&uFleur<1.?mandelbrot(uCentre+2.*uDemi*loge,2.*uDemi*pas*.35):vec3(0);
+  float x=r/uR, bras=.5+.5*cos(6.2831853*mod(n,34.)/34.*2.), onde=.5+.5*sin(x*26.-uT*1.6);
+  vec3 cF=mix(roue(.47+x*.36),roue(.57+x*.33),bras)*(.78+.30*bras+.16*onde);   // or, orange, puis framboise au bord
+  cF=mix(vec3(.34,.15,.06),cF,smoothstep(.04,.24,x+.05*bras));
+  cF=mix(vec3(.50,.66,.16),cF,smoothstep(.0,.10,x));
+  vec3 cO=mix(vec3(.20,.36,.50),mix(vec3(.05,.07,.20),vec3(.30,.07,.28),h(n+2.)),prof);
+  vC=mix(mix(cM+.02,cF,uFleur),cO,smoothstep(.15,.75,w));
+}`;
+
+    var grain = `
+in vec3 vC; in vec2 vDir; in float vOiseau, vAile, vA; out vec4 sortie;
+void main(){
+  vec2 p=gl_PointCoord*2.-1.; p.y=-p.y;
+  p=vec2(dot(p,vDir),dot(p,vec2(-vDir.y,vDir.x)));       // x : vers l'avant (ou vers le bord de la fleur)
+  float f=max(fwidth(p.x)+fwidth(p.y),.05)*.6;
+  // graine : un losange arrondi, bombé, éclairé d'en haut à gauche
+  vec2 g=vec2(p.x*.86,p.y*1.04); float e=pow(pow(abs(g.x),1.7)+pow(abs(g.y),1.7),1./1.7);
+  float aG=smoothstep(.92+f,.92-f,e);
+  float z=sqrt(max(1.-e*e,0.));
+  vec2 s=p.x*vDir+p.y*vec2(-vDir.y,vDir.x);
+  vec3 n=normalize(vec3(s*.95,z+.25));
+  float l=max(dot(n,normalize(vec3(-.45,.65,.62))),0.);
+  vec3 cG=vC*(.40+.80*l)+vec3(1.,.95,.85)*pow(l,22.)*.42*smoothstep(.03,.2,dot(vC,vec3(.33)));
+  // oiseau : un corps effilé et deux ailes qui battent
+  float y=abs(p.y), env=.55+.38*vAile, aile=y/max(env,.15);
+  float d1=abs(p.x-.12+.55*pow(aile,1.5)*.9)-.26*(1.-aile*.85), d2=length(vec2(p.x*.62,p.y*2.9))-.50;
+  float aO=max(smoothstep(f,-f,d1)*step(aile,1.),smoothstep(f,-f,d2));
+  float a=mix(aG,aO,vOiseau)*vA;
+  if(a<.01) discard;
+  sortie=vec4(mix(cG,vC,vOiseau),a);
+}`;
+
+    function lisse(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+
+    Bandeau.poser(ID, function (toile) {
+        var gl = Bandeau.contexte(toile);
+        if (!gl) return null;
+        var F = Bandeau.programme(gl, null, fond, ID), P = Bandeau.programme(gl, sommets, grain, ID), N = 0;
+        if (!F || !P) return null;
+        gl.bindVertexArray(gl.createVertexArray());
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        return {
+            taille: function (e) { gl.viewport(0, 0, toile.width, toile.height); N = e.L > 560 ? 5200 : 2900; },
+            dessine: function (e) {
+                var x = e.t % BOUCLE,
+                    // 1 en vol, 0 posé
+                    vol = x < 24 ? 1 - Math.max(0, Math.min(1, (x - 10) / 5.5)) : Math.max(0, Math.min(1, (x - 40.5) / 5)),
+                    fin = lisse(16.6, 18.4, x) * (1 - lisse(30.2, 32, x)),              // Mandelbrot en pleine définition
+                    zoom = lisse(17.6, 30.6, x), demi = Math.exp(Math.log(DEMI0) * (1 - zoom) + Math.log(DEMI1) * zoom),
+                    k = (demi - DEMI1) / (DEMI0 - DEMI1),
+                    fleur = lisse(32, 34.4, x), nuit = lisse(10.5, 14.5, x) * (1 - lisse(41, 44.5, x)),
+                    // l'angle quitte l'angle d'or, puis y revient
+                    ecart = 0.00042 * Math.sin(Math.PI * 2 * lisse(34, 40.5, x)) * lisse(34, 35, x),
+                    graines = x < 24 ? 1 - lisse(17.4, 18.4, x) : lisse(29.8, 32.2, x), R = 0.5 * Math.hypot(e.L / e.H, 1) + 0.02;
+                function commune(p) {
+                    gl.useProgram(p.prog);
+                    gl.uniform2f(p.u('uTaille'), toile.width, toile.height);
+                    gl.uniform1f(p.u('uT'), e.t);
+                    gl.uniform1f(p.u('uDemi'), demi);
+                    gl.uniform1f(p.u('uPalette'), 0.10 - 0.25 * zoom);
+                    gl.uniform2f(p.u('uCentre'), CIBLE[0] + (VUE[0] - CIBLE[0]) * k, CIBLE[1] + (VUE[1] - CIBLE[1]) * k);
+                }
+                gl.disable(gl.BLEND);
+                commune(F);
+                gl.uniform1f(F.u('uNuit'), nuit); gl.uniform1f(F.u('uFin'), fin);
+                gl.drawArrays(gl.TRIANGLES, 0, 3);
+                if (vol <= 0 && graines <= 0) return;
+                gl.enable(gl.BLEND);
+                commune(P);
+                gl.uniform1f(P.u('uN'), N); gl.uniform1f(P.u('uR'), R); gl.uniform1f(P.u('uVol'), vol);
+                gl.uniform1f(P.u('uEcart'), ecart); gl.uniform1f(P.u('uFleur'), x < 24 ? 0 : fleur); gl.uniform1f(P.u('uGraines'), graines);
+                gl.uniform1f(P.u('uDepart'), x < 24 ? 0 : 1);
+                gl.uniform2f(P.u('uSouris'), e.sx, e.sy);
+                gl.drawArrays(gl.POINTS, 0, N);
+            }
+        };
+    }, { pixels: 850000, debut: 34.5 });
 })();

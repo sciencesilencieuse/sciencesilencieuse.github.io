@@ -4,9 +4,11 @@
 
    Dans la page :
        <div class="bandeau" id="bandeau-physique" role="img" aria-label="…"></div>
-   puis, en bas de page, ce fichier et celui du bandeau, qui appelle l'un des deux :
+   puis, en bas de page, ce fichier et celui du bandeau, qui appelle l'un des trois :
        Bandeau.ombreur(id, { frag, pixels, init(gl), avant(gl, u, etat) })   WebGL 2, tout dans le fragment shader
        Bandeau.toile(id, { taille(etat), dessine(ctx, etat) })               canvas 2D, unités en pixels CSS
+
+       Bandeau.poser(id, peintre, opts)                                      à la carte (voir maths.js)
 
    etat : { t, dt (secondes), L, H (taille CSS), sx, sy (souris lissée, de -1 à 1) }
 
@@ -109,37 +111,41 @@
         return e;
     }
 
+    var ENTETE = '#version 300 es\nprecision highp float;precision highp int;\n';
+    // programme WebGL 2, avec ses uniformes ; null et un message dans la console en cas d'erreur
+    function programme(gl, sommets, pixels, id) {
+        function compiler(type, source) {
+            var s = gl.createShader(type);
+            gl.shaderSource(s, ENTETE + source);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(id, gl.getShaderInfoLog(s)); return null; }
+            return s;
+        }
+        var vs = compiler(gl.VERTEX_SHADER, sommets || 'void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}'),
+            fs = compiler(gl.FRAGMENT_SHADER, pixels);
+        if (!vs || !fs) return null;
+        var prog = gl.createProgram(), lieux = {};
+        gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(id, gl.getProgramInfoLog(prog)); return null; }
+        return { prog: prog, u: function (nom) { return nom in lieux ? lieux[nom] : (lieux[nom] = gl.getUniformLocation(prog, nom)); } };
+    }
+    function contexte(toile) { return toile.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); }
+
     function ombreur(id, o) {
         return poser(id, function (toile) {
-            var gl = toile.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+            var gl = contexte(toile);
             if (!gl) return null;
-            function compiler(type, source) {
-                var s = gl.createShader(type);
-                gl.shaderSource(s, source);
-                gl.compileShader(s);
-                if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(id, gl.getShaderInfoLog(s)); return null; }
-                return s;
-            }
-            var vs = compiler(gl.VERTEX_SHADER,
-                    '#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}'),
-                fs = compiler(gl.FRAGMENT_SHADER,
-                    '#version 300 es\nprecision highp float;precision highp int;\n' +
-                    'uniform vec2 uTaille;uniform float uT;uniform vec2 uSouris;out vec4 sortie;\n' + o.frag);
-            if (!vs || !fs) return null;
-            var prog = gl.createProgram();
-            gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(id, gl.getProgramInfoLog(prog)); return null; }
-            gl.useProgram(prog);
+            var p = programme(gl, null, 'uniform vec2 uTaille;uniform float uT;uniform vec2 uSouris;out vec4 sortie;\n' + o.frag, id);
+            if (!p) return null;
+            gl.useProgram(p.prog);
             gl.bindVertexArray(gl.createVertexArray());
-            var lieux = {};
-            function u(nom) { return nom in lieux ? lieux[nom] : (lieux[nom] = gl.getUniformLocation(prog, nom)); }
             return {
                 taille: function () { gl.viewport(0, 0, toile.width, toile.height); },
                 dessine: function (e) {
-                    gl.uniform2f(u('uTaille'), toile.width, toile.height);
-                    gl.uniform1f(u('uT'), e.t);
-                    gl.uniform2f(u('uSouris'), e.sx, e.sy);
-                    if (o.avant) o.avant(gl, u, e);
+                    gl.uniform2f(p.u('uTaille'), toile.width, toile.height);
+                    gl.uniform1f(p.u('uT'), e.t);
+                    gl.uniform2f(p.u('uSouris'), e.sx, e.sy);
+                    if (o.avant) o.avant(gl, p.u, e);
                     gl.drawArrays(gl.TRIANGLES, 0, 3);
                 }
             };
@@ -157,5 +163,5 @@
         }, o);
     }
 
-    window.Bandeau = { ombreur: ombreur, toile: toile2d, liste: {} };
+    window.Bandeau = { ombreur: ombreur, toile: toile2d, poser: poser, programme: programme, contexte: contexte, liste: {} };
 })();

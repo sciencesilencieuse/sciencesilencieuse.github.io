@@ -21,8 +21,7 @@ td, th {
 
 # Un peu de maths
 
-<div class="bandeau" id="bandeau-maths" role="img" aria-label="Un pavage hyperbolique d'heptagones de huit couleurs, qui défile sans fin"></div>
-<p class="legende bandeau-cap">Un pavage du plan hyperbolique&nbsp;: tous ces heptagones ont la même taille, et chacun est entouré des sept autres couleurs.</p>
+<div class="bandeau" id="bandeau-maths" role="img" aria-label="Une nuée d'oiseaux se pose et dessine l'ensemble de Mandelbrot, dont une spirale devient un cœur de tournesol, d'où les oiseaux s'envolent à nouveau"></div>
 
 <div class="math-container">
 
