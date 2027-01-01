@@ -4,472 +4,521 @@ date = 2021-03-06T14:20:50+01:00
 weight = 5
 chapter = false
 hidden = false
+csscommun = ["maths.css", "dyn.css", "tqc.css"]
 +++
-
-
-
-
-
 
 # Poursuites
 
+Un chien court après un lièvre, un faucon fond sur un étourneau, un missile vise un avion. À chaque instant, le poursuivant doit répondre à une seule question&nbsp;: **dans quelle direction aller maintenant&nbsp;?**
+
+Une règle minuscule, répétée sans cesse, suffit à tracer des courbes magnifiques. Et quand des milliers d'individus la suivent tous ensemble, elle fait danser le ciel.
+
+<div class="tqc-carte">
+
+- [Achille et la tortue](#paradoxe-dachille-et-de-la-tortue)&nbsp;: peut-on seulement rattraper quelqu'un&nbsp;?
+- [Courbe de poursuite](#courbe-de-poursuite)&nbsp;: viser sa cible.
+- [Interception](#interception)&nbsp;: viser l'endroit où elle sera.
+- [Manœuvre d'évitement](#manœuvre-dévitement-de-lenola-gay)&nbsp;: fuir ce qui va plus vite que soi.
+- [Poursuite cyclique](#poursuite-cyclique)&nbsp;: chacun court après son voisin.
+- [Murmurations](#murmurations)&nbsp;: chacun suit ses voisins, et personne ne commande.
+
+</div>
 
 {{%notice type="note" round="true"%}}
-Cette page est *très* inspirée du livre *Chases and Escapes: The Mathematics of Pursuit and Evasion* de Paul Nahin.
+Les cinq premières sections sont *très* inspirées du livre *Chases and Escapes: The Mathematics of Pursuit and Evasion* de Paul Nahin.
 {{%/notice%}}
-
 
 ## Paradoxe d'Achille et de la tortue
 
-Dans *La Physique*, Aristote rapporte les célèbres paradoxes de Zénon d'Élée dont celui d'Achille et de la tortue&nbsp;:
+Dans *La Physique*, Aristote rapporte les célèbres paradoxes de Zénon d'Élée, dont celui d'Achille et de la tortue&nbsp;:
 
 > Celui qui court le plus lentement ne sera jamais rattrapé par le plus rapide. Car le poursuivant doit d'abord atteindre le point d'où est parti le poursuivi, si bien que le plus lent doit toujours avoir une longueur d'avance.
 
- Imaginons qu'Achille aille deux fois plus vite que la tortue et que la tortue ait une distance d'avance $d$ au départ. Il faut un temps $T$ à Achille pour parcourir la distance $d$, mais pendant ce temps $T$, la tortue a continué d'avancer et a parcouru une distance $d/2$. Il faudra alors $T/2$ à Achille pour parcourir cette distance supplémentaire, mais pendant ce temps, la tortue a avancé de $d/4$, etc. 
+Le temps qu'Achille arrive là où était la tortue, elle a un peu avancé. Le temps qu'il comble ce petit retard, elle a encore avancé. Et ainsi de suite, **une infinité de fois**. Comment pourrait-il en venir à bout&nbsp;?
 
- Le temps mis par Achille pour rattraper la tortue vaut donc&nbsp;:<br>
- $\displaystyle T+\frac{T}{2}+\frac{T}{4}+\frac{T}{8}+\cdots = \sum_{n=0}^{\infty}\frac{T}{2^n}$
+<div class="dyn-fig">
+<div class="fig-titre">Une course, deux façons de la raconter</div>
+<div class="pu-zenon"></div>
+<p class="dyn-cap">La flèche est Achille. Chaque trait marque un endroit où était la tortue. En bas, les durées des étapes, mises bout à bout&nbsp;: elles ne dépassent jamais la ligne verte.</p>
+</div>
 
- Le but de Zénon d'Élée était de prouver l'impossibilité même du mouvement en piégeant le concept avec ces histoires d'infini. 
- 
- Réussir à imaginer que la somme d'un nombre infini de termes positifs puisse donner un résultat fini constitua une montagne mathématique qu'on a mis très longtemps à gravir.
- 
-Aujourd'hui, on sait que ce type de série géométrique converge si sa raison est comprise dans $]-1;1[$. Et dans notre exemple, comme l'illustre l'animation ci-dessous, la série converge pour donner $2T$.
+Le tour de passe-passe est dans le récit. Zénon consacre autant de temps à raconter chaque étape, alors qu'elles durent de moins en moins. Il s'approche, encore et encore, et l'image est toujours la même. Achille, lui, ne zoome pas&nbsp;: il passe.
 
-![](/gifserieconv.gif)
+**Une infinité d'étapes peut tenir dans une durée finie**, si elles raccourcissent assez vite. L'idée paraît simple aujourd'hui, mais il a fallu plus de deux mille ans pour la rendre rigoureuse.
 
-<br>
+<details class="encadre calcul">
+<summary class="encadre-titre">La somme des étapes</summary>
+
+Supposons qu'Achille aille deux fois plus vite que la tortue, et qu'il lui faille un temps $T$ pour combler l'avance de départ. Pendant ce temps, elle avance de la moitié de cette distance, qu'il parcourt en $T/2$, et ainsi de suite. Il la rattrape donc au bout de
+
+$$T+\frac{T}{2}+\frac{T}{4}+\frac{T}{8}+\cdots = \sum\_{n=0}^{\infty}\frac{T}{2^n} = 2T.$$
+
+Plus généralement, si la vitesse de la tortue est $r$ fois celle d'Achille, avec ${0 < r < 1}$, c'est une série géométrique de raison $r$&nbsp;:
+
+$$T\left(1 + r + r^2 + r^3 + \cdots\right) = \frac{T}{1-r}.$$
+
+Une telle série converge dès que la raison est dans $]-1\\,;1[$. Si la tortue va aussi vite qu'Achille, $r = 1$&nbsp;: toutes les étapes ont la même durée, et Zénon a raison.
+
+</details>
 
 ## Courbe de poursuite
 
-Ok, on peut rattraper la tortue, mais comment faire en pratique si on devait programmer Achille en supposant que les deux démarrent dans les positions notées ci-dessous&nbsp;?
+On peut donc rattraper la tortue. Mais comment programmer Achille&nbsp;? Deux stratégies viennent à l'esprit&nbsp;:
 
-- Le plus rapidement&nbsp;: calculer la direction de la ligne droite à suivre permettant d'intercepter la tortue.
-- Le plus simple&nbsp;: toujours orienter son vecteur vitesse (la direction de son mouvement) vers la cible.
+- **la plus simple**&nbsp;: à chaque instant, aller droit vers la cible&nbsp;;
+- **la plus rapide**&nbsp;: calculer où la cible sera, et aller droit vers ce point.
 
-Dans le deuxième cas, on obtient une famille de courbes particulières appelées **courbes de poursuite**.
+Avec la première, la cible bouge et la direction change sans cesse. Le chemin se courbe&nbsp;: c'est une **courbe de poursuite**.
 
-<details class="encadre">
-<summary class="encadre-titre">Bouguer, les pirates et les faucons</summary>
-<p>Les courbes de poursuite sont étudiées pour la première fois par Pierre Bouguer, en 1732, à propos d'un navire qui en chasse un autre. L'hydrographe cherche la route que doit suivre le poursuivant s'il pointe à chaque instant son étrave vers sa proie.</p>
-<p>La nature n'est pas toujours aussi directe. Des mesures de Vance Tucker (2000) sur des faucons pèlerins montrent qu'ils fondent sur leur proie selon une spirale plutôt qu'en ligne droite. L'explication proposée est que l'œil du faucon voit le plus nettement sur le côté de la tête (à environ $40°$ de l'axe du bec)&nbsp;: pour garder la proie dans cette direction sans tourner la tête, qui freinerait la chute, le faucon suit une spirale.</p>
+<div class="dyn-fig">
+<div class="fig-titre">Vu du ciel, vu par la vitre</div>
+<div class="pu-chasse"></div>
+<p class="dyn-cap">L'avion prune chasse l'avion bleu, qui vole tout droit. Déplacez le chasseur, changez sa vitesse, et comparez les deux stratégies.</p>
+</div>
+
+Regardez surtout par la vitre. Quand le chasseur **vise la cible**, le passager le voit glisser vers l'arrière en grossissant&nbsp;: il finit toujours dans la queue de l'avion. Quand il **vise le point de rencontre**, le passager le voit grossir sans bouger.
+
+C'est une vieille règle de marin. Un autre bateau dont la direction change passera devant ou derrière. **Un bateau qui grossit toujours dans la même direction va vous heurter.**
+
+<details class="encadre anecdote">
+<summary class="encadre-titre">Le manuel du mitrailleur</summary>
+
+En mai 1944, l'armée de l'air américaine explique la courbe de poursuite aux mitrailleurs de ses bombardiers, dessins à l'appui&nbsp;: à gauche, ce que fait le chasseur, puis ce que voit le mitrailleur. À droite, la leçon du livreur de journaux&nbsp;: depuis un vélo en marche, il faut viser avant le perron.
+
+![Quatre pages d'un manuel américain de 1944 sur les courbes de poursuite](/extraitsmanuels.jpg)
+
 </details>
 
-Extrait d'un manuel de l'US Air Force distribué aux mitrailleurs&nbsp;: 
+<details class="encadre anecdote">
+<summary class="encadre-titre">Bouguer, les pirates et les faucons</summary>
 
+Pierre Bouguer étudie le premier les courbes de poursuite, en 1732, à propos d'un navire qui en chasse un autre. L'hydrographe cherche la route du poursuivant s'il pointe à chaque instant son étrave vers sa proie.
 
-![](/extraitsmanuels.png)
+La nature n'est pas toujours aussi directe. D'après les mesures de Vance Tucker (2000), les faucons pèlerins fondent sur leur proie en spirale plutôt qu'en ligne droite. L'explication proposée&nbsp;: l'œil du faucon voit le plus nettement sur le côté, à environ $40°$ de l'axe du bec. Tourner la tête freinerait la chute&nbsp;; pour garder la proie bien en vue sans la tourner, il suit une spirale.
 
+La libellule, elle, a choisi la seconde stratégie. Elle manœuvre pour que l'image de sa proie bouge le moins possible sur sa rétine, et vole presque droit vers le point de rencontre. Certaines études lui prêtent jusqu'à $97\ \\%$ de captures réussies.
 
-Comme l'explique le manuel, si un poursuivant se dirige en permanence vers sa cible (son vecteur vitesse étant selon la ligne joignant le poursuivant à la cible) alors sa trajectoire sera une courbe de poursuite. 
+</details>
 
-Si on voulait déterminer analytiquement l'équation de cette courbe, on poserait que&nbsp;: 
-- la pente $p(x)$ de la trajectoire du chasseur est donnée par $\displaystyle p(x)=\frac{dy}{dx}=\frac{y-V_{cible}t}{x-x_0}$ d'après le schéma ci-dessous.
-![](/schemapoursuite.png?width=400px)
-- et le chasseur parcourt en un temps $t$ le morceau de trajectoire compris entre $0$ et $x$&nbsp;: $\displaystyle V_{chasseur} t = \int_0^x \sqrt{1+\left(\frac{dy}{dx'}\right)^2}dx' = \int_0^x \sqrt{1+p(x')^2}dx' $  
+<details class="encadre calcul">
+<summary class="encadre-titre">L'équation de la courbe</summary>
 
-En résolvant pour $t$, on obtient $\displaystyle \frac{1}{V_{chasseur}}\int_0^x\sqrt{1+p(x')^2}dx' = \frac{y}{V_{cible}}-p(x)\frac{(x-x_0)}{V_{cible}}$
+La cible part de $(x\_0\\,;0)$ et monte à la vitesse $V\_{\text{cible}}$. Le chasseur part de l'origine, à la vitesse $V\_{\text{chasseur}}$.
 
-Après quelques étapes, cela s'intègre en $\displaystyle p(x)=\frac{dy}{dx}=\frac{1}{2}\left[\left(1-\frac{x}{x_0}\right)^{-n}-\left(1-\frac{x}{x_0}\right)^{n}\right]$ en posant $\displaystyle n = \frac{V_{cible}}{V_{chasseur}}$ qui s'intègre à son tour en $\displaystyle y(x)=\frac{n}{1-n^2}x_0 + \frac{1}{2}(x_0-x)\times\left[\frac{(1-x/x_0)^n}{1+n}-\frac{(1-x/x_0)^{-n}}{1-n}\right]$.
+<div class="schema"><div class="sch-wrap"><div class="sch-fig" style="--w:330px"><svg viewBox="0 0 330 290" role="img" aria-label="Courbe de poursuite : la tangente au chasseur en (x ; y) passe par la cible en (x0 ; Vt)"><path d="M30 262 H318" stroke="#64748B" stroke-width="1.6"/><path d="M40 275 V12" stroke="#64748B" stroke-width="1.6"/><path d="M240 262 V14" stroke="#0B4F7C" stroke-width="2.4"/><path d="M40 262 C95 256 130 226 152 203 C196 156 232 104 240 28" fill="none" stroke="#970E53" stroke-width="2.6"/><path d="M152 203 L240 109" stroke="#970E53" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M152 203 H240" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="152" cy="203" r="5.5" fill="#970E53"/><circle cx="240" cy="109" r="5.5" fill="#0B4F7C"/><circle cx="240" cy="262" r="4" fill="#0B4F7C"/><circle cx="40" cy="262" r="4" fill="#970E53"/></svg>
+<span class="sch-l" style="left:38%;top:66%">$(x\,;y)$</span><span class="sch-l s" style="left:75.5%;top:37.5%">$V_{\text{cible}}\,t$</span><span class="sch-l" style="left:59.5%;top:74.5%">$x_0-x$</span><span class="sch-l s" style="left:75%;top:54%">$V_{\text{cible}}\,t-y$</span><span class="sch-l" style="left:72.7%;top:95.5%">$x_0$</span><span class="sch-l" style="left:8%;top:95.5%">$O$</span></div></div></div>
 
-La cible est rattrapée au point $(x_0\\,;y(x_0))=\left(x_0\\,;\frac{n}{(1-n^2)}x_0\right)$. Elle a alors parcouru une distance $\displaystyle \frac{n}{(1-n^2)}x_0$ et le chasseur a parcouru $\displaystyle \frac{V_{chasseur}}{V_{cible}}$ fois plus.
+La tangente à la courbe passe par la cible. Sa pente est donc
+$$p(x)=\frac{\mathrm dy}{\mathrm dx}=\frac{V\_{\text{cible}}\\,t-y}{x\_0-x}.$$
 
+En un temps $t$, le chasseur a parcouru l'arc compris entre $0$ et $x$&nbsp;:
+$$V\_{\text{chasseur}}\\,t = \int\_0^x \sqrt{1+p(u)^2}\\,\mathrm du.$$
 
-C'est finalement beaucoup plus simple à programmer qu'à calculer. Et si la cible se met à remuer, cela devient même mission quasi impossible d'obtenir une formule fermée pour la courbe...
+On tire $t$ de ces deux relations, et on égale&nbsp;:
+$$\frac{1}{V\_{\text{chasseur}}}\int\_0^x\sqrt{1+p(u)^2}\\,\mathrm du = \frac{y+(x\_0-x)\\,p(x)}{V\_{\text{cible}}}.$$
 
-Dans ce premier petit programme, on retrouve la courbe d'allure caractéristique.
+On dérive par rapport à $x$. Avec ${n = V\_{\text{cible}}/V\_{\text{chasseur}}}$, il reste ${n\sqrt{1+p^2} = (x\_0-x)\\,p'(x)}$, qui s'intègre en
+$$p(x)=\frac{1}{2}\left[\left(1-\frac{x}{x\_0}\right)^{-n}-\left(1-\frac{x}{x\_0}\right)^{n}\right],$$
+puis en
+$$y(x)=\frac{n\\,x\_0}{1-n^2} + \frac{x\_0-x}{2}\left[\frac{(1-x/x\_0)^n}{1+n}-\frac{(1-x/x\_0)^{-n}}{1-n}\right].$$
 
-<br>
+Si $n<1$, la cible est rattrapée en ${x = x\_0}$, après avoir parcouru ${\dfrac{n}{1-n^2}\\,x\_0}$. Le chasseur a parcouru $1/n$ fois plus, soit ${\dfrac{x\_0}{1-n^2}}$.
 
-<div style="position:relative; width:100%; max-width:980px; margin:auto; aspect-ratio:980/680; overflow:hidden; border-radius: 6px;">
+</details>
 
-  <button id="resetButton" title="Relancer la simulation">
-    <i class="fa-solid fa-rotate-right"></i>
-  </button>
-
-  <iframe id="monProgramme"
-          src="/programmes/poursuiteavion1.html"
-          width="100%" height="100%"
-          frameborder="0"
-          allowfullscreen
-          tabindex="0"></iframe>
-
-</div>
-
-<style>
-#resetButton {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  z-index: 10;
-  background: #A4CBFA;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  padding: 6px 12px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-#resetButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-}
-
-#resetButton:active {
-  transform: scale(0.92);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
-}
-
-/* Supprime le liseré bleu par défaut quand l'iframe prend le focus */
-#monProgramme:focus {
-  outline: none;
-}
-</style>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    const iframe = document.getElementById("monProgramme");
-    const btn = document.getElementById("resetButton");
-
-    // Action du bouton reset
-    btn.onclick = function() {
-        iframe.src = iframe.src;
-    };
-
-    // LE CORRECTIF POUR LE SHIFT + DRAG :
-    // On force l'iframe à prendre le focus clavier dès que la souris la survole.
-    iframe.addEventListener("mouseenter", function() {
-        iframe.focus();
-    });
-});
-</script>
-
-
-<br>
-
-Et dans ce deuxième programme, on prend le point de vue du passager de l'avion cible pour confirmer la mise en garde du manuel&nbsp;; si le chasseur semble glisser dans le ciel tout en grossissant, ça n'est pas bon signe...<br>
-
-<br>
-
-<div style="position:relative; width:100%; max-width:980px; margin:auto; aspect-ratio:980/680; overflow:hidden; border-radius: 6px;">
-
-  <button id="resetButton2" title="Relancer la simulation">
-    <i class="fa-solid fa-rotate-right"></i>
-  </button>
-
-  <iframe id="monProgramme2"
-          src="/programmes/poursuiteavion2.html"
-          width="100%" height="100%"
-          frameborder="0"
-          allowfullscreen
-          tabindex="0"></iframe>
-
-</div>
-
-<style>
-#resetButton2 {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  z-index: 10;
-  background: #A4CBFA;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  padding: 6px 12px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-#resetButton2:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-}
-
-#resetButton2:active {
-  transform: scale(0.92);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
-}
-
-/* Supprime le liseré bleu par défaut quand l'iframe prend le focus */
-#monProgramme2:focus {
-  outline: none;
-}
-</style>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    const iframe = document.getElementById("monProgramme2");
-    const btn = document.getElementById("resetButton2");
-
-    // Action du bouton reset
-    btn.onclick = function() {
-        iframe.src = iframe.src;
-    };
-
-    // LE CORRECTIF POUR LE SHIFT + DRAG :
-    // On force l'iframe à prendre le focus clavier dès que la souris la survole.
-    iframe.addEventListener("mouseenter", function() {
-        iframe.focus();
-    });
-});
-</script>
-
-<br>
+C'est finalement bien plus simple à programmer qu'à calculer. Et si la cible se met à zigzaguer, aucune formule ne tient plus, alors que le programme ne change pas d'une ligne.
 
 ## Interception
 
-Arrêtons maintenant de poursuivre bêtement et essayons d'intercepter.
+Cessons de poursuivre bêtement, et allons droit au point de rencontre. Où peut-il être&nbsp;?
 
-![](/appollonius.png?width=400px)
+Le chasseur part de $A$, la cible de $B$. Ils se retrouvent en $I$ s'ils y arrivent **en même temps**. Si la cible va deux fois moins vite, $I$ doit être deux fois plus près de $B$ que de $A$. Les points qui ont cette propriété ne sont pas éparpillés au hasard&nbsp;: ils dessinent un cercle.
 
-Supposons que le chasseur soit en $A$ à $t=0$ et que la cible soit en $B$ au même instant et supposons aussi qu'ils aient chacun un mouvement rectiligne uniforme (à $v_{chasseur}$ et $v_{cible}$). À quelle condition le chasseur intercepte-t-il la cible au point $I$&nbsp;?
+<div class="dyn-fig">
+<div class="fig-titre">Le cercle des rendez-vous</div>
+<div class="pu-apollo"></div>
+<p class="dyn-cap">Déplacez le chasseur, la cible, ou la pointe de la flèche bleue. Le chasseur n'a qu'à viser l'endroit où la route de la cible coupe le cercle.</p>
+</div>
 
-Il faut que les rapports des distances et des vitesses soient les mêmes&nbsp;: $\displaystyle \frac{BI}{AI}=\frac{v_{cible}}{v_{chasseur}}=n$.<br>
-Les points $I$ solutions doivent donc vérifier&nbsp;: $\displaystyle \frac{\sqrt{(x-p)^2+y^2}}{\sqrt{(x-m)^2+y^2}}=n$.
+<div class="bloc bloc-theo">
+<div class="bloc-titre">Cercle d'Apollonius</div>
 
-Cela donne l'équation d'un cercle, le **cercle d'Apollonius**&nbsp;: $\displaystyle \left[x-\frac{n^2 m-p}{n^2-1}\right]^2 + y^2 = \left[\frac{n(p-m)}{1-n^2}\right]^2$.<br>
-Son centre est sur l'axe horizontal $\displaystyle \left(\frac{n^2m-p}{n^2-1};0\right)$ et son rayon vaut $\displaystyle \frac{n(p-m)}{|1-n^2|}$.
+Soit $n$ un nombre positif différent de $1$. Les points $I$ tels que ${BI = n\times AI}$ forment un cercle, centré sur la droite $(AB)$. Si $n = 1$, ils forment la médiatrice de $[AB]$.
 
-Pour déterminer la direction à prendre pour le chasseur, il suffit de regarder où la direction de la cible coupe le cercle d'Apollonius.
+</div>
 
-<br>
+Quand la cible est plus lente, le cercle l'entoure&nbsp;: elle ne peut pas s'échapper. Quand elle est plus rapide, c'est le chasseur qui est entouré, et tout dépend de la route de la cible. Si elle passe assez près, il a même **deux** rendez-vous possibles, un à l'aller et un au retour du cercle. Un chasseur lent mais bien placé peut donc attraper plus rapide que lui&nbsp;: c'est tout l'art du gardien de but.
 
-{{< geogebra id="qwv9keyf" maxwidth="800" rounded="true" shadow="true" >}}
+<details class="encadre calcul">
+<summary class="encadre-titre">Le centre, le rayon et l'angle limite</summary>
 
-<script>
-function adjustIframeHeight() {
-    var maxWidth = 725; // La largeur maximale de l'iframe
-    var largeur = 597
-    var aspectRatio = largeur/maxWidth; // Le ratio hauteur/largeur
-    var container = document.getElementById('iframe-container');
-    var iframe = document.getElementById('iframe-apollonius');
-    // Calculer le padding-top basé sur la largeur du conteneur
-    var paddingTop = Math.min(container.offsetWidth * aspectRatio, maxWidth * aspectRatio);
-    // Appliquer le padding-top pour maintenir le ratio d'aspect
-    container.style.paddingTop = paddingTop + 'px';
-    // Ajuster la hauteur de l'iframe pour correspondre au nouveau padding-top
-    iframe.style.height = paddingTop + 'px';
-}
+Les deux trajets durent le même temps, donc ${\dfrac{BI}{AI}=\dfrac{v\_{\text{cible}}}{v\_{\text{chasseur}}}=n}$. Avec ${A(m\\,;0)}$, ${B(p\\,;0)}$ et ${p>m}$, le point ${I(x\\,;y)}$ vérifie
+$$\frac{\sqrt{(x-p)^2+y^2}}{\sqrt{(x-m)^2+y^2}}=n.$$
 
-// Ajuster la hauteur à la première charge
-adjustIframeHeight();
+On élève au carré et on regroupe&nbsp;:
+$$\left[x-\frac{n^2 m-p}{n^2-1}\right]^2 + y^2 = \left[\frac{n(p-m)}{1-n^2}\right]^2.$$
 
-// Ajuster la hauteur lors du redimensionnement de la fenêtre
-window.addEventListener('resize', adjustIframeHeight);
-</script>
+C'est un cercle de centre $C$, d'abscisse ${\dfrac{n^2m-p}{n^2-1}}$, et de rayon ${\dfrac{n(p-m)}{|1-n^2|}}$.
 
-<br>
+Si $n>1$, la route limite est tangente au cercle. Dans le triangle $CIB$, rectangle en $I$,
+$$\sin\theta = \frac{CI}{CB} = \frac{\dfrac{n(p-m)}{n^2-1}}{p-\dfrac{n^2m-p}{n^2-1}}=\frac{1}{n}.$$
 
-On remarque que même si la cible va plus vite que le chasseur $n>1$, il peut y avoir interception (et pour deux directions différentes du chasseur). Mais pour cela, l'angle $\theta$ de la direction de la cible ne doit pas être supérieur à $\displaystyle \sin^{-1}\left(\frac{v_{chasseur}}{v_{cible}}\right)$.
+<div class="tqc-fig" style="max-width:400px"><img src="/apollonius2.png" alt="La route limite de la cible est tangente au cercle d'Apollonius"></div>
 
-En effet, la situation limite correspond à une direction de la cible tangente au cercle d'Apollonius (voir dessin ci-dessous).
+L'interception est possible si la route de la cible s'écarte de la direction $(BA)$ d'un angle inférieur à ${\theta = \arcsin(v\_{\text{chasseur}}/v\_{\text{cible}})}$.
 
-![](/apollonius2.png?width=500px)
-
-On a bien $\displaystyle \sin\theta = \frac{CI}{CB} = \frac{\frac{n(p-m)}{n^2-1}}{p-\frac{n^2m-p}{n^2-1}}=\frac{1}{n}$
-
-<br>
+</details>
 
 ## Manœuvre d'évitement de l'Enola Gay
 
-Juste après avoir lâché sa terrible bombe sur Hiroshima, l'Enola Gay a manœuvré pour tenter d'éviter au maximum le souffle de l'explosion atomique.
+Le 6 août 1945, l'Enola Gay largue sur Hiroshima la bombe qui détruira la ville. Son équipage a environ 43 secondes avant l'explosion. La bombe, une fois lâchée, continue d'avancer sous l'avion. Aller tout droit, c'est donc rester au-dessus d'elle.
 
-Le B-29 avait une vitesse de $\pu{529 km/h}$ par rapport au sol au moment du largage de la bombe. Sachant que l'explosion a eu lieu après une chute de $\pu{19700 ft}$, soit $\pu{9,053 km}$, on peut en déduire le délai entre le largage et l'explosion&nbsp;: dans l'hypothèse d'une chute libre (poids comme seule force), la distance verticale parcourue est donnée par $h=\frac{1}{2}gt^2$, d'où $t=\sqrt{\frac{2h}{g}}\approx\pu{43 s}$. C'est en accord avec la valeur généralement admise. Le pilote a donc environ 43 secondes pour s'éloigner le plus possible de la zone d'impact. 
+Il faut tourner. Mais de combien&nbsp;? Trop peu, et l'on ne s'éloigne guère. Trop, et l'on perd du temps à virer, pour repartir de travers.
 
-![](/enola1.png?width=500px)
+<div class="dyn-fig">
+<div class="fig-titre">S'éloigner le plus possible en 43 secondes</div>
+<div class="pu-virage"></div>
+<p class="dyn-cap">Vue du dessus. Le point ocre est la bombe, puis le cercle est l'onde de choc au sol et à l'altitude de l'avion. Cherchez le cap qui éloigne le plus.</p>
+</div>
 
-Pendant ces 43 secondes, la bombe continue d'avancer horizontalement à la vitesse de l'avion au moment du largage, ce qui donne une distance parcourue de $\pu{6,3 km}$. Le pilote parle plutôt d'une distance horizontale de 3,5 mi, soit $\pu{5,6 km}$. Vu la forme de la bombe, cela paraît logique que son mouvement horizontal soit plus impacté par les frottements que son mouvement vertical.
+La réponse est géométrique&nbsp;: il faut quitter le virage **quand le point visé est exactement dans le dos**. La trajectoire de sortie est alors la tangente au cercle menée depuis ce point. Le calcul donne environ $152°$. Un demi-tour complet serait presque aussi bon&nbsp;: près du maximum, quelques degrés ne changent presque rien.
 
-Au moment du largage, le pilote va évidemment chercher à s'éloigner le plus possible de la future explosion. Pour cela il entreprend immédiatement un virage à pleine vitesse (350 mph par rapport à l'air, soit $\pu{563 km/h}$) en braquant ses ailes à un angle $\alpha = 60^\circ$.
+<details class="encadre anecdote">
+<summary class="encadre-titre">Le conseil d'Oppenheimer</summary>
 
-![](/enola3.png?width=500px)
+Paul Tibbets, le pilote, a raconté dans un entretien avec Studs Terkel avoir demandé conseil à Robert Oppenheimer. La réponse fut celle d'un géomètre&nbsp;: partir selon la tangente à l'onde de choc. Dans cet entretien, Tibbets parle d'un virage de $159°$&nbsp;; la plupart des récits retiennent $155°$.
 
-Si le B-29 tourne, c'est grâce à l'inclinaison de la force de portance $\vec{L}$, perpendiculaire aux ailes. On va supposer que la trajectoire pendant le virage est circulaire de rayon $R$ et que la vitesse $v$ de l'avion par rapport à l'air reste constante. L'accélération est alors horizontale et purement centripète et  vaut $\displaystyle a = \frac{v^2}{R}$.
+</details>
 
+<details class="encadre calcul">
+<summary class="encadre-titre">Le calcul du virage</summary>
 
-Le PFD (2<sup>e</sup> loi de Newton) appliqué à l'avion nous dit que&nbsp;: $\displaystyle\vec{P}+\vec{L} = m\vec{a}$.<br>
-En projetant verticalement, on obtient&nbsp;: $\displaystyle-mg+L_y = 0$. On retrouve que la composante verticale de la portance compense le poids. Cela donne&nbsp;: $\displaystyle L\times\cos\alpha = mg$.<br>
-Et la projection horizontale donne&nbsp;: $\displaystyle -L_x = -ma$, et donc $\displaystyle L\sin\alpha = ma$.<br>
-Par conséquent&nbsp;: $\displaystyle ma=\frac{mg}{\cos\alpha}\sin\alpha \Rightarrow a = g\tan\alpha$.<br>
-Comme $\displaystyle\tan(60^\circ) = \sqrt{3}$, on se retrouve avec une accélération horizontale de l'avion valant $\sqrt{3}g$.<br>
-Les passagers de l'avion ressentent, eux, une accélération oblique de $2g$ (accélération du champ de pesanteur à laquelle s'ajoute l'accélération perpendiculaire due à l'avion).<br>
-Et puisque $\displaystyle a=\frac{v^2}{R}$, on obtient&nbsp;: $\displaystyle R =\frac{v^2}{g \tan\alpha} \approx \pu{1,4 km}$. Un petit coucou ou un gros porteur feront le même virage du moment que vitesse et inclinaison des ailes sont les mêmes&nbsp;!<br>
+**La chute.** Le B-29 vole à $\pu{528 km/h}$ par rapport au sol. L'explosion a lieu après une chute de $\pu{29700 ft}$, soit $\pu{9,053 km}$. En chute libre, ${h=\frac{1}{2}gt^2}$, d'où ${t=\sqrt{2h/g}\approx\pu{43 s}}$, en accord avec la valeur admise.
 
-![](/enola2.png?width=600px)
+<div class="tqc-fig" style="max-width:420px"><img src="/enola1.png" alt="Largage de la bombe : chute de 9,053 km, distance horizontale de 5,6 km"></div>
 
-Il nous reste à trouver quand quitter le virage. $(AH)$ et $(HB)$ sont tangentes au cercle formé et $HA=HB$. Les triangles $HBC$ et $HAC$ sont donc identiques impliquant l'égalité des angles $\widehat{HCB}$ et $\widehat{HCA}$ ($\beta$ sur le schéma). Le bombardier quitte le virage au bout d'une déviation de $2\beta$ où $\beta = \arctan\left(\frac{AH}{R}\right)=\arctan(5,6/1,4)$. Cela donne une déviation totale $2\beta$ d'environ $152^\circ$.
+Sans frottement, la bombe avancerait de $\pu{6,3 km}$. Le pilote parle plutôt de $\pu{3,5 mi}$, soit $\pu{5,6 km}$&nbsp;: vu sa forme, il est logique que l'air la freine davantage horizontalement.
 
-La distance parcourue sur le cercle vaut alors $\frac{2\beta}{360}\times 2\pi R \approx \pu{3,7 km}$ et le temps pour la parcourir vaut $3,7/545\times 3600 = \pu{24 s}$. Pour la vitesse de l'avion, on fait une moyenne entre la vitesse de l'avion par rapport au sol au moment du largage et sa vitesse par rapport à l'air. Il reste alors $43-24=\pu{19 s}$ pour s'éloigner à tout berzingue avant que la bombe n'explose. Le bombardier sera alors à une distance $d=5,6+545\times 19/3600 \approx \pu{8,5 km}$.
+**Le rayon.** L'avion vire à pleine vitesse, $\pu{350 mph}$ par rapport à l'air ($\pu{563 km/h}$), ailes inclinées de ${\alpha = 60^\circ}$.
 
-Au bout de combien de temps sera-t-il touché par le souffle de l'explosion, et à quelle distance de l'impact sera-t-il alors&nbsp;? Supposons une onde de choc se déplaçant à $v_c$ d'environ $\pu{1300 km/h}$ (un peu plus rapide que le son) et appelons $t_i$ le temps au bout duquel le souffle rattrape le bombardier (de vitesse $v_b = \pu{545 km/h}$). N'oublions pas que le bombardier est à la hauteur $h$ ($\approx\pu{9,1 km}$) au-dessus du point d'impact. Pythagore donne alors&nbsp;: $(v_c\times t_i)^2 = (d+v_b\times t_i)^2+h^2$. La solution positive de ce trinôme du second degré en $t_i$ est $\pu{0,0144 h}$ soit $\pu{52 s}$ environ. Le pilote parle plutôt d'un délai de $\pu{45 s}$ après la détonation et d'une distance de $\pu{11,5 mi}$ au point d'impact. Si notre résultat surestime le délai, il donne une distance à l'impact de $0,0144\times 1300 \approx \pu{18,7 km} = \pu{11,6 mi}$. L'accord n'est pas mauvais.
+<div class="tqc-fig" style="max-width:380px"><img src="/enola3.png" alt="Les forces sur l'avion incliné de 60 degrés : poids et portance"></div>
 
-![](/enolapoursuite.gif)
+La portance $\vec L$ est perpendiculaire aux ailes. Sa composante verticale compense le poids, ${L\cos\alpha = mg}$, et sa composante horizontale fait tourner l'avion, ${L\sin\alpha = ma}$. Donc
+$$a = g\tan\alpha = \sqrt3\\,g,\qquad R =\frac{v^2}{g \tan\alpha} \approx \pu{1,4 km}.$$
 
-<br>
-                  
+La masse a disparu&nbsp;: à vitesse et inclinaison égales, un petit coucou et un gros-porteur font le même virage. À bord, on se sent deux fois plus lourd, car ${L = mg/\cos 60^\circ = 2mg}$.
+
+**L'angle.** Les droites $(HA)$ et $(HB)$ sont tangentes au cercle.
+
+<div class="tqc-fig" style="max-width:480px"><img src="/enola2.png" alt="Le virage de A à B, vu du dessus, et le point d'impact H"></div>
+
+Les triangles $HAC$ et $HBC$ sont donc égaux, et l'avion tourne de $2\beta$, avec
+$$\beta = \arctan\frac{AH}{R}=\arctan\frac{5{,}6}{1{,}4}\approx 76^\circ,\qquad 2\beta\approx152^\circ.$$
+
+**Le temps.** L'arc mesure ${\frac{2\beta}{360}\times 2\pi R \approx \pu{3,7 km}}$. À $\pu{545 km/h}$ (une moyenne entre la vitesse par rapport au sol et la vitesse par rapport à l'air), il demande $\pu{24 s}$. Il en reste $19$ pour filer tout droit. À l'explosion, l'avion est à ${d = 5{,}6+545\times 19/3600 \approx \pu{8,5 km}}$ du point visé. L'animation, qui suit la trajectoire exacte, trouve $\pu{8,3 km}$.
+
+**L'onde de choc.** Supposons qu'elle avance à ${v\_c = \pu{1300 km/h}}$, un peu plus vite que le son. Le bombardier, à la vitesse $v\_b$, est à la hauteur ${h\approx\pu{9,1 km}}$ au-dessus de l'explosion. D'après Pythagore, l'onde le rattrape après un temps $t\_i$ tel que
+$$(v\_c\\,t\_i)^2 = (d+v\_b\\,t\_i)^2+h^2.$$
+
+La solution positive est ${t\_i\approx\pu{52 s}}$, à $\pu{18,7 km}$ de l'explosion, soit $\pu{11,6 mi}$. Le pilote parle de $\pu{45 s}$ et de $\pu{11,5 mi}$. Le délai est un peu surestimé, mais l'accord n'est pas mauvais.
+
+</details>
 
 ## Poursuite cyclique
 
-![](/nbugspurs1.png?width=600px)
+Et si tout le monde poursuivait tout le monde&nbsp;? Posons une tortue à chaque sommet d'un polygone régulier. Au départ, chacune se dirige vers sa voisine, et ne la quitte plus des yeux.
 
-$n$ tortues sont disposées sur les sommets d'un polygone régulier à $n$ côtés. Au top départ, chacune se met à poursuivre à vitesse constante sa voisine dans le sens trigonométrique jusqu'à ce qu'elles se rejoignent toutes au centre.
-
-<br>
-
-<div style="width:fit-content;max-width:100%;margin:auto;">
-  <iframe src="/programmes/tortue1.html"
-          width="480" height="540" frameborder="0" style="max-width:100%;aspect-ratio:48/54;"></iframe>
+<div class="dyn-fig">
+<div class="fig-titre">Chacune après sa voisine</div>
+<div class="pu-tortues"></div>
+<p class="dyn-cap">De temps en temps, on relie les tortues par un trait&nbsp;: le polygone tourne et rétrécit, sans jamais changer de forme.</p>
 </div>
 
-<br>
+Aucune n'a de raison d'aller plus vite ou plus loin que les autres. La figure reste donc un polygone régulier, de plus en plus petit, et toutes se rejoignent au centre. Chacune dessine une **spirale logarithmique**, celle de la coquille du nautile.
 
-On remarque que le polygone formé par les tortues est à tout moment une réduction et rotation du polygone de départ.
+Avec quatre tortues, une surprise&nbsp;: chacune parcourt **exactement le côté du carré**. Nul besoin de calcul. Une tortue avance vers sa voisine, mais sa voisine se déplace à angle droit&nbsp;: elle ne fuit pas, elle ne s'approche pas. La distance à combler est la même que si elle était restée sur place.
 
-<br>
+Plus étrange encore, les tortues tournent autour du centre **une infinité de fois**, sur un chemin de longueur finie, en un temps fini. Zénon aurait adoré.
 
-<div style="width:fit-content;max-width:100%;margin:auto;">
-<iframe src="/programmes/tortue2.html"  width="480" height="540" frameborder="0" style="max-width:100%;aspect-ratio:48/54;">
-</iframe>
-</div>
+En assemblant six poursuites à trois tortues, on obtient un hexagone qui vous rappelle peut-être quelque chose&nbsp;: c'est le logo de ce site, en haut à gauche.
 
-Utilisons les coordonnées polaires $(r(t);\theta(t))$ pour décrire une des tortues dont la position initiale servira d'origine des angles $(r(0)=r;\theta(0)=0).$
+<details class="encadre anecdote">
+<summary class="encadre-titre">Trois chiens, quatre souris, quelques scarabées</summary>
 
-![](/schematortue.png?width=400px)
+Édouard Lucas pose le problème en 1877, avec trois chiens. L'inventeur des tours de Hanoï reçoit une réponse d'Henri Brocard la même année, dans la même revue. Depuis, l'énigme a changé d'animaux au gré des auteurs&nbsp;: on la connaît aujourd'hui sous le nom de problème des souris, ou des scarabées.
 
-$\displaystyle v_r = \frac{dr}{dt} = -v\sin\left(\frac{\pi}{n}\right)$<br>
+</details>
 
-$\displaystyle v_\theta = r\frac{d\theta}{dt} = v\cos\left(\frac{\pi}{n}\right)$<br>
+<details class="encadre calcul">
+<summary class="encadre-titre">La spirale et sa longueur</summary>
 
-En jouant un peu avec ces deux expressions, on obtient&nbsp;:<br>
+Repérons une tortue par ses coordonnées polaires $(r\\,;\theta)$ autour du centre, avec $\theta = 0$ au départ.
 
-$\displaystyle \frac{v}{r}\cos\left(\frac{\pi}{n}\right) = \frac{d\theta}{dt} = \frac{d\theta}{dr} \cdot\frac{dr}{dt} = -\frac{d\theta}{dr}v\sin\left(\frac{\pi}{n}\right)$
+<div class="tqc-fig" style="max-width:360px"><img src="/schematortue.png" alt="La vitesse d'une tortue, décomposée vers le centre et perpendiculairement"></div>
 
-On peut simplifier par $v$, ce qui donne&nbsp;:
+Sa vitesse $v$, dirigée vers sa voisine, se décompose en
+$$v\_r = \frac{\mathrm dr}{\mathrm dt} = -v\sin\frac{\pi}{n},\qquad v\_\theta = r\frac{\mathrm d\theta}{\mathrm dt} = v\cos\frac{\pi}{n}.$$
 
-$\displaystyle \frac{dr}{d\theta} = -r\frac{\sin(\pi/n)}{\cos(\pi/n)} = -r\tan\left(\frac{\pi}{n}\right)$
+En divisant la première relation par la seconde,
+$$\frac{\mathrm dr}{r} = - \tan\left(\frac{\pi}{n}\right)\mathrm d\theta,$$
+ce qui s'intègre en une spirale logarithmique&nbsp;:
+$$r(\theta) = r(0)\\,\mathrm e^{-\theta\tan(\pi/n)}.$$
 
-Et finalement&nbsp;:
+La distance au centre diminue à vitesse constante. Le trajet a donc pour durée $T$ et pour longueur $L$
+$$T = \frac{r(0)}{v \sin(\pi/n)},\qquad L = vT = \frac{r(0)}{ \sin(\pi/n)}.$$
 
-$\displaystyle \frac{dr}{r} = - \tan\left(\frac{\pi}{n}\right) d\theta$
+Le côté du polygone vaut ${a = 2\\,r(0)\sin(\pi/n)}$, d'où ${L = \dfrac{a}{2\sin^2(\pi/n)}}$. Pour un carré, ${\sin^2(\pi/4) = 1/2}$ et ${L = a}$.
 
-Ce qui s'intègre en une belle **spirale logarithmique**&nbsp;:
-
-$\displaystyle r(\theta) = r(0)\exp\left(-\theta\tan\left(\frac{\pi}{n}\right)\right)$
-
-Cherchons maintenant le temps mis par les tortues pour rejoindre le centre du polygone&nbsp;:
-
-$\displaystyle T=\int_0^T dt = \int_{r(0)}^0 \frac{dr}{(dr/dt)}=\int_{r(0)}^0\frac{dr}{-v\sin(\pi/n)}$
-
-D'où $\displaystyle T = \frac{1}{v}\int_0^{r(0)}\frac{dr}{\sin(\pi/n)} = \frac{r(0)}{v \sin(\pi/n)}$
-
-Et la distance parcourue vaut donc $\displaystyle D = \frac{r(0)}{ \sin(\pi/n)}$.
-
-
-![](/tortuecarre.png?width=500px)
-
-Dans le cas d'un carré, les expressions deviennent encore plus simples&nbsp;:
-
-$\displaystyle r(\theta) = r(0)\exp\left(-\theta \right)$
-
-Et $\displaystyle D = r(0)\frac{\sqrt{2}}{2} = a$, en appelant $a$ le côté du carré. Donc le long de leur spirale, les tortues parcourent au final la longueur d'un côté du carré initial.
-
-On peut expliquer ça simplement par le fait que la **vitesse relative** entre deux tortues reste en permanence identique à $v$ puisque leurs vecteurs vitesse sont à tout moment orthogonaux.
-
-<br>
-
-On peut s'amuser à combiner les poursuites pour faire de jolies figures... Ci-dessous, on a assemblé 6 poursuites à 3 tortues pour former un hexagone.
-
-![](/nbugspurs2.png?width=1000px)
-
-<br>
+</details>
 
 ## Murmurations
 
-<div style="position:relative; width:800px; max-width:100%; margin-left: auto; margin-right: auto;  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); ">
-{{<youtube Ch7VxxTBe1c>}}
+Un soir d'hiver, des milliers d'étourneaux tournent au-dessus des arbres où ils vont dormir. Le nuage s'étire, se plie, se noircit, se retourne d'un seul coup. On dirait un seul animal.
+
+On appelle ce ballet une **murmuration**, du latin *murmurare*&nbsp;: c'est le bruissement de milliers d'ailes. Les Anglais emploient le mot pour les étourneaux depuis le XV<sup>e</sup> siècle.
+
+**Qui dirige la danse&nbsp;?** Dans cette vidéo, Mehdi Moussaïd (Fouloscopie) répond cinq fois à la question, du plus simple au plus profond, à propos des bancs de poissons. Cette section suit le même chemin, avec des oiseaux que vous pourrez dérégler.
+
+{{< youtube-plus id="Ch7VxxTBe1c" ratio="16x9" width="800" shadow=true rounded=true >}}
+
+### La nouvelle court plus vite que les oiseaux
+
+Première idée&nbsp;: il y a un chef. Mais comment se ferait-il entendre de tous au même instant&nbsp;? En 1931, après des années d'observation, le naturaliste Edmund Selous ne voit qu'une explication, et publie *La Transmission de pensée (ou quoi d'autre&nbsp;?) chez les oiseaux*.
+
+Les caméras ont tranché. Le virage n'est pas simultané&nbsp;: c'est une **vague**, trop rapide pour nos yeux. Un oiseau tourne, ses voisins l'imitent, puis les voisins de ses voisins.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un virage de proche en proche, trois fois ralenti</div>
+<div class="mu-onde"></div>
+<p class="dyn-cap">Touchez un oiseau pour le faire tourner. En prune, ceux qui virent&nbsp;; en pointillé, la distance qu'un messager ailé aurait parcourue.</p>
 </div>
 
-<br>
+Aucun oiseau ne transporte la nouvelle, et pourtant elle voyage, comme la *ola* dans un stade. Elle va bien plus vite que les oiseaux eux-mêmes&nbsp;: dans de vraies volées d'étourneaux, on a mesuré entre $20$ et $40\ \mathrm{m/s}$.
 
-Comme le montre cette très chouette vidéo de fouloscopie, nos histoires de poursuite participent à l'explication des comportements collectifs fascinants des bancs de poissons ou des murmurations d'étourneaux. Un poisson (ou oiseau) ne ferait en fait que poursuivre les quelques individus immédiatement dans son champ de vision.
+<details class="encadre anecdote">
+<summary class="encadre-titre">L'effet Trafalgar et les danseuses de cabaret</summary>
 
-Le code suivant utilise les 6 premiers voisins et permet de voyager un peu dans le diagramme de phase.
+Les biologistes parlent d'**effet Trafalgar**. Lors de la bataille de 1805, les frégates de Nelson surveillaient la flotte ennemie bien au-delà de l'horizon de l'amiral. Chacune répétait avec ses pavillons le signal de la précédente, et le message arrivait bien avant le plus rapide des navires.
 
-<br>
+En 1984, Wayne Potts filme des volées de bécasseaux et trouve une vague trois fois plus rapide que ne le permettraient les réflexes de chacun. Son explication&nbsp;: les oiseaux la voient venir, et se préparent. C'est ainsi que les danseuses d'une revue lèvent la jambe en cascade, sans attendre que leur voisine ait fini. Il baptise cette idée l'**hypothèse de la ligne de danseuses**.
 
-<div style="position:relative; width:1200px; max-width:100%; margin:auto; aspect-ratio:1200/800; overflow:hidden; border-radius: 6px;">
+</details>
 
-  <button id="resetButton3" title="Relancer la simulation">
-    <i class="fa-solid fa-rotate-right"></i>
-  </button>
+### Trois règles, et personne aux commandes
 
-  <iframe id="monProgramme3"
-          src="/programmes/murmuration.html"
-          width="100%" height="100%"
-          frameborder="0"
-          allowfullscreen
-          tabindex="0"></iframe>
+Reste à savoir ce que fait *un* oiseau. En 1982, dans une revue japonaise de science de la pêche, Ichiro Aoki propose trois réflexes, selon la distance du voisin&nbsp;:
+
+- **trop près**, je m'écarte, pour éviter la collision&nbsp;;
+- **à bonne distance**, je prends la même direction que lui&nbsp;;
+- **trop loin**, je me rapproche, pour ne pas rester seul.
+
+<div class="dyn-fig">
+<div class="fig-titre">Les trois cercles</div>
+<div class="mu-zones"></div>
+<p class="dyn-cap">L'oiseau noir regarde vers la droite. Déplacez ses voisins d'un cercle à l'autre&nbsp;: la flèche ocre montre où il veut aller.</p>
+</div>
+
+C'est exactement ce que l'on fait dans une foule, ou sur l'autoroute&nbsp;: garder ses distances, suivre le mouvement, ne pas se laisser distancer. Aucune de ces règles ne parle de la nuée. Aucun oiseau ne sait qu'elle existe.
+
+<details class="encadre anecdote">
+<summary class="encadre-titre">De la pêche au cinéma</summary>
+
+Aoki teste son idée sur un banc de huit poissons, calculé pas à pas et tracé à la machine. Presque personne ne le lit.
+
+Cinq ans plus tard, l'informaticien Craig Reynolds cherche à animer des oiseaux sans les dessiner un par un. Il retrouve les trois mêmes règles sans connaître Aoki, et baptise ses créatures des ***boids***. Hollywood s'en empare&nbsp;: les chauves-souris et les pingouins de *Batman, le défi* (1992), puis les troupeaux de *Jurassic Park*. Reynolds reçoit un Oscar technique en 1998.
+
+Pendant près de vingt ans, biologistes et informaticiens travaillent ainsi sur le même modèle sans le savoir. Iain Couzin les réunit en 2002.
+
+</details>
+
+### Le laboratoire
+
+Donnons ces règles à cent oiseaux, et voyons. Il n'y a que quelques boutons à tourner&nbsp;:
+
+- **la couronne d'alignement**&nbsp;: à quel point on copie la direction des autres&nbsp;;
+- **la couronne d'attraction**&nbsp;: jusqu'où l'on cherche de la compagnie&nbsp;;
+- **l'erreur**&nbsp;: un oiseau n'est pas une machine, il vise toujours un peu à côté&nbsp;;
+- **le champ de vision**&nbsp;: derrière la tête, il y a un angle mort.
+
+<div class="dyn-fig">
+<div class="fig-titre">Cent oiseaux, trois règles</div>
+<div class="mu-labo"></div>
+<p class="dyn-cap">La couleur d'un oiseau dit sa direction. Appuyez sur la nuée pour y poser un prédateur. Déplacez le point blanc sur la carte pour changer les deux couronnes.</p>
+</div>
+
+Les mêmes oiseaux, les mêmes règles, et des ballets qui n'ont rien à voir&nbsp;:
+
+<div class="tableau-large">
+
+| ce que l'on voit | le réglage | dans la nature |
+|:--|:--|:--|
+| **l'essaim** | on reste ensemble, sans s'aligner | les moucherons autour d'une lampe |
+| **le tourbillon** | on s'aligne un peu, on s'attire beaucoup | les bancs de barracudas ou de carangues |
+| **le vol changeant** | on s'aligne, avec des erreurs | les étourneaux au crépuscule |
+| **le vol parallèle** | on s'aligne beaucoup | les oiseaux en migration |
+| **l'éclatement** | on ne regarde pas assez loin | la volée se disperse |
 
 </div>
 
-<style>
-#resetButton3 {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  z-index: 10;
-  background: #A4CBFA;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  padding: 6px 12px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
+Le **tourbillon** est le plus surprenant. Personne n'a décidé de tourner en rond, et le centre est vide. Chacun suit celui de devant et se sent attiré vers l'intérieur&nbsp;: à force de tourner un peu, la file se referme. Le sens, lui, est tiré au sort. Relancez, et il changera peut-être.
 
-#resetButton3:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-}
+Entre deux régions de la carte, pas de transition douce&nbsp;: un petit tour de bouton, et **toute la nuée change de nature**. Voilà comment des milliers d'animaux passent d'une figure à l'autre sans se concerter. Il suffit que chacun modifie un peu sa façon d'écouter.
 
-#resetButton3:active {
-  transform: scale(0.92);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
-}
+Posez enfin votre doigt au milieu d'un vol parallèle. La nuée s'ouvre autour de lui et laisse un trou, que les biologistes nomment *vacuole*. Retirez-le&nbsp;: elle se referme. Cette parade n'est écrite nulle part dans les règles.
 
-/* Supprime le liseré bleu par défaut quand l'iframe prend le focus */
-#monProgramme3:focus {
-  outline: none;
-}
-</style>
+<details class="encadre anecdote">
+<summary class="encadre-titre">Le manège mortel des fourmis</summary>
 
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    const iframe = document.getElementById("monProgramme3");
-    const btn = document.getElementById("resetButton3");
+En 1921, le naturaliste William Beebe décrit, en Guyane britannique, une colonne de fourmis légionnaires qui tourne en rond dans la jungle. Le cercle mesure environ $370$ mètres de tour, et chaque fourmi met deux heures et demie à le boucler.
 
-    // Action du bouton reset
-    btn.onclick = function() {
-        iframe.src = iframe.src;
-    };
+Ces fourmis sont presque aveugles et suivent l'odeur laissée par la précédente. Si la tête de la colonne croise sa propre piste, la boucle se ferme, et plus rien ne leur dit d'en sortir. Beaucoup meurent d'épuisement. Une bonne règle locale ne donne pas toujours un bon résultat.
 
-    // LE CORRECTIF POUR LE SHIFT + DRAG :
-    // On force l'iframe à prendre le focus clavier dès que la souris la survole.
-    iframe.addEventListener("mouseenter", function() {
-        iframe.focus();
-    });
-});
-</script>
+</details>
 
+<details class="encadre calcul">
+<summary class="encadre-titre">Les équations de la nuée</summary>
 
+L'oiseau $i$ est en $\vec c\_i$ et vole à vitesse constante dans la direction du vecteur unitaire $\vec v\_i$. Notons $\vec u\_{ij}$ le vecteur unitaire qui va de $i$ vers $j$, et $d\_{ij}$ leur distance. La direction souhaitée est la somme de trois termes&nbsp;:
+
+$$\vec d\_i = -\\,4\sum\_{\text{répulsion}}\left(1 - \frac{d\_{ij}}{r\_r}\right)\vec u\_{ij}\\;+\\;\Big\langle \vec v\_j\Big\rangle\_{\text{alignement}}\\;+\\;\Big\langle \vec u\_{ij}\Big\rangle\_{\text{attraction}},$$
+
+où $\langle\cdot\rangle$ désigne la somme ramenée à la longueur $1$. On tourne cette direction d'un angle tiré au hasard, l'**erreur**. L'oiseau pivote ensuite vers elle, d'au plus $60°$ par seconde.
+
+L'unité de longueur est le rayon de répulsion ${r\_r = 1}$. Les voisins situés dans l'angle mort sont ignorés.
+
+Deux nombres résument l'état de la nuée, de $N$ oiseaux et de centre $\vec c$&nbsp;:
+$$P = \frac1N\left\|\sum\_i \vec v\_i\right\|,\qquad M = \frac1N\left\|\sum\_i \frac{\vec c\_i - \vec c}{\\|\vec c\_i - \vec c\\|}\wedge\vec v\_i\right\|.$$
+
+L'**alignement** $P$ vaut $1$ si tous volent dans la même direction. La **rotation** $M$ vaut $1$ si tous tournent autour du centre. Essaim&nbsp;: les deux sont faibles. Tourbillon&nbsp;: seul $M$ est grand. Vol parallèle&nbsp;: $P$ est grand.
+
+C'est, en dimension 2, le modèle de Couzin et de ses collègues. Une seule différence notable&nbsp;: chez eux, un voisin trop proche fait oublier tous les autres. Ici, la répulsion grandit peu à peu, et le vol est plus lisse. La carte des comportements a été calculée avec le programme de l'animation&nbsp;: six tirages pour chacun des $104$ réglages, avec une erreur de $0{,}1$ radian et un champ de vision de $240°$.
+
+</details>
+
+### Une mémoire que personne ne possède
+
+Élargissons lentement la couronne d'alignement, puis revenons en arrière, tout aussi lentement. On s'attend à revoir le même film à l'envers.
+
+<div class="dyn-fig">
+<div class="fig-titre">L'aller n'est pas le retour</div>
+<div class="mu-memoire"></div>
+<p class="dyn-cap">En trait large, la moyenne de 24 voyages. En trait fin, celui qui se déroule sous vos yeux, et qui peut s'en écarter.</p>
+</div>
+
+À l'aller, l'essaim devient tourbillon, puis le tourbillon s'ouvre en vol parallèle. Au retour, les oiseaux **restent alignés** bien plus longtemps, et la plupart du temps le tourbillon ne revient pas.
+
+Pour un même réglage, la nuée peut donc être dans deux états. Lequel&nbsp;? Cela dépend de son passé. Pourtant, aucun oiseau ne se souvient de rien&nbsp;: **la mémoire est dans la forme du groupe**, pas dans les têtes. Une fois tous alignés, ils se maintiennent alignés les uns les autres.
+
+Un aimant fait de même&nbsp;: il garde son aimantation une fois retiré du champ qui l'a créée. Les physiciens parlent d'**hystérésis**. Gardez cet aimant en tête, il va resservir.
+
+### Sept voisins, pas un de plus
+
+Les trois cercles font une prédiction&nbsp;: dans une nuée serrée, un oiseau a beaucoup de voisins dans ses cercles&nbsp;; dans une nuée étirée, presque aucun. Est-ce vrai&nbsp;?
+
+En 2008, une équipe de Rome photographie des étourneaux sous plusieurs angles et reconstruit la position de chaque oiseau dans l'espace. Verdict&nbsp;: serrée ou étirée, peu importe. Chaque étourneau tient compte de **ses six ou sept plus proches voisins**, où qu'ils soient. Il ne mesure pas une distance, il compte des têtes.
+
+<div class="dyn-fig">
+<div class="fig-titre">Écouter un cercle, ou compter jusqu'à sept</div>
+<div class="mu-sept"></div>
+<p class="dyn-cap">Les traits relient chaque oiseau à ceux qu'il écoute. Étirez la volée, puis laissez-la voler.</p>
+</div>
+
+Étirez la volée. Avec les cercles, les liens cassent et les oiseaux ne s'entendent plus. Avec les sept voisins, le filet s'étire sans se rompre, et la volée peut se resserrer. Pour une proie dont la survie dépend du groupe, c'est un avantage précieux. D'après les simulations de l'équipe romaine, une volée qui suit cette règle résiste bien mieux à l'attaque d'un prédateur.
+
+Et pourquoi sept&nbsp;? Écouter plus de monde rend le groupe plus sûr de lui, mais demande plus d'attention. En 2013, une équipe a calculé le meilleur compromis à partir des positions de vrais étourneaux&nbsp;: **six ou sept voisins**.
+
+<details class="encadre">
+<summary class="encadre-titre">Et ce que l'oiseau voit vraiment&nbsp;?</summary>
+
+Un animal ne trace pas de cercles et ne compte pas jusqu'à sept. Il **voit**. En 2015, Iain Couzin et ses collègues reconstituent ce que chaque poisson d'un banc a sur la rétine, voisins cachés compris. C'est ce réseau de regards qui prédit le mieux la propagation d'une fuite. Les cercles et les sept voisins en sont de bonnes approximations.
+
+Autre surprise&nbsp;: les plus influents ne sont pas au centre du banc, mais au bord, surtout à l'avant. Ils ont moins de voisins à suivre, donc plus de liberté pour donner l'alerte. Et ce sont eux qui voient arriver le danger.
+
+</details>
+
+### Un aimant qui vole
+
+En 1995, le physicien Tamás Vicsek simplifie encore. Plus de répulsion, plus d'attraction. Une seule règle&nbsp;: **prendre la direction moyenne de ses voisins, à une erreur près**.
+
+Il reconnaît alors un vieux problème. Dans un morceau de fer, chaque atome est une minuscule boussole qui s'aligne sur ses voisines, tandis que la chaleur les secoue. À froid, toutes s'accordent&nbsp;: c'est un aimant. Au-delà de $770\ °\mathrm C$ environ, l'accord s'effondre. L'erreur des oiseaux joue le rôle de la **température**.
+
+<div class="dyn-fig">
+<div class="fig-titre">Chauffer une volée</div>
+<div class="mu-aimant"></div>
+<p class="dyn-cap">Quatre cents flèches dans un carré sans bord&nbsp;: qui sort d'un côté rentre de l'autre. Sur la courbe, l'ordre moyen pour chaque erreur, et en prune ce que fait cette volée-ci.</p>
+</div>
+
+À gauche de la courbe, un vol bien rangé. À droite, des moucherons. Entre les deux, une zone étroite où des groupes naissent, hésitent et se défont. C'est là que la volée est la plus **nerveuse**&nbsp;: un rien la fait basculer.
+
+Or les vrais étourneaux semblent vivre près de cette zone. En 2010, l'équipe romaine, avec Giorgio Parisi, mesure jusqu'où s'étend l'influence d'un oiseau qui change un peu d'allure. Dans une petite volée, sur une petite distance&nbsp;; dans une volée dix fois plus grande, dix fois plus loin. Aussi vaste que soit la nuée, **un bout ressent ce que fait l'autre**.
+
+Trop d'ordre, et le groupe est sourd à l'alerte d'un seul. Trop de désordre, et l'alerte se perd. Au bord du désordre, elle traverse tout le monde. Edmund Selous n'avait pas la bonne explication, mais il avait vu juste&nbsp;: tout se passe comme si la nuée partageait une même pensée.
+
+<details class="encadre anecdote">
+<summary class="encadre-titre">Un prix Nobel, des étourneaux et des criquets</summary>
+
+Giorgio Parisi reçoit le prix Nobel de physique en 2021, pour ses travaux sur les systèmes désordonnés. Il raconte ses étourneaux dans un petit livre au titre choisi&nbsp;: *Comme un vol d'étourneaux*.
+
+Le modèle de Vicsek vaut aussi pour ce qui marche. En 2006, une équipe place des criquets dans une arène en forme d'anneau. Peu nombreux, ils errent chacun de leur côté. À partir d'une trentaine, ils se mettent presque aussitôt à défiler tous dans le même sens. Au-delà d'une certaine densité, une promenade devient une invasion.
+
+</details>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Le modèle de Vicsek</summary>
+
+À chaque pas de temps, la direction $\theta\_i$ de la particule $i$ devient la direction moyenne des particules situées à moins de $r$ d'elle, elle comprise, plus une erreur&nbsp;:
+$$\theta\_i(t+1) = \big\langle\theta\_j(t)\big\rangle\_{d\_{ij}<r} + \eta\\,\xi\_i,\qquad \xi\_i\in[-\pi\\,;\pi]\ \text{au hasard},$$
+puis elle avance d'une longueur fixe dans cette direction. Le nombre $\eta$, entre $0$ et $1$, est l'erreur de la figure. L'ordre est le nombre $P$ du laboratoire.
+
+Le mouvement n'est pas un détail. En dimension 2, un théorème de Mermin et Wagner interdit à des boussoles immobiles, qui peuvent pointer dans toutes les directions, de s'aligner sur de grandes distances dès qu'il y a de l'agitation. En volant, les particules changent de voisines et transportent leur direction au loin. L'ordre devient possible&nbsp;: **elles s'accordent parce qu'elles bougent**.
+
+Vicsek pensait que l'ordre disparaissait de façon continue. On sait depuis que, dans de très grands systèmes, le passage est brutal&nbsp;: des bandes serrées de particules alignées traversent alors un fond désordonné.
+
+</details>
+
+### La nuée au crépuscule
+
+Rassemblons tout. Chaque oiseau écoute ses sept plus proches voisins, s'en écarte, s'aligne, s'en rapproche. Il évite de trop s'éloigner des arbres où il va dormir. Et un faucon rôde.
+
+<div class="dyn-fig">
+<div class="fig-titre">Une murmuration</div>
+<div class="mu-ciel"></div>
+<p class="dyn-cap">Lâchez le faucon et guettez les plis qu'il laisse derrière lui. Puis baissez le nombre de voisins écoutés, jusqu'à un seul.</p>
+</div>
+
+Le nuage semble s'assombrir par endroits. Rien n'a changé de couleur&nbsp;: les oiseaux sont plus serrés sur la ligne du regard, ou présentent leurs ailes de face en virant.
+
+### Mais pourquoi danser&nbsp;?
+
+On a longtemps pensé que les étourneaux se donnaient rendez-vous pour se tenir chaud la nuit. En 2017, une étude britannique réunit plus de trois mille observations envoyées par des amateurs. La température n'explique pas la taille des murmurations. Les prédateurs, si&nbsp;: un rapace était présent près d'une fois sur trois, et les ballets étaient alors plus grands et plus longs. En moyenne, le spectacle dure $26$ minutes.
+
+Dans la foule, chaque oiseau a moins de chances d'être celui qu'on attrape, et le faucon peine à suivre une seule proie dans ce tourbillon. **La danse est un bouclier.**
+
+Et voilà peut-être la plus belle des poursuites de cette page. Un chasseur solitaire connaît la courbe de poursuite et le point de rencontre. En face, des milliers de proies n'appliquent que trois règles, et n'en savent rien.
+
+## À retenir
+
+1. **Une infinité d'étapes peut durer un temps fini**&nbsp;: c'est ainsi qu'Achille rattrape la tortue.
+2. **Viser la cible courbe la trajectoire**&nbsp;; viser le point de rencontre va plus vite. Vu de la cible, le chasseur grossit alors sans bouger.
+3. **Les points de rencontre possibles forment un cercle**, celui d'Apollonius.
+4. **Une nuée n'a pas de chef**&nbsp;: s'écarter, s'aligner, se rapprocher suffit. Le reste naît tout seul.
+5. **Un petit changement de réglage change tout le groupe**&nbsp;: essaim, tourbillon ou vol parallèle.
+6. **Au bord du désordre, l'information traverse toute la nuée**&nbsp;: c'est là que volent les étourneaux.
+
+## Pour aller plus loin
+
+Livres&nbsp;: Paul Nahin, *Chases and Escapes: The Mathematics of Pursuit and Evasion* (Princeton University Press)&nbsp;; Giorgio Parisi, *Comme un vol d'étourneaux* (Flammarion).
+
+**Les règles.** I. Aoki, « A simulation study on the schooling mechanism in fish », *Nippon Suisan Gakkaishi* 48 (1982)&nbsp;; C. Reynolds, [« Flocks, herds and schools: a distributed behavioral model »](https://www.cs.princeton.edu/courses/archive/spr01/cs598b/papers/reynolds87.pdf), *SIGGRAPH* (1987)&nbsp;; I. Couzin et al., [« Collective memory and spatial sorting in animal groups »](https://www.cs.princeton.edu/courses/archive/fall24/cos597C/bib/couzinKJRF.pdf), *Journal of Theoretical Biology* 218 (2002), d'où viennent la carte et l'hystérésis.
+
+**Les étourneaux.** M. Ballerini et al., « Interaction ruling animal collective behavior depends on topological rather than metric distance », *PNAS* 105 (2008)&nbsp;; A. Cavagna et al., « Scale-free correlations in starling flocks », *PNAS* 107 (2010)&nbsp;; G. Young et al., [« Starling flock networks manage uncertainty in consensus at low cost »](https://pmc.ncbi.nlm.nih.gov/articles/PMC3561045/), *PLOS Computational Biology* 9 (2013)&nbsp;; A. Attanasi et al., [« Information transfer and behavioural inertia in starling flocks »](https://pmc.ncbi.nlm.nih.gov/articles/PMC4173114/), *Nature Physics* 10 (2014)&nbsp;; A. Goodenough et al., [« Birds of a feather flock together »](https://pmc.ncbi.nlm.nih.gov/articles/PMC5476259/), *PLOS ONE* 12 (2017).
+
+**L'onde, les regards et l'aimant.** W. Potts, [« The chorus-line hypothesis of manoeuvre coordination in avian flocks »](https://www.nature.com/articles/309344a0), *Nature* 309 (1984)&nbsp;; S. Rosenthal et al., « Revealing the hidden networks of interaction in mobile animal groups », *PNAS* 112 (2015)&nbsp;; T. Vicsek et al., « Novel type of phase transition in a system of self-driven particles », *Physical Review Letters* 75 (1995)&nbsp;; J. Buhl et al., « From disorder to order in marching locusts », *Science* 312 (2006).
+
+D'autres nuées à dérégler&nbsp;: [Flock'n Roll](https://www.complexity-explorables.org/explorables/flockn-roll/) (en anglais), le simulateur de la vidéo.
+
+{{< script "js/dynsys.js" >}}
+{{< script "js/tqc/commun.js" >}}
+{{< script "js/poursuites/poursuites.js" >}}
+{{< script "js/poursuites/moteur.js" >}}
+{{< script "js/poursuites/murmurations.js" >}}
