@@ -8,7 +8,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 
 # Un peu d'informatique
 
-<div class="bandeau" id="bandeau-informatique" role="img" aria-label="Des fils lumineux de toutes les couleurs, mélangés à gauche, ressortent triés à droite"></div>
+<div class="bandeau" id="bandeau-informatique" role="img" aria-label="Une branche se divise en deux, quatre fois de suite ; ses seize rameaux se croisent pour se trier et portent des feuilles rangées par couleur, du vert au bleu"></div>
 
 <div class="math-container">
 
