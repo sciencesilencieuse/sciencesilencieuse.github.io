@@ -39,6 +39,20 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/info/ordinateur.svg" alt="" width="120" height="120"></span>
 <h3><a href="./ordinateur/">Ordinateur</a></h3>
 </div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./ordinateur/#portes-et-logique" class="math-btn">Portes</a>
+  <a href="./ordinateur/#le-registre" class="math-btn">Registre</a>
+  <a href="./ordinateur/#le-bus" class="math-btn">Bus</a>
+  <a href="./ordinateur/#la-ram" class="math-btn">RAM</a>
+  <a href="./ordinateur/#lual" class="math-btn">UAL</a>
+  <a href="./ordinateur/#le-trajet-dun-calcul" class="math-btn">Trajet d'un calcul</a>
+  <a href="./ordinateur/#lhorloge" class="math-btn">Horloge</a>
+  <a href="./ordinateur/#lunité-de-contrôle" class="math-btn">Unité de contrôle</a>
+  <a href="./ordinateur/#le-programme" class="math-btn">Programme</a>
+  <a href="./ordinateur/#les-périphériques" class="math-btn">Périphériques</a>
+</div>
+</div>
 </div>
 
 
