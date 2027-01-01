@@ -21,7 +21,7 @@ td, th {
 
 # Un peu de maths
 
-<div class="bandeau" id="bandeau-maths" role="img" aria-label="Une nuée d'oiseaux se pose et dessine l'ensemble de Mandelbrot, dont une spirale devient un cœur de tournesol, d'où les oiseaux s'envolent à nouveau"></div>
+<div class="bandeau" id="bandeau-maths" role="img" aria-label="Une nuée d'oiseaux se pose : chaque oiseau devient une graine de tournesol, les spirales du cœur s'allument dans un sens puis dans l'autre, et les graines s'envolent à nouveau"></div>
 
 <div class="math-container">
 
