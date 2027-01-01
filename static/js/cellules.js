@@ -4,7 +4,7 @@
      ca-anneau     l'anneau d'air qui se resserre        ca-budget     pente offerte et pente exigée
      ca-compare    formule et simulations publiées       ca-rossby     la trajectoire renvoyée par la rotation
      ca-bandes     turbulence qui s'organise en bandes   ca-ferrel     la cellule inverse, en trois temps
-     ca-labo       planète à régler
+     ca-labo       planète à régler                      ca-sahara     orbite et Soleil d'été depuis 20 000 ans
    Le texte des scènes est dessiné dans le canvas, à taille fixe, pour rester lisible sur un téléphone. */
 (function () {
   'use strict';
@@ -428,5 +428,49 @@
     maj(); P.bouger(1); dessin(); T.suivre(S, dessin); T.animer(host, function (dt) { P.bouger(dt); dessin(); });
   }
 
-  T.poser({ 'ca-terre': terre, 'ca-colonnes': colonnes, 'ca-anneau': anneau, 'ca-budget': budget, 'ca-compare': compare, 'ca-rossby': rossby, 'ca-bandes': bandes, 'ca-ferrel': ferrel, 'ca-labo': labo });
+  /* ------------------------------------------------------------------ le Sahara vert : où passe l'été du Nord sur l'orbite */
+  /* Calcul de Berger (1978), tous les 1 000 ans de -20 000 à +10 000 : excentricité (x 1e5), longitude du Soleil au périhélie
+     (degrés depuis l'équinoxe de mars, croissante), écart du Soleil reçu au solstice de juin à 30° nord (% d'aujourd'hui). */
+  var ORB = [[1916, 310.8, 0.1], [1932, 327.2, 1.1], [1944, 343.7, 2.2], [1954, 360.1, 3.5], [1961, 376.5, 4.8], [1965, 392.9, 5.9], [1966, 409.2, 6.9], [1964, 425.6, 7.6], [1960, 442.0, 8.0], [1952, 458.3, 8.0], [1941, 474.7, 7.7], [1927, 491.1, 7.0], [1910, 507.6, 6.1], [1890, 524.1, 5.0], [1867, 540.7, 3.9], [1841, 557.4, 2.7], [1813, 574.1, 1.7], [1781, 590.9, 0.8], [1747, 607.8, 0.2], [1711, 624.8, 0.0], [1671, 641.9, 0.0], [1630, 659.1, 0.3], [1586, 676.4, 0.9], [1539, 693.8, 1.6], [1491, 711.3, 2.5], [1441, 728.8, 3.3], [1388, 746.5, 4.1], [1334, 764.2, 4.7], [1279, 782.0, 5.0], [1222, 799.9, 5.2], [1164, 817.9, 5.0]];
+  function sahara(host) {
+    var S = scene(host, function (w) { return w < 520 ? 1.36 : 0.52; }, 'À gauche, l\'orbite de la Terre et le point où elle est au plus près du Soleil. À droite, le Soleil d\'été à 30 degrés nord au fil des millénaires, avec la période où le Sahara était humide.');
+    var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'], k = -10, lam = 0.6;
+    function val(t) { var i = D.clamp(Math.floor(t + 20), 0, 29), f = t + 20 - i, a = ORB[i], b = ORB[i + 1]; return [0, 1, 2].map(function (j) { return a[j] + (b[j] - a[j]) * f; }); }
+    function terre(g, x, y, r, sx, sy, a) {                    // l'axe garde toujours la même direction, penchée vers la droite
+      g.globalAlpha = a; var L = Math.hypot(sx - x, sy - y), ux = (sx - x) / L, uy = (sy - y) / L, d = g.createRadialGradient(x + ux * r * 0.6, y + uy * r * 0.6, r * 0.1, x + ux * r * 0.4, y + uy * r * 0.4, r * 1.35), c = Math.sin(23.4 * RAD), s = Math.cos(23.4 * RAD);
+      g.strokeStyle = K.blanc; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x - c * r * 1.55, y + s * r * 1.55); g.lineTo(x + c * r * 1.55, y - s * r * 1.55); g.stroke();
+      d.addColorStop(0, '#CFEBFF'); d.addColorStop(0.45, '#4E9BD8'); d.addColorStop(1, '#123257'); g.fillStyle = d; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 1; g.beginPath(); g.ellipse(x, y, r, r * 0.28, 23.4 * RAD, 0, Math.PI); g.stroke(); g.globalAlpha = 1;
+    }
+    function dessin() {
+      var g = S.ctx, W = S.W, h = S.H, m = W < 520, v = val(k), E = v[0] / 1e5 * 14, lp = v[1] * RAD, i, l; nuit(S);
+      /* l'orbite, décalage du Soleil grossi 14 fois */
+      var cx = m ? W * 0.5 : W * 0.25, cy = m ? h * 0.235 : h * 0.5, a = m ? W * 0.3 : W * 0.165, pl = 0.5;
+      function P(l) { var r = a * (1 - E * E) / (1 + E * Math.cos(l - lp)), th = l + Math.PI / 2; return [cx + r * Math.cos(th), cy - pl * r * Math.sin(th)]; }
+      var so = g.createRadialGradient(cx, cy, 0, cx, cy, 34); so.addColorStop(0, 'rgba(255,217,138,0.9)'); so.addColorStop(1, 'rgba(255,217,138,0)'); g.fillStyle = so; g.beginPath(); g.arc(cx, cy, 34, 0, TAU); g.fill(); bille(g, cx, cy, 11, '#FFE9A8', '#F2A93B');
+      g.strokeStyle = 'rgba(169,186,214,0.75)'; g.lineWidth = 1.6; g.beginPath(); for (i = 0; i <= 120; i++) { var p = P(i * TAU / 120); g.lineTo(p[0], p[1]); } g.stroke();
+      p = P(lp); g.strokeStyle = K.or; g.lineWidth = 2.4; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(cx, cy); g.lineTo(p[0], p[1]); g.stroke(); g.setLineDash([]); g.fillStyle = K.or; g.beginPath(); g.arc(p[0], p[1], 4.5, 0, TAU); g.fill();
+      var j = P(Math.PI / 2), d = P(3 * Math.PI / 2); terre(g, j[0], j[1], 11, cx, cy, 0.5); terre(g, d[0], d[1], 11, cx, cy, 0.5);
+      p = P(lam); terre(g, p[0], p[1], 11, cx, cy, 1);
+      txt(g, 'été\ndu Nord', j[0], j[1] - 38, { c: K.chaud, gras: true }); txt(g, 'hiver\ndu Nord', d[0], d[1] + 38, { c: K.froid, gras: true });
+      /* la courbe du Soleil d'été */
+      var x0 = m ? 44 : W * 0.56, x1 = W - 20, y0 = h - 46, y1 = m ? h * 0.52 : 44;
+      function X(t) { return x0 + (x1 - x0) * (t + 20) / 30; } function Y(q) { return y0 - (y0 - y1) * (q + 1.5) / 11; }
+      g.fillStyle = 'rgba(143,227,192,0.22)'; g.fillRect(X(-14.8), y1, X(-5) - X(-14.8), y0 - y1); txt(g, 'Sahara humide', (X(-14.8) + X(-5)) / 2, y1 + 13, { c: K.vert, gras: true, t: 12.5 });
+      g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,0.15)'; [0, 4, 8].forEach(function (q) { g.beginPath(); g.moveTo(x0, Y(q)); g.lineTo(x1, Y(q)); g.stroke(); txt(g, q ? '+' + q + ' %' : '0', x0 - 6, Y(q), { a: 'right', t: 12, c: K.gris }); });
+      [[-20, '−20 000'], [-10, '−10 000'], [0, 'auj.'], [10, '+10 000']].forEach(function (q) { txt(g, q[1], Math.min(X(q[0]), W - 36), y0 + 14, { t: 12, c: K.gris }); }); txt(g, 'années', (x0 + x1) / 2, y0 + 32, { t: 12, c: K.gris }); txt(g, 'Soleil d\'été à 30° nord', (x0 + x1) / 2, y1 - 14, { c: K.chaud });
+      g.strokeStyle = K.chaud; g.lineWidth = 3; [[-20, 0, []], [0, 10, [6, 5]]].forEach(function (q) { g.setLineDash(q[2]); g.beginPath(); for (l = q[0]; l <= q[1] + 0.01; l += 0.25) g.lineTo(X(l), Y(val(l)[2])); g.stroke(); }); g.setLineDash([]); bille(g, X(k), Y(v[2]), 7, '#FFE3C4', '#E4672A');
+    }
+    var li = lecture(host, ['Terre au plus près du Soleil', 'distance au Soleil le 21 juin', 'Soleil d\'été à 30° nord']);
+    function maj() {
+      var v = val(k), e = v[0] / 1e5, lp = v[1] * RAD, j = (79.5 + (v[1] % 360) * 365.25 / 360 - 2 * e * Math.sin(lp) * 365.25 / TAU) % 365.25, r = 149.6 * (1 - e * e) / (1 + e * Math.cos(Math.PI / 2 - lp)), q = Math.round(v[2] * 10) / 10;
+      li(['en ' + MOIS[Math.min(11, Math.floor(j / 30.44))], nf(r, 1) + '&nbsp;M&nbsp;km', Math.abs(q) < 0.05 ? 'référence' : (q > 0 ? '+' : '−') + nf(Math.abs(q), 1) + '&nbsp;%']); dessin();
+    }
+    function date(t) { var n = ('' + Math.round(Math.abs(t) * 1000)).replace(/\B(?=(\d{3})+$)/g, ' '); return !t ? 'aujourd\'hui' : t < 0 ? 'il y a ' + n + ' ans' : 'dans ' + n + ' ans'; }
+    var ct = T.commandes(host), c = T.grille(ct), b = T.boutons(ct), cu = D.slider(c, 'date', -20, 10, 0.5, k, date, function (t) { k = t; maj(); });
+    [[-10, 'Il y a 10 000 ans'], [0, 'Aujourd\'hui']].forEach(function (q) { D.bouton(b, q[1], function () { k = q[0]; cu.set(k); maj(); }); });
+    maj(); T.suivre(S, dessin); T.animer(host, function (dt) { var v = val(k), f = 1 + v[0] / 1e5 * 14 * Math.cos(lam - v[1] * RAD); lam += dt * 0.75 * f * f; dessin(); }, b);
+  }
+
+  T.poser({ 'ca-terre': terre, 'ca-colonnes': colonnes, 'ca-anneau': anneau, 'ca-budget': budget, 'ca-compare': compare, 'ca-rossby': rossby, 'ca-bandes': bandes, 'ca-ferrel': ferrel, 'ca-labo': labo, 'ca-sahara': sahara });
 })();

@@ -61,6 +61,7 @@ Le miel qui coule d'une cuillère, la fumée d'une cigarette, une rivière, le v
   <a href="./cellules/#le-moteur-une-colonne-dair-chaud-est-plus-haute" class="math-btn">Le moteur</a>
   <a href="./cellules/#le-frein-lair-qui-se-rapproche-de-laxe-tourne-trop-vite" class="math-btn">Le frein</a>
   <a href="./cellules/#le-bord-de-la-cellule-le-toboggan-nest-plus-assez-haut" class="math-btn">Le bord</a>
+  <a href="./cellules/#et-quand-le-sahara-était-vert" class="math-btn">Le Sahara vert</a>
   <a href="./cellules/#combien-de-bandes" class="math-btn">Combien de bandes&nbsp;?</a>
   <a href="./cellules/#la-cellule-de-ferrel-tourne-à-lenvers" class="math-btn">Cellule de Ferrel</a>
   <a href="./cellules/#fabriquer-une-planète" class="math-btn">Fabriquer une planète</a>

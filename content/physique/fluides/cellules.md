@@ -108,7 +108,7 @@ Pour la Terre, ${\tan\varphi\_\text{H} \approx 0{,}91 \times \dfrac{313}{463} \a
 
 Tout tient dans une comparaison de vitesses. Si le sol tourne lentement devant la glissade, la cellule atteint presque le pôle&nbsp;: c'est le cas de Vénus et de Titan. S'il tourne vite, elle reste collée à l'équateur.
 
-L'air qui redescend au bord de la cellule a perdu son eau dans les orages de l'équateur, et la descente le comprime et le réchauffe. Il arrive au sol chaud et sec&nbsp;: voilà le Sahara, le Kalahari et les déserts d'Australie.
+L'air qui redescend au bord de la cellule a perdu son eau dans les orages de l'équateur, et la descente le comprime et le réchauffe. Il arrive au sol chaud et sec&nbsp;: voilà le Sahara, le Kalahari et les déserts d'Australie. Le Sahara n'a pourtant [pas toujours été un désert](#et-quand-le-sahara-était-vert).
 
 ### Que valent ces 32°&nbsp;?
 
@@ -121,6 +121,27 @@ Yohai Kaspi et Adam Showman ont fait tourner une Terre numérique plus ou moins 
 </div>
 
 L'ordre de grandeur et le sens de variation sont bons, mais les simulations varient moins vite. La cellule réelle est plus étroite que prévu quand la planète tourne lentement, et environ deux fois plus large quand elle tourne très vite. Le vent réel est aussi bien plus faible que celui de l'anneau, environ 40&nbsp;m/s en moyenne dans le courant-jet subtropical au lieu de 150. Dans les deux cas, le modèle ignore la même chose&nbsp;: les tourbillons des latitudes moyennes, qui prennent de l'élan à l'air tropical.
+
+
+### Et quand le Sahara était vert&nbsp;?
+
+Il y a 10&nbsp;000&nbsp;ans, le Sahara portait des lacs, des savanes et des hippopotames. Le lac Tchad couvrait 360&nbsp;000&nbsp;km², la surface de l'Allemagne. Pourtant, la région était à la même latitude. La formule serait-elle fausse&nbsp;?
+
+Non, car rien de ce qu'elle contient n'a bougé. La Terre tournait à la même vitesse, et le Soleil donnait sur une année entière la même chaleur, à 0,2&nbsp;% près à cette latitude. Le bord de la cellule reste donc à sa place. Ce qui a changé, c'est **le partage entre l'été et l'hiver**.
+
+L'orbite de la Terre n'est pas centrée sur le Soleil. Aujourd'hui, nous passons au plus près de lui en janvier, pendant l'hiver du Nord. Mais l'axe de la Terre tourne lentement, comme celui d'une toupie, et ce rendez-vous se décale&nbsp;: il y a 10&nbsp;000&nbsp;ans, il tombait en juillet.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un été plus près du Soleil</div>
+<div class="ca-sahara"></div>
+<p class="dyn-cap">Le trait doré montre où la Terre passe au plus près du Soleil. Le décalage de l'orbite est grossi 14&nbsp;fois. L'orbite et le Soleil d'été sont calculés, les dates de la période humide viennent des sédiments.</p>
+</div>
+
+Huit pour cent de Soleil en plus, l'été, suffisent à renforcer la **mousson**. Une terre chauffe plus vite que l'océan. L'air monte donc au-dessus du continent, et l'air humide de l'Atlantique vient le remplacer. Aujourd'hui, ces pluies s'arrêtent au Sahel. Avec un été plus ardent, elles entraient jusqu'au cœur du Sahara. Les plantes et les lacs renforçaient ensuite l'effet&nbsp;: un sol plus sombre absorbe mieux le Soleil, et il rend de l'eau à l'air. Puis l'été a faibli, et le désert est revenu il y a environ 5&nbsp;000&nbsp;ans.
+
+Il faut donc lire la formule avec prudence. Elle dit où l'air sec redescend **en moyenne sur l'année**, c'est-à-dire où un désert est possible. Elle ne dit pas qu'il n'y pleut jamais. La Floride et le sud de la Chine sont presque à la latitude du Sahara, et la pluie d'été y suffit à faire pousser des forêts.
+
+Cette explication n'est pas complète&nbsp;: la plupart des simulations du climat font bien avancer la mousson, mais pas aussi loin au nord que les traces retrouvées sur le terrain.
 
 
 ## Plus loin que 30°&nbsp;: les dépressions prennent le relais
@@ -237,7 +258,7 @@ Sur Jupiter, le modèle prévoit à peu près le nombre de rayures, mais il ne f
 
 ## Ce que le modèle laisse de côté
 
-- **Les saisons.** L'air monte là où il fait le plus chaud, et cette ceinture suit le Soleil d'un hémisphère à l'autre. Aux solstices, une grande cellule traverse l'équateur et l'autre s'efface presque. Les moussons accompagnent ce balancement.
+- **Les saisons.** L'air monte là où il fait le plus chaud, et cette ceinture suit le Soleil d'un hémisphère à l'autre. Aux solstices, une grande cellule traverse l'équateur et l'autre s'efface presque. Les moussons accompagnent ce balancement, et c'est l'une d'elles qui a [verdi le Sahara](#et-quand-le-sahara-était-vert).
 - **L'eau.** La vapeur qui se condense chauffe l'air et concentre la montée dans des orages étroits, où l'air s'élève en moins d'une heure. La descente est au contraire lente et étalée. L'air n'y descend qu'au rythme où il se refroidit en rayonnant, d'environ 1,5&nbsp;°C par jour, soit quelques centaines de mètres par jour&nbsp;: il lui faut près d'un mois pour rejoindre le sol.
 - **Les continents**, qui découpent les ceintures. Les déserts bordent surtout l'ouest des continents.
 - **Les planètes qui montrent toujours la même face à leur étoile**, fréquentes autour des étoiles peu lumineuses. L'air y circule du côté jour vers le côté nuit, et un jet vers l'est s'installe souvent à l'équateur.
@@ -255,6 +276,9 @@ En 1686, Edmond Halley attribue les alizés à l'air chaud qui monte sous les tr
  Kaspi, Y. et Showman, A. P. «&nbsp;Atmospheric dynamics of terrestrial exoplanets over a wide range of orbital and atmospheric parameters&nbsp;», *The Astrophysical Journal* 804, 60 (2015). [🌐](https://arxiv.org/abs/1407.6349)<br>
  Held, I. M. et Hou, A. Y. «&nbsp;Nonlinear axially symmetric circulations in a nearly inviscid atmosphere&nbsp;», *Journal of the Atmospheric Sciences* 37, 515-533 (1980).<br>
  Rhines, P. B. «&nbsp;Waves and turbulence on a beta-plane&nbsp;», *Journal of Fluid Mechanics* 69, 417-443 (1975).<br>
+ Berger, A. «&nbsp;Long-term variations of daily insolation and Quaternary climatic changes&nbsp;», *Journal of the Atmospheric Sciences* 35, 2362-2367 (1978).<br>
+ Armitage, S. J. *et al.* «&nbsp;West African monsoon dynamics inferred from abrupt fluctuations of Lake Mega-Chad&nbsp;», *PNAS* 112 (2015). [🌐](https://pmc.ncbi.nlm.nih.gov/articles/PMC4507243)<br>
+ deMenocal, P. B. et Tierney, J. E. «&nbsp;Green Sahara: African Humid Periods Paced by Earth's Orbital Changes&nbsp;», *Nature Education* (2012). [🌐](https://www.nature.com/scitable/knowledge/library/green-sahara-african-humid-periods-paced-by-82884405/)<br>
  Vallis, G. K. *Atmospheric and Oceanic Fluid Dynamics*, 2<sup>e</sup> édition, Cambridge University Press (2017).
 
 <script src="/js/dynsys.js"></script>
