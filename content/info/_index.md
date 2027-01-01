@@ -56,26 +56,6 @@ csscommun = ["aquarelle.css"]
 </div>
 </div>
 
-<div class="math-card c-orange">
-<div class="math-card-head">
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/info/ia.svg" alt="" width="120" height="120"></span>
-<h3><a href="./ia/">Intelligence artificielle</a></h3>
-</div>
-<div class="carte-texte">Histoire, exemples et dangers&nbsp;: de l'apprentissage supervisé aux grands modèles de langage.</div>
-<div class="theme-subgroup">
-<div class="link-list">
-  <a href="./ia/#quest-ce-que-lintelligence" class="math-btn">Qu'est-ce que l'intelligence ?</a>
-  <a href="./ia/#histoire-de-lia" class="math-btn">Histoire de l'IA</a>
-  <a href="./ia/#apprentissage-machine--apprendre-à-prédire" class="math-btn">Apprentissage machine</a>
-  <a href="./ia/#algorithme-des-k-plus-proches-voisins--exemple-dapprentissage-supervisé" class="math-btn">k plus proches voisins</a>
-  <a href="./ia/#algorithme-des-k-moyennes--exemple-dapprentissage-non-supervisé" class="math-btn">k-moyennes</a>
-  <a href="./ia/#apprentissage-par-renforcement" class="math-btn">Renforcement</a>
-  <a href="./ia/#apprentissage-profond" class="math-btn">Apprentissage profond</a>
-  <a href="./ia/#ia-et-éthique" class="math-btn">Éthique</a>
-  <a href="./ia/#futur-des-ia-et-danger-existentiel" class="math-btn">Danger existentiel</a>
-</div>
-</div>
-</div>
 
 <div class="math-card c-magenta">
 <div class="math-card-head">
