@@ -49,8 +49,10 @@ Si le milieu est le même partout, déplacer la source déplace la réponse d'au
 <div class="dyn-fig">
 <div class="fig-titre">La réponse à un coup, et à tous les autres</div>
 <div class="tq-green"></div>
-<p class="dyn-cap">Une corde attachée au sol (l'équation de Klein-Gordon). Touchez-la pour la frapper en un point&nbsp;: la forme qui s'en va est la fonction de Green. Frappez ailleurs&nbsp;: les réponses s'ajoutent sans se gêner. Avec «&nbsp;main qui tremble&nbsp;», la source est une suite de petits coups, et l'onde est leur somme. En augmentant la masse, voyez le sillage qui reste derrière le front.</p>
+<p class="dyn-cap">Une corde attachée au sol (l'équation de Klein-Gordon). Touchez-la pour la frapper en un point&nbsp;: la forme qui s'en va est la fonction de Green. Frappez ailleurs&nbsp;: les réponses s'ajoutent sans se gêner. Si vous donnez beaucoup de coups, l'échelle se resserre&nbsp;: le trait gris rappelle la hauteur d'un seul. Avec «&nbsp;main qui tremble&nbsp;», la source est une suite de petits coups, et l'onde est leur somme.</p>
 </div>
+
+Jouez maintenant avec la masse. Frappée une fois, la corde massive garde un sillage derrière le front&nbsp;: chaque morceau, rappelé vers le sol, continue d'osciller après le passage du choc. Puis laissez la main trembler, toujours au même rythme $\omega\approx1$, et montez doucement. Une onde de pulsation $\omega$ doit vérifier $\omega^2=k^2+m^2$. Tant que $m<\omega$, elle part. Vers $m=1$, $k$ tombe à zéro&nbsp;: l'onde n'avance presque plus, la main pousse en cadence une corde qui ne se vide pas, et l'amplitude monte beaucoup (seul un léger frottement la limite). Au-delà, $k^2$ serait négatif&nbsp;: la corde remue près de la main, et plus rien ne part. Gardez cette image d'un champ massif qui reste blotti contre sa source. C'est elle qui donnera [plus loin](#yukawa-les-forces-comme-échange-de-particules) une force à courte portée.
 
 <div class="bloc bloc-ex">
 <div class="bloc-titre">La loi de Coulomb</div>
