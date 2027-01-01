@@ -61,7 +61,7 @@
         var aj = el('div', 'acp-ajout'), s1 = el('select'), i1 = el('input'), f1 = el('form'), f2 = el('form');
         s1.innerHTML = eq.liste.map(function (e) { return '<option value="' + e[0] + '">' + e[1] + '</option>'; }).join(''); s1.value = 'F102'; s1.setAttribute('aria-label', 'Commerce, service ou équipement'); i1.type = 'text'; i1.value = 'Gabriel'; i1.maxLength = 30; i1.setAttribute('aria-label', 'Prénom');
         f1.appendChild(s1); f1.appendChild(el('button', '', 'Ajouter cet équipement')); f2.appendChild(i1); f2.appendChild(el('button', '', 'Ajouter ce prénom')); aj.appendChild(f1); aj.appendChild(f2); host.appendChild(aj);
-        f1.addEventListener('submit', function (e) { e.preventDefault(); var n = s1.options[s1.selectedIndex].text; ajouter('e' + s1.value, n, 'pour 10&nbsp;000 habitants', equipement(s1.value, n)); });
+        f1.addEventListener('submit', function (e) { e.preventDefault(); var n = s1.options[s1.selectedIndex].text; ajouter('e' + s1.value, n, 'pour 10\u00a0000 habitants', equipement(s1.value, n)); });
         f2.addEventListener('submit', function (e) { e.preventDefault(); var n = i1.value.trim(); ajouter('p' + A.norm(n), 'Prénom ' + n, '% des naissances', prenom(n)); });
         var zone = el('div'); host.appendChild(zone); var E = A.explorateur(zone, geo, { exemple: 'Pauvreté' });
 

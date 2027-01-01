@@ -109,7 +109,7 @@
       });
     },
     equip: function () {
-      return A.charger('equipements.json').then(function (d) { return { cle: 'equip', dep: d.dep, noms: d.noms, cols: d.X.map(function (c) { return parHab(c, d.pop, 1e4); }), u: function () { return 'pour 10&nbsp;000 habitants'; } }; });
+      return A.charger('equipements.json').then(function (d) { return { cle: 'equip', dep: d.dep, noms: d.noms, cols: d.X.map(function (c) { return parHab(c, d.pop, 1e4); }), u: function () { return 'pour 10\u00a0000 habitants'; } }; });
     },
     prenoms: function (p) {
       return A.charger('prenoms-' + p + '.json').then(function (d) { return { cle: p, plus: '93', dep: d.dep, noms: d.noms, cols: d.X.map(function (c) { return c.map(function (v, i) { return 100 * v / d.tot[i]; }); }), u: function () { return '% des naissances'; } }; });
