@@ -133,9 +133,19 @@ C'est mot pour mot $\phi=\int Gf$, pour l'équation de l'électrostatique $-\bol
 
 </div>
 
-Reste à vérifier que $1/4\pi r$ est bien la réponse de $-\boldsymbol{\nabla}^2$ à un coup unité. Regardons la pente de $G$, c'est-à-dire le champ $-\boldsymbol{\nabla}G$. L'équation dit que ce champ sort d'un seul endroit, le point frappé, avec un débit total de 1. Ensuite, rien ne s'ajoute et rien ne se perd. Comme aucune direction n'est privilégiée, ce débit se répartit également sur chaque sphère, de surface $4\pi r^2$. La pente vaut donc $1/4\pi r^2$, et la fonction qui a cette pente et s'annule au loin est $1/4\pi r$. Le $4\pi$ de Coulomb est la surface d'une sphère.
+Reste à comprendre d'où sort ce $1/4\pi r$. On cherche la réponse à un coup unité, donc la solution de $-\boldsymbol{\nabla}^2G=\delta(\boldsymbol{r})$. Cette équation raconte un écoulement. Voyez $G$ comme un relief, et imaginez de l'eau qui le dévale d'autant plus vite que la pente est raide. Le gradient pointe vers le haut de la pente&nbsp;; le courant, qui descend, est donc $\boldsymbol{g}=-\boldsymbol{\nabla}G$ (le champ électrique descend de même le potentiel, $\boldsymbol{E}=-\boldsymbol{\nabla}V$). La divergence de $\boldsymbol{g}$ compte l'eau qui apparaît en chaque point, et c'est justement $-\boldsymbol{\nabla}^2G$. Notre équation s'écrit donc
 
-Comparez maintenant avec la corde. Son opérateur était $-{\mathrm{d}}^2/{\mathrm{d}} x^2$, à la tension près&nbsp;; celui-ci est $-\boldsymbol{\nabla}^2$. C'est le même, en trois dimensions au lieu d'une&nbsp;! Sur une ligne, le débit n'a pas la place de s'étaler&nbsp;: la pente reste constante, et cela donne les pans droits de la tente. Dans l'espace, il se dilue sur des sphères de plus en plus grandes, et cela donne $1/r$. **La tente et le potentiel de Coulomb sont la même réponse au même coup, dans deux espaces différents.**
+<p>$$\boldsymbol{\nabla}\cdot\boldsymbol{g} = \delta(\boldsymbol{r})$$</p>
+
+Elle dit qu'il n'apparaît d'eau nulle part, sauf au point frappé. Il y a là un robinet, qui débite un litre par seconde&nbsp;: «&nbsp;un&nbsp;», parce que le coup est unité.
+
+Suivons cette eau. Elle ne se perd pas en route&nbsp;: à travers n'importe quelle sphère centrée sur le robinet, il passe un litre par seconde. Elle n'a pas de direction préférée&nbsp;: ce litre se répartit également sur toute la sphère, de surface $4\pi r^2$. Chaque unité de surface en reçoit donc $1/4\pi r^2$. Voilà le courant $g$, c'est-à-dire la pente de $G$. Pour connaître la hauteur à la distance $r$, il suffit d'additionner toutes les descentes, de $r$ jusqu'à l'infini, où le relief est à zéro&nbsp;:
+
+<p>$$G(r) = \int_r^\infty \frac{{\mathrm{d}} s}{4\pi s^2} = \frac{1}{4\pi r}$$</p>
+
+Le $4\pi$ de Coulomb est la surface d'une sphère, et son $1/r$ vient d'un litre d'eau qui s'étale.
+
+Comparez maintenant avec la corde. Son opérateur était $-{\mathrm{d}}^2/{\mathrm{d}} x^2$, à la tension près&nbsp;; celui-ci est $-\boldsymbol{\nabla}^2$. C'est le même, en trois dimensions au lieu d'une&nbsp;! Sur une ligne, l'eau du robinet n'a pas la place de s'étaler&nbsp;: le courant reste le même tout du long, la pente aussi, et cela donne les pans droits de la tente. Dans l'espace, elle se dilue sur des sphères de plus en plus grandes, et cela donne $1/r$. **La tente et le potentiel de Coulomb sont la même réponse au même coup, dans deux espaces différents.**
 
 <div class="encadre anecdote">
 <div class="encadre-titre">Le meunier de Nottingham</div>
