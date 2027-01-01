@@ -548,9 +548,6 @@ Dernier contraste&nbsp;: classiquement, il faut au moins une porte à trois fils
 
 ## Références
 
-Shannon, C. E. « A Symbolic Analysis of Relay and Switching Circuits », *Transactions of the AIEE* 57, 713 (1938).<br>
-Landauer, R. « Irreversibility and Heat Generation in the Computing Process », *IBM Journal of Research and Development* 5, 183 (1961).<br>
-Bennett, C. H. « Logical Reversibility of Computation », *IBM Journal of Research and Development* 17, 525 (1973).<br>
 Fredkin, E. et Toffoli, T. « Conservative Logic », rapport MIT/LCS/TM-197 (mai 1981), puis *International Journal of Theoretical Physics* 21, 219 (1982). [🌐](https://dspace.mit.edu/bitstream/handle/1721.1/149008/MIT-LCS-TM-197.pdf?sequence=1&isAllowed=y)<br>
 Shi, Y. « Both Toffoli and Controlled-NOT Need Little Help to Do Universal Quantum Computing », *Quantum Information and Computation* 3, 84 (2003). [🌐](https://arxiv.org/abs/quant-ph/0205115)<br>
 Shende, V. V. et Markov, I. L. « On the CNOT-cost of TOFFOLI gates », *Quantum Information and Computation* 9, 461 (2009). [🌐](https://arxiv.org/abs/0803.2316)<br>
