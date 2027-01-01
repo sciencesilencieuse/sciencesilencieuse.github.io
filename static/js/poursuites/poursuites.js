@@ -1,10 +1,10 @@
 /* Page « Poursuites » (maths/geometrie/geo5) : les figures des cinq premières sections.
    Conteneurs (remplis par ce script) :
      pu-zenon     Achille et la tortue, au rythme d'Achille ou au rythme de Zénon
-     pu-chasse    un avion en chasse un autre : vue du dessus, et vue par la vitre de l'avion chassé
      pu-apollo    le cercle d'Apollonius : tous les points de rencontre possibles
      pu-virage    le virage d'évitement du B-29
      pu-tortues   n tortues qui se poursuivent, et le pavage qu'on en tire
+   La courbe de poursuite (pu-chasse) est en vraie 3D, dans chasse3d.js.
    Nécessite dynsys.js et tqc/commun.js. */
 (function () {
   'use strict';
@@ -60,48 +60,6 @@
     }
     var an = T.animer(host, function (dt) { t += dt; if (!zeno && t > 7 || zeno && t > 24) an.marche(false); dessiner(); }, null, !T.calme);
     T.suivre(S, dessiner); if (T.calme) t = 3; dessiner();
-  }
-
-  /* ---------------------------------------------------------------- un avion en chasse un autre */
-  function Chasse(host) {
-    var n = 1.35, mode = 'suivre', H0 = [-6, 0.6], t = 0, h, c, tr, ombres, fini, lon;
-    var d2 = T.duo(host), A = T.cadre(d2[0], 1.02, [-7, 2.2, -1.2, 8.2], 'Vue du dessus : la trajectoire du chasseur et celle de sa cible'), B = T.cadre(d2[1], 1.02, [0, 180, 0, 1], 'Vue par la vitre de la cible : le chasseur grossit, en glissant ou non dans le ciel');
-    T.sous(d2[0], 'vu du dessus'); T.sous(d2[1], 'vu par la vitre de l\'avion bleu'); B.cv.style.borderRadius = '18px';
-    var info = T.infos(host, 'Viser le point de rencontre : interception après 2,45 fois la distance de départ, au lieu de 3,45. Le chasseur grossit sans bouger.'), ctl = T.commandes(host), gr = T.grille(ctl), b = T.boutons(ctl);
-    D.slider(gr, 'vitesse du chasseur, comparée à celle de sa cible', 1.1, 2.5, 0.05, n, function (v) { return '× ' + nf(v, 2); }, function (v) { n = v; neuf(); });
-    T.choix(b, [['suivre', 'Viser la cible'], ['couper', 'Viser le point de rencontre']], mode, function (v) { mode = v; neuf(); });
-    D.bouton(b, '↺ Rejouer', neuf);
-    function cap(h, c, m) { var dx = c[0] - h[0], dy = c[1] - h[1], a = Math.atan2(dy, dx); return m === 'suivre' ? a : a + Math.asin(Math.sin(Math.PI / 2 - a) / n); }
-    function avance(h, c, m, dt) { var k = 12; dt /= k; for (var i = 0; i < k; i++) { var a = cap(h, c, m); h[0] += n * dt * Math.cos(a); h[1] += n * dt * Math.sin(a); c[1] += dt; if (Math.hypot(h[0] - c[0], h[1] - c[1]) < 0.05) return true; } return false; }
-    function duree(m) { var a = H0.slice(), q = [0, 0], s = 0; while (s < 200 && !avance(a, q, m, 0.03)) s += 0.03; return s * n / Math.hypot(H0[0], H0[1]); }
-    function neuf() { h = H0.slice(); c = [0, 0]; tr = [h.slice()]; ombres = []; t = 0; fini = false; lon = { suivre: duree('suivre'), couper: duree('couper') }; vue(); an.marche(true); dessiner(); }
-    /* le cadre contient toute la poursuite : on la calcule d'avance */
-    function vue() { var D0 = Math.hypot(H0[0], H0[1]), y = Math.max(lon.suivre, mode === 'couper' ? lon.couper : 0) * D0 / n, bas = Math.min(0, H0[1]) - 1.1, haut = Math.max(y, H0[1]) + 0.9, l = Math.max((haut - bas) / 1.02, -H0[0] + 2.1), m = (H0[0] - 0.9 + 1.2) / 2; A.r[0] = m - l / 2; A.r[1] = m + l / 2; A.r[2] = bas; A.r[3] = bas + 1.02 * l; }
-    function azimut() { var a = Math.atan2(h[1] - c[1], h[0] - c[0]) * 180 / Math.PI - 90; return Math.abs(((a + 540) % 360) - 180); }
-    function face(g, x, y, t, al) {                               // le chasseur vu de face
-      g.save(); g.translate(x, y); g.globalAlpha = al; g.fillStyle = C.rose; g.beginPath(); g.ellipse(0, 0, t, t * 0.075, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(0, -t * 0.2, t * 0.38, t * 0.04, 0, 0, TAU); g.fill(); g.fillRect(-t * 0.03, -t * 0.36, t * 0.06, t * 0.36);
-      g.beginPath(); g.arc(0, 0, t * 0.19, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(0, -t * 0.07, t * 0.075, 0, TAU); g.fill(); g.restore();
-    }
-    function dessiner() {
-      var g = A.ctx, i, D0 = Math.hypot(H0[0], H0[1]); T.effacer(A);
-      T.trait(A, 0, A.r[2], 0, A.r[3], C.pale, 2); for (i = 0; i < tr.length; i += 9) T.trait(A, tr[i][0], tr[i][1], 0, tr[i][2] || 0, 'rgba(148,163,184,.45)', 1);
-      T.trait(A, 0, 0, 0, c[1], C.bleu, 2.5); T.courbe(A, tr.map(function (p) { return p[0]; }), tr.map(function (p) { return p[1]; }), C.rose, 2.5);
-      if (!fini) T.trait(A, h[0], h[1], c[0], c[1], C.rose, 1.2, [5, 4]);
-      avion(g, A.px(c[0]), A.py(c[1]), Math.PI / 2, 15, C.bleu); avion(g, A.px(h[0]), A.py(h[1]), cap(h, c, mode), 15, C.rose);
-      if (t === 0) { g.strokeStyle = C.rose; g.globalAlpha = 0.35; g.lineWidth = 2; g.beginPath(); g.arc(A.px(h[0]), A.py(h[1]), 22, 0, TAU); g.stroke(); g.globalAlpha = 1; }
-      g = B.ctx; var W = B.W, H = B.H, q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#6FA8D6'); q.addColorStop(0.72, '#D6E8F4'); q.addColorStop(1, '#F3EEE2'); g.fillStyle = q; g.fillRect(0, 0, W, H);
-      g.fillStyle = 'rgba(255,255,255,.7)';[[0.16, 0.26, 1], [0.62, 0.17, 0.8], [0.86, 0.36, 1.15], [0.36, 0.8, 1.3], [0.78, 0.83, 1]].forEach(function (k) { [[-0.07, 0, 0.05], [0, -0.02, 0.065], [0.07, 0.003, 0.045]].forEach(function (o) { g.beginPath(); g.ellipse(W * (k[0] + o[0] * k[2]), H * (k[1] + o[1] * k[2]), W * o[2] * k[2] * 1.2, W * o[2] * k[2] * 0.55, 0, 0, TAU); g.fill(); }); });
-      var d = Math.max(0.05, Math.hypot(h[0] - c[0], h[1] - c[1])), T1 = function (d) { return Math.min(W * 0.46, W * 0.045 * D0 / d); };
-      ombres.forEach(function (o) { face(g, W * (0.06 + 0.88 * o[0] / 180), H * 0.52, T1(o[1]), 0.16); }); face(g, W * (0.06 + 0.88 * azimut() / 180), H * 0.52, T1(d), 1);
-      g.fillStyle = '#334155'; g.font = '13px ' + getComputedStyle(host).fontFamily; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillText('◂ l\'avant', 12, H - 12); g.textAlign = 'right'; g.fillText('l\'arrière ▸', W - 12, H - 12);
-      info.innerHTML = fr(mode === 'suivre' ? 'Viser la cible : interception après ' + nf(lon.suivre, 2) + ' fois la distance de départ. Le chasseur glisse vers l\'arrière, et grossit.' : 'Viser le point de rencontre : interception après ' + nf(lon.couper, 2) + ' fois la distance de départ, au lieu de ' + nf(lon.suivre, 2) + '. Le chasseur grossit sans bouger.');
-    }
-    var an = T.animer(host, function (dt) {
-      if (!fini) { dt *= lon[mode] * Math.hypot(H0[0], H0[1]) / n / 6; t += dt; fini = avance(h, c, mode, dt); tr.push([h[0], h[1], c[1]]); if (tr.length % 26 === 2) ombres.push([azimut(), Math.hypot(h[0] - c[0], h[1] - c[1])]); } else an.marche(false);
-      dessiner();
-    }, null, false);
-    T.glisser(A, function (x, y) { if (Math.hypot(x - H0[0], y - H0[1]) > 1.4) return false; }, function (x, y) { H0 = [clamp(x, -7, -2), clamp(y, -3, 5)]; h = H0.slice(); c = [0, 0]; tr = [h.slice()]; ombres = []; t = 0; fini = false; an.marche(false); dessiner(); }, neuf);
-    T.suivre([A, B], dessiner); neuf(); if (T.calme) an.marche(false);
   }
 
   /* ---------------------------------------------------------------- le cercle d'Apollonius */
@@ -214,5 +172,5 @@
     T.suivre(S, dessiner); neuf(); if (T.calme) { an.marche(false); p = 0.8; dessiner(); }
   }
 
-  T.poser({ 'pu-zenon': Zenon, 'pu-chasse': Chasse, 'pu-apollo': Apollo, 'pu-virage': Virage, 'pu-tortues': Tortues });
+  T.poser({ 'pu-zenon': Zenon, 'pu-apollo': Apollo, 'pu-virage': Virage, 'pu-tortues': Tortues });
 })();

@@ -73,19 +73,38 @@ Avec la première, la cible bouge et la direction change sans cesse. Le chemin s
 <div class="dyn-fig">
 <div class="fig-titre">Vu du ciel, vu par la vitre</div>
 <div class="pu-chasse"></div>
-<p class="dyn-cap">L'avion prune chasse l'avion bleu, qui vole tout droit. Déplacez le chasseur, changez sa vitesse, et comparez les deux stratégies.</p>
+<p class="dyn-cap">L'avion prune, parti de plus haut, chasse l'avion bleu, qui vole tout droit. Les avions sont agrandis. En filigrane, les positions passées du chasseur, telles que le mitrailleur les a vues.</p>
 </div>
 
-Regardez surtout par la vitre. Quand le chasseur **vise la cible**, le passager le voit glisser vers l'arrière en grossissant&nbsp;: il finit toujours dans la queue de l'avion. Quand il **vise le point de rencontre**, le passager le voit grossir sans bouger.
+Regardez surtout par la vitre. Quand le chasseur **vise la cible**, le mitrailleur le voit glisser vers l'arrière en grossissant&nbsp;: il finit toujours dans la queue de l'avion. Quand il **vise le point de rencontre**, le mitrailleur le voit grossir sans bouger.
+
+Tournez aussi la vue extérieure pour regarder les lignes de visée par la tranche&nbsp;: elles s'alignent. Même lancée en plein ciel, **la poursuite reste dans un plan**, celui qui contient le chasseur et la route de sa cible. Rien ne l'en fait jamais sortir. On peut donc tout calculer sur une feuille.
 
 C'est une vieille règle de marin. Un autre bateau dont la direction change passera devant ou derrière. **Un bateau qui grossit toujours dans la même direction va vous heurter.**
 
 <details class="encadre anecdote">
 <summary class="encadre-titre">Le manuel du mitrailleur</summary>
 
-En mai 1944, l'armée de l'air américaine explique la courbe de poursuite aux mitrailleurs de ses bombardiers, dessins à l'appui&nbsp;: à gauche, ce que fait le chasseur, puis ce que voit le mitrailleur. À droite, la leçon du livreur de journaux&nbsp;: depuis un vélo en marche, il faut viser avant le perron.
+En mai 1944, l'armée de l'air américaine explique la courbe de poursuite aux mitrailleurs de ses bombardiers, dessins à l'appui. Cliquez sur une page pour l'agrandir.
 
-![Quatre pages d'un manuel américain de 1944 sur les courbes de poursuite](/extraitsmanuels.jpg)
+<div class="tqc-duo">
+<div>
+<a href="/images/poursuites/manuel-s5.jpg" data-featherlight="image"><img src="/images/poursuites/manuel-s5.jpg" alt="Page S-5 du manuel : la courbe suivie par le chasseur, et ce que voit le mitrailleur" width="1175" height="1560" loading="lazy" style="display:block;width:100%;height:auto;margin:0"></a>
+<p class="tqc-sous">ce que fait le chasseur, puis ce que voit le mitrailleur</p>
+</div>
+<div>
+<a href="/images/poursuites/manuel-s6.jpg" data-featherlight="image"><img src="/images/poursuites/manuel-s6.jpg" alt="Page S-6 du manuel : quatre attaques, de côté, par l'avant, par l'arrière et par le dessus" width="1175" height="1560" loading="lazy" style="display:block;width:100%;height:auto;margin:0"></a>
+<p class="tqc-sous">de côté, de face, par l'arrière ou par le dessus&nbsp;: toujours la même courbe</p>
+</div>
+<div>
+<a href="/images/poursuites/manuel-s7.jpg" data-featherlight="image"><img src="/images/poursuites/manuel-s7.jpg" alt="Page S-7 du manuel : le mitrailleur à sa fenêtre" width="1175" height="1560" loading="lazy" style="display:block;width:100%;height:auto;margin:0"></a>
+<p class="tqc-sous">«&nbsp;n'oubliez pas que vous bougez, vous aussi&nbsp;»</p>
+</div>
+<div>
+<a href="/images/poursuites/manuel-s8.jpg" data-featherlight="image"><img src="/images/poursuites/manuel-s8.jpg" alt="Page S-8 du manuel : le livreur de journaux à vélo" width="1175" height="1560" loading="lazy" style="display:block;width:100%;height:auto;margin:0"></a>
+<p class="tqc-sous">la leçon du livreur de journaux&nbsp;: depuis un vélo en marche, il faut viser avant le perron</p>
+</div>
+</div>
 
 </details>
 
@@ -522,3 +541,4 @@ D'autres nuées à dérégler&nbsp;: [Flock'n Roll](https://www.complexity-explo
 {{< script "js/poursuites/poursuites.js" >}}
 {{< script "js/poursuites/moteur.js" >}}
 {{< script "js/poursuites/murmurations.js" >}}
+<script type="module" src="/js/poursuites/chasse3d.js"></script>
