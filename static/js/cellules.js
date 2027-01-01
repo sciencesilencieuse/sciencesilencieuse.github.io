@@ -3,7 +3,7 @@
      ca-terre      la Terre et ses trois cellules        ca-colonnes   la colonne chaude, plus haute que la froide
      ca-anneau     l'anneau d'air qui se resserre        ca-budget     pente offerte et pente exigée
      ca-compare    formule et simulations publiées       ca-rossby     la trajectoire renvoyée par la rotation
-     ca-bandes     turbulence qui s'organise en bandes   ca-ferrel     la cellule inverse, en trois temps
+     ca-bandes     turbulence qui s'organise en bandes   (cellule de Ferrel : voir cellules3d.js)
      ca-labo       planète à régler                      ca-sahara     orbite et Soleil d'été depuis 20 000 ans
    Le texte des scènes est dessiné dans le canvas, à taille fixe, pour rester lisible sur un téléphone. */
 (function () {
@@ -366,36 +366,6 @@
     D.bouton(bt, '↺ Repartir du désordre', function () { neuf(); dessin(); });
   }
 
-  /* ------------------------------------------------------------------ la cellule inverse en trois temps */
-  function ferrel(host) {
-    var S = scene(host, function (w) { return w < 520 ? 0.95 : 0.52; }, 'Coupe entre 15 et 75 degrés de latitude : les dépressions entraînent une cellule qui tourne à l’envers.'), et = 1, t = 0;
-    var TX = ['Les dépressions se forment vers 45° et leurs ondes ramènent vers cette latitude un élan dirigé vers l’est.', 'Cet élan descend jusqu’au sol&nbsp;: un vent d’ouest y souffle en permanence, malgré le frottement.', 'Freiné au sol, le vent n’est plus assez dévié pour longer les isobares&nbsp;: l’air glisse vers le pôle, monte vers 60° et revient en altitude.'];
-    function dessin() {
-      var g = S.ctx, W = S.W, h = S.H, m = W < 520, sol = h - 42, ht = 44, X = function (p) { return W * (p - 15) / 60; }, xc = X(45), ym = (sol + ht) / 2, i;
-      nuit(S);
-      var d = g.createLinearGradient(0, 0, W, 0); d.addColorStop(0, 'rgba(255,140,80,0.55)'); d.addColorStop(1, 'rgba(82,160,232,0.55)'); g.fillStyle = d; g.beginPath(); g.moveTo(0, sol); g.lineTo(0, ht - 12); g.quadraticCurveTo(W * 0.5, ht, W, ht + (sol - ht) * 0.22); g.lineTo(W, sol); g.closePath(); g.fill();
-      g.fillStyle = '#2A3A57'; g.fillRect(0, sol, W, h - sol); [30, 45, 60].forEach(function (p) { txt(g, p + '°', X(p), sol + 14, { t: 12.5, c: K.gris }); }); txt(g, 'air chaud', 10, sol + 28, { a: 'left', c: K.chaud, gras: true }); txt(g, 'air froid', W - 10, sol + 28, { a: 'right', c: K.froid, gras: true });
-      var al = et === 1 ? 1 : 0.35;
-      /* dépression : spirale */
-      g.globalAlpha = al; for (var b = 0; b < 3; b++) { g.strokeStyle = '#fff'; g.lineWidth = 2.6; g.beginPath(); for (i = 0; i <= 40; i++) { var a = -t * 1.1 + b * TAU / 3 + i * 0.075, r = 6 + i * (m ? 0.85 : 1.05); g[i ? 'lineTo' : 'moveTo'](xc + r * Math.cos(a) * 1.25, ym - 8 + r * Math.sin(a) * 0.62); } g.stroke(); }
-      for (i = 0; i < 3; i++) { var k = (t * 0.35 + i / 3) % 1, L = W * (0.33 - 0.2 * k); [-1, 1].forEach(function (s) { g.globalAlpha = al * Math.sin(Math.PI * k); fl(g, xc + s * (L + W * 0.09), ym - 8, xc + s * L, ym - 8, K.or, 3.4, 11); }); } g.globalAlpha = 1;
-      if (et === 1) txt(g, 'élan vers l’est', xc, ym - (m ? 58 : 64), { c: K.or, gras: true });
-      if (et >= 2) { [-0.1, 0, 0.1].forEach(function (q) { perce(g, xc + q * W, sol - 13, 7.5, true); }); perce(g, xc, ht + 16, 9, true); if (et === 2) { txt(g, 'vent d’ouest au sol', xc, sol - 34, { c: K.or, gras: true }); txt(g, 'courant-jet', xc + 16, ht + 16, { a: 'left', c: K.or, gras: true }); } }
-      if (et === 3) {
-        var x0 = X(31.5), x1 = X(58.5), yb = sol - 30, yh = ht + 40, A = [];
-        for (i = 0; i <= 80; i++) { var th = TAU * i / 80, po = function (v) { return Math.sign(v) * Math.pow(Math.abs(v), 0.45); }; A.push([(x0 + x1) / 2 + (x1 - x0) / 2 * po(Math.cos(th)), (yb + yh) / 2 + (yb - yh) / 2 * po(Math.sin(th))]); }
-        g.strokeStyle = K.froid; g.fillStyle = K.froid; g.lineWidth = 3.4; g.beginPath(); A.forEach(function (p, i) { g[i ? 'lineTo' : 'moveTo'](p[0], p[1]); }); g.closePath(); g.stroke();
-        /* sens : au sol vers le pôle (droite), montée à droite, retour en altitude vers la gauche */
-        var xm = (x0 + x1) / 2, yc = (yb + yh) / 2; pointe(g, xm + 8, yb, 1, 0, 15); pointe(g, x1, yc - 8, 0, -1, 15); pointe(g, xm - 8, yh, -1, 0, 15); pointe(g, x0, yc + 8, 0, 1, 15);
-        for (i = 0; i < 12; i++) { var q = A[Math.floor(80 * ((i / 12 + 1 - (t * 0.07) % 1) % 1))]; bille(g, q[0], q[1], 4, '#DDF1FF', '#2F78B8'); }
-        txt(g, m ? 'l’air chaud\ndescend' : 'l’air chaud descend', x0 - 10, ym + (m ? 30 : 0), { a: 'right', c: K.chaud, t: m ? 11.5 : 13 }); txt(g, m ? 'l’air froid\nmonte' : 'l’air froid monte', x1 + 10, ym + (m ? 30 : 0), { a: 'left', c: K.froid, t: m ? 11.5 : 13 });
-      }
-    }
-    var ct = T.commandes(host), inf;
-    T.choix(T.boutons(ct), [[1, '1. L’élan'], [2, '2. Le vent au sol'], [3, '3. La boucle']], 1, function (v) { et = v; inf.innerHTML = TX[v - 1]; dessin(); });
-    inf = T.infos(host, TX); inf.innerHTML = TX[0]; dessin(); T.suivre(S, dessin); T.animer(host, function (dt) { t += dt; dessin(); });
-  }
-
   /* ------------------------------------------------------------------ planète à régler */
   var MONDES = [['Terre', 24, 1, 100, 29, 10], ['Jeune Terre', 6, 1, 100, 29, 10], ['Mars', 24.6, 0.53, 60, 44, 10], ['Vénus', 5832, 0.95, 60, 44, 5], ['Titan', 382, 0.404, 4, 28, 2], ['Super-Terre', 24, 1.8, 100, 29, 10], ['Jupiter', 9.9, 10.97, 5, 2.3, 40]];
   function labo(host) {
@@ -472,5 +442,5 @@
     maj(); T.suivre(S, dessin); T.animer(host, function (dt) { var v = val(k), f = 1 + v[0] / 1e5 * 14 * Math.cos(lam - v[1] * RAD); lam += dt * 0.75 * f * f; dessin(); }, b);
   }
 
-  T.poser({ 'ca-terre': terre, 'ca-colonnes': colonnes, 'ca-anneau': anneau, 'ca-budget': budget, 'ca-compare': compare, 'ca-rossby': rossby, 'ca-bandes': bandes, 'ca-ferrel': ferrel, 'ca-labo': labo, 'ca-sahara': sahara });
+  T.poser({ 'ca-terre': terre, 'ca-colonnes': colonnes, 'ca-anneau': anneau, 'ca-budget': budget, 'ca-compare': compare, 'ca-rossby': rossby, 'ca-bandes': bandes, 'ca-labo': labo, 'ca-sahara': sahara });
 })();

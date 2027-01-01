@@ -192,8 +192,8 @@ Entre 30° et 60°, l'air monte du côté froid et descend du côté chaud. Aucu
 
 <div class="dyn-fig">
 <div class="fig-titre">Une cellule entraînée</div>
-<div class="ca-ferrel"></div>
-<p class="dyn-cap">Coupe entre 15° et 75° de latitude nord, regardée vers l'ouest. Un cercle marqué d'un point est un vent d'ouest, qui vient vers nous.</p>
+<div class="ca3-ferrel"></div>
+<p class="dyn-cap">Tranche d'atmosphère entre 15° et 75° de latitude nord, regardée vers l'ouest&nbsp;: les vents d'ouest viennent vers nous. L'épaisseur de l'air est très exagérée. On peut tourner la scène à la souris ou au doigt.</p>
 </div>
 
 Le vent d'ouest au sol est d'ailleurs obligatoire. Sous les tropiques, l'air qui revient vers l'équateur s'éloigne de l'axe et prend du retard sur le sol&nbsp;: ce sont les **alizés**, qui soufflent vers l'ouest et freinent la rotation de la Terre. S'ils étaient seuls, le jour s'allongerait sans cesse. Il faut donc, ailleurs, des vents d'ouest qui rendent à la Terre ce que les alizés lui prennent. Ce sont ceux de nos latitudes.
@@ -285,3 +285,4 @@ En 1686, Edmond Halley attribue les alizés à l'air chaud qui monte sous les tr
 <script src="/js/tqc/commun.js"></script>
 <script src="/js/cellules-bandes.js"></script>
 <script src="/js/cellules.js"></script>
+{{< script "js/cellules3d.js" "module" >}}
