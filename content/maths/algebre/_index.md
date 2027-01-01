@@ -43,7 +43,7 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
   <a href="./lineaire/#codes-correcteurs" class="math-btn">Codes correcteurs</a>
   <a href="./lineaire/#un-code-est-un-sous-espace-la-matrice-génératrice" class="math-btn">Matrice génératrice</a>
   <a href="./lineaire/#les-équations-de-contrôle-matrice-de-parité-et-noyau" class="math-btn">Noyau et pivot de Gauss</a>
-  <a href="./lineaire/#le-syndrome-détecter-localiser-corriger" class="math-btn">Syndrome</a>
+  <a href="./lineaire/#le-syndrome-un-élément-du-quotient" class="math-btn">Syndrome</a>
 </div>
 </div>
 </div>
@@ -54,6 +54,13 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 <h3><a href="./groupes/">Théorie des groupes</a></h3>
 </div>
 <div class="carte-texte">Miettes de théorie des groupes pour physicien&nbsp;: symétries, représentations, groupes de Lie, spin et moment cinétique.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./groupes/#symétries-et-groupes" class="math-btn">Symétries</a>
+  <a href="./groupes/#représentations-les-symétries-agissent-sur-des-états" class="math-btn">Représentations</a>
+  <a href="./groupes/#les-groupes-de-lie-symétries-continues" class="math-btn">Groupes de Lie</a>
+</div>
+</div>
 </div>
 
 <div class="math-card c-magenta">
@@ -83,6 +90,14 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 <h3><a href="./fft/">Multiplication de polynômes et FFT</a></h3>
 </div>
 <div class="carte-texte">Comment multiplier efficacement deux polynômes&nbsp;? Les maths cachées derrière l'un des algorithmes les plus importants.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./fft/#deux-manières-de-décrire-un-polynôme" class="math-btn">Deux écritures</a>
+  <a href="./fft/#lalgorithme-couper-en-deux-encore-et-encore" class="math-btn">L'algorithme</a>
+  <a href="./fft/#le-circuit-complet" class="math-btn">Le circuit complet</a>
+  <a href="./fft/#fourier-convolution-et-filtrage" class="math-btn">Convolution et filtrage</a>
+</div>
+</div>
 </div>
 
 </div>

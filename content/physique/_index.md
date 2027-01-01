@@ -19,7 +19,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/meca.svg" alt="" width="120" height="120"></span>
 <h3><a href="./meca/">Mécanique</a></h3>
 </div>
-<div class="carte-texte">Comment les choses bougent, et pourquoi ce chemin-là plutôt qu'un autre.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./meca/energie/" class="math-btn">Énergie et travail</a>
@@ -38,7 +37,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/electromag.svg" alt="" width="120" height="120"></span>
 <h3><a href="./electromag/">Électromagnétisme</a></h3>
 </div>
-<div class="carte-texte">Le mouvement des charges et ce que cela provoque.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./electromag/rayonnement/" class="math-btn">Rayonnement</a>
@@ -58,7 +56,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/optique.svg" alt="" width="120" height="120"></span>
 <h3><a href="./optique/">Optique</a></h3>
 </div>
-<div class="carte-texte">Ce qui arrive à la lumière quand elle traverse la matière.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./optique/arcs-en-ciel/" class="math-btn">Arcs-en-ciel</a>
@@ -73,7 +70,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/relatres.svg" alt="" width="120" height="120"></span>
 <h3><a href="./relatres/">Relativité restreinte</a></h3>
 </div>
-<div class="carte-texte">Tout ce qui découle d'une vitesse de la lumière identique pour tous.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./relatres/geometrie/" class="math-btn">Géométrie</a>
@@ -90,7 +86,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/relatge.svg" alt="" width="120" height="120"></span>
 <h3><a href="./relatge/">Relativité générale</a></h3>
 </div>
-<div class="carte-texte">Quand la gravitation devient la forme de l'espace-temps.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./relatge/equivalence/" class="math-btn">Principe d'équivalence</a>
@@ -110,7 +105,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/quantique.svg" alt="" width="120" height="120"></span>
 <h3><a href="./quantique/">Mécanique quantique</a></h3>
 </div>
-<div class="carte-texte">Une théorie qui marche à merveille, et dont on discute encore le sens.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./quantique/fondations/" class="math-btn">Notions fondamentales</a>
@@ -131,7 +125,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc/">Théorie quantique des champs</a></h3>
 </div>
-<div class="carte-texte">Les particules vues comme les vibrations d'un champ.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./tqc/oh/" class="math-btn">Oscillateur harmonique</a>
@@ -146,7 +139,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/phistat.svg" alt="" width="120" height="120"></span>
 <h3><a href="./phistat/">Thermodynamique et physique statistique</a></h3>
 </div>
-<div class="carte-texte">Comment la foule des molécules fait naître les lois de la chaleur.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./phistat/phistat/" class="math-btn">Physique statistique</a>
@@ -163,12 +155,9 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/chaos.svg" alt="" width="120" height="120"></span>
 <h3><a href="./chaos/">Chaos</a></h3>
 </div>
-<div class="carte-texte">Des règles très simples, des résultats inattendus.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./chaos/dynamique/" class="math-btn">Systèmes dynamiques</a>
-  <a href="./chaos/dynamique/#le-cycle-limite-et-la-section-de-poincaré" class="math-btn">Cycle limite</a>
-  <a href="./chaos/dynamique/#quand-un-paramètre-bouge-les-bifurcations" class="math-btn">Bifurcations</a>
   <a href="./chaos/route/" class="math-btn">La route vers le chaos</a>
   <a href="./chaos/attracteurs/" class="math-btn">Attracteurs étranges</a>
   <a href="./chaos/morphogenese/" class="math-btn">Morphogenèse</a>
@@ -181,23 +170,10 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/fluides.svg" alt="" width="120" height="120"></span>
 <h3><a href="./fluides/">Mécanique des fluides</a></h3>
 </div>
-<div class="carte-texte">Tout ce qui coule ou qui souffle, de la goutte d'eau à l'atmosphère.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./fluides/adimensionnes/" class="math-btn">Nombres sans dimension</a>
-  <a href="./fluides/adimensionnes/#les-équations-et-la-concurrence-de-leurs-termes" class="math-btn">Concurrence des termes</a>
-  <a href="./fluides/adimensionnes/#reynolds-inertie-contre-viscosité" class="math-btn">Reynolds</a>
-  <a href="./fluides/adimensionnes/#strouhal-instationnarité-contre-transport" class="math-btn">Strouhal</a>
-  <a href="./fluides/adimensionnes/#froude-inertie-contre-pesanteur" class="math-btn">Froude</a>
-  <a href="./fluides/adimensionnes/#mach-inertie-contre-compressibilité" class="math-btn">Mach</a>
-  <a href="./fluides/adimensionnes/#weber-inertie-contre-tension-superficielle" class="math-btn">Weber</a>
-  <a href="./fluides/adimensionnes/#bond-pesanteur-contre-tension-superficielle" class="math-btn">Bond</a>
-  <a href="./fluides/adimensionnes/#péclet-transport-contre-diffusion" class="math-btn">Péclet</a>
-  <a href="./fluides/adimensionnes/#rayleigh-poussée-darchimède-contre-dissipation" class="math-btn">Rayleigh</a>
   <a href="./fluides/tuyeres/" class="math-btn">Tuyères</a>
-  <a href="./fluides/tuyeres/#le-flux-de-masse-est-maximal-à-la-vitesse-du-son" class="math-btn">Flux maximal à Mach 1</a>
-  <a href="./fluides/tuyeres/#tuyère-convergente-le-débit-se-bloque" class="math-btn">Blocage du débit</a>
-  <a href="./fluides/tuyeres/#la-tuyère-de-laval" class="math-btn">Tuyère de Laval</a>
   <a href="./fluides/cellules/" class="math-btn">Cellules atmosphériques</a>
 </div>
 </div>
@@ -208,7 +184,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/jeux.svg" alt="" width="120" height="120"></span>
 <h3><a href="./jeux/">Curiosités</a></h3>
 </div>
-<div class="carte-texte">Des jouets qui défient l'intuition.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./jeux/gyroscope/" class="math-btn">Pousser un objet qui tourne</a>

@@ -48,23 +48,12 @@ td, th {
 <h3><a href="./arithmetique/">Arithmétique</a></h3>
 </div>
 <div class="theme-subgroup">
-<span class="theme-title">Nombres & Propriétés</span>
 <div class="link-list">
-  <a href="./arithmetique/numeration" class="math-btn">Numération</a>
-    <a href="./arithmetique/complexes/" class="math-btn">Nombres complexes</a>
-  <a href="./arithmetique/complexes/#entiers-algébriques" class="math-btn">Nombres algébriques</a>
-  <a href="./arithmetique/nombresapart/#divisibilité-et-nombres-premiers" class="math-btn">Nombres premiers</a>
-  <a href="./arithmetique/complexes/#triplets-pythagoriciens" class="math-btn">Triplets pythagoriciens</a>
+  <a href="./arithmetique/numeration/" class="math-btn">Numération</a>
+  <a href="./arithmetique/nombresapart/" class="math-btn">Nombres particuliers</a>
+  <a href="./arithmetique/complexes/" class="math-btn">Nombres complexes</a>
+  <a href="./arithmetique/exponentielle/" class="math-btn">Le nombre e</a>
   <a href="./arithmetique/riemann/" class="math-btn">Hypothèse de Riemann</a>
-    <a href="./arithmetique/nombresapart/#nombre-dor" class="math-btn">Nombre d'or</a>
-    <a href="./arithmetique/exponentielle/" class="math-btn">Le nombre e</a>
-</div>
-</div>
-<div class="theme-subgroup">
-<span class="theme-title">Algorithmes</span>
-<div class="link-list">
-  <a href="./arithmetique/nombresapart/#algorithme-deuclide" class="math-btn">Euclide</a>
-  <a href="./arithmetique/nombresapart/#fractions-continues" class="math-btn">Fractions continues</a>
 </div>
 </div>
 </div>
@@ -91,24 +80,15 @@ td, th {
 <h3><a href="./geometrie/">Géométrie</a></h3>
 </div>
 <div class="theme-subgroup">
-<span class="theme-title">Le Triangle & Cercle</span>
 <div class="link-list">
-  <a href="./geometrie/geo1/#pythagore" class="math-btn">Pythagore</a>
-  <a href="./geometrie/geo1/#thalès" class="math-btn">Thalès</a>
-  <a href="./geometrie/geo1/#droite-deuler" class="math-btn">Euler</a>
-  <a href="./geometrie/geo2/#trigonométrie" class="math-btn">Trigonométrie</a>
-  <a href="./geometrie/geo2/#loi-des-cosinus-et-loi-des-sinus" class="math-btn">Cosinus et sinus</a>
-  <a href="./geometrie/geo2/#théorème-de-langle-inscrit-et-de-langle-au-centre" class="math-btn">Angle inscrit</a>
-</div>
-</div>
-<div class="theme-subgroup">
-<span class="theme-title">Espace & Analyse</span>
-<div class="link-list">
-  <a href="./geometrie/geo3" class="math-btn">Aires & Volumes</a>
-  <a href="./geometrie/geo4" class="math-btn">Dimensions</a>
+  <a href="./geometrie/geo1/" class="math-btn">Triangle</a>
+  <a href="./geometrie/geo2/" class="math-btn">Cercle et trigonométrie</a>
+  <a href="./geometrie/geo3/" class="math-btn">Aires et volumes</a>
+  <a href="./geometrie/geo4/" class="math-btn">Dimensions</a>
+  <a href="./geometrie/geo5/" class="math-btn">Poursuites</a>
   <a href="./geometrie/simplexes/" class="math-btn">Simplexes</a>
   <a href="./geometrie/formes/" class="math-btn">Formes différentielles</a>
-  <a href="./geometrie/geo5" class="math-btn">Poursuites</a>
+  <a href="./geometrie/projective/" class="math-btn">Géométrie projective</a>
 </div>
 </div>
 </div>
@@ -119,23 +99,11 @@ td, th {
 <h3><a href="./proba/">Probabilités</a></h3>
 </div>
 <div class="theme-subgroup">
-<span class="theme-title">Lois & Modèles</span>
 <div class="link-list">
-  <a href="./proba/lois/#loi-binomiale" class="math-btn">Binomiale</a>
-  <a href="./proba/lois/#loi-normale" class="math-btn">Normale</a>
-  <a href="./proba/lois/#loi-de-poisson" class="math-btn">Poisson</a>
-  <a href="./proba/lois/#densité-de-probabilités" class="math-btn">Densité</a>
-  <a href="./proba/markov" class="math-btn">Markov</a>
-</div>
-</div>
-<div class="theme-subgroup">
-<span class="theme-title">Curiosités</span>
-<div class="link-list">
-  <a href="./proba/curiosites/#spaghetti-et-inégalité-triangulaire" class="math-btn">Spaghetti</a>
-  <a href="./proba/curiosites/#anniversaires-simultanés" class="math-btn">Anniversaires</a>
-  <a href="./proba/curiosites/#paradoxe-des-deux-enfants" class="math-btn">2 Enfants</a>
-  <a href="./proba/curiosites/#paradoxe-de-cover" class="math-btn">Cover</a>
-  <a href="./proba/simplexes_proba/" class="math-btn">Simplexes &amp; e</a>
+  <a href="./proba/lois/" class="math-btn">Lois et variables aléatoires</a>
+  <a href="./proba/markov/" class="math-btn">Chaînes de Markov</a>
+  <a href="./proba/curiosites/" class="math-btn">Curiosités et énigmes</a>
+  <a href="./proba/simplexes_proba/" class="math-btn">Simplexes et probabilités</a>
 </div>
 </div>
 </div>
@@ -172,6 +140,8 @@ td, th {
   <a href="./jeux/culture/" class="math-btn">Culture</a>
 </div>
 </div>
+</div>
+
 </div>
 
 </div>

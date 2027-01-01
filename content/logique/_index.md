@@ -24,7 +24,6 @@ La logique est à l'intersection de l'informatique, des mathématiques et de la 
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/logique/propositions.svg" alt="" width="120" height="120"></span>
 <h3><a href="./propositions/">Calcul des propositions</a></h3>
 </div>
-<div class="carte-texte">Le socle&nbsp;: des formules, leur sens et leurs preuves.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./propositions/syntaxe/" class="math-btn">Syntaxe</a>
@@ -39,7 +38,6 @@ La logique est à l'intersection de l'informatique, des mathématiques et de la 
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/logique/modale.svg" alt="" width="120" height="120"></span>
 <h3><a href="./modale/">Logique modale</a></h3>
 </div>
-<div class="carte-texte">Le nécessaire, le possible, et des dragons aux yeux bleus.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./modale/syntaxe-semantique/" class="math-btn">Syntaxe et sémantique</a>
@@ -54,7 +52,6 @@ La logique est à l'intersection de l'informatique, des mathématiques et de la 
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/logique/predicats.svg" alt="" width="120" height="120"></span>
 <h3><a href="./predicats/">Calcul des prédicats</a></h3>
 </div>
-<div class="carte-texte">La logique du premier ordre&nbsp;: des objets, des propriétés, «&nbsp;pour tout&nbsp;» et «&nbsp;il existe&nbsp;».</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./predicats/langage/" class="math-btn">Langage et sens</a>
@@ -68,15 +65,6 @@ La logique est à l'intersection de l'informatique, des mathématiques et de la 
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/logique/prouvabilite.svg" alt="" width="120" height="120"></span>
 <h3><a href="./prouvabilite/">Prouvabilité et incomplétude</a></h3>
 </div>
-<div class="carte-texte">Quand l'arithmétique parle de ses propres preuves&nbsp;: Gödel et Löb lus avec une boîte modale.</div>
-<div class="theme-subgroup">
-<div class="link-list">
-  <a href="./prouvabilite/#le-lemme-de-diagonalisation" class="math-btn">Diagonalisation</a>
-  <a href="./prouvabilite/#le-premier-théorème-dincomplétude" class="math-btn">Incomplétude</a>
-  <a href="./prouvabilite/#le-théorème-de-löb" class="math-btn">Théorème de Löb</a>
-  <a href="./prouvabilite/#la-logique-gl" class="math-btn">La logique GL</a>
-</div>
-</div>
 </div>
 
 <div class="math-card c-magenta">
@@ -84,7 +72,6 @@ La logique est à l'intersection de l'informatique, des mathématiques et de la 
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/logique/paradoxes.svg" alt="" width="120" height="120"></span>
 <h3><a href="./paradoxes/">Paradoxes</a></h3>
 </div>
-<div class="carte-texte">Quand un raisonnement impeccable mène droit dans le mur.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./paradoxes/berry/" class="math-btn">Berry</a>
@@ -99,14 +86,14 @@ La logique est à l'intersection de l'informatique, des mathématiques et de la 
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/logique/bayesianisme.svg" alt="" width="120" height="120"></span>
 <h3><a href="../maths/stat/bayes/">Bayésianisme</a></h3>
 </div>
-<div class="carte-texte">Raisonner dans l'incertain&nbsp;: la logique de l'induction.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="../maths/stat/bayes/avis/#steve-bibliothécaire-ou-agriculteur" class="math-btn">Bibliothécaire ou agriculteur&nbsp;?</a>
-  <a href="../maths/stat/bayes/paradoxes/#le-paradoxe-des-deux-enfants" class="math-btn">Deux enfants</a>
-  <a href="../maths/stat/bayes/paradoxes/#problème-de-monty-hall" class="math-btn">Monty Hall</a>
+  <a href="../maths/stat/bayes/avis/" class="math-btn">Changer d'avis</a>
+  <a href="../maths/stat/bayes/jaynes/" class="math-btn">Le robot de Jaynes</a>
+  <a href="../maths/stat/bayes/paradoxes/" class="math-btn">Deux enfants, trois portes</a>
+  <a href="../maths/stat/bayes/diagnostic/" class="math-btn">Diagnostiquer</a>
+  <a href="../maths/stat/bayes/cerveau/" class="math-btn">Un cerveau bayésien&nbsp;?</a>
   <a href="../maths/stat/bayes/apocalypse/" class="math-btn">Argument de l'Apocalypse</a>
-  <a href="../maths/stat/bayes/diagnostic/#inférence-bayésienne-et-diagnostic-médical" class="math-btn">Diagnostic médical</a>
 </div>
 </div>
 </div>

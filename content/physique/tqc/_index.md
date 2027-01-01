@@ -54,7 +54,7 @@ La théorie quantique des champs (TQC) est considérée à ce jour comme la meil
 <div class="link-list">
   <a href="./oh/#point-de-départ" class="math-btn">Point de départ</a>
   <a href="./oh/#le-flot-classique-est-une-rotation-rigide" class="math-btn">Une rotation rigide</a>
-  <a href="./oh/#a-et-adagger-sont-les-modes-propres-de-la-rotation" class="math-btn">Opérateurs a et a†</a>
+  <a href="./oh/#les-modes-propres-de-la-rotation" class="math-btn">Opérateurs a et a†</a>
   <a href="./oh/#le-spectre" class="math-btn">Le spectre</a>
   <a href="./oh/#lhorloge-interne" class="math-btn">L'horloge interne</a>
   <a href="./oh/#la-représentation-de-bargmann" class="math-btn">Représentation de Bargmann</a>

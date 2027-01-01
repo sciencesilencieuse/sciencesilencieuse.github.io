@@ -34,6 +34,13 @@ Les **statistiques** sont des calculs a posteriori qui analysent les issues d’
 <h3><a href="./montecarlo/">Méthode de Monte Carlo</a></h3>
 </div>
 <div class="carte-texte">Calculer grâce au hasard&nbsp;: intégrales, espérances et incertitudes-types.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./montecarlo/#calculer-une-intégrale" class="math-btn">Calculer une intégrale</a>
+  <a href="./montecarlo/#fabriquer-de-laléatoire" class="math-btn">Fabriquer de l'aléatoire</a>
+  <a href="./montecarlo/#monte-carlo-pour-lestimation-dincertitudes-types-en-science-expérimentale" class="math-btn">Incertitudes</a>
+</div>
+</div>
 </div>
 
 <div class="math-card c-vert">
@@ -42,6 +49,14 @@ Les **statistiques** sont des calculs a posteriori qui analysent les issues d’
 <h3><a href="./simpson/">Paradoxe de Simpson</a></h3>
 </div>
 <div class="carte-texte">Quand une tendance s'inverse en regroupant les données&nbsp;: vaccination contre le Covid, calculs rénaux, admissions à Berkeley, manchots de l'Antarctique.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./simpson/#un-exemple-chiffré-deux-traitements-des-calculs-rénaux" class="math-btn">Calculs rénaux</a>
+  <a href="./simpson/#le-mécanisme-des-moyennes-pondérées" class="math-btn">Le mécanisme</a>
+  <a href="./simpson/#corrélations-la-même-inversion-avec-des-nuages-de-points" class="math-btn">Corrélations</a>
+  <a href="./simpson/#agréger-ou-séparer" class="math-btn">Agréger ou séparer</a>
+</div>
+</div>
 </div>
 
 <div class="math-card c-canard">

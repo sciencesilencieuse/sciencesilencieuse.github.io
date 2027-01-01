@@ -116,6 +116,10 @@ body, #body, #body #top-bar { background: #FCFCFA url("../aquarelle/papier.webp"
 #body .math-card h3 a, #body .math-card h3 a:hover { color: var(--encre) !important; }
 .math-card .carte-texte { margin: 0.3rem 0 0.45rem; font-size: 0.95rem; line-height: 1.42; text-align: left; color: var(--encre-2); }
 
+/* fiche sans phrase : un peu d'air avant les liens ; fiche réduite à son titre : il se place à mi-hauteur du dessin */
+.math-card-head + .theme-subgroup { margin-top: 0.35rem; }
+.math-card .math-card-head:only-child { display: flex; flex-direction: row; align-items: center; min-height: 6.2rem; }
+
 /* liens vers les parties : de simples mots soulignés d'un trait de pigment */
 .math-card .theme-title { justify-content: flex-start; margin: 0.5rem 0 0.1rem; letter-spacing: 0; text-transform: none; font-size: 0.92rem; color: var(--encre); }
 .math-card .theme-title::before, .math-card .theme-title::after { content: none; }
@@ -158,6 +162,7 @@ body, #body, #body #top-bar { background: #FCFCFA url("../aquarelle/papier.webp"
   .math-container { padding: 0; }
   .math-container .math-card, .math-container .math-card:hover { padding-left: 5.9rem; min-height: 5.4rem; }
   .math-card .math-icon { left: 0; width: 5rem; height: 5rem; }
+  .math-card .math-card-head:only-child { min-height: 4.8rem; }
   .math-card .math-icon::before { inset: -0.6rem; }
   #body .math-card .math-icon img { width: 3.6rem !important; }
   #body .math-card .math-btn { padding-block: 0.3rem !important; }

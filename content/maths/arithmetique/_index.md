@@ -21,7 +21,7 @@ L'arithmétique est la plus ancienne branche des mathématiques avec la géomét
 <div class="carte-texte">Compter autrement qu'en base dix&nbsp;: des systèmes anciens à l'informatique.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./numeration/#la-base-3" class="math-btn">La base 3</a>
+  <a href="./numeration/#base3" class="math-btn">La base 3</a>
 </div>
 </div>
 </div>
@@ -34,10 +34,10 @@ L'arithmétique est la plus ancienne branche des mathématiques avec la géomét
 <div class="carte-texte">Nombres premiers, pgcd, fractions continues, nombre d'or… et le nombre $\mathrm{e}$.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./nombresapart/#divisibilité-et-nombres-premiers" class="math-btn">Nombres premiers</a>
-  <a href="./nombresapart/#algorithme-deuclide" class="math-btn">Algorithme d'Euclide</a>
+  <a href="./nombresapart/#premiers" class="math-btn">Nombres premiers</a>
+  <a href="./nombresapart/#euclide" class="math-btn">Algorithme d'Euclide</a>
   <a href="./nombresapart/#fractions-continues" class="math-btn">Fractions continues</a>
-  <a href="./nombresapart/#nombre-dor" class="math-btn">Nombre d'or</a>
+  <a href="./nombresapart/#nombre-or" class="math-btn">Nombre d'or</a>
   <a href="./exponentielle/" class="math-btn">Le nombre e</a>
 </div>
 </div>
