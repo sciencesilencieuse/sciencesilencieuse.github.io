@@ -3,12 +3,13 @@ title = "Informatique"
 date = 2021-03-06T14:20:50+01:00
 weight = 2
 chapter = true
-csscommun = ["aquarelle.css"]
+csscommun = ["aquarelle.css", "bandeaux.css"]
 +++
 
 # Un peu d'informatique
 
-<br>
+<div class="bandeau" id="bandeau-informatique" role="img" aria-label="Des fils lumineux de toutes les couleurs, mélangés à gauche, ressortent triés à droite"></div>
+<p class="legende bandeau-cap">Un réseau de tri au travail&nbsp;: à chaque étape, deux nombres se comparent, et leurs fils se croisent s'ils sont mal rangés. D'autres méthodes sont dans <a href="./algorithmique/trier/">Trier</a>.</p>
 
 <div class="math-container">
 
@@ -74,3 +75,6 @@ csscommun = ["aquarelle.css"]
 </div>
 
 </div>
+
+<script src="/js/bandeaux/commun.js"></script>
+<script src="/js/bandeaux/informatique.js"></script>

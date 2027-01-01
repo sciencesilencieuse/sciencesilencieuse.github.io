@@ -4,10 +4,13 @@ date = 2021-03-06T14:20:50+01:00
 weight = 1
 chapter = true
 hidden = false
-csscommun = ["aquarelle.css"]
+csscommun = ["aquarelle.css", "bandeaux.css"]
 +++
 
 # Logique
+
+<div class="bandeau" id="bandeau-logique" role="img" aria-label="Un escalier impossible sur lequel des billes descendent sans fin, entre des tours au soleil couchant"></div>
+<p class="legende bandeau-cap">Chaque marche descend, et pourtant les billes reviennent à leur point de départ&nbsp;: des pas tous corrects, un ensemble impossible. C'est l'allure des <a href="./paradoxes/">paradoxes</a>.</p>
 
 La logique est à l'intersection de l'informatique, des mathématiques et de la philosophie.
 
@@ -112,3 +115,6 @@ La logique est à l'intersection de l'informatique, des mathématiques et de la 
 </div>
 
 </div>
+
+<script src="/js/bandeaux/commun.js"></script>
+<script src="/js/bandeaux/logique.js"></script>

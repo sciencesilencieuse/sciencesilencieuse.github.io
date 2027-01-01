@@ -3,17 +3,13 @@ title = "Physique"
 date = 2021-03-06T14:20:50+01:00
 weight = 4
 chapter = true
-csscommun = ["aquarelle.css"]
+csscommun = ["aquarelle.css", "bandeaux.css"]
 +++
-
-<style>
-/* L'image de présentation : coins légèrement arrondis, comme sur la page d'accueil */
-#body img[src*="LifeAfterDeath"] { border-radius: 8px; }
-</style>
 
 # Physique
 
-[![](https://www.quantamagazine.org/wp-content/uploads/2023/06/LifeAfterDeath-byOlenaShmahalo-Lede-scaled.webp)](https://www.quantamagazine.org/in-new-paradox-black-holes-appear-to-evade-heat-death-20230606/)
+<div class="bandeau" id="bandeau-physique" role="img" aria-label="Un trou noir entouré d'un disque de gaz incandescent, devant la Voie lactée"></div>
+<p class="legende bandeau-cap">Un trou noir, calculé rayon par rayon&nbsp;: la gravité courbe la lumière, si bien que l'arrière du disque apparaît au-dessus de l'ombre. L'explication est dans <a href="./relatge/trous-noirs/">Trous noirs</a>.</p>
 
 <div class="math-container">
 
@@ -227,3 +223,6 @@ csscommun = ["aquarelle.css"]
 </div>
 
 </div>
+
+<script src="/js/bandeaux/commun.js"></script>
+<script src="/js/bandeaux/physique.js"></script>

@@ -3,7 +3,7 @@ title = "Maths"
 date = 2021-03-06T14:20:50+01:00
 weight = 3
 chapter = true
-csscommun = ["aquarelle.css"]
+csscommun = ["aquarelle.css", "bandeaux.css"]
 +++
 
 <style>
@@ -21,7 +21,8 @@ td, th {
 
 # Un peu de maths
 
-<br>
+<div class="bandeau" id="bandeau-maths" role="img" aria-label="Un pavage hyperbolique d'heptagones de huit couleurs, qui défile sans fin"></div>
+<p class="legende bandeau-cap">Un pavage du plan hyperbolique&nbsp;: tous ces heptagones ont la même taille, et chacun est entouré des sept autres couleurs.</p>
 
 <div class="math-container">
 
@@ -176,5 +177,5 @@ td, th {
 
 </div>
 
-
-
+<script src="/js/bandeaux/commun.js"></script>
+<script src="/js/bandeaux/maths.js"></script>
