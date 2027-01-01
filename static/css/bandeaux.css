@@ -15,6 +15,10 @@
 #bandeau-maths { background-image: url("../bandeaux/maths.webp"); }
 #bandeau-physique { background-image: url("../bandeaux/physique.webp"); }
 
+/* l'arbre et son réseau de tri : un schéma, posé à même la page, sans carte ni ombre */
+#bandeau-informatique { background-color: transparent; box-shadow: none; border-radius: 0; }
+#bandeau-informatique.anime { background-image: none; }     /* le dessin est transparent : l'image fixe se verrait dessous */
+
 /* bouton pause : discret, il paraît au survol ; toujours là au doigt et quand l'animation est arrêtée */
 .bandeau-pause {
   position: absolute; right: 0.6rem; bottom: 0.6rem; width: 2rem; height: 2rem; padding: 0;
@@ -25,6 +29,7 @@
 .bandeau:hover .bandeau-pause, .bandeau.en-pause .bandeau-pause, .bandeau-pause:focus-visible { opacity: 0.9; }
 .bandeau-pause:hover { background: rgba(12, 16, 32, 0.8); }
 .bandeau-pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#bandeau-informatique .bandeau-pause { right: auto; left: 0; bottom: 0; }      /* le coin que l'arbre laisse libre */
 @media (hover: none) { .bandeau-pause { opacity: 0.55; } }
 @media (max-width: 600px) { .bandeau { aspect-ratio: 2 / 1; border-radius: 11px; } }
 @media print { .bandeau-pause { display: none; } }

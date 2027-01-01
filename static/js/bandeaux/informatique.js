@@ -8,6 +8,7 @@
    Les croisements sont ceux du tri d'un tirage au hasard, refait à chaque passage.
    L'épaisseur des branches suit la règle de Léonard de Vinci : à chaque fourche, la somme des
    sections se conserve, donc la largeur est divisée par √2.
+   Pas de fond : le dessin est posé sur le papier de la page.
    Les fils d'un tirage sont peints une fois hors écran ; on ne fait ensuite que les dévoiler.
    ========================================================================== */
 (function () {
@@ -105,11 +106,11 @@
         }
         for (s = 0; s < E.length; s++) {
             var x0 = s ? X[s - 1][1] : XA[NIV], x1 = s === E.length - 1 ? fin : X[s][1];
-            // les fils droits dessous ; ceux qui se croisent dessus, détourés à la couleur du papier
+            // les fils droits dessous ; ceux qui se croisent dessus, détourés en gommant ce qu'ils recouvrent
             places.map(function (pl, v) { return [Math.abs(pl[s + 1] - pl[s]) * 100 + (pl[s + 1] > pl[s] ? 50 : 0), v]; })
                 .sort(function (a, b) { return a[0] - b[0]; }).forEach(function (c) {
                     var pl = places[c[1]];
-                    if (pl[s] !== pl[s + 1]) { troncon(g, pl, s, X[s][0], X[s][1]); g.strokeStyle = '#F5F0E5'; g.lineWidth = trait * 1.9; g.stroke(); }
+                    if (pl[s] !== pl[s + 1]) { troncon(g, pl, s, X[s][0], X[s][1]); g.globalCompositeOperation = 'destination-out'; g.lineWidth = trait * 1.9; g.stroke(); g.globalCompositeOperation = 'source-over'; }
                     troncon(g, pl, s, x0 - 0.5, x1); g.strokeStyle = rgb(teinte(c[1])); g.lineWidth = trait; g.stroke();
                 });
         }
@@ -128,14 +129,7 @@
 
     function peindreFond() {
         fond = surface();
-        var g = fond.g, q = g.createLinearGradient(0, 0, L, H), k, i, s;
-        q.addColorStop(0, '#F8F3E8'); q.addColorStop(0.55, '#F5F0E5'); q.addColorStop(1, '#EEF0EC');
-        g.fillStyle = q; g.fillRect(0, 0, L, H);
-        [[0.06, 0.95, '146,166,88', 0.16], [0.52, -0.05, '216,172,78', 0.13], [0.98, 0.9, '72,106,158', 0.13]].forEach(function (t) {
-            var r = g.createRadialGradient(t[0] * L, t[1] * H, 0, t[0] * L, t[1] * H, H * 0.95);
-            r.addColorStop(0, 'rgba(' + t[2] + ',' + t[3] + ')'); r.addColorStop(1, 'rgba(' + t[2] + ',0)');
-            g.fillStyle = r; g.fillRect(0, 0, L, H);
-        });
+        var g = fond.g, q, k, i, s;
         // comparateurs, comme sur un schéma de réseau de tri : un trait fin entre deux points
         E.forEach(function (et, s) {
             var larg = et[0][1] - et[0][0] > 1 ? Math.min(et[0][1] - et[0][0] + 1 >> 1, 8) : 1;
@@ -146,7 +140,8 @@
             });
         });
         // l'arbre : le tronc, puis les branches jusqu'à l'avant-dernière fourche
-        branche(g, -2, noeud(0, 0) + pas * 0.35, XA[0] + 1, noeud(0, 0), trait * 5.2, trait * 4, rgb(BOIS));
+        q = g.createLinearGradient(0, 0, XA[0], 0); q.addColorStop(0, rgb(BOIS, 0)); q.addColorStop(0.8, rgb(BOIS));
+        branche(g, 0, noeud(0, 0) + pas * 0.35, XA[0] + 1, noeud(0, 0), trait * 5.2, trait * 4, q);      // il naît du papier
         for (k = 0; k < NIV - 1; k++) for (i = 0; i < 1 << k + 1; i++) {
             var n = i * (N >> k + 1), e = trait * Math.pow(Math.SQRT2, NIV - k);
             branche(g, XA[k], noeud(k, n), XA[k + 1], noeud(k + 1, n), e, e / Math.SQRT2, rgb(BOIS));
@@ -164,9 +159,9 @@
 
     function taille(e) {
         L = e.L; H = e.H; d = e.d;
-        haut = H * 0.065; pas = (H - 2 * haut) / N; trait = pas * 0.25;
-        XA = [0.03, 0.108, 0.174, 0.23, 0.276].map(function (x) { return x * L; });
-        fin = L - pas * 2.9;
+        haut = H * 0.03; pas = (H - 2 * haut) / N; trait = pas * 0.25;
+        XA = [0.042, 0.112, 0.174, 0.23, 0.276].map(function (x) { return x * L; });
+        fin = L - pas * 2;
         // un étage est d'autant plus large que ses fils se croisent loin
         var poids = E.map(function (et) { return 1 + 0.9 * Math.sqrt(et[0][1] - et[0][0]); }),
             total = poids.reduce(function (a, b) { return a + b; }, 0), x = XA[NIV] + pas * 0.3, u = (fin - x) / total;
@@ -187,6 +182,7 @@
         if (s > DUREE + PAUSE || s < 0) { ancien = neuf; neuf = cabler(); depart = e.t; s = 0; }
         var t = Math.min(1, s / DUREE), f = L * (-0.03 + 1.03 * t), arrive = fin / L / 1.03 + 0.03,
             efface = lisse(s / 1.4), reste = 1 - 0.74 * efface;
+        ctx.clearRect(0, 0, L, H);
         ctx.drawImage(fond.c, 0, 0, L, H);
         ctx.globalAlpha = reste; bande(ctx, ancien.c, f, L);
         ctx.globalAlpha = 1; bande(ctx, neuf.c, 0, f);
@@ -206,7 +202,7 @@
             for (v = 0; v < N; v++) {
                 y = hauteur(neuf.places[v], f);
                 ctx.fillStyle = rgb(melange(BOIS, teinte(v), g)); ctx.beginPath(); ctx.arc(f, y, r, 0, 7); ctx.fill();
-                ctx.fillStyle = '#FFFDF6'; ctx.beginPath(); ctx.arc(f, y, r * 0.52, 0, 7); ctx.fill();
+                ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(f, y, r * 0.52, 0, 7); ctx.fill();
             }
         }
     }

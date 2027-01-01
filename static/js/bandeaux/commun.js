@@ -33,6 +33,7 @@
         toile.setAttribute('aria-label', boite.getAttribute('aria-label') || '');
         boite.removeAttribute('role'); boite.removeAttribute('aria-label');
         boite.appendChild(toile);
+        boite.classList.add('anime');
 
         var e = { t: opts.debut || 0, dt: 0, L: 0, H: 0, sx: 0, sy: 0, boite: boite, toile: toile },
             cibleX = 0, cibleY = 0, visible = true, pause = calme.matches, demande = 0, avant = 0,
