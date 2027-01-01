@@ -31,20 +31,62 @@ Le chemin&nbsp;:
 
 ### Un coup, puis tous les autres
 
-Soit une équation linéaire $\hat{L}\\,\phi=f$&nbsp;: une source $f$, une réponse $\phi$. Plutôt que de la résoudre pour chaque source, résolvons-la une seule fois, pour la source la plus simple, un coup unique en $x\'$.
+Tendez une corde à linge entre deux poteaux, et accrochez-y un seul petit poids, à l'endroit $x\'$. Quelle forme prend-elle&nbsp;? Partout ailleurs qu'en $x\'$, rien ne la tire vers le bas&nbsp;: elle est donc droite. Deux segments, une pointe sous le poids, c'est une tente à l'envers. Sa profondeur se règle toute seule&nbsp;: la corde se creuse jusqu'à ce que ses deux brins, en tirant de biais, portent juste le poids. Un poids deux fois plus lourd creuse deux fois plus.
+
+Accrochez un second poids ailleurs. Inutile de tout recommencer&nbsp;: en chaque point, la corde descend de la somme des deux tentes. Et pour toute une lessive, d'une somme de tentes.
+
+<div class="dyn-fig">
+<div class="fig-titre">Une lessive de tentes</div>
+<div class="tq-tentes"></div>
+<p class="dyn-cap">En ocre, la tente que ferait chaque poids s'il était seul. En bleu, la corde&nbsp;: la somme des tentes. Faites glisser les poids. Augmentez ensuite leur nombre, à poids total constant&nbsp;: une somme de lignes brisées devient une courbe lisse, la parabole des câbles de pont suspendu.</p>
+</div>
+
+La tente d'un poids **unité** accroché en $x\'$ est la fonction de Green de la corde. On la note $G(x,x\')$. Elle a deux arguments parce qu'elle relie deux endroits&nbsp;: $x\'$, où l'on agit, et $x$, où l'on regarde. Elle répond à une seule question&nbsp;: **si je pousse d'une unité là-bas, de combien cela bouge-t-il ici&nbsp;?**
+
+<details class="encadre calcul">
+<summary class="encadre-titre">La tente, calculée</summary>
+
+La corde a une longueur 1 et une tension $T$. Sous le poids unité, elle descend de $h$. Le brin de gauche a la pente $h/x\'$, celui de droite $h/(1-x\')$. Pour de petites pentes, chaque brin tire vers le haut avec la force $T\times$ pente, et les deux ensemble portent le poids&nbsp;:
+
+<p>$$T\,\frac{h}{x'}+T\,\frac{h}{1-x'} = 1$$</p>
+
+La somme des deux fractions vaut $h/x\'(1-x\')$, d'où la profondeur ${h=x\'(1-x\')/T}$. Il reste à tracer les deux segments&nbsp;:
+
+<p>$$G(x,x') = \frac1T\begin{cases} x\,(1-x') & \text{si } x\le x'\\ x'\,(1-x) & \text{si } x\ge x'\end{cases}$$</p>
+
+Échangez $x$ et $x\'$&nbsp;: la formule ne change pas. Un poids accroché au quart de la corde fait descendre le milieu exactement autant que le même poids, accroché au milieu, fait descendre le quart. Frapper ici et écouter là, ou l'inverse, c'est pareil.
+
+</details>
+
+Rien de tout cela n'est propre aux cordes. Il suffit que les effets s'ajoutent, c'est-à-dire que l'équation soit **linéaire**. Écrivons-la $\hat{L}\\,\phi=f$. La source $f$ est ce que l'on impose (les poids), la réponse $\phi$ est ce que l'on obtient (le creux). L'opérateur $\hat{L}$ remonte de l'une à l'autre&nbsp;: il dit quels poids il faut pour obtenir une forme donnée. Pour la corde, $\hat{L}=-T\\,{\mathrm{d}}^2/{\mathrm{d}} x^2$, car c'est en se courbant qu'elle porte. Le coup unité, tout entier concentré en $x\'$, s'écrit $\delta(x-x\')$.
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">Fonction de Green</div>
+
+C'est la réponse à un coup unité donné en $x\'$&nbsp;:
 
 <p>$$\hat{L}\;G(x,x') = \delta(x-x')$$</p>
 
 </div>
 
-Une source quelconque est une collection de coups, $f(x)=\int\delta(x-x\')f(x\')\\,{\mathrm{d}} x\'$. Comme l'équation est linéaire, la réponse est la collection des réponses&nbsp;:
+Une source quelconque est une rangée de coups. Le petit morceau situé en $x\'$ donne un coup de force $f(x\')\\,{\mathrm{d}} x\'$, qui produit en $x$ la réponse $G(x,x\')$ multipliée par cette force. On additionne&nbsp;:
 
-<p>$$\phi(x) = \int G(x,x')\,f(x')\,{\mathrm{d}} x'$$</p>
+<p>$$\phi(x) = \int \underbrace{G(x,x')}_{\small\text{effet d'un coup unité}}\;\;\underbrace{f(x')\,{\mathrm{d}} x'}_{\small\text{force du coup}}$$</p>
 
-Si le milieu est le même partout, déplacer la source déplace la réponse d'autant, et $G$ ne dépend que de $x-x\'$.
+Il y a une seconde façon de voir $G$, et c'est elle qui explique son importance. Découpez la corde en cent points. La source et la réponse deviennent deux colonnes de cent nombres, et $\hat{L}$ un tableau, une matrice. Résoudre ${L\phi=f}$, c'est alors calculer ${\phi=L^{-1}f}$. Or la colonne $j$ de $L^{-1}$ est justement la réponse à un poids unité posé au point $j$, et à rien d'autre. C'est une tente&nbsp;! Le tableau de toutes les tentes, $G\_{ij}$, **est** la matrice inverse, et l'équation $\hat{L}G=\delta$ n'est rien d'autre que $LL^{-1}=1$.
+
+<div class="bloc bloc-prop">
+<div class="bloc-titre">L'inverse d'un opérateur</div>
+
+La fonction de Green est l'inverse de $\hat{L}$. La connaître, c'est avoir résolu l'équation une fois pour toutes, pour toutes les sources à la fois.
+
+</div>
+
+Voilà pourquoi on la retrouve dans toute la physique. Elle reviendra sous ce visage d'inverse dans la [partie&nbsp;9](../tqc9/#larsenal-gaussien).
+
+Encore un mot sur les poteaux&nbsp;: si on les déplace, la tente change. L'équation ne suffit donc pas à fixer $G$, il faut aussi dire ce qui se passe aux bords. Quand les bords sont très loin et que le milieu est le même partout, tout se simplifie&nbsp;: déplacer la source déplace la réponse d'autant, et $G$ ne dépend plus que de l'écart $x-x\'$.
+
+Jusqu'ici, la corde avait eu le temps de s'immobiliser. Frappons-la plutôt, et regardons la réponse voyager. Chaque argument de $G$ désigne désormais un lieu **et** un instant&nbsp;: un coup donné là-bas, à ce moment-là, quel effet a-t-il ici et maintenant&nbsp;?
 
 <div class="dyn-fig">
 <div class="fig-titre">La réponse à un coup, et à tous les autres</div>
@@ -54,18 +96,39 @@ Si le milieu est le même partout, déplacer la source déplace la réponse d'au
 
 Jouez maintenant avec la masse. Frappée une fois, la corde massive garde un sillage derrière le front&nbsp;: chaque morceau, rappelé vers le sol, continue d'osciller après le passage du choc. Puis laissez la main trembler, toujours au même rythme $\omega\approx1$, et montez doucement. Une onde de pulsation $\omega$ doit vérifier $\omega^2=k^2+m^2$. Tant que $m<\omega$, elle part. Vers $m=1$, $k$ tombe à zéro&nbsp;: l'onde n'avance presque plus, la main pousse en cadence une corde qui ne se vide pas, et l'amplitude monte beaucoup (seul un léger frottement la limite). Au-delà, $k^2$ serait négatif&nbsp;: la corde remue près de la main, et plus rien ne part. Gardez cette image d'un champ massif qui reste blotti contre sa source. C'est elle qui donnera [plus loin](#yukawa-les-forces-comme-échange-de-particules) une force à courte portée.
 
+### Où se cache $G$ dans la loi de Coulomb
+
+Vous utilisez une fonction de Green depuis le lycée. Une charge $q$ placée en $\boldsymbol{r}\'$ crée en $\boldsymbol{r}$ un potentiel que l'on écrit d'ordinaire d'un seul bloc, $V=q/4\pi\epsilon\_0\vert\boldsymbol{r}-\boldsymbol{r}\'\vert$. Séparons ce qui parle de la charge de ce qui parle du trajet&nbsp;:
+
+<p>$$V(\boldsymbol{r}) = \underbrace{\frac{1}{4\pi\,\vert\boldsymbol{r}-\boldsymbol{r}'\vert}}_{\small G(\boldsymbol{r},\,\boldsymbol{r}')}\;\times\underbrace{\frac{q}{\epsilon_0}}_{\small\text{source}}$$</p>
+
+Le second facteur ne sait pas où vous êtes. Le premier ne sait pas combien vaut la charge&nbsp;: il dit seulement à quel point une source unité, placée là-bas, se fait sentir ici. C'est lui, $G$. Avec plusieurs charges, on prend la même fonction $G$ pour chaque trajet, on multiplie par la charge qui est au bout, et l'on additionne.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un trajet, une charge</div>
+<div class="tq-coulomb"></div>
+<p class="dyn-cap">Chaque trait porte la valeur de $G$ pour son trajet&nbsp;: plus il est court, plus $G$ est grand. Les barres montrent les produits $qG$, puis leur somme, le potentiel en $M$. Changez la charge $q_1$&nbsp;: aucun $G$ ne bouge. Faites glisser $M$&nbsp;: tous les $G$ changent, et aucune charge. (Ici, $G$ est compté en unités de $1/4\pi$, et $\epsilon_0=1$.)</p>
+</div>
+
+Si la charge est étalée, le petit volume situé en $\boldsymbol{r}\'$ contient la charge $\rho(\boldsymbol{r}\')\\,{\mathrm{d}}^3r\'$, et la somme devient une intégrale.
+
 <div class="bloc bloc-ex">
-<div class="bloc-titre">La loi de Coulomb</div>
+<div class="bloc-titre">Coulomb, version Green</div>
 
-Pour l'électrostatique, $-\boldsymbol{\nabla}^2V=\rho/\epsilon\_0$. La réponse à une charge ponctuelle unité est
+<p>$$V(\boldsymbol{r}) = \int \underbrace{\frac{1}{4\pi\,\vert\boldsymbol{r}-\boldsymbol{r}'\vert}}_{\small G(\boldsymbol{r},\,\boldsymbol{r}')}\;\underbrace{\frac{\rho(\boldsymbol{r}')}{\epsilon_0}}_{\small f(\boldsymbol{r}')}\;{\mathrm{d}}^3r'$$</p>
 
-<p>$$G(\boldsymbol{r}) = \frac{1}{4\pi r}$$</p>
+C'est mot pour mot $\phi=\int Gf$, pour l'équation de l'électrostatique $-\boldsymbol{\nabla}^2V=\rho/\epsilon\_0$.
 
-(Pourquoi $4\pi$&nbsp;? Parce que le flux du champ $1/4\pi r^2$ à travers une sphère vaut 1, quel que soit son rayon&nbsp;: rien ne se perd en route.) Pour une distribution de charges, on additionne&nbsp;:
+</div>
 
-<p>$$V(\boldsymbol{r}) = \frac1{4\pi\epsilon_0}\int\frac{\rho(\boldsymbol{r}')}{|\boldsymbol{r}-\boldsymbol{r}'|}\,{\mathrm{d}}^3r'$$</p>
+Reste à vérifier que $1/4\pi r$ est bien la réponse de $-\boldsymbol{\nabla}^2$ à un coup unité. Regardons la pente de $G$, c'est-à-dire le champ $-\boldsymbol{\nabla}G$. L'équation dit que ce champ sort d'un seul endroit, le point frappé, avec un débit total de 1. Ensuite, rien ne s'ajoute et rien ne se perd. Comme aucune direction n'est privilégiée, ce débit se répartit également sur chaque sphère, de surface $4\pi r^2$. La pente vaut donc $1/4\pi r^2$, et la fonction qui a cette pente et s'annule au loin est $1/4\pi r$. Le $4\pi$ de Coulomb est la surface d'une sphère.
 
-La loi de Coulomb, que l'on apprend comme un point de départ, est la fonction de Green du laplacien.
+Comparez maintenant avec la corde. Son opérateur était $-{\mathrm{d}}^2/{\mathrm{d}} x^2$, à la tension près&nbsp;; celui-ci est $-\boldsymbol{\nabla}^2$. C'est le même, en trois dimensions au lieu d'une&nbsp;! Sur une ligne, le débit n'a pas la place de s'étaler&nbsp;: la pente reste constante, et cela donne les pans droits de la tente. Dans l'espace, il se dilue sur des sphères de plus en plus grandes, et cela donne $1/r$. **La tente et le potentiel de Coulomb sont la même réponse au même coup, dans deux espaces différents.**
+
+<div class="encadre anecdote">
+<div class="encadre-titre">Le meunier de Nottingham</div>
+
+George Green n'est allé à l'école qu'un an environ. Il travaille au moulin à vent de son père, près de Nottingham, et apprend les mathématiques presque seul. En 1828, il publie par souscription un *Essai* sur l'électricité et le magnétisme. Il y invente le mot «&nbsp;potentiel&nbsp;»&nbsp;: la somme des masses, chacune divisée par sa distance. C'est exactement ce que fait la figure ci-dessus. Cinquante et une personnes ont souscrit, pour la plupart des membres de la bibliothèque de la ville, et presque aucune n'a dû en comprendre un mot. Green meurt en 1841, sans que l'on ait mesuré ce qu'il avait trouvé. Quatre ans plus tard, le jeune William Thomson, futur lord Kelvin, met enfin la main sur l'*Essai*, le montre à Liouville et à Sturm à Paris, et le fait réimprimer.
 
 </div>
 
@@ -378,7 +441,7 @@ Plus $p^2$ s'éloigne de $m^2$, plus $\Delta(p)$ est petit&nbsp;: la nature tol�
 
 ## À retenir
 
-1. La fonction de Green est la réponse à un coup unique. Toute autre réponse en est une somme.
+1. La fonction de Green $G(x,x\')$ est l'effet en $x$ d'un coup unité donné en $x\'$. Toute autre réponse en est une somme&nbsp;: $G$ est l'inverse de l'opérateur.
 2. En Fourier, $G=1/L(k)$. Ses **pôles** sont les notes du système, énergies ou masses.
 3. Le ${\mathrm{i}}\varepsilon$ encode le sens du temps.
 4. Dyson&nbsp;: le propagateur exact est la somme des vols libres entrecoupés de chocs. Sommée, la série déplace le pôle.
