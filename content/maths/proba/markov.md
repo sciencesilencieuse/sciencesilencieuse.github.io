@@ -1775,7 +1775,7 @@ Or Poincaré avait démontré qu'un système mécanique isolé revient toujours,
 
 Jusqu'ici, la chaîne était donnée et l'on cherchait sa loi stationnaire. Renversons la question&nbsp;: **on se donne une loi $\pi$, et l'on fabrique une chaîne dont elle est la loi stationnaire.** Il suffira alors de laisser tourner la chaîne assez longtemps pour obtenir des tirages selon $\pi$. C'est le **Monte-Carlo par chaînes de Markov** (MCMC), sans doute l'algorithme le plus utilisé de la physique numérique.
 
-Pourquoi un tel détour&nbsp;? Parce qu'en physique statistique, la loi à échantillonner est celle de Boltzmann&nbsp;: à la température $T$, une configuration $x$ d'énergie $E(x)$ a la probabilité
+Pourquoi un tel détour&nbsp;? Parce qu'en physique statistique, la loi à échantillonner est celle de [Boltzmann](../../../physique/phistat/boltzmann/)&nbsp;: à la température $T$, une configuration $x$ d'énergie $E(x)$ a la probabilité
 
 <p style="text-align:center;">
 $\displaystyle \pi(x)=\frac{\mathrm{e}^{-E(x)/kT}}{Z},\qquad Z=\sum_y \mathrm{e}^{-E(y)/kT}.$

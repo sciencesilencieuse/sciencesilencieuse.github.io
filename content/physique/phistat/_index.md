@@ -24,9 +24,54 @@ C'est la mission de la <b>physique statistique</b> que de construire le pont ent
 <div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/phistat/phistat.svg" alt="" width="120" height="120"></span>
-<h3><a href="./phistat/">Physique statistique</a></h3>
+<h3><a href="./phistat/">Température et pression</a></h3>
 </div>
-<div class="carte-texte">Une série de vidéos, de la température à l'entropie, en passant par le facteur de Boltzmann et la loi de Planck.</div>
+<div class="carte-texte">Des billes qui se cognent, et deux nombres très calmes qui sortent de ce vacarme.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./phistat/#deux-billes-qui-se-heurtent" class="math-btn">Deux billes</a>
+  <a href="./phistat/#le-grand-partage" class="math-btn">Le grand partage</a>
+  <a href="./phistat/#ce-que-mesure-un-thermomètre" class="math-btn">La température</a>
+  <a href="./phistat/#le-bruit-du-monde" class="math-btn">Mouvement brownien</a>
+  <a href="./phistat/#combien-de-réservoirs" class="math-btn">Capacité thermique</a>
+  <a href="./phistat/#la-pression-une-averse-sans-fin" class="math-btn">La pression</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-violet">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/phistat/boltzmann.svg" alt="" width="120" height="120"></span>
+<h3><a href="./boltzmann/">Le facteur de Boltzmann</a></h3>
+</div>
+<div class="carte-texte">Qui gagne, de l'énergie qui rassemble ou de l'agitation qui éparpille&nbsp;?</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./boltzmann/#pourquoi-lair-ne-tombe-t-il-pas" class="math-btn">L'atmosphère</a>
+  <a href="./boltzmann/#pourquoi-une-exponentielle" class="math-btn">L'exponentielle</a>
+  <a href="./boltzmann/#le-nuage-des-vitesses" class="math-btn">Vitesses de Maxwell</a>
+  <a href="./boltzmann/#qui-garde-son-air" class="math-btn">Qui garde son air&nbsp;?</a>
+  <a href="./boltzmann/#des-marches-trop-hautes" class="math-btn">Les réservoirs gelés</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-ambre">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/phistat/planck.svg" alt="" width="120" height="120"></span>
+<h3><a href="./planck/">La loi de Planck</a></h3>
+</div>
+<div class="carte-texte">Compter les ondes dans un four, et tomber sur les quanta.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./planck/#tout-ce-qui-est-chaud-brille" class="math-btn">La forge</a>
+  <a href="./planck/#un-four-percé-dun-petit-trou" class="math-btn">Le corps noir</a>
+  <a href="./planck/#compter-les-ondes-dans-une-boîte" class="math-btn">Compter les modes</a>
+  <a href="./planck/#la-catastrophe" class="math-btn">La catastrophe ultraviolette</a>
+  <a href="./planck/#des-paquets" class="math-btn">Les paquets</a>
+  <a href="./planck/#du-four-à-lunivers" class="math-btn">Du four à l'Univers</a>
+</div>
+</div>
 </div>
 
 <div class="math-card c-canard">

@@ -141,7 +141,9 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 </div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./phistat/phistat/" class="math-btn">Physique statistique</a>
+  <a href="./phistat/phistat/" class="math-btn">Température et pression</a>
+  <a href="./phistat/boltzmann/" class="math-btn">Facteur de Boltzmann</a>
+  <a href="./phistat/planck/" class="math-btn">Loi de Planck</a>
   <a href="./phistat/entropie/" class="math-btn">Entropie</a>
   <a href="./phistat/landauer/" class="math-btn">Démon de Maxwell</a>
   <a href="./phistat/chgt/" class="math-btn">Transitions de phase</a>

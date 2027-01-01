@@ -1149,7 +1149,7 @@ Le reflet optique est immédiat&nbsp;: un rayon lumineux suit lui aussi une géo
 
 À la fin du 19<sup>e</sup> siècle, réussir à modéliser l'énergie libérée par un corps noir (une cavité dont les seules émissions de rayonnement sont thermiques) en fonction de la fréquence est une énigme qui résiste aux physiciens.
 
-Le nombre de modes de vibration augmente avec la fréquence et à l'équilibre thermique, chaque mode doit recevoir la même énergie, proportionnelle à la température. Moralité, la densité d'énergie aux grandes fréquences explose, c'est la catastrophe ultraviolette&nbsp;! Bien sûr, la théorie est en violente contradiction avec l'expérience qui présente zéro catastrophe.
+Le nombre de modes de vibration augmente avec la fréquence et à l'équilibre thermique, chaque mode doit recevoir la même énergie, proportionnelle à la température. Moralité, la densité d'énergie aux grandes fréquences explose, c'est la [catastrophe ultraviolette](../../phistat/planck/#la-catastrophe)&nbsp;! Bien sûr, la théorie est en violente contradiction avec l'expérience qui présente zéro catastrophe.
 
 <div class="svg-container">
 <svg viewBox="0 0 600 280" role="img" aria-label="Densité d'énergie du rayonnement du corps noir en fonction de la fréquence : la courbe mesurée (loi de Planck) passe par un maximum puis retombe, tandis que la prédiction classique (Rayleigh-Jeans) coïncide aux basses fréquences puis s'envole : c'est la catastrophe ultraviolette." style="width:100%;max-width:600px;height:auto;">

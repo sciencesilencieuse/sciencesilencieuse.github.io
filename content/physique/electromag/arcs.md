@@ -117,7 +117,7 @@ On peut remarquer que c'est près de 200 fois plus grand que la distance moyenne
 
 ### Vérification par simulation
 
-Pour vérifier, on simule un gaz idéal dans un cube de 100&nbsp;nm de côté avec des conditions aux limites périodiques contenant environ 24&thinsp;000 molécules considérées comme des sphères dures de diamètre 0,37&nbsp;nm et dont la vitesse est tirée dans la distribution de Maxwell-Boltzmann pour une température de 300&nbsp;K. On suit la trajectoire d'une molécule particulière tracée en rouge. Après 30 collisions, la moyenne des libres parcours est de 68&nbsp;nm.
+Pour vérifier, on simule un gaz idéal dans un cube de 100&nbsp;nm de côté avec des conditions aux limites périodiques contenant environ 24&thinsp;000 molécules considérées comme des sphères dures de diamètre 0,37&nbsp;nm et dont la vitesse est tirée dans la [distribution de Maxwell-Boltzmann](../../phistat/boltzmann/#le-nuage-des-vitesses) pour une température de 300&nbsp;K. On suit la trajectoire d'une molécule particulière tracée en rouge. Après 30 collisions, la moyenne des libres parcours est de 68&nbsp;nm.
 
 <div class="dyn-fig">
 <div class="fig-titre">Trajectoire d'une molécule dans un gaz de sphères dures</div>

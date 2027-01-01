@@ -66,7 +66,7 @@ La pression se calcule en comptant les chocs. Simplifions&nbsp;: toutes les bill
 
 <p>$$P = \rho\,a^2 = \rho\,r\,T.$$</p>
 
-C'est la loi des gaz parfaits. **La pression est forte quand les billes sont nombreuses, ou quand elles sont agitées.**
+C'est la loi des gaz parfaits. **La pression est forte quand les billes sont nombreuses, ou quand elles sont agitées.** Le même compte, en trois dimensions et avec un piston à charger, est sur la page [température et pression](../../phistat/phistat/#la-pression-une-averse-sans-fin).
 
 ### Hypothèses
 

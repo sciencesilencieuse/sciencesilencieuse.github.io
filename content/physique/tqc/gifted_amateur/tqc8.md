@@ -32,7 +32,7 @@ Le chemin&nbsp;:
 
 ### Une somme qui contient tout
 
-Prenons un système à la température $T$. Il peut se trouver dans différents états $\alpha$, d'énergies $E\_\alpha$. Boltzmann nous dit avec quelle probabilité&nbsp;:
+Prenons un système à la température $T$. Il peut se trouver dans différents états $\alpha$, d'énergies $E\_\alpha$. [Boltzmann](../../../phistat/boltzmann/) nous dit avec quelle probabilité&nbsp;:
 
 <p>$$p_\alpha = \frac{{\mathrm{e}}^{-\beta E_\alpha}}{Z},\qquad \beta = \frac{1}{k_BT}$$</p>
 

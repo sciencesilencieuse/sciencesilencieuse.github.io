@@ -72,7 +72,7 @@ $$
 
 L'énergie d'alignement est environ **six mille fois plus faible** que l'agitation thermique&nbsp;! Mais que vaut alors, concrètement, l'alignement moyen des molécules&nbsp;?
 
-**La statistique de Boltzmann.** En physique statistique, à la température $T$, une configuration d'énergie $U$ est d'autant moins probable que son énergie est élevée&nbsp;: sa probabilité est proportionnelle au **facteur de Boltzmann** $\mathrm{e}^{-U/k\_B T}$. Pour notre dipôle, ce facteur vaut
+**La statistique de Boltzmann.** En physique statistique, à la température $T$, une configuration d'énergie $U$ est d'autant moins probable que son énergie est élevée&nbsp;: sa probabilité est proportionnelle au [**facteur de Boltzmann**](../../phistat/boltzmann/) $\mathrm{e}^{-U/k\_B T}$. Pour notre dipôle, ce facteur vaut
 
 $$
 \mathrm{e}^{-U/k\_B T} = \mathrm{e}^{\\,x \cos\theta}.

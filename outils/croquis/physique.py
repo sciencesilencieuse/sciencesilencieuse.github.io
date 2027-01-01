@@ -270,13 +270,25 @@ def _(c):
     for x in (10, 20, 30): c.ligne(x - 6, 64, x + 6, 52, w=FIN)
 
 # ---------------------------------------------------------------- Physique statistique
-@dessin('physique/phistat/phistat')                   # des niveaux de moins en moins peuplés
+@dessin('physique/phistat/phistat')                   # un piston porté par les chocs
+def _(c):
+    c.ligne(22, 10, 22, 110, w=FORT); c.ligne(98, 10, 98, 110, w=FORT); c.ligne(22, 110, 98, 110, w=FORT); c.rect(24, 46, 72, 7, MOYEN); c.rect(44, 34, 32, 11, MOYEN); c.rect(49, 23, 22, 10, MOYEN)
+    for x, y, a in ((36, 72, -70), (58, 66, -110), (80, 74, 200), (34, 94, 20), (60, 90, -50), (84, 98, 130)): c.point(x, y, 3); c.fleche(x + 4 * cos(rad(a)), y + 4 * sin(rad(a)), x + 13 * cos(rad(a)), y + 13 * sin(rad(a)), FIN, 4)
+
+@dessin('physique/phistat/boltzmann')                 # des niveaux de moins en moins peuplés
 def _(c):
     c.fleche(16, 108, 16, 8)
     for y, n in ((98, 7), (78, 4), (58, 2), (38, 1), (18, 0)):
         c.ligne(26, y, 112, y, w=MOYEN)
         for k in range(n): c.rond(33 + 12 * k, y - 6, 4.4)
     c.tirets([(28 + 86 * math.exp(-(98 - y) / 34), y - 6) for y in range(98, 8, -3)], MOYEN)
+
+@dessin('physique/phistat/planck')                    # la bosse de Planck et ses paquets
+def _(c):
+    c.axes(12, 106, 114, 8); f = lambda x: 106 - 128 * (x / 17) ** 2.2 * math.exp(-x / 17) * .6
+    for x in range(12, 102, 15): c.brise(x + 1, 105, x + 1, f(x - 4), x + 14, f(x - 4), x + 14, 105, w=FIN)
+    c.fn(lambda x: f(x - 12), 12, 112, FORT)
+    c.courbe('M16 104C24 92 32 60 37 16', FIN)
 
 @dessin('physique/phistat/entropie')                  # un gaz se répand quand on ôte la cloison
 def _(c):

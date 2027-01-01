@@ -279,7 +279,7 @@ La somme sur $n$ se fait exactement&nbsp;:
 
 <p>$$\frac1\beta\sum_n\frac{1}{\omega_n^2+E_{\boldsymbol{p}}^2} = \frac{1}{E_{\boldsymbol{p}}}\left(\frac12+\frac{1}{{\mathrm{e}}^{\beta E_{\boldsymbol{p}}}-1}\right)$$</p>
 
-Le $\frac12$, présent même à température nulle, est l'agitation du vide. Le second terme est la loi de **Planck**&nbsp;: le nombre moyen de particules dans le mode. Il n'a pas été mis à la main, il sort de la périodicité.
+Le $\frac12$, présent même à température nulle, est l'agitation du vide. Le second terme est la [loi de **Planck**](../../../phistat/planck/#des-paquets)&nbsp;: le nombre moyen de particules dans le mode. Il n'a pas été mis à la main, il sort de la périodicité.
 
 Dans le premier diagramme, cette boucle corrige la pression du gaz. Dans le second, elle modifie la masse&nbsp;: une particule plongée dans un milieu chaud est plus lourde.
 

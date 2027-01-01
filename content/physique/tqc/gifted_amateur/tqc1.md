@@ -267,7 +267,7 @@ Deux phonons de même $k$ ne sont pas deux jumeaux. Ce sont deux marches montée
 <div class="encadre anecdote">
 <div class="encadre-titre">Le jour où Einstein vit des quanta dans un caillou</div>
 
-En 1907, personne ne comprenait pourquoi le diamant, à température ambiante, absorbe bien moins de chaleur que les autres solides. Einstein osa appliquer aux vibrations des atomes l'idée que Planck n'avait admise, à contrecœur, que pour la lumière&nbsp;: une vibration rapide ne prend l'énergie que par gros paquets $\hbar\omega$. Les atomes du diamant, légers et liés par des ressorts très raides, vibrent si vite que l'agitation thermique n'a presque jamais de quoi payer un paquet entier. Le diamant boude la chaleur parce que ses marches sont trop hautes. C'était la première théorie quantique de la matière solide.
+En 1907, personne ne comprenait pourquoi le diamant, à température ambiante, absorbe bien moins de chaleur que les autres solides. Einstein osa appliquer aux vibrations des atomes l'idée que Planck n'avait admise, à contrecœur, que pour la lumière&nbsp;: une vibration rapide ne prend l'énergie que par gros paquets $\hbar\omega$. Les atomes du diamant, légers et liés par des ressorts très raides, vibrent si vite que l'agitation thermique n'a presque jamais de quoi payer un paquet entier. Le diamant boude la chaleur parce que [ses marches sont trop hautes](../../../phistat/boltzmann/#des-marches-trop-hautes). C'était la première théorie quantique de la matière solide.
 
 </div>
 
@@ -358,7 +358,7 @@ Les deux particules ont échangé leurs places, rien n'a changé en apparence, e
 <div class="encadre anecdote">
 <div class="encadre-titre">La lettre de Bose</div>
 
-En juin 1924, un professeur de Dacca inconnu en Europe, Satyendra Nath Bose, écrit à Einstein. Il lui envoie un article de quelques pages, refusé par une revue britannique, qui retrouve la loi de Planck en **comptant** les photons d'une façon étrange, comme si deux photons échangés ne faisaient pas deux cas mais un seul. «&nbsp;Bien que je vous sois totalement inconnu, je n'hésite pas à vous adresser cette demande.&nbsp;» Einstein comprend immédiatement, traduit lui-même l'article en allemand et le fait publier. Les particules de Bose sont devenues les bosons.
+En juin 1924, un professeur de Dacca inconnu en Europe, Satyendra Nath Bose, écrit à Einstein. Il lui envoie un article de quelques pages, refusé par une revue britannique, qui retrouve la [loi de Planck](../../../phistat/planck/) en **comptant** les photons d'une façon étrange, comme si deux photons échangés ne faisaient pas deux cas mais un seul. «&nbsp;Bien que je vous sois totalement inconnu, je n'hésite pas à vous adresser cette demande.&nbsp;» Einstein comprend immédiatement, traduit lui-même l'article en allemand et le fait publier. Les particules de Bose sont devenues les bosons.
 
 </div>
 

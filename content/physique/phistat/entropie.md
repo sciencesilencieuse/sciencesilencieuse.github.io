@@ -131,7 +131,7 @@ Atkins a une jolie image, celle de l'éternuement. Dans une rue animée, personn
 <p class="dyn-cap">Les courbes donnent l'entropie de A, celle de B et leur somme. Les segments épais sont les pentes&nbsp;: ce qu'un grain d'énergie rapporte à chacun. Répartissez l'énergie vous-même, puis laissez faire le hasard.</p>
 </div>
 
-L'énergie va là où elle crée le plus d'entropie, et l'échange s'arrête quand un grain rapporte autant des deux côtés. Au sommet de la somme, les deux pentes se compensent. Or nous savons déjà ce qui est égal quand deux corps ne s'échangent plus de chaleur&nbsp;: leur température. **La pente de l'entropie, c'est donc la température**, ou plutôt son inverse, puisqu'un corps froid est celui qui gagne beaucoup.
+L'énergie va là où elle crée le plus d'entropie, et l'échange s'arrête quand un grain rapporte autant des deux côtés. Au sommet de la somme, les deux pentes se compensent. Or nous savons déjà ce qui est égal quand deux corps ne s'échangent plus de chaleur&nbsp;: [leur température](../phistat/#ce-que-mesure-un-thermomètre). **La pente de l'entropie, c'est donc la température**, ou plutôt son inverse, puisqu'un corps froid est celui qui gagne beaucoup.
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">Température</div>
@@ -188,7 +188,7 @@ Pourquoi est-il rare d'avoir beaucoup d'énergie&nbsp;? Parce qu'il faut la **pr
 
 <p>$$p(E)\propto\Omega(E)\,\mathrm e^{-E/k_BT}$$</p>
 
-$\Omega(E)$ est le nombre de micro-états du petit système qui ont l'énergie $E$.
+$\Omega(E)$ est le nombre de micro-états du petit système qui ont l'énergie $E$. Ce facteur a [sa page](../boltzmann/), de la hauteur de l'atmosphère au diamant.
 
 </div>
 

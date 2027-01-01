@@ -150,7 +150,7 @@ En 1867, James Clerk Maxwell imagine un être minuscule, « aux facultés si aig
 
 Peu à peu, le compartiment de droite se réchauffe et celui de gauche se refroidit. Avec cet écart de température, on peut faire tourner un moteur thermique. Si la porte est sans frottement, le démon n'a fourni aucun travail&nbsp;: on a fabriqué du travail à partir d'une seule source de chaleur, et diminué l'entropie d'un système isolé. **Le second principe est violé.**
 
-Maxwell n'y voyait pas un paradoxe mais une leçon&nbsp;: le second principe serait une loi *statistique*, vraie seulement pour des êtres trop grossiers pour voir les molécules. Ses successeurs ont été moins sereins. Si le démon est lui-même un objet physique (un automate, un circuit, une molécule), alors l'ensemble « gaz + démon » est un système isolé ordinaire, auquel le second principe doit s'appliquer. Quelque part, le démon doit payer. Mais où&nbsp;? Il faudra cent quinze ans pour répondre correctement.
+[Le partage de l'énergie](../phistat/#le-grand-partage) faisait tout le contraire. Maxwell n'y voyait pas un paradoxe mais une leçon&nbsp;: le second principe serait une loi *statistique*, vraie seulement pour des êtres trop grossiers pour voir les molécules. Ses successeurs ont été moins sereins. Si le démon est lui-même un objet physique (un automate, un circuit, une molécule), alors l'ensemble « gaz + démon » est un système isolé ordinaire, auquel le second principe doit s'appliquer. Quelque part, le démon doit payer. Mais où&nbsp;? Il faudra cent quinze ans pour répondre correctement.
 
 Remarquez ce que fait exactement le démon&nbsp;: il **acquiert de l'information** (la vitesse et la position de chaque molécule qui se présente) et **agit en conséquence**. C'est une machine à rétroaction.
 

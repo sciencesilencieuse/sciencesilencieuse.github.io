@@ -134,7 +134,7 @@ Et si l'on sait une seule chose&nbsp;? On a lancé un dé très souvent, et l'on
 
 Jaynes répond&nbsp;: parmi toutes les lois qui ont cette moyenne, prenez la plus étalée, celle dont l'**entropie** est la plus grande. Toute autre loi ajoute en douce une information que vous n'avez pas.
 
-Remplacez les faces par des énergies et la moyenne par la température. La même recette donne la [loi de Boltzmann](../../../../physique/phistat/), et avec elle une bonne partie de la physique statistique. Pour Jaynes, l'entropie d'un gaz ne mesure pas son désordre&nbsp;: elle mesure ce que nous ignorons de lui.
+Remplacez les faces par des énergies et la moyenne par la température. La même recette donne la [loi de Boltzmann](../../../../physique/phistat/boltzmann/), et avec elle une bonne partie de la physique statistique. Pour Jaynes, l'entropie d'un gaz ne mesure pas son désordre&nbsp;: elle mesure ce que nous ignorons de lui.
 
 ## Dans le dé ou dans la tête&nbsp;?
 

@@ -172,7 +172,7 @@ La matière adopte donc l'organisation qui rend l'**énergie libre** ${F = E - T
 
 </div>
 
-Dans $F$, l'entropie est multipliée par la température&nbsp;: négligeable à froid, décisive à chaud. Toute la suite tient dans cette formule.
+Dans $F$, l'entropie est multipliée par la température&nbsp;: négligeable à froid, décisive à chaud. Toute la suite tient dans cette formule. (D'où vient cette exponentielle&nbsp;? C'est l'objet de la page sur [le facteur de Boltzmann](../boltzmann/).)
 
 ### Pourquoi la chaleur va du chaud au froid
 
