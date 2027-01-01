@@ -514,15 +514,22 @@ html
   .math-card { flex-basis: 100%; }
 }
 
-/* Menu : l'icône maison grossit un peu au survol du lien d'accueil */
-#homelinks .fa-home {
+/* Menu : au survol du lien d'accueil, l'icône maison grossit un peu et les symboles qui
+   l'entourent s'écartent, les flèches (à l'extérieur) plus que les chevrons */
+#homelinks a .fas {
   display: inline-block;
   transition: transform 0.25s cubic-bezier(.2, .8, .2, 1.4);
 }
 #homelinks a:hover .fa-home,
-#homelinks a:focus-visible .fa-home {
-  transform: scale(1.35);
-}
+#homelinks a:focus-visible .fa-home { transform: scale(1.35); }
+#homelinks a:hover .fa-chevron-right,
+#homelinks a:focus-visible .fa-chevron-right { transform: translateX(-7px); }
+#homelinks a:hover .fa-chevron-left,
+#homelinks a:focus-visible .fa-chevron-left { transform: translateX(7px); }
+#homelinks a:hover .fa-arrow-right,
+#homelinks a:focus-visible .fa-arrow-right { transform: translateX(-16px); }
+#homelinks a:hover .fa-arrow-left,
+#homelinks a:focus-visible .fa-arrow-left { transform: translateX(16px); }
 @media (prefers-reduced-motion: reduce) {
-  #homelinks .fa-home { transition: none; }
+  #homelinks a .fas { transition: none; }
 }

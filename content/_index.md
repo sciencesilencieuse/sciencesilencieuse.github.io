@@ -12,6 +12,10 @@ h1 {
 body {
     background-color:#101010;   
     }
+/* L'image d'accueil : coins légèrement arrondis */
+#body img[src$="accueiljup.jpg"] {
+    border-radius: 8px;
+    }
 /* Les quatre entrées du site : boutons noirs, textes gravés en capitales ; au survol
    et à l'appui, un halo bleu (le bleu des liens) s'allume et le bouton s'enfonce. */
 .accueil-nav {
