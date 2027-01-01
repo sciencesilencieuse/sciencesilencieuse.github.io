@@ -86,6 +86,21 @@ Voilà pourquoi on la retrouve dans toute la physique. Elle reviendra sous ce vi
 
 Encore un mot sur les poteaux&nbsp;: si on les déplace, la tente change. L'équation ne suffit donc pas à fixer $G$, il faut aussi dire ce qui se passe aux bords. Quand les bords sont très loin et que le milieu est le même partout, tout se simplifie&nbsp;: déplacer la source déplace la réponse d'autant, et $G$ ne dépend plus que de l'écart $x-x\'$.
 
+<details class="encadre calcul">
+<summary class="encadre-titre">Le produit de convolution</summary>
+
+Dans ce cas, la formule de tout à l'heure devient
+
+<p>$$\phi(x) = \int G(x-x')\,f(x')\,{\mathrm{d}} x'$$</p>
+
+C'est le **produit de convolution** de $G$ et de $f$, que l'on note $\phi=G*f$. La recette se lit à voix haute&nbsp;: en chaque point $x\'$, posez une copie de $G$, dilatée en hauteur par la valeur $f(x\')$, puis additionnez toutes les copies. La source $f$ dit où et combien, $G$ dit quelle forme. C'est la symphonie du début, où chaque note traîne derrière elle une copie de l'écho de la salle.
+
+Un coup unité ne pose qu'une seule copie&nbsp;: $G*\delta=G$. Le Dirac est le «&nbsp;1&nbsp;» de ce produit.
+
+On retrouve la même opération dans la [multiplication des polynômes](../../../../maths/algebre/fft/), et même dans celle que l'on pose à l'école.
+
+</details>
+
 Jusqu'ici, la corde avait eu le temps de s'immobiliser. Frappons-la plutôt, et regardons la réponse voyager. Chaque argument de $G$ désigne désormais un lieu **et** un instant&nbsp;: un coup donné là-bas, à ce moment-là, quel effet a-t-il ici et maintenant&nbsp;?
 
 <div class="dyn-fig">
@@ -156,7 +171,17 @@ George Green n'est allé à l'école qu'un an environ. Il travaille au moulin à
 
 ### Passer aux ondes&nbsp;: diviser au lieu de résoudre
 
-Comment trouver $G$&nbsp;? Une onde plane a une propriété merveilleuse&nbsp;: la dériver, c'est la multiplier par un nombre. Un opérateur à coefficients constants, appliqué à ${\mathrm{e}}^{{\mathrm{i}} kx}$, donne donc $L(k)\\,{\mathrm{e}}^{{\mathrm{i}} kx}$, où $L(k)$ est un simple polynôme. Or un coup bref contient toutes les ondes, à parts égales. L'équation devient $L(k)\\,G(k)=1$, d'où
+Comment trouver $G$&nbsp;? Oublions un instant le coup, et prenons pour source une onde, ${\mathrm{e}}^{{\mathrm{i}} kx}$. Elle a une propriété merveilleuse&nbsp;: la dériver, c'est la multiplier par un nombre, ${\mathrm{i}} k$. Si les coefficients de $\hat{L}$ sont constants, l'opérateur tout entier ne fait donc que la multiplier par un nombre, que l'on note $L(k)$. Pour la corde attachée au sol et immobile, par exemple,
+
+<p>$$\left(-\frac{{\mathrm{d}}^2}{{\mathrm{d}} x^2}+m^2\right){\mathrm{e}}^{{\mathrm{i}} kx} = \underbrace{\left(k^2+m^2\right)}_{\small L(k)}\,{\mathrm{e}}^{{\mathrm{i}} kx}$$</p>
+
+La réponse à une onde est alors immédiate&nbsp;: c'est la même onde, divisée par $L(k)$. Appliquez-lui $\hat{L}$, le facteur se simplifie et vous retrouvez la source.
+
+Revenons au coup. Il suffit de l'écrire comme une somme d'ondes, et c'est possible&nbsp;: ajoutez toutes les ondes, avec le même poids. En $x=0$, elles valent toutes 1 et se renforcent&nbsp;; partout ailleurs, elles sont en désordre et se compensent. Il ne reste qu'un pic. Chaque onde du coup reçoit ensuite sa propre réponse, et l'on additionne, puisque l'équation est linéaire&nbsp;:
+
+<p>$$\begin{aligned}\text{le coup :}\quad \delta(x) &= \int\frac{{\mathrm{d}} k}{2\pi}\;1\cdot{\mathrm{e}}^{{\mathrm{i}} kx}\\[4pt] \text{la réponse :}\quad G(x) &= \int\frac{{\mathrm{d}} k}{2\pi}\;\frac{1}{L(k)}\,{\mathrm{e}}^{{\mathrm{i}} kx}\end{aligned}$$</p>
+
+Dans le coup, chaque onde avait le poids 1. Dans la réponse, l'onde $k$ a le poids $1/L(k)$. Ce poids, que l'on note $G(k)$, contient autant d'information que $G(x)$.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">En espace de Fourier</div>
@@ -164,6 +189,31 @@ Comment trouver $G$&nbsp;? Une onde plane a une propriété merveilleuse&nbsp;: 
 <p>$$G(k) = \frac1{L(k)}$$</p>
 
 </div>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">La même chose, dans la langue de Fourier</summary>
+
+Le poids de l'onde $k$ dans une fonction $f$ s'appelle sa **transformée de Fourier**, $f(k)=\int f(x)\\,{\mathrm{e}}^{-{\mathrm{i}} kx}\\,{\mathrm{d}} x$. Trois règles suffisent.
+
+*Dériver devient multiplier par ${\mathrm{i}} k$.* C'est la propriété merveilleuse. L'opérateur $\hat{L}$ devient donc le nombre $L(k)$.
+
+*La transformée d'un Dirac vaut 1.* Le pic ne retient que la valeur de l'onde en ${x=0}$&nbsp;:
+
+<p>$$\int \delta(x)\,{\mathrm{e}}^{-{\mathrm{i}} kx}\,{\mathrm{d}} x = {\mathrm{e}}^{0} = 1$$</p>
+
+L'équation $\hat{L}G=\delta$ devient ainsi ${L(k)\\,G(k)=1}$.
+
+*La transformée d'un produit de convolution est le produit des transformées.* Il suffit de couper l'onde en deux, ${\mathrm{e}}^{-{\mathrm{i}} kx}={\mathrm{e}}^{-{\mathrm{i}} k(x-x\')}\\,{\mathrm{e}}^{-{\mathrm{i}} kx\'}$, et de donner à chaque fonction sa part&nbsp;:
+
+<p>$$\begin{aligned}(G*f)(k) &= \iint G(x-x')\,f(x')\,{\mathrm{e}}^{-{\mathrm{i}} kx}\,{\mathrm{d}} x\,{\mathrm{d}} x'\\ &=\! \underbrace{\int G(y)\,{\mathrm{e}}^{-{\mathrm{i}} ky}\,{\mathrm{d}} y}_{\small G(k)}\underbrace{\int\! f(x')\,{\mathrm{e}}^{-{\mathrm{i}} kx'}\,{\mathrm{d}} x'}_{\small f(k)}\end{aligned}$$</p>
+
+avec $y=x-x\'$. La réponse à une source quelconque, $\phi=G*f$, s'écrit donc
+
+<p>$$\phi(k) = G(k)\,f(k) = \frac{f(k)}{L(k)}$$</p>
+
+D'un côté, une somme de copies décalées. De l'autre, une simple division, onde par onde. C'est le [théorème de convolution](../../../../maths/algebre/fft/#fourier-convolution-et-filtrage), celui qui sert aussi à filtrer les sons.
+
+</details>
 
 Résoudre une équation différentielle est devenu diviser. Reste une question d'enfant&nbsp;: que se passe-t-il si $L(k)=0$&nbsp;? Cela veut dire que l'onde ${\mathrm{e}}^{{\mathrm{i}} kx}$ vérifie l'équation **sans source**&nbsp;: c'est un mode propre, une note que le système joue tout seul. Pousser un système sur sa propre note le fait répondre infiniment fort.
 
