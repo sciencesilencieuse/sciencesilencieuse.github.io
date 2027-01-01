@@ -34,9 +34,15 @@ C'est la mission de la <b>physique statistique</b> que de construire le pont ent
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/phistat/entropie.svg" alt="" width="120" height="120"></span>
 <h3><a href="./entropie/">Entropie et information</a></h3>
 </div>
-<div class="carte-texte">Qu'est-ce que l'entropie&nbsp;? De Shannon à Szilárd, une notion qui se ramifie partout.</div>
+<div class="carte-texte">Pourquoi les choses s'éparpillent-elles&nbsp;? Compter les possibles, des balles qui rebondissent aux trous noirs.</div>
 <div class="theme-subgroup">
 <div class="link-list">
+  <a href="./entropie/#compter-les-possibles" class="math-btn">Compter les possibles</a>
+  <a href="./entropie/#la-température-ou-le-prix-dun-joule" class="math-btn">La température</a>
+  <a href="./entropie/#le-chaos-bâtisseur" class="math-btn">Le chaos bâtisseur</a>
+  <a href="./entropie/#linformation-qui-manque" class="math-btn">Shannon</a>
+  <a href="./entropie/#trous-noirs-lentropie-sécrit-en-surface" class="math-btn">Trous noirs</a>
+  <a href="./entropie/#lhologramme" class="math-btn">L'hologramme</a>
   <a href="./entropie/#information-et-thermodynamique-dans-la-physique-théorique-contemporaine" class="math-btn">En physique contemporaine</a>
 </div>
 </div>
@@ -65,11 +71,15 @@ C'est la mission de la <b>physique statistique</b> que de construire le pont ent
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/phistat/chgt.svg" alt="" width="120" height="120"></span>
 <h3><a href="./chgt/">Phase et transition</a></h3>
 </div>
-<div class="carte-texte">Fluide supercritique et transitions de phase&nbsp;: quand la frontière entre liquide et gaz disparaît.</div>
+<div class="carte-texte">De la glace qui fond au point critique, où la frontière entre liquide et gaz disparaît.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./chgt/#fluide-supercritique" class="math-btn">Fluide supercritique</a>
-  <a href="./chgt/#transitions-de-phase" class="math-btn">Transitions de phase</a>
+  <a href="./chgt/#la-carte-des-états" class="math-btn">Carte des états</a>
+  <a href="./chgt/#un-fluide-en-pixels" class="math-btn">Fluide en pixels</a>
+  <a href="./chgt/#le-retard-et-le-germe" class="math-btn">Retard et germe</a>
+  <a href="./chgt/#au-point-critique" class="math-btn">Au point critique</a>
+  <a href="./chgt/#une-même-loi-pour-tous" class="math-btn">Universalité</a>
 </div>
 </div>
 </div>

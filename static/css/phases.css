@@ -1,0 +1,16 @@
+/* Phases et transitions (physique/phistat/chgt) : compléments à maths.css, dyn.css et tqc.css. */
+/* scène qui a son propre décor : coins arrondis */
+.ph-rond canvas { border-radius: 14px; }
+/* duo dont la première figure est plus large */
+.ph-large .tqc-duo > div:first-child { flex: 2 1 19rem; }
+.ph-large .tqc-duo > div:last-child { flex: 1 1 10rem; }
+/* trois fluides côte à côte, même sur téléphone */
+.ph-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5em 0.9em; }
+/* la scène fait au moins 120 px de large : on la ramène à sa colonne sur petit écran */
+.ph-trio canvas { max-width: 100%; height: auto !important; }
+.ph-trio .tqc-sous { margin-top: 0.4em; }
+.ph-trio canvas, .ph-pix canvas { border-radius: 6px; }
+@media (max-width: 480px)
+{
+    .ph-large .tqc-duo > div:last-child { flex: 0 1 11rem; }
+}
