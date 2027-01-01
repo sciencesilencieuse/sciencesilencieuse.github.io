@@ -331,10 +331,12 @@ Reste à savoir ce que fait *un* oiseau. En 1982, dans une revue japonaise de sc
 - **à bonne distance**, je prends la même direction que lui&nbsp;;
 - **trop loin**, je me rapproche, pour ne pas rester seul.
 
+Autour de chaque oiseau, cela dessine trois sphères emboîtées, comme des poupées russes. Il leur manque un cône&nbsp;: l'**angle mort**, derrière la tête.
+
 <div class="dyn-fig">
-<div class="fig-titre">Les trois cercles</div>
+<div class="fig-titre">Les trois sphères</div>
 <div class="mu-zones"></div>
-<p class="dyn-cap">L'oiseau noir regarde vers la droite. Déplacez ses voisins d'un cercle à l'autre&nbsp;: la flèche ocre montre où il veut aller.</p>
+<p class="dyn-cap">Attrapez un voisin et faites-le changer de sphère&nbsp;: la flèche ocre montre où l'oiseau noir veut aller. Ailleurs, le même geste fait tourner la scène.</p>
 </div>
 
 C'est exactement ce que l'on fait dans une foule, ou sur l'autoroute&nbsp;: garder ses distances, suivre le mouvement, ne pas se laisser distancer. Aucune de ces règles ne parle de la nuée. Aucun oiseau ne sait qu'elle existe.
@@ -354,15 +356,15 @@ Pendant près de vingt ans, biologistes et informaticiens travaillent ainsi sur 
 
 Donnons ces règles à cent oiseaux, et voyons. Il n'y a que quelques boutons à tourner&nbsp;:
 
-- **la couronne d'alignement**&nbsp;: à quel point on copie la direction des autres&nbsp;;
-- **la couronne d'attraction**&nbsp;: jusqu'où l'on cherche de la compagnie&nbsp;;
+- **la couche d'alignement**&nbsp;: à quel point on copie la direction des autres&nbsp;;
+- **la couche d'attraction**&nbsp;: jusqu'où l'on cherche de la compagnie&nbsp;;
 - **l'erreur**&nbsp;: un oiseau n'est pas une machine, il vise toujours un peu à côté&nbsp;;
-- **le champ de vision**&nbsp;: derrière la tête, il y a un angle mort.
+- **le champ de vision**&nbsp;: plus il est étroit, plus l'angle mort est grand.
 
 <div class="dyn-fig">
 <div class="fig-titre">Cent oiseaux, trois règles</div>
 <div class="mu-labo"></div>
-<p class="dyn-cap">La couleur d'un oiseau dit sa direction. Appuyez sur la nuée pour y poser un prédateur. Déplacez le point blanc sur la carte pour changer les deux couronnes.</p>
+<p class="dyn-cap">Faites tourner la scène. La couleur d'un oiseau dit sa direction, et les points gris sont immobiles. Sur la carte, déplacez le point blanc pour changer l'épaisseur des deux couches.</p>
 </div>
 
 Les mêmes oiseaux, les mêmes règles, et des ballets qui n'ont rien à voir&nbsp;:
@@ -373,17 +375,19 @@ Les mêmes oiseaux, les mêmes règles, et des ballets qui n'ont rien à voir&nb
 |:--|:--|:--|
 | **l'essaim** | on reste ensemble, sans s'aligner | les moucherons autour d'une lampe |
 | **le tourbillon** | on s'aligne un peu, on s'attire beaucoup | les bancs de barracudas ou de carangues |
-| **le vol changeant** | on s'aligne, avec des erreurs | les étourneaux au crépuscule |
+| **le vol changeant** | on s'aligne, mais on regarde surtout devant soi | les étourneaux au crépuscule |
 | **le vol parallèle** | on s'aligne beaucoup | les oiseaux en migration |
 | **l'éclatement** | on ne regarde pas assez loin | la volée se disperse |
 
 </div>
 
-Le **tourbillon** est le plus surprenant. Personne n'a décidé de tourner en rond, et le centre est vide. Chacun suit celui de devant et se sent attiré vers l'intérieur&nbsp;: à force de tourner un peu, la file se referme. Le sens, lui, est tiré au sort. Relancez, et il changera peut-être.
+Le **tourbillon** est le plus surprenant. Personne n'a décidé de tourner en rond, et pourtant la nuée devient un anneau, creux au milieu. Chacun suit celui de devant et se sent attiré vers l'intérieur&nbsp;: à force de tourner un peu, la file se referme. L'axe et le sens, eux, sont tirés au sort&nbsp;: dans l'espace, rien ne distingue le haut du bas pour ces oiseaux-là. La caméra pivote pour vous montrer l'anneau de trois quarts.
+
+Le **vol changeant** réserve une autre surprise. Rétrécissez le champ de vision&nbsp;: ceux de devant ne voient plus ceux de derrière, et ne les attendent plus. La nuée s'étire en ruban, et se met à serpenter.
 
 Entre deux régions de la carte, pas de transition douce&nbsp;: un petit tour de bouton, et **toute la nuée change de nature**. Voilà comment des milliers d'animaux passent d'une figure à l'autre sans se concerter. Il suffit que chacun modifie un peu sa façon d'écouter.
 
-Posez enfin votre doigt au milieu d'un vol parallèle. La nuée s'ouvre autour de lui et laisse un trou, que les biologistes nomment *vacuole*. Retirez-le&nbsp;: elle se referme. Cette parade n'est écrite nulle part dans les règles.
+Lâchez enfin un prédateur sur un vol parallèle. La nuée s'ouvre autour de lui et laisse un trou, que les biologistes nomment *vacuole*. Il passe&nbsp;: elle se referme. Cette parade n'est écrite nulle part dans les règles.
 
 <details class="encadre anecdote">
 <summary class="encadre-titre">Le manège mortel des fourmis</summary>
@@ -401,7 +405,7 @@ L'oiseau $i$ est en $\vec c\_i$ et vole à vitesse constante dans la direction d
 
 $$\vec d\_i = -\\,4\sum\_{\text{répulsion}}\left(1 - \frac{d\_{ij}}{r\_r}\right)\vec u\_{ij}\\;+\\;\Big\langle \vec v\_j\Big\rangle\_{\text{alignement}}\\;+\\;\Big\langle \vec u\_{ij}\Big\rangle\_{\text{attraction}},$$
 
-où $\langle\cdot\rangle$ désigne la somme ramenée à la longueur $1$. On tourne cette direction d'un angle tiré au hasard, l'**erreur**. L'oiseau pivote ensuite vers elle, d'au plus $60°$ par seconde.
+où $\langle\cdot\rangle$ désigne la somme ramenée à la longueur $1$. On dévie un peu cette direction au hasard&nbsp;: c'est l'**erreur**. L'oiseau pivote ensuite vers elle, d'au plus $40°$ par unité de temps, pendant laquelle il avance de $3$ unités de longueur.
 
 L'unité de longueur est le rayon de répulsion ${r\_r = 1}$. Les voisins situés dans l'angle mort sont ignorés.
 
@@ -410,13 +414,13 @@ $$P = \frac1N\left\|\sum\_i \vec v\_i\right\|,\qquad M = \frac1N\left\|\sum\_i \
 
 L'**alignement** $P$ vaut $1$ si tous volent dans la même direction. La **rotation** $M$ vaut $1$ si tous tournent autour du centre. Essaim&nbsp;: les deux sont faibles. Tourbillon&nbsp;: seul $M$ est grand. Vol parallèle&nbsp;: $P$ est grand.
 
-C'est, en dimension 2, le modèle de Couzin et de ses collègues. Une seule différence notable&nbsp;: chez eux, un voisin trop proche fait oublier tous les autres. Ici, la répulsion grandit peu à peu, et le vol est plus lisse. La carte des comportements a été calculée avec le programme de l'animation&nbsp;: six tirages pour chacun des $104$ réglages, avec une erreur de $0{,}1$ radian et un champ de vision de $240°$.
+C'est le modèle publié en 2002 par Couzin et ses collègues, dans l'espace comme chez eux. Une seule différence notable&nbsp;: dans leur version, un voisin trop proche fait oublier tous les autres. Ici, la répulsion grandit peu à peu, et le vol est plus lisse. La carte des comportements a été calculée avec le programme de l'animation&nbsp;: six tirages pour chacun des $88$ réglages, avec une erreur de $3°$ et un champ de vision de $270°$.
 
 </details>
 
 ### Une mémoire que personne ne possède
 
-Élargissons lentement la couronne d'alignement, puis revenons en arrière, tout aussi lentement. On s'attend à revoir le même film à l'envers.
+Épaississons lentement la couche d'alignement, puis revenons en arrière, tout aussi lentement. On s'attend à revoir le même film à l'envers.
 
 <div class="dyn-fig">
 <div class="fig-titre">L'aller n'est pas le retour</div>
@@ -424,7 +428,7 @@ C'est, en dimension 2, le modèle de Couzin et de ses collègues. Une seule diff
 <p class="dyn-cap">En trait large, la moyenne de 24 voyages. En trait fin, celui qui se déroule sous vos yeux, et qui peut s'en écarter.</p>
 </div>
 
-À l'aller, l'essaim devient tourbillon, puis le tourbillon s'ouvre en vol parallèle. Au retour, les oiseaux **restent alignés** bien plus longtemps, et la plupart du temps le tourbillon ne revient pas.
+À l'aller, l'essaim devient tourbillon, puis le tourbillon s'ouvre en vol parallèle. Au retour, les oiseaux **restent alignés** presque jusqu'au bout, et le tourbillon ne revient pas.
 
 Pour un même réglage, la nuée peut donc être dans deux états. Lequel&nbsp;? Cela dépend de son passé. Pourtant, aucun oiseau ne se souvient de rien&nbsp;: **la mémoire est dans la forme du groupe**, pas dans les têtes. Une fois tous alignés, ils se maintiennent alignés les uns les autres.
 
@@ -432,14 +436,14 @@ Un aimant fait de même&nbsp;: il garde son aimantation une fois retiré du cham
 
 ### Sept voisins, pas un de plus
 
-Les trois cercles font une prédiction&nbsp;: dans une nuée serrée, un oiseau a beaucoup de voisins dans ses cercles&nbsp;; dans une nuée étirée, presque aucun. Est-ce vrai&nbsp;?
+Les trois sphères font une prédiction&nbsp;: dans une nuée serrée, un oiseau a beaucoup de voisins dans ses sphères&nbsp;; dans une nuée étirée, presque aucun. Est-ce vrai&nbsp;?
 
 En 2008, une équipe de Rome photographie des étourneaux sous plusieurs angles et reconstruit la position de chaque oiseau dans l'espace. Verdict&nbsp;: serrée ou étirée, peu importe. Chaque étourneau tient compte de **ses six ou sept plus proches voisins**, où qu'ils soient. Il ne mesure pas une distance, il compte des têtes.
 
 <div class="dyn-fig">
 <div class="fig-titre">Écouter un cercle, ou compter jusqu'à sept</div>
 <div class="mu-sept"></div>
-<p class="dyn-cap">Les traits relient chaque oiseau à ceux qu'il écoute. Étirez la volée, puis laissez-la voler.</p>
+<p class="dyn-cap">Ici, tout est à plat, pour que l'on voie bien les traits&nbsp;: ils relient chaque oiseau à ceux qu'il écoute. Étirez la volée, puis laissez-la voler.</p>
 </div>
 
 Étirez la volée. Avec les cercles, les liens cassent et les oiseaux ne s'entendent plus. Avec les sept voisins, le filet s'étire sans se rompre, et la volée peut se resserrer. Pour une proie dont la survie dépend du groupe, c'est un avantage précieux. D'après les simulations de l'équipe romaine, une volée qui suit cette règle résiste bien mieux à l'attaque d'un prédateur.
@@ -502,7 +506,7 @@ Rassemblons tout. Chaque oiseau écoute ses sept plus proches voisins, s'en éca
 <div class="dyn-fig">
 <div class="fig-titre">Une murmuration</div>
 <div class="mu-ciel"></div>
-<p class="dyn-cap">Lâchez le faucon et guettez les plis qu'il laisse derrière lui. Puis baissez le nombre de voisins écoutés, jusqu'à un seul.</p>
+<p class="dyn-cap">Lâchez le faucon et guettez les plis qu'il laisse derrière lui. Montez ensuite à bord d'un oiseau, puis baissez le nombre de voisins écoutés, jusqu'à un seul.</p>
 </div>
 
 Le nuage semble s'assombrir par endroits. Rien n'a changé de couleur&nbsp;: les oiseaux sont plus serrés sur la ligne du regard, ou présentent leurs ailes de face en virant.
@@ -542,3 +546,4 @@ D'autres nuées à dérégler&nbsp;: [Flock'n Roll](https://www.complexity-explo
 {{< script "js/poursuites/moteur.js" >}}
 {{< script "js/poursuites/murmurations.js" >}}
 <script type="module" src="/js/poursuites/chasse3d.js"></script>
+<script type="module" src="/js/poursuites/murmurations3d.js"></script>

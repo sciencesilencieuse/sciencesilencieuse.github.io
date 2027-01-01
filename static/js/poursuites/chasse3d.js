@@ -61,12 +61,12 @@ function nuages(lieux) {
   lieux.forEach(l => { const e = l[3]; for (let i = 0; i < n; i++) { const a = TAU * h(), d = Math.sqrt(h()), r = e * (0.62 - 0.34 * d) * (0.8 + 0.5 * h()); M.makeScale(r, 0.72 * r, r).setPosition(l[0] + 1.5 * e * d * Math.cos(a), l[1] + 0.25 * r, l[2] + e * d * Math.sin(a)); o.setMatrixAt(k++, M); } });
   o.frustumCulled = false; return o;
 }
-function semer(n, y0, y1, l, trou) { const h = hasard(97 + n), p = []; while (p.length < n) { const q = [-260 + 1150 * h(), y0 + (y1 - y0) * h(), l * (2 * h() - 1), 9 + 15 * h()]; if (Math.abs(q[2]) > trou) p.push(q); } return p; }
+function semer(n, y0, y1, l, trou) { const h = hasard(97 + n), p = []; while (p.length < n) { const q = [-260 + 1900 * h(), y0 + (y1 - y0) * h(), l * (2 * h() - 1), 9 + 15 * h()]; if (Math.abs(q[2]) > trou) p.push(q); } return p; }
 
 /* ---------- la figure ---------- */
 function Chasse(host) {
-  let n = 1.35, alt = 100, cap0 = 90, mode = 'suivre', t = 0, fini = false, duree = 1, h, c, d, haut, tr, L;
-  const LOIN = 50, ARRET = 19, duo = T.duo(host), boite = (a, b) => new THREE.Box3(V(-a, -a, -b), V(a, a, b));
+  let n = 1.35, alt = 100, loin = 200, cap0 = 90, mode = 'suivre', t = 0, fini = false, duree = 1, h, c, d, haut, tr, L;
+  const ARRET = 19, duo = T.duo(host), boite = (a, b) => new THREE.Box3(V(-a, -a, -b), V(a, a, b));
 
   /* vue de l'extérieur : tout est dans « monde », recentré et réduit pour tenir dans la scène */
   const A = creerScene(duo[0], { ratio: 1.05, hMax: 460, manip: true, label: 'Vue de l\'extérieur : le chasseur, parti de plus haut, et la cible qui vole tout droit' });
@@ -76,7 +76,7 @@ function Chasse(host) {
   [A, B].forEach(S => { const cv = S.renderer.domElement; cv.style.display = 'block'; cv.style.width = '100%'; cv.style.borderRadius = '18px'; S.scene.children.forEach(o => { if (o.material && o.material.isShadowMaterial) o.visible = false; }); });
   A.cadrer(boite(1, 0.3), V(0, 0, 0), 15, -24); A.camera.far = 400; A.camera.updateProjectionMatrix(); A.scene.add(ciel(150));
   const monde = new THREE.Group(); A.scene.add(monde);
-  monde.add(nuages(semer(46, -150, -75, 330, 0).concat(semer(16, -40, 120, 420, 210).filter(q => q[2] < 0))));
+  monde.add(nuages(semer(76, -150, -75, 380, 0).concat(semer(26, -40, 120, 420, 210).filter(q => q[2] < 0))));
   const cibleA = avion(C.bleu, true), chasseurA = avion(C.rose, false); monde.add(cibleA.objet, chasseurA.objet);
   const route = tube(monde, C.bleu, 1, 40), courbe = tube(monde, C.rose, 1, 160);
   const NV = 17, vis = new THREE.BufferGeometry(), pv = new Float32Array(6 * (NV + 1)); vis.setAttribute('position', new THREE.BufferAttribute(pv, 3));
@@ -87,7 +87,7 @@ function Chasse(host) {
   /* vue de la tourelle : la caméra du socle reste fixe, c'est « tete » qui tourne autour d'elle ; la cible y est immobile, les nuages défilent */
   B.camera.fov = 58; B.cadrer(boite(10, 10), V(0, 0, 0), 0, 0); B.camera.near = 0.3; B.camera.far = 5000; B.camera.updateProjectionMatrix(); B.renderer.domElement.style.pointerEvents = 'none';
   const tete = new THREE.Group(); tete.matrixAutoUpdate = false; B.scene.add(tete); tete.add(ciel(3000));
-  const defile = nuages(semer(60, -190, -60, 420, 0).concat(semer(34, 60, 260, 420, 95))), cibleB = avion(C.bleu, true), chasseurB = avion(C.rose, false), fantomes = []; tete.add(defile, cibleB.objet, chasseurB.objet);
+  const defile = nuages(semer(100, -190, -60, 420, 0).concat(semer(56, 60, 260, 420, 95))), cibleB = avion(C.bleu, true), chasseurB = avion(C.rose, false), fantomes = []; tete.add(defile, cibleB.objet, chasseurB.objet);
   const OEIL = V(-1, 3, 0), NF = 9; for (let i = 0; i < NF; i++) { const f = avion(C.rose, false, true); tete.add(f.objet); fantomes.push(f); }
   /* l'armature de la tourelle : elle est fixée à l'avion, et sert de repère au regard */
   const fer = mat('#54626F', { roughness: 0.6 }), R = 1.9;
@@ -99,9 +99,11 @@ function Chasse(host) {
     'Viser la cible : le chemin du chasseur vaut 2,22 fois la distance de départ. Vu du bombardier, il glisse vers la queue en grossissant.',
     'Viser le point de rencontre : le chemin du chasseur vaut 1,49 fois la distance de départ, au lieu de 2,22. Vu du bombardier, il grossit sans bouger.'];
   const info = T.infos(host, phrases), ctl = T.commandes(host), gr = T.grille(ctl), b = T.boutons(ctl);
+  D.slider(gr, 'éloignement de départ, à l\'horizontale', 500, 3000, 100, 10 * loin, v => nf(v, 0) + ' m', v => { loin = v / 10; neuf(); });
   D.slider(gr, 'altitude de départ, comptée depuis la cible', 0, 1500, 50, 10 * alt, v => '+ ' + nf(v, 0) + ' m', v => { alt = v / 10; neuf(); });
-  D.slider(gr, 'direction de l\'attaque, comptée depuis l\'avant', 20, 160, 5, cap0, v => nf(v, 0) + '°', v => { cap0 = v; neuf(); });
-  D.slider(T.grille(ctl), 'vitesse du chasseur, comparée à celle de sa cible', 1.15, 2.5, 0.05, n, v => '× ' + nf(v, 2), v => { n = v; neuf(); });
+  const g2 = T.grille(ctl);
+  D.slider(g2, 'direction de l\'attaque, comptée depuis l\'avant', 20, 160, 5, cap0, v => nf(v, 0) + '°', v => { cap0 = v; neuf(); });
+  D.slider(g2, 'vitesse du chasseur, comparée à celle de sa cible', 1.2, 2.5, 0.05, n, v => '× ' + nf(v, 2), v => { n = v; neuf(); });
   ctl.appendChild(b);
   T.choix(b, [['suivre', 'Viser la cible'], ['couper', 'Viser le point de rencontre']], mode, v => { mode = v; neuf(); });
   D.bouton(b, '↺ Rejouer', neuf);
@@ -109,7 +111,7 @@ function Chasse(host) {
   /* direction du chasseur : vers la cible, ou vers le point où elle sera (la composante perpendiculaire à la visée est alors la même que celle de la cible) */
   function direction(h, c) { const r = c.clone().sub(h).normalize(); if (mode === 'suivre') return r; const p = X.clone().addScaledVector(r, -X.dot(r)), q = p.lengthSq() / n / n; return p.divideScalar(n).addScaledVector(r, Math.sqrt(Math.max(0, 1 - q))); }
   function neuf() {
-    const a = cap0 * Math.PI / 180; h = V(LOIN * Math.cos(a), alt, -LOIN * Math.sin(a)); c = V(0, 0, 0);
+    const a = cap0 * Math.PI / 180; h = V(loin * Math.cos(a), alt, -loin * Math.sin(a)); c = V(0, 0, 0);
     const D0 = h.length(), k = -h.x / D0; L = { suivre: n * (n + k) / (n * n - 1), couper: n * (k + Math.sqrt(k * k + n * n - 1)) / (n * n - 1) };
     duree = L[mode] * D0 / n; d = direction(h, c); haut = Y.clone(); tr = [[0, h.clone(), d.clone(), haut.clone()]]; t = 0; fini = false; an.marche(!T.calme); if (T.calme) while (!fini) avancer(duree / 400); dessiner();
   }
