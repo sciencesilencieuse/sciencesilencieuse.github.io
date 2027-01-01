@@ -16,7 +16,7 @@
     'use strict';
     if (!window.Bandeau) return;
 
-    var ID = 'bandeau-maths', BOUCLE = 36;
+    var ID = 'bandeau-maths', BOUCLE = 28;
 
     var commun = `
 #define OR 2.39996323
@@ -176,11 +176,11 @@ void main(){
             taille: function (e) { gl.viewport(0, 0, toile.width, toile.height); N = e.L > 560 ? 1300 : 800; },
             dessine: function (e) {
                 var x = e.t % BOUCLE,
-                    vol = x < 20 ? 1 - rampe(9, 14.5, x) : rampe(29.5, 34.5, x),     // 1 en vol, 0 posé
-                    a = rampe(16, 18.8, x), b = rampe(20, 22.8, x),                   // les 34 spirales, puis les 55
-                    deux = lisse(24.2, 25.4, x), visibles = 1 - lisse(28, 29.4, x),   // ensemble, puis elles s'effacent
-                    pose = x < 20 ? rampe(13, 15, x) : 1 - rampe(29.3, 30.6, x),          // le réceptacle, sous les graines
-                    nuit = lisse(10, 14, x) * (1 - lisse(30.5, 34, x));
+                    vol = x < 19 ? 1 - rampe(9, 14.5, x) : rampe(21.4, 26.4, x),     // 1 en vol, 0 posé
+                    a = rampe(14.4, 15.8, x), b = rampe(16.1, 17.5, x),               // les 34 spirales, puis les 55
+                    deux = lisse(18.1, 18.8, x), visibles = 1 - lisse(20.6, 21.4, x), // ensemble, puis elles s'effacent
+                    pose = x < 19 ? rampe(13, 14.6, x) : 1 - rampe(21.2, 22.5, x),    // le réceptacle, sous les graines
+                    nuit = lisse(10, 14, x) * (1 - lisse(22.4, 25.9, x));
                 function commune(p) {
                     gl.useProgram(p.prog);
                     gl.uniform2f(p.u('uTaille'), toile.width, toile.height);
@@ -195,12 +195,12 @@ void main(){
                 gl.enable(gl.BLEND);
                 if (pose > 0) { commune(S); gl.uniform1f(S.u('uPose'), pose); gl.uniform1f(S.u('uDeux'), deux); gl.drawArrays(gl.TRIANGLES, 0, 3); }
                 commune(P);
-                gl.uniform1f(P.u('uVol'), vol); gl.uniform1f(P.u('uDepart'), x < 20 ? 0 : 1);
+                gl.uniform1f(P.u('uVol'), vol); gl.uniform1f(P.u('uDepart'), x < 19 ? 0 : 1);
                 gl.uniform1f(P.u('uDeux'), deux);
                 gl.uniform2f(P.u('uSouris'), e.sx, e.sy);
                 gl.drawArrays(gl.POINTS, 0, N);
             }
         };
         // image fixe (moins d'animations demandées) : les spirales ; sinon, on commence par la nuée
-    }, { pixels: 1500000, debut: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 26.5 : 3 });
+    }, { pixels: 1500000, debut: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 19.8 : 3 });
 })();
