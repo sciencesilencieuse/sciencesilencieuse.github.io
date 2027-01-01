@@ -267,11 +267,23 @@ On retrouve les deux règles de la [partie&nbsp;0](../tqc0/). Des étapes **succ
 
 ### Représentation spectrale
 
-Décomposons l'état de départ sur les états d'énergie bien définie $\phi\_n(x)$. Chacun ne fait que tourner, à son propre rythme $E\_n$. On recompose à l'arrivée&nbsp;:
+Le propagateur dit tout de l'évolution, mais l'exponentielle ${\mathrm{e}}^{-{\mathrm{i}}\hat{H}\tau}$, avec $\tau=t-t\'$, reste bien abstraite. Il existe pourtant des états sur lesquels elle est toute simple&nbsp;: ceux dont l'énergie est bien définie, $\hat{H}\vert n\rangle=E\_n\vert n\rangle$. Sur eux, $\hat{H}$ n'est qu'un nombre. Chacun se contente de tourner à son propre rythme, ${\mathrm{e}}^{-{\mathrm{i}}E\_n\tau}$. Ce sont les notes du système.
+
+Pensez à une corde de guitare. La pincer en un point, c'est lancer toutes ses notes à la fois, chacune plus ou moins fort selon l'endroit. Ensuite, chaque note vit sa vie sans s'occuper des autres. Faisons de même avec notre particule. L'état de départ $\vert x\'\rangle$ est un accord, $\sum\_n\vert n\rangle\langle n\vert x\'\rangle$. On fait tourner chaque note, puis on écoute le tout en $x$&nbsp;:
+
+<p>$$\langle x\vert{\mathrm{e}}^{-{\mathrm{i}}\hat{H}\tau}\vert x'\rangle = \sum_n\underbrace{\langle x\vert n\rangle}_{\small \phi_n(x)}\;{\mathrm{e}}^{-{\mathrm{i}} E_n\tau}\;\underbrace{\langle n\vert x'\rangle}_{\small \phi_n^*(x')}$$</p>
+
+Chaque terme se lit de droite à gauche, comme une petite histoire&nbsp;: $\phi\_n^\*(x\')$ dit avec quelle force le départ en $x\'$ lance la note $n$, l'exponentielle la fait tourner pendant la durée $\tau$, et $\phi\_n(x)$ dit avec quelle force on l'entend en $x$. Si la fonction d'onde $\phi\_n$ s'annule en $x\'$, la note reste muette, comme lorsqu'on pince une corde sur l'un de ses nœuds. Avec le $-{\mathrm{i}}\\,\theta$ de la définition&nbsp;:
 
 <p>$$G^+(\tau) = -{\mathrm{i}}\,\theta(\tau)\sum_n\phi_n(x)\,\phi_n^*(x')\,{\mathrm{e}}^{-{\mathrm{i}} E_n\tau}$$</p>
 
-Écoutons maintenant ce signal note par note, avec une transformée de Fourier. Il y a un petit souci&nbsp;: l'oscillation ne s'arrête jamais, et l'intégrale $\int\_0^\infty{\mathrm{e}}^{{\mathrm{i}}(E-E\_n)\tau}{\mathrm{d}}\tau$ ne converge pas. Faisons comme avec une vraie cloche, qui finit par se taire&nbsp;: ajoutons un amortissement minuscule ${\mathrm{e}}^{-\varepsilon\tau}$, que l'on oubliera à la fin.
+Voilà un son, mélange de toutes les notes. Comment retrouver celles qui le composent&nbsp;? Par une transformée de Fourier. Pour savoir si la note $E$ est présente, on multiplie le signal par ${\mathrm{e}}^{{\mathrm{i}}E\tau}$, qui tourne en sens inverse, et l'on additionne sur toute la durée. Chaque terme devient ${\mathrm{e}}^{{\mathrm{i}}(E-E\_n)\tau}$. Si $E$ diffère de $E\_n$, il continue de tourner&nbsp;: il pointe tantôt d'un côté, tantôt de l'autre, et la somme reste modeste. Si $E=E\_n$, les deux rotations se compensent exactement, et le terme ne bouge plus. Toutes les contributions s'ajoutent alors dans le même sens, sans fin. **La réponse s'emballe quand on tombe juste sur une note.**
+
+Il reste à calculer cette somme, et il y a un petit souci&nbsp;: comme l'oscillation ne s'arrête jamais, l'intégrale de ${\mathrm{e}}^{{\mathrm{i}}(E-E\_n)\tau}$ hésite indéfiniment, sans se fixer sur une valeur. Faisons comme avec une vraie cloche, qui finit par se taire&nbsp;: ajoutons un amortissement minuscule ${\mathrm{e}}^{-\varepsilon\tau}$, que l'on oubliera à la fin. L'exponentielle s'éteint à l'infini, et il ne reste que la borne $\tau=0$&nbsp;:
+
+<p>$$\begin{aligned}\int_0^\infty{\mathrm{e}}^{{\mathrm{i}}(E-E_n)\tau-\varepsilon\tau}\,{\mathrm{d}}\tau &= \frac{-1}{{\mathrm{i}}(E-E_n)-\varepsilon}\\[4pt] &= \frac{{\mathrm{i}}}{E-E_n+{\mathrm{i}}\varepsilon}\end{aligned}$$</p>
+
+Le $-{\mathrm{i}}$ de la définition efface le ${\mathrm{i}}$ du numérateur, et l'on obtient
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Le propagateur connaît le spectre</div>
@@ -280,7 +292,9 @@ Décomposons l'état de départ sur les états d'énergie bien définie $\phi\_n
 
 </div>
 
-Les **pôles** sont les niveaux d'énergie. Les **résidus** sont les fonctions d'onde. Mesurer comment un système répond, c'est mesurer son spectre.
+On retrouve la division de tout à l'heure. L'opérateur de l'équation de Schrödinger, ${{\mathrm{i}}\\,\partial\_t-\hat{H}}$, vaut $E-E\_n$ sur la note $n$ quand on l'excite au rythme $E$, et la réponse est son inverse. On résume parfois toute la formule par ${G=1/(E-\hat{H})}$.
+
+Imaginez maintenant que vous tourniez lentement le bouton $E$ en observant la réponse. Elle s'envole à chaque niveau d'énergie&nbsp;: les **pôles** sont les $E\_n$. Et le numérateur, que l'on appelle le **résidu**, donne la force de chaque envolée&nbsp;: $\phi\_n(x)\\,\phi\_n^\*(x\')$. En déplaçant $x$ et $x\'$, on dessine donc les fonctions d'onde elles-mêmes. Mesurer comment un système répond, c'est mesurer son spectre.
 
 ### Les pôles encodent la causalité
 
