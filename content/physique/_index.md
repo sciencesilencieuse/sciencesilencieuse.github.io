@@ -9,7 +9,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 # Physique
 
 <div class="bandeau" id="bandeau-physique" role="img" aria-label="Un trou noir entouré d'un disque de gaz incandescent, devant la Voie lactée"></div>
-<p class="legende bandeau-cap">Un trou noir, calculé rayon par rayon&nbsp;: la gravité courbe la lumière, si bien que l'arrière du disque apparaît au-dessus de l'ombre. L'explication est dans <a href="./relatge/trous-noirs/">Trous noirs</a>.</p>
 
 <div class="math-container">
 

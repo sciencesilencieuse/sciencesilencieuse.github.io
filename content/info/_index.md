@@ -9,7 +9,6 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 # Un peu d'informatique
 
 <div class="bandeau" id="bandeau-informatique" role="img" aria-label="Des fils lumineux de toutes les couleurs, mélangés à gauche, ressortent triés à droite"></div>
-<p class="legende bandeau-cap">Un réseau de tri au travail&nbsp;: à chaque étape, deux nombres se comparent, et leurs fils se croisent s'ils sont mal rangés. D'autres méthodes sont dans <a href="./algorithmique/trier/">Trier</a>.</p>
 
 <div class="math-container">
 
