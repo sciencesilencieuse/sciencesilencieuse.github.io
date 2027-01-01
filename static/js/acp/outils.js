@@ -1,6 +1,6 @@
 /* Analyse en composantes principales (maths/stat/acp) : socle commun, window.ACP.
    - calcul : ACP.calculer(colonnes) fait l'ACP de variables centrées réduites ; ACP.hasard(colonnes) la refait après
-     avoir mélangé chaque colonne (ce que donnerait le hasard seul) ;
+     avoir mélangé chaque colonne (niveau que le hasard seul ne dépasse qu'une fois sur vingt) ;
    - dessin : ACP.carte (départements, avec une loupe sur Paris), ACP.plan (nuage de points et de flèches étiquetés),
      ACP.barres (liste de barres de part et d'autre de zéro), ACP.eboulis (inertie par composante, sert de menu).
    Données dans static/acp/. À charger après dynsys.js et tqc/commun.js ; styles dans acp.css. */
@@ -65,13 +65,13 @@
   }
   function retourner(A, k) { var i; for (i = 0; i < A.n; i++) A.s[k][i] *= -1; for (i = 0; i < A.p; i++) A.v[k][i] *= -1; }
   function hasard(cols, fois) {
-    var h = [], f, i, j, c, x;
+    var h = [], h2 = [], f, i, j, c, x;
     for (f = 0; f < fois; f++) {
       var m = cols.map(function (c0) { c = c0.slice(); for (i = c.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); x = c[i]; c[i] = c[j]; c[j] = x; } return reduire(c).z; });
       var l = propres(gram(m, cols[0].length, cols.length), Math.min(cols.length, cols[0].length)).l, t = l.reduce(function (a, b) { return a + b; }, 0);
-      l.slice(0, 12).forEach(function (y, k) { h[k] = (h[k] || 0) + y / t / fois; });
+      l.slice(0, 12).forEach(function (y, k) { y /= t; h[k] = (h[k] || 0) + y / fois; h2[k] = (h2[k] || 0) + y * y / fois; });
     }
-    return h;
+    return h.map(function (m, k) { return m + 1.645 * Math.sqrt(Math.max(0, h2[k] - m * m)); });      // seuil à 5 %
   }
   function correlation(a, b) { var x = reduire(a).z, y = reduire(b).z, s = 0, i; for (i = 0; i < x.length; i++) s += x[i] * y[i]; return s / x.length; }
 
@@ -131,7 +131,7 @@
     lignes.forEach(function (l) {
       if (l.sep) { host.appendChild(el('div', 'acp-sep', l.sep)); return; }
       var b = el(opt.clic ? 'button' : 'div', 'acp-l'), n = el('span', 'acp-n'), z = el('span', 'acp-b'), i = el('i'), w = 50 * Math.min(1, Math.abs(l.v) / m);
-      n.textContent = l.n; i.style.left = (l.v < 0 ? 50 - w : 50) + '%'; i.style.width = w + '%'; i.style.background = l.c || (l.v < 0 ? MOINS : PLUS); z.appendChild(i);
+      n.textContent = l.n; if (opt.positif) { w *= 2; z.style.background = '#E8EEF3'; } i.style.left = (opt.positif ? 0 : l.v < 0 ? 50 - w : 50) + '%'; i.style.width = w + '%'; i.style.background = l.c || (l.v < 0 ? MOINS : PLUS); z.appendChild(i);
       b.appendChild(n); b.appendChild(z); b.appendChild(el('span', 'acp-v', nb(l.v, opt.dec === undefined ? 2 : opt.dec)));
       if (opt.clic) { b.type = 'button'; b.title = 'Voir la carte : ' + l.n; b.setAttribute('aria-pressed', opt.actif === l.id); b.addEventListener('click', function () { opt.clic(l.id); }); }
       host.appendChild(b);
@@ -180,7 +180,7 @@
       d.pts.forEach(function (p) { var X = S.px(p.x), Y = S.py(p.y); if (X < -5 || Y < -5 || X > W + 5 || Y > H + 5) return; T.rond(S, p.x, p.y, p.r || 4, p.c || '#94A3B8', p.b); });
       d.fl.forEach(function (p) { T.fleche(S, 0, 0, p.x, p.y, p.c || PLUS, p.e || 2.2, 9); });
       if (vu) { T.rond(S, vu.x, vu.y, (vu.r || 4) + 3, vu.c || '#334155', '#fff'); ecrire(vu.t, S.px(vu.x), S.py(vu.y), '#0F172A', 9, 0, true); }
-      d.fl.forEach(function (p) { ecrire(p.t, S.px(p.x), S.py(p.y), p.c || PLUS, p.x < 0 ? -5 : 5, p.y < 0 ? 7 : -7, true); });
+      d.fl.slice().sort(function (a, b) { return (a.mou ? 1 : 0) - (b.mou ? 1 : 0); }).forEach(function (p) { if (p !== vu) ecrire(p.t, S.px(p.x), S.py(p.y), p.c || PLUS, p.x < 0 ? -5 : 5, p.y < 0 ? 7 : -7, !p.mou); });
       if (!d.muet) for (i = 0; i < d.pts.length; i++) { q = d.pts[i]; if (q === vu || !q.t) continue; var X = S.px(q.x), Y = S.py(q.y); if (X > 0 && Y > 0 && X < W && Y < H) ecrire(q.t, X, Y, q.ct || q.c || '#475569', 7, 0); }
     }
     T.suivre(S, dessin);

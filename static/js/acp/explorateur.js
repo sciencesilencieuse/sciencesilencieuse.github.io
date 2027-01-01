@@ -1,9 +1,9 @@
 /* Analyse en composantes principales : l'explorateur de composantes (window.ACP.explorateur).
    Un menu (l'éboulis) passe d'une composante à l'autre. À gauche la carte des scores, à droite les charges ; un clic sur
    une variable montre sa carte, un clic sur un département détaille son score. Les commentaires sont écrits dans la page :
-     <div class="acp-txt" data-jeu="tableau" data-k="3" data-plus="75" data-titre="Ouvriers contre artisans">…</div>
+     <div class="acp-txt" data-jeu="panache" data-k="3" data-plus="75" data-titre="Ouvriers contre artisans">…</div>
    data-plus = département dont le score doit être positif (le signe d'une composante est arbitraire).
-   Conteneurs : <div class="acp-france"></div>, <div class="acp-prenoms"></div>, <div class="acp-urbain"></div>, <div class="acp-nuage"></div> */
+   Conteneurs : <div class="acp-france"></div>, <div class="acp-prenoms"></div>, <div class="acp-sup"></div>, <div class="acp-epreuve"></div>, <div class="acp-nuage"></div> */
 (function () {
   'use strict';
   var A = window.ACP, D = window.Dyn, T = window.TQC;
@@ -91,7 +91,7 @@
         if (J.cols.length <= 2500) { dl.innerHTML = J.noms.slice(0, 1700).map(function (n) { return '<option value="' + n.replace(/"/g, '&quot;') + '">'; }).join(''); }
         sd.innerHTML = '<option value="">—</option>' + J.dep.map(function (c) { return '<option value="' + c + '">' + nomDep[c] + '</option>'; }).join('');
         montrer();
-        var ici = J; if (J.h) eb.hasard(J.h, R.r); else setTimeout(function () { ici.h = A.hasard(ici.cols, ici.cols.length > 400 ? 2 : 6); if (J === ici) eb.hasard(ici.h, R.r); }, 250);
+        var ici = J; if (J.h) eb.hasard(J.h, R.r); else setTimeout(function () { ici.h = A.hasard(ici.cols, ici.cols.length > 400 ? 3 : ici.cols.length > 60 ? 8 : 60); if (J === ici) eb.hasard(ici.h, R.r); }, 250);
       }
     };
     return api;
@@ -101,14 +101,12 @@
   function parHab(col, pop, m) { return col.map(function (v, i) { return v / pop[i] * m; }); }
   function transposer(X) { return X[0].map(function (_, j) { return X.map(function (l) { return l[j]; }); }); }
   var JEUX = {
-    tableau: function (brut) {
-      return A.charger('tableau.json').then(function (d) {
-        var U = {}, c = transposer(d.X); d.bruts.forEach(function (j) { U[j] = brut ? '' : 'pour 100&nbsp;000 habitants'; if (!brut) c[j] = parHab(c[j], d.pop, 1e5); });
-        return { cle: brut ? 'brut' : 'tableau', dep: d.dep, noms: d.vars, cols: c, urb: d.urb, u: function (j) { return U[j] || ''; } };
+    /* le panaché (six dimensions, quatre indicateurs chacune) ou tout le catalogue */
+    insee: function (tout) {
+      return Promise.all([A.charger('insee.json'), A.charger('indicateurs.json')]).then(function (q) {
+        var I = {}, l = []; q[1].indicateurs.forEach(function (i) { I[i.id] = i; if (tout) l.push(i.id); }); if (!tout) q[1].panache.forEach(function (d) { l = l.concat(d[1]); });
+        return { cle: tout ? 'insee' : 'panache', dep: q[0].dep, ids: l, panache: q[1].panache, cat: q[1].indicateurs, val: q[0].val, noms: l.map(function (i) { return I[i].nom; }), cols: l.map(function (i) { return q[0].val[i]; }), u: function (j) { return I[l[j]].u; } };
       });
-    },
-    insee: function () {
-      return Promise.all([A.charger('insee.json'), A.charger('indicateurs.json')]).then(function (q) { return { cle: 'insee', dep: q[0].dep, noms: q[1].indicateurs.map(function (i) { return i.nom; }), cols: q[1].indicateurs.map(function (i) { return q[0].val[i.id]; }), u: function (j) { return q[1].indicateurs[j].u; } }; });
     },
     equip: function () {
       return A.charger('equipements.json').then(function (d) { return { cle: 'equip', dep: d.dep, noms: d.noms, cols: d.X.map(function (c) { return parHab(c, d.pop, 1e4); }), u: function () { return 'pour 10&nbsp;000 habitants'; } }; });
@@ -133,23 +131,64 @@
     });
   }
   function france(host) {
-    monter(host, [['tableau', 'Mes 49 variables', function () { return jeu('tableau'); }], ['insee', 'Insee, mise à jour', function () { return jeu('insee'); }], ['equip', 'Commerces et services', function () { return jeu('equip'); }], ['brut', 'Sans la correction', function () { return jeu('tableau', 'brut'); }]], 'tableau', { variable: 'Voir une variable', exemple: 'Cheptel bovin' });
+    monter(host, [['panache', 'Le panaché', function () { return jeu('insee'); }], ['insee', 'Tous les indicateurs', function () { return jeu('insee', 'tout'); }], ['equip', 'Commerces et services', function () { return jeu('equip'); }]], 'panache', { variable: 'Voir une variable', exemple: 'Pauvreté' });
   }
   function prenoms(host) {
     monter(host, [['1900', '1900-1919'], ['1920', '1920-1945'], ['1946', '1946-1965'], ['1966', '1966-1985'], ['1986', '1986-1999'], ['2000', '2000-2020'], ['2016', '2016-2025']].map(function (p) { return [p[0], p[1], function () { return jeu('prenoms', p[0]); }]; }), '2000', { variable: 'Voir un prénom', exemple: 'Alice' });
   }
 
-  /* départements dans le plan des composantes 1 et 2, et variable supplémentaire « population urbaine » */
-  function urbain(host) {
+  /* ACP du panaché, orientée une fois pour toutes : Paris à droite, la Seine-Saint-Denis du côté de la pauvreté */
+  var SIGNES = ['75', '75', '93', '93'];
+  function reference() {
+    return jeu('insee').then(function (j) { var R = A.calculer(j.cols, 6); SIGNES.forEach(function (d, k) { if (R.s[k][j.dep.indexOf(d)] < 0) A.retourner(R, k); }); return { j: j, R: R }; });
+  }
+
+  /* variables supplémentaires : projetées sur les axes sans avoir servi à les calculer */
+  function supplementaires(host) {
     A.approche(host, function () {
-      Promise.all([jeu('tableau'), A.charger('carte.json')]).then(function (q) {
-        var j = q[0], nom = {}, R = A.calculer(j.cols, 2), i75 = j.dep.indexOf('75'); q[1].dep.forEach(function (d) { nom[d.c] = d.n; });
-        [0, 1].forEach(function (k) { if (R.s[k][i75] < 0) A.retourner(R, k); });
-        var P = A.plan(host, { aspect: function (w) { return w < 500 ? 1 : 0.62; }, aria: 'Les départements dans le plan des deux premières composantes, avec la variable population urbaine' }), c = [0, 1].map(function (k) { return A.correlation(j.urb, Array.from(R.s[k])); }), mi = 20, ma = 100;
-        P.poser({ u: 13, ax: ['composante 1', 'composante 2'], pts: j.dep.map(function (d, i) { return { x: R.s[0][i], y: R.s[1][i], t: nom[d], r: 4.5, c: A.melange('#CFE3F4', '#004D80', (j.urb[i] - mi) / (ma - mi)), ct: '#475569', u: j.urb[i] }; }).sort(function (a, b) { return Math.hypot(b.x, b.y) - Math.hypot(a.x, a.y); }), fl: [{ x: 13 * c[0], y: 13 * c[1], t: 'population urbaine', c: '#970E53', e: 3 }] });
-        var inf = T.infos(host, ['Corrélation avec la composante 1 : 0,86. Avec la composante 2 : −0,13. Et encore un peu']);
-        function dire(p) { inf.innerHTML = p && p.u !== undefined ? '<b>' + p.t + '</b>&nbsp;: ' + nb(p.u, 0) + '&nbsp;% de la population vit dans une unité urbaine' : 'Corrélation de la population urbaine avec la composante 1&nbsp;: <b>' + nb(c[0], 2) + '</b>, avec la composante 2&nbsp;: <b>' + nb(c[1], 2) + '</b>'; }
-        P.survol = dire; dire();
+      Promise.all([reference(), A.charger('supplementaires.json'), A.charger('carte.json')]).then(function (q) {
+        var j = q[0].j, R = q[0].R, nom = {}, I = {}; q[2].dep.forEach(function (d) { nom[d.c] = d.n; }); j.cat.forEach(function (i) { I[i.id] = i; });
+        var V = q[1].vars.concat([['evh', 'Espérance de vie', 'ans (hommes)'], ['ineg', 'Inégalités', '(D9/D1)'], ['proc', 'Procurations', '% en 2026'], ['mars', 'Mariages de même sexe', '% des mariages']].map(function (v) { return { n: v[1], u: v[2], x: j.val[v[0]] }; }));
+        V.forEach(function (v) { v.c = [0, 1, 2].map(function (k) { return A.correlation(v.x, Array.from(R.s[k])); }); });
+        var pl = [0, 1], sel = V[0], box = T.boutons(host), U = 12.6;
+        var P = A.plan(host, { aspect: function (w) { return w < 500 ? 1.05 : 0.72; }, aria: 'Départements et variables supplémentaires dans un plan de deux composantes' });
+        var o = el('div', 'acp-outils'), l = el('label', '', 'Colorer selon '), s = el('select'); V.forEach(function (v, i) { var p = el('option', '', v.n); p.value = i; s.appendChild(p); }); l.appendChild(s); o.appendChild(l); host.appendChild(o);
+        var inf = T.infos(host, ['Mariages de même sexe : corrélations 0,01 avec l\'axe 1, −0,19 avec l\'axe 2 et −0,01 avec l\'axe 3']);
+        function dire(p) {
+          if (p && p.i !== undefined) inf.innerHTML = '<b>' + p.t + '</b>&nbsp;: ' + nb(sel.x[p.i]) + '&nbsp;' + sel.u;
+          else { var v = p && p.v || sel; inf.innerHTML = '<b>' + v.n + '</b>&nbsp;: corrélations ' + nb(v.c[0], 2) + ' avec l\'axe 1, ' + nb(v.c[1], 2) + ' avec l\'axe 2 et ' + nb(v.c[2], 2) + ' avec l\'axe 3'; }
+        }
+        function poser() {
+          var a = pl[0], b = pl[1], t = sel.x.slice().sort(function (x, y) { return x - y; }), mi = t[4], ma = t[t.length - 5];
+          P.poser({ u: U, ax: ['axe ' + (a + 1), 'axe ' + (b + 1)], pts: j.dep.map(function (d, i) { return { x: R.s[a][i], y: R.s[b][i], t: nom[d], r: 4.5, c: A.melange('#DCE6EE', '#004D80', D.clamp((sel.x[i] - mi) / (ma - mi), 0, 1)), b: '#8FA9BD', ct: '#64748B', i: i }; }).sort(function (x, y) { return Math.hypot(y.x, y.y) - Math.hypot(x.x, x.y); }),
+            fl: V.filter(function (v) { return v !== sel; }).concat([sel]).map(function (v) { return { x: U * v.c[a], y: U * v.c[b], t: v.n, c: v === sel ? '#970E53' : '#B8680A', e: v === sel ? 3.4 : 1.4, mou: v !== sel, v: v }; }) }); dire();
+        }
+        T.choix(box, [['01', 'Axes 1 et 2'], ['02', 'Axes 1 et 3'], ['12', 'Axes 2 et 3']], '01', function (v) { pl = [+v[0], +v[1]]; poser(); });
+        s.addEventListener('change', function () { sel = V[+s.value]; poser(); }); P.survol = dire; poser();
+      }).catch(panne(host));
+    });
+  }
+
+  /* mise à l'épreuve : on refait l'ACP avec un tableau amputé ou d'autres indicateurs, et l'on cherche les axes d'origine */
+  function epreuve(host) {
+    A.approche(host, function () {
+      reference().then(function (q) {
+        var j = q.j, R = q.R, IDF = ['75', '77', '78', '91', '92', '93', '94', '95'], tour = -1, NOMS = ['Axe 1', 'Axe 2', 'Axe 3', 'Axe 4'], th = {}; j.cat.forEach(function (i) { (th[i.th] = th[i.th] || []).push(i.id); });
+        var box = T.boutons(host), ti = el('p', 'acp-titre'), eb, z = el('div', 'acp-epr'); ti.setAttribute('aria-live', 'polite'); host.appendChild(ti); eb = A.eboulis(host, 6, function () {}); host.appendChild(el('div', 'acp-tete', 'Part de chaque axe d\'origine retrouvée, en %')); host.appendChild(z); var inf = T.infos(host, ['L\'axe 4 passe sous le tiret orange : il ne dépasse plus le hasard.']);
+        function essai(ids, hors, titre, neuf) {
+          var g = j.dep.map(function (d, i) { return i; }).filter(function (i) { return hors.indexOf(j.dep[i]) < 0; }), c = ids.map(function (id) { return g.map(function (i) { return j.val[id][i]; }); }), N = A.calculer(c, 6), h = A.hasard(c, 60);
+          var part = [0, 1, 2, 3].map(function (k) { var x = g.map(function (i) { return R.s[k][i]; }), s = 0, m; for (m = 0; m < (k < 3 ? 3 : 4); m++) s += Math.pow(A.correlation(x, Array.from(N.s[m])), 2); return 100 * s; });
+          ti.innerHTML = '<b>' + titre + '</b><span>' + g.length + ' départements, ' + ids.length + ' indicateurs</span>'; if (neuf) ti.querySelector('span').textContent = neuf.join(', ');
+          eb.poser(N.r); eb.hasard(h, N.r); A.barres(z, part.map(function (p, k) { return { n: NOMS[k], v: p, c: k < 3 ? '#006C65' : '#94A3B8' }; }), { max: 100, dec: 0, positif: true });
+          var n = 0; while (n < 6 && N.r[n] > h[n]) n++; inf.innerHTML = '<b>' + n + ' axes</b> dépassent ici le hasard. Le quatrième pèse ' + nb(100 * N.r[3], 1) + '&nbsp;%, pour un seuil de ' + nb(100 * h[3], 1) + '&nbsp;%.';
+        }
+        function b(t, f) { D.bouton(box, t, f); }
+        b('Le panaché entier', function () { essai(j.ids, [], 'Le panaché entier'); });
+        b('Retirer Paris', function () { essai(j.ids, ['75'], 'Sans Paris'); });
+        b('Retirer l\'Île-de-France', function () { essai(j.ids, IDF, 'Sans l\'Île-de-France'); });
+        b('Retirer une dimension', function () { tour = (tour + 1) % j.panache.length; var d = j.panache[tour]; essai(j.ids.filter(function (i) { return d[1].indexOf(i) < 0; }), [], 'Sans la dimension «\u00a0' + d[0] + '\u00a0»'); });
+        b('Tirer d\'autres indicateurs', function () { var l = []; Object.keys(th).forEach(function (t) { var c = th[t].slice(), k; for (k = 0; k < 4; k++) l.push(c.splice(Math.floor(Math.random() * c.length), 1)[0]); }); essai(l, [], 'Vingt-quatre indicateurs au hasard', l.map(function (i) { return j.cat.filter(function (c) { return c.id === i; })[0].nom; })); });
+        essai(j.ids, [], 'Le panaché entier');
       }).catch(panne(host));
     });
   }
@@ -178,5 +217,5 @@
   }
 
   A.explorateur = explorateur; A.jeu = jeu; A.panne = panne;
-  T.poser({ 'acp-france': france, 'acp-prenoms': prenoms, 'acp-urbain': urbain, 'acp-nuage': nuage });
+  T.poser({ 'acp-france': france, 'acp-prenoms': prenoms, 'acp-sup': supplementaires, 'acp-epreuve': epreuve, 'acp-nuage': nuage });
 })();

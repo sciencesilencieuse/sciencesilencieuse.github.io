@@ -14,7 +14,7 @@
         var geo = q[0], cat = q[1], copie = q[2], eq = q[3], pr = q[4], dep = copie.dep, direct = false, memo = {}, heures = [], V = {}, actifs = {};
         /* V[id] = { nom, u, th, val } ; actifs[id] = vrai si la variable entre dans l'ACP */
         cat.indicateurs.forEach(function (i) { V[i.id] = { nom: i.nom, u: i.u, th: i.th, val: copie.val[i.id], i: i }; });
-        var PRE = [['Un mélange', ['cadr', 'ouvr', 'retr', 'chom', 'nomb', 'immi', 'nivi', 'pauv', 'patr', 'mais', 'seco', 'hlm', 'sanv', 'velo', 'feco', 'evh']], ['Logement', 'Logement'], ['Revenus', 'Revenus'], ['Familles', ['Âges et familles', 'Naissances, décès, mariages']], ['Travail', ['Métiers et études', 'Déplacements et travail']], ['Tout', null]];
+        var PRE = [['Le panaché', cat.panache.reduce(function (l, d) { return l.concat(d[1]); }, [])], ['Logement', 'Logement'], ['Revenus', 'Revenus'], ['Familles', ['Âges et familles', 'Naissances, décès, mariages']], ['Travail', ['Métiers et études', 'Déplacements et travail']], ['Tout', null]];
         function ids(p) { return p === null ? cat.indicateurs.map(function (i) { return i.id; }) : Array.isArray(p) && V[p[0]] ? p : cat.indicateurs.filter(function (i) { return [].concat(p).indexOf(i.th) >= 0; }).map(function (i) { return i.id; }); }
 
         /* --- interrogation de l'API */

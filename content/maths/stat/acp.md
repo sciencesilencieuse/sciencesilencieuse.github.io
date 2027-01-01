@@ -131,84 +131,116 @@ Un plan permet de voir deux axes à la fois. La couleur d'un prénom indique où
 
 Un autre exemple sur le modèle de celui des prénoms.
 
-L'idée, ici, est de récupérer toute une série de données départementales disparates sur le [site de l'Insee](https://www.insee.fr/fr/statistiques?taille=100&debut=0&idprec=2012683&categorie=4&geo=COMPRD-1) pour voir si les composantes principales font ou non ressurgir une géographie identifiable de ce brouillard de chiffres. On peut alors s'amuser à balbutier des interprétations pour ces axes de différenciation territoriaux et probablement irriter ainsi fortement tout sociologue un tant soit peu éduqué. C'est la magie même de l'ACP de permettre à un quidam de se prendre pour un sociologue...
+L'idée, ici, est de récupérer toute une série de données départementales disparates sur le [site de l'Insee](https://www.insee.fr/fr/statistiques?taille=100&debut=0&idprec=2012683&categorie=4&geo=COMPRD-1) pour voir si les composantes principales font ou non ressurgir une géographie identifiable de ce brouillard de chiffres. On peut alors s'amuser à balbutier des interprétations pour ces axes de différenciation territoriaux et probablement irriter ainsi fortement tout sociologue un tant soit peu éduqué. C'est la magie même de l'ACP de permettre à un quidam de se prendre pour un sociologue... Raison de plus pour lui emprunter un peu de méthode.
 
-Cherchant à étudier la variabilité entre départements, à faire ressortir leurs spécificités, on choisit ici de n'avoir que des données sous forme de taux quitte à rendre relatives certaines données brutes en divisant par la population du département. Certes, un vecteur associant les variables non relatives aurait probablement constitué la 1<sup>re</sup> composante principale puisque la démographie explique alors une large part de la variance, et comme chaque composante est orthogonale aux suivantes, cela aurait peut-être éliminé ce biais dès la 2<sup>e</sup> composante... Mais autant s'en débarrasser dans les données pour éviter toute confusion.
+### Choisir les variables
 
-Un tableau de 96 lignes (les départements métropolitains) et 49 variables statistiques constitue les données de base ([accès au fichier](/tableau_insee.csv)). Puis on standardise&nbsp;: chaque série de 96 valeurs est centrée et réduite. Une variable est une carte, et une carte est un vecteur à 96 dimensions.
+Tout se joue avant le calcul. Une ACP ne trouve que ce qu'on lui donne&nbsp;: glissez dix variables sur le logement, et le premier axe parlera de logement. Le sociologue Paul Lazarsfeld a décrit la marche à suivre. On part d'un **concept**, on le découpe en **dimensions**, puis on cherche pour chacune des **indicateurs** mesurables.
 
-<div class="encadre pieges">
-<div class="encadre-titre">Une correction</div>
+Le concept, ici, ce sont les conditions de vie dans un département. En voici six dimensions, avec quatre indicateurs chacune.
 
-Dans la première version de cette page, cinq colonnes étaient restées en effectifs bruts&nbsp;: les médecins, les trois fonctions publiques et les bovins. Paris et le Nord y brillaient surtout par leur taille. Elles sont maintenant divisées par la population. Les trois premiers axes et le cinquième n'en sont presque pas affectés, le quatrième et le sixième bougent un peu, et le septième disparaît. Le bouton «&nbsp;Sans la correction&nbsp;» montre l'ancien calcul.
-
+<div class="acp-dims">
+<div><b>Âges et familles</b>80 ans ou plus, familles de 3 enfants ou plus, familles monoparentales, pacsés</div>
+<div><b>Métiers et diplômes</b>cadres, ouvriers, artisans et commerçants, sans diplôme</div>
+<div><b>Revenus</b>niveau de vie médian, pauvreté, revenus du patrimoine, revenus non salariés</div>
+<div><b>Travail</b>chômage, emploi dans l'industrie, emploi public, hôtellerie-restauration</div>
+<div><b>Logement</b>maisons, locataires en HLM, résidences secondaires, logements vacants</div>
+<div><b>Mobilités</b>solde des arrivées et des départs, immigrés, ménages sans voiture, trajets à vélo</div>
 </div>
+
+Quatre règles ont guidé le tri&nbsp;:
+
+1. **Des taux, jamais des effectifs.** Sinon, le premier axe ne mesurerait que la taille des départements&nbsp;: le Nord a plus de tout que la Lozère.
+2. **Autant d'indicateurs par dimension.** Chaque variable réduite pèse pareil, donc chaque dimension aussi.
+3. **Pas de doublon.** Les cadres et les bac&nbsp;+&nbsp;5 sont corrélés à 0,98. Garder les deux, c'est voter deux fois. Au-delà de 0,9, il n'en reste qu'un.
+4. **Les conditions de vie d'un côté, les opinions de l'autre.** Le vote, la réussite au bac ou l'espérance de vie n'entrent pas dans le calcul. On les projettera ensuite sur les axes, pour voir s'ils s'y accrochent. Mélanger les deux empêcherait de dire ce qui éclaire quoi.
+
+Les variables du calcul sont dites **actives**, les autres **supplémentaires**. Les sociologues connaissent bien ce genre de cartes. Dans *La Distinction*, Pierre Bourdieu dessinait déjà l'espace social et les goûts avec une cousine de l'ACP, l'analyse des correspondances.
+
+Reste un tableau de 96 lignes (les départements métropolitains) et 24 colonnes, puisé dans le recensement de 2023 et les fichiers de l'Insee les plus récents. Puis on standardise&nbsp;: chaque série de 96 valeurs est centrée et réduite. Une variable est une carte, et une carte est un vecteur à 96 dimensions.
 
 <div class="dyn-fig acp-large">
 <div class="fig-titre">La France, axe par axe</div>
 <div class="acp-france">
-<div class="acp-txt" data-jeu="tableau" data-k="1" data-plus="75" data-titre="ville contre campagne"><p>Cette composante semble opposer les départements dont la population vit pour une large part en ville aux départements plus ruraux.</p><p>Les marqueurs de l'urbanité sont bien opposés à ceux de la ruralité. Les différences de mode de vie entre ces environnements semblent donc responsables du plus gros de la distinction entre départements (du moins pour le lot de variables choisies qui sont malgré tout très disparates).</p></div>
-<div class="acp-txt" data-jeu="tableau" data-k="2" data-plus="75" data-titre="riches contre pauvres"><p>Après l'opposition ville-campagne, l'axe sur lequel les valeurs des départements s'étalent le plus semble correspondre à une dimension socio-économique. La répartition des richesses sur le territoire serait donc loin d'être homogène à l'échelle des départements&nbsp;; certains concentrent les marqueurs de richesse quand d'autres accumulent les stigmates de la pauvreté.</p></div>
-<div class="acp-txt" data-jeu="tableau" data-k="3" data-plus="75" data-titre="ouvriers contre artisans et commerçants"><p>La troisième composante matérialise une opposition géographique entre le Nord et le Sud (avec Paris dans le camp du Sud) grâce à un axe allant des ouvriers aux artisans/commerçants. Les agents des collectivités territoriales, une fois comptés par habitant, rejoignent le camp du Sud.</p></div>
-<div class="acp-txt" data-jeu="tableau" data-k="4" data-plus="75" data-titre="Paris contre le reste"><p>La quatrième composante distingue principalement positivement Paris avec de forts taux de fonctionnaires, de médecins et de mariages de même sexe, et des petits taux de voitures par ménage et d'employés. Le contraste est maximal avec la Corse, l'Ain et la Haute-Savoie, où les artisans et les voitures sont nombreux.</p></div>
-<div class="acp-txt" data-jeu="tableau" data-k="5" data-plus="93" data-titre="Mélenchon et Lassalle contre Zemmour et Le Pen"><p>La cinquième composante semble très politique avec un axe allant de Mélenchon-Lassalle à Zemmour-Le Pen. Le vote protestataire semble ainsi se polariser territorialement. L'urbanité de la Seine-Saint-Denis en soutien de Mélenchon allié au Sud-Ouest rural de Lassalle contre un vote d'extrême droite plus à l'Est.</p><p>Paris score bizarrement très fort négativement bien que le vote pour l'extrême droite y soit plus rare qu'ailleurs. Touchez Paris sur la carte pour décomposer son score&nbsp;: chaque valeur réduite est multipliée par la charge de sa variable, et la somme donne le score, environ −4. On voit ainsi que les variables politiques ne sont pas celles qui tirent Paris de ce côté. Ce sont les revenus du patrimoine, les poursuites pénales et le niveau de vie.</p></div>
-<div class="acp-txt" data-jeu="tableau" data-k="6" data-plus="23" data-titre="droite historique contre le reste"><p>La sixième composante oppose bizarrement le vote Pécresse aux mariages et à l'école privée... Et fait ressortir géographiquement le centre par rapport aux bords.</p><p>En comparant la carte du vote Pécresse à celle du taux de mariage, on observe bien une très légère complémentarité mais cela n'a rien de concluant et c'est confirmé par la corrélation de −0,063 entre les deux variables. On ne peut pas vraiment se contenter des extrémités de l'axe pour tenter une interprétation.</p><p>L'attelage leader de cette composante est pour le moins curieux&nbsp;: la Creuse et le Cantal avec les Hauts-de-Seine et les Yvelines&nbsp;! Mais les variables qui tirent leurs scores sont en bonne partie différentes. Un vote Pécresse en 2022 relativement plus fort qu'ailleurs semble d'ailleurs le seul vrai point commun. On peut hasarder quelques hypothèses sociologiques de bistrot. La composante semble agglomérer une France rurale âgée au tissu social distendu (plus de morts, moins de mariages) votant plus qu'ailleurs pour la droite historique. Et elle lui adjoint deux départements (Hauts-de-Seine et Yvelines) abritant une haute bourgeoisie plus dense qu'ailleurs ayant pour seul point commun notable de voter pour cette même droite.</p></div>
-<div class="acp-txt" data-jeu="tableau" data-k="7" data-plus="2A" data-titre="un mirage"><p>Avant la correction, cette composante avait pour pôles la proportion d'écoles privées d'un côté et les mariages de même sexe de l'autre. «&nbsp;Religieux contre mariage pour tous&nbsp;»&nbsp;: l'histoire était belle. Elle était fausse.</p><p>Diviser cinq colonnes par la population a suffi à la faire disparaître. Et la corrélation directe entre les deux variables est <i>positive</i>, +0,2&nbsp;: les mariages de même sexe sont plutôt un peu plus fréquents là où l'école privée est forte. Cet axe ne pèse que 2,4&nbsp;%, moins que ce que donnerait le hasard. Il ne faut rien lui faire dire.</p></div>
-<div class="acp-txt" data-jeu="tableau" data-k="8" data-plus="75" data-titre="du bruit"><p>Encore sous le niveau du hasard. Les variables se combinent comme elles peuvent.</p></div>
-<div class="acp-txt" data-jeu="brut" data-k="1" data-plus="75" data-titre="ville contre campagne"><p>Le même axe, renforcé par les effectifs bruts&nbsp;: le nombre de fonctionnaires et de médecins mesure ici surtout la population.</p></div>
-<div class="acp-txt" data-jeu="brut" data-k="2" data-plus="75" data-titre="riches contre pauvres"><p>Axe inchangé. Il ne dépendait pas des colonnes fautives.</p></div>
-<div class="acp-txt" data-jeu="brut" data-k="3" data-plus="75" data-titre="ouvriers contre artisans et commerçants"><p>Les artisans y tiennent le premier rang. Après correction, ils partagent l'affiche avec les fonctionnaires territoriaux.</p></div>
-<div class="acp-txt" data-jeu="brut" data-k="4" data-plus="75" data-titre="Paris, et les départements peuplés"><p>Derrière Paris viennent le Nord, le Pas-de-Calais et la Seine-Maritime. Leur point commun&nbsp;? Beaucoup d'habitants, donc beaucoup de fonctionnaires hospitaliers. L'axe mesurait en partie la taille.</p></div>
-<div class="acp-txt" data-jeu="brut" data-k="5" data-plus="93" data-titre="Mélenchon et Lassalle contre Zemmour et Le Pen"><p>Presque exactement le même axe qu'après correction.</p></div>
-<div class="acp-txt" data-jeu="brut" data-k="6" data-plus="23" data-titre="droite historique contre le reste"><p>Un axe proche de celui d'après correction&nbsp;: les scores sont corrélés à 0,89.</p></div>
-<div class="acp-txt" data-jeu="brut" data-k="7" data-plus="15" data-titre="religieux contre mariage pour tous ?"><p>C'est l'axe de la première version, avec l'école privée d'un côté et les mariages de même sexe de l'autre. Il ne survit pas à la correction. Comparez avec «&nbsp;Mes 49 variables&nbsp;».</p></div>
-<div class="acp-txt" data-jeu="insee" data-k="1" data-plus="75" data-titre="ville contre campagne, encore"><p>Un tableau tout neuf de 51 indicateurs&nbsp;: recensement de 2023, revenus de 2023, naissances de 2024, créations d'entreprises de 2025... Et le même premier axe, avec le même poids. Les transports en commun et les diplômes d'un côté, la maison chauffée au bois de l'autre.</p></div>
-<div class="acp-txt" data-jeu="insee" data-k="2" data-plus="75" data-titre="les usines et les familles contre les vacances"><p>D'un côté des départements jeunes, ouvriers, aux familles nombreuses et aux logements sociaux&nbsp;: Seine-Saint-Denis, Pas-de-Calais, Aisne. De l'autre la résidence secondaire, l'artisan, le camping et le patrimoine&nbsp;: Corse, Alpes, Côte d'Azur, avec Paris.</p><p>On y retrouve l'axe 3 du premier tableau, ouvriers contre artisans, monté d'un rang.</p></div>
-<div class="acp-txt" data-jeu="insee" data-k="3" data-plus="85" data-titre="l'Ouest prospère contre la pauvreté"><p>Et voilà «&nbsp;riches contre pauvres&nbsp;», passé du 2<sup>e</sup> au 3<sup>e</sup> rang. La pauvreté, les minima sociaux et le chômage marquent la Seine-Saint-Denis, la Corse et le Languedoc. La Vendée, la Loire-Atlantique et l'Ain sont à l'opposé, avec leurs usines et leurs pacs.</p></div>
-<div class="acp-txt" data-jeu="insee" data-k="4" data-plus="2A" data-titre="les murs anciens contre les nouveaux arrivants"><p>Paris et la Creuse dans le même camp&nbsp;! Leur point commun&nbsp;: des logements d'avant 1919, plus souvent vacants qu'ailleurs, et des habitants qui vont travailler à pied. En face, la Corse-du-Sud, les Landes et le Var, où l'on vient s'installer. Paris tire l'axe presque seul, avec un score de près de −12.</p></div>
-<div class="acp-txt" data-jeu="insee" data-k="5" data-plus="75" data-titre="au ras du bruit"><p>À 4,4&nbsp;%, cette composante ne dépasse plus le hasard. L'axe politique du premier tableau ne peut pas apparaître ici&nbsp;: l'Insee ne publie pas de résultats électoraux. Une ACP ne trouve que ce qu'on lui donne.</p></div>
+<div class="acp-txt" data-jeu="panache" data-k="1" data-plus="75" data-titre="ville contre campagne"><p>Cette composante oppose les départements dont la population vit pour une large part en ville aux départements plus ruraux. Cadres, immigrés, ménages sans voiture et locataires en HLM d'un côté. Maisons, personnes âgées et emploi public de l'autre.</p><p>Les Hauts-de-Seine et la Seine-Saint-Denis sont dans le même camp. Le premier a le niveau de vie médian le plus élevé de métropole, la seconde le plus bas. Cet axe ne sépare donc pas les riches des pauvres&nbsp;: la ville rassemble les deux.</p></div>
+<div class="acp-txt" data-jeu="panache" data-k="2" data-plus="75" data-titre="la villégiature contre l'usine"><p>D'un côté, des artisans, des résidences secondaires, des hôtels, du patrimoine et des gens qui viennent s'installer&nbsp;: les Alpes, la Corse, la Côte d'Azur, et Paris. De l'autre, des ouvriers, des habitants sans diplôme, des familles nombreuses et des HLM&nbsp;: la Seine-Saint-Denis, l'Aisne, les Ardennes, le Nord et le Pas-de-Calais.</p></div>
+<div class="acp-txt" data-jeu="panache" data-k="3" data-plus="93" data-titre="la pauvreté contre la stabilité"><p>La pauvreté domine cet axe, avec le chômage et les familles monoparentales. Seine-Saint-Denis, Haute-Corse, Pyrénées-Orientales et Aude sont à ce bout. À l'autre, le niveau de vie, les pacs et l'industrie&nbsp;: Loire-Atlantique, Vendée, Ille-et-Vilaine, Ain.</p><p>La Creuse, si loin de la Seine-Saint-Denis sur le premier axe, la rejoint ici. Il y a une pauvreté des villes et une pauvreté des champs.</p></div>
+<div class="acp-txt" data-jeu="panache" data-k="4" data-plus="75" data-titre="Paris, tout seul"><p>Paris obtient 7,4. Aucun autre département ne dépasse 2,5. Logements vacants, ménages sans voiture et revenus du patrimoine&nbsp;: c'est le portrait d'une seule ville.</p><p>L'axe effleure le tiret orange. Retirez Paris du tableau, et il passe dessous. Un axe porté par un seul individu signale une exception, pas une structure. On s'arrête donc au troisième.</p></div>
+<div class="acp-txt" data-jeu="panache" data-k="5" data-plus="31" data-titre="du bruit"><p>Sous le tiret orange&nbsp;: un tableau mélangé au hasard ferait aussi bien. La carte est jolie et l'on pourrait lui inventer une histoire. Abstenons-nous.</p></div>
+<div class="acp-txt" data-jeu="panache" data-k="6" data-plus="75" data-titre="du bruit"><p>Encore sous le niveau du hasard. Rien à lui faire dire.</p></div>
+<div class="acp-txt" data-jeu="panache" data-k="7" data-plus="75" data-titre="du bruit"><p>Encore sous le niveau du hasard. Rien à lui faire dire.</p></div>
+<div class="acp-txt" data-jeu="panache" data-k="8" data-plus="75" data-titre="du bruit"><p>Encore sous le niveau du hasard. Rien à lui faire dire.</p></div>
+<div class="acp-txt" data-jeu="insee" data-k="1" data-plus="75" data-titre="ville contre campagne"><p>Voici toute la réserve, 51 indicateurs, doublons compris. Le premier axe est le même que celui du panaché&nbsp;: les scores sont corrélés à 0,98. Les transports en commun et les diplômes d'un côté, la maison chauffée au bois de l'autre.</p></div>
+<div class="acp-txt" data-jeu="insee" data-k="2" data-plus="75" data-titre="la villégiature contre l'usine"><p>Le même deuxième axe aussi, corrélé à 0,96 avec celui du panaché. Le camping et le vote par procuration rejoignent les résidences secondaires. La jeunesse et la fécondité rejoignent les ouvriers.</p></div>
+<div class="acp-txt" data-jeu="insee" data-k="3" data-plus="93" data-titre="la pauvreté contre la stabilité"><p>Et le même troisième, corrélé à 0,98. Vingt-quatre variables bien choisies en disent autant que cinquante et une.</p></div>
+<div class="acp-txt" data-jeu="insee" data-k="4" data-plus="75" data-titre="les murs anciens contre les nouveaux arrivants"><p>Paris encore, avec un score de près de 12, mais la Creuse l'accompagne. Leur point commun&nbsp;: des logements d'avant 1919, plus souvent vacants qu'ailleurs, et des habitants qui vont travailler à pied. En face, la Corse-du-Sud, les Landes et le Var, où l'on vient s'installer.</p><p>Ici, l'axe dépasse le hasard même sans Paris. Mais la réserve n'est pas équilibrée&nbsp;: elle compte huit variables sur le logement.</p></div>
+<div class="acp-txt" data-jeu="insee" data-k="5" data-plus="75" data-titre="au ras du bruit"><p>À 4,4&nbsp;%, cette composante ne dépasse plus le hasard.</p></div>
 <div class="acp-txt" data-jeu="equip" data-k="1" data-plus="75" data-titre="le spécialiste contre la déchèterie"><p>Cette fois, 163 types de commerces, de services et d'équipements, comptés par habitant en 2025. Pas un revenu, pas un âge, pas un métier. Et l'opposition entre ville et campagne revient en tête&nbsp;: pédiatres et dermatologues d'un côté, gendarmeries, terrains de sport et déchèteries de l'autre.</p></div>
-<div class="acp-txt" data-jeu="equip" data-k="2" data-plus="75" data-titre="là où l'on sort contre là où l'on dort"><p>Restaurants, hôtels et boulangeries abondent à Paris, dans les Hautes-Alpes et en Corse, rapportés au nombre d'habitants. Ils manquent dans la grande banlieue et l'Oise, où l'on vit sans forcément consommer sur place. Les commerces y sont faits pour les visiteurs autant que pour les habitants.</p></div>
+<div class="acp-txt" data-jeu="equip" data-k="2" data-plus="75" data-titre="là où l'on sort contre là où l'on dort"><p>Restaurants, hôtels et boulangeries abondent à Paris, dans les Hautes-Alpes et en Corse, rapportés au nombre d'habitants. Ils manquent dans la grande banlieue et l'Oise, où l'on vit sans forcément consommer sur place. On reconnaît la villégiature du panaché&nbsp;: les commerces y servent les visiteurs autant que les habitants.</p></div>
 <div class="acp-txt" data-jeu="equip" data-k="3" data-plus="75" data-titre="Paris contre les pays où l'on bâtit"><p>Théâtres, lycées et centres de santé à Paris. Menuisiers, plâtriers et maçons dans les Alpes, le Var et les Landes.</p></div>
 <div class="acp-txt" data-jeu="equip" data-k="4" data-plus="64" data-titre="la façade atlantique"><p>Le Pays basque, la Bretagne et la Vendée partagent agences d'intérim, banques et podologues. En face, la Seine-Saint-Denis et la Corse, avec leurs plombiers, leurs taxis et leurs épiceries.</p></div>
 </div>
-<p class="dyn-cap">Bleu et rouge&nbsp;: les deux bouts de l'axe. Le tiret orange est le niveau qu'atteindrait chaque composante si l'on mélangeait au hasard chaque colonne du tableau. Le numéro du bas est le rang de la composante.</p>
+<p class="dyn-cap">Bleu et rouge&nbsp;: les deux bouts de l'axe. Le tiret orange est un niveau que le hasard ne dépasse qu'une fois sur vingt. Touchez un département pour voir d'où vient son score.</p>
 </div>
 
-On constate que la 1<sup>re</sup> composante explique 36&nbsp;% de la variance et qu'arrivé à la 6<sup>e</sup>, on atteint 80&nbsp;% d'explication.
-
-On peut renforcer l'interprétation du premier axe en vérifiant comment une nouvelle variable, la «&nbsp;part de la population vivant dans une unité urbaine en 2017&nbsp;» score sur un plan formé par les deux premières composantes.
-
-<div class="dyn-fig acp-large">
-<div class="fig-titre">Une variable supplémentaire</div>
-<div class="acp-urbain"></div>
-<p class="dyn-cap">Plus un département est bleu foncé, plus sa population est urbaine. Cette variable n'a pas servi au calcul des axes.</p>
-</div>
-
-La variable «&nbsp;population urbaine&nbsp;», représentée par une flèche rouge, a comme prévu une direction proche de la composante 1 et lui est donc fortement corrélée.
+La 1<sup>re</sup> composante explique 33&nbsp;% de la variance, la 2<sup>e</sup> 21&nbsp;% et la 3<sup>e</sup> 17&nbsp;%. À elles trois, elles résument 71&nbsp;% des différences entre départements. Vingt-quatre cartes tiennent presque dans trois.
 
 ### Jusqu'où croire les axes&nbsp;?
 
-Une ACP rend toujours des composantes, même quand il n'y a rien à voir. Et l'œil trouve toujours une histoire à raconter. Il existe un garde-fou simple. On mélange chaque colonne au hasard&nbsp;: les départements gardent des chiffres plausibles, mais tout lien entre variables est détruit. On refait l'ACP. C'est le **tiret orange** de la figure. Une composante qui ne le dépasse pas n'en dit pas plus que le hasard.
+Une ACP rend toujours des composantes, même quand il n'y a rien à voir. Et l'œil trouve toujours une histoire à raconter. D'où un premier garde-fou&nbsp;: on mélange chaque colonne au hasard. Les départements gardent des chiffres plausibles, mais tout lien entre variables est détruit. On refait l'ACP, des dizaines de fois. C'est le **tiret orange**. Un axe qui ne le dépasse pas n'en dit pas plus que le hasard.
 
-Le verdict est sévère. Dans mon tableau, les quatre premiers axes passent largement. Le cinquième et le sixième sont au ras du tiret. Le septième est dessous, et c'est justement celui qui n'a pas survécu à la correction.
+Second garde-fou&nbsp;: un axe solide ne doit dépendre ni d'un département, ni d'un indicateur. Secouons le tableau.
+
+<div class="dyn-fig">
+<div class="fig-titre">Les axes à l'épreuve</div>
+<div class="acp-epreuve"></div>
+<p class="dyn-cap">À chaque épreuve, l'ACP est refaite de zéro. Les barres du bas disent quelle part des axes d'origine se retrouve dans les premiers axes du nouveau calcul.</p>
+</div>
+
+Retirez Paris, toute l'Île-de-France ou n'importe laquelle des six dimensions&nbsp;: les trois premiers axes se retrouvent à 96&nbsp;% ou plus. Le quatrième, lui, retombe au niveau du hasard dès que Paris s'en va. **Il y a trois axes à interpréter, pas quatre.**
+
+L'épreuve la plus rude consiste à tirer d'autres indicateurs au sort. Le premier axe revient presque intact. Les deux suivants se retrouvent le plus souvent à près de 90&nbsp;%, mais certains tirages les abîment. Ils dépendent donc davantage de ce que l'on choisit de mesurer.
+
+### Ce qui s'accroche aux axes
+
+Les trois axes sont calculés sans rien savoir des opinions ni de la santé. Projetons maintenant les variables supplémentaires&nbsp;: plus une flèche est longue, plus la variable est liée aux axes du plan.
+
+<div class="dyn-fig acp-large">
+<div class="fig-titre">Variables supplémentaires</div>
+<div class="acp-sup"></div>
+<p class="dyn-cap">Plus un département est foncé, plus la variable choisie y est élevée. Aucune de ces variables n'a servi au calcul des axes.</p>
+</div>
+
+- **La part de population urbaine** suit le premier axe (corrélation de 0,82). Son nom n'était pas usurpé. Les inégalités le suivent aussi (0,86)&nbsp;: c'est en ville que les extrêmes se côtoient.
+- **Le vote Mélenchon** est lié à la ville (0,69). Les votes Macron et Jadot, eux, s'accrochent au troisième axe, du côté de la stabilité (0,76 et 0,61).
+- **Les votes Le Pen et Zemmour** n'ont pas la même géographie. Le premier est plus fort dans les campagnes et du côté de l'usine. Le second penche vers la villégiature et la pauvreté, donc vers le Midi.
+- **L'espérance de vie** des hommes augmente avec la ville (0,58) et avec la villégiature (0,48), bien plus qu'elle ne baisse avec la pauvreté (−0,21).
+- **Les mariages de même sexe** ne s'accrochent à rien. Les trois axes réunis n'expliquent que 4&nbsp;% de leurs variations. Une flèche minuscule est aussi un résultat.
+
+<div class="encadre pieges">
+<div class="encadre-titre">L'erreur écologique</div>
+
+Le vote Mélenchon est élevé là où il y a beaucoup de cadres. Les cadres votent-ils donc Mélenchon&nbsp;? Rien ne permet de le dire&nbsp;: ces chiffres décrivent des **départements**, pas des personnes.
+
+En 1950, le sociologue William Robinson en a donné un exemple resté célèbre. Aux États-Unis, en 1930, les États qui comptaient le plus d'immigrés étaient aussi ceux où l'on savait le mieux lire. Pourtant, les immigrés étaient plus souvent illettrés que les autres. Ils s'installaient simplement dans les États les plus instruits.
+
+</div>
 
 ### Bilan
 
-À la louche, ou plutôt au godet d'une pelleteuse, les axes de séparation territoriaux (à l'échelle départementale) sont par ordre de pertinence&nbsp;:
+À la louche, ou plutôt au godet d'une pelleteuse, trois axes séparent les départements&nbsp;:
 
-1. Ville contre campagne
-2. Riches contre pauvres
-3. Ouvriers contre artisans/commerçants
-4. Paris contre le reste
-5. Vote radical de gauche et protestataire rural contre vote d'extrême droite (à prendre avec des pincettes)
-6. Droite historique contre le reste (avec des pincettes plus longues)
+1. **Ville contre campagne.** C'est le plus gros des différences. Il porte sur la façon d'habiter, de se déplacer et de vieillir, et non sur la richesse&nbsp;: la ville a les plus riches et les plus pauvres.
+2. **Villégiature contre usine.** Certains territoires vivent de ce qu'ils fabriquent, d'autres de revenus gagnés ailleurs, apportés par les touristes, les retraités et les propriétaires de résidences secondaires. L'économiste Laurent Davezies parle d'économie résidentielle.
+3. **Pauvreté contre stabilité.** Cet axe est perpendiculaire aux deux autres. La pauvreté n'est donc ni le propre des villes, ni celui des campagnes, ni celui des régions ouvrières.
 
-Les deux autres tableaux confirment le premier axe sans discussion&nbsp;: ni les données, ni les années, ni les variables ne sont les mêmes, et il revient en tête avec la même carte. Les suivants changent de rang ou de visage selon ce que l'on mesure. **Les axes ne sont pas ceux de la France, mais ceux du tableau.**
+Les croiser est plus instructif que les lire un à un. L'industrie en donne un bon exemple&nbsp;: sur le deuxième axe, elle va avec l'absence de diplôme, mais sur le troisième, elle s'oppose à la pauvreté. La Vendée et les Ardennes ont une part d'emplois industriels voisine, 23 et 22&nbsp;%. La pauvreté touche 9&nbsp;% des habitants dans la première, 20&nbsp;% dans les secondes. L'usine ne suffit pas à faire un destin.
+
+Et l'on s'arrête là. Un quatrième axe raconterait Paris, un cinquième raconterait n'importe quoi. N'oublions pas non plus que ces axes sont ceux du tableau autant que ceux de la France&nbsp;: ils répondent à la question posée par les 24 variables. Posez-en une autre, et ils tourneront.
 
 ## À vous de jouer avec l'Insee
 
-L'Insee ouvre ses données à tous. Cette page peut lui poser la question directement, puis refaire l'ACP dans votre navigateur. Partez d'un mélange tout prêt, retirez des variables, ajoutez-en. Parmi les 235 types d'équipements, combien de boulodromes par habitant&nbsp;? Et votre prénom, de quel côté penche-t-il&nbsp;?
+L'Insee ouvre ses données à tous. Cette page peut lui poser la question directement, puis refaire l'ACP dans votre navigateur. Partez du panaché, retirez des variables, ajoutez-en. Parmi les 235 types d'équipements, combien de boulodromes par habitant&nbsp;? Et votre prénom, de quel côté penche-t-il&nbsp;?
 
 <div class="dyn-fig acp-large">
 <div class="fig-titre">Votre propre analyse</div>
@@ -281,12 +313,13 @@ Pour les images, on centre sans réduire&nbsp;: tous les pixels ont déjà la m�
 
 1. L'ACP cherche l'ombre la plus étalée d'un nuage de points. Elle maximise ce qu'elle garde, donc minimise ce qu'elle perd.
 2. Chaque axe est un mélange de variables. C'est à nous de lui trouver un nom, et c'est là que l'on se trompe.
-3. Centrer, réduire, et vérifier que l'on compare des taux. Une colonne mal préparée peut fabriquer un axe.
-4. Une composante qui ne fait pas mieux que le hasard ne raconte rien, même si sa carte est jolie.
+3. Le choix des variables décide de tout. Des taux, des dimensions équilibrées, pas de doublon.
+4. Une composante qui ne fait pas mieux que le hasard, ou qui ne tient qu'à un seul individu, ne raconte rien, même si sa carte est jolie.
 
 ## Sources
 
-> Départements&nbsp;: [Insee, API Melodi](https://api.insee.fr/melodi/catalog/all), données de 2023 à 2026, et tableau de 49 variables constitué en 2024.<br>
+> Départements&nbsp;: [Insee, API Melodi](https://api.insee.fr/melodi/catalog/all), données de 2023 à 2026. Votes&nbsp;: ministère de l'Intérieur, premier tour de la présidentielle de 2022 et législatives de 2024.<br>
+ Méthode&nbsp;: P. Lazarsfeld, «&nbsp;Des concepts aux indices empiriques&nbsp;», dans R. Boudon et P. Lazarsfeld, *Le Vocabulaire des sciences sociales* (1965)&nbsp;; P. Bourdieu, *La Distinction* (1979)&nbsp;; W. S. Robinson, «&nbsp;Ecological Correlations and the Behavior of Individuals&nbsp;», *American Sociological Review* (1950)&nbsp;; L. Davezies, *La République et ses territoires* (2008).<br>
  Prénoms&nbsp;: [Insee, fichier des prénoms](https://www.insee.fr/fr/statistiques/8595130), édition 2021 jusqu'en 2020 et édition 2025 pour 2016-2025.<br>
  Décathlon&nbsp;: résultats des Jeux d'Athènes, de [Tokyo](https://en.wikipedia.org/wiki/Athletics_at_the_2020_Summer_Olympics_%E2%80%93_Men%27s_decathlon) et de [Paris](https://en.wikipedia.org/wiki/Athletics_at_the_2024_Summer_Olympics_%E2%80%93_Men%27s_decathlon), pour les athlètes classés ayant une marque à chaque épreuve.<br>
  Chiffres manuscrits&nbsp;: E. Alpaydin et C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI (1998), version de [scikit-learn](https://scikit-learn.org/stable/auto_examples/classification/plot_digits_classification.html).<br>

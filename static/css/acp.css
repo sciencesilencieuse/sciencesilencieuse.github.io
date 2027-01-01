@@ -60,6 +60,17 @@ button.acp-l:hover { background: #EEF4FA; }
 .acp-cles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.1em 1.1em; font-size: 0.84em; color: #475569; margin: 0.4em 0; }
 .acp-cles i { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 50%; margin-right: 0.35em; }
 
+/* mise à l'épreuve des axes */
+.acp-epr { max-width: 30rem; margin: 0 auto 0.6em; }
+.acp-epreuve .acp-eb, .acp-epreuve .acp-fl { pointer-events: none; }
+.acp-epreuve .acp-fl { display: none; }
+.acp-epreuve .acp-l { grid-template-columns: 4em minmax(0, 1fr) 2.4em; }
+
+/* les dimensions du panaché */
+.acp-dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8em; margin: 1.2em 0; }
+.acp-dims > div { border-radius: 14px; background: #F6F9FC; border-top: 4px solid #004D80; padding: 0.7em 0.9em; font-size: 0.92em; line-height: 1.45; }
+.acp-dims b { display: block; color: #004D80; margin-bottom: 0.25em; }
+
 /* jauge de la banane */
 .acp-jauge { position: relative; height: 0.8em; max-width: 24rem; margin: 0.5em auto 0; background: #E2E8F0; border-radius: 999px; }
 .acp-jauge i { position: absolute; left: 0; top: 0; bottom: 0; background: #006C65; border-radius: 999px; }
@@ -103,6 +114,8 @@ button.acp-l:hover { background: #EEF4FA; }
 @media (max-width: 600px)
 {
     .acp-corps { grid-template-columns: minmax(0, 1fr); }
+    .acp-dims { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5em; }
+    .acp-dims > div { padding: 0.6em 0.7em; font-size: 0.86em; }
     .acp-tour { height: 3.2rem; }
     .acp-pc { font-size: 0.62em; }
     .acp-l { font-size: 0.86em; padding: 0.28em 0.2em; }

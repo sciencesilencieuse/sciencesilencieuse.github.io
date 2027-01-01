@@ -1,7 +1,7 @@
 """Données de la page maths/stat/acp : indicateurs départementaux de l'Insee.
 
 Écrit static/acp/indicateurs.json (le catalogue : requêtes et façon d'en tirer chaque indicateur), puis interroge
-l'API Melodi de l'Insee et range les valeurs dans static/acp/insee.json (copie de secours et tableau « mis à jour »).
+l'API Melodi de l'Insee et range les valeurs dans static/acp/insee.json (le panaché de la page et sa réserve d'indicateurs).
 Le script static/js/acp/insee.js lit le même catalogue pour interroger l'Insee en direct depuis la page.
 Relancer pour une mise à jour :  python3 outils/acp_insee.py [dossier-cache]
 """
@@ -96,6 +96,12 @@ ind(F, 'crea', "Créations d'entreprises", 'pour 1000 habitants', 'cre', {'ACTIV
 ind(F, 'camp', 'Emplacements de camping', 'pour 1000 habitants', 'tou', {'ACTIVITY': 'I553'}, 'pop', 1000)
 ind(F, 'proc', 'Votes par procuration (2026)', '%', 'pro', {})
 
+# Le panaché de la page : six dimensions des conditions de vie, quatre indicateurs chacune, aucun doublon (|r| < 0,9).
+# Les votes et les modes de vie en sont exclus : ils servent de variables supplémentaires (static/acp/supplementaires.json).
+PANACHE = [['Âges et familles', ['v80', 'nomb', 'mono', 'pacs']], ['Métiers et diplômes', ['cadr', 'ouvr', 'arti', 'sans']],
+           ['Revenus', ['nivi', 'pauv', 'patr', 'inde']], ['Travail', ['chom', 'indu', 'publ', 'hote']],
+           ['Logement', ['mais', 'hlm', 'seco', 'vaca']], ['Mobilités', ['migr', 'immi', 'sanv', 'velo']]]
+
 HORS = ('971', '972', '973', '974', '975', '976')
 def url(q): return API + REQ[q] + '&GEO=DEP&maxResult=10000'
 def lire(q, cache):
@@ -118,7 +124,7 @@ def somme(obs, sel):
 
 def principal():
     cache = sys.argv[1] if len(sys.argv) > 1 else None
-    json.dump(dict(api=API, requetes=REQ, population=dict(q='pop', n={'EP_MEASURE': 'POP_JAN_1ST'}), indicateurs=I),
+    json.dump(dict(api=API, requetes=REQ, population=dict(q='pop', n={'EP_MEASURE': 'POP_JAN_1ST'}), indicateurs=I, panache=PANACHE),
               open(os.path.join(SORTIE, 'indicateurs.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     obs = {q: lire(q, cache)['observations'] for q in REQ}
     pop = {g: v[0] for g, v in somme(obs['pop'], {'EP_MEASURE': 'POP_JAN_1ST'}).items()}
