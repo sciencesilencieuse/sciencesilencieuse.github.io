@@ -1,0 +1,127 @@
+/* Analyse en composantes principales (maths/stat/acp) : explorateur de composantes, cartes, barres, chiffres.
+   Après maths.css, dyn.css et tqc.css. Scripts : static/js/acp/. */
+.dyn-fig.acp-large { max-width: 50rem; }
+.acp-txt { display: none; }
+.acp-comm .acp-txt { display: block; }
+.dyn-btns button[aria-pressed="true"], .acp-cat button[aria-pressed="true"] { background: #004D80; color: #fff; }
+.acp-charge { opacity: 0.55; transition: opacity .2s .15s; }
+
+/* l'éboulis, qui sert de menu */
+.acp-nav { display: flex; align-items: stretch; justify-content: center; gap: 0.5em; margin: 0.8em auto 0.2em; max-width: 36rem; }
+.acp-ebl { flex: 1 1 auto; display: flex; gap: 3px; min-width: 0; }
+.acp-nav button { font: inherit; border: 0; background: none; cursor: pointer; color: #004D80; padding: 0; }
+.acp-nav .acp-fl { font-size: 1.9em; line-height: 1; padding: 0 0.25em; border-radius: 8px; }
+.acp-nav .acp-fl:hover, .acp-eb:hover { background: #EEF4FA; }
+.acp-eb { flex: 1 1 0; min-width: 0; border-radius: 8px; }
+.acp-nav .acp-eb { padding: 0.2em 0.1em; }
+.acp-nav button:focus-visible, .acp-l:focus-visible, .acp-cat button:focus-visible { outline: 2px solid #004D80; outline-offset: 1px; }
+.acp-pc { display: block; font-size: 0.72em; color: #64748B; white-space: nowrap; }
+.acp-tour { display: block; position: relative; height: 4.2rem; margin: 0.15em 12%; }
+.acp-tour i { position: absolute; left: 0; right: 0; bottom: 0; background: #9DBAD0; border-radius: 4px 4px 0 0; min-height: 2px; }
+.acp-tour u { position: absolute; left: -12%; right: -12%; border-top: 2px dashed #B8680A; }
+.acp-num { display: inline-block; width: 1.65em; line-height: 1.65em; border-radius: 50%; font-weight: bold; }
+.acp-eb[aria-pressed="true"] .acp-tour i { background: #004D80; }
+.acp-eb[aria-pressed="true"] .acp-num { background: #004D80; color: #fff; }
+.acp-titre { text-align: center; margin: 0.4em 0 0.6em; line-height: 1.35; }
+.acp-titre b { display: block; color: #004D80; font-size: 1.12em; }
+.acp-titre span { font-size: 0.88em; color: #64748B; }
+
+/* carte et barres */
+.acp-corps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.4em 1.2em; align-items: start; }
+.acp-carte-svg { display: block; width: 100%; height: auto; }
+.acp-dep path { stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; cursor: pointer; transition: fill .25s; }
+.acp-dep-l path { stroke-width: 0.4; }
+.acp-dep path:hover { stroke: #0F172A; }
+.acp-dep path.acp-choisi { stroke: #0F172A; stroke-width: 4; }
+.acp-dep-l path.acp-choisi { stroke-width: 0.9; }
+.acp-bord { fill: none; stroke: #94A3B8; stroke-width: 2.5; pointer-events: none; }
+.acp-rayon { stroke: #94A3B8; stroke-width: 1.5; stroke-dasharray: 6 6; fill: none; pointer-events: none; }
+.acp-leg { display: flex; align-items: center; justify-content: center; gap: 0.5em; font-size: 0.82em; color: #64748B; }
+.acp-leg i { width: 45%; height: 0.65em; border-radius: 999px; }
+.acp-info { min-height: 2.9em; }
+.acp-tete { font-size: 0.86em; line-height: 1.35; text-align: center; color: #64748B; margin-bottom: 0.4em; }
+.acp-tete b { color: #334155; }
+.acp-l { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) 2.9em; gap: 0.45em; align-items: center; width: 100%; font: inherit; font-size: 0.8em; line-height: 1.2; padding: 0.16em 0.2em; margin: 0; border: 0; border-radius: 6px; background: none; color: #334155; text-align: left; white-space: normal; }
+button.acp-l { cursor: pointer; }
+button.acp-l:hover { background: #EEF4FA; }
+.acp-n { text-align: right; overflow-wrap: break-word; }
+.acp-b { position: relative; height: 0.95em; background: linear-gradient(#94A3B8, #94A3B8) center / 1px 100% no-repeat; }
+.acp-b i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.acp-v { font-variant-numeric: tabular-nums; color: #64748B; white-space: nowrap; }
+.acp-sep { text-align: center; font-size: 0.78em; color: #64748B; padding: 0.15em 0; }
+.acp-pied { margin-top: 0.5em; }
+.acp-outils { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 1.4em; font-size: 0.88em; color: #475569; margin: 0.5em 0; }
+.acp-outils input, .acp-outils select, .acp-ajout input, .acp-ajout select { font: inherit; padding: 0.2em 0.6em; border: 1.5px solid #CBD5E1; border-radius: 8px; background: #fff; color: #334155; max-width: 13em; }
+.acp-outils input.acp-inconnu { border-color: #B8680A; }
+.acp-comm { border-left: 4px solid #004D80; border-radius: 0 12px 12px 0; background: #F6F9FC; padding: 0.1em 1.1em; margin: 0.8em 0 0; }
+.acp-comm:empty { display: none; }
+.acp-comm p { margin: 0.7em 0; }
+.acp-vide { color: #64748B; }
+.acp-cles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.1em 1.1em; font-size: 0.84em; color: #475569; margin: 0.4em 0; }
+.acp-cles i { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 50%; margin-right: 0.35em; }
+
+/* jauge de la banane */
+.acp-jauge { position: relative; height: 0.8em; max-width: 24rem; margin: 0.5em auto 0; background: #E2E8F0; border-radius: 999px; }
+.acp-jauge i { position: absolute; left: 0; top: 0; bottom: 0; background: #006C65; border-radius: 999px; }
+.acp-jauge u { position: absolute; top: -0.25em; bottom: -0.25em; border-left: 2.5px solid #B8680A; }
+
+/* matrice de corrélation */
+.acp-mat { position: relative; width: min(24rem, 68%); aspect-ratio: 1; margin: 5.6em auto 0.8em; left: 2.4em; }
+.acp-mat > i { position: absolute; width: 10%; height: 10%; border: 1px solid #fff; border-radius: 5px; transition: top .9s, left .9s; }
+.acp-mat > i:hover { border-color: #0F172A; }
+.acp-ml { position: absolute; right: 100%; height: 10%; display: flex; align-items: center; padding-right: 0.5em; font-size: 0.8em; white-space: nowrap; transition: top .9s; }
+.acp-mc { position: absolute; bottom: 100%; width: 10%; font-size: 0.8em; transition: left .9s; }
+.acp-mc b { position: absolute; left: 50%; bottom: 0.4em; font-weight: normal; white-space: nowrap; transform-origin: 0 100%; transform: rotate(-52deg); }
+
+/* chiffres manuscrits */
+.acp-px { margin: 0; text-align: center; }
+.acp-px canvas, .acp-grilles canvas { display: block; width: 100%; image-rendering: pixelated; border: 1px solid #CBD5E1; border-radius: 6px; }
+.acp-px figcaption { font-size: 0.86em; color: #475569; margin-top: 0.25em; }
+.acp-paire { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; max-width: 27rem; margin: 0 auto; }
+.acp-compo { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.5em; max-width: 36rem; margin: 0.5em auto; }
+.acp-eteint { opacity: 0.28; }
+.dyn-btns button.acp-rond { padding: 0.2em 0.7em; }
+.dyn-btns button.acp-rond[aria-pressed="true"] { background: #F1F5F9; box-shadow: 0 0 0 2px currentColor; }
+.acp-apercu { position: absolute; left: 6px; bottom: 6px; width: 4.6rem; background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 2px 8px rgba(15, 23, 42, .18); pointer-events: none; }
+.acp-grilles { display: grid; grid-template-columns: auto repeat(10, minmax(0, 1fr)); gap: 0.35em; align-items: center; max-width: 40rem; margin: 0 auto; }
+.acp-gn { font-size: 0.82em; color: #475569; text-align: right; }
+
+/* l'atelier Insee */
+.dyn-btns button.acp-direct { background: #006C65; border-color: #006C65; color: #fff; font-weight: bold; }
+.dyn-btns button.acp-direct:hover { background: #00564F; }
+.dyn-btns button.acp-direct:disabled { opacity: 0.5; }
+.acp-etat { text-align: center; font-size: 0.88em; color: #475569; margin: 0.3em auto; min-height: 1.5em; }
+.acp-etat.acp-err { color: #B3261E; }
+.acp-cat button { font: inherit; font-size: 0.84em; padding: 0.1em 0.7em; margin: 0.12em 0.15em; border: 1.5px solid #CBD5E1; border-radius: 999px; background: #fff; color: #334155; cursor: pointer; }
+.acp-cat .acp-th b { display: block; color: #004D80; }
+.acp-cat .acp-th { margin: 0.5em 0; }
+.acp-ajout { display: grid; justify-content: center; gap: 0.5em; margin: 0.8em 0; font-size: 0.9em; }
+.acp-ajout form { display: grid; grid-template-columns: minmax(0, 15em) 13.5em; gap: 0.5em; margin: 0; }
+.acp-ajout form > * { box-sizing: border-box; width: 100%; max-width: none; height: 2.2em; margin: 0; }
+.acp-ajout button { font: inherit; padding: 0.2em 0.9em; border: 1.5px solid #006C65; border-radius: 999px; background: #fff; color: #006C65; cursor: pointer; white-space: nowrap; }
+
+@media (max-width: 600px)
+{
+    .acp-corps { grid-template-columns: minmax(0, 1fr); }
+    .acp-tour { height: 3.2rem; }
+    .acp-pc { font-size: 0.62em; }
+    .acp-l { font-size: 0.86em; padding: 0.28em 0.2em; }
+    .acp-compo { gap: 0.25em; }
+    .acp-compo figcaption { font-size: 0.66em; }
+    .acp-paire { gap: 0.8em; }
+    .acp-grilles { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.2em; }
+    .acp-gn { grid-column: 1 / -1; text-align: left; }
+    .acp-comm { padding: 0.1em 0.8em; margin: 0 0 0.8em; }
+    /* le commentaire remonte entre le titre et la carte */
+    .acp-france, .acp-prenoms { display: flex; flex-direction: column; }
+    .acp-france > .acp-corps, .acp-prenoms > .acp-corps { order: 1; }
+    .acp-france > .acp-outils, .acp-prenoms > .acp-outils { order: 2; }
+    .acp-ajout { justify-content: stretch; }
+    .acp-ajout form { grid-template-columns: minmax(0, 1fr) 13.6em; }
+    .acp-mat { width: 62%; left: 2.6em; }
+    .acp-ml, .acp-mc { font-size: 0.72em; }
+}
+@media (prefers-reduced-motion: reduce)
+{
+    .acp-mat > i, .acp-ml, .acp-mc, .acp-dep path { transition: none; }
+}

@@ -65,7 +65,10 @@ Les **statistiques** sont des calculs a posteriori qui analysent les issues d’
 <div class="carte-texte">Faire parler un jeu de données, de son secret le plus important au plus anodin.</div>
 <div class="theme-subgroup">
 <div class="link-list">
+  <a href="./acp/#les-prénoms" class="math-btn">Les prénoms</a>
   <a href="./acp/#les-axes-qui-tiraillent-territorialement-la-france" class="math-btn">Les axes de la France</a>
+  <a href="./acp/#à-vous-de-jouer-avec-linsee" class="math-btn">Vos axes, avec l'Insee</a>
+  <a href="./acp/#les-images" class="math-btn">Les images</a>
 </div>
 </div>
 </div>
