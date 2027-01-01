@@ -53,7 +53,7 @@ Les deux principes paraissent inattaquables, et la conclusion est absurde. Leque
 
 Aucun des deux. La réponse la plus convaincante consiste à accepter la conclusion... après l'avoir **quantifiée**.
 
-«&nbsp;Confirmer&nbsp;» n'est pas tout ou rien. Dans le cadre de [l'inférence bayésienne](../../../maths/stat/bayes/), une information $I$ confirme une hypothèse $H$ dès qu'elle augmente sa probabilité, et elle la confirme d'autant mieux qu'on s'attendait davantage à l'observer si $H$ est vraie que si $H$ est fausse. C'est ce que dit le [théorème de Bayes exprimé en termes de cotes](../../../maths/stat/bayes/#bayes-et-cote)&nbsp;:
+«&nbsp;Confirmer&nbsp;» n'est pas tout ou rien. Dans le cadre de [l'inférence bayésienne](../../../maths/stat/bayes/), une information $I$ confirme une hypothèse $H$ dès qu'elle augmente sa probabilité, et elle la confirme d'autant mieux qu'on s'attendait davantage à l'observer si $H$ est vraie que si $H$ est fausse. C'est ce que dit le [théorème de Bayes exprimé en termes de cotes](../../../maths/stat/bayes/avis/#bayes-et-cote)&nbsp;:
 
 $$\frac{P(H|I)}{P(\overline{H}|I)}=\frac{P(I|H)}{P(I|\overline{H})}\times\frac{P(H)}{P(\overline{H})}$$
 

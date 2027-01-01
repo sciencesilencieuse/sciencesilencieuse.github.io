@@ -1,0 +1,36 @@
+/* Inférence bayésienne (maths/stat/bayes) : compléments à maths.css, dyn.css et tqc.css. Figures : static/js/bayes/. */
+.by-h { color: #970E53; }
+.by-n { color: #0B4F7C; }
+/* scène découpée dans plus grand : coins arrondis */
+.by-rond canvas { border-radius: 14px; }
+.dyn-btns button:disabled { opacity: 0.45; cursor: default; }
+/* photos ; le thème impose width: auto en ligne, seule la largeur maximale compte */
+#body .by-photo { display: block; max-width: min(620px, calc(100vw - 2rem)); height: auto; margin: 1.4em auto 0.4em; border-radius: 12px; }
+#body .encadre .by-photo.by-photo { max-width: min(400px, calc(100vw - 4.4rem)); }
+#body .by-photo.etroite { max-width: min(400px, calc(100vw - 2rem)); }
+/* énoncé d'une expérience, portrait à lire */
+.by-carton { max-width: 36rem; margin: 1.3em auto; padding: 0.9em 1.4em; border-radius: 12px; background: #FBF7EE; box-shadow: 0 2px 8px rgba(16, 24, 40, 0.16); }
+#body .by-carton p { margin: 0.3em 0; }
+/* symptômes (by-moustiques) */
+.by-sympt { border-collapse: collapse; font-size: 0.92em; }
+#body .by-sympt th, #body .by-sympt td { border: 0; border-bottom: 1px solid #E2E8F0; background: none; padding: 0.3em 0.55em; text-align: center; color: #94A3B8; }
+#body .by-sympt th { color: #334155; font-weight: 600; }
+#body .by-sympt tr > :first-child { text-align: left; min-width: 11.6em; }
+#body .by-sympt td.lu { color: #334155; font-weight: 600; }
+.by-rep { min-width: 3.4em; padding: 0.1em 0.6em; border: 1.5px solid #64748B; border-radius: 999px; background: #fff; color: #334155; font: inherit; cursor: pointer; }
+.by-rep.oui { background: #970E53; border-color: #970E53; color: #fff; }
+.by-rep.non { background: #0B4F7C; border-color: #0B4F7C; color: #fff; }
+/* message à lire mot à mot (by-spam) */
+.by-msg { max-width: 34rem; margin: 0.6em auto 1em; padding: 0.8em 1em; border-radius: 12px; background: #FBFCFE; box-shadow: 0 2px 8px rgba(16, 24, 40, 0.16); text-align: center; line-height: 2.2; }
+.by-msg button { margin: 0 0.12em; padding: 0.05em 0.4em; border: 0; border-radius: 6px; background: #E8EDF3; color: #1F2937; font: inherit; line-height: 1.5; cursor: pointer; }
+.by-msg button.oui { background: #970E53; color: #fff; }
+.by-msg button.non { background: #0B4F7C; color: #fff; }
+.by-msg button.nul { background: none; color: #94A3B8; }
+.by-rep:focus-visible, .by-msg button:focus-visible { outline: 2px solid #004D80; outline-offset: 2px; }
+@media (max-width: 480px)
+{
+    #body .tableau-large th, #body .tableau-large td { padding-left: 0.4em; padding-right: 0.4em; }
+    #body .by-sympt th, #body .by-sympt td { padding: 0.3em 0.16em; font-size: 0.8em; }
+    #body .by-sympt tr > :first-child { min-width: 0; }
+    .by-rep { min-width: 2.6em; padding-left: 0.3em; padding-right: 0.3em; }
+}

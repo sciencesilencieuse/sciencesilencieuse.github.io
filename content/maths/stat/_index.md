@@ -73,14 +73,14 @@ Les **statistiques** sont des calculs a posteriori qui analysent les issues d’
 <div class="math-card c-bleu">
 <div class="math-card-head">
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/stat/bayes.svg" alt="" width="120" height="120"></span>
-<h3><a href="./bayes/">Inférences bayésiennes</a></h3>
+<h3><a href="./bayes/">Inférence bayésienne</a></h3>
 </div>
-<div class="carte-texte">Raisonner à partir d'indices&nbsp;: la logique du théorème de Bayes.</div>
+<div class="carte-texte">Un indice arrive&nbsp;: de combien faut-il changer d'avis&nbsp;? Six pages d'enquêtes, de paradoxes et de robots.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./bayes/#problème-de-monty-hall" class="math-btn">Monty Hall</a>
-  <a href="./bayes/#largument-de-lapocalypse" class="math-btn">L'argument de l'Apocalypse</a>
-  <a href="./bayes/#inférence-bayésienne-et-diagnostic-médical" class="math-btn">Diagnostic médical</a>
+  <a href="./bayes/paradoxes/#problème-de-monty-hall" class="math-btn">Monty Hall</a>
+  <a href="./bayes/apocalypse/" class="math-btn">L'argument de l'Apocalypse</a>
+  <a href="./bayes/diagnostic/#inférence-bayésienne-et-diagnostic-médical" class="math-btn">Diagnostic médical</a>
 </div>
 </div>
 </div>

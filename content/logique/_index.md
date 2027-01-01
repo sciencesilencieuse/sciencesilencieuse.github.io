@@ -100,11 +100,11 @@ La logique est à l'intersection de l'informatique, des mathématiques et de la 
 <div class="carte-texte">Raisonner dans l'incertain&nbsp;: la logique de l'induction.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="../maths/stat/bayes/#bibliothécaire-vs-agriculteur" class="math-btn">Bibliothécaire ou agriculteur&nbsp;?</a>
-  <a href="../maths/stat/bayes/#le-paradoxe-des-deux-enfants" class="math-btn">Deux enfants</a>
-  <a href="../maths/stat/bayes/#problème-de-monty-hall" class="math-btn">Monty Hall</a>
-  <a href="../maths/stat/bayes/#largument-de-lapocalypse" class="math-btn">Argument de l'Apocalypse</a>
-  <a href="../maths/stat/bayes/#inférence-bayésienne-et-diagnostic-médical" class="math-btn">Diagnostic médical</a>
+  <a href="../maths/stat/bayes/avis/#steve-bibliothécaire-ou-agriculteur" class="math-btn">Bibliothécaire ou agriculteur&nbsp;?</a>
+  <a href="../maths/stat/bayes/paradoxes/#le-paradoxe-des-deux-enfants" class="math-btn">Deux enfants</a>
+  <a href="../maths/stat/bayes/paradoxes/#problème-de-monty-hall" class="math-btn">Monty Hall</a>
+  <a href="../maths/stat/bayes/apocalypse/" class="math-btn">Argument de l'Apocalypse</a>
+  <a href="../maths/stat/bayes/diagnostic/#inférence-bayésienne-et-diagnostic-médical" class="math-btn">Diagnostic médical</a>
 </div>
 </div>
 </div>
