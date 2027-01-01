@@ -6,6 +6,11 @@ chapter = true
 csscommun = ["aquarelle.css"]
 +++
 
+<style>
+/* L'image de présentation : coins légèrement arrondis, comme sur la page d'accueil */
+#body img[src*="LifeAfterDeath"] { border-radius: 8px; }
+</style>
+
 # Physique
 
 [![](https://www.quantamagazine.org/wp-content/uploads/2023/06/LifeAfterDeath-byOlenaShmahalo-Lede-scaled.webp)](https://www.quantamagazine.org/in-new-paradox-black-holes-appear-to-evade-heat-death-20230606/)
