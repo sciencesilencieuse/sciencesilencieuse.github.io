@@ -91,10 +91,20 @@ Jusqu'ici, la corde avait eu le temps de s'immobiliser. Frappons-la plutôt, et 
 <div class="dyn-fig">
 <div class="fig-titre">La réponse à un coup, et à tous les autres</div>
 <div class="tq-green"></div>
-<p class="dyn-cap">Une corde attachée au sol (l'équation de Klein-Gordon). Touchez-la pour la frapper en un point&nbsp;: la forme qui s'en va est la fonction de Green. Frappez ailleurs&nbsp;: les réponses s'ajoutent sans se gêner. Si vous donnez beaucoup de coups, l'échelle se resserre&nbsp;: le trait gris rappelle la hauteur d'un seul. Avec «&nbsp;main qui tremble&nbsp;», la source est une suite de petits coups, et l'onde est leur somme.</p>
+<p class="dyn-cap">Une corde attachée au sol (l'équation de Klein-Gordon). Touchez-la pour la frapper en un point&nbsp;: la forme qui s'en va est la fonction de Green. Frappez ailleurs&nbsp;: les réponses s'ajoutent sans se gêner. Si vous donnez beaucoup de coups, l'échelle se resserre&nbsp;: le trait gris rappelle la hauteur d'un seul. Avec «&nbsp;main qui tremble&nbsp;», la vue s'élargit. La source est alors une suite de petits coups, et l'onde est leur somme. À chaque changement de masse, tout repart du repos, et les repères ocre avancent à la vitesse de la lumière.</p>
 </div>
 
-Jouez maintenant avec la masse. Frappée une fois, la corde massive garde un sillage derrière le front&nbsp;: chaque morceau, rappelé vers le sol, continue d'osciller après le passage du choc. Puis laissez la main trembler, toujours au même rythme $\omega\approx1$, et montez doucement. Une onde de pulsation $\omega$ doit vérifier $\omega^2=k^2+m^2$. Tant que $m<\omega$, elle part. Vers $m=1$, $k$ tombe à zéro&nbsp;: l'onde n'avance presque plus, la main pousse en cadence une corde qui ne se vide pas, et l'amplitude monte beaucoup (seul un léger frottement la limite). Au-delà, $k^2$ serait négatif&nbsp;: la corde remue près de la main, et plus rien ne part. Gardez cette image d'un champ massif qui reste blotti contre sa source. C'est elle qui donnera [plus loin](#yukawa-les-forces-comme-échange-de-particules) une force à courte portée.
+Jouez maintenant avec la masse. Frappée une fois, la corde massive garde un sillage derrière le front&nbsp;: chaque morceau, rappelé vers le sol, continue d'osciller après le passage du choc.
+
+Passez ensuite à la main qui tremble, toujours au même rythme $\omega=1$, et comparez les départs. Sans masse, l'onde suit les repères de la lumière. À $m=0{,}6$, elle se laisse distancer. À $m=0{,}9$, elle s'étire et avance deux fois moins vite que la lumière. À $m=1$, elle n'avance presque plus&nbsp;: la main pousse en cadence une corde qui ne se vide pas, et l'amplitude monte beaucoup (l'échelle se resserre, et seul un léger frottement la limite). À $m=1{,}5$, après quelques rides dues au démarrage, plus rien ne part&nbsp;: la corde remue sous la main, et le reste ne bouge pas.
+
+Pourquoi&nbsp;? Une onde de pulsation $\omega$ et de nombre d'onde $k$ doit vérifier $\omega^2=k^2+m^2$. La main impose $\omega$, la masse prend sa part, et $k$ se contente du reste. Or le front avance à la vitesse ${\mathrm{d}}\omega/{\mathrm{d}} k=k/\omega$, c'est-à-dire
+
+<p>$$v = \frac{k}{\omega} = \sqrt{1-\frac{m^2}{\omega^2}}$$</p>
+
+Cette formule est une vieille connaissance. Avec $E=\hbar\omega$ et $p=\hbar k$, c'est $v=p/E$, la vitesse d'une particule relativiste de masse $m$ et d'énergie $E$. Tout ce que l'on vient de voir s'y lit&nbsp;: à énergie fixée, une particule plus lourde va moins vite. Quand toute l'énergie passe dans la masse, elle est au repos. Et si l'énergie est plus petite que la masse, $k^2$ serait négatif&nbsp;: il n'y a pas de quoi fabriquer la particule, donc rien ne part. **La corde connaît déjà $E=mc^2$.**
+
+Gardez aussi cette dernière image, celle d'un champ massif qui reste blotti contre sa source. C'est elle qui donnera [plus loin](#yukawa-les-forces-comme-échange-de-particules) une force à courte portée.
 
 ### Où se cache $G$ dans la loi de Coulomb
 
