@@ -5,6 +5,10 @@
      en-boltzmann    400 atomes se passent des grains d'énergie au hasard : l'exponentielle apparaît
      en-moteur       une machine thermique et sa comptabilité d'entropie
      en-flocon       gaz sur réseau triangulaire : l'ordre du cristal est payé par la chaleur rendue au-dehors
+     en-huile        huile et eau sur réseau : seules comptent les orientations de l'eau, aucune énergie
+     en-billes       disques durs agités (Monte-Carlo) : ils s'alignent quand la place manque
+     en-nuage        nuage en équilibre du viriel qui se contracte, et son compte d'entropie par atome
+     en-ciel         la Terre sous un Soleil dans un ciel noir, ou sous un ciel uniformément tiède
      en-code         disque hyperbolique : ce qu'on lit de l'intérieur quand on efface des morceaux du bord
      en-complexite   entropie et complexité d'un trou noir (schéma, échelles logarithmiques)
    Les figures en 3D sont dans entropie3d.js. Nécessite dynsys.js, tqc/commun.js, relat/outils.js et relatge/outils.js. */
@@ -232,6 +236,149 @@
     semer(); if (!an.anime) for (var k = 0; k < 400000; k++) pas(); dessiner(); T.suivre(S, dessiner);
   }
 
+  /* ================================================================ L'HUILE ET L'EAU
+     Chaque molécule d'eau a 12 orientations, ou q si elle touche l'huile. Tous les micro-états sont équiprobables :
+     une disposition de l'huile pèse donc (q/12)^(nombre de molécules d'eau qui la touchent). */
+  function Huile(host) {
+    var L = 32, M = 19, N = 86, q = 4, occ = new Uint8Array(L * M), nb = new Uint8Array(L * M), ang = new Float32Array(L * M), vu = new Float32Array(L * M), pos = [], g0 = 0, credit = 0, an, i;
+    var h = Math.sqrt(3) / 2, S = T.cadre(host, (M + 0.4) * h / (L + 0.7), [0, L + 0.7, 0, (M + 0.4) * h], 'Des molécules d\'huile parmi des molécules d\'eau. Peu à peu, l\'huile se rassemble en gouttes.', 620);
+    var VP = [[1, 0], [-1, 0], [0, 1], [0, -1], [-1, 1], [-1, -1]], VI = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1]], V = [];
+    /* bords fermés : une case hors du cadre compte comme absente (-1) */
+    for (i = 0; i < L * M; i++) V.push(((((i / L) | 0) % 2) ? VI : VP).map(function (v) { var x = i % L + v[0], y = ((i / L) | 0) + v[1]; return x < 0 || x >= L || y < 0 || y >= M ? -1 : y * L + x; }));
+    function poser(s) { var k, v; if (nb[s]) g0--; occ[s] = 1; for (k = 0; k < 6; k++) { v = V[s][k]; if (v >= 0) { if (!nb[v] && !occ[v]) g0++; nb[v]++; } } }
+    function oter(s) { var k, v; occ[s] = 0; if (nb[s]) g0++; for (k = 0; k < 6; k++) { v = V[s][k]; if (v >= 0) { nb[v]--; if (!nb[v] && !occ[v]) g0--; } } }
+    function bord(s) { var x = s % L, y = (s / L) | 0; return x < 1 || y < 1 || x > L - 2 || y > M - 2; }   // l'huile reste entourée d'eau
+    function semer() { occ.fill(0); nb.fill(0); g0 = 0; pos = []; while (pos.length < N) { var s = Math.floor(Math.random() * L * M); if (!occ[s] && !bord(s)) { poser(s); pos.push(s); } } }
+    function pas() {
+      var i = Math.floor(Math.random() * N), s = pos[i], d = Math.random() < 0.8 ? V[s][Math.floor(Math.random() * 6)] : Math.floor(Math.random() * L * M), a = g0;
+      if (d < 0 || occ[d] || bord(d)) return; oter(s); poser(d); if (g0 <= a || Math.random() < Math.pow(q / 12, g0 - a)) pos[i] = d; else { oter(d); poser(s); }
+    }
+    function dessiner() {
+      T.effacer(S); var g = S.ctx, u = S.W / (L + 0.7), i, X, Y, a;
+      for (i = 0; i < L * M; i++) {
+        X = S.px(i % L + 0.6 + (((i / L) | 0) % 2) * 0.5); Y = S.py((((i / L) | 0) + 0.68) * h);
+        if (occ[i]) { g.fillStyle = '#E0A12B'; g.beginPath(); g.arc(X, Y, 0.53 * u, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,244,205,.75)'; g.beginPath(); g.arc(X - 0.16 * u, Y - 0.17 * u, 0.15 * u, 0, TAU); g.fill(); vu[i] = 0; continue; }
+        vu[i] += ((nb[i] ? 1 : 0) - vu[i]) * 0.25; a = ang[i]; var k = vu[i] * (1 - q / 12) / (2 / 3);
+        g.fillStyle = mel([178, 212, 236], [235, 160, 196], k); g.beginPath(); g.arc(X + 0.33 * u * Math.cos(a + 0.91), Y + 0.33 * u * Math.sin(a + 0.91), 0.17 * u, 0, TAU); g.arc(X + 0.33 * u * Math.cos(a - 0.91), Y + 0.33 * u * Math.sin(a - 0.91), 0.17 * u, 0, TAU); g.fill();
+        g.fillStyle = mel([104, 164, 208], [178, 24, 94], k); g.beginPath(); g.arc(X, Y, 0.28 * u, 0, TAU); g.fill();
+      }
+      dire(info, 'Molécules d\'eau au contact : ' + b(g0) + '. Orientations perdues : ' + b(milliers(g0 * Math.log(12 / q) / Math.LN2) + ' bits') + '. Énergie échangée : ' + b('aucune') + '.<br>' + (q === 12 ? 'L\'eau tourne librement partout : ' + b('l\'huile se mélange') + '.' : q > 8 ? 'L\'eau est à peine gênée : le mélange résiste.' : 'Plus l\'huile se rassemble, ' + b('plus l\'eau est libre') + '.'));
+    }
+    var info = T.infos(host, 'Molécules d\'eau au contact : <b>000</b>. Orientations perdues : <b>0 000 bits</b>. Énergie échangée : <b>aucune</b>.<br>L\'eau tourne librement partout : <b>l\'huile se mélange</b>.'), ctl = T.commandes(host);
+    D.slider(ctl, 'liberté de l\'eau au contact', 1, 12, 1, q, function (x) { return x + ' sur 12'; }, function (x) { q = Math.round(x); dessiner(); });
+    var bs = T.boutons(ctl); D.bouton(bs, '↺ Secouer', function () { semer(); dessiner(); an.marche(true); });
+    an = T.animer(host, function (dt) {
+      credit = Math.min(3000, credit + dt * 14000); while (credit >= 1) { pas(); credit--; }
+      for (var i = 0; i < L * M; i++) if (!occ[i]) ang[i] += (nb[i] ? 0.12 + 0.5 * (q - 1) / 11 : 0.62) * T.gauss() * Math.sqrt(60 * dt);
+      dessiner();
+    }, bs);
+    for (i = 0; i < L * M; i++) ang[i] = TAU * Math.random(); semer(); if (!an.anime) for (i = 0; i < 400000; i++) pas(); dessiner(); T.suivre(S, dessiner);
+  }
+
+  /* ================================================================ LES BILLES DURES
+     Disques durs, bords périodiques : un déplacement est accepté s'il ne crée aucun recouvrement. Aucune énergie. */
+  function Billes(host) {
+    var nx = 20, ny = 14, N = nx * ny, W = nx, H = ny * Math.sqrt(3) / 2, CX = 20, CY = 12, x = new Float64Array(N), y = new Float64Array(N), xa = new Float64Array(N), ya = new Float64Array(N), psi = new Float32Array(N), cases = [], ou = new Int32Array(N), r = 0.4, cible = 0.6, an, i, n6 = 0;
+    var S = T.cadre(host, H / W, [0, W, 0, H], 'Des billes dures agitées. Quand la place manque, elles s\'alignent en rangées régulières.', 600);
+    function rayon(f) { return Math.sqrt(f * W * H / (N * Math.PI)); }
+    function plein() { return N * Math.PI * r * r / (W * H); }
+    function ecart(d, l) { return d > l / 2 ? d - l : d < -l / 2 ? d + l : d; }
+    function caseDe(X, Y) { return Math.min(CY - 1, (Y / H * CY) | 0) * CX + Math.min(CX - 1, (X / W * CX) | 0); }
+    /* rappelle f(j, dx, dy) pour les billes des neuf cases autour de (X, Y), sauf i ; s'arrête si f renvoie vrai */
+    function autour(i, X, Y, f) {
+      var c = caseDe(X, Y), cx = c % CX, cy = (c / CX) | 0, a, e, k, l;
+      for (a = -1; a <= 1; a++) for (e = -1; e <= 1; e++) { l = cases[((cy + a + CY) % CY) * CX + (cx + e + CX) % CX]; for (k = 0; k < l.length; k++) if (l[k] !== i && f(l[k], ecart(x[l[k]] - X, W), ecart(y[l[k]] - Y, H))) return true; }
+      return false;
+    }
+    function ranger() { cases = []; for (var k = 0; k < CX * CY; k++) cases.push([]); for (k = 0; k < N; k++) { ou[k] = caseDe(x[k], y[k]); cases[ou[k]].push(k); } }
+    function balayage() {
+      var n, i, X, Y, d2 = 4 * r * r, pasx = Math.max(0.05, 0.5 * (1 - 2 * r) + 0.03), touche = function (j, dx, dy) { return dx * dx + dy * dy < d2; }, c, l;
+      for (n = 0; n < N; n++) { i = (Math.random() * N) | 0; X = (x[i] + pasx * (2 * Math.random() - 1) + W) % W; Y = (y[i] + pasx * (2 * Math.random() - 1) + H) % H; if (autour(i, X, Y, touche)) continue; x[i] = X; y[i] = Y; c = caseDe(X, Y); if (c !== ou[i]) { l = cases[ou[i]]; l.splice(l.indexOf(i), 1); cases[c].push(i); ou[i] = c; } }
+    }
+    function gonfler() {                                  // le rayon suit la cible, dans la limite de la place libre
+      var R = rayon(cible), m = 9; if (r >= R) { r = R; return; }
+      for (var i = 0; i < N; i++) autour(i, x[i], y[i], function (j, dx, dy) { var d = dx * dx + dy * dy; if (d < m) m = d; return false; });
+      r = Math.min(R, r + 0.0006, Math.max(r, Math.sqrt(m) / 2 - 1e-6));
+    }
+    function ordre() { n6 = 0; for (var i = 0; i < N; i++) { var c = 0, s = 0, n = 0; autour(i, x[i], y[i], function (j, dx, dy) { if (dx * dx + dy * dy < 1.96) { var a = 6 * Math.atan2(dy, dx); c += Math.cos(a); s += Math.sin(a); n++; } return false; }); var p = n > 2 ? Math.hypot(c, s) / n : 0; psi[i] += (p - psi[i]) * 0.06; if (psi[i] > 0.75) n6++; } }
+    function melanger() { var k; r = rayon(0.3); for (k = 0; k < N; k++) { x[k] = (k % nx + 0.5 * (((k / nx) | 0) % 2) + 0.25) % W; y[k] = (((k / nx) | 0) + 0.5) * Math.sqrt(3) / 2; } ranger(); for (k = 0; k < 300; k++) balayage(); for (k = 0; k < 900 && r < rayon(Math.min(cible, 0.66)) - 1e-5; k++) { balayage(); balayage(); gonfler(); } xa.set(x); ya.set(y); psi.fill(0.4); for (k = 0; k < 60; k++) ordre(); }
+    function dessiner() {
+      T.effacer(S); var k = S.W / W, R = r * k * 0.97, i, a, e, X, Y;
+      for (i = 0; i < N; i++) { var u = clamp((psi[i] - 0.45) / 0.45, 0, 1), c0 = mel([250, 222, 176], [140, 190, 228], u), c1 = mel([214, 152, 72], [0, 72, 122], u); for (a = -1; a <= 1; a++) for (e = -1; e <= 1; e++) { X = xa[i] + a * W; Y = ya[i] + e * H; if (X > -r && X < W + r && Y > -r && Y < H + r) G.bille(S, X, Y, R, c0, c1); } }
+      var f = plein();
+      dire(info, 'Place occupée : ' + b(Math.round(100 * f) + ' %') + '. Billes bien entourées : ' + b(Math.round(100 * n6 / N) + ' %') + '.<br>' + (f < 0.695 ? 'Il reste de la place : le fouillis offre ' + b('plus de possibilités') + '.' : f < 0.725 ? 'À la limite : des rangées se forment et se défont.' : 'La place manque : ' + b('en rangs, chacune peut encore bouger') + '.'));
+    }
+    var info = T.infos(host, 'Place occupée : <b>00 %</b>. Billes bien entourées : <b>000 %</b>.<br>La place manque : <b>en rangs, chacune peut encore bouger</b>.'), ctl = T.commandes(host);
+    D.slider(ctl, 'place occupée par les billes', 0.4, 0.8, 0.01, cible, function (v) { return Math.round(100 * v) + ' %'; }, function (v) { cible = v; if (r > rayon(v)) r = rayon(v); an.marche(true); });
+    var bs = T.boutons(ctl); D.bouton(bs, '↺ Mélanger', function () { melanger(); dessiner(); an.marche(true); });
+    an = T.animer(host, function () {
+      for (var k = 0; k < 24; k++) { balayage(); if (k % 4 === 0) gonfler(); } ordre();
+      for (k = 0; k < N; k++) { xa[k] = (xa[k] + 0.16 * ecart(x[k] - xa[k], W) + W) % W; ya[k] = (ya[k] + 0.16 * ecart(y[k] - ya[k], H) + H) % H; } dessiner();
+    }, bs);
+    melanger(); dessiner(); T.suivre(S, dessiner);
+  }
+
+  /* ================================================================ LE NUAGE QUI S'EFFONDRE
+     Sphère homogène en équilibre : chaque atome décrit une ellipse, à une pulsation en R^(-3/2) ; la température varie en 1/R. */
+  function Nuage(host) {
+    var d = T.duo(host), S = G.noir(G.cadre(d[0], 0.86, [-5, 5, -4.3, 4.3], 'Un nuage de gaz se contracte, s\'échauffe et rayonne.')), P = T.cadre(d[1], 0.86, [0, 9, -11.2, 7.4], 'Entropie par atome : la position en perd, la vitesse en gagne, la lumière emporte le reste.');
+    var N = 230, at = [], i, u = 0, ph = 0, tps = 0, grains = [], credit = 0, an;
+    function dir() { var z = 2 * Math.random() - 1, f = TAU * Math.random(), s = Math.sqrt(1 - z * z); return [s * Math.cos(f), s * Math.sin(f), z]; }
+    for (i = 0; i < N; i++) { var rr = Math.cbrt(Math.random()), a = dir(), v = dir(), th; do th = Math.random() * TAU / 4; while (Math.random() > Math.pow(Math.sin(th), 2)); var w = Math.sqrt(1 - rr * rr) * Math.sin(th); at.push({ a: a.map(function (q) { return q * rr; }), v: v.map(function (q) { return q * w; }) }); }
+    at.forEach(function (o) { o.n = 0.6 + 0.8 * Math.random(); });
+    T.etq(P, 'bits par atome', 0.1, 6.9, 's', C.doux);
+    var noms = [['place', 1.7, C.bleu], ['vitesse', 4.5, BRAISE], ['lumière', 7.3, C.ocre]].map(function (q) { T.etq(P, q[0], q[1], -10.5, null, q[2]); return { x: q[1], c: q[2], e: T.etq(P, '', q[1], 1, null, q[2]) }; });
+    function chaud(k) { return k < 0.5 ? mel([190, 70, 50], [255, 176, 84], k * 2) : mel([255, 176, 84], [255, 250, 232], k * 2 - 1); }
+    function dessiner() {
+      var R = Math.pow(2, -3 * u), g = S.ctx, E = G.ech(S), q = 3.5 * R, cl = chaud(u), px = S.W / 10; G.nuit(S);
+      G.eclat(S, 0, 0, (q * 1.5 + 0.9 * u) * px, cl.replace('rgb', 'rgba').replace(')', ',' + (0.16 + 0.75 * u * u).toFixed(2) + ')'), cl.replace('rgb', 'rgba').replace(')', ',0)'));
+      g.fillStyle = cl; at.forEach(function (o) { var c = Math.cos(ph), s = Math.sin(ph), X = q * (o.a[0] * c + o.v[0] * s), Y = q * (o.a[1] * c + o.v[1] * s), Z = o.a[2] * c + o.v[2] * s; g.globalAlpha = 0.6 + 0.35 * Z; g.beginPath(); g.arc(S.px(X), S.py(Y), (1.35 + 0.35 * Z) * o.n * E * (1 - 0.35 * u), 0, TAU); g.fill(); }); g.globalAlpha = 1;
+      grains.forEach(function (o) { var l = 0.85 - 0.25 * o.k, c = Math.cos(o.a), s = Math.sin(o.a); g.globalAlpha = clamp(3 * (1 - o.d / 6.6), 0, 1); G.onde(S, o.d * c, o.d * s, (o.d + l) * c, (o.d + l) * s, 0.11, 1.5 + 3 * o.k, chaud(0.15 + 0.5 * o.k), 1.5 * E); }); g.globalAlpha = 1;
+      T.effacer(P); var h = [-9 * u, 4.5 * u, 4.5 * u], m = S.px(1) - S.px(0);
+      h.forEach(function (v, k) { var o = noms[k], X = P.px(o.x - 0.85), Lg = P.px(1.7) - P.px(0), y0 = P.py(0), y1 = P.py(v), c = P.ctx; c.fillStyle = o.c; c.fillRect(X, Math.min(y0, y1), Lg, Math.abs(y1 - y0)); if (k === 2 && u > 0.02) { var l = c.createLinearGradient(0, y1, 0, y1 - 26); l.addColorStop(0, 'rgba(184,104,10,.55)'); l.addColorStop(1, 'rgba(184,104,10,0)'); c.fillStyle = l; c.fillRect(X, y1 - 26, Lg, 26); } o.e.texte((v < -0.05 ? '−' : v > 0.05 ? '+' : '') + nf(Math.abs(v), 1)); o.e.pose(o.x, k ? -0.9 : 0.9); });
+      T.trait(P, 0.2, 0, 8.8, 0, C.gris, 1.2);
+      dire(info, 'Rayon divisé par ' + b(nf(1 / R, 1)) + ', température multipliée par ' + b(nf(1 / R, 1)) + '.<br>' + (u < 0.01 ? 'Le nuage est vaste et froid. Il commence à rayonner.' : 'Le gaz a perdu ' + b(nf(4.5 * u, 1) + ' bits') + ' par atome, la lumière en a emporté ' + b('au moins autant') + '.'));
+    }
+    var info = T.infos(host, 'Rayon divisé par <b>0,0</b>, température multipliée par <b>0,0</b>.<br>Le gaz a perdu <b>0,0 bits</b> par atome, la lumière en a emporté <b>au moins autant</b>.'), ctl = T.commandes(host), fin = 0;
+    var cu = D.slider(ctl, 'contraction du nuage', 0, 1, 0.005, u, function (x) { return 'rayon ÷ ' + nf(Math.pow(2, 3 * x), 1); }, function (x) { u = x; an.marche(false); dessiner(); }), bs = T.boutons(ctl);
+    an = T.animer(host, function (dt) {
+      if (u < 1) { u = Math.min(1, u + 0.065 * dt); credit += dt * (7 + 9 * u); } else if ((fin += dt) > 4) { fin = 0; u = 0; grains = []; }
+      ph += 0.42 * Math.pow(2, 4.5 * u * 0.72) * dt; while (credit >= 1) { credit--; grains.push({ a: TAU * Math.random(), d: 3.5 * Math.pow(2, -3 * u) * (0.5 + 0.5 * Math.random()), k: u }); }
+      grains.forEach(function (o) { o.d += 3 * dt; }); grains = grains.filter(function (o) { return o.d < 6.6; }); cu.set(u); dessiner();
+    }, bs);
+    if (!an.anime) u = 0.5; dessiner(); T.suivre([S, P], dessiner);
+  }
+
+  /* ================================================================ LE CIEL QUI NOUS NOURRIT
+     Flux absorbé : 240 W/m². Entropie d'un rayonnement thermique : 4/3 du flux divisé par la température de la source. */
+  function Ciel(host) {
+    var S = G.noir(G.cadre(host, 0.52, [0, 16, 0, 8.32], 'La Terre reçoit de la lumière et renvoie de l\'infrarouge.', 680)), soleil = true, vie = 1, L = [], credit = 0, TX = 9.6, TY = 4.16, TR = 1.55, XS = 1.5, an;
+    var e1 = T.etq(S, '', 0.35, 2.3, 's', '#FFE2A0'), e2 = T.etq(S, '', 15.7, 7.7, 'e', '#FFC9BD');
+    function ajoute(t) { L.push(t); }
+    function rendre() { var a = TAU * Math.random(); ajoute({ x: TX + TR * 0.9 * Math.cos(a), y: TY + TR * 0.9 * Math.sin(a), a: a, s: 1 }); }
+    function avancer(dt) {
+      credit += dt * 0.95;
+      if (soleil) while (credit >= 1) { credit--; ajoute({ x: XS + 0.9, y: TY + 1.5 * (Math.random() - 0.5), a: 0, s: 0 }); }
+      else while (credit >= 0.05) { credit -= 0.05; var a = TAU * Math.random(); ajoute({ x: TX + 11 * Math.cos(a), y: TY + 11 * Math.sin(a), a: a + Math.PI, s: -1 }); }
+      L.forEach(function (o) { o.x += 2.9 * dt * Math.cos(o.a); o.y += 2.9 * dt * Math.sin(o.a); });
+      var neuf = 0; L = L.filter(function (o) { var d = Math.hypot(o.x - TX, o.y - TY); if (o.s < 1 && d < TR * 0.8) { neuf += o.s ? 1 : 20; return false; } return o.s < 1 ? true : d < 11; });
+      while (neuf--> 0) attente.push(0.9 * Math.random()); attente = attente.map(function (t) { return t - dt; }).filter(function (t) { if (t <= 0) rendre(); return t > 0; });
+      vie += ((soleil ? 1 : 0) - vie) * Math.min(1, dt * 0.5);
+    }
+    var attente = [];
+    function dessiner() {
+      var g = S.ctx, E = G.ech(S) * 0.62, X = S.px(TX), Y = S.py(TY), R = TR * S.W / 16;
+      if (soleil) { G.nuit(S); G.soleil(S, XS, TY, 0.85); } else G.plein(S, ['#6E2F35', '#7A363A', '#6E2F35']);
+      L.forEach(function (o) { var c = Math.cos(o.a), s = Math.sin(o.a), l = o.s ? 0.62 : 0.95, d = Math.hypot(o.x - TX, o.y - TY); g.globalAlpha = o.s === 1 ? clamp((d - TR * 0.85) / 0.5, 0, 0.9) : 0.95; G.onde(S, o.x - l * c, o.y - l * s, o.x, o.y, o.s ? 0.07 : 0.17, o.s ? 1 : 6, o.s ? '#FF9C86' : '#FFE07A', (o.s ? 1.5 : 2.1) * E); }); g.globalAlpha = 1;
+      G.terre(S, TX, TY, TR); var k = (1 - vie) * 0.86; if (k > 0.01) { g.fillStyle = G.halo(S, X - 0.35 * R, Y - 0.4 * R, 0, 1.6 * R, 'rgba(168,142,128,' + k.toFixed(2) + ')', 'rgba(88,66,62,' + k.toFixed(2) + ')'); g.beginPath(); g.arc(X, Y, R, 0, TAU); g.fill(); }
+      e1.texte(soleil ? 'Soleil, ' + b('5 800 K') : ''); e2.texte(soleil ? 'ciel noir, ' + b('3 K') : 'ciel tiède, ' + b('255 K'));
+      dire(info, 'Reçu : ' + b('240 W/m²') + ', en ' + b(soleil ? '1 photon' : '20 photons') + '. Rendu : ' + b('240 W/m²') + ', en ' + b('20 photons') + '.<br>Entropie exportée : ' + b(soleil ? '1,2 J/K' : 'aucune') + (soleil ? ' par seconde et par mètre carré. Le moulin tourne.' : '. Autant d\'énergie, mais plus de chute : le moulin s\'arrête.'));
+    }
+    var info = T.infos(host, 'Reçu : <b>240 W/m²</b>, en <b>20 photons</b>. Rendu : <b>240 W/m²</b>, en <b>20 photons</b>.<br>Entropie exportée : <b>aucune</b>. Autant d\'énergie, mais plus de chute : le moulin s\'arrête.'), ctl = T.commandes(host), bs = T.boutons(ctl);
+    T.choix(bs, [[true, 'Soleil dans un ciel noir'], [false, 'Ciel partout tiède']], true, function (v) { soleil = v; L = []; attente = []; if (!an.anime) { vie = v ? 1 : 0; for (var k = 0; k < 400; k++) avancer(1 / 60); } dessiner(); });
+    an = T.animer(host, function (dt) { avancer(dt); dessiner(); }, bs); for (var k = 0; k < 400; k++) avancer(1 / 60); dessiner(); T.suivre(S, dessiner);
+  }
+
   /* ================================================================ LE BORD QUI SE RÉPARE
      Coupe d'espace hyperbolique (disque de Poincaré) pavée de pentagones, quatre par sommet. Le bord est fait de douze
      morceaux ; la région lisible depuis les morceaux restants est limitée par les géodésiques les plus courtes
@@ -302,5 +449,5 @@
     an = T.animer(host, function (dt) { u += 0.07 * dt; if (u > 1) u = 0; s.set(u); dessiner(); }, bs); dessiner(); T.suivre([S, P], dessiner);
   }
 
-  T.poser({ 'en-balle': Balle, 'en-pieces': Pieces, 'en-equilibre': Equilibre, 'en-boltzmann': Boltzmann, 'en-moteur': Moteur, 'en-flocon': Flocon, 'en-code': Code, 'en-complexite': Complexite });
+  T.poser({ 'en-balle': Balle, 'en-pieces': Pieces, 'en-equilibre': Equilibre, 'en-boltzmann': Boltzmann, 'en-moteur': Moteur, 'en-flocon': Flocon, 'en-huile': Huile, 'en-billes': Billes, 'en-nuage': Nuage, 'en-ciel': Ciel, 'en-code': Code, 'en-complexite': Complexite });
 })();

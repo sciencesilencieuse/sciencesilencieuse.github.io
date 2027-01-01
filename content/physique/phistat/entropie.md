@@ -2,7 +2,7 @@
 title = "Entropie"
 date = 2021-03-06T14:20:50+01:00
 weight = 7
-csscommun = ["maths.css", "dyn.css", "tqc.css"]
+csscommun = ["maths.css", "dyn.css", "tqc.css", "relatge.css"]
 +++
 
 # Entropie et information
@@ -244,7 +244,124 @@ Quand deux molécules se collent, elles perdent leur liberté, et leur entropie 
 
 Personne n'a dessiné ces cristaux. Ils apparaissent parce que, **tout compté**, l'Univers a plus de micro-états avec eux que sans eux. Gelez une flaque, et vous réchauffez un peu l'air de la nuit.
 
-La vie fait de même, à grande échelle. Le Soleil nous envoie de la lumière visible, et la Terre renvoie vers l'espace autant d'énergie, mais en infrarouge. Pour chaque photon reçu, **une vingtaine** repartent. L'énergie est la même à l'entrée et à la sortie, l'entropie non. Une feuille, un muscle, une pensée se glissent dans cette chute, comme un moulin dans une rivière.
+## L'ordre qui naît tout seul
+
+L'huile se sépare de l'eau, les planètes se forment dans un nuage informe, la vie couvre une planète de forêts. À chaque fois, l'ordre semble apparaître sans payer. Le second principe serait-il pris en défaut&nbsp;?
+
+Jamais. Mais il faut savoir **où regarder**. Le second principe ne parle que du total. Devant un ordre qui naît, cherchez ce qui s'est éparpillé en échange. C'est souvent une chose à laquelle on ne pensait pas.
+
+### L'huile et l'eau
+
+Secouez une vinaigrette, puis attendez. Les gouttes se rejoignent, et l'huile se rassemble. Le mélange paraissait pourtant plus désordonné. On dit que l'huile «&nbsp;n'aime pas&nbsp;» l'eau, mais ses molécules ne la repoussent pas. À température ambiante, la chaleur mise en jeu est même [presque nulle](https://employees.csbsju.edu/hjakubowski/classes/ch331/lipidstruct/LS_1D2_Intro_Hydrophobic_Effect.html).
+
+Il faut regarder **l'eau**. Ses molécules se tiennent entre elles par des liaisons qu'elles font et défont sans cesse, en tournant dans tous les sens. Contre une molécule d'huile, il n'y a rien à tenir de ce côté-là. L'eau voisine doit donc se tourner vers les autres, et beaucoup d'orientations lui sont interdites.
+
+<div class="dyn-fig">
+<div class="fig-titre">La liberté de l'eau rassemble l'huile</div>
+<div class="en-huile"></div>
+<p class="dyn-cap">Un modèle réduit à l'essentiel, sans aucune force. Les molécules d'eau en rose touchent l'huile et ont moins d'orientations possibles. Rendez-leur les douze, et l'huile se disperse.</p>
+</div>
+
+Une goutte d'huile seule gêne toute l'eau qui l'entoure. Deux gouttes accolées en gênent moins que deux gouttes séparées. Il y a donc **plus de micro-états quand l'huile est rassemblée**, et le hasard fait le reste. L'huile se range un peu, l'eau se libère beaucoup. Ensuite seulement, l'huile monte, parce qu'elle est plus légère.
+
+Cet effet *hydrophobe* est l'un des grands architectes du vivant. Il referme les membranes des cellules, et c'est l'une des principales raisons pour lesquelles une protéine se replie, ses parties grasses à l'abri de l'eau.
+
+### Des billes qui se rangent pour être libres
+
+Plus étrange encore. Prenons des billes parfaitement dures, sans attraction, sans colle, sans chaleur à échanger. Il ne reste que leur agitation, et la place.
+
+<div class="dyn-fig">
+<div class="fig-titre">S'aligner pour mieux bouger</div>
+<div class="en-billes"></div>
+<p class="dyn-cap">Les billes bleues ont six voisines bien réparties. Partez de 60&nbsp;%, montez à 76&nbsp;%, et laissez-leur un peu de temps.</p>
+</div>
+
+Dans une foule serrée et désordonnée, chacun est coincé par ses voisins. Dans des rangs réguliers, **chacun retrouve un peu de jeu**. Une bille perd le droit d'être n'importe où, mais elle gagne celui de trembler autour de sa place, et ce second nombre l'emporte. À partir d'un certain remplissage, le cristal offre donc plus de micro-états que le fouillis.
+
+Ce résultat, trouvé sur l'un des premiers ordinateurs en 1957, a surpris tout le monde. En trois dimensions, de petites billes en suspension cristallisent dès qu'elles occupent [environ la moitié du volume](https://arxiv.org/abs/0908.1663). Les reflets de l'opale viennent d'un empilement de ce genre, fait de minuscules billes de silice.
+
+<div class="encadre pieges">
+<div class="encadre-titre">L'ordre que l'on voit, celui que l'on ne voit pas</div>
+
+Ici, l'état le mieux rangé **est** celui de plus haute entropie. Notre œil juge l'alignement des billes, l'entropie compte leurs possibilités. Ce sont deux choses différentes, et c'est la seconde qui décide.
+
+</div>
+
+### Du nuage à la planète
+
+Un gaz enfermé dans une boîte se répand partout. Un nuage entre les étoiles fait l'inverse&nbsp;: il se contracte, et il en sort une étoile et des planètes. La gravité rassemble, c'est entendu. Mais l'entropie&nbsp;?
+
+Comptons en questions par atome, comme des enquêteurs. Quand le rayon du nuage est divisé par deux, son volume l'est par huit&nbsp;: **trois questions de moins** pour savoir où est l'atome. Mais en tombant, les atomes accélèrent. La température double, l'éventail des vitesses s'élargit&nbsp;: **une question et demie de plus** pour savoir à quelle vitesse il va. Le compte n'y est pas. Le gaz a perdu de l'entropie.
+
+<div class="dyn-fig">
+<div class="fig-titre">Un nuage qui s'effondre, et la lumière qui s'en va</div>
+<div class="en-nuage"></div>
+<p class="dyn-cap">Les barres donnent le changement par atome, en bits. La barre dorée est un minimum&nbsp;: la lumière emporte au moins ce que le gaz a perdu, et en réalité bien plus.</p>
+</div>
+
+La différence est partie **en lumière**. Pour se contracter, un nuage doit rayonner. S'il ne pouvait pas briller, il resterait en équilibre, gonflé par sa propre agitation. L'ordre d'une étoile est payé par les photons qu'elle a semés dans le ciel.
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Le compte exact</summary>
+
+Un nuage de gaz tenu par sa gravité obéit au théorème du viriel&nbsp;: son énergie cinétique $K$ et son énergie totale $E$ vérifient $E=-K$. **Perdre de l'énergie l'échauffe.** L'énergie de gravitation varie en $\frac1R$, donc la température aussi.
+
+L'entropie par atome, à une constante près, est celle du gaz parfait&nbsp;:
+
+<p>$$\frac{S}{Nk_B}=\ln V+\tfrac32\ln T=3\ln R-\tfrac32\ln R=\tfrac32\ln R$$</p>
+
+Elle diminue avec le rayon&nbsp;: un bit et demi par atome à chaque division par deux.
+
+L'énergie rayonnée par atome, quand la température monte de $\mathrm dT$, vaut $\tfrac32k\_B\\,\mathrm dT$. Si cette chaleur partait à la température du gaz, elle emporterait $\tfrac32k\_B\frac{\mathrm dT}{T}$, soit **exactement** ce que le gaz a perdu. Or la lumière s'échappe de la surface, bien plus froide que l'intérieur. Elle emporte donc davantage, et l'entropie totale augmente.
+
+Le physicien John Baez propose ce problème [comme une énigme](https://math.ucr.edu/home/baez/entropy.html) sur son site.
+
+</details>
+
+Et les planètes&nbsp;? Le nuage tournait un peu. En se contractant, il tourne plus vite et s'aplatit en disque. Là, des grains se heurtent et se collent. Chaque collision chauffe, chaque caillou chaud rayonne, et l'énergie perdue ne revient pas. La Terre a fini de se ranger en **cédant sa chaleur à la nuit**, et elle continue.
+
+Avec la gravité, l'intuition se renverse. Un gaz étalé partout n'est plus l'état le plus probable, c'est un état rare, prêt à tomber. Le bout de la pente, c'est le trou noir, qui bat tous les records d'entropie. Nous y venons plus loin.
+
+### La vie, un moulin dans la lumière
+
+Un œuf devient une poule. Des molécules éparses s'organisent en cellules, en organes, en chants d'oiseaux. En 1944, Erwin Schrödinger en fait un petit livre, *Qu'est-ce que la vie&nbsp;?*, et répond qu'un être vivant **exporte son entropie**. Il mange de l'énergie de bonne qualité et rend de la chaleur.
+
+Le prix est étonnamment modeste. Vous dissipez environ 8 millions de joules par jour, à 300&nbsp;K, soit 28&nbsp;000&nbsp;J/K. Supposons que l'on veuille ranger toutes les molécules d'un corps de 70&nbsp;kg aussi soigneusement que de l'eau dans un glaçon. Il faudrait payer environ 86&nbsp;000&nbsp;J/K. **Trois jours de repas suffiraient.** Ranger n'est pas ce qui coûte cher. Le plus étonnant, dans la vie, n'est pas son entropie basse, c'est sa complication.
+
+D'où vient cette bonne énergie&nbsp;? Du Soleil, bien sûr. Mais pas pour la raison que l'on croit. La Terre **rend l'énergie qu'elle reçoit**, à moins d'un pour cent près, sinon elle chaufferait sans fin. Ce qu'elle garde, c'est la différence de qualité. Pour chaque photon de lumière visible reçu, une vingtaine de photons infrarouges repartent.
+
+<div class="dyn-fig">
+<div class="fig-titre">Ce n'est pas l'énergie qui nous nourrit</div>
+<div class="en-ciel"></div>
+<p class="dyn-cap">Dans les deux cas, la Terre reçoit autant d'énergie et garde la même température moyenne. Seule change la façon dont cette énergie arrive.</p>
+</div>
+
+Sous un ciel uniformément tiède, la Terre recevrait ses 240 watts par mètre carré, et rien n'y pousserait. Nous vivons d'un **point brûlant dans un ciel noir**. Une feuille, un muscle, une pensée se glissent dans cette chute, comme un moulin dans une rivière.
+
+La vie n'est pas seule à en profiter. Le vent, la pluie, les courants marins tournent au même moulin. Un cyclone est une machine thermique, entre une mer à 27&nbsp;°C et le sommet des nuages à −70&nbsp;°C. Sa forme admirable, son œil et ses spirales durent tant que la chaleur passe. Coupez le courant, tout retombe.
+
+<div class="encadre">
+<div class="encadre-titre">Permettre n'est pas expliquer</div>
+
+Le second principe **autorise** la vie, il ne dit pas comment elle est apparue. Une Terre sans vie exporterait à peu près autant d'entropie. Certains physiciens cherchent une loi plus forte, qui dirait que la matière traversée par de l'énergie tend à s'organiser pour la dissiper. L'idée est séduisante, mais elle reste discutée. Ce que l'on sait bien expliquer, c'est la suite&nbsp;: dès qu'une molécule se copie avec des erreurs, la sélection naturelle fait le tri.
+
+</div>
+
+### Qui paie&nbsp;?
+
+<div class="tableau-large">
+<table class="tab-recap">
+<tr><th>L'ordre qui apparaît</th><th>Ce qui s'éparpille en échange</th></tr>
+<tr><td class="g">un flocon</td><td class="g">la chaleur de solidification, dans l'air froid</td></tr>
+<tr><td class="g">l'huile rassemblée</td><td class="g">les orientations de l'eau</td></tr>
+<tr><td class="g">des billes alignées</td><td class="g">les petits mouvements de chaque bille</td></tr>
+<tr><td class="g">une étoile, une planète</td><td class="g">la lumière et la chaleur rayonnées</td></tr>
+<tr><td class="g">un cyclone</td><td class="g">la chaleur de la mer, rendue en altitude</td></tr>
+<tr><td class="g">un être vivant</td><td class="g">la chaleur du corps, puis l'infrarouge vers l'espace</td></tr>
+</table>
+</div>
+
+L'ordre n'est pas une exception au second principe. Il en est souvent **la conséquence**.
 
 ## L'information qui manque
 
@@ -432,12 +549,16 @@ L'entropie était, dès le départ, une affaire de point de vue&nbsp;: ce que l'
 2. L'entropie est le logarithme du nombre de micro-états. C'est l'information qui nous manque quand on regarde de loin.
 3. La température dit combien d'entropie un joule peut créer. Il en crée beaucoup chez le froid, peu chez le chaud.
 4. L'énergie ne s'use pas, elle perd sa qualité. Un moteur vit de cette chute, et un flocon aussi.
-5. L'entropie d'un trou noir est proportionnelle à l'aire de son horizon. **La gravité limite l'information à la surface.**
-6. Dans les univers où l'on sait calculer, l'intérieur est un hologramme&nbsp;: la profondeur y est une taille, et l'espace un code qui se répare.
+5. L'ordre peut naître tout seul, si quelque chose s'éparpille davantage ailleurs. **Cherchez toujours qui paie.**
+6. L'entropie d'un trou noir est proportionnelle à l'aire de son horizon. **La gravité limite l'information à la surface.**
+7. Dans les univers où l'on sait calculer, l'intérieur est un hologramme&nbsp;: la profondeur y est une taille, et l'espace un code qui se répare.
 
 ## Pour aller plus loin
 
 > Atkins, P. W. *The Second Law*, Scientific American Library (1984).<br>
+Schrödinger, E. *Qu'est-ce que la vie&nbsp;?* (1944).<br>
+Baez, J. «&nbsp;Can Gravity Decrease Entropy?&nbsp;» (2000). [🌐](https://math.ucr.edu/home/baez/entropy.html)<br>
+Carroll, S. «&nbsp;Evolution and the Second Law&nbsp;». [🌐](https://www.discovermagazine.com/the-sciences/evolution-and-the-second-law)<br>
 Collaboration LIGO-Virgo-KAGRA. «&nbsp;GW250114: testing Hawking's area law and the Kerr nature of black holes&nbsp;», *Physical Review Letters* 135, 111403 (2025). [🌐](https://arxiv.org/abs/2509.08054)<br>
 Susskind, L. «&nbsp;The World as a Hologram&nbsp;» (1994). [🌐](https://arxiv.org/abs/hep-th/9409089)<br>
 Ryu, S. et Takayanagi, T. «&nbsp;Holographic Derivation of Entanglement Entropy from AdS/CFT&nbsp;» (2006). [🌐](https://arxiv.org/abs/hep-th/0603001)<br>

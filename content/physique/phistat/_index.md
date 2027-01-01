@@ -40,6 +40,7 @@ C'est la mission de la <b>physique statistique</b> que de construire le pont ent
   <a href="./entropie/#compter-les-possibles" class="math-btn">Compter les possibles</a>
   <a href="./entropie/#la-température-ou-le-prix-dun-joule" class="math-btn">La température</a>
   <a href="./entropie/#le-chaos-bâtisseur" class="math-btn">Le chaos bâtisseur</a>
+  <a href="./entropie/#lordre-qui-naît-tout-seul" class="math-btn">L'ordre spontané</a>
   <a href="./entropie/#linformation-qui-manque" class="math-btn">Shannon</a>
   <a href="./entropie/#trous-noirs-lentropie-sécrit-en-surface" class="math-btn">Trous noirs</a>
   <a href="./entropie/#lhologramme" class="math-btn">L'hologramme</a>
