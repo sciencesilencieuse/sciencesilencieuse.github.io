@@ -237,9 +237,25 @@ Une particule est en $x\'$ à l'instant $t\'$. Quelle est l'amplitude de la trou
 
 </div>
 
-La fonction $\theta$ vaut 0 avant, 1 après&nbsp;: rien ne sort avant d'être entré. En dérivant, la marche de $\theta$ donne un $\delta(t-t\')$, et l'on trouve
+Cette définition n'est que la question, mise en formule. L'état $\vert x\'\rangle$ est une particule placée en $x\'$. L'opérateur ${\mathrm{e}}^{-{\mathrm{i}}\hat{H}(t-t\')}$ la laisse évoluer pendant la durée écoulée, et $\langle x\vert$ demande l'amplitude de la trouver en $x$. La fonction $\theta$ vaut 0 avant $t\'$ et 1 après&nbsp;: rien ne sort avant d'être entré. Quant au $-{\mathrm{i}}$, il va se justifier tout seul.
+
+Est-ce bien une fonction de Green&nbsp;? Il faudrait pour cela que $G^+$ soit la réponse à un coup unité. Cherchons donc l'équation qu'il vérifie. Notons $K$ l'amplitude seule, sans $\theta$ ni $-{\mathrm{i}}$. Si l'on fixe le départ et que l'on fait varier $x$ et $t$, $K(x,t)$ est tout simplement une fonction d'onde&nbsp;: celle d'une particule qui, à l'instant $t\'$, était concentrée en $x\'$. Elle obéit à l'équation de Schrödinger, comme toutes les autres, et l'on connaît son point de départ&nbsp;:
+
+<p>$${\mathrm{i}}\,\partial_t K = \hat{H}K \qquad\quad K(x,t') = \langle x\vert x'\rangle = \delta(x-x')$$</p>
+
+Après $t\'$, l'opérateur ${\mathrm{i}}\\,\partial\_t-\hat{H}$ appliqué à $G^+$ donne donc zéro. Avant $t\'$ aussi, puisque $G^+$ y est nul. Tout se joue à l'instant $t\'$, où $G^+$ passe d'un coup de rien à un pic en $x\'$.
+
+Quelle est la dérivée d'une marche&nbsp;? Versez d'un coup un litre d'eau dans une bassine. Le niveau fait une marche. Le débit, qui est la dérivée du niveau, est nul tout le temps, sauf pendant un instant très bref où il est énorme, et au total il est passé un litre. C'est un pic d'aire 1&nbsp;: la dérivée de $\theta(t-t\')$ est $\delta(t-t\')$.
+
+Il ne reste qu'à dériver le produit ${G^+=-{\mathrm{i}}\\,\theta K}$, en notant que ${\mathrm{i}}\times(-{\mathrm{i}})=1$&nbsp;:
+
+<p>$$\begin{aligned}{\mathrm{i}}\,\partial_t G^+ &= \delta(t-t')\,K + \theta\,\partial_t K\\ &= \delta(t-t')\,\delta(x-x') + \hat{H}G^+\end{aligned}$$</p>
+
+Dans le premier terme, le pic ne retient que la valeur de $K$ à l'instant $t\'$, c'est-à-dire ${\delta(x-x\')}$. Dans le second, l'équation de Schrödinger remplace $\partial\_t K$ par $-{\mathrm{i}}\hat{H}K$, et l'on reconnaît $\hat{H}G^+$. Faisons-le passer à gauche&nbsp;:
 
 <p>$$\left({\mathrm{i}}\,\partial_t-\hat{H}\right)G^+ = \delta(t-t')\,\delta(x-x')$$</p>
+
+À droite, voilà le coup unité&nbsp;: à l'instant $t\'$, on dépose une particule en $x\'$. Le reste du temps, on ne touche à rien, et l'onde suit Schrödinger. Le $-{\mathrm{i}}$ de la définition ne servait qu'à cela&nbsp;: compenser le ${\mathrm{i}}$ de l'équation, pour que le coup vaille exactement 1.
 
 Le propagateur est donc **la fonction de Green de l'équation de Schrödinger**. Il connaît toute la dynamique&nbsp;: si l'on sait où va chaque point, on sait où va n'importe quelle fonction d'onde.
 
