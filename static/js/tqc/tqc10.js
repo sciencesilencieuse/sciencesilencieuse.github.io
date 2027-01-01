@@ -27,7 +27,7 @@
   }
 
   function Kink(host) {
-    var N = 600, L = 30, dx = 2 * L / N, u = new Float64Array(N + 1), w = new Float64Array(N + 1), mode = 'p', vit = 0.3, t = 0, xs = [], i;
+    var N = 600, L = 30, dx = 2 * L / N, u = new Float64Array(N + 1), w = new Float64Array(N + 1), mode = 'p', vit = 0.3, t = 0, H = 0.025, reste = 0, xs = [], i;
     var S = T.cadre(host, 0.46, [-L * 0.72, L * 0.72, -1.95, 1.95], 'Champ en fonction de la position.', 620), info = T.infos(host), ctl = T.commandes(host);
     T.etq(S, '<span class="sym">+<i>v</i></span>', -21, 1.18, 's', C.doux); T.etq(S, '<span class="sym">−<i>v</i></span>', -21, -1.25, 's', C.doux); for (i = 0; i <= N; i++) xs.push(-L + i * dx);
     // unités où U = (1 − φ²)²/2·½ : φ'' = −φ(1−φ²)·... profil tanh(x/√2)
@@ -38,10 +38,11 @@
         else { a = Math.tanh(k * (x + 9)); u[i] = a; w[i] = -vit * k * (1 - a * a); } }
     }
     function pas(dt) {
-      var tot = dt * 7, n = Math.ceil(tot / (0.5 * dx)), h = tot / n, k, i, f; t += tot;
-      for (k = 0; k < n; k++) {
-        for (i = 1; i < N; i++) { f = (u[i + 1] - 2 * u[i] + u[i - 1]) / (dx * dx) + u[i] * (1 - u[i] * u[i]); w[i] += h * f; }
-        for (i = 1; i < N; i++) { var b = Math.min(i, N - i) / 60; if (b < 1) w[i] *= 1 - 0.12 * (1 - b) * (1 - b); u[i] += h * w[i]; }
+      var i, f; reste += dt * 7;
+      while (reste >= H) {      // pas de calcul fixe : s'il changeait d'une image à l'autre, la courbe se couvrirait de dents de scie
+        reste -= H; t += H;
+        for (i = 1; i < N; i++) { f = (u[i + 1] - 2 * u[i] + u[i - 1]) / (dx * dx) + u[i] * (1 - u[i] * u[i]); w[i] += H * f; }
+        for (i = 1; i < N; i++) { var b = Math.min(i, N - i) / 60; if (b < 1) w[i] *= 1 - 0.075 * (1 - b) * (1 - b); u[i] += H * w[i]; }
         u[0] = u[1]; u[N] = u[N - 1];
       }
       dessiner();
