@@ -19,10 +19,11 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/meca.svg" alt="" width="120" height="120"></span>
 <h3><a href="./meca/">Mécanique</a></h3>
 </div>
-<div class="carte-texte">De l'énergie cinétique au principe de moindre action&nbsp;: Galilée, Hamilton, les paraboles et la force de Coriolis.</div>
+<div class="carte-texte">Comment les choses bougent, et pourquoi ce chemin-là plutôt qu'un autre.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./meca/energie/" class="math-btn">Énergie et travail</a>
+  <a href="./meca/couple/" class="math-btn">Moment d'une force</a>
   <a href="./meca/action/" class="math-btn">Moindre action</a>
   <a href="./meca/hamilton/" class="math-btn">Vers Hamilton</a>
   <a href="./meca/paraboles/" class="math-btn">Paraboles</a>
@@ -37,7 +38,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/electromag.svg" alt="" width="120" height="120"></span>
 <h3><a href="./electromag/">Électromagnétisme</a></h3>
 </div>
-<div class="carte-texte">Le rayonnement d'une charge accélérée, le vecteur de Poynting, l'allumage d'une ampoule au bout de fils très longs, des arcs électriques, un filet d'eau dévié, l'expérience de Faroux et la loi des mailles en présence d'induction.</div>
+<div class="carte-texte">Le mouvement des charges et ce que cela provoque.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./electromag/rayonnement/" class="math-btn">Rayonnement</a>
@@ -57,7 +58,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/optique.svg" alt="" width="120" height="120"></span>
 <h3><a href="./optique/">Optique</a></h3>
 </div>
-<div class="carte-texte">La lumière qui se courbe, se disperse et vibre&nbsp;: arcs-en-ciel, lentilles et polarisation.</div>
+<div class="carte-texte">Ce qui arrive à la lumière quand elle traverse la matière.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./optique/arcs-en-ciel/" class="math-btn">Arcs-en-ciel</a>
@@ -72,7 +73,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/relatres.svg" alt="" width="120" height="120"></span>
 <h3><a href="./relatres/">Relativité restreinte</a></h3>
 </div>
-<div class="carte-texte">L'espace-temps vu par la géométrie&nbsp;: cônes de lumière, paradoxe des jumeaux, masse du photon, champ magnétique.</div>
+<div class="carte-texte">Tout ce qui découle d'une vitesse de la lumière identique pour tous.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./relatres/geometrie/" class="math-btn">Géométrie</a>
@@ -89,7 +90,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/relatge.svg" alt="" width="120" height="120"></span>
 <h3><a href="./relatge/">Relativité générale</a></h3>
 </div>
-<div class="carte-texte">La gravitation comme géométrie de l'espace-temps, à la manière de Wheeler&nbsp;: le bord d'un bord est vide.</div>
+<div class="carte-texte">Quand la gravitation devient la forme de l'espace-temps.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./relatge/equivalence/" class="math-btn">Principe d'équivalence</a>
@@ -109,7 +110,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/quantique.svg" alt="" width="120" height="120"></span>
 <h3><a href="./quantique/">Mécanique quantique</a></h3>
 </div>
-<div class="carte-texte">Ses fondements et ses énigmes&nbsp;: la théorie-jouet de Spekkens, EPR et la non-localité, la contextualité, la décohérence.</div>
+<div class="carte-texte">Une théorie qui marche à merveille, et dont on discute encore le sens.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./quantique/fondations/" class="math-btn">Notions fondamentales</a>
@@ -130,7 +131,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/tqc.svg" alt="" width="120" height="120"></span>
 <h3><a href="./tqc/">Théorie quantique des champs</a></h3>
 </div>
-<div class="carte-texte">La théorie testée avec la plus grande précision, de l'oscillateur harmonique à l'électrodynamique quantique.</div>
+<div class="carte-texte">Les particules vues comme les vibrations d'un champ.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./tqc/oh/" class="math-btn">Oscillateur harmonique</a>
@@ -145,12 +146,12 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/phistat.svg" alt="" width="120" height="120"></span>
 <h3><a href="./phistat/">Thermodynamique et physique statistique</a></h3>
 </div>
-<div class="carte-texte">Du désordre des molécules aux lois macroscopiques&nbsp;: entropie, information, transitions de phase.</div>
+<div class="carte-texte">Comment la foule des molécules fait naître les lois de la chaleur.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./phistat/phistat/" class="math-btn">Physique statistique</a>
   <a href="./phistat/entropie/" class="math-btn">Entropie</a>
-  <a href="./phistat/landauer/" class="math-btn">Information</a>
+  <a href="./phistat/landauer/" class="math-btn">Démon de Maxwell</a>
   <a href="./phistat/chgt/" class="math-btn">Transitions de phase</a>
   <a href="./phistat/effu/" class="math-btn">Effusivité</a>
 </div>
@@ -162,7 +163,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/chaos.svg" alt="" width="120" height="120"></span>
 <h3><a href="./chaos/">Chaos</a></h3>
 </div>
-<div class="carte-texte">Attracteur de Lorenz, fractales et sensibilité aux conditions initiales&nbsp;: un désordre très organisé. Et la naissance des formes du vivant.</div>
+<div class="carte-texte">Des règles très simples, des résultats inattendus.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./chaos/dynamique/" class="math-btn">Systèmes dynamiques</a>
@@ -180,7 +181,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/fluides.svg" alt="" width="120" height="120"></span>
 <h3><a href="./fluides/">Mécanique des fluides</a></h3>
 </div>
-<div class="carte-texte">Reynolds, Strouhal, Froude, Mach, Weber, Bond, Péclet, Rayleigh&nbsp;: les termes des équations que comparent les nombres sans dimension, et les régimes qu'ils séparent, en simulations. Et les tuyères, où un gaz franchit la vitesse du son.</div>
+<div class="carte-texte">Tout ce qui coule ou qui souffle, de la goutte d'eau à l'atmosphère.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./fluides/adimensionnes/" class="math-btn">Nombres sans dimension</a>
@@ -197,6 +198,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
   <a href="./fluides/tuyeres/#le-flux-de-masse-est-maximal-à-la-vitesse-du-son" class="math-btn">Flux maximal à Mach 1</a>
   <a href="./fluides/tuyeres/#tuyère-convergente-le-débit-se-bloque" class="math-btn">Blocage du débit</a>
   <a href="./fluides/tuyeres/#la-tuyère-de-laval" class="math-btn">Tuyère de Laval</a>
+  <a href="./fluides/cellules/" class="math-btn">Cellules atmosphériques</a>
 </div>
 </div>
 </div>
@@ -206,7 +208,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/physique/jeux.svg" alt="" width="120" height="120"></span>
 <h3><a href="./jeux/">Curiosités</a></h3>
 </div>
-<div class="carte-texte">Des jouets qui défient l'intuition&nbsp;: la toupie tippe-top, l'anagyre, le disque d'Euler, la Powerball, l'oiseau buveur.</div>
+<div class="carte-texte">Des jouets qui défient l'intuition.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./jeux/gyroscope/" class="math-btn">Pousser un objet qui tourne</a>
