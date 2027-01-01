@@ -15,11 +15,16 @@ const ombrer = m => { m.castShadow = m.receiveShadow = true; return m; };
 
 /* ---------------------------------------------------------------- la balle et la table */
 function Balle(host) {
-  const F = figure(host, { label: 'Une balle rebondit sur une table qui monte et descend', ratio: 0.6, hMax: 330, largeur: 520, min: [-1.9, -1.3, -1.4], max: [1.9, 1.3, 3.9], cible: [0, 0, 1.2], elev: 12, azim: 18 }); if (!F) return;
+  const F = figure(host, { label: 'Une balle rebondit sur une table qui monte et descend', ratio: 0.64, hMax: 370, largeur: 560, min: [-1.9, -1.3, -2.1], max: [1.9, 1.3, 3.9], cible: [0, 0, 0.9], elev: 12, azim: 18 }); if (!F) return;
   tamiser(F);
-  const table = new THREE.Group(), plateau = ombrer(new THREE.Mesh(new THREE.BoxGeometry(3.2, 2, 0.2), mat('#7FA8C9'))), tige = ombrer(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 2.2, 24), mat('#94A3B8', { metalness: 0.4 }))); F.monde.add(table);
-  plateau.position.z = -0.1; tige.rotation.x = Math.PI / 2; tige.position.z = -1.3; table.add(plateau, tige);
-  const socle = ombrer(new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.35, 32), mat('#475569'))); socle.rotation.x = Math.PI / 2; socle.position.z = -1.9; F.monde.add(socle);
+  /* pièce tournée autour de la verticale ; profil : suite de [rayon, hauteur] */
+  const tour = (parent, profil, m) => { const o = ombrer(new THREE.Mesh(new THREE.LatheGeometry(profil.map(q => new THREE.Vector2(q[0], q[1])), 64), m)); o.rotation.x = Math.PI / 2; parent.add(o); return o; };
+  const table = new THREE.Group(), plateau = ombrer(new THREE.Mesh(new THREE.BoxGeometry(3.2, 2, 0.2), mat('#7FA8C9'))), FOND = -1.95; F.monde.add(table); plateau.position.z = -0.1; table.add(plateau);
+  const acier = mat('#CBD5E1', { metalness: 0.55, roughness: 0.25 }), fonte = mat('#55657A', { roughness: 0.55 }), joint = mat('#1E293B', { roughness: 0.8 });
+  tour(table, [[0.16, -0.4], [0.18, -0.34], [0.24, -0.27], [0.42, -0.24], [0.45, -0.22], [0.45, -0.2]], fonte);          // bride sous le plateau
+  const tige = tour(F.monde, [[0.13, 0], [0.13, 1]], acier); tige.position.z = FOND;                                       // tige : elle coulisse dans le fourreau
+  tour(F.monde, [[0, -2.1], [0.82, -2.1], [0.85, -2.08], [0.85, -2.02], [0.82, -1.99], [0.46, -1.96], [0.34, -1.9], [0.28, -1.8], [0.27, -1.5], [0.27, -1.47], [0.32, -1.45], [0.33, -1.43], [0.33, -1.37], [0.31, -1.345], [0.2, -1.335]], fonte);
+  tour(F.monde, [[0.21, -1.345], [0.21, -1.32], [0.19, -1.305], [0.13, -1.3]], joint);
   const R = 0.3, balle = ombrer(bille(F.monde, R, '#C2255C', { roughness: 0.3 }));
   const L = 52, G = T.cadre(host, w => w < 480 ? 0.42 : 0.26, [-L, 2, -1.4, 3.9], 'Hauteur de la balle et de la table au cours du temps', 640); T.etq(G, 'balle', -L + 0.5, 3.6, 's', C.rose); T.etq(G, 'table', -L + 0.5, -1.15, 's', C.bleu);
   const info = T.infos(host, 'Aucun rythme&nbsp;: les rebonds ne se répètent jamais.'), ctl = T.commandes(host), gr = T.grille(ctl), b = T.boutons(ctl);
@@ -41,7 +46,7 @@ function Balle(host) {
     const ph = vol.ph + (t - vol.t0); h.push([t, Math.max(haut(t - vol.t0), Math.sin(ph)), Math.sin(ph)]); while (h.length && h[0][0] < t - L) h.shift(); while (rebonds.length && rebonds[0][0] < t - L) rebonds.shift();
   }
   function dessiner() {
-    const q = h[h.length - 1]; if (!q) return; table.position.z = q[2]; const ecr = clamp((q[1] - q[2]) * 2.2, 0, 1); balle.scale.set(1.12 - 0.12 * ecr, 1.12 - 0.12 * ecr, 0.8 + 0.2 * ecr); balle.position.z = q[1] + R * balle.scale.z;
+    const q = h[h.length - 1]; if (!q) return; table.position.z = q[2]; tige.scale.y = q[2] - 0.3 - FOND; const ecr = clamp((q[1] - q[2]) * 2.2, 0, 1); balle.scale.set(1.12 - 0.12 * ecr, 1.12 - 0.12 * ecr, 0.8 + 0.2 * ecr); balle.position.z = q[1] + R * balle.scale.z;
     T.effacer(G); T.trait(G, -L, 0, 2, 0, '#E2E8F0', 1); const xs = h.map(a => a[0] - t); T.courbe(G, xs, h.map(a => a[2]), C.bleu, 1.4); T.courbe(G, xs, h.map(a => a[1]), C.rose, 2); T.rond(G, 0, q[1], 4.5, C.rose, '#fff');
   }
   T.animer(host, dt => { const n = 3; for (let k = 0; k < n; k++) avancer(dt * 7.5 / n); dessiner(); }, b); T.suivre(G, dessiner); neuf();
@@ -51,36 +56,58 @@ function Balle(host) {
 function Pate(host) {
   const W = 2.6, H = 1, P = 1.5, F = figure(host, { label: 'Une pâte à deux couleurs que l\'on étire puis que l\'on replie sur elle-même', ratio: 0.52, hMax: 340, largeur: 640, min: [-W, -P / 2, 0], max: [W, P / 2, 1.5], cible: [0, 0, 0.55], elev: 18, azim: 14 }); if (!F) return;
   tamiser(F);
-  let n = 0, u = 3, grains;                                     // u : 0 à 1 on étire, 1 à 2 on replie, 2 à 3 on recentre
-  const cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = 1024; cv.height = 256;
+  let n = 0, u = 3, grains, avantPli, peinte = -1;                // u : 0 à 1 on étire, 1 à 2 on replie, 2 à 3 on recentre
+  const cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = 96; cv.height = 256;
   const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.minFilter = THREE.LinearFilter; tx.generateMipmaps = false;
   const m = mat('#ffffff', { map: tx, roughness: 0.75, envMapIntensity: 0.6 }), COUL = ['#C2447A', '#F6D9A8'];
-  // couleur de la pâte en (x, z) après k replis : on remonte à la pâte de départ
-  function avant(x, z, k) { while (k-- > 0) { if (z < 0.5) { x /= 2; z *= 2; } else { x = 1 - x / 2; z = 2 * (1 - z); } } return z < 0.5 ? 0 : 1; }
-  function peindre() { const N = 1 << n; for (let j = 0; j < 256; j++) { g.fillStyle = COUL[avant(0.3, (255.5 - j) / 256, n)]; g.fillRect(0, j, 1024, 1); } void N; tx.needsUpdate = true; }
-  /* moitié de la pâte : x de a à b (0 à 1), posée autour de la charnière */
-  function moitie(a, b) {
-    const x0 = (a - 0.5) * W, x1 = (b - 0.5) * W, y = P / 2, pos = [], nor = [], uv = [], ix = [];
-    const face = (pts, nn, uvs) => { const k = pos.length / 3; pts.forEach((p, i) => { pos.push(...p); nor.push(...nn); uv.push(...uvs[i]); }); ix.push(k, k + 1, k + 2, k, k + 2, k + 3); };
-    face([[x0, -y, 0], [x1, -y, 0], [x1, -y, H], [x0, -y, H]], [0, -1, 0], [[a, 0], [b, 0], [b, 1], [a, 1]]); face([[x1, y, 0], [x0, y, 0], [x0, y, H], [x1, y, H]], [0, 1, 0], [[b, 0], [a, 0], [a, 1], [b, 1]]);
-    face([[x0, -y, H], [x1, -y, H], [x1, y, H], [x0, y, H]], [0, 0, 1], [[a, 0.999], [b, 0.999], [b, 0.999], [a, 0.999]]); face([[x0, y, 0], [x1, y, 0], [x1, -y, 0], [x0, -y, 0]], [0, 0, -1], [[a, 0.001], [b, 0.001], [b, 0.001], [a, 0.001]]);
-    if (a === 0) face([[x0, y, 0], [x0, -y, 0], [x0, -y, H], [x0, y, H]], [-1, 0, 0], [[0, 0], [0, 0], [0, 1], [0, 1]]); if (b === 1) face([[x1, -y, 0], [x1, y, 0], [x1, y, H], [x1, -y, H]], [1, 0, 0], [[1, 0], [1, 0], [1, 1], [1, 1]]);
-    const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); q.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); q.setIndex(ix); return ombrer(new THREE.Mesh(q, m));
+  /* couleurs à la hauteur z (0 à 1) après k replis : dans la pâte, sur le bout gauche (la coupe), sur le bout droit (le pli, fait de la couche du dessous) */
+  const dedans = (z, k) => { while (k-- > 0) z = z < 0.5 ? 2 * z : 2 * (1 - z); return z < 0.5 ? 0 : 1; }, droit = (z, k) => k ? 0 : dedans(z, 0), gauche = (z, k) => !k ? dedans(z, 0) : z < 0.5 ? gauche(2 * z, k - 1) : droit(2 * (1 - z), k - 1);
+  function peindre(k) { if (k === peinte) return; peinte = k; for (let j = 0; j < 256; j++) { const z = (255.5 - j) / 256; [dedans, gauche, droit].forEach((c, i) => { g.fillStyle = COUL[c(z, k)]; g.fillRect(32 * i, j, 32, 1); }); } tx.needsUpdate = true; }
+  /* La pâte est une bande repérée par s (0 à 1, le long) et w (0 à 1, dans l'épaisseur).
+     Étirée, elle mesure 2W sur E ; on soulève le bout droit et on le ramène par-dessus : le pli,
+     un demi-tour, recule du bout vers le milieu (f de 0 à 1). À la fin, les deux moitiés se touchent et le pli a la longueur LP à mi-épaisseur. */
+  const E = H / 2, LP = Math.PI * E / 2, S0 = -LP / 2, CENTRE = (W - S0 - E) / 2;
+  const debut = f => W + (S0 - W) * f, rayon = f => E / 2 + 0.13 * Math.sin(Math.PI * f);
+  function pli(s, w, f) {
+    const c = (s - 0.5) * 2 * W, a = debut(f); if (c <= a) return [c, w * E];
+    const R = rayon(f), ph = Math.min(Math.PI, (c - a) / R), r = R + E / 2 - w * E, d = Math.max(0, c - a - Math.PI * R); return [a + r * Math.sin(ph) - d, E / 2 + R - r * Math.cos(ph)];
   }
-  const tout = new THREE.Group(), pivot = new THREE.Group(), ga = moitie(0, 0.5), dr = moitie(0.5, 1); F.monde.add(tout); tout.add(ga, pivot); pivot.add(dr);
+  const EPS = LP / 48, carre = (s, w) => { const c = (s - 0.5) * 2 * W; return [-Math.max(0, Math.abs(c) - EPS) * W / (W - EPS), c < 0 ? w * E : 2 * E - w * E]; };
+  let forme;                                                      // forme(s, w) : position [x, z] dans la tranche
+  /* tranches où la bande est calculée : serrées dans le pli */
+  function tranches(f) { const a = 0.5 + debut(f) / (2 * W), b = Math.min(1, a + Math.PI * rayon(f) / (2 * W)), l = []; for (let i = 0; i <= 12; i++) l.push(a * i / 12); for (let i = 0; i < 24; i++) l.push(a + (b - a) * (i + 0.5) / 24); for (let i = 0; i <= 12; i++) l.push(b + (1 - b) * i / 12); return l; }
+  const NS = 50, NW = 8, bande = (() => {
+    const q = new THREE.BufferGeometry(), N = 2 * NS * (NW + 1) + 4 * NS + 8, pos = new Float32Array(3 * N), nor = new Float32Array(3 * N), uv = new Float32Array(2 * N), ix = [], y = P / 2; let k = 0;
+    const quad = (a, b, c, d) => ix.push(a, b, c, a, c, d), teinte = (v, w) => { uv[2 * k] = (v + 0.5) / 3; uv[2 * k + 1] = clamp(w, 0.002, 0.998); k++; };
+    [0, 1].forEach(dos => { const o = k; for (let i = 0; i < NS; i++) for (let j = 0; j <= NW; j++) { nor[3 * k + 1] = dos ? 1 : -1; teinte(0, j / NW); } for (let i = 0; i < NS - 1; i++) for (let j = 0; j < NW; j++) { const a = o + i * (NW + 1) + j, b = a + NW + 1; dos ? quad(b, a, a + 1, b + 1) : quad(a, b, b + 1, a + 1); } });
+    [0, 1].forEach(w => { const o = k; for (let i = 0; i < NS; i++) { teinte(0, w); teinte(0, w); } for (let i = 0; i < NS - 1; i++) { const a = o + 2 * i; w ? quad(a, a + 2, a + 3, a + 1) : quad(a + 1, a + 3, a + 2, a); } });
+    [0, 1].forEach(b => { const o = k; teinte(1 + b, 0); teinte(1 + b, 0); teinte(1 + b, 1); teinte(1 + b, 1); b ? quad(o, o + 1, o + 3, o + 2) : quad(o + 1, o, o + 2, o + 3); });
+    q.setAttribute('position', new THREE.BufferAttribute(pos, 3)); q.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); q.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); q.setIndex(ix);
+    const o = ombrer(new THREE.Mesh(q, m)); o.frustumCulled = false; F.monde.add(o);
+    return { tracer(f) {
+      let k = 0, t0 = [1, 0]; const met = (p, yy, nx, nz) => { pos[3 * k] = p[0]; pos[3 * k + 1] = yy; pos[3 * k + 2] = p[1]; if (nx !== undefined) { nor[3 * k] = nx; nor[3 * k + 2] = nz; } k++; };
+      const G = tranches(f).map(s => { const l = []; for (let j = 0; j <= NW; j++) l.push(forme(s, j / NW)); return l; }), M = G.map(l => l[NW / 2]), tg = M.map((_, i) => { const a = M[Math.max(0, i - 1)], b = M[Math.min(NS - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L > 1e-6) t0 = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; return t0; });
+      [-y, y].forEach(yy => G.forEach(l => l.forEach(p => met(p, yy))));
+      [0, 1].forEach(w => G.forEach((l, i) => { const e = w ? 1 : -1; [-y, y].forEach(yy => met(l[w * NW], yy, -e * tg[i][1], e * tg[i][0])); }));
+      [0, 1].forEach(b => { const i = b * (NS - 1), e = b ? 1 : -1; [0, NW].forEach(j => [-y, y].forEach(yy => met(G[i][j], yy, e * tg[i][0], e * tg[i][1]))); });
+      q.attributes.position.needsUpdate = q.attributes.normal.needsUpdate = true;
+    } };
+  })();
   const bs = [bille(F.monde, 0.075, '#0B4F7C'), bille(F.monde, 0.075, '#2F9E44')];
   const info = T.infos(host, 'Repli 6&nbsp;: 64 couches. Les deux grains sont 64 fois plus loin qu\'au départ.'), b = T.boutons(T.commandes(host));
   const bn = D.bouton(b, 'Étirer et replier', () => { if (u < 3 || n > 5) return; u = 0; an.anime = true; D.lancer(); }); D.bouton(b, '↺ Nouvelle pâte', neuve);
-  function neuve() { n = 0; u = 3; grains = [[0.303, 0.3], [0.313, 0.3]]; peindre(); dire(); poser(); }
+  function neuve() { n = 0; u = 3; grains = avantPli = [[0.303, 0.3], [0.313, 0.3]]; dire(); poser(); }
   function dire() { const d = Math.abs(grains[0][0] - grains[1][0]) / 0.01; info.innerHTML = fr(n ? 'Repli ' + n + ' : ' + (1 << n) + ' feuillets. Les deux grains sont environ ' + Math.round(d) + ' fois plus loin l\'un de l\'autre qu\'au départ.' : 'Deux couleurs, et deux grains de poivre presque au même endroit.'); bn.disabled = n > 5; bn.style.opacity = n > 5 ? 0.45 : 1; }
   const dx = x => x * x * (3 - 2 * x);
   function poser() {
-    const e = dx(clamp(u, 0, 1)), f = dx(clamp(u - 1, 0, 1)), r = dx(clamp(u - 2, 0, 1)), sx = u >= 3 ? 1 : 1 + e, sz = u >= 3 ? 1 : 1 - e / 2, a = u >= 3 ? 0 : Math.PI * f, dec = u >= 3 ? 0 : r * W / 2, top = H * sz;
-    ga.scale.set(sx, 1, sz); dr.scale.set(sx, 1, sz); pivot.position.set(0, 0, top); pivot.rotation.y = -a; dr.position.z = -top; tout.position.x = dec;
-    grains.forEach((q, i) => { let X = (q[0] - 0.5) * W * sx, Z = q[1] * H * sz; if (X > 0 && a) { const c = Math.cos(a), s = Math.sin(a), z = Z - top; const X2 = X * c - z * s, Z2 = top + X * s + z * c; X = X2; Z = Z2; } bs[i].position.set(X + dec, -P / 2, Z); });
+    const repos = u >= 3, e = repos ? 0 : dx(clamp(u, 0, 1)), f = repos ? 0 : dx(clamp(u - 1, 0, 1)), dec = repos ? 0 : dx(clamp(u - 2, 0, 1)) * CENTRE, sx = 1 + e, sz = 1 - e / 2, plie = n > 0 && (repos || u < 1);
+    // tant qu'on étire, on garde la bande du tour précédent, pliée, dont le bout rond s'aplatit
+    if (plie) forme = (s, w) => { const a = pli(s, w, 1), b = carre(s, w); return [sx * (a[0] + CENTRE + (b[0] + W / 2 - a[0] - CENTRE) * e), sz * (a[1] + (b[1] - a[1]) * e)]; };
+    else if (repos || u < 1) forme = (s, w) => [(s - 0.5) * W * sx, w * H * sz]; else forme = (s, w) => { const a = pli(s, w, f); return [a[0] + dec, a[1]]; };
+    peindre(plie ? n - 1 : n); bande.tracer(plie ? 1 : f); (plie ? avantPli : grains).forEach((q, i) => { const p = forme(q[0], q[1]); bs[i].position.set(p[0], -P / 2, p[1]); });
   }
   const an = T.animer(host, dt => {
-    if (u < 3) { u += dt * (T.calme ? 9 : 0.95); if (u >= 3) { u = 3; grains = grains.map(q => q[0] < 0.5 ? [2 * q[0], q[1] / 2] : [2 - 2 * q[0], 1 - q[1] / 2]); n++; peindre(); dire(); } poser(); } else an.anime = false;
+    if (u < 3) { u += dt * (T.calme ? 9 : 0.95); if (u >= 3) { u = 3; avantPli = grains; grains = grains.map(q => q[0] < 0.5 ? [2 * q[0], q[1] / 2] : [2 - 2 * q[0], 1 - q[1] / 2]); n++; dire(); } poser(); } else an.anime = false;
   }, null, false);
   neuve();
 }
@@ -88,7 +115,7 @@ function Pate(host) {
 /* ---------------------------------------------------------------- Rössler : le ruban */
 const BLEUROSE = degrade('#0B4F7C', '#3C8DBC', '#E8C46A', '#C2447A');
 function Ruban(host) {
-  const NV = 120, PT = 180, TOURS = 2, k = 0.1, F = figure(host, { label: 'Un ruban d\'états voisins emporté par le système de Rössler : il s\'étale, se dresse et se rabat sur lui-même', ratio: 0.66, hMax: 440, min: [-1.05, -1.1, 0], max: [1.25, 0.95, 2], cible: [0.1, -0.05, 0.75], elev: 26, azim: -28 }); if (!F) return;
+  const NV = 240, PT = 240, TOURS = 2, k = 0.1, F = figure(host, { label: 'Un ruban d\'états voisins emporté par le système de Rössler : il s\'étale, se dresse et se rabat sur lui-même', ratio: 0.66, hMax: 440, min: [-1.05, -1.1, 0], max: [1.25, 0.95, 2], cible: [0.1, -0.05, 0.75], elev: 26, azim: -28 }); if (!F) return;
   tamiser(F);
   const f = ROSSLER(0.2, 0.2, 5.7), h = 0.01, G = [];                           // G[i][j] : état du brin j quand il a tourné de l'angle i
   for (let j = 0; j <= NV; j++) {
@@ -96,7 +123,16 @@ function Ruban(host) {
     for (let q = 0; q < 6000 && i <= PT * TOURS; q++) { p = s.slice(); pas3(f, s, h); const a1 = Math.atan2(s[1], s[0]); let d = a1 - a0; if (d > Math.PI) d -= D.TAU; if (d < -Math.PI) d += D.TAU; const an2 = ang + d; while (i <= PT * TOURS && an2 >= i * D.TAU / PT) { const w = clamp((i * D.TAU / PT - ang) / (d || 1), 0, 1); col.push([0, 1, 2].map(e => p[e] + (s[e] - p[e]) * w)); i++; } ang = an2; a0 = a1; }
     while (col.length <= PT * TOURS) col.push(col[col.length - 1]); G.push(col);
   }
-  const pt = (i, j) => { const q = G[j][i]; return [k * q[0], k * q[1], k * q[2]]; }, na = new Nappe(F.monde, PT * TOURS, NV, { roughness: 0.6 }); na.tracer(pt, (i, j) => BLEUROSE(j / NV)); na.m.castShadow = na.m.receiveShadow = true;
+  /* Le système écrase si fort que les épaisseurs se confondent, et l'affichage hésiterait entre elles.
+     On les écarte donc un peu, perpendiculairement au ruban : chaque brin reçoit un rang, du dessous vers le dessus.
+     Le premier tour a le rang 0 ; replié, il passe au-dessus ; le second tour se glisse entre les deux. */
+  const EC = 0.009, HAUT = 7, lisse = (x, a, b) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }, brut = (i, j) => G[clamp(j, 0, NV)][clamp(i, 0, PT * TOURS)];
+  const normale = (i, j) => { const a = brut(i - 1, j), b = brut(i + 1, j), c = brut(i, j - 1), d = brut(i, j + 1), t = [0, 1, 2].map(e => b[e] - a[e]), r = [0, 1, 2].map(e => d[e] - c[e]), N = [r[1] * t[2] - r[2] * t[1], r[2] * t[0] - r[0] * t[2], r[0] * t[1] - r[1] * t[0]], L = Math.hypot(...N) || 1; return N.map(x => x / L); };
+  const envers = G.map((_, j) => normale(PT, j)[2] < 0), Q = G.map((col, j) => col.map((q, i) => {
+    const N = normale(i, j), a = i / PT, tour2 = i > PT, v = tour2 && envers[j] ? -1 : 1, th = tour2 ? a - 1 : a, bas = !tour2 ? th : envers[j] ? 2 + th + (HAUT - 3) * (1 - lisse(th, 0, 0.4)) : 1 + th;
+    const d = EC * v * (bas - HAUT * lisse(th, 0.6, 0.92) * lisse(-v * N[2], -0.6, 0.6)); return [0, 1, 2].map(e => k * q[e] + d * N[e]);
+  }));
+  const pt = (i, j) => Q[j][i], na = new Nappe(F.monde, PT * TOURS, NV, { roughness: 0.6 }); na.tracer(pt, (i, j) => BLEUROSE(j / NV)); na.m.castShadow = na.m.receiveShadow = true;
   const front = new Fil(F.monde, NV + 1, 0.016, { cotes: 8 }), dep = new Fil(F.monde, NV + 1, 0.012, { cotes: 8 }); dep.poser(G.map((_, j) => pt(0, j)), (i) => BLEUROSE(i / NV));
   let u = 0; const info = T.infos(host, 'Le bord extérieur s\'est rabattu vers l\'intérieur&nbsp;: le ruban est replié en deux.'), ctl = T.commandes(host), gr = T.grille(ctl), b = T.boutons(ctl);
   const s = D.slider(gr, 'chemin parcouru', 0, TOURS, 0.01, 0, v => nf(v, 2) + '\u00a0tour' + (v >= 2 ? 's' : ''), v => { u = v; an.marche(false); poser(); });

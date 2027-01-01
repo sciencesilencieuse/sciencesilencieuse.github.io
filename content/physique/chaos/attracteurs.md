@@ -91,7 +91,7 @@ En 1976, Otto Rössler cherche le mouvement le plus simple qui y parvienne. Il s
 <div class="dyn-fig">
 <div class="fig-titre">Un ruban qui se replie en tournant</div>
 <div class="at-ruban"></div>
-<p class="dyn-cap">Les couleurs suivent chaque brin, du bleu (bord intérieur au départ) au magenta (bord extérieur). Tournez la scène pour voir le bord magenta passer par-dessus les autres.</p>
+<p class="dyn-cap">Les couleurs suivent chaque brin, du bleu (bord intérieur au départ) au magenta (bord extérieur). Tournez la scène pour voir le bord magenta passer par-dessus les autres. Les épaisseurs ont été un peu écartées, sinon elles se confondraient.</p>
 </div>
 
 En un tour, le ruban s'est élargi, puis son bord extérieur s'est dressé et rabattu vers l'intérieur. Il se recolle alors à son point de départ, en double épaisseur. Au tour suivant il y en a quatre, puis huit.
