@@ -643,11 +643,23 @@ La réponse s'obtient en divisant, $\phi(\boldsymbol{q})=g/(\boldsymbol{q}^2+m^2
 <details class="encadre calcul">
 <summary class="encadre-titre">Revenir à l'espace ordinaire</summary>
 
-Sur les angles, l'intégrale de ${\mathrm{e}}^{{\mathrm{i}}\boldsymbol{q}\cdot\boldsymbol{r}}$ donne $4\pi\sin(qr)/qr$. D'où
+Il faut additionner les ondes ${\mathrm{e}}^{{\mathrm{i}}\boldsymbol{q}\cdot\boldsymbol{r}}$ sur tous les vecteurs $\boldsymbol{q}$. Le poids $1/(\boldsymbol{q}^2+m^2)$ ne dépend que de la longueur $q$. Commençons donc par les directions, à longueur fixée. Le tour complet autour de $\boldsymbol{r}$ compte pour $2\pi$, et il reste l'angle $\theta$ entre $\boldsymbol{q}$ et $\boldsymbol{r}$. Avec $u=\cos\theta$&nbsp;:
 
-<p>$$\int\!\frac{{\mathrm{d}}^3q}{(2\pi)^3}\,\frac{{\mathrm{e}}^{{\mathrm{i}}\boldsymbol{q}\cdot\boldsymbol{r}}}{\boldsymbol{q}^2+m^2} = \frac{1}{4\pi^2r}\;\text{Im}\int_{-\infty}^{\infty}\frac{q\,{\mathrm{e}}^{{\mathrm{i}} qr}}{q^2+m^2}\,{\mathrm{d}} q$$</p>
+<p>$$2\pi\int_{-1}^{1}{\mathrm{e}}^{{\mathrm{i}} qru}\,{\mathrm{d}} u = 2\pi\,\frac{{\mathrm{e}}^{{\mathrm{i}} qr}-{\mathrm{e}}^{-{\mathrm{i}} qr}}{{\mathrm{i}} qr} = 4\pi\,\frac{\sin(qr)}{qr}$$</p>
 
-On [referme par en haut](../../../../maths/complexes/contours/#route). Le pôle est en $q={\mathrm{i}} m$, son résidu vaut $\frac12{\mathrm{e}}^{-mr}$, l'intégrale vaut ${\mathrm{i}}\pi\\,{\mathrm{e}}^{-mr}$. Il reste ${\mathrm{e}}^{-mr}/4\pi r$.
+Reste à additionner les longueurs, avec l'élément de volume $q^2\\,{\mathrm{d}} q$. Un $q$ se simplifie&nbsp;:
+
+<p>$$\begin{aligned}\int\!\frac{{\mathrm{d}}^3q}{(2\pi)^3}\,\frac{{\mathrm{e}}^{{\mathrm{i}}\boldsymbol{q}\cdot\boldsymbol{r}}}{\boldsymbol{q}^2+m^2} &= \frac{1}{2\pi^2r}\int_0^{\infty}\frac{q\,\sin(qr)}{q^2+m^2}\,{\mathrm{d}} q\\[4pt] &= \frac{1}{4\pi^2r}\int_{-\infty}^{\infty}\frac{q\,\sin(qr)}{q^2+m^2}\,{\mathrm{d}} q\end{aligned}$$</p>
+
+La seconde ligne vient de ce que la fonction est paire&nbsp;: changer $q$ en $-q$ change deux signes, celui de $q$ et celui du sinus. On peut donc parcourir toute la droite, et diviser par deux.
+
+On aimerait maintenant refermer la route par un grand demi-cercle, mais le sinus s'y oppose&nbsp;: il mélange ${\mathrm{e}}^{{\mathrm{i}} qr}$, qui s'éteint vers le haut, et ${\mathrm{e}}^{-{\mathrm{i}} qr}$, qui y explose. Ne gardons que la bonne exponentielle, dont le sinus est la partie imaginaire&nbsp;:
+
+<p>$$\int_{-\infty}^{\infty}\frac{q\,\sin(qr)}{q^2+m^2}\,{\mathrm{d}} q = \text{Im}\int_{-\infty}^{\infty}\frac{q\,{\mathrm{e}}^{{\mathrm{i}} qr}}{q^2+m^2}\,{\mathrm{d}} q$$</p>
+
+Cette fois, on peut [refermer par en haut](../../../../maths/complexes/contours/#route). On y attrape le pôle $q={\mathrm{i}} m$, de résidu $\frac12{\mathrm{e}}^{-mr}$. L'intégrale vaut $2\pi{\mathrm{i}}$ fois ce résidu, soit ${\mathrm{i}}\pi\\,{\mathrm{e}}^{-mr}$, et sa partie imaginaire est $\pi\\,{\mathrm{e}}^{-mr}$. En multipliant par $1/4\pi^2r$, il reste
+
+<p>$$\int\!\frac{{\mathrm{d}}^3q}{(2\pi)^3}\,\frac{{\mathrm{e}}^{{\mathrm{i}}\boldsymbol{q}\cdot\boldsymbol{r}}}{\boldsymbol{q}^2+m^2} = \frac{{\mathrm{e}}^{-mr}}{4\pi r}$$</p>
 
 On peut aussi se contenter de vérifier&nbsp;: pour $r\neq0$, $-\frac1r(r\phi)\'\'+m^2\phi=0$ est bien satisfaite, et tout près de l'origine, on retrouve $1/4\pi r$, la réponse à un coup.
 
