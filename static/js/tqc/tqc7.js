@@ -1,4 +1,5 @@
-/* TQC, partie 7 : câblages de Wick (tq-wick), distribution angulaire de la diffusion (tq-diffusion). Nécessite dynsys.js et commun.js. */
+/* TQC, partie 7 : câblages de Wick (tq-wick), ligne à deux vertex (tq-deuxvertex), facteurs de symétrie (tq-symetrie),
+   canaux t, u, s (tq-canaux), distribution angulaire de la diffusion (tq-diffusion). Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
@@ -68,5 +69,156 @@
     T.animer(host, function (dt) { for (var i = 0; i < 2; i++) if (P.length < 420) P.push([tirer(), -1 - Math.random() * 0.05, (Math.random() - 0.5) * 0.02]); P.forEach(function (q) { q[1] += 0.9 * dt; }); P = P.filter(function (q) { return q[1] < 1.4; }); dessiner(); }, b2);
     dessiner(); T.suivre([A, B], dessiner);
   }
-  T.poser({ 'tq-wick': Wick, 'tq-diffusion': Diffusion });
+  function sym(h) { return '<span class="sym">' + h + '</span>'; }
+  function courbeS(S, P, coul, ep) { T.courbe(S, P.map(function (p) { return p[0]; }), P.map(function (p) { return p[1]; }), coul, ep); }
+  /* segment orienté, avec une pointe pleine en chemin (f = position de la pointe) */
+  function ligne(S, a, b, coul, f, ep) {
+    T.trait(S, a[0], a[1], b[0], b[1], coul, ep || 3);
+    var g = S.ctx, x = S.px(a[0] + f * (b[0] - a[0])), y = S.py(a[1] + f * (b[1] - a[1])), t = Math.atan2(S.py(b[1]) - S.py(a[1]), S.px(b[0]) - S.px(a[0])), k = Math.cos(t), q = Math.sin(t), s = 9;
+    g.fillStyle = coul; g.beginPath(); g.moveTo(x + s * k, y + s * q); g.lineTo(x - 0.7 * s * k - 0.7 * s * q, y - 0.7 * s * q + 0.7 * s * k); g.lineTo(x - 0.7 * s * k + 0.7 * s * q, y - 0.7 * s * q - 0.7 * s * k); g.closePath(); g.fill();
+  }
+
+  /* une ligne brisée à deux vertex que l'on déplace : selon l'ordre des dates, particule frappée deux fois, ou paire */
+  function DeuxVertex(host) {
+    var P0 = [2.6, 0], P1 = [7.6, 10], A = [3.7, 7], B = [6.3, 3], t = 0, pris = null, but = null;
+    var S = T.cadre(host, 0.92, [-0.4, 10.4, -0.5, 10.5], 'Une ligne brisée à deux vertex A et B, parcourue par une barre du présent.', 440);
+    T.etq(S, 'temps', 0.25, 10.1, 's', C.doux);
+    var eA = T.etq(S, '<b><i>A</i></b>', 0, 0, 'c', C.encre), eB = T.etq(S, '<b><i>B</i></b>', 0, 0, 'c', C.encre), eP = T.etq(S, 'présent', 10.3, 0, 'e', C.doux);
+    var pas = [0, 1, 2].map(function (i) { return T.etq(S, '<b style="color:#fff">' + (i === 1 ? '−' : '+') + '</b>', 0, 0, 'c'); });
+    var recit = T.infos(host, '<i>B</i> précède <i>A</i>&nbsp;: une paire naît en <i>B</i>, puis l\'antiparticule et la particule du début s\'annihilent en <i>A</i>.');
+    var compte = T.infos(host, 'Au présent&nbsp;: 2 particules et 1 antiparticule. Charge&nbsp;: 2 − 1 = <b>1</b>.'), ctl = T.commandes(host), bt = T.boutons(ctl);
+    function en(a, b, y) { var u = (y - a[1]) / (b[1] - a[1]); return a[0] + u * (b[0] - a[0]); }
+    function dessiner() {
+      T.effacer(S); var anti = B[1] < A[1], m = anti ? C.rose : C.bleu, X = [null, null, null];
+      T.fleche(S, 0, 0, 0, 10.3, C.gris, 1.4, 8);
+      T.trait(S, 0, t, 10.3, t, C.gris, 1.4, [5, 4]); eP.pose(10.3, t + 0.34);
+      T.trait(S, A[0], A[1], A[0] - 1.3, A[1], C.ocre, 2.6, [3, 4]); T.trait(S, B[0], B[1], B[0] + 1.3, B[1], C.ocre, 2.6, [3, 4]);
+      ligne(S, P0, A, C.bleu, 0.5); ligne(S, A, B, m, 0.5); ligne(S, B, P1, C.bleu, 0.5);
+      [A, B].forEach(function (p) { T.rond(S, p[0], p[1], 8, C.encre, '#fff'); });
+      eA.pose(A[0], A[1] + 0.75); eB.pose(B[0], B[1] - 0.75);
+      if (t < A[1]) X[0] = en(P0, A, t); if (t > B[1]) X[2] = en(B, P1, t); if ((t - A[1]) * (t - B[1]) < 0) X[1] = en(A, B, t);
+      var np = 0, na = 0;
+      X.forEach(function (x, i) { pas[i].voir(x !== null); if (x === null) return; var a = i === 1 && anti; if (a) na++; else np++; T.rond(S, x, t, 10, a ? C.rose : C.bleu, '#fff'); pas[i].texte('<b style="color:#fff">' + (a ? '−' : '+') + '</b>'); pas[i].pose(x, t); });
+      recit.innerHTML = anti ? '<i>B</i> précède <i>A</i>&nbsp;: une paire naît en <i>B</i>, puis l\'antiparticule et la particule du début s\'annihilent en <i>A</i>.' : '<i>A</i> précède <i>B</i>&nbsp;: une seule particule, heurtée en <i>A</i>, puis en <i>B</i>.';
+      compte.innerHTML = 'Au présent&nbsp;: ' + np + ' particule' + (np > 1 ? 's' : '') + (na ? ' et 1 antiparticule. Charge&nbsp;: ' + np + ' − 1 = <b>1</b>.' : '. Charge&nbsp;: <b>1</b>.');
+    }
+    D.bouton(bt, 'Échanger les dates', function () { but = [B[1], A[1]]; if (Math.abs(but[0] - but[1]) < 1.5) but = A[1] > B[1] ? [3, 7] : [7, 3]; an.marche(true); });
+    var an = T.animer(host, function (dt) {
+      if (pris) return;
+      if (but) { var k = 1 - Math.exp(-3.2 * dt); A[1] += k * (but[0] - A[1]); B[1] += k * (but[1] - B[1]); if (Math.abs(A[1] - but[0]) + Math.abs(B[1] - but[1]) < 0.04) { A[1] = but[0]; B[1] = but[1]; but = null; } }
+      t += 1.5 * dt; if (t > 10) t = 0; dessiner();
+    }, bt);
+    T.glisser(S, function (x, y) {
+      var a = Math.hypot(x - A[0], y - A[1]), b = Math.hypot(x - B[0], y - B[1]); but = null;
+      pris = Math.min(a, b) < 1.3 ? (a < b ? A : B) : 't'; if (pris === 't') { t = D.clamp(y, 0, 10); dessiner(); }
+    }, function (x, y) { if (pris === 't') t = D.clamp(y, 0, 10); else { pris[0] = D.clamp(x, 1.5, 8.8); pris[1] = D.clamp(y, 1, 9); } dessiner(); }, function () { pris = null; });
+    S.cv.addEventListener('touchstart', function (e) { if (pris === A || pris === B) e.preventDefault(); }, { passive: false });   // au doigt, déplacer un vertex ne fait pas défiler la page
+    dessiner(); T.suivre(S, dessiner);
+  }
+
+  /* le même dessin à deux vertex, lu dans trois directions du temps : canaux t, u, s */
+  function Canaux(host) {
+    var th = 0, x = 0, bth = 0, bx = 0;
+    var S = T.cadre(host, 0.86, [-3.6, 3.6, -3.1, 3.1], 'Deux particules échangent un phion ; la feuille peut tourner.', 430);
+    T.etq(S, 'temps', -3.28, 2.9, 's', C.doux); var ef = T.etq(S, 'phion', 0, 0, 'c', '#8A4B00');
+    var E = [0, 1, 2, 3].map(function () { return T.etq(S, '', 0, 0, 'c'); });
+    var info = T.infos(host, 'Entrent&nbsp;: un psion et un antipsion. Sortent&nbsp;: un psion et un antipsion.<br>C\'est le canal <b><i>u</i></b>&nbsp;: le même échange, les deux sorties permutées.');
+    var ctl = T.commandes(host), b1 = T.boutons(ctl);
+    function rot(p) { var c = Math.cos(th), s = Math.sin(th); return [c * p[0] + s * p[1], -s * p[0] + c * p[1]]; }
+    function dessiner() {
+      T.effacer(S); T.fleche(S, -3.5, -2.9, -3.5, 2.95, C.gris, 1.4, 8);
+      var h = 1.85, y = rot([-0.95, 0]), w = rot([0.95, 0]), q = 2 * x - 1, bg = rot([-1.75, -h]), bd = rot([1.75, -h]), hy = rot([1.75 * q, h]), hw = rot([-1.75 * q, h]);
+      T.trait(S, y[0], y[1], w[0], w[1], C.ocre, 3.2);
+      function jambe(a, b, bout, i, f) {
+        var monte = b[1] >= a[1], ps = monte ? 'psion' : 'antipsion', c = monte ? C.bleu : C.rose; ligne(S, a, b, c, f);
+        var L = Math.hypot(bout[0], bout[1]); E[i].pose(D.clamp(bout[0] * (L + 0.3) / L, -2.75, 2.75), bout[1] + (bout[1] > 0 ? 0.3 : -0.3)); E[i].texte(ps); E[i].e.style.color = c;
+        return [ps, bout[1] < 0];
+      }
+      var L = [jambe(bg, y, bg, 0, 0.5), jambe(bd, w, bd, 1, 0.5)];
+      if (x > 0.02) { L.push(jambe(w, hw, hw, 3, 0.72)); var g = S.ctx, u = [(y[0] + hy[0]) / 2, (y[1] + hy[1]) / 2]; if (x > 0.5) { g.globalCompositeOperation = 'destination-out'; var c0 = -y[0] / (hy[0] - y[0]); T.trait(S, y[0] + (c0 - 0.1) * (hy[0] - y[0]), y[1] + (c0 - 0.1) * (hy[1] - y[1]), y[0] + (c0 + 0.1) * (hy[0] - y[0]), y[1] + (c0 + 0.1) * (hy[1] - y[1]), '#000', 12); g.globalCompositeOperation = 'source-over'; } L.push(jambe(y, hy, hy, 2, 0.72)); }
+      else L.push(jambe(y, hy, hy, 2, 0.5), jambe(w, hw, hw, 3, 0.5));
+      [y, w].forEach(function (p) { T.rond(S, p[0], p[1], 7, C.encre, '#fff'); });
+      var n = rot([0, -0.34]), v = Math.sin(th); ef.pose(n[0] - 0.3 * v, n[1]);
+      function liste(b) { var l = L.filter(function (q) { return q[1] === b; }).map(function (q) { return q[0]; }); return l[0] === l[1] ? 'deux ' + l[0] + 's' : 'un psion et un antipsion'; }
+      var k = L[0][0] !== L[1][0] || L[2][0] !== L[3][0] ? 's' : x > 0.5 ? 'u' : 't';
+      info.innerHTML = 'Entrent&nbsp;: ' + liste(true) + '. Sortent&nbsp;: ' + liste(false) + '.<br>' + { t: 'C\'est le canal <b><i>t</i></b>&nbsp;: chacun garde son chemin, le phion passe de l\'un à l\'autre.', u: 'C\'est le canal <b><i>u</i></b>&nbsp;: le même échange, les deux sorties permutées.', s: 'C\'est le canal <b><i>s</i></b>&nbsp;: la paire s\'annihile en un phion, qui redonne une paire.' }[k];
+    }
+    T.choix(b1, [['t', 'Canal <i>t</i>'], ['s', 'Un quart de tour&nbsp;: canal <i>s</i>'], ['u', 'Sorties échangées&nbsp;: canal <i>u</i>']].map(function (q) { return [q[0], q[1].replace(/&nbsp;/g, '\u00a0')]; }), 't', function (v) { bth = v === 's' ? Math.PI / 2 : 0; bx = v === 'u' ? 1 : 0; });
+    T.animer(host, function (dt) {
+      if (th === bth && x === bx) return;
+      function vers(a, b, v) { return Math.abs(b - a) < v ? b : a + (b > a ? v : -v); }
+      // on défait d'abord l'échange ou la rotation en cours, puis on fait l'autre
+      if (bth && x > 0) x = vers(x, 0, 1.6 * dt); else if (bx && th > 0) th = vers(th, 0, 1.3 * dt); else { th = vers(th, bth, 0.9 * dt); x = vers(x, bx, 1.1 * dt); }
+      dessiner();
+    }, null, true);
+    dessiner(); T.suivre(S, dessiner);
+  }
+
+  /* facteurs de symétrie : on parcourt toutes les dispositions qui redonnent le même dessin */
+  function Symetrie(host) {
+    var N = 28;
+    function droite(a, b, h) { var o = [], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); for (var i = 0; i <= N; i++) { var u = i / N, k = 4 * u * (1 - u) * (h || 0); o.push([a[0] + u * dx - k * dy / L, a[1] + u * dy + k * dx / L]); } return o; }
+    function boucle(c, ang, L) { var o = [], a = ang * Math.PI / 180, r = 1.6 * L, w = 0.62; for (var i = 0; i <= N; i++) { var u = i / N, B1 = 3 * u * (1 - u) * (1 - u), B2 = 3 * u * u * (1 - u); o.push([c[0] + r * (B1 * Math.cos(a - w) + B2 * Math.cos(a + w)), c[1] + r * (B1 * Math.sin(a - w) + B2 * Math.sin(a + w))]); } return o; }
+    /* ext : lignes externes ; lig : morceaux mobiles ; gen : échanges élémentaires, { ligne: [place, retournée] } */
+    var DG = [
+      { ext: [[[0, -1.1], [0, 0]], [[0, 0], [0, 1.1]]], v: [[0, 0]], lig: [boucle([0, 0], 0, 1)], gen: [{ 0: [0, 1] }], D: 2, t: 'la boucle peut se retourner' },
+      { ext: [[[0, -1.1], [0, -0.5]], [[0, 0.5], [0, 1.1]]], v: [[0, -0.5], [0, 0.5]], lig: [boucle([0, -0.5], 0, 0.85), boucle([0, 0.5], 0, 0.85), droite([0, -0.5], [0, 0.5])], gen: [{ 0: [0, 1] }, { 1: [1, 1] }], D: 4, t: 'chaque boucle peut se retourner, 2 × 2' },
+      { ext: [], v: [[0, 0]], lig: [boucle([0, 0], 90, 0.95), boucle([0, 0], -90, 0.95)], gen: [{ 0: [0, 1] }, { 1: [1, 1] }, { 0: [1, 0], 1: [0, 0] }], D: 8, t: 'deux boucles à retourner, 2 × 2, puis à échanger, × 2' },
+      { ext: [[[0, -1.1], [0, -0.55]], [[0, 0.55], [0, 1.1]]], v: [[0, -0.55], [0, 0.55]], lig: [droite([0, -0.55], [0, 0.55], 0.6), droite([0, -0.55], [0, 0.55]), droite([0, -0.55], [0, 0.55], -0.6)], gen: [{ 0: [1, 0], 1: [0, 0] }, { 1: [2, 0], 2: [1, 0] }], D: 6, t: 'trois lignes à permuter, 3 × 2 × 1' },
+      { ext: [[[-0.75, -1.1], [-0.75, 0]], [[-0.75, 0], [-0.75, 1.1]]], v: [[-0.75, 0], [0.2, 0]], lig: [droite([-0.75, 0], [0.2, 0], 0.33), droite([-0.75, 0], [0.2, 0], -0.33), boucle([0.2, 0], 0, 0.85)], gen: [{ 0: [1, 0], 1: [0, 0] }, { 2: [2, 1] }], D: 4, t: 'deux lignes à échanger et une boucle à retourner, 2 × 2' },
+      { ext: [[[-0.5, -1.15], [0, -0.75]], [[0.5, -1.15], [0, -0.75]], [[0, 0.75], [-0.5, 1.15]], [[0, 0.75], [0.5, 1.15]]], v: [[0, -0.75], [0, 0], [0, 0.75]], lig: [droite([0, -0.75], [0, 0], 0.3), droite([0, -0.75], [0, 0], -0.3), droite([0, 0], [0, 0.75], 0.3), droite([0, 0], [0, 0.75], -0.3)], gen: [{ 0: [1, 0], 1: [0, 0] }, { 2: [3, 0], 3: [2, 0] }], D: 4, t: 'dans chaque anneau, deux lignes à échanger, 2 × 2' },
+      { ext: [[[-0.6, -1.15], [-0.2, -0.65]], [[0.2, -1.15], [-0.2, -0.65]], [[-0.2, 0.65], [-0.6, 1.15]], [[-0.2, 0.65], [0.2, 1.15]]], v: [[-0.2, -0.65], [-0.2, 0.65], [0.3, 0]], lig: [droite([-0.2, -0.65], [-0.2, 0.65], 0.42), droite([-0.2, -0.65], [0.3, 0], -0.14), droite([0.3, 0], [-0.2, 0.65], -0.14), boucle([0.3, 0], 0, 0.75)], gen: [{ 3: [3, 1] }], D: 2, t: 'la boucle peut se retourner, mais les deux côtés sont différents' },
+      { ext: [[[-0.4, -1.15], [0, -0.65]], [[0.4, -1.15], [0, -0.65]], [[0, 0.65], [-0.4, 1.15]], [[0, 0.65], [0.4, 1.15]]], v: [[0, -0.65], [0, 0.65], [-0.45, 0], [0.45, 0]], lig: [droite([0, -0.65], [-0.45, 0], 0.13), droite([-0.45, 0], [0, 0.65], 0.13), boucle([-0.45, 0], 180, 0.72), droite([0, -0.65], [0.45, 0], -0.13), droite([0.45, 0], [0, 0.65], -0.13), boucle([0.45, 0], 0, 0.72)], gen: [{ 2: [2, 1] }, { 5: [5, 1] }, { 0: [3, 0], 1: [4, 0], 2: [5, 1], 3: [0, 0], 4: [1, 0], 5: [2, 1] }], D: 8, t: 'deux boucles à retourner, 2 × 2, et les deux côtés à échanger, × 2' },
+      { ext: [[[-0.5, -1.15], [0, -0.65]], [[0.5, -1.15], [0, -0.65]], [[-0.55, 0.45], [-0.85, 1.1]], [[0.55, 0.45], [0.85, 1.1]]], v: [[0, -0.65], [-0.55, 0.45], [0.55, 0.45]], lig: [droite([0, -0.65], [-0.55, 0.45]), droite([0, -0.65], [0.55, 0.45]), droite([-0.55, 0.45], [0.55, 0.45], 0.3), droite([-0.55, 0.45], [0.55, 0.45], -0.3)], gen: [{ 2: [3, 0], 3: [2, 0] }], D: 2, t: 'seules les deux lignes du haut s\'échangent' }
+    ];
+    var COL = [[C.bleu, '#5FA8D3'], [C.rose, '#E08BB3'], [C.vert, '#6CC3B8'], [C.ocre, '#E9B868'], [C.violet, '#B3A1DB'], [C.encre, '#9AA8BC']];
+    function dispositions(d) {       // toutes les dispositions, rangées pour que deux voisines ne diffèrent que d'un échange
+      var n = d.lig.length, id = d.lig.map(function (_, i) { return [i, 0]; }), G = d.gen.map(function (g) { return id.map(function (p, i) { return g[i] || p; }); }), tout = {}, liste = [id], i;
+      function cle(e) { return e.join('|'); } function suit(e, g) { return e.map(function (p) { var q = g[p[0]]; return [q[0], p[1] ^ q[1]]; }); }
+      tout[cle(id)] = 1; for (i = 0; i < liste.length; i++) G.forEach(function (g) { var f = suit(liste[i], g); if (!tout[cle(f)]) { tout[cle(f)] = 1; liste.push(f); } });
+      var vu = {}, ch = [id]; vu[cle(id)] = 1;
+      (function va() { if (ch.length === liste.length) return true; for (var j = 0; j < G.length; j++) { var f = suit(ch[ch.length - 1], G[j]); if (vu[cle(f)]) continue; vu[cle(f)] = 1; ch.push(f); if (va()) return true; ch.pop(); delete vu[cle(f)]; } return false; })();
+      return n && ch.length === liste.length ? ch : liste;
+    }
+    DG.forEach(function (d) { d.el = dispositions(d); });
+    /* vignettes : elles servent de boutons et gardent la réponse une fois trouvée */
+    var gal = D.el('div'); gal.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:.4em;max-width:31rem;margin:0 auto .6em'; host.appendChild(gal);
+    function svg(d) {
+      function p(l) { return l.map(function (q) { return (50 + 38 * q[0]).toFixed(1) + ',' + (50 - 38 * q[1]).toFixed(1); }).join(' '); }
+      function t(l, c) { return '<polyline points="' + p(l) + '" fill="none" stroke="' + c + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'; }
+      return '<svg viewBox="0 0 100 100" aria-hidden="true" style="display:block;width:100%;max-width:84px;margin:0 auto">' + d.ext.map(function (l) { return t(l, C.bleu); }).join('') + d.lig.map(function (l) { return t(l, C.vert); }).join('') + d.v.map(function (v) { return '<circle cx="' + (50 + 38 * v[0]) + '" cy="' + (50 - 38 * v[1]) + '" r="4.6" fill="#334155" stroke="#fff" stroke-width="1.3"/>'; }).join('') + '</svg>';
+    }
+    var cur = 0, k = 0, u = 1, pause = 0, marche = false, fini = false;
+    var BT = DG.map(function (d, i) {
+      var b = D.el('button', '', svg(d) + '<span>' + sym('<i>D</i>') + ' = <b>?</b></span>'); b.type = 'button'; b.setAttribute('aria-label', 'Diagramme ' + 'abcdefghi'.charAt(i));
+      b.style.cssText = 'font:inherit;flex:0 0 5.4rem;box-sizing:border-box;font-size:.9em;line-height:1.3;color:#334155;background:none;border:1.5px solid transparent;border-radius:14px;padding:.3em .2em .35em;cursor:pointer'; gal.appendChild(b);
+      b.addEventListener('click', function () { cur = i; k = 0; u = 1; marche = fini = false; maj(); }); return b;
+    });
+    var S = T.cadre(host, 0.78, [-1.75, 1.75, -1.3, 1.3], 'Le diagramme choisi, avec ses morceaux en couleurs.', 340);
+    var info = T.infos(host, ['<b><i>D</i> = 8</b>&nbsp;: deux boucles à retourner, 2 × 2, et les deux côtés à échanger, × 2.', '<b><i>D</i> = 4</b>&nbsp;: deux lignes à échanger et une boucle à retourner, 2 × 2.']), ctl = T.commandes(host), b1 = T.boutons(ctl);
+    D.bouton(b1, 'Faire compter', function () { k = 0; u = 1; pause = 0.5; marche = true; fini = false; maj(); });
+    D.bouton(b1, 'Tout révéler', function () { DG.forEach(function (d, i) { reponse(i); }); });
+    function reponse(i) { BT[i].querySelector('b').textContent = DG[i].D; }
+    function place(d, e, j) { var P = d.lig[e[j][0]]; return e[j][1] ? P.slice().reverse() : P; }
+    function dessiner() {
+      var d = DG[cur], e1 = d.el[k % d.el.length], e0 = d.el[(k + d.el.length - 1) % d.el.length], s = u * u * (3 - 2 * u); T.effacer(S);
+      d.ext.forEach(function (l) { T.trait(S, l[0][0], l[0][1], l[1][0], l[1][1], C.gris, 3); });
+      d.lig.forEach(function (_, j) {
+        var a = place(d, e0, j), b = place(d, e1, j), P = b.map(function (q, i) { return [a[i][0] + s * (q[0] - a[i][0]), a[i][1] + s * (q[1] - a[i][1])]; }), m = N / 2;
+        courbeS(S, P.slice(0, m + 1), COL[j][0], 4); courbeS(S, P.slice(m), COL[j][1], 4);
+      });
+      d.v.forEach(function (v) { T.rond(S, v[0], v[1], 7, C.encre, '#fff'); });
+    }
+    function maj() {
+      BT.forEach(function (b, i) { var o = i === cur; b.setAttribute('aria-pressed', o); b.style.borderColor = o ? '#004D80' : 'transparent'; b.style.background = o ? '#EEF4FA' : 'none'; });
+      info.innerHTML = fini ? '<b><i>D</i> = ' + DG[cur].D + '</b>&nbsp;: ' + DG[cur].t + '.' : marche ? 'Disposition <b>' + (k % DG[cur].el.length + 1) + '</b>' : 'Combien de dispositions redonnent ce dessin&nbsp;?'; dessiner();
+    }
+    T.animer(host, function (dt) {
+      if (!marche) return;
+      if (u < 1) { u = Math.min(1, u + 1.5 * dt); if (u >= 1) { pause = 0.45; if (k === DG[cur].el.length) { k = 0; marche = false; fini = true; reponse(cur); maj(); return; } } dessiner(); return; }
+      pause -= dt; if (pause <= 0) { k++; u = 0; if (k < DG[cur].el.length) maj(); }
+    }, null, true);
+    maj(); T.suivre(S, dessiner);
+  }
+  T.poser({ 'tq-wick': Wick, 'tq-deuxvertex': DeuxVertex, 'tq-symetrie': Symetrie, 'tq-canaux': Canaux, 'tq-diffusion': Diffusion });
 })();
