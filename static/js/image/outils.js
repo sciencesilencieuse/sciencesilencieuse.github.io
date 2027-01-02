@@ -35,12 +35,12 @@
   function choisir(box) {
     var inp = el('input'), url = null, retour; inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true; box.appendChild(inp);
     var b = D.bouton(box, 'Prendre ma photo', function () { inp.click(); });
-    retour = D.bouton(box, 'Revenir à La Rochelle', function () { charger('/larochelle.jpg'); retour.hidden = true; }); retour.hidden = true;
+    retour = D.bouton(box, 'Revenir à La Rochelle', function () { charger('/larochelle.jpg'); retour.hidden = true; b.textContent = 'Prendre ma photo'; }); retour.hidden = true;
     inp.addEventListener('change', function () {
       var f = inp.files[0]; if (!f) return;
       if (url) URL.revokeObjectURL(url);
       url = URL.createObjectURL(f);
-      charger(url, function (ok) { retour.hidden = !ok; b.textContent = ok ? 'Changer de photo' : 'Image illisible, en choisir une autre'; });
+      charger(url, function (ok) { if (ok) retour.hidden = false; b.textContent = ok ? 'Changer de photo' : 'Image illisible, en choisir une autre'; });
       inp.value = '';
     });
   }
