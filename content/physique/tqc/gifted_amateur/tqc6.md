@@ -665,7 +665,28 @@ On peut aussi se contenter de vérifier&nbsp;: pour $r\neq0$, $-\frac1r(r\phi)\'
 
 </details>
 
-Une seconde bille, posée à la distance $r$ dans le creux de la première, y gagne de l'énergie&nbsp;:
+Nous connaissons la forme du creux&nbsp;: à la distance $r$ de la bille, le matelas est enfoncé de $\phi(r)=g\\,{\mathrm{e}}^{-mr}/4\pi r$. Où est la force&nbsp;? Posons une seconde bille, identique, à cette distance. Sur un matelas plat, elle ferait son propre creux, toujours le même, où qu'on la pose. Mais ici le matelas est déjà enfoncé, et elle descend de $\phi(r)$ **en plus**. Or un poids qui descend libère de l'énergie&nbsp;: son poids, multiplié par la hauteur perdue. La charge $g$ joue le rôle du poids, et l'énergie du couple est plus basse de $g\\,\phi(r)$ que si les deux billes étaient très loin l'une de l'autre.
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Et la première bille&nbsp;? Et le matelas&nbsp;?</summary>
+
+L'objection est juste. La première bille s'enfonce elle aussi, dans le creux de la seconde, et le matelas, plus étiré, réclame son dû. Faisons les comptes. Notons $J$ l'ensemble des sources, ici un pic de Dirac de poids $g$ sur chaque bille. L'énergie totale est celle du matelas, moins celle que libèrent les poids&nbsp;:
+
+<p>$$E = \underbrace{\frac12\int\!\left[(\boldsymbol{\nabla}\phi)^2+m^2\phi^2\right]{\mathrm{d}}^3r}_{\text{matelas}}\;-\;\underbrace{\int\! J\,\phi\;{\mathrm{d}}^3r}_{\text{poids}}$$</p>
+
+À l'équilibre, le champ vérifie $(-\boldsymbol{\nabla}^2+m^2)\\,\phi=J$. Multiplions par $\phi$ et intégrons, par parties pour le premier terme&nbsp;: le crochet a la même intégrale que $J\phi$. Le matelas garde donc exactement la moitié de ce que les poids ont libéré, comme un ressort au bout duquel on accroche une masse. Il reste
+
+<p>$$E = -\frac12\int\! J\,\phi\;{\mathrm{d}}^3r$$</p>
+
+Chaque bille est enfoncée de son propre creux, $\phi\_0$, et de celui de l'autre, $\phi(r)$. Les deux billes comptent autant, et le facteur 2 compense le $\frac12$&nbsp;:
+
+<p>$$E = -\frac12\times2\,g\left[\phi_0+\phi(r)\right] = -g\,\phi_0-g\,\phi(r)$$</p>
+
+Le premier terme ne dépend pas de la distance&nbsp;: il ne pousse ni ne tire. (Pour une bille ponctuelle, il est même infini, et c'est une autre histoire.) Le second est celui que nous cherchions. Ce que gagne la première bille paie tout juste l'étirement du matelas.
+
+</details>
+
+Cette énergie ne dépend que de la distance. C'est donc un potentiel, $V(r)=-g\\,\phi(r)$&nbsp;:
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Potentiel de Yukawa</div>
@@ -673,6 +694,8 @@ Une seconde bille, posée à la distance $r$ dans le creux de la première, y ga
 <p>$$V(r) = -\frac{g^2}{4\pi}\,\frac{{\mathrm{e}}^{-mr}}{r}$$</p>
 
 </div>
+
+Il est d'autant plus bas que les billes sont proches. Laissées libres, elles roulent l'une vers l'autre, sans se toucher et sans se connaître&nbsp;: chacune ne sent que la pente du matelas sous elle. Voilà ce qu'est une force.
 
 <div class="dyn-fig">
 <div class="fig-titre">Deux billes sur un matelas</div>
