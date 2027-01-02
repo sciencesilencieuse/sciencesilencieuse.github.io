@@ -510,20 +510,27 @@ Sans antiparticules, on pourrait envoyer des messages dans le passé. L'antimati
 
 ### Le propagateur de Feynman
 
-Nous voulons un seul objet qui raconte les deux histoires. Quand $x$ est après $y$, une particule créée en $y$ meurt en $x$. Quand $y$ est après $x$, une antiparticule créée en $x$ meurt en $y$. Dans les deux cas, une charge $+1$ quitte $y$ et arrive en $x$&nbsp;: perdre $-1$ ici ou gagner $+1$ là, c'est la même chose.
+Dans une collision, le champ transporte quelque chose d'un point $y$ à un point $x$. Mais personne n'a noté l'heure de ces deux évènements. Il faut donc additionner toutes les possibilités, y compris celles où $x$ vient avant $y$. Nous voulons un seul objet qui raconte les deux histoires.
+
+Prenons un champ chargé. L'opérateur $\hat{\psi}^\dagger$ crée une particule ou détruit une antiparticule&nbsp;; $\hat{\psi}$ fait l'inverse. Plaçons $\hat{\psi}^\dagger$ en $y$ et $\hat{\psi}$ en $x$.
+
+- Si $y$ vient en premier, $\hat{\psi}^\dagger(y)$ agit sur le vide&nbsp;: il crée une **particule**, que $\hat{\psi}(x)$ détruit plus tard.
+- Si $x$ vient en premier, c'est $\hat{\psi}(x)$ qui agit sur le vide&nbsp;: il crée une **antiparticule**, que $\hat{\psi}^\dagger(y)$ détruit plus tard.
+
+Dans les deux cas, le bilan est le même&nbsp;: une charge $+1$ a quitté $y$ et se retrouve en $x$. Recevoir $+1$ ou se défaire de $-1$, pour un compte en banque comme pour un point de l'espace, c'est tout un.
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">Propagateur de Feynman</div>
 
 <p>$$\Delta(x-y) = \langle 0\vert T\,\hat{\psi}(x)\,\hat{\psi}^\dagger(y)\vert 0\rangle$$</p>
 
-Le symbole $T$ range les opérateurs par ordre chronologique, le plus ancien à droite&nbsp;:
+Le symbole $T$ range les opérateurs par ordre chronologique, le plus ancien à droite, là où il agit en premier. D'où deux cas, et deux termes&nbsp;:
 
-<p>$$\Delta = \theta(x^0-y^0)\,D(x-y)+\theta(y^0-x^0)\,D(y-x)$$</p>
+<p>$$\begin{aligned}\Delta(x-y) ={}& \theta(x^0-y^0)\,D(x-y)\\ &+\theta(y^0-x^0)\,D(y-x)\end{aligned}$$</p>
 
 </div>
 
-Quel que soit l'ordre des dates, on crée d'abord, on détruit ensuite.
+Les deux marches $\theta$ servent d'aiguillage&nbsp;: l'une vaut 1 quand l'autre vaut 0, et un seul terme parle à la fois. Le premier est le voyage de la particule, de $y$ à $x$. Le second est celui de l'antiparticule, de $x$ à $y$. C'est la même fonction $D$ dans les deux cas, puisque les deux ont la même masse. Quel que soit l'ordre des dates, on crée d'abord, on détruit ensuite.
 
 <div class="schema">
 <div class="sch-wrap">
@@ -543,14 +550,41 @@ Quel que soit l'ordre des dates, on crée d'abord, on détruit ensuite.
 <p class="schema-cap">Deux histoires, un seul propagateur. Sur chaque trait, la flèche suit la <b>charge</b>, qui va toujours de $y$ à $x$. L'antiparticule, elle, monte comme tout le monde vers le futur (petite flèche)&nbsp;: comme sa charge est négative, la flèche du trait remonte le temps.</p>
 </div>
 
-Une objection se présente. Hors du cône, l'ordre des dates dépend de l'observateur&nbsp;! Le symbole $T$ n'est-il pas mal défini&nbsp;? Il le serait, si les deux ordres donnaient des résultats différents. Mais c'est justement là que le commutateur est nul. Tout se tient.
+Une objection se présente. Hors du cône, l'ordre des dates dépend de l'observateur&nbsp;! Là où l'un raconte le voyage d'une particule, un autre, qui le croise à grande vitesse, raconte celui d'une antiparticule. Le symbole $T$ n'est-il pas mal défini&nbsp;? Il le serait, si les deux récits donnaient des nombres différents. Mais leur différence est le commutateur, et c'est justement là qu'il est nul. Les deux observateurs se disputent sur l'histoire, jamais sur le résultat.
 
 ### Anatomie du propagateur
 
-En espace des impulsions, on obtient la formule la plus utile du livre. Sa recette tient en une ligne&nbsp;: c'est $1/L(k)$, avec l'opérateur de Klein-Gordon.
+La définition de $\Delta$ est claire, mais malcommode, avec ses deux morceaux et ses marches. Nous avons mieux à faire&nbsp;: montrer que $\Delta$ est une fonction de Green, puis [diviser au lieu de résoudre](#passer-aux-ondes-diviser-au-lieu-de-résoudre). Nous obtiendrons la formule qui servira le plus dans toutes les pages à venir.
+
+L'équation est ici celle de Klein-Gordon, et son opérateur est $\partial\_t^2-\boldsymbol{\nabla}^2+m^2$. Appliquons-le à $\Delta$, en faisant varier $x$. Quand $x$ est nettement après $y$, ou nettement avant, $\Delta$ se réduit à l'un des deux $D$, qui est une somme d'ondes libres. Chacune vérifie l'équation, et le résultat est zéro. Comme pour Schrödinger, tout se joue à l'instant où l'aiguillage bascule.
+
+Que se passe-t-il à cet instant&nbsp;? La valeur de $\Delta$ ne saute pas&nbsp;: les deux $D$ y sont égaux, c'est la micro-causalité. En revanche, leurs phases tournent en sens opposés, l'une en ${\mathrm{e}}^{-{\mathrm{i}} Et}$, l'autre en ${\mathrm{e}}^{+{\mathrm{i}} Et}$. C'est donc la **vitesse** qui change d'un seul coup. Or changer brusquement la vitesse d'une corde sans la déplacer, c'est exactement ce que fait un marteau. Nous tenons notre coup, et un petit calcul donne sa force&nbsp;:
+
+<p>$$\left(\partial_t^2-\boldsymbol{\nabla}^2+m^2\right)\Delta(x-y) = -{\mathrm{i}}\,\delta^{(4)}(x-y)$$</p>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Mesurer la force du coup</summary>
+
+Notons $t=x^0-y^0$ et $\boldsymbol{r}=\boldsymbol{x}-\boldsymbol{y}$. Dériver $D(x-y)$ par rapport au temps fait descendre $-{\mathrm{i}} E\_{\boldsymbol{p}}$, qui simplifie le $1/2E\_{\boldsymbol{p}}$. En $t=0$, toutes les ondes se retrouvent à parts égales, et leur somme est un pic&nbsp;:
+
+<p>$$\partial_tD(x-y) = \frac{-{\mathrm{i}}}{2}\int\!\frac{{\mathrm{d}}^3p}{(2\pi)^3}\;{\mathrm{e}}^{{\mathrm{i}}\boldsymbol{p}\cdot\boldsymbol{r}} = -\frac{{\mathrm{i}}}{2}\,\delta^{(3)}(\boldsymbol{r})$$</p>
+
+Pour $D(y-x)$, la phase tourne dans l'autre sens, et l'on trouve $+\frac{{\mathrm{i}}}{2}\delta^{(3)}(\boldsymbol{r})$. En passant d'avant à après, la vitesse saute donc de
+
+<p>$$-\frac{{\mathrm{i}}}{2}\,\delta^{(3)}(\boldsymbol{r})-\frac{{\mathrm{i}}}{2}\,\delta^{(3)}(\boldsymbol{r}) = -{\mathrm{i}}\,\delta^{(3)}(\boldsymbol{r})$$</p>
+
+La dérivée d'une marche est un pic&nbsp;: la dérivée seconde de $\Delta$ contient $-{\mathrm{i}}\\,\delta(t)\\,\delta^{(3)}(\boldsymbol{r})$, et c'est le membre de droite annoncé.
+
+</details>
+
+Passons aux ondes. Sur ${\mathrm{e}}^{-{\mathrm{i}} p\cdot x}$, dériver deux fois par rapport au temps multiplie par $-(p^0)^2$, et $-\boldsymbol{\nabla}^2$ multiplie par $\boldsymbol{p}^2$. L'opérateur devient le nombre $-(p^0)^2+\boldsymbol{p}^2+m^2$, c'est-à-dire ${-(p^2-m^2)}$. Le coup, lui, a le poids $-{\mathrm{i}}$ sur toutes les ondes. Il ne reste qu'à diviser&nbsp;:
+
+<p>$$-(p^2-m^2)\,\Delta(p) = -{\mathrm{i}}\quad\Longrightarrow\quad\Delta(p) = \frac{{\mathrm{i}}}{p^2-m^2}$$</p>
+
+Presque. Cette division est impossible quand $p^2=m^2$, et il faut dire comment contourner l'obstacle. C'est le rôle du ${\mathrm{i}}\varepsilon$, que nous allons expliquer tout de suite.
 
 <div class="bloc bloc-theo">
-<div class="bloc-titre">Propagateur de Feynman</div>
+<div class="bloc-titre">Propagateur de Feynman en impulsion</div>
 
 <p>$$\Delta(p) = \frac{{\mathrm{i}}}{p^2-m^2+{\mathrm{i}}\varepsilon}$$</p>
 
@@ -558,7 +592,9 @@ En espace des impulsions, on obtient la formule la plus utile du livre. Sa recet
 
 </div>
 
-Les pôles sont en $p^0=\pm E\_{\boldsymbol{p}}$&nbsp;: la note du champ est sa masse. Le ${\mathrm{i}}\varepsilon$ les déplace de façon **panachée**&nbsp;: celui d'énergie positive descend, celui d'énergie négative monte.
+Comptez les intégrales&nbsp;: il y en a quatre, alors que $D$ n'en avait que trois. Dans $D$, l'énergie était imposée par l'impulsion, $p^0=E\_{\boldsymbol{p}}$. Ici, $p^0$ est une variable libre, qui prend toutes les valeurs. Et les marches $\theta$ ont disparu. Ce n'est pas un hasard&nbsp;: c'est l'intégrale sur $p^0$ qui fait maintenant l'aiguillage. Voyons comment.
+
+À $\boldsymbol{p}$ fixé, le dénominateur vaut $(p^0)^2-E\_{\boldsymbol{p}}^2+{\mathrm{i}}\varepsilon$. Il s'annule en deux points, $p^0=\pm E\_{\boldsymbol{p}}$&nbsp;: la note du champ est sa masse. Le ${\mathrm{i}}\varepsilon$ les écarte de l'axe de façon **panachée**, l'énergie positive vers le bas, l'énergie négative vers le haut. Il le faut bien. Après $y$, on referme la boucle par en bas, et l'on veut y trouver la particule. Avant $y$, on la referme par en haut, et l'on veut y trouver l'antiparticule. Il faut donc un pôle de chaque côté. Si les deux étaient en bas, on retrouverait le propagateur retardé, muet avant le coup.
 
 <div class="schema">
 <div class="sch-wrap">
@@ -579,11 +615,15 @@ Les pôles sont en $p^0=\pm E\_{\boldsymbol{p}}$&nbsp;: la note du champ est sa 
 
 Avec $t=x^0-y^0\gt 0$, on referme par en bas, dans le sens horaire. Le dénominateur se factorise en $(p^0-E\_{\boldsymbol{p}})(p^0+E\_{\boldsymbol{p}})$, et le pôle $p^0=E\_{\boldsymbol{p}}$ donne
 
-<p>$$\int\!\frac{{\mathrm{d}} p^0}{2\pi}\,\frac{{\mathrm{i}}\,{\mathrm{e}}^{-{\mathrm{i}} p^0t}}{(p^0)^2-E_{\boldsymbol{p}}^2+{\mathrm{i}}\varepsilon} = \frac{-2\pi{\mathrm{i}}}{2\pi}\cdot\frac{{\mathrm{i}}\,{\mathrm{e}}^{-{\mathrm{i}} E_{\boldsymbol{p}}t}}{2E_{\boldsymbol{p}}} = \frac{{\mathrm{e}}^{-{\mathrm{i}} E_{\boldsymbol{p}}t}}{2E_{\boldsymbol{p}}}$$</p>
+<p>$$\begin{aligned}\int\!\frac{{\mathrm{d}} p^0}{2\pi}\,\frac{{\mathrm{i}}\,{\mathrm{e}}^{-{\mathrm{i}} p^0t}}{(p^0)^2-E_{\boldsymbol{p}}^2+{\mathrm{i}}\varepsilon} &= \frac{-2\pi{\mathrm{i}}}{2\pi}\cdot\frac{{\mathrm{i}}\,{\mathrm{e}}^{-{\mathrm{i}} E_{\boldsymbol{p}}t}}{2E_{\boldsymbol{p}}}\\[4pt] &= \frac{{\mathrm{e}}^{-{\mathrm{i}} E_{\boldsymbol{p}}t}}{2E_{\boldsymbol{p}}}\end{aligned}$$</p>
 
 Il reste l'intégrale sur $\boldsymbol{p}$, et l'on reconnaît $D(x-y)$, y compris le fameux facteur $1/2E\_{\boldsymbol{p}}$. Pour $t\lt 0$, on referme par en haut, on attrape l'autre pôle, et l'on trouve $D(y-x)$.
 
 </details>
+
+Faut-il s'inquiéter de cette énergie négative&nbsp;? Regardez ce que le pôle du haut fabrique. Avec $p^0=-E\_{\boldsymbol{p}}$ et $t$ négatif, la phase vaut ${\mathrm{e}}^{-{\mathrm{i}}p^0t}={\mathrm{e}}^{-{\mathrm{i}}E\_{\boldsymbol{p}}|t|}$. C'est une honnête antiparticule, d'énergie **positive**, qui voyage pendant la durée $|t|$, de $x$ vers $y$. Les deux signes moins se compensent&nbsp;: une énergie négative qui remonte le temps est une énergie positive qui le descend.
+
+La formule se lit alors d'un coup d'œil. Son dénominateur mesure de combien on s'écarte de la relation $p^2=m^2$, celle des vraies particules. Tout près, $\Delta$ est immense, et le champ transporte volontiers cette impulsion. Loin, il rechigne. Et comme $p^2$ et $m$ sont les mêmes pour tous, aucun observateur n'apparaît&nbsp;: les deux histoires, dont chacun discutait l'ordre, tiennent désormais dans une seule fraction.
 
 <div class="encadre anecdote">
 <div class="encadre-titre">Stückelberg, l'oublié de Genève</div>
