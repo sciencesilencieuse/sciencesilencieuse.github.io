@@ -592,7 +592,7 @@ Presque. Cette division est impossible quand $p^2=m^2$, et il faut dire comment 
 
 </div>
 
-Comptez les intégrales&nbsp;: il y en a quatre, alors que $D$ n'en avait que trois. Dans $D$, l'énergie était imposée par l'impulsion, $p^0=E\_{\boldsymbol{p}}$. Ici, $p^0$ est une variable libre, qui prend toutes les valeurs. Et les marches $\theta$ ont disparu. Ce n'est pas un hasard&nbsp;: c'est l'intégrale sur $p^0$ qui fait maintenant l'aiguillage. Voyons comment.
+Comptez les intégrales&nbsp;: il y en a quatre, alors que $D$ n'en avait que trois. Dans $D$, l'énergie était imposée par l'impulsion, $p^0=E\_{\boldsymbol{p}}$. Ici, $p^0$ est une variable libre, qui prend toutes les valeurs. Et les marches $\theta$ ont disparu. Nous avons déjà vu ce tour de passe-passe avec le propagateur retardé&nbsp;: sa marche s'était cachée dans [la position des pôles](#les-pôles-encodent-la-causalité), et l'intégrale sur l'énergie la faisait réapparaître. C'est la même chose ici, avec $p^0$ dans le rôle de $E$. Une seule différence&nbsp;: il y a maintenant deux marches à cacher, donc deux sortes de pôles à placer.
 
 À $\boldsymbol{p}$ fixé, le dénominateur vaut $(p^0)^2-E\_{\boldsymbol{p}}^2+{\mathrm{i}}\varepsilon$. Il s'annule en deux points, $p^0=\pm E\_{\boldsymbol{p}}$&nbsp;: la note du champ est sa masse. Le ${\mathrm{i}}\varepsilon$ les écarte de l'axe de façon **panachée**, l'énergie positive vers le bas, l'énergie négative vers le haut. Il le faut bien. Après $y$, on referme la boucle par en bas, et l'on veut y trouver la particule. Avant $y$, on la referme par en haut, et l'on veut y trouver l'antiparticule. Il faut donc un pôle de chaque côté. Si les deux étaient en bas, on retrouverait le propagateur retardé, muet avant le coup.
 
