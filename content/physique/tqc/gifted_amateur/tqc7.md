@@ -49,21 +49,27 @@ $\hat{S}$ est **unitaire**&nbsp;: quelque chose sort toujours. La somme des prob
 
 ### La représentation d'interaction
 
-Séparons le hamiltonien en une partie libre, que nous savons résoudre, et une interaction&nbsp;: $\hat{H}=\hat{H}\_0+\hat{H}\'$.
+Séparons le hamiltonien en une partie libre, que nous savons résoudre, et une interaction&nbsp;: ${\hat{H}=\hat{H}\_0+\hat{H}\'}$.
 
 À la [partie&nbsp;3](../tqc3/), nous avions hésité entre faire tourner les états ou les opérateurs. Dirac propose un partage. Montons sur un manège qui tourne au rythme de l'évolution libre. Vu du manège, une particule libre est immobile, et si un état bouge, l'interaction est seule responsable.
 
+Les trois points de vue donnent les mêmes prédictions. Ils diffèrent seulement par la réponse à une question&nbsp;: qui porte l'évolution, et laquelle&nbsp;?
+
 <div class="tableau-large">
 
-| représentation | les états | les opérateurs |
+| Point de vue | Ce qui fait évoluer les états | Ce qui fait évoluer les opérateurs |
 |:--|:--|:--|
-| Schrödinger | tout | rien |
-| Heisenberg | rien | tout |
-| interaction | l'interaction | l'évolution libre |
+| Schrödinger | tout, ${\hat{H}\_0+\hat{H}\'}$ | rien, ils sont fixes |
+| Heisenberg | rien, ils sont fixes | tout, ${\hat{H}\_0+\hat{H}\'}$ |
+| Interaction | l'interaction $\hat{H}\'$ seule | la partie libre $\hat{H}\_0$ seule |
 
 </div>
 
+Dans la dernière ligne, chacun a sa part. Les opérateurs suivent le manège, et les états ne bougent que si quelque chose se produit&nbsp;:
+
 <p>$${\mathrm{i}}\,\frac{{\mathrm{d}}}{{\mathrm{d}} t}\vert \psi_I\rangle = \hat{H}_I(t)\,\vert \psi_I\rangle$$</p>
+
+Ici, $\hat{H}\_I(t)$ est l'interaction $\hat{H}\'$ vue du manège, c'est-à-dire écrite avec les champs libres.
 
 L'avantage est immense. Les champs, qui sont des opérateurs, évoluent **comme s'ils étaient libres**. Tout ce que nous savons d'eux, modes, commutateurs, propagateurs, reste valable même en présence d'interactions.
 
