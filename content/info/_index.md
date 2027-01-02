@@ -30,6 +30,7 @@ csscommun = ["aquarelle.css", "bandeaux.css"]
   <a href="./algorithmique/explorer/" class="math-btn">Explorer et revenir en arrière</a>
   <a href="./algorithmique/prouver/" class="math-btn">Prouver un algorithme</a>
   <a href="./algorithmique/nombres/" class="math-btn">Les nombres en machine</a>
+  <a href="./algorithmique/images/" class="math-btn">Images et matrices</a>
 </div>
 </div>
 </div>

@@ -1,0 +1,53 @@
+/* Page « Images et matrices » (info/algorithmique/images) : toiles d'images, barre avant / après, matrices à remplir.
+   Complète maths.css, dyn.css, tqc.css et ordinateur.css (défis « À vous ») ; figures : js/image/. */
+.im-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: center; }
+.im-duo > div { min-width: 0; }
+.im-toile canvas { width: 100%; height: auto; border-radius: 10px; }
+.im-net canvas { image-rendering: pixelated; }
+.im-fond { background: #EEF2F6; border-radius: 10px; }
+.dyn-stage canvas.im-rond, .im-damier canvas { border-radius: 10px; }
+.im-damier canvas { width: 100%; height: auto; image-rendering: pixelated; }
+.im-toile > canvas.im-calque { position: absolute; inset: 0; height: 100%; pointer-events: none; image-rendering: auto; }
+.im-toile canvas:focus-visible, .dyn-stage canvas:focus-visible { outline: 2px solid #970E53; outline-offset: 2px; }
+.im-fenetre { position: absolute; box-sizing: content-box; margin: -3px; border: 3px solid #fff; border-radius: 3px; box-shadow: 0 0 0 2px #970E53, 0 0 0 1px #970E53 inset; pointer-events: none; }
+.im-pastille { display: inline-block; width: 1.5em; height: 1.05em; border-radius: 4px; border: 1px solid #CBD5E1; vertical-align: -0.17em; margin-right: 0.15em; }
+.dyn-info code, .or-defis code { white-space: nowrap; background: none; border: 0; padding: 0; color: inherit; font-size: 0.95em; }
+
+/* barre avant / après */
+.im-barre { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 4px rgba(15, 23, 42, 0.55); outline: none; pointer-events: none; }
+.im-barre span { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(15, 23, 42, 0.45); }
+.im-barre span::before { content: "\2194"; position: absolute; inset: 0; line-height: 25px; text-align: center; font-size: 15px; color: #004D80; }
+.im-barre:focus-visible span { box-shadow: 0 0 0 3px #970E53; }
+.im-etiq { position: absolute; top: 8px; padding: 0.1em 0.6em; border-radius: 999px; background: rgba(15, 23, 42, 0.55); color: #fff; font-size: 0.75em; pointer-events: none; }
+.im-g { left: 8px; } .im-d { right: 8px; }
+
+/* matrice à remplir, entre crochets */
+.im-edition { display: flex; align-items: center; justify-content: center; gap: 0.8em; margin: 0.8em 0 0.3em; }
+.im-nom { text-align: center; font-weight: bold; margin: 0 0 0.3em; }
+.im-edition .im-nom { margin: 0; }
+#body-inner table.im-mat { width: auto; margin: 0; border: 0; border-collapse: separate; border-spacing: 0; background: none; }
+#body-inner table.im-mat tr, #body-inner table.im-mat th, #body-inner table.im-mat td { border: 0; background: none; }
+#body-inner table.im-mat th { font-weight: normal; font-size: 0.85em; padding: 0.1em 0.5em; text-align: right; white-space: nowrap; color: #475569; }
+#body-inner table.im-mat tr.im-tete th { text-align: center; }
+#body-inner table.im-mat td { padding: 2px; }
+#body-inner table.im-mat td.im-c0 { border-left: 2px solid #475569; padding-left: 7px; }
+#body-inner table.im-mat td.im-cn { border-right: 2px solid #475569; padding-right: 7px; }
+#body-inner table.im-mat td { position: relative; }
+.im-mat .im-l1 .im-c0::before, .im-mat .im-ln .im-c0::after, .im-mat .im-l1 .im-cn::before, .im-mat .im-ln .im-cn::after { content: ""; position: absolute; width: 7px; height: 2px; background: #475569; }
+.im-mat .im-l1 td::before { top: 0; } .im-mat .im-ln td::after { bottom: 0; }
+.im-mat td.im-c0::before, .im-mat td.im-c0::after { left: 0; } .im-mat td.im-cn::before, .im-mat td.im-cn::after { right: 0; }
+.im-mat input { display: block; margin: 0; font: inherit; font-size: 0.95em; width: 3.7em; height: 2em; padding: 0; text-align: center; border: 1px solid #CBD5E1; border-radius: 6px; background: #fff; color: #1F2937; font-variant-numeric: tabular-nums; }
+.im-mat input.im-zero { color: #94A3B8; }
+.im-mat input.im-faux { border-color: #B3261E; background: #FDF4F3; }
+.im-mat input:focus { outline: 2px solid #004D80; outline-offset: 0; }
+.im-centre { text-align: center; }
+#body-inner .im-det { text-align: center; margin: 0.6em 0 0; line-height: 1.45; min-height: 4.4em; font-size: 0.93em; }
+#body-inner table.im-lettres { width: auto; margin: 0 auto; border: 0; border-collapse: separate; border-spacing: 3px; background: none; }
+#body-inner table.im-lettres tr { border: 0; background: none; }
+#body-inner table.im-lettres td { width: 2.1em; height: 2.1em; padding: 0; border: 0; border-radius: 6px; text-align: center; font-weight: bold; color: #0B3A5C; }
+@media (max-width: 600px)
+{
+    .im-duo { grid-template-columns: 1fr; }
+    #body-inner p > code, #body-inner li > code { white-space: normal; overflow-wrap: anywhere; }
+    #body-inner .im-det { min-height: 0; }
+}

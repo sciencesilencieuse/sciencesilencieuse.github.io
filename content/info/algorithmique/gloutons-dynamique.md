@@ -245,6 +245,8 @@ for mot in sorted(dictionnaire, key=lambda m: distance(faute, m)):
     print(mot, distance(faute, mot))
 {{< /runpython >}}
 
+Le même tableau, rempli de pixels au lieu de lettres, permet de [rétrécir une photo sans l'écraser](../images/#coutures).
+
 ### Le voyageur de commerce&nbsp;: Held-Karp
 
 Le problème du voyageur de commerce, rencontré à propos de [P = NP](../complexite/#mathrmpstackrelmathrmnp), demande le plus court circuit passant une fois par chaque ville. On ne lui connaît pas d'algorithme polynomial, et essayer tous les circuits coûte $(n-1)!/2$ évaluations&nbsp;: plus de $10^{16}$ pour vingt villes. La programmation dynamique fait beaucoup mieux. Notons $C(S,i)$ la longueur du plus court chemin qui part de la ville $0$, visite exactement les villes de l'ensemble $S$ et termine en $i$&nbsp;; la dernière étape vient d'une ville $j$ de $S$, d'où

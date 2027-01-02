@@ -76,6 +76,8 @@ C'est exactement ce que fait un pinceau. La main dit où passer, le pinceau dit 
 
 Un disque, c'est un mauvais réglage&nbsp;: la tache a la forme du diaphragme, et un diaphragme découpé en cœur donne des lumières en cœur. Un trait, c'est un appareil qui a bougé. Deux points, c'est le reflet dans un double vitrage. Pour connaître le défaut d'un appareil, il suffit donc de lui montrer **un seul point**.
 
+Sur un écran, la photo est un tableau de nombres, et la tache un tableau plus petit. La page [Images et matrices](../../../info/algorithmique/images/#convolution) fait ce calcul case par case, puis ose des taches que la lumière ne permet pas, avec des nombres négatifs. Elles ne floutent plus&nbsp;: elles accentuent les détails, ou ne gardent que les contours.
+
 <div class="encadre anecdote">
 <div class="encadre-titre">Hubble et ses étoiles à halo</div>
 

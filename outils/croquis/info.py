@@ -103,3 +103,9 @@ def _(c):
     c.g(18, 62, '+', 14); c.ligne(10, 82, 112, 82, w=FORT)
     for i, d in enumerate('10001'): c.g(22.5 + 19 * i, 98, d, 14)
     c.courbef('M50 18C46 6 30 6 26 16', FIN, 5); c.rond(22.5, 98, 11, FIN)
+
+@dessin('info/algorithmique/images')                  # un noyau 3 x 3 glisse sur un tableau de pixels et remplit une case
+def _(c):
+    for k in range(6): c.ligne(8, 12 + 13 * k, 73, 12 + 13 * k, w=FIN); c.ligne(8 + 13 * k, 12, 8 + 13 * k, 77, w=FIN)
+    for i, j in ((0, 3), (1, 3), (1, 2), (2, 2), (2, 1), (3, 1), (3, 0), (4, 0), (4, 1)): x, y = 8 + 13 * i, 12 + 13 * j; [c.ligne(x + 2 + d, y + 11, x + 5 + d, y + 2, w=FIN) for d in (0, 3, 6)]
+    c.rect(21, 25, 39, 39, FORT); c.fleche(62, 58, 84, 84, t=7); c.rect(85, 85, 22, 22, FORT); [c.ligne(88 + d, 104, 94 + d, 88, w=FIN) for d in (0, 4, 8)]

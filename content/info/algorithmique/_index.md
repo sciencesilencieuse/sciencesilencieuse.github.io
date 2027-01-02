@@ -186,6 +186,25 @@ csscommun = ["aquarelle.css"]
 </div>
 </div>
 
+<div class="math-card c-vert">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/info/algorithmique/images.svg" alt="" width="120" height="120"></span>
+<h3><a href="./images/">Images et matrices</a></h3>
+</div>
+<div class="carte-texte">Une photo est un tableau de nombres. Changer ses couleurs, la tourner, la flouter, trouver ses contours, la rétrécir sans l'écraser.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./images/#couleurs" class="math-btn">Couleurs</a>
+  <a href="./images/#une-image-dans-une-autre" class="math-btn">Image cachée</a>
+  <a href="./images/#nimporte-quelle-matrice" class="math-btn">Transformer</a>
+  <a href="./images/#le-chat-darnold" class="math-btn">Chat d'Arnold</a>
+  <a href="./images/#convolution" class="math-btn">Convolution</a>
+  <a href="./images/#trouver-les-contours" class="math-btn">Contours</a>
+  <a href="./images/#coutures" class="math-btn">Coutures</a>
+</div>
+</div>
+</div>
+
 </div>
 
 </div>

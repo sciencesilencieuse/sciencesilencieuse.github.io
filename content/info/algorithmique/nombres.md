@@ -224,7 +224,7 @@ Une image en donne une illustration très visible. Une photo en couleurs est un 
 {{< script "js/image6bits.js" >}}
 <p class="legende">Le port de La Rochelle. Faire glisser le curseur pour comparer l'image d'origine et l'image convertie, cliquer sur un pixel pour suivre le calcul en binaire.</p>
 
-Le dépassement ne se voit pas dans le code, qui paraît juste, mais il saute aux yeux sur l'image. Pour l'éviter, il suffit ici de choisir un calcul qui reste dans les bornes, ou de convertir d'abord le tableau en entiers de 16 bits, avec `image.astype(np.uint16)`, avant de le ramener à 8 bits une fois le calcul fini.
+Le dépassement ne se voit pas dans le code, qui paraît juste, mais il saute aux yeux sur l'image (la page [Images et matrices](../images/) fait subir bien d'autres calculs à cette photo). Pour l'éviter, il suffit ici de choisir un calcul qui reste dans les bornes, ou de convertir d'abord le tableau en entiers de 16 bits, avec `image.astype(np.uint16)`, avant de le ramener à 8 bits une fois le calcul fini.
 
 ## Les nombres à virgule
 
