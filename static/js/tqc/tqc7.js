@@ -1,10 +1,63 @@
-/* TQC, partie 7 : câblages de Wick (tq-wick), ligne à deux vertex (tq-deuxvertex), facteurs de symétrie (tq-symetrie),
+/* TQC, partie 7 : balançoire poussée, vue du sol et du manège (tq-manege), câblages de Wick (tq-wick), ligne à deux vertex (tq-deuxvertex), facteurs de symétrie (tq-symetrie),
    canaux t, u, s (tq-canaux), distribution angulaire de la diffusion (tq-diffusion). Nécessite dynsys.js et commun.js. */
 (function () {
   'use strict';
   var T = window.TQC, D = window.Dyn;
   if (!T) return;
   var C = T.C, nf = D.nf, TAU = D.TAU;
+
+  /* L'état z = position + i vitesse/ω d'une balançoire poussée. Au sol, z tourne en exp(-iθ) ; sur le manège, il ne bouge qu'aux poussées,
+     et la main, fixe en bas du manège, paraît tourner en exp(+iθ). Une poussée ajoute i·SAUT au sol, i·SAUT·exp(iθ) sur le manège. */
+  function Manege(host) {
+    var d = T.duo(host), r = [-1.72, 1.72, -1.66, 1.42], SAUT = 0.23, VIT = TAU / 3.4, th = 0, mode = 'rythme', P = [], nb = 0, du = 0, fin = 0, eclat = 9;
+    var A = T.cadre(d[0], 0.9, r, 'Vu du sol : le manège tourne, le point qui représente la balançoire aussi, la main est fixe.', 400), B = T.cadre(d[1], 0.9, r, 'Vu du manège : le point est fixe entre deux poussées, la main tourne autour.', 400);
+    T.sous(d[0], '<b>Vu du sol</b>'); T.sous(d[1], '<b>Vu du manège</b>');
+    T.etq(A, 'vitesse', 0, 1.2, 'c', C.doux); T.etq(A, 'position', 1.1, 0, 's', C.doux);
+    T.etq(A, '<span class="sym"><i>Ĥ</i>′</span>', 0.17, -1.36, 's', C.ocre); var eB = T.etq(B, '<span class="sym"><i>Ĥ<sub>I</sub></i></span>', 0, 0, 'c', C.ocre);
+    var info = T.infos(host, '<b>00</b> poussées : amplitude <b>0,0</b> fois celle d’une seule.'), ctl = T.commandes(host), b1 = T.boutons(ctl), b2 = T.boutons(ctl);
+    function raz() { P = []; nb = 0; du = 0; fin = 0; eclat = 9; dire(); }
+    function etat(fini) { var x = 0, y = 0; P.forEach(function (p) { var k = fini ? 1 : Math.min(1, p.t / 0.22); x += k * p.x; y += k * p.y; }); return [x, y]; }
+    function dire() { var e = etat(true); info.innerHTML = nb ? '<b>' + nb + '</b> poussée' + (nb > 1 ? 's' : '') + '&nbsp;: amplitude <b>' + nf(Math.hypot(e[0], e[1]) / SAUT, 1) + '</b> fois celle d’une seule.' : 'Aucune poussée&nbsp;: la balançoire est au repos.'; }
+    function pousser() {
+      var x = -SAUT * Math.sin(th), y = SAUT * Math.cos(th), e = etat(true); if (Math.hypot(e[0] + x, e[1] + y) > 0.97) return false;
+      P.push({ x: x, y: y, t: 0 }); nb++; eclat = 0;
+      if (mode === 'vite' && P.length > 10) P.splice(0, 5);      // cinq poussées font un tour complet, de somme nulle
+      dire(); return true;
+    }
+    function plateau(S, a) {
+      var g = S.ctx, R = S.px(1) - S.px(0), i, n = 12; g.save(); g.translate(S.px(0), S.py(0));
+      g.fillStyle = 'rgba(51,65,85,.12)'; g.beginPath(); g.arc(0, R * 0.035, R * 1.045, 0, TAU); g.fill();
+      for (i = 0; i < n; i++) { g.fillStyle = i % 2 ? '#F4F8FC' : '#DFEAF4'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R, a + i * TAU / n, a + (i + 1) * TAU / n); g.closePath(); g.fill(); }
+      g.strokeStyle = '#8FB0CB'; g.lineWidth = Math.max(4, R * 0.05); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, R * 1.005, 0, TAU); g.stroke();
+      for (i = 0; i < n; i++) { g.fillStyle = i ? '#fff' : C.bleu; g.beginPath(); g.arc(R * Math.cos(a + i * TAU / n), R * Math.sin(a + i * TAU / n), R * (i ? 0.018 : 0.034), 0, TAU); g.fill(); }
+      g.restore();
+    }
+    /* la main : une flèche posée hors du manège, tournée vers le centre, qui avance au moment de la poussée */
+    function main(S, a) {
+      var k = eclat < 0.3 ? Math.sin(Math.PI * eclat / 0.3) : 0, c = Math.cos(a), s = Math.sin(a), r0 = 1.5 - 0.1 * k, r1 = 1.13 - 0.1 * k;
+      T.fleche(S, r0 * c, r0 * s, r1 * c, r1 * s, C.ocre, 5 + 2 * k, 15);
+    }
+    function point(S, x, y) { T.trait(S, 0, 0, x, y, 'rgba(151,14,83,.35)', 2); T.rond(S, 0, 0, 3, C.doux); T.rond(S, x, y, 8, C.rose, '#fff'); }
+    function dessiner() {
+      var e = etat(), c = Math.cos(th), s = Math.sin(th), x = e[0] * c + e[1] * s, y = e[1] * c - e[0] * s, q = Math.hypot(x, y), a0 = Math.atan2(y, x), i, k;
+      T.effacer(A); plateau(A, th); T.trait(A, -1, 0, 1, 0, 'rgba(71,85,105,.35)', 1); T.trait(A, 0, -1, 0, 1, 'rgba(71,85,105,.35)', 1);
+      if (q > 0.02) for (i = 0; i < 30; i++) { k = a0 + i * 0.07; T.trait(A, q * Math.cos(k), q * Math.sin(k), q * Math.cos(k + 0.075), q * Math.sin(k + 0.075), 'rgba(151,14,83,' + (0.5 * (1 - i / 30)).toFixed(3) + ')', 3); }
+      main(A, -Math.PI / 2); point(A, x, y);
+      T.effacer(B); plateau(B, 0); var X = 0, Y = 0; point(B, e[0], e[1]);
+      P.forEach(function (p) { k = Math.min(1, p.t / 0.22); T.fleche(B, X, Y, X + k * p.x, Y + k * p.y, C.ocre, 2.6, 8); X += k * p.x; Y += k * p.y; });
+      T.rond(B, e[0], e[1], 6, C.rose, '#fff');
+      k = th - Math.PI / 2; main(B, k); eB.pose(1.36 * Math.cos(k + 0.17), 1.36 * Math.sin(k + 0.17));
+    }
+    var bs = T.choix(b1, [['rythme', 'En rythme'], ['vite', 'Trop vite'], ['main', 'À la main']], mode, function (v) { mode = v; raz(); dessiner(); });
+    D.bouton(b2, 'Pousser', function () { if (mode !== 'main') { mode = 'main'; raz(); bs.forEach(function (b, i) { b.setAttribute('aria-pressed', i === 2); }); } if (!pousser()) { raz(); pousser(); } dessiner(); });
+    D.bouton(b2, 'Recommencer', function () { raz(); dessiner(); });
+    T.animer(host, function (dt) {
+      th += VIT * dt; eclat += dt; P.forEach(function (p) { p.t += dt; });
+      if (mode !== 'main') { if (fin) { fin -= dt; if (fin <= 0) raz(); } else { du -= VIT * dt; if (du <= 0) { if (pousser()) du += mode === 'rythme' ? TAU : 0.8 * TAU; else fin = 3; } } }
+      dessiner();
+    }, b2);
+    raz(); dessiner(); T.suivre([A, B], dessiner);
+  }
 
   function Wick(host) {
     var n = 4, groupe = false, L = [], k = 0, acc = 0;
@@ -220,5 +273,5 @@
     }, null, true);
     maj(); T.suivre(S, dessiner);
   }
-  T.poser({ 'tq-wick': Wick, 'tq-deuxvertex': DeuxVertex, 'tq-symetrie': Symetrie, 'tq-canaux': Canaux, 'tq-diffusion': Diffusion });
+  T.poser({ 'tq-manege': Manege, 'tq-wick': Wick, 'tq-deuxvertex': DeuxVertex, 'tq-symetrie': Symetrie, 'tq-canaux': Canaux, 'tq-diffusion': Diffusion });
 })();

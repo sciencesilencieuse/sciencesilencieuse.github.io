@@ -49,11 +49,52 @@ $\hat{S}$ est **unitaire**&nbsp;: quelque chose sort toujours. La somme des prob
 
 ### La représentation d'interaction
 
-Séparons le hamiltonien en une partie libre, que nous savons résoudre, et une interaction&nbsp;: ${\hat{H}=\hat{H}\_0+\hat{H}\'}$.
+Séparons l'énergie en deux&nbsp;: ${\hat{H}=\hat{H}\_0+\hat{H}\'}$. La première partie, $\hat{H}\_0$, est celle du système laissé tranquille, et nous savons la résoudre exactement. La seconde, $\hat{H}\'$, est tout ce qui vient le déranger.
 
-À la [partie&nbsp;3](../tqc3/), nous avions hésité entre faire tourner les états ou les opérateurs. Dirac propose un partage. Montons sur un manège qui tourne au rythme de l'évolution libre. Vu du manège, une particule libre est immobile, et si un état bouge, l'interaction est seule responsable.
+Prenons un exemple que nous garderons jusqu'à Wick&nbsp;: une balançoire, de masse 1 et de pulsation $\omega$, qu'une main pousse avec une force $f(t)$.
 
-Les trois points de vue donnent les mêmes prédictions. Ils diffèrent seulement par la réponse à une question&nbsp;: qui porte l'évolution, et laquelle&nbsp;?
+<p>$$\hat{H}_0 = \tfrac12\hat{p}^2+\tfrac12\omega^2\hat{x}^2$$</p>
+
+<p>$$\hat{H}' = -f(t)\,\hat{x}$$</p>
+
+$\hat{H}\_0$ est l'oscillateur de la [partie&nbsp;1](../tqc1/). $\hat{H}\'$ est l'énergie associée à la poussée, puisqu'une force $f$ dérive du potentiel $-fx$. Les deux effets se mélangent sans cesse, car la balançoire oscille d'elle-même pendant qu'elle répond à la main.
+
+Dirac propose de les séparer en changeant de point de vue. Dessinons l'état de la balançoire comme un point, sa position en abscisse et sa vitesse en ordonnée. Sans la main, ce point décrit un cercle, à vitesse constante. Montons donc sur un manège qui tourne au même rythme. Vu du manège, la balançoire libre est immobile, et si le point bouge, la main est seule responsable.
+
+<div class="dyn-fig">
+<div class="fig-titre">Monter sur le manège</div>
+<div class="tq-manege"></div>
+<p class="dyn-cap">En rose, l'état de la balançoire. En ocre, la main, qui pousse depuis le sol. Au sol, la poussée va toujours dans la même direction, mais le point tourne sans arrêt. Sur le manège, le point ne bouge que si l'on pousse, mais c'est la main qui tourne. Les petites flèches gardent la trace de chaque poussée.</p>
+</div>
+
+Il n'y a qu'une main et qu'une poussée. Mais sa direction dépend de l'endroit d'où on la regarde&nbsp;: fixe depuis le sol, elle tourne quand on la voit du manège. La première description est $\hat{H}\'$, la seconde s'appelle $\hat{H}\_I(t)$. **$\hat{H}\_I$ n'est donc pas un troisième morceau de l'énergie&nbsp;: c'est $\hat{H}\'$, vu du manège.**
+
+<div class="bloc bloc-def">
+<div class="bloc-titre">Interaction vue du manège</div>
+
+<p>$$\hat{H}_I(t) = {\mathrm{e}}^{{\mathrm{i}}\hat{H}_0t}\;\hat{H}'\;{\mathrm{e}}^{-{\mathrm{i}}\hat{H}_0t}$$</p>
+
+</div>
+
+La formule se lit de droite à gauche&nbsp;: descendre du manège, recevoir la poussée, remonter. Quant à $\hat{H}\_0$, il n'a pas disparu, c'est lui qui fait tourner le manège. Il ne reste donc que l'interaction pour faire bouger les états&nbsp;:
+
+<p>$${\mathrm{i}}\,\frac{{\mathrm{d}}}{{\mathrm{d}} t}\vert \psi_I\rangle = \hat{H}_I(t)\,\vert \psi_I\rangle$$</p>
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Pourquoi $\hat{H}_0$ s'efface de l'équation</summary>
+
+L'état vu du manège est l'état ordinaire, dont on a défait la rotation libre&nbsp;: $\vert \psi\_I\rangle = {\mathrm{e}}^{{\mathrm{i}}\hat{H}\_0t}\\,\vert \psi\rangle$. Quand on dérive, l'exponentielle fait descendre un $-\hat{H}\_0$, et l'équation de Schrödinger apporte $\hat{H}\_0+\hat{H}\'$&nbsp;:
+
+<p>$$\begin{aligned}
+{\mathrm{i}}\,\frac{{\mathrm{d}}}{{\mathrm{d}} t}\vert \psi_I\rangle &amp;= {\mathrm{e}}^{{\mathrm{i}}\hat{H}_0t}\left(-\hat{H}_0+\hat{H}_0+\hat{H}'\right)\vert \psi\rangle\\
+&amp;= {\mathrm{e}}^{{\mathrm{i}}\hat{H}_0t}\,\hat{H}'\,\vert \psi\rangle
+\end{aligned}$$</p>
+
+La rotation du manège compense exactement l'évolution libre. Il reste à réécrire $\vert \psi\rangle$ comme ${\mathrm{e}}^{-{\mathrm{i}}\hat{H}\_0t}\\,\vert \psi\_I\rangle$, et $\hat{H}\_I(t)$ apparaît.
+
+</details>
+
+À la [partie&nbsp;3](../tqc3/), nous avions hésité entre faire tourner les états ou les opérateurs. Le manège est un partage entre les deux&nbsp;:
 
 <div class="tableau-large">
 
@@ -61,23 +102,48 @@ Les trois points de vue donnent les mêmes prédictions. Ils diffèrent seulemen
 |:--|:--|:--|
 | Schrödinger | tout, ${\hat{H}\_0+\hat{H}\'}$ | rien, ils sont fixes |
 | Heisenberg | rien, ils sont fixes | tout, ${\hat{H}\_0+\hat{H}\'}$ |
-| Interaction | l'interaction $\hat{H}\'$ seule | la partie libre $\hat{H}\_0$ seule |
+| Interaction | l'interaction seule, par $\hat{H}\_I$ | la partie libre $\hat{H}\_0$ seule |
 
 </div>
 
-Dans la dernière ligne, chacun a sa part. Les opérateurs suivent le manège, et les états ne bougent que si quelque chose se produit&nbsp;:
+Reste à écrire $\hat{H}\_I$ en pratique. Il suffit de faire monter sur le manège les opérateurs dont $\hat{H}\'$ est fabriqué. Pour la balançoire, il n'y en a qu'un, $\hat{x}$. Il contient ${\hat{a}}$ et ${\hat{a}^\dagger}$, qui tournent en sens opposés&nbsp;:
 
-<p>$${\mathrm{i}}\,\frac{{\mathrm{d}}}{{\mathrm{d}} t}\vert \psi_I\rangle = \hat{H}_I(t)\,\vert \psi_I\rangle$$</p>
+<p>$$\hat{x}_I(t) = \frac{1}{\sqrt{2\omega}}\left({\hat{a}}\,{\mathrm{e}}^{-{\mathrm{i}}\omega t}+{\hat{a}^\dagger}\,{\mathrm{e}}^{{\mathrm{i}}\omega t}\right)$$</p>
 
-Ici, $\hat{H}\_I(t)$ est l'interaction $\hat{H}\'$ vue du manège, c'est-à-dire écrite avec les champs libres.
+C'est la position d'une balançoire que personne ne pousse. D'où ${\hat{H}\_I(t)=-f(t)\\,\hat{x}\_I(t)}$.
 
-L'avantage est immense. Les champs, qui sont des opérateurs, évoluent **comme s'ils étaient libres**. Tout ce que nous savons d'eux, modes, commutateurs, propagateurs, reste valable même en présence d'interactions.
+Et les champs&nbsp;? **Ils jouent le rôle de $\hat{x}$.** Un champ quantique est une collection de balançoires, une par onde, et l'interaction est fabriquée avec lui. Dans la théorie $\phi^4$, par exemple, $\hat{H}\'$ additionne $\frac{\lambda}{4!}\hat{\phi}^4$ sur tout l'espace. Faire monter $\hat{\phi}$ sur le manège, c'est faire tourner chaque ${\hat{a}}\_{\boldsymbol{p}}$ à son rythme $E\_{\boldsymbol{p}}$. On retrouve mot pour mot le champ libre de la [partie&nbsp;4](../tqc4/#la-décomposition-en-modes).
+
+<div class="tableau-large">
+
+| | La balançoire | Le champ $\phi$ |
+|:--|:--|:--|
+| $\hat{H}\_0$, la partie libre | ${\omega\\,{\hat{a}^\dagger}{\hat{a}}}$ | ${\int\\!{\mathrm{d}}^3p\\;E\_{\boldsymbol{p}}\\,{\hat{a}^\dagger}\_{\boldsymbol{p}}{\hat{a}}\_{\boldsymbol{p}}}$ |
+| $\hat{H}\'$, l'interaction | ${-f(t)\\,\hat{x}}$ | ${\int\\!{\mathrm{d}}^3x\\;\frac{\lambda}{4!}\\,\hat{\phi}^4}$ |
+| $\hat{H}\_I(t)$, la même, vue du manège | ${-f(t)\\,\hat{x}\_I(t)}$ | ${\int\\!{\mathrm{d}}^3x\\;\frac{\lambda}{4!}\\,\hat{\phi}\_I^{\\,4}}$ |
+
+</div>
+
+<p class="tqc-sous">Les énergies de point zéro sont omises&nbsp;: elles ne changent rien ici.</p>
+
+L'avantage est immense. Le vrai champ, celui qui subit l'interaction, serait inextricable. Le champ du manège ignore qu'elle existe. Tout ce que nous savons des champs libres, modes, commutateurs, propagateurs, reste donc valable. Dans la suite, tous les champs sont ceux du manège, et l'on n'écrit plus leur indice $I$.
 
 ### La série de Dyson
 
-Résolvons cette équation par petits pas. À chaque instant, l'état est multiplié par $1-{\mathrm{i}}\hat{H}\_I(t)\\,{\mathrm{d}} t$&nbsp;: soit il ne se passe rien, soit il y a une collision. Au bout du compte, on obtient la somme de toutes les histoires, avec zéro, une, deux collisions...
+Résolvons cette équation par petits pas. À chaque instant, l'état est multiplié par ${1-{\mathrm{i}}\hat{H}\_I(t)\\,{\mathrm{d}} t}$. Le $1$ dit qu'il ne se passe rien, le second terme que l'interaction agit une fois. Pour la balançoire, c'est une poussée&nbsp;; pour des particules, une collision.
 
-<p>$$\hat{U} = 1-{\mathrm{i}}\!\int\!{\mathrm{d}} t_1\,\hat{H}_I(t_1)+(-{\mathrm{i}})^2\!\iint\limits_{t_1&gt;t_2}\!{\mathrm{d}} t_1{\mathrm{d}} t_2\,\hat{H}_I(t_1)\hat{H}_I(t_2)+\dots$$</p>
+Avec trois instants seulement, du plus ancien (1) au plus récent (3), on multiplie trois parenthèses. Développer, c'est choisir dans chacune «&nbsp;rien&nbsp;» ou «&nbsp;une collision&nbsp;»&nbsp;:
+
+<p>$$\begin{aligned}
+&amp;(1-{\mathrm{i}}\hat{H}_3{\mathrm{d}} t)(1-{\mathrm{i}}\hat{H}_2{\mathrm{d}} t)(1-{\mathrm{i}}\hat{H}_1{\mathrm{d}} t)\\
+&amp;= 1-{\mathrm{i}}\,(\hat{H}_1+\hat{H}_2+\hat{H}_3)\,{\mathrm{d}} t\\
+&amp;\;+(-{\mathrm{i}})^2(\hat{H}_2\hat{H}_1+\hat{H}_3\hat{H}_1+\hat{H}_3\hat{H}_2)\,{\mathrm{d}} t^2\\
+&amp;\;+\dots
+\end{aligned}$$</p>
+
+Aucune collision, puis une seule, à l'une des trois dates, puis deux, à deux dates différentes. Avec une infinité d'instants, les sommes deviennent des intégrales, et l'on obtient la somme de toutes les histoires possibles&nbsp;:
+
+<p>$$\begin{aligned}\hat{U} = 1&amp;-{\mathrm{i}}\!\int\!{\mathrm{d}} t_1\,\hat{H}_I(t_1)\\ &amp;+(-{\mathrm{i}})^2\!\iint\limits_{t_1&gt;t_2}\!{\mathrm{d}} t_1{\mathrm{d}} t_2\,\hat{H}_I(t_1)\hat{H}_I(t_2)+\dots\end{aligned}$$</p>
 
 L'ordre est important&nbsp;: la collision la plus ancienne agit la première, donc s'écrit à droite. La contrainte $t\_1\gt t\_2$ est encombrante. On s'en libère en remarquant qu'elle découpe un carré en deux moitiés. Si l'on convient, avec le symbole $T$, de toujours ranger les opérateurs dans l'ordre des dates, les deux moitiés donnent la même chose. On intègre sur tout le carré, et l'on divise par deux.
 
@@ -101,7 +167,34 @@ Or une somme dont les termes portent des $1/n!$, c'est la série de l'exponentie
 
 </div>
 
-Elle est relativiste, malgré le $T$&nbsp;: quand l'ordre des dates dépend de l'observateur, les opérateurs commutent, et l'ordre ne compte plus ([partie&nbsp;6](../tqc6/)).
+La lettre a changé, car $\hat{H}\_I$ est une énergie totale, et ${\mathcal{H}}\_I$ l'énergie par unité de volume&nbsp;: ${\hat{H}\_I(t)=\int{\mathrm{d}}^3x\\;\hat{{\mathcal{H}}}\_I(\boldsymbol{x},t)}$. L'intégrale sur les dates et celle sur l'espace se rejoignent dans ${\mathrm{d}}^4x$&nbsp;: une collision peut avoir lieu n'importe où, n'importe quand.
+
+La série est relativiste, malgré le $T$&nbsp;: quand l'ordre des dates dépend de l'observateur, les opérateurs commutent, et l'ordre ne compte plus ([partie&nbsp;6](../tqc6/)).
+
+Mettons la série au travail sur la balançoire, d'abord au repos, dans l'état $\vert 0\rangle$. Quelle est l'amplitude pour qu'elle ait gagné un quantum&nbsp;? Une seule poussée suffit. Dans $\hat{x}\_I(t)$, seul le terme en ${\hat{a}^\dagger}$ fait passer de $\vert 0\rangle$ à $\vert 1\rangle$, et il apporte sa phase&nbsp;:
+
+<p>$$\langle 1\vert \hat{S}\vert 0\rangle \simeq \frac{{\mathrm{i}}}{\sqrt{2\omega}}\int\!{\mathrm{d}} t\;f(t)\,{\mathrm{e}}^{{\mathrm{i}}\omega t}$$</p>
+
+On additionne des flèches qui tournent. C'est exactement la chaîne ocre de l'animation. Si l'on pousse en rythme, les flèches s'alignent et la balançoire s'envole&nbsp;; à contretemps, la chaîne se referme et tout est à refaire. Le premier terme de Dyson contient déjà la résonance.
+
+Et l'amplitude pour qu'elle finisse au repos, malgré deux poussées&nbsp;? Il faut que la seconde défasse ce que la première a fait&nbsp;:
+
+<p>$$(-{\mathrm{i}})^2\!\iint\limits_{t_1&gt;t_2}\!{\mathrm{d}} t_1{\mathrm{d}} t_2\,f(t_1)\,f(t_2)\,\underbrace{\frac{{\mathrm{e}}^{-{\mathrm{i}}\omega(t_1-t_2)}}{2\omega}}_{\langle 0\vert \hat{x}_I(t_1)\,\hat{x}_I(t_2)\vert 0\rangle}$$</p>
+
+À la date $t\_2$, la main crée un quantum. Il vit jusqu'à $t\_1$, et sa phase tourne pendant ce temps. À la date $t\_1$, la main le reprend. Deux points, et un trait qui les relie&nbsp;: **c'est déjà un diagramme de Feynman**, et le trait est un propagateur.
+
+<details class="encadre calcul">
+<summary class="encadre-titre">Le compte des probabilités est-il bon&nbsp;?</summary>
+
+Appelons $A$ l'amplitude du premier ordre. La balançoire a donc la probabilité $|A|^2$ d'avoir gagné un quantum. Cette probabilité doit être prise quelque part.
+
+Regardons la partie réelle du second terme. Échanger les noms de $t\_1$ et $t\_2$ conjugue la phase, donc la partie réelle est la même sur les deux triangles. Elle vaut la moitié de l'intégrale sur le carré entier, qui est un produit&nbsp;:
+
+<p>$$-\frac12\times\frac1{2\omega}\left|\int\!{\mathrm{d}} t\,f(t)\,{\mathrm{e}}^{{\mathrm{i}}\omega t}\right|^2 = -\frac{|A|^2}2$$</p>
+
+L'amplitude de rester au repos est donc $1-\frac12|A|^2$, à une petite partie imaginaire près, et sa probabilité $1-|A|^2$. Ce que gagne une issue, l'autre le perd. Le terme à deux collisions était indispensable pour que $\hat{S}$ soit unitaire.
+
+</details>
 
 <div class="encadre anecdote">
 <div class="encadre-titre">Dans un autocar, quelque part au Nebraska</div>
@@ -119,18 +212,34 @@ Dyson remarqua plus tard que sa série ne converge pas. En électrodynamique, le
 
 ### Le théorème de Wick
 
-Chaque terme de la série est un produit de champs libres, coincé entre une entrée et une sortie. Il s'agit d'évaluer des choses comme
+Revenons aux champs, et regardons de quoi est fait un terme de la série. En $\phi^4$, chaque collision apporte un facteur $\hat{{\mathcal{H}}}\_I=\frac{\lambda}{4!}\hat{\phi}\hat{\phi}\hat{\phi}\hat{\phi}$, quatre champs pris au même point. Le terme à deux collisions en contient donc huit&nbsp;:
+
+<p>$$\frac{(-{\mathrm{i}})^2}{2!}\left(\frac{\lambda}{4!}\right)^2\!\iint\!{\mathrm{d}}^4x\,{\mathrm{d}}^4y\;T\,\hat{\phi}(x)^4\,\hat{\phi}(y)^4$$</p>
+
+Tout le reste n'est que nombres. Et ces champs sont libres, puisque nous sommes sur le manège. Chaque terme est ainsi un **produit de champs libres**, coincé entre une entrée et une sortie. Il s'agit d'évaluer des choses comme
 
 <p>$$\langle 0\vert T\,\hat{\phi}_1\hat{\phi}_2\hat{\phi}_3\hat{\phi}_4\vert 0\rangle$$</p>
 
-où $\hat{\phi}\_k$ est le champ au point $x\_k$. Chaque champ crée ou détruit une particule. Pour que l'on parte du vide et qu'on y revienne, **toute particule créée en un point doit être détruite en un autre**. Les champs vont donc par paires. Une paire de champs s'appelle une **contraction**. On la note par un crochet&nbsp;:
+où $\hat{\phi}\_k$ est le champ au point $x\_k$. Chaque champ crée ou détruit une particule, comme chaque $\hat{x}\_I$ ajoutait ou retirait un quantum à la balançoire. Pour que l'on parte du vide et qu'on y revienne, **toute particule créée en un point doit être détruite en un autre**. Les champs vont donc par paires.
+
+Que vaut une paire&nbsp;? Il y a deux façons utiles de ranger un même produit. La série de Dyson impose l'ordre des dates, $T$. Mais le vide, lui, a une préférence pour l'[ordre normal](../tqc4/#lordre-normal), $N$, avec les créations à gauche et les annihilations à droite. Car une annihilation qui touche le vide à droite donne zéro, une création qui le touche à gauche aussi&nbsp;: **entre deux vides, un produit normal vaut zéro**. D'où l'idée d'écrire ce que l'on a, $T$, comme ce qui ne compte pas, $N$, plus un écart&nbsp;:
+
+<p>$$T\,\hat{\phi}(x)\,\hat{\phi}(y) = N\big[\hat{\phi}(x)\,\hat{\phi}(y)\big]+\text{écart}$$</p>
+
+Tout ce que le vide retient est dans l'écart. C'est lui que l'on appelle une **contraction**, et que l'on note par un crochet&nbsp;:
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:365px"><img src="/wick-def-contraction.svg" alt="Contraction de deux champs : produit chronologique moins produit normal"></div>
 <p class="schema-cap">C'est l'écart entre le produit rangé par dates et le produit rangé «&nbsp;créations à gauche&nbsp;».</p>
 </div>
 
-Et nous connaissons sa valeur, c'est le propagateur de Feynman&nbsp;:
+Calculons-le sur la balançoire, avec $t\_1\gt t\_2$. Le produit ${\hat{x}\_I(t\_1)\\,\hat{x}\_I(t\_2)}$ contient quatre termes, et trois sont déjà bien rangés&nbsp;: ${\hat{a}}{\hat{a}}$, ${\hat{a}^\dagger}{\hat{a}^\dagger}$ et ${\hat{a}^\dagger}{\hat{a}}$. Le quatrième est à l'envers. Le ranger laisse un reste, ${\hat{a}}{\hat{a}^\dagger}={\hat{a}^\dagger}{\hat{a}}+1$, et ce $1$ porte la phase ${\mathrm{e}}^{-{\mathrm{i}}\omega(t\_1-t\_2)}/2\omega$. C'est le trait que nous venions de trouver.
+
+Remarquez que ce reste est un **nombre**, et non un opérateur. Il en va de même pour les champs, puisque leurs commutateurs sont aussi des nombres. Or un nombre est égal à sa propre moyenne. Prenons donc la moyenne dans le vide des deux côtés de l'égalité&nbsp;: le produit normal disparaît, et il reste
+
+<p>$$\text{écart} = \langle 0\vert T\,\hat{\phi}(x)\,\hat{\phi}(y)\vert 0\rangle$$</p>
+
+C'est mot pour mot la définition du [propagateur de Feynman](../tqc6/#le-propagateur-de-feynman)&nbsp;: une particule créée en un point, détruite en l'autre, quel que soit celui qui vient en premier.
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:183px"><img src="/wick-theo-contraction.svg" alt="La contraction de deux champs vaut le propagateur de Feynman"></div>
@@ -164,7 +273,7 @@ Avec quatre champs, il y a trois façons de faire&nbsp;:
 <details class="encadre calcul">
 <summary class="encadre-titre">D'où vient ce théorème&nbsp;?</summary>
 
-Séparons chaque champ en sa partie annihilation $\hat{\phi}\_{\mathrm{a}}$ et sa partie création $\hat{\phi}\_{\mathrm{c}}$. Prenons deux champs, le premier étant le plus récent. Parmi les quatre produits, un seul n'est pas déjà rangé «&nbsp;créations à gauche&nbsp;»&nbsp;: $\hat{\phi}\_{\mathrm{a}}(x)\hat{\phi}\_{\mathrm{c}}(y)$. Le ranger coûte un commutateur, qui est un simple nombre, $D(x-y)$. Dans l'autre ordre des dates, on trouve $D(y-x)$. Les deux ensemble forment $\Delta(x-y)$. Donc
+Refaisons d'abord avec des champs le calcul de la balançoire. Séparons chaque champ en sa partie annihilation $\hat{\phi}\_{\mathrm{a}}$ et sa partie création $\hat{\phi}\_{\mathrm{c}}$. Prenons deux champs, le premier étant le plus récent. Parmi les quatre produits, un seul n'est pas déjà rangé «&nbsp;créations à gauche&nbsp;»&nbsp;: $\hat{\phi}\_{\mathrm{a}}(x)\hat{\phi}\_{\mathrm{c}}(y)$. Le ranger coûte un commutateur, qui est un simple nombre, $D(x-y)$. Dans l'autre ordre des dates, on trouve $D(y-x)$. Les deux ensemble forment $\Delta(x-y)$. Donc
 
 <p>$$T\,\hat{\phi}(x)\hat{\phi}(y) = N[\hat{\phi}(x)\hat{\phi}(y)]+\Delta(x-y)$$</p>
 
