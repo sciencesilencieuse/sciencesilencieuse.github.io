@@ -165,7 +165,7 @@ Le figuier a un cousin célèbre, et l'on peut les faire se rencontrer. En chang
 
 $$z \longmapsto z^2 + c.$$
 
-C'est celle de l'[ensemble de Mandelbrot](../../../maths/arithmetique/complexes/#ensemble-de-mandelbrot), où $c$ n'est plus un réglage sur une droite, mais un point dans un plan. Posons cet ensemble à plat, et dressons le figuier dessus.
+C'est celle de l'[ensemble de Mandelbrot](../../../maths/complexes/mandelbrot/), où $c$ n'est plus un réglage sur une droite, mais un point dans un plan. Posons cet ensemble à plat, et dressons le figuier dessus.
 
 <div class="dyn-fig">
 <div class="fig-titre">Le figuier sur l'ensemble de Mandelbrot</div>

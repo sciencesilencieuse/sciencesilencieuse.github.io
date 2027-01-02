@@ -296,7 +296,7 @@ Une règle est propre à une force instantanée. Certaines lignes reviennent à 
 <p class="schema-cap">Des lignes qui ne se propagent pas.</p>
 </div>
 
-Leur sens se fixe par un facteur ${\mathrm{e}}^{{\mathrm{i}} E0^+}$, qui oblige à refermer le contour par le haut. On n'y rencontre que les pôles des états **occupés**, et l'intégrale compte les électrons&nbsp;: elle vaut $-N\_{\boldsymbol{k}}$.
+Leur sens se fixe par un facteur ${\mathrm{e}}^{{\mathrm{i}} E0^+}$, qui oblige à [refermer le contour par le haut](../../../../maths/complexes/contours/#route). On n'y rencontre que les pôles des états **occupés**, et l'intégrale compte les électrons&nbsp;: elle vaut $-N\_{\boldsymbol{k}}$.
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:340px"><img src="/contourfermi.png" alt="Contour d&#x27;intégration refermé par le haut, entourant les pôles des états occupés"></div>

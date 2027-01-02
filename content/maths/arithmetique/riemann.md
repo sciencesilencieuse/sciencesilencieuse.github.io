@@ -466,7 +466,7 @@ où l'on a développé $\frac{p^{-s}}{1 - p^{-s}} = \sum\_{k \ge 1} p^{-ks}$ (s�
 </details>
 
 
-À gauche, une fonction qui ne dépend que de $\zeta$&nbsp;; à droite, une somme qui ne dépend que des nombres premiers. Pour passer de cette somme à l'escalier $\psi(x)$, on utilise une intégrale de contour (formule de Perron), qui exprime $\psi(x)$ comme une intégrale de $-\frac{\zeta^{\prime}}{\zeta}(s)\frac{x^s}{s}$ le long d'une droite verticale. On déplace ensuite le contour vers la gauche. À chaque pôle de $-\frac{\zeta^{\prime}}{\zeta}$ rencontré, on récupère un résidu. Or $-\frac{\zeta^{\prime}}{\zeta}$ a des pôles&nbsp;:
+À gauche, une fonction qui ne dépend que de $\zeta$&nbsp;; à droite, une somme qui ne dépend que des nombres premiers. Pour passer de cette somme à l'escalier $\psi(x)$, on utilise une [intégrale de contour](../../complexes/contours/) (formule de Perron), qui exprime $\psi(x)$ comme une intégrale de $-\frac{\zeta^{\prime}}{\zeta}(s)\frac{x^s}{s}$ le long d'une droite verticale. On déplace ensuite le contour vers la gauche. À chaque pôle de $-\frac{\zeta^{\prime}}{\zeta}$ rencontré, on récupère un [résidu](../../complexes/contours/#residus). Or $-\frac{\zeta^{\prime}}{\zeta}$ a des pôles&nbsp;:
 <ul>
 <li>en $s = 1$ (le pôle de $\zeta$), de résidu $1$, qui donne le terme $x$&nbsp;;</li>
 <li>en chaque zéro $\rho$ de $\zeta$, de résidu $-1$ (compté avec la multiplicité du zéro), qui donne un terme $-\frac{x^\rho}{\rho}$&nbsp;;</li>

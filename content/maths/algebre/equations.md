@@ -342,7 +342,7 @@ Jusque-là, rien de bien folichon... Mais si l'on libère la variable de nos pol
 {{% notice type="note" round="true" %}}
 [Jolie série de vidéos](https://www.youtube.com/playlist?list=PLiaHhY2iBX9g6KIvZ_703G3KJXapKkNaF) sur les complexes.
 
-Le plan complexe, le module et l'argument sont présentés dans la page [Nombres complexes](../../arithmetique/complexes/#plan).
+Le plan complexe, le module et l'argument sont présentés dans la page [Le plan complexe](../../complexes/plan/#plan).
 {{% /notice %}}
 
 <details class="encadre">
@@ -486,7 +486,7 @@ Dans la scène suivante, le plan horizontal est le plan complexe (l'axe réel en
 
 On peut y suivre le sort de la parabole quand on soulève son sommet en augmentant $c$ (avec $a > 0$). La parabole réelle s'éloigne de l'axe, mais la parabole cachée, qui s'ouvre vers le bas, le traverse en deux points de plus en plus écartés&nbsp;: les racines s'éloignent de l'axe réel, de $\sqrt{k/a}$ de part et d'autre. Quand le sommet touche l'axe ($k = 0$), les deux paraboles se touchent en la racine double. Quand le sommet passe sous l'axe ($k < 0$), c'est la parabole réelle qui traverse l'axe, et la parabole cachée plonge sous lui&nbsp;: il n'y a plus de racine complexe à chercher.
 
-La page [Nombres complexes](../../arithmetique/complexes/#entiers-algébriques) dessine les racines de tous les trinômes à coefficients entiers&nbsp;: les droites verticales que l'on y voit sont les droites $\operatorname{Re}(z) = x_0$ au-dessus desquelles vit la parabole cachée.
+La page [Paysages de racines](../../complexes/racines/#trinômes-à-coefficients-entiers) dessine les racines de tous les trinômes à coefficients entiers&nbsp;: les droites verticales que l'on y voit sont les droites $\operatorname{Re}(z) = x_0$ au-dessus desquelles vit la parabole cachée.
 
 ## Le troisième et le quatrième degré : Cardan et Ferrari
 
@@ -644,7 +644,7 @@ où $z_1, \dots, z_n$ sont ses $n$ racines complexes, comptées avec leur multip
 
 </div>
 
-Le résultat a été énoncé par d'Alembert en 1746, et démontré avec une rigueur croissante par Gauss, dont la thèse de 1799 donne la première preuve, et par Argand en 1806. Il fait des nombres complexes un corps «&nbsp;algébriquement clos&nbsp;»&nbsp;: aucune équation polynomiale n'oblige à inventer de nouveaux nombres.
+Le résultat a été énoncé par d'Alembert en 1746, et démontré avec une rigueur croissante par Gauss, dont la thèse de 1799 donne la première preuve, et par Argand en 1806. Il fait des nombres complexes un corps «&nbsp;algébriquement clos&nbsp;»&nbsp;: aucune équation polynomiale n'oblige à inventer de nouveaux nombres. On peut aussi le démontrer en [comptant des tours](../../complexes/contours/#tours).
 
 <details class="encadre">
 <summary class="encadre-titre">Pourquoi y a-t-il toujours une racine&nbsp;?</summary>
@@ -661,7 +661,7 @@ Si les coefficients de $P$ sont réels et si $z$ est une racine, alors son conju
 
 La raison est que $P(\overline{z}) = \overline{P(z)}$ quand les coefficients sont réels. Il en résulte que tout polynôme réel se factorise en polynômes réels de degré $1$ et $2$ (un facteur du second degré $(z - w)(z - \overline{w})$ pour chaque paire de racines conjuguées).
 
-Les racines de $z^n - 1$, les **racines $n$-ièmes de l'unité**, sont les sommets d'un polygone régulier inscrit dans le cercle unité, et leur somme est nulle (c'est une relation de Viète, puisque $z^n - 1$ n'a pas de terme en $z^{n-1}$). La page [Nombres complexes](../../arithmetique/complexes/#racines-de-lunité) les étudie, avec leurs puissances, leurs racines primitives, la constructibilité des polygones et le lien avec la transformée de Fourier rapide.
+Les racines de $z^n - 1$, les **racines $n$-ièmes de l'unité**, sont les sommets d'un polygone régulier inscrit dans le cercle unité, et leur somme est nulle (c'est une relation de Viète, puisque $z^n - 1$ n'a pas de terme en $z^{n-1}$). La page [Le plan complexe](../../complexes/plan/#racines-de-lunité) les étudie, avec leurs puissances, leurs racines primitives, la constructibilité des polygones et le lien avec la transformée de Fourier rapide.
 
 ### Explorateur de racines
 

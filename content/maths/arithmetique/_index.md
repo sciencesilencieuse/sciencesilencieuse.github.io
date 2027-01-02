@@ -31,32 +31,51 @@ L'arithmétique est la plus ancienne branche des mathématiques avec la géomét
 <span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/arithmetique/nombresapart.svg" alt="" width="120" height="120"></span>
 <h3><a href="./nombresapart/">Nombres particuliers</a></h3>
 </div>
-<div class="carte-texte">Nombres premiers, pgcd, fractions continues, nombre d'or… et le nombre $\mathrm{e}$.</div>
+<div class="carte-texte">Nombres premiers, pgcd, fractions continues, nombre d'or.</div>
 <div class="theme-subgroup">
 <div class="link-list">
   <a href="./nombresapart/#premiers" class="math-btn">Nombres premiers</a>
   <a href="./nombresapart/#euclide" class="math-btn">Algorithme d'Euclide</a>
   <a href="./nombresapart/#fractions-continues" class="math-btn">Fractions continues</a>
   <a href="./nombresapart/#nombre-or" class="math-btn">Nombre d'or</a>
-  <a href="./exponentielle/" class="math-btn">Le nombre e</a>
 </div>
 </div>
 </div>
 
-<div class="math-card c-bleu">
+<div class="math-card c-orange">
 <div class="math-card-head">
-<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/arithmetique/complexes.svg" alt="" width="120" height="120"></span>
-<h3><a href="./complexes/">Complexes</a></h3>
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/arithmetique/exponentielle.svg" alt="" width="120" height="120"></span>
+<h3><a href="./exponentielle/">Le nombre e</a></h3>
 </div>
-<div class="carte-texte">Le plan complexe, les racines de l'unité, et quelques-unes des surprises des nombres complexes&nbsp;: fractales, entiers algébriques, triplets pythagoriciens.</div>
+<div class="carte-texte">Un usurier trop gourmand, et une limite qui ne veut pas monter plus haut.</div>
 <div class="theme-subgroup">
 <div class="link-list">
-  <a href="./complexes/#plan" class="math-btn">Plan complexe</a>
-  <a href="./complexes/#racines-de-lunité" class="math-btn">Racines de l'unité</a>
-  <a href="./complexes/#entiers-algébriques" class="math-btn">Entiers algébriques</a>
-  <a href="./complexes/#ensemble-de-mandelbrot" class="math-btn">Ensemble de Mandelbrot</a>
-  <a href="./complexes/#triplets-pythagoriciens" class="math-btn">Triplets pythagoriciens</a>
-  <a href="./riemann/" class="math-btn">Hypothèse de Riemann</a>
+  <a href="./exponentielle/#lhistoire-des-intérêts-composés" class="math-btn">Intérêts composés</a>
+  <a href="./exponentielle/#irrationalité-de-mathrme-fourier-1815" class="math-btn">Irrationalité</a>
+</div>
+</div>
+</div>
+
+<div class="math-card c-vert">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/arithmetique/pythagore.svg" alt="" width="120" height="120"></span>
+<h3><a href="./pythagore/">Triplets pythagoriciens</a></h3>
+</div>
+<div class="carte-texte">Tous les triangles rectangles aux côtés entiers, sortis d'un carré complexe.</div>
+</div>
+
+<div class="math-card c-bleu">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/arithmetique/riemann.svg" alt="" width="120" height="120"></span>
+<h3><a href="./riemann/">L'hypothèse de Riemann</a></h3>
+</div>
+<div class="carte-texte">La partition secrète des nombres premiers, écrite dans le plan complexe.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./riemann/#prolongement" class="math-btn">Prolonger une fonction</a>
+  <a href="./riemann/#zeros" class="math-btn">Les zéros</a>
+  <a href="./riemann/#formule" class="math-btn">Où se cachent les premiers</a>
+  <a href="./riemann/#savoir" class="math-btn">Ce que l'on sait</a>
 </div>
 </div>
 </div>

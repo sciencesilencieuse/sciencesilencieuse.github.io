@@ -296,7 +296,7 @@ $
 
 L'unique pôle est en $\omega = -iD\mathbf q^2$&nbsp;: <b>sur l'axe imaginaire, dans le demi-plan inférieur</b>. 
 
-Comme dans le chapitre des propagateurs, on retrouve que rien ne se passe avant l'origine des temps puisque le contour ne ramasse le pôle que pour $t > 0$.
+Comme dans le chapitre des propagateurs, on retrouve que rien ne se passe avant l'origine des temps puisque le [contour](../../../../maths/complexes/contours/#resonance) ne ramasse le pôle que pour $t > 0$.
 
 Et pour $t>0$, on récupère un pôle imaginaire pur $\Rightarrow$ aucune oscillation, une <b>relaxation pure</b> $e^{-D\mathbf q^2 t}$. Et cela donne une gaussienne qui s'étale dans l'espace réel $G \propto t^{-3/2}\,e^{-|\mathbf x|^2/4Dt}$.</li>
 </ul>
@@ -566,7 +566,7 @@ Donc numérateur $= \big[\sum \text{connexes à pattes}\big] \times e^{\sum_i V_
 
 </div>
 
-<u>Les deux ardoises soldées</u>&nbsp;: le $\langle 0|\hat S|0\rangle = e^{\sum V_i}$ est précisément la «&nbsp;phase globale des diagrammes du vide&nbsp;» admise au [chapitre](./tqc7/#développer-la-matrice-s-les-diagrammes-de-feynman) sur les diagrammes de Feynman&nbsp;; et «&nbsp;seuls les connexes contribuent&nbsp;» (du [chapitre](./tqc7/#de-lamplitude-au-nombre-mesuré) qui suivait) est maintenant un théorème, pas une intuition.
+<u>Les deux ardoises soldées</u>&nbsp;: le $\langle 0|\hat S|0\rangle = e^{\sum V_i}$ est précisément la «&nbsp;phase globale des diagrammes du vide&nbsp;» admise au [chapitre](../tqc7/#développer-la-matrice-s-les-diagrammes-de-feynman) sur les diagrammes de Feynman&nbsp;; et «&nbsp;seuls les connexes contribuent&nbsp;» (du [chapitre](../tqc7/#de-lamplitude-au-nombre-mesuré) qui suivait) est maintenant un théorème, pas une intuition.
 
 <u>L'intuition derrière l'exponentielle</u>&nbsp;: des morceaux déconnectés ne partagent rien, donc leurs amplitudes se <i>multiplient</i>&nbsp;; sommer sur «&nbsp;combien de copies de chacun&nbsp;» reconstruit mécaniquement une exponentielle. C'est mot pour mot la raison pour laquelle, en physique statistique, $Z$ est multiplicative pour des sous-systèmes indépendants tandis que $\ln Z$ (l'énergie libre) est <b>additive</b>. Les diagrammes connexes sont les grandeurs extensives de la théorie des champs.
 

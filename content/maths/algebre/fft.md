@@ -473,7 +473,7 @@ window.FFTJS = (function () {
 })();
 </script>
 
-<p>Évaluer un polynôme en les $N$ racines $N$-ièmes de l'unité est ce que l'on appelle la transformée de Fourier discrète (voir la page <a href="../../arithmetique/complexes/#racines-de-lunité">Nombres complexes</a> pour les racines de l'unité).</p>
+<p>Évaluer un polynôme en les $N$ racines $N$-ièmes de l'unité est ce que l'on appelle la transformée de Fourier discrète (voir la page <a href="../../complexes/plan/#racines-de-lunité">Le plan complexe</a> pour les racines de l'unité).</p>
 
 <div class="bloc bloc-def">
 <div class="bloc-titre">Transformée de Fourier discrète</div>

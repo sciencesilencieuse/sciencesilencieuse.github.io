@@ -192,7 +192,7 @@ Dire que deux groupes ont la même structure, c'est dire qu'il existe entre eux 
 
 ### Deux grandes familles
 
-- Les **groupes cycliques** $\mathrm{C}\_n = \\{e, a, a^2, \dots, a^{n-1}\\}$ avec $a^n = e$ sont engendrés par un seul élément. Les racines $n$-ièmes de l'unité, munies de la multiplication, en sont le modèle (voir la page [Nombres complexes](../../arithmetique/complexes/#racines-de-lunité)), et $\mathbb{Z}/n\mathbb{Z}$ (l'addition des restes dans la division par $n$) leur est isomorphe. Ils sont abéliens.
+- Les **groupes cycliques** $\mathrm{C}\_n = \\{e, a, a^2, \dots, a^{n-1}\\}$ avec $a^n = e$ sont engendrés par un seul élément. Les racines $n$-ièmes de l'unité, munies de la multiplication, en sont le modèle (voir la page [Nombres complexes](../../complexes/plan/#racines-de-lunité)), et $\mathbb{Z}/n\mathbb{Z}$ (l'addition des restes dans la division par $n$) leur est isomorphe. Ils sont abéliens.
 - Les **groupes symétriques** $\mathfrak{S}\_n$ sont formés de toutes les permutations de $n$ objets, et sont d'ordre $n!$. On les note par cycles&nbsp;: $(123)$ envoie $1$ sur $2$, $2$ sur $3$, $3$ sur $1$. Le groupe $\mathfrak{S}\_3$ se confond avec $\mathrm{D}\_3$, puisque chaque permutation des trois sommets est réalisée par une symétrie du triangle, et une seule, les rotations étant les 3-cycles et les réflexions les échanges de deux sommets&nbsp;: $\mathfrak{S}\_3 \simeq \mathrm{D}\_3$.
 
 Les permutations jouent un rôle à part, car tout groupe fini se retrouve parmi elles. Une partie d'un groupe qui est elle-même un groupe pour la même loi est un **sous-groupe**.

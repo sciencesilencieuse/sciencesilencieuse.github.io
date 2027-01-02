@@ -216,7 +216,7 @@ La géométrie aussi se simplifie. L'intervalle $t^2-\boldsymbol{x}^2$ devient $
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:380px"><img src="/figrotwick.png" alt="Dans le plan complexe de l&#x27;énergie, le contour tourne d&#x27;un quart de tour sans rencontrer les pôles"></div>
-<p class="schema-cap">Pourquoi a-t-on le droit&nbsp;? Dans le plan complexe de $p^0$, on tourne le chemin d'intégration d'un quart de tour. Les deux pôles, déplacés par le ${\mathrm{i}}\varepsilon$, sont dans les deux autres quartiers&nbsp;: on ne les croise pas. Dans l'autre sens, on les heurterait.</p>
+<p class="schema-cap">Pourquoi a-t-on le droit&nbsp;? Dans le plan complexe de $p^0$, on <a href="../../../../maths/complexes/contours/#tourner">tourne le chemin d'intégration</a> d'un quart de tour. Les deux pôles, déplacés par le ${\mathrm{i}}\varepsilon$, sont dans les deux autres quartiers&nbsp;: on ne les croise pas. Dans l'autre sens, on les heurterait.</p>
 </div>
 
 ### La température est un temps enroulé

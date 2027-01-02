@@ -51,8 +51,8 @@ td, th {
 <div class="link-list">
   <a href="./arithmetique/numeration/" class="math-btn">Numération</a>
   <a href="./arithmetique/nombresapart/" class="math-btn">Nombres particuliers</a>
-  <a href="./arithmetique/complexes/" class="math-btn">Nombres complexes</a>
   <a href="./arithmetique/exponentielle/" class="math-btn">Le nombre e</a>
+  <a href="./arithmetique/pythagore/" class="math-btn">Triplets pythagoriciens</a>
   <a href="./arithmetique/riemann/" class="math-btn">Hypothèse de Riemann</a>
 </div>
 </div>
@@ -89,6 +89,21 @@ td, th {
   <a href="./geometrie/simplexes/" class="math-btn">Simplexes</a>
   <a href="./geometrie/formes/" class="math-btn">Formes différentielles</a>
   <a href="./geometrie/projective/" class="math-btn">Géométrie projective</a>
+</div>
+</div>
+</div>
+
+<div class="math-card card-complexes">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/complexes.svg" alt="" width="120" height="120"></span>
+<h3><a href="./complexes/">Nombres complexes</a></h3>
+</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./complexes/plan/" class="math-btn">Le plan complexe</a>
+  <a href="./complexes/contours/" class="math-btn">Intégrales de contour</a>
+  <a href="./complexes/racines/" class="math-btn">Paysages de racines</a>
+  <a href="./complexes/mandelbrot/" class="math-btn">Ensemble de Mandelbrot</a>
 </div>
 </div>
 </div>

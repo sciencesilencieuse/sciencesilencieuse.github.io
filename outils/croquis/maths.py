@@ -139,7 +139,63 @@ def _(c):
         if s > 5: c.ligne(*seg, w=FIN)
         c.arc(*ce, s, a0=a, a1=a + 90, w=FORT)
 
-@dessin('maths/arithmetique/complexes')               # les racines de l'unité
+@dessin('maths/arithmetique/exponentielle')           # une courbe égale à sa pente
+def _(c):
+    c.axes(22, 100, 112, 10); E = lambda x: 100 - 12 * math.exp((x - 22) / 34); c.fn(E, 8, 92, FORT)
+    x = 74; m = -(100 - E(x)) / 34; c.ligne(x - 30, E(x) - 30 * m, x + 20, E(x) + 20 * m, w=FIN); c.point(x, E(x), 3); c.g(46, 38, 'e', 34)
+
+@dessin('maths/arithmetique/pythagore')               # la corde à treize nœuds
+def _(c):
+    A, B, C = (20, 100), (20, 34), (108, 100); c.poly(*A, *B, *C, w=FORT); c.brise(20, 89, 31, 89, 31, 100, w=FIN)
+    for (p, q, n) in ((A, B, 3), (A, C, 4), (B, C, 5)):
+        for k in range(n + 1): c.point(p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n, 3.6)
+
+@dessin('maths/arithmetique/riemann')                 # des zéros alignés
+def _(c):
+    c.fleche(8, 96, 114, 96, FIN); c.fleche(34, 112, 34, 8, FIN); c.tirets([(90, 112), (90, 12)]); c.ligne(62, 112, 62, 10, w=FORT)
+    for y in (84, 66, 55, 41, 31, 20): c.devant(disque=(62, y, 4.4))
+    for y in (84, 66, 55, 41, 31, 20): c.nu(); c.rond(62, y, 4.4, FORT)
+    c.hachures(36, 106, 88, 106, 5, -5)
+
+# ---------------------------------------------------------------- Nombres complexes
+@dessin('maths/complexes')                            # multiplier par i : un quart de tour
+def _(c):
+    c.fleche(8, 84, 114, 84, FIN); c.fleche(50, 114, 50, 6, FIN); c.f([(50, 84), (98, 58)], FORT, 9); c.f([(50, 84), (24, 36)], FORT, 9)
+    c.f([(50 + 34 * math.cos(math.radians(a)), 84 - 34 * math.sin(math.radians(a))) for a in range(32, 112, 4)], MOYEN, 7); c.g(88, 30, '×', 15); c.g(102, 29, 'i', 22)
+
+@dessin('maths/complexes/contours')                   # une boucle autour d'un clou, un autre dehors
+def _(c):
+    c.ligne(8, 90, 112, 90, w=FIN); c.f(chemin('M18 90L74 90'), FORT, 9); c.trait(chemin('M70 90L104 90'), FORT); c.trait([(61 + 43 * math.cos(math.radians(a)), 90 - 66 * math.sin(math.radians(a))) for a in range(0, 181, 5)], FORT)
+    c.pointe([(61 + 43 * math.cos(math.radians(a)), 90 - 66 * math.sin(math.radians(a))) for a in range(20, 60, 5)], 9); c.point(61, 58, 3.2); c.point(61, 109, 3.2)
+    for r in (10, 17): c.arc(61, 58, r, a0=200, a1=340 if r == 10 else 320, w=FIN)
+
+@dessin('maths/complexes/racines')                    # les racines des polynômes à coefficients 1 ou -1
+def _(c):
+    c.ligne(6, 60, 114, 60, w=.8); c.ligne(60, 6, 60, 114, w=.8); vus = set()
+    for m in range(64):
+        co = [1] + [1 if m >> k & 1 else -1 for k in range(6)]; z = [(.4 + .9j) ** k for k in range(6)]
+        for _ in range(90):
+            for i in range(6):
+                p = 0; d = 1
+                for q in co: p = p * z[i] + q
+                for j in range(6):
+                    if j != i: d *= z[i] - z[j]
+                z[i] -= p / d
+        for w in z:
+            k = (round(w.real, 2), round(w.imag, 2))
+            if k not in vus: vus.add(k); c.point(60 + 29 * w.real, 60 - 29 * w.imag, 1.25)
+
+@dessin('maths/complexes/mandelbrot')                 # la cardioïde et ses bulbes
+def _(c):
+    k, X, Y = 40, 84, 60; P = lambda x, y: (X + k * x, Y - k * y); car = lambda t: P(.5 * math.cos(t) - .25 * math.cos(2 * t), .5 * math.sin(t) - .25 * math.sin(2 * t))
+    c.trait([car(math.radians(a)) for a in range(0, 361, 5)], FORT); B = [(-1, 0, .25), (-.123, .745, .095), (-.123, -.745, .095), (-1.31, 0, .06), (.28, .53, .045), (.28, -.53, .045), (-.5, .56, .04), (-.5, -.56, .04)]
+    for x, y, r in B: c.rond(*P(x, y), max(2.2, k * r), FORT if r > .09 else MOYEN)
+    c.ligne(*P(-1.37, 0), *P(-1.95, 0), w=MOYEN)
+    for s in (1, -1): x, y = P(-.123, .84 * s); c.trait([(x, y), (x + 1, y - 7 * s), (x - 3, y - 13 * s)], FIN); c.trait([(x + 1, y - 7 * s), (x + 6, y - 11 * s)], FIN)
+    for t in range(25, 180, 18):
+        a, b = car(math.radians(t)), car(math.radians(-t)); c.ligne(a[0], a[1] + 3, b[0], b[1] - 3, w=FIN)
+
+@dessin('maths/complexes/plan')                       # les racines de l'unité
 def _(c):
     c.fleche(8, 62, 114, 62, FIN); c.fleche(60, 114, 60, 6, FIN); c.rond(60, 62, 38)
     R = [(60 + 38 * math.cos(math.radians(72 * k)), 62 - 38 * math.sin(math.radians(72 * k))) for k in range(5)]

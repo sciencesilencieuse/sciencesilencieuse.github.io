@@ -306,7 +306,7 @@ Pour le savoir, refaisons le chemin inverse. Nous avions décomposé le son en n
 
 Si tout va bien, cette somme d'ondes, qui durent pourtant depuis toujours, doit donner exactement zéro avant le coup.
 
-L'intégrale court le long de l'axe réel. On peut la refermer par un grand demi-cercle dans le plan complexe, à condition que l'exponentielle y soit minuscule&nbsp;: ce détour ne coûte alors rien. Et une boucle fermée ne compte que les pôles qu'elle entoure.
+L'intégrale court le long de l'axe réel. On peut la refermer par un grand demi-cercle dans le plan complexe, à condition que l'exponentielle y soit minuscule&nbsp;: ce détour ne coûte alors rien. Et une boucle fermée ne compte que les pôles qu'elle entoure. Si ce tour de magie vous est inconnu, la page sur les [intégrales de contour](../../../../maths/complexes/contours/) le construit depuis zéro, et c'est le bon moment pour y faire un détour.
 
 De quel côté refermer&nbsp;? Pour une énergie complexe $E=a+{\mathrm{i}}b$, l'exponentielle ${\mathrm{e}}^{-{\mathrm{i}}E\tau}$ a pour taille ${\mathrm{e}}^{b\tau}$. C'est donc le signe de $\tau$ qui décide&nbsp;:
 
@@ -573,7 +573,7 @@ Sur les angles, l'intégrale de ${\mathrm{e}}^{{\mathrm{i}}\boldsymbol{q}\cdot\b
 
 <p>$$\int\!\frac{{\mathrm{d}}^3q}{(2\pi)^3}\,\frac{{\mathrm{e}}^{{\mathrm{i}}\boldsymbol{q}\cdot\boldsymbol{r}}}{\boldsymbol{q}^2+m^2} = \frac{1}{4\pi^2r}\;\text{Im}\int_{-\infty}^{\infty}\frac{q\,{\mathrm{e}}^{{\mathrm{i}} qr}}{q^2+m^2}\,{\mathrm{d}} q$$</p>
 
-On referme par en haut. Le pôle est en $q={\mathrm{i}} m$, son résidu vaut $\frac12{\mathrm{e}}^{-mr}$, l'intégrale vaut ${\mathrm{i}}\pi\\,{\mathrm{e}}^{-mr}$. Il reste ${\mathrm{e}}^{-mr}/4\pi r$.
+On [referme par en haut](../../../../maths/complexes/contours/#route). Le pôle est en $q={\mathrm{i}} m$, son résidu vaut $\frac12{\mathrm{e}}^{-mr}$, l'intégrale vaut ${\mathrm{i}}\pi\\,{\mathrm{e}}^{-mr}$. Il reste ${\mathrm{e}}^{-mr}/4\pi r$.
 
 On peut aussi se contenter de vérifier&nbsp;: pour $r\neq0$, $-\frac1r(r\phi)\'\'+m^2\phi=0$ est bien satisfaite, et tout près de l'origine, on retrouve $1/4\pi r$, la réponse à un coup.
 

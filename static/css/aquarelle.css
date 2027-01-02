@@ -29,6 +29,7 @@
 .c-orange, .c-ambre, .card-stat              { --p: #C9821A; --p2: #EDC04A; }
 .c-rouge, .card-arithmetique                 { --p: #C44A38; --p2: #F0935F; }
 .c-magenta, .c-rose, .c-violet, .card-proba  { --p: #A3356F; --p2: #E08AAE; }
+.card-complexes                              { --p: #6549B0; --p2: #A58BE0; }
 
 /* --- LA FEUILLE DE PAPIER --- */
 body, #body, #body #top-bar { background: #FCFCFA url("../aquarelle/papier.webp") !important; }
