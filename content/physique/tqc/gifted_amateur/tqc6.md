@@ -440,21 +440,55 @@ Pour un champ, on ne suit plus une particule&nbsp;: on en **crée** une au point
 
 <p>$$D(x-y) = \langle 0\vert \hat{\phi}(x)\,\hat{\phi}(y)\vert 0\rangle$$</p>
 
-Remplaçons chaque champ par ses modes. Parmi les quatre produits, un seul survit, ${\hat{a}}\_{\boldsymbol{p}}{\hat{a}^\dagger}\_{\boldsymbol{q}}$&nbsp;: créer d'abord, détruire ensuite. Il donne
+Lisons cette formule de droite à gauche. Le champ est une somme d'ondes, et chacune porte deux opérateurs, ${\hat{a}}$ qui détruit et ${\hat{a}^\dagger}$ qui crée. Devant le vide, ${\hat{a}}$ n'a rien à détruire et donne zéro. Seules les créations survivent, et nous avons déjà vu [ce qu'elles fabriquent](../tqc4/#ce-que-raconte-la-décomposition-en-modes)&nbsp;: une particule posée en $y$, mélange de toutes les impulsions.
+
+<p>$$\hat{\phi}(y)\vert 0\rangle = \int\!\frac{{\mathrm{d}}^3q}{(2\pi)^{3/2}\sqrt{2E_{\boldsymbol{q}}}}\;{\mathrm{e}}^{{\mathrm{i}} q\cdot y}\;\hat{a}^\dagger_{\boldsymbol{q}}\vert 0\rangle$$</p>
+
+À l'autre bout, il faut revenir au vide. C'est donc la moitié qui détruit qui travaille dans $\hat{\phi}(x)$, avec l'onde conjuguée&nbsp;:
+
+<p>$$\langle 0\vert\hat{\phi}(x) = \int\!\frac{{\mathrm{d}}^3p}{(2\pi)^{3/2}\sqrt{2E_{\boldsymbol{p}}}}\;{\mathrm{e}}^{-{\mathrm{i}} p\cdot x}\;\langle 0\vert{\hat{a}}_{\boldsymbol{p}}$$</p>
+
+Entre les deux, une seule question&nbsp;: si l'on crée l'impulsion $\boldsymbol{q}$, peut-on détruire l'impulsion $\boldsymbol{p}$&nbsp;? Oui, à condition que ce soit la même. Le commutateur le dit tout seul&nbsp;:
+
+<p>$$\langle 0\vert{\hat{a}}_{\boldsymbol{p}}\,\hat{a}^\dagger_{\boldsymbol{q}}\vert 0\rangle = \langle 0\vert\underbrace{\hat{a}^\dagger_{\boldsymbol{q}}\,{\hat{a}}_{\boldsymbol{p}}}_{\text{donne }0}\vert 0\rangle+\delta^{(3)}(\boldsymbol{p}-\boldsymbol{q})$$</p>
+
+Chaque onde partie de $y$ n'est donc reconnue en $x$ que par elle-même. Il reste une seule somme. Les deux exponentielles se combinent en ${\mathrm{e}}^{-{\mathrm{i}} p\cdot(x-y)}$, et les deux racines en $2E\_{\boldsymbol{p}}$&nbsp;:
 
 <p>$$D(x-y) = \int\!\frac{{\mathrm{d}}^3p}{(2\pi)^3\,2E_{\boldsymbol{p}}}\;{\mathrm{e}}^{-{\mathrm{i}} p\cdot(x-y)}$$</p>
 
-Notez d'où vient ce résultat&nbsp;: du commutateur $\[{\hat{a}},{\hat{a}^\dagger}\]$. **Si créer et détruire commutaient, rien ne se propagerait jamais.**
+C'est la règle de Feynman, appliquée aux ondes. Toutes les impulsions tentent le voyage, chacune tourne de la phase $p\cdot(x-y)$ en chemin, et l'on additionne les flèches à l'arrivée.
+
+Regardez aussi ce que la formule **ne contient pas**&nbsp;: un observateur. La phase $p\cdot(x-y)$ est un produit scalaire de Minkowski, et ${\mathrm{d}}^3p/2E\_{\boldsymbol{p}}$ est le [décompte équitable des impulsions](../tqc4/#la-décomposition-en-modes), le même pour tous. Deux observateurs en mouvement relatif donnent à $x$ et à $y$ des coordonnées différentes, mais ils trouvent le même nombre $D$. Gardons cela en réserve.
+
+Notez enfin d'où vient ce résultat&nbsp;: du commutateur $\[{\hat{a}},{\hat{a}^\dagger}\]$. **Si créer et détruire commutaient, rien ne se propagerait jamais.**
 
 ### Causalité
 
-Regardons $D$ pour deux points hors d'atteinte, à un même instant, séparés de $r$. On trouve $D\sim{\mathrm{e}}^{-mr}$. Petit, mais pas nul. Notre vieille inquiétude de la [partie&nbsp;3](../tqc3/) est revenue&nbsp;: le champ franchit-il le cône de lumière&nbsp;?
+Regardons $D$ pour deux points hors d'atteinte, à un même instant, séparés de $r$. Le temps écoulé est nul, et la phase se réduit à sa partie spatiale&nbsp;:
+
+<p>$$D = \int\!\frac{{\mathrm{d}}^3p}{(2\pi)^3}\;\frac{{\mathrm{e}}^{{\mathrm{i}}\boldsymbol{p}\cdot\boldsymbol{r}}}{2\sqrt{\boldsymbol{p}^2+m^2}}$$</p>
+
+Dès que $r$ est grand, la flèche ${\mathrm{e}}^{{\mathrm{i}}\boldsymbol{p}\cdot\boldsymbol{r}}$ fait un tour complet pour un minuscule changement de $\boldsymbol{p}$. Si toutes les ondes avaient le même poids, la compensation serait parfaite&nbsp;: une somme d'ondes à parts égales est un pic de Dirac, nul partout ailleurs qu'en $r=0$. Mais le poids $1/2E\_{\boldsymbol{p}}$ favorise un peu les petites impulsions, et la compensation laisse un reste. Ce poids ne change vraiment que lorsque $p$ varie d'une quantité de l'ordre de $m$. Tant que $r$ est plus petit que $1/m$, les flèches n'ont pas eu le temps de faire un tour sur cet intervalle, et le reste est notable. Au-delà, il s'effondre. La distance qui compte est donc $1/m$, la longueur de Compton.
+
+Pour savoir comment il s'effondre, servons-nous d'une ruse des [intégrales de contour](../../../../maths/complexes/contours/#elastique)&nbsp;: la route de l'intégrale est un élastique, que l'on peut déplacer tant qu'il n'accroche rien. Prenons la composante de l'impulsion le long de $\boldsymbol{r}$, et soulevons sa route d'une hauteur $\kappa$ dans le plan complexe. Chaque onde y gagne un facteur d'extinction&nbsp;:
+
+<p>$${\mathrm{e}}^{{\mathrm{i}}(p+{\mathrm{i}}\kappa)r} = {\mathrm{e}}^{-\kappa r}\;{\mathrm{e}}^{{\mathrm{i}} pr}$$</p>
+
+Le total n'a pas changé, et pourtant le facteur ${\mathrm{e}}^{-\kappa r}$ est en évidence devant toutes les ondes. On a donc intérêt à monter le plus haut possible. Le premier obstacle se trouve là où le poids explose, c'est-à-dire où $\sqrt{p^2+m^2}=0$&nbsp;: à la hauteur $\kappa=m$. D'où, à un facteur près qui varie bien plus lentement,
+
+<p>$$D\sim{\mathrm{e}}^{-mr}$$</p>
+
+Petit, mais pas nul. Pour une particule de la masse de l'électron, à une distance d'un atome, cette exponentielle vaut déjà moins de $10^{-110}$. Peu importe&nbsp;: ce n'est pas zéro. Notre vieille inquiétude de la [partie&nbsp;3](../tqc3/) est revenue&nbsp;: le champ franchit-il le cône de lumière&nbsp;?
 
 Demandons-nous ce qui serait vraiment scandaleux. Que deux mesures éloignées soient **corrélées** n'a rien de choquant&nbsp;: deux gants séparés le sont aussi. Ce qui ruinerait la relativité, c'est que faire quelque chose en $y$ **change** ce que l'on peut observer en $x$. Une mesure en $y$ ignore une mesure en $x$ si, et seulement si, leur ordre n'importe pas. La bonne question porte donc sur le commutateur&nbsp;:
 
 <p>$$[\hat{\phi}(x),\hat{\phi}(y)] = D(x-y)-D(y-x)$$</p>
 
-Deux termes. Aller de $y$ à $x$, moins aller de $x$ à $y$. Si les deux points sont séparés d'un intervalle de genre espace, un observateur bien choisi les voit simultanés, et une simple rotation d'un demi-tour échange $x$ et $y$. Les deux termes sont donc égaux, et leur différence est nulle.
+Deux termes. Aller de $y$ à $x$, moins aller de $x$ à $y$. Prenons deux points hors du cône l'un de l'autre, et comparons ces deux nombres.
+
+Nous l'avons vu, $D$ ne dépend pas de l'observateur. Le commutateur non plus&nbsp;: c'est un nombre sur lequel tout le monde s'accorde. Nous pouvons donc le calculer chez qui nous voulons, et autant choisir celui pour qui c'est le plus facile. Or, pour deux points hors du cône, il existe toujours un observateur qui les voit au même instant. Chez lui, il n'y a plus ni avant ni après, seulement deux points de l'espace, séparés de $\boldsymbol{r}$. Aller de l'un à l'autre ou faire le chemin inverse, c'est changer $\boldsymbol{r}$ en $-\boldsymbol{r}$, et un demi-tour ramène l'un sur l'autre. La somme sur $\boldsymbol{p}$ n'y voit aucune différence, puisqu'elle contient autant d'ondes vers la gauche que vers la droite. Les deux termes sont égaux, et leur différence est nulle.
+
+Elle est nulle chez lui, **donc elle l'est chez tous les autres**, y compris ceux qui voient $x$ avant $y$, et ceux qui voient $y$ avant $x$. Cet observateur n'a aucun privilège&nbsp;: il nous a seulement épargné un calcul.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Micro-causalité</div>
@@ -463,7 +497,7 @@ Deux termes. Aller de $y$ à $x$, moins aller de $x$ à $y$. Si les deux points 
 
 </div>
 
-À l'intérieur du cône, l'argument tombe&nbsp;: aucune rotation n'échange le passé et le futur. Le commutateur n'y est pas nul, et c'est heureux, sinon rien n'agirait sur rien.
+À l'intérieur du cône, l'argument tombe. Aucun observateur ne voit les deux points au même instant&nbsp;: tous s'accordent sur celui qui vient en premier, et aucune rotation n'échange le passé et le futur. Le commutateur n'y est pas nul, et c'est heureux, sinon rien n'agirait sur rien.
 
 <div class="encadre">
 <div class="encadre-titre">La raison d'être des antiparticules</div>
