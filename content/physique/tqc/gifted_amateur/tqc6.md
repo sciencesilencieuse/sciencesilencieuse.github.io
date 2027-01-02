@@ -340,7 +340,17 @@ La troisième ligne est celle de la section suivante. Vous devinez peut-être d�
 
 ### Théorie des perturbations et équation de Dyson
 
-Ajoutons un obstacle, $\hat{H}=\hat{H}\_0+\hat{V}$. Le propagateur exact est $G=1/(E-\hat{H}\_0-\hat{V})$, le propagateur libre $G\_0=1/(E-\hat{H}\_0)$. On passe de l'un à l'autre par une identité que l'on vérifie en multipliant les deux côtés&nbsp;:
+On ne sait presque jamais résoudre exactement l'équation de Schrödinger. En revanche, on sait souvent résoudre un problème voisin, plus simple&nbsp;: une particule libre, par exemple. Séparons donc le hamiltonien en deux, $\hat{H}=\hat{H}\_0+\hat{V}$. Le premier morceau est celui que l'on maîtrise, et l'on connaît son propagateur $G\_0$. Le second est l'obstacle. Comment en déduire le vrai propagateur, $G$&nbsp;?
+
+Partons de l'équation de $G$, au rythme $E$. L'opérateur ${\mathrm{i}}\\,\partial\_t$ y devient le nombre $E$, et le coup unité devient 1&nbsp;:
+
+<p>$$\left(E-\hat{H}_0-\hat{V}\right)G = 1$$</p>
+
+Faisons passer l'obstacle à droite&nbsp;:
+
+<p>$$\left(E-\hat{H}_0\right)G = 1+\hat{V}G$$</p>
+
+Rien n'a changé, sauf le regard. À gauche, il n'y a plus que l'opérateur libre, celui que l'on sait traiter. À droite, tout se passe comme s'il y avait deux sources&nbsp;: le coup de départ, et l'obstacle, qui renvoie une onde dès que $G$ l'atteint. C'est ce que fait un rocher dans un étang&nbsp;: les vagues le frappent, et il devient à son tour le centre de nouvelles vagues. Or nous savons répondre à n'importe quelle source&nbsp;: il suffit de lui appliquer la fonction de Green, ici $G\_0$.
 
 <div class="bloc bloc-theo">
 <div class="bloc-titre">Équation de Dyson</div>
@@ -349,27 +359,41 @@ Ajoutons un obstacle, $\hat{H}=\hat{H}\_0+\hat{V}$. Le propagateur exact est $G=
 
 </div>
 
-Le $G$ inconnu est aussi à droite. Remplaçons-le par toute l'expression, encore et encore&nbsp;:
+Dans cette écriture condensée, un produit cache une somme sur tous les lieux où l'obstacle peut agir. En toutes lettres&nbsp;:
 
-<p>$$G = G_0+G_0VG_0+G_0VG_0VG_0+\dots$$</p>
+<p>$$G(x,x') = G_0(x,x')+\int{\mathrm{d}} y\;G_0(x,y)\,V(y)\,G(y,x')$$</p>
 
-Lisez cette formule à voix haute&nbsp;: la particule traverse sans rien rencontrer&nbsp;; **ou bien** elle vole, heurte l'obstacle une fois, vole&nbsp;; **ou bien** elle le heurte deux fois&nbsp;; et ainsi de suite. C'est une histoire par terme, et l'on additionne les histoires.
+Lisez-la de droite à gauche. Pour aller de $x\'$ à $x$, soit la particule ne rencontre rien, soit il y a un **dernier choc**. Il a lieu quelque part, en $y$. Avant lui, tout a pu arriver, d'où le $G$ complet. Après lui, plus rien n'arrive, d'où le $G\_0$. Comme on ignore où est $y$, on additionne.
+
+Reste un ennui&nbsp;: le $G$ inconnu est aussi à droite. Mais cet ennui est une chance. Ce $G$ vaut lui-même $G\_0+G\_0VG$. Remplaçons-le, puis recommençons avec celui qui apparaît, encore et encore&nbsp;:
+
+<p>$$\begin{aligned}G &= G_0+G_0V\left(G_0+G_0VG\right)\\ &= G_0+G_0VG_0+G_0VG_0VG_0+\dots\end{aligned}$$</p>
+
+Il n'y a plus que des $G\_0$ et des $V$&nbsp;: tout est connu. Lisez cette formule à voix haute&nbsp;: la particule traverse sans rien rencontrer&nbsp;; **ou bien** elle vole, heurte l'obstacle une fois, vole&nbsp;; **ou bien** elle le heurte deux fois&nbsp;; et ainsi de suite. C'est une histoire par terme, et l'on additionne les histoires.
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:520px"><img src="/decomprop.png" alt="Le propagateur exact est la somme de propagations libres entrecoupées de zéro, un, deux chocs"></div>
 <p class="schema-cap">Chaque terme est un dessin. Une ligne est un vol libre $G_0$, une boule est un choc $V$. Voici, sans le dire, les premiers <b>diagrammes de Feynman</b>.</p>
 </div>
 
-C'est une série géométrique, comme $1+x+x^2+\dots=\frac1{1-x}$. On peut donc la sommer d'un coup&nbsp;:
+Si l'obstacle est faible, chaque choc supplémentaire multiplie par un petit nombre. Deux ou trois termes suffisent alors pour une excellente approximation&nbsp;: c'est la **théorie des perturbations**.
 
-<p>$$G = \frac{1}{G_0^{-1}-V}$$</p>
+Et si l'on veut les garder tous&nbsp;? D'un terme au suivant, on multiplie toujours par la même chose, $G\_0V$. C'est une série géométrique, comme $1+x+x^2+\dots=\frac1{1-x}$. On peut donc la sommer d'un coup&nbsp;:
+
+<p>$$G = \frac{1}{1-G_0V}\,G_0 = \frac{1}{G_0^{-1}-V}$$</p>
 
 <div class="schema">
 <div class="tqc-fig" style="max-width:560px"><img src="/formuledyson.png" alt="La série de Dyson écrite avec des dessins et sommée comme une série géométrique"></div>
 <p class="schema-cap">La même somme, en images. Une infinité de chocs ne fait finalement que <b>déplacer le pôle</b>.</p>
 </div>
 
-Retenez cette dernière observation. Traverser un milieu où l'on se cogne sans arrêt ne change pas la nature de la particule, mais sa note, c'est-à-dire sa masse. La [partie&nbsp;12](../tqc11/) en fera la **renormalisation**.
+Voyons-le sur le cas le plus simple&nbsp;: une seule note $E\_0$, et un obstacle qui vaut partout le même nombre $v$. Le propagateur libre est $G\_0=1/(E-E\_0)$, et la série s'écrit
+
+<p>$$\begin{aligned}G &= \frac{1}{E-E_0}+\frac{v}{(E-E_0)^2}+\frac{v^2}{(E-E_0)^3}+\dots\\[4pt] &= \frac{1}{E-E_0-v}\end{aligned}$$</p>
+
+Comparez bien les deux lignes. En haut, chaque terme s'emballe en $E\_0$, l'ancienne note, et de plus en plus violemment. En bas, la somme s'emballe en $E\_0+v$, la nouvelle note, et il ne se passe plus rien en $E\_0$. Aucun terme, pris seul, ne sait que la note a changé. **Il faut une infinité de chocs pour déplacer un pôle.**
+
+Retenez cette observation. Traverser un milieu où l'on se cogne sans arrêt ne change pas la nature de la particule, mais sa note. Et la note d'une particule au repos, $E=mc^2$, c'est sa masse. La [partie&nbsp;12](../tqc11/) en fera la **renormalisation**.
 
 ## Propagateurs et champs
 
