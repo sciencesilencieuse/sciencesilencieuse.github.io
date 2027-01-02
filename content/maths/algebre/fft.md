@@ -342,6 +342,8 @@ window.FFTJS = (function () {
 <p>La suite $(c_m)$ est la <b>convolution</b> des suites $(a_j)$ et $(b_k)$, notée $a * b$.</p>
 </div>
 
+<p>La même opération, avec une intégrale à la place de la somme, décrit les flous, les échos et la résonance. La page sur les <a href="../green/#convolution">fonctions de Green</a> la construit à partir d'exemples de physique.</p>
+
 <p>Le tableau compte $n \times n$ cases, donc $n^2$ multiplications&nbsp;: un million pour deux polynômes de $1\,000$ coefficients, mille milliards pour deux nombres de un million de chiffres. Peut-on faire beaucoup mieux&nbsp;?</p>
 
 ## Deux manières de décrire un polynôme

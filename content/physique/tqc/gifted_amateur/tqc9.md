@@ -116,7 +116,7 @@ la première partie donne la même intégrale qu'avant, la seconde sort. Avec pl
 
 </div>
 
-Retenez&nbsp;: **une gaussienne avec source fait apparaître l'inverse $A^{-1}$**. Quand $A$ sera un opérateur différentiel, son inverse sera sa fonction de Green. Autrement dit, un propagateur.
+Retenez&nbsp;: **une gaussienne avec source fait apparaître l'inverse $A^{-1}$**. Quand $A$ sera un opérateur différentiel, son inverse sera sa [fonction de Green](../../../../maths/algebre/green/#matrice). Autrement dit, un propagateur.
 
 <details class="encadre calcul">
 <summary class="encadre-titre">Un exemple complet&nbsp;: revenir au fond du puits</summary>

@@ -117,6 +117,12 @@ def _(c):
     for x, h in ((30, 30), (66, 18)): c.ligne(x, 108, x, 108 - h, w=3.4); c.point(x, 108 - h, 3)
     for x in range(20, 104, 9): c.ligne(x, 108, x, 105, w=FIN)
 
+@dessin('maths/algebre/green')                        # une corde, un poids, et la tente qui lui répond
+def _(c):
+    c.ligne(12, 12, 12, 108, w=FORT); c.ligne(108, 12, 108, 108, w=FORT); c.hachures(4, 108, 22, 108, -5, 5); c.hachures(100, 108, 118, 108, -5, 5)
+    c.tirets([(14, 24), (106, 24)]); c.tirets([(13, 24), (76, 46), (107, 24)]); c.brise(13, 24, 44, 66, 107, 24, w=FORT)
+    c.ligne(44, 67, 44, 77); c.rect(33, 78, 22, 20, FORT); c.hachures(35, 98, 55, 98, 5, -6); c.fleche(76, 62, 76, 49, FIN, 5); c.point(44, 66, 2.6)
+
 # ---------------------------------------------------------------- Arithmétique
 @dessin('maths/arithmetique/numeration')              # une entaille par unité, puis des positions
 def _(c):

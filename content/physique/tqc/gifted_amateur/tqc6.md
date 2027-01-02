@@ -82,7 +82,7 @@ La fonction de Green est l'inverse de $\hat{L}$. La connaître, c'est avoir rés
 
 </div>
 
-Voilà pourquoi on la retrouve dans toute la physique. Elle reviendra sous ce visage d'inverse dans la [partie&nbsp;9](../tqc9/#larsenal-gaussien).
+Voilà pourquoi on la retrouve dans toute la physique. La page de mathématiques sur les [fonctions de Green](../../../../maths/algebre/green/) en donne une collection, du plongeoir au tonnerre, avec des exercices. Ici, nous la retrouverons sous ce visage d'inverse dans la [partie&nbsp;9](../tqc9/#larsenal-gaussien).
 
 Encore un mot sur les poteaux&nbsp;: si on les déplace, la tente change. L'équation ne suffit donc pas à fixer $G$, il faut aussi dire ce qui se passe aux bords. Quand les bords sont très loin et que le milieu est le même partout, tout se simplifie&nbsp;: déplacer la source déplace la réponse d'autant, et $G$ ne dépend plus que de l'écart $x-x\'$.
 
@@ -93,11 +93,9 @@ Dans ce cas, la formule de tout à l'heure devient
 
 <p>$$\phi(x) = \int G(x-x')\,f(x')\,{\mathrm{d}} x'$$</p>
 
-C'est le **produit de convolution** de $G$ et de $f$, que l'on note $\phi=G*f$. La recette se lit à voix haute&nbsp;: en chaque point $x\'$, posez une copie de $G$, dilatée en hauteur par la valeur $f(x\')$, puis additionnez toutes les copies. La source $f$ dit où et combien, $G$ dit quelle forme. C'est la symphonie du début, où chaque note traîne derrière elle une copie de l'écho de la salle.
+C'est le **produit de convolution** de $G$ et de $f$, que l'on note $\phi=G\*f$&nbsp;: en chaque point $x\'$, posez une copie de $G$, dilatée en hauteur par la valeur $f(x\')$, puis additionnez toutes les copies. C'est la symphonie du début, où chaque note traîne derrière elle une copie de l'écho de la salle. Un coup unité ne pose qu'une seule copie&nbsp;: $G\*\delta=G$.
 
-Un coup unité ne pose qu'une seule copie&nbsp;: $G*\delta=G$. Le Dirac est le «&nbsp;1&nbsp;» de ce produit.
-
-On retrouve la même opération dans la [multiplication des polynômes](../../../../maths/algebre/fft/), et même dans celle que l'on pose à l'école.
+Pour voir cette opération à l'œuvre, avec des comprimés, des photos floues et des balançoires, faites un détour par la page de mathématiques sur la [convolution](../../../../maths/algebre/green/#convolution).
 
 </details>
 

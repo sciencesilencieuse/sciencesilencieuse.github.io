@@ -332,7 +332,7 @@ Donnons une pichenette à un verre en cristal. Il chante, puis se tait. Sa paroi
 
 <p>$$x''+\gamma\,x'+\omega_0^2\,x = \delta(t)$$</p>
 
-À droite, $\delta(t)$ est le coup bref, donné à l'instant zéro. Cherchons la réponse comme une somme de notes pures $\mathrm{e}^{-\mathrm{i}\omega t}$. Un coup bref les contient toutes, [à parts égales](../../../physique/tqc/gifted_amateur/tqc6/#passer-aux-ondes-diviser-au-lieu-de-résoudre). Pour chaque note, dériver revient à multiplier par $-\mathrm{i}\omega$, et l'équation se résout par une simple division&nbsp;:
+À droite, $\delta(t)$ est le coup bref, donné à l'instant zéro. La réponse $x(t)$ s'appelle la [fonction de Green](../../algebre/green/#green) du verre. Cherchons la réponse comme une somme de notes pures $\mathrm{e}^{-\mathrm{i}\omega t}$. Un coup bref les contient toutes, [à parts égales](../../../physique/tqc/gifted_amateur/tqc6/#passer-aux-ondes-diviser-au-lieu-de-résoudre). Pour chaque note, dériver revient à multiplier par $-\mathrm{i}\omega$, et l'équation se résout par une simple division&nbsp;:
 
 <p>$$X(\omega) = \frac{1}{\omega_0^2-\mathrm{i}\gamma\omega-\omega^2}$$</p>
 

@@ -70,6 +70,7 @@ td, th {
   <a href="./algebre/groupes/" class="math-btn">Théorie des groupes</a>
   <a href="./algebre/graphes" class="math-btn">Graphes</a>
   <a href="./algebre/fft" class="math-btn">FFT & Polynômes</a>
+  <a href="./algebre/green/" class="math-btn">Fonctions de Green</a>
 </div>
 </div>
 </div>

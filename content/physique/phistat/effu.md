@@ -39,6 +39,8 @@ Elle admet pour solution la fonction erreur ($\operatorname{erf}(x)=\frac{2}{\sq
 
 $$T(x,t)=T_s+(T_i-T_s)\\,\mathrm{erf}\\!\left(\frac{x}{2\sqrt{\alpha t}}\right).$$
 
+Cette formule n'a rien de mystérieux&nbsp;: c'est un bord net entre deux températures, que le temps a [flouté](../../../maths/algebre/green/#chaleur).
+
 Le flux à la surface vaut&nbsp;:
 
 $$q(t)=-\lambda\\,\left.\frac{\partial T}{\partial x}\right|_{x=0}

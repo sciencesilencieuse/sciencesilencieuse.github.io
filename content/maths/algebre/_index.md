@@ -100,5 +100,25 @@ L'algèbre (de l'arabe الجبر, al-jabr, signifiant reconstruction ou réunio
 </div>
 </div>
 
+<div class="math-card c-canard">
+<div class="math-card-head">
+<span class="math-icon" aria-hidden="true"><img class="inline" src="/aquarelle/croquis/maths/algebre/green.svg" alt="" width="120" height="120"></span>
+<h3><a href="./green/">Fonctions de Green</a></h3>
+</div>
+<div class="carte-texte">Frapper une fois pour tout savoir&nbsp;: le produit de convolution, la réponse à un coup, et ce qu'en font les balançoires, les plongeoirs et le tonnerre.</div>
+<div class="theme-subgroup">
+<div class="link-list">
+  <a href="./green/#convolution" class="math-btn">Convolution</a>
+  <a href="./green/#dirac" class="math-btn">Dirac</a>
+  <a href="./green/#green" class="math-btn">Réponse à un coup</a>
+  <a href="./green/#matrice" class="math-btn">L'inverse d'une matrice</a>
+  <a href="./green/#images" class="math-btn">Sources fantômes</a>
+  <a href="./green/#chaleur" class="math-btn">Chaleur</a>
+  <a href="./green/#ondes" class="math-btn">Tonnerre</a>
+  <a href="./green/#fourier" class="math-btn">Fourier</a>
+</div>
+</div>
+</div>
+
 </div>
 </div>
