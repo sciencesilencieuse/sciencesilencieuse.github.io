@@ -566,7 +566,7 @@ Donc numérateur $= \big[\sum \text{connexes à pattes}\big] \times e^{\sum_i V_
 
 </div>
 
-<u>Les deux ardoises soldées</u>&nbsp;: le $\langle 0|\hat S|0\rangle = e^{\sum V_i}$ est précisément la «&nbsp;phase globale des diagrammes du vide&nbsp;» admise au [chapitre](../tqc7/#développer-la-matrice-s-les-diagrammes-de-feynman) sur les diagrammes de Feynman&nbsp;; et «&nbsp;seuls les connexes contribuent&nbsp;» (du [chapitre](../tqc7/#de-lamplitude-au-nombre-mesuré) qui suivait) est maintenant un théorème, pas une intuition.
+<u>Les deux ardoises soldées</u>&nbsp;: le $\langle 0|\hat S|0\rangle = e^{\sum V_i}$ est précisément la «&nbsp;phase globale des diagrammes du vide&nbsp;» admise au [chapitre](../tqc7/#les-diagrammes-de-feynman) sur les diagrammes de Feynman&nbsp;; et «&nbsp;seuls les connexes contribuent&nbsp;» (du [chapitre](../tqc7/#de-lamplitude-au-nombre-mesuré) qui suivait) est maintenant un théorème, pas une intuition.
 
 <u>L'intuition derrière l'exponentielle</u>&nbsp;: des morceaux déconnectés ne partagent rien, donc leurs amplitudes se <i>multiplient</i>&nbsp;; sommer sur «&nbsp;combien de copies de chacun&nbsp;» reconstruit mécaniquement une exponentielle. C'est mot pour mot la raison pour laquelle, en physique statistique, $Z$ est multiplicative pour des sous-systèmes indépendants tandis que $\ln Z$ (l'énergie libre) est <b>additive</b>. Les diagrammes connexes sont les grandeurs extensives de la théorie des champs.
 
